@@ -17,6 +17,7 @@ const stillsOnly = process.argv.includes('--stills-only');
 const story = JSON.parse(readFileSync(resolve(arg('story', join(pkg, 'src/bit/stories/demo.json'))), 'utf8'));
 const browserExecutable = process.env.REMOTION_BROWSER || undefined;
 execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' });
+execFileSync('node', [join(pkg, 'scripts/bit-audio.mjs')], { stdio: 'inherit' }); // sound pack (skips existing files)
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
 const out = join(pkg, 'out/bit'); mkdirSync(out, { recursive: true });
 

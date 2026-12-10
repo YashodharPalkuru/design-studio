@@ -51,6 +51,10 @@
     }
    }
   },
+  "music": {
+   "description": "Music bed under the whole video (loops), ducked under voice",
+   "$ref": "#/$defs/Music"
+  },
   "scenes": {
    "minItems": 1,
    "type": "array",
@@ -756,6 +760,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -1475,6 +1495,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "BigNumber"
@@ -2190,6 +2226,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -2909,6 +2961,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Chip"
@@ -3624,6 +3692,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -4343,6 +4427,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Timeline"
@@ -5058,6 +5158,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -5777,6 +5893,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Diagram"
@@ -6492,6 +6624,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -7211,6 +7359,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "PointerHand"
@@ -7926,6 +8090,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -8645,6 +8825,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Rows"
@@ -9360,6 +9556,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -10079,6 +10291,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Caption"
@@ -10794,6 +11022,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -11513,6 +11757,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Layers"
@@ -12228,6 +12488,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -12947,6 +13223,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Circuit"
@@ -13662,6 +13954,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -14381,6 +14689,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "CrossSection"
@@ -15096,6 +15420,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -15815,6 +16155,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Split"
@@ -16530,6 +16886,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -17249,6 +17621,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "ColdOpen"
@@ -17964,6 +18352,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -18683,6 +19087,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Steps"
@@ -19398,6 +19818,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -20117,6 +20553,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Compare"
@@ -20832,6 +21284,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -21551,6 +22019,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Outro"
@@ -22266,6 +22750,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -22985,6 +23485,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "BigReveal"
@@ -23700,6 +24216,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -24419,6 +24951,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "ScaleLadder"
@@ -25134,6 +25682,22 @@
            "standard"
           ]
          }
+        ]
+       },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
         ]
        },
        "component": {
@@ -25853,6 +26417,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Sources"
@@ -26570,6 +27150,22 @@
          }
         ]
        },
+       "sfx": {
+        "description": "Sound effects; at = voice cue id or ms from scene start",
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Sfx"
+        }
+       },
+       "music": {
+        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
+        "type": "string",
+        "enum": [
+         "on",
+         "open",
+         "off"
+        ]
+       },
        "component": {
         "type": "string",
         "const": "Cite"
@@ -26617,6 +27213,43 @@
     "te"
    ],
    "description": "Same text in English, Hindi, Telugu"
+  },
+  "Music": {
+   "type": "object",
+   "properties": {
+    "bed": {
+     "type": "string",
+     "minLength": 1,
+     "description": "built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)"
+    },
+    "under": {
+     "description": "dB while voice is audible (default -18)",
+     "type": "number",
+     "maximum": 0
+    },
+    "open": {
+     "description": "dB with no voice (default -8)",
+     "type": "number",
+     "maximum": 0
+    },
+    "duck": {
+     "description": "duck under voice (default true)",
+     "type": "boolean"
+    },
+    "fadeIn": {
+     "description": "ms",
+     "type": "number",
+     "minimum": 0
+    },
+    "fadeOut": {
+     "description": "ms",
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "bed"
+   ]
   },
   "TitleProps": {
    "type": "object",
@@ -29261,6 +29894,27 @@
    },
    "required": [
     "text"
+   ]
+  },
+  "Sfx": {
+   "type": "object",
+   "properties": {
+    "sound": {
+     "type": "string",
+     "minLength": 1,
+     "description": "built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "gain": {
+     "description": "dB; default per sound in audio/mix.ts",
+     "type": "number",
+     "maximum": 0
+    }
+   },
+   "required": [
+    "sound"
    ]
   }
  }

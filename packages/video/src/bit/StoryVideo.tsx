@@ -13,6 +13,7 @@ import { NUMBER_MAP_COMPONENTS, NUMBER_MAP_TEXT_PROP } from './data-viz/index.ts
 import { Story, localize, type ComponentName, type LangT, type SceneT, type StoryT } from './storyboard/schema.ts';
 import { estimate, type VoiceTiming } from './storyboard/voice.ts';
 import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
+import { Soundtrack } from './audio/Soundtrack.tsx';
 import { SceneTransition, type TransitionName } from './motion/index.ts';
 import { Captions, defaultStyle } from './captions/index.ts';
 
@@ -65,6 +66,7 @@ export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) 
           </Sequence>
         );
       })}
+      <Soundtrack story={story} plan={plan} />
     </BitProvider>
   );
 }
