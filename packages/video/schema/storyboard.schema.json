@@ -1,0 +1,4535 @@
+{
+ "title": "Bit Explorer storyboard",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "title": {
+   "$ref": "#/$defs/L"
+  },
+  "fps": {
+   "default": 30,
+   "type": "integer",
+   "minimum": -9007199254740991,
+   "maximum": 9007199254740991
+  },
+  "format": {
+   "default": "landscape",
+   "type": "string",
+   "enum": [
+    "landscape",
+    "vertical"
+   ]
+  },
+  "mode": {
+   "default": "light",
+   "type": "string",
+   "enum": [
+    "light",
+    "dark"
+   ]
+  },
+  "voice": {
+   "default": {},
+   "description": "Timing JSON per language, path in public/ (see voice.ts)",
+   "type": "object",
+   "properties": {
+    "en": {
+     "type": "string"
+    },
+    "hi": {
+     "type": "string"
+    },
+    "te": {
+     "type": "string"
+    }
+   }
+  },
+  "scenes": {
+   "minItems": 1,
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Title"
+       },
+       "props": {
+        "$ref": "#/$defs/TitleProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "BigNumber"
+       },
+       "props": {
+        "$ref": "#/$defs/BigNumberProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "LowerThird"
+       },
+       "props": {
+        "$ref": "#/$defs/LowerThirdProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Chip"
+       },
+       "props": {
+        "$ref": "#/$defs/ChipProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Arrow"
+       },
+       "props": {
+        "$ref": "#/$defs/ArrowProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Timeline"
+       },
+       "props": {
+        "$ref": "#/$defs/TimelineProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "BarChart"
+       },
+       "props": {
+        "$ref": "#/$defs/BarChartProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Diagram"
+       },
+       "props": {
+        "$ref": "#/$defs/DiagramProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Avatar"
+       },
+       "props": {
+        "$ref": "#/$defs/AvatarProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Lanes"
+       },
+       "props": {
+        "$ref": "#/$defs/LanesProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Rows"
+       },
+       "props": {
+        "$ref": "#/$defs/RowsProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Breath"
+       },
+       "props": {
+        "$ref": "#/$defs/BreathProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Caption"
+       },
+       "props": {
+        "$ref": "#/$defs/CaptionProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "required": [
+  "id",
+  "title",
+  "scenes"
+ ],
+ "$defs": {
+  "L": {
+   "type": "object",
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "hi": {
+     "type": "string",
+     "minLength": 1
+    },
+    "te": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "en",
+    "hi",
+    "te"
+   ],
+   "description": "Same text in English, Hindi, Telugu"
+  },
+  "TitleProps": {
+   "type": "object",
+   "properties": {
+    "kicker": {
+     "$ref": "#/$defs/Text"
+    },
+    "text": {
+     "$ref": "#/$defs/Text"
+    },
+    "accent": {
+     "$ref": "#/$defs/Text"
+    },
+    "size": {
+     "type": "string",
+     "enum": [
+      "h1",
+      "h2",
+      "h3"
+     ]
+    },
+    "align": {
+     "type": "string",
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   }
+  },
+  "Text": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "$ref": "#/$defs/L"
+    }
+   ]
+  },
+  "At": {
+   "anyOf": [
+    {
+     "type": "string",
+     "description": "voice cue id from {{cue}} in narration"
+    },
+    {
+     "type": "number",
+     "description": "delay in ms from scene start"
+    }
+   ]
+  },
+  "Box": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "w": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    }
+   },
+   "description": "1080-reference px; omit = safe area"
+  },
+  "BigNumberProps": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "from": {
+     "type": "number"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "prefix": {
+     "$ref": "#/$defs/Text"
+    },
+    "suffix": {
+     "$ref": "#/$defs/Text"
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "accent": {
+     "type": "boolean"
+    },
+    "size": {
+     "type": "string",
+     "enum": [
+      "number",
+      "numberS"
+     ]
+    },
+    "align": {
+     "type": "string",
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "value"
+   ]
+  },
+  "LowerThirdProps": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "text": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   }
+  },
+  "ChipProps": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "$ref": "#/$defs/Text"
+    },
+    "tone": {
+     "type": "string",
+     "enum": [
+      "neutral",
+      "accent",
+      "inverse"
+     ]
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "text"
+   ]
+  },
+  "ArrowProps": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "x",
+      "y"
+     ]
+    },
+    "to": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "x",
+      "y"
+     ]
+    },
+    "bend": {
+     "type": "number"
+    },
+    "tone": {
+     "type": "string",
+     "enum": [
+      "ink",
+      "accent",
+      "muted"
+     ]
+    },
+    "weight": {
+     "type": "string",
+     "enum": [
+      "hair",
+      "thin",
+      "base",
+      "bold"
+     ]
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "from",
+    "to"
+   ]
+  },
+  "TimelineProps": {
+   "type": "object",
+   "properties": {
+    "events": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "at": {
+        "type": "number"
+       },
+       "year": {
+        "type": "string"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "sub": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "at",
+       "label"
+      ]
+     }
+    },
+    "from": {
+     "type": "number"
+    },
+    "to": {
+     "type": "number"
+    },
+    "tickStep": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "events"
+   ]
+  },
+  "BarChartProps": {
+   "type": "object",
+   "properties": {
+    "bars": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "value": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "display": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ]
+     }
+    },
+    "scale": {
+     "type": "string",
+     "enum": [
+      "linear",
+      "log"
+     ]
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "note": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "bars"
+   ]
+  },
+  "DiagramProps": {
+   "type": "object",
+   "properties": {
+    "nodes": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "sub": {
+        "$ref": "#/$defs/Text"
+       },
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "w": {
+        "type": "number"
+       },
+       "h": {
+        "type": "number"
+       },
+       "shape": {
+        "type": "string",
+        "enum": [
+         "box",
+         "circle",
+         "pill"
+        ]
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "label",
+       "x",
+       "y"
+      ]
+     }
+    },
+    "edges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "bend": {
+        "type": "number"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "dashed": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "nodes"
+   ]
+  },
+  "AvatarProps": {
+   "type": "object",
+   "properties": {
+    "pose": {
+     "type": "string",
+     "enum": [
+      "idle",
+      "point",
+      "think",
+      "explain",
+      "cheer"
+     ]
+    },
+    "poses": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "pose": {
+        "type": "string",
+        "enum": [
+         "idle",
+         "point",
+         "think",
+         "explain",
+         "cheer"
+        ]
+       },
+       "at": {
+        "$ref": "#/$defs/At"
+       }
+      },
+      "required": [
+       "pose"
+      ]
+     }
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "height": {
+     "type": "number"
+    },
+    "facing": {
+     "type": "string",
+     "enum": [
+      "left",
+      "right"
+     ]
+    },
+    "src": {
+     "description": "image mode: file in public/ or https URL",
+     "type": "string"
+    },
+    "badge": {
+     "type": "boolean"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   }
+  },
+  "LanesProps": {
+   "type": "object",
+   "properties": {
+    "lanes": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "$ref": "#/$defs/Text"
+          },
+          "span": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "highlight": {
+           "type": "boolean"
+          },
+          "cue": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "label"
+         ]
+        }
+       }
+      },
+      "required": [
+       "label",
+       "items"
+      ]
+     }
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "lanes"
+   ]
+  },
+  "RowsProps": {
+   "type": "object",
+   "properties": {
+    "rows": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "value": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ]
+     }
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "rows"
+   ]
+  },
+  "BreathProps": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   }
+  },
+  "CaptionProps": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "$ref": "#/$defs/Text"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   }
+  }
+ }
+}

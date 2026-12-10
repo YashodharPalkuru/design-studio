@@ -12,6 +12,8 @@ npm test                            # contrast, safe zones, type floors, frame m
 
 `npm run sync` (run by studio, render and test) reads `dist/<brand>/react-native/tokens.*.js`, `brands/<brand>/video.json` and the brand's self-hosted fonts. Build tokens first (`npm run build` at the root). New brands work with no code change; add `brands/<brand>/video.json` only to tune them.
 
+Channel kits built on this: [Bit Explorer](bit-explorer.md) (storyboard JSON in en/hi/te, voice-synced).
+
 ## Licence: Remotion
 
 | Who | Licence | Cost (remotion.dev/license, checked 10 Dec 2026) |

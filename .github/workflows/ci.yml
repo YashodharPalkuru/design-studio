@@ -36,6 +36,7 @@ jobs:
             packages/react/package-lock.json
             tools/figma/package-lock.json
             sites/portfolio/package-lock.json
+            packages/video/package-lock.json
       - name: Install
         run: |
           npm ci
@@ -43,13 +44,16 @@ jobs:
           npm ci --prefix tools/figma
           npm install --prefix packages/react-native --no-audit --no-fund
           npm ci --prefix sites/portfolio
+          npm ci --prefix packages/video
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
-      - name: Video kit (tokens, contrast, safe zones, motion, captions; no render)
+      - name: Video kit + Bit Explorer kit (tokens, contrast, schema, voice timing, typecheck; no render)
         run: |
           node packages/video/scripts/sync-brands.mjs
-          node --test packages/video/test/kit.test.mjs
+          node --test packages/video/test/kit.test.mjs packages/video/test/bit.test.ts
+          npm --prefix packages/video run typecheck
+          npm --prefix packages/video run bit:schema -- --check
       - name: Figma export (build + validate)
         run: |
           npm run figma

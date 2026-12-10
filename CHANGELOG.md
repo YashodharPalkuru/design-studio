@@ -8,6 +8,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Brand `lapisleaf`: light-first, lapis-blue accent `#3A6FB0`, Newsreader / Public Sans / IBM Plex Mono (OFL, self-hosted). See `docs/brands/lapisleaf.md`.
 - Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Field errors, error hint, error Alert, ErrorSummary links and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
 - `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.
+- Video: Bit Explorer channel kit in `packages/video/src/bit/` (tokens.ts, 14 components incl. 5-pose avatar and arrowed timeline, zod storyboard in en/hi/te with JSON Schema, voice-timing adapters, `calculateMetadata` voice sync, local fonts incl. Noto Sans Telugu). See `docs/bit-explorer.md`.
 
 ## 0.6.0 (2026-12-10)
 
