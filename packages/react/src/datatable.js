@@ -88,8 +88,9 @@ export function DataTable(props) {
   React.useEffect(() => { if (!keyboardNavigation || !grid.current) return; grid.current.querySelectorAll('[data-cell] ' + FOCUSABLE.split(', ').join(', [data-cell] ')).forEach((el) => { const cell = el.closest('[data-cell]'); el.tabIndex = cell && cell.getAttribute('tabindex') === '0' ? 0 : -1; if (cell && cell.getAttribute('tabindex') === '0') cell.tabIndex = -1; }); });
 
   const selectCol = (r, k, labelText) => h(r === 0 ? 'th' : 'td', { key: '__sel', scope: r === 0 ? 'col' : undefined, className: 'md-dt-sel', ...cellProps(r, 0) },
-    h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': labelText, checked: r === 0 ? onCount > 0 && onCount === allKeys.length : selSet.has(k),
-      ref: r === 0 ? (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; } : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) }));
+    // The label makes a 44px touch target around the 20px box.
+    h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': labelText, checked: r === 0 ? onCount > 0 && onCount === allKeys.length : selSet.has(k),
+      ref: r === 0 ? (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; } : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) })));
   const ariaSort = (c) => (sort && sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined);
   const head = h('thead', null, h('tr', null,
     selectable ? selectCol(0, null, 'Select all rows') : null,
@@ -112,7 +113,7 @@ export function DataTable(props) {
     : error || !res.rows.length ? h('table', { className: 'md-table md-dt-table' }, h('tbody', null, body))
     : h('ul', { className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row, ri); const [first, ...rest] = cols;
       return h('li', { key: k, className: cx('md-dt-card', selSet.has(k) && 'is-sel') },
-        h('div', { className: 'md-dt-card-head' }, selectable ? h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': `Select ${props.rowLabel ? props.rowLabel(row) : 'row ' + (ri + 1)}`, checked: selSet.has(k), onChange: () => toggleRow(k) }) : null,
+        h('div', { className: 'md-dt-card-head' }, selectable ? h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': `Select ${props.rowLabel ? props.rowLabel(row) : 'row ' + (ri + 1)}`, checked: selSet.has(k), onChange: () => toggleRow(k) })) : null,
           h('span', { className: 'md-dt-card-title' }, first.render ? first.render(row) : valueOf(first, row))),
         h('dl', { className: 'md-dt-card-fields' }, rest.map((c) => h('div', { key: c.key, className: 'md-dt-card-field' }, h('dt', null, c.label), h('dd', { className: c.numeric ? 'is-num' : undefined }, c.render ? c.render(row) : valueOf(c, row))))));
     }));

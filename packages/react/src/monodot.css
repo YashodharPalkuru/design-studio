@@ -633,7 +633,8 @@ td.is-sel:not(.is-range) .md-cal-day.is-today::after, td.is-edge .md-cal-day.is-
 .md-dt-table tr:last-child th.md-dt-rowhead { border-bottom: 0; }
 .md-dt-table [data-cell]:focus, .md-dt-table [data-cell]:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: calc(var(--component-focus-ring-width) * -1); }
 .md-dt-sel { width: calc(var(--component-checkbox-size) + var(--space-5)); }
-.md-dt-sel .md-check-box { margin: 0; display: block; }
+.md-dt-sel .md-check-box, .md-dt-hit .md-check-box { margin: 0; display: block; }
+.md-dt-hit { display: inline-grid; place-items: center; width: var(--component-hit-min); height: var(--component-hit-min); margin: calc((var(--component-hit-min) - var(--component-checkbox-size)) / -2); cursor: pointer; }
 .md-dt-sort { all: unset; display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; min-height: var(--space-5); }
 .md-dt-sort:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); }
 th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
