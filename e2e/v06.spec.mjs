@@ -2,6 +2,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, mount } from './helpers.mjs';
 
+// Desktop layout by default, also in the mobile projects (they keep touch and the phone user agent).
+// Phone layouts are tested explicitly below with setViewportSize(390).
+test.use({ viewport: { width: 960, height: 640 } });
+
 const mod = (browserName) => (process.platform === 'darwin' ? 'Meta' : 'Control');
 const TABLE = `
   const rows = Array.from({ length: 23 }, (_, i) => ({ id: i + 1, name: 'Invoice ' + (i + 1), city: ['Pune', 'Delhi', 'Chennai'][i % 3], amt: (i * 7919) % 50000 }));
