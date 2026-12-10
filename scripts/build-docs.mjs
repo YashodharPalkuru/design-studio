@@ -33,7 +33,7 @@ const GUIDES = [
   ['Start here', [['getting-started', 'Getting started', 'docs/getting-started.md'], ['migration', 'Migration notes', 'docs/migration.md'], ['changelog', 'Changelog', 'CHANGELOG.md']]],
   ['Guides', [['accessibility', 'Accessibility', 'docs/accessibility.md'], ['states', 'States and edge cases', 'docs/states.md'], ['components', 'Component specs', 'docs/components.md'], ['platforms', 'Platform rules', 'docs/platforms.md'], ['typography-indian-scripts', 'Indian scripts', 'docs/typography-indian-scripts.md'], ['india-formatting', 'Indian formatting', 'docs/india-formatting.md'], ['charts', 'Chart colours', 'docs/charts.md'], ['native-libraries', 'Native libraries', 'docs/native-libraries.md'], ['advanced-components', 'Advanced components', 'docs/advanced-components.md'], ['motion', 'Motion', 'docs/motion.md'], ['content-writing', 'Writing (EN/HI)', 'docs/content-writing.md']]],
   ['Design (Figma)', [['figma', 'Figma tokens', 'docs/figma/README.md'], ['figma-component-spec', 'Component rebuild sheet', 'docs/figma/component-spec.md'], ['figma-library', 'Figma library', 'docs/figma/library.md'], ['figma-library-components', 'Figma library checklist', 'docs/figma/library-components.md']]],
-  ['Maintainers', [['releasing', 'Releasing', 'docs/releasing.md'], ['hosting', 'Hosting the docs', 'docs/hosting.md']]],
+  ['Maintainers', [['first-release', 'First release', 'docs/first-release.md'], ['releasing', 'Releasing', 'docs/releasing.md'], ['hosting', 'Hosting the docs', 'docs/hosting.md']]],
 ].map(([g, list]) => [g, list.filter(([, , f]) => existsSync(f))]);
 const pageFor = {}; // source path → page url
 for (const [, list] of GUIDES) for (const [s, , f] of list) pageFor[f] = s === 'changelog' ? 'changelog.html' : `g-${s}.html`;
@@ -116,7 +116,8 @@ const DEFAULTS = {};
 for (const f of Object.keys(ENTRIES).map((e) => `packages/react/src/${e}.js`)) {
   const src = readFileSync(f, 'utf8');
   for (const m of src.matchAll(/^export function ([A-Z]\w*)\(\{([^}]*)\}/gm)) {
-    DEFAULTS[m[1]] = Object.fromEntries([...m[2].matchAll(/(\w+) = ([^,]+)/g)].map((x) => [x[1], x[2].trim()]));
+    // Literals only: an internal name (format = defaultFormat) means nothing to a reader.
+    DEFAULTS[m[1]] = Object.fromEntries([...m[2].matchAll(/(\w+) = ([^,]+)/g)].map((x) => [x[1], x[2].trim()]).filter(([, v]) => /^('[^']*'|-?\d+(\.\d+)?|true|false|null|\[\]|\{\})$/.test(v)));
   }
   // Components written as (p) or (props): defaults are `p.x || 'v'`, `p.x ?? v` or `const { x = v } = props`.
   const fns = [...src.matchAll(/^export function ([A-Z]\w*)\((p|props)\)/gm)];

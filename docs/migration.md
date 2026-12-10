@@ -22,6 +22,7 @@ What to change in an app when you upgrade. Only versions that need action are li
 | Slider and progress track colour `line-strong` | Screenshot tests | Update baselines |
 | Toast region is a labelled `section`; up to 3 toasts, rest queue | Tests that query `role="status"` on the toast list | Query by text or the region name "Notifications (F8)" |
 | Under reduced motion, overlays do not move at all | Tests that wait for a 1ms transition | Wait for visibility instead |
+| Default copy: Combobox empty text "No results" (was "No matches"), DataTable error and loading text | Tests or screenshots that match the old words | Update them, or pass `emptyText` |
 | New entry points `/forms`, `/dates`, `/command`, `/tree`, `/data-table`, `/motion` | Nobody | Optional |
 
 ## 0.4 → 0.5

@@ -9,6 +9,8 @@ Private packages on **GitHub Packages** (npm registry). Nothing is published unt
 
 Why the name changes: GitHub Packages only accepts a scope equal to the repo owner. The source keeps `@studio/…`, so apps install with an npm alias and their imports stay `@studio/monodot-react` (see [Consume the package](#consume-the-package)).
 
+First release step by step: [First release](first-release.md).
+
 ## Flow
 
 ```
@@ -79,7 +81,9 @@ Optional hardening: Settings → Environments → `release` → add yourself as 
 
 Run locally: `npm run build && npm run release:check` (output in `.release/`, git-ignored).
 
-Known: `@studio/monodot-react-native` fails the "no tests" check today because its `package.json` has no `files` list. The PR dry run checks the React package only until that is fixed.
+Every PR that touches a package dry-runs both packages. The React Native tarball is import-tested with `react-native` and `react-native-svg` resolved to the test stubs (it proves the files and ESM imports, not that it runs on a device).
+
+Before a release, also run the [install check](../tools/release/install-check/README.md): the tarballs installed through the npm alias from a local registry into fresh React 18, React 19 and Expo apps.
 
 ## Provenance
 
@@ -107,6 +111,8 @@ In another project (local machine):
 
 ```sh
 npm install @studio/monodot-react@npm:@yashodharpalkuru/monodot-react@^0.7.0
+# React Native / Expo
+npm install @studio/monodot-react-native@npm:@yashodharpalkuru/monodot-react-native@^0.4.0
 ```
 
 ```json
@@ -126,14 +132,15 @@ In the other project's GitHub Actions: give that repo read access to the package
 
 Vercel/Netlify/other CI: add `GITHUB_PACKAGES_TOKEN` as a build secret.
 
-## Not tested
+## Tested vs not
 
 | Item | Status |
 |---|---|
+| Release workflow on GitHub, dry run (publish off) | **Passed** on the release branch, both packages (run 48667753977); publish job skipped as designed |
+| `release:version` on the real repo (0.7.0 + RN 0.4.0, Unreleased notes folded in) | Passed on a scratch copy; then `release:check` passed for both 0.7.0 tarballs |
+| Install through the npm alias from a registry | Passed against a local Verdaccio registry: React 19, React 18 (Vite), Expo web export. See the install check |
 | Real publish to GitHub Packages | **Not run** (by design: only you trigger it) |
-| npm alias install from GitHub Packages | Not run (no published package yet). Aliases resolve the target name's scope registry; confidence high |
-| Release workflow on GitHub | YAML linted with actionlint; first real run happens on this PR (dry run) |
-| `release:version` | Tested on a copy of the repo: minor + patch changesets, lockfile, CHANGELOG, `major` on 0.x refused |
-| Dry run (pack, checks, smoke import) | Tested locally: React package passes; RN fails the "no tests" check as expected |
+| Install from GitHub Packages with a token | Not run (no published package yet). Same `.npmrc` shape as the local registry test; confidence high |
+| React Native on a device or simulator | Not run |
 
 Sources: [GitHub: npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) · [npm: provenance](https://docs.npmjs.com/generating-provenance-statements) · [GitHub: artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) · [Changesets](https://github.com/changesets/changesets) · [Semantic Versioning 2.0.0](https://semver.org/)

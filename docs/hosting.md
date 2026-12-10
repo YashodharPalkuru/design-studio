@@ -22,18 +22,14 @@ Prices checked 2026-12-10 on the official pages. ₹ at 1 USD = ₹92.66 (10 Dec
 **Recommendation: A (Cloudflare Pages + Access).** ₹0, and each viewer signs in as themselves, so removing someone is one click.
 
 Main disadvantages of A:
-- The Pages "access policy" toggle protects **preview** deployments only. Production (`<project>.pages.dev` or a custom domain) needs a separate **self-hosted Access application** for that hostname. Confidence: medium (from Cloudflare's docs; not tried here).
+- The Pages "access policy" toggle protects **preview** deployments only. Protecting `<project>.pages.dev` takes one more edit in Zero Trust (remove the `*` subdomain, then re-enable the toggle), as Cloudflare documents under Pages known issues. Steps: [First release, part B](first-release.md#b-private-docs-site). Not tried here.
 - A new account and a new dashboard to learn.
 
 Not an option: **GitHub Pages**. Private Pages sites need GitHub Enterprise Cloud; on your plan the site would be public.
 
 ## A. Cloudflare Pages + Access (steps)
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → **Upload assets** → upload `docs-site/` (or `npx wrangler pages deploy docs-site --project-name monodot-docs`).
-2. Zero Trust → Access → Applications → Add → **Self-hosted** → domain `monodot-docs.pages.dev` (and your custom domain if any).
-3. Policy: Allow → Emails → your address (and teammates). Login method: One-time PIN (or GitHub).
-4. Pages project → Settings → General → enable the access policy too (covers preview URLs).
-5. Check in a private window: you should see the Cloudflare login, not the docs.
+See [First release, part B](first-release.md#b-private-docs-site) (B1–B8).
 
 ## B. AWS S3 + CloudFront (steps)
 
@@ -58,4 +54,4 @@ For per-person login instead of a shared password, put Amazon Cognito in front (
 | Any path | All links are relative, so a sub-folder (`/docs/`) works too |
 | `noindex` | Every page has `<meta name="robots" content="noindex">` as a second line of defence |
 
-Sources: [Cloudflare Zero Trust plans](https://www.cloudflare.com/plans/sase-zero-trust/) · [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Pages preview access](https://developers.cloudflare.com/pages/configuration/preview-deployments/) · [CloudFront flat-rate plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html) · [Netlify pricing](https://www.netlify.com/pricing/) · [GitHub Pages visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) · [USD/INR 10 Dec 2026](https://poundf.co.uk/usd-inr)
+Sources: [Cloudflare Pages known issues (Access on pages.dev)](https://developers.cloudflare.com/pages/platform/known-issues/) · [Cloudflare Zero Trust plans](https://www.cloudflare.com/plans/sase-zero-trust/) · [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Pages preview access](https://developers.cloudflare.com/pages/configuration/preview-deployments/) · [CloudFront flat-rate plans](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/flat-rate-pricing-plan.html) · [Netlify pricing](https://www.netlify.com/pricing/) · [GitHub Pages visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) · [USD/INR 10 Dec 2026](https://poundf.co.uk/usd-inr)
