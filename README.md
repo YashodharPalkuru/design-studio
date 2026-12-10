@@ -12,6 +12,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `e2e/` | Playwright browser tests: interactions, axe accessibility scan, visual baselines |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
+| `templates/`, `tools/create-app/` | Starter apps wired to Monodot (Vite, Next.js, Expo) and the CLI that creates them: `npm run create-app -- web my-app`. See `templates/README.md` |
 
 Design systems: **Monodot** (minimal monochrome, one red signal, dot-matrix display).
 
