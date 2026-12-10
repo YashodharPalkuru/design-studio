@@ -8,19 +8,25 @@ const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U
 const TELUGU = 'U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC';
 const DEVANAGARI = 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09';
 
-export type FontFile = { family: string; weight: number; pkg: string; file: string; unicodeRange: string };
+export type FontFile = { family: string; weight: number | string; pkg: string; file: string; unicodeRange: string; from?: string };
 
 const faces: Array<[family: string, pkg: string, slug: string, weights: number[], subsets: Array<[string, string]>]> = [
   ['Inter', 'inter', 'inter', [400, 500, 600, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Space Mono', 'space-mono', 'space-mono', [400, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Doto', 'doto', 'doto', [700, 900], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
-  ['Space Grotesk', 'space-grotesk', 'space-grotesk', [500, 600, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
+  ['Space Grotesk', 'space-grotesk', 'space-grotesk', [500, 600, 700], [['latin', LATIN]]], // latin-ext (₹): PATCHED below
   ['Noto Sans Telugu', 'noto-sans-telugu', 'noto-sans-telugu', [400, 500, 600, 700], [['telugu', TELUGU]]],
   ['Noto Sans Devanagari', 'noto-sans-devanagari', 'noto-sans-devanagari', [400, 500, 600, 700], [['devanagari', DEVANAGARI]]],
 ];
 
-export const fontFiles: FontFile[] = faces.flatMap(([family, pkg, slug, weights, subsets]) =>
-  weights.flatMap((weight) => subsets.map(([sub, unicodeRange]) => ({ family, weight, pkg, file: `${slug}-${sub}-${weight}-normal.woff2`, unicodeRange }))));
+// ₹ fix from Monodot (PR 17): Fontsource's Space Grotesk ₹ touches the next digit. Monodot's self-hosted latin-ext file is
+// patched (₹ advance +70 units, tools/fonts/patch-rupee.py), so big ₹ numbers use it. Variable font: one file, weights 300-700.
+const PATCHED: FontFile[] = [
+  { family: 'Space Grotesk', weight: '300 700', pkg: 'monodot', file: 'space-grotesk-latin-ext-wght-normal.woff2', unicodeRange: LATIN_EXT, from: '../react/fonts/space-grotesk-latin-ext-wght-normal.woff2' },
+];
+
+export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weights, subsets]) =>
+  weights.flatMap((weight) => subsets.map(([sub, unicodeRange]) => ({ family, weight, pkg, file: `${slug}-${sub}-${weight}-normal.woff2`, unicodeRange })))), ...PATCHED];
 
 let loading: Promise<unknown> | null = null;
 /** Register every face once per bundle. Safe to call from many components. */

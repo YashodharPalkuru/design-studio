@@ -6,6 +6,7 @@ import { TRANSITIONS } from '../motion/transitions.ts';
 import { CAPTION_STYLES } from '../captions/style.ts';
 import { ICON_NAMES } from '../icons/library.ts';
 import { WAVES } from '../diagrams/math.ts';
+import { numberMapProps } from '../data-viz/schema.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -77,6 +78,7 @@ const PropsRaw = {
   Compare: z.object({ a: z.object({ title: Text, icon: IconName.optional() }), b: z.object({ title: Text, icon: IconName.optional() }), rows: z.array(z.object({ label: Text, a: Text, b: Text, win: z.enum(['a', 'b']).optional(), cue: z.string().optional() })).min(1).max(5), vsLabel: Text.optional(), at: At }),
   Recap: z.object({ title: Text.optional(), points: z.array(z.union([Text, z.object({ text: Text, icon: IconName.optional(), cue: z.string().optional() })])).min(1).max(5), at: At }),
   Outro: z.object({ text: Text.optional(), accent: Text.optional(), next: Text.optional(), handle: z.string().optional(), subscribeLabel: Text.optional(), nextLabel: Text.optional(), guides: z.boolean().optional().describe('dashed end-screen slots (preview only)'), at: At }),
+  ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;

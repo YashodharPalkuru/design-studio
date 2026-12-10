@@ -57,7 +57,7 @@ const shared = [400, 600].map((w) => { const f = `noto-sans-devanagari-devanagar
   const out = join(fontOut, 'bit'); mkdirSync(out, { recursive: true });
   let missing = 0;
   for (const f of fontFiles) {
-    const src = join(pkg, 'node_modules/@fontsource', f.pkg, 'files', f.file);
+    const src = f.from ? join(pkg, f.from) : join(pkg, 'node_modules/@fontsource', f.pkg, 'files', f.file);
     if (existsSync(src)) copyFileSync(src, join(out, f.file)); else missing++;
   }
   if (missing) console.warn(`video: ${missing} Bit Explorer font files missing (run npm ci in packages/video)`);
