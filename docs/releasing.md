@@ -106,11 +106,11 @@ In another project (local machine):
 3. Install with an alias so imports keep the source name:
 
 ```sh
-npm install @studio/monodot-react@npm:@yashodharpalkuru/monodot-react@^0.5.0
+npm install @studio/monodot-react@npm:@yashodharpalkuru/monodot-react@^0.7.0
 ```
 
 ```json
-"dependencies": { "@studio/monodot-react": "npm:@yashodharpalkuru/monodot-react@^0.5.0" }
+"dependencies": { "@studio/monodot-react": "npm:@yashodharpalkuru/monodot-react@^0.7.0" }
 ```
 
 4. Set up as in [Getting started](getting-started.md).

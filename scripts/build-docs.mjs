@@ -58,7 +58,7 @@ function md(src, from = 'docs/x.md') {
   const lines = src.split('\n'); const out = []; const heads = []; let i = 0;
   while (i < lines.length) {
     const l = lines[i];
-    if (/^```/.test(l)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
+    if (/^```/.test(l)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre tabindex="0"><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
     const hm = l.match(/^(#{1,4}) (.*)/);
     if (hm) { const id = slug(hm[2]); heads.push(hm[2].replace(/[`*]/g, '')); out.push(`<h${hm[1].length} id="${id}">${inline(hm[2])}</h${hm[1].length}>`); i++; continue; }
     if (/^\|/.test(l) && /^\|[\s:|-]+\|?$/.test(lines[i + 1] || '')) {
@@ -106,14 +106,28 @@ function page(file, cur, title, kind, body, opts = {}) {
 }
 
 /* ---------- Component data ---------- */
-const PROPS = readComponentProps();
+// Every entry point with components: file → import path after '@studio/monodot-react'.
+const ENTRIES = { monodot: '', charts: 'charts', forms: 'forms', dates: 'dates', command: 'command', tree: 'tree', datatable: 'data-table', motion: 'motion' };
+const PROPS = readComponentProps(Object.keys(ENTRIES).map((f) => `packages/react/src/${f}.d.ts`));
+const FILE_OF = {}; // component → source file name (monodot, charts, forms, …)
+for (const f of Object.keys(ENTRIES)) for (const n of Object.keys(readComponentProps([`packages/react/src/${f}.d.ts`]))) FILE_OF[n] ??= f;
 const ICONS = readIconNames();
 const DEFAULTS = {};
-for (const f of ['packages/react/src/monodot.js', 'packages/react/src/charts.js']) {
+for (const f of Object.keys(ENTRIES).map((e) => `packages/react/src/${e}.js`)) {
   const src = readFileSync(f, 'utf8');
   for (const m of src.matchAll(/^export function ([A-Z]\w*)\(\{([^}]*)\}/gm)) {
     DEFAULTS[m[1]] = Object.fromEntries([...m[2].matchAll(/(\w+) = ([^,]+)/g)].map((x) => [x[1], x[2].trim()]));
   }
+  // Components written as (p) or (props): defaults are `p.x || 'v'`, `p.x ?? v` or `const { x = v } = props`.
+  const fns = [...src.matchAll(/^export function ([A-Z]\w*)\((p|props)\)/gm)];
+  fns.forEach((m, i) => {
+    const body = src.slice(m.index, fns[i + 1]?.index ?? src.indexOf('\nexport ', m.index + 10) >>> 0);
+    const d = {};
+    for (const x of body.matchAll(new RegExp(`\\b${m[2]}\\.(\\w+) (?:\\|\\||\\?\\?) ('[^']*'|-?\\d+(?:\\.\\d+)?|true|false)`, 'g'))) d[x[1]] ??= x[2];
+    for (const x of body.matchAll(/\{ (\w+): ('[^']*'|-?\d+|true|false), \.\.\.(?:omit\()?p\b/g)) d[x[1]] ??= x[2];
+    for (const x of body.matchAll(new RegExp(`const \\{([^}]*)\\} = ${m[2]}\\b`, 'g'))) for (const y of x[1].matchAll(/(\w+) = ('[^']*'|-?\d+(?:\.\d+)?|true|false)/g)) d[y[1]] ??= y[2];
+    if (Object.keys(d).length) DEFAULTS[m[1]] = { ...d, ...DEFAULTS[m[1]] };
+  });
 }
 const table = (md, re) => { // rows of the first markdown table after a heading matching `re`
   const lines = md.split('\n'); const at = lines.findIndex((l) => re.test(l)); if (at < 0) return null;
@@ -125,8 +139,21 @@ const STATES = table(readFileSync('docs/states.md', 'utf8'), /^## States per com
 const INVENTORY = table(readFileSync('docs/components.md', 'utf8'), /^## Inventory/);
 const rowFor = (t, c) => t && t.body.find((r) => r[0].split(/,\s*/).map((x) => x.replace(/`/g, '')).includes(c));
 const CHART_NAMES = new Set(['LineChart', 'AreaChart', 'BarChart', 'DonutChart', 'Sparkline']);
+const PAGE_NAMES = {
+  Toast: ['ToastProvider'], Grid: ['Grid', 'Col', 'Container', 'Stack'],
+  Calendar: ['Calendar', 'DatePicker'], CommandPalette: ['CommandPalette', 'CommandButton'],
+  Form: ['AmountInput', 'PhoneInput', 'Field', 'Form', 'ErrorSummary'],
+  Loading: ['LoadingRegion', 'SkeletonText', 'SkeletonCard', 'PageTransition'],
+};
 // Keyboard behaviour implemented in packages/react/src/monodot.js (checked against its key handlers).
 const KEYS = {
+  // 0.6.0 (read from the source: dates.js, command.js, tree.js, datatable.js, toast in monodot.js)
+  Calendar: [['← →', 'Previous / next day'], ['↑ ↓', 'Same day previous / next week'], ['Home / End', 'First / last day of the week'], ['PageUp / PageDown', 'Previous / next month'], ['Shift + PageUp / PageDown', 'Previous / next year'], ['Enter / Space', 'Choose the day (range: first press starts, second ends)'], ['Alt + ↓ (in the date field)', 'Open the calendar (DatePicker)'], ['Esc', 'Close the calendar, focus returns to the button']],
+  DateRangePicker: [['Tab', 'Start field → end field → calendar button; inside the calendar, Tab stays in the dialog'], ['Arrows, Home / End, PageUp / PageDown', 'Move by day, week, month (as Calendar)'], ['Enter / Space', 'First press sets the start, second the end'], ['Esc', 'Close, focus returns to the button']],
+  CommandPalette: [['⌘K / Ctrl+K', 'Open (the hotkey prop changes it; false turns it off)'], ['↓ ↑', 'Next / previous command'], ['Enter', 'Run the active command'], ['Esc', 'Close']],
+  TreeView: [['↓ ↑', 'Next / previous visible item'], ['→', 'Open a closed folder, or move to its first child'], ['←', 'Close an open folder, or move to the parent'], ['Home / End', 'First / last visible item'], ['Enter', 'Select and run onAction'], ['Space', 'Toggle selection (multiple mode)'], ['*', 'Open every sibling folder'], ['Letters', 'Type-ahead to the next matching item']],
+  DataTable: [['Tab', 'Enters the grid once (one tab stop), Tab again leaves'], ['Arrows', 'Move between cells'], ['Home / End', 'First / last cell in the row'], ['Ctrl + Home / End', 'First / last cell in the grid'], ['PageUp / PageDown', 'Up / down several rows'], ['Space', 'Toggle the row checkbox'], ['Enter (on a header)', 'Sort by that column']],
+  Toast: [['F8', 'Move focus to the newest notification'], ['Esc', 'Dismiss it, focus returns'], ['Tab', 'Reach its action and close button']],
   Tabs: [['← →', 'Previous / next tab (wraps), selects it'], ['Home / End', 'First / last tab']],
   Menu: [['↓ ↑', 'Next / previous item (wraps)'], ['Esc, Tab', 'Close the menu']],
   Accordion: [['↓ ↑', 'Next / previous header'], ['Home / End', 'First / last header'], ['Enter / Space', 'Expand or collapse']],
@@ -145,7 +172,8 @@ for (const c of comps) {
   writeFileSync(`${OUT}/previews/${c}.html`, prev);
 
   const readme = md(readFileSync(`showcase/monodot/components/${c}/README.md`, 'utf8'), `showcase/monodot/components/${c}/README.md`);
-  const names = c === 'Charts' ? [...CHART_NAMES] : c === 'Toast' ? ['ToastProvider'] : c === 'Grid' ? ['Grid', 'Col', 'Container', 'Stack'] : [c];
+  // Components documented on this page; the first one with a playground fixture gets the playground.
+  const names = c === 'Charts' ? [...CHART_NAMES] : PAGE_NAMES[c] || [c];
   const toc = [['overview', 'Overview']];
   let body = `<p class="eyebrow">${esc(groupOf(c))}</p>${readme.html.replace(/^<h1[^>]*>/, '<h1 id="overview">')}`;
   const inv = rowFor(INVENTORY, c);
@@ -160,13 +188,13 @@ for (const c of comps) {
     const pick = names.length > 1 ? `<p class="pg-pick">Showing <code>${pgName}</code>. ${names.filter((n) => n !== pgName).map((n) => `<code>${n}</code>`).join(', ')}: see props below.</p>` : '';
     body += `<h2 id="playground">Playground</h2>${pick}<div class="pg" id="pg">
 <div class="pg-bar"><div role="group" aria-label="Canvas theme"><button type="button" data-pg-theme="dark" aria-pressed="true">Dark</button><button type="button" data-pg-theme="light" aria-pressed="false">Light</button><button type="button" data-pg-theme="both" aria-pressed="false">Both</button></div><button type="button" class="pg-reset">Reset</button></div>
-<div class="pg-canvas" aria-label="Live example"></div>
+<div class="pg-canvas" role="group" aria-label="Live example"></div>
 <form class="pg-controls" aria-label="Props" onsubmit="return false"></form>
-<div class="pg-code"><button type="button" class="pg-copy">Copy</button><pre><code></code></pre></div>
+<div class="pg-code"><button type="button" class="pg-copy">Copy</button><pre tabindex="0" aria-label="Code"><code></code></pre></div>
 <details class="pg-sem" open><summary>Semantics (what a screen reader gets)</summary><div class="tw"><table><thead><tr><th>Role</th><th>Name</th><th>State</th></tr></thead><tbody></tbody></table></div>
 <p><button type="button" class="pg-axe">Run axe-core check (WCAG 2.2 AA)</button></p><div class="pg-axe-out" role="status"></div></details></div>`;
     scripts = `<script src="assets/react.js"></script><script src="assets/react-dom.js"></script><script src="assets/bundle.js"></script><script src="assets/fixtures.js"></script>
-<script>window.__PG=${JSON.stringify({ name: pgName, entry: CHART_NAMES.has(pgName) ? 'charts' : '', base: '', controls }).replace(/</g, '\\u003c')}</script><script src="assets/playground.js"></script>`;
+<script>window.__PG=${JSON.stringify({ name: pgName, entry: ENTRIES[FILE_OF[pgName]] || '', base: '', controls }).replace(/</g, '\\u003c')}</script><script src="assets/playground.js"></script>`;
   }
   toc.push(['examples', 'Examples']);
   body += `<h2 id="examples">Examples</h2><p class="muted">Dark and light side by side, as in the design-system page.</p><iframe title="${c} examples" src="previews/${c}.html" style="height:${hgt}px" loading="lazy"></iframe>`;
@@ -175,8 +203,8 @@ for (const c of comps) {
   const propNames = names.filter((n) => PROPS[n]);
   if (propNames.length) {
     toc.push(['props', 'Props']);
-    body += `<h2 id="props">Props</h2>` + propNames.map((n) => `${propNames.length > 1 ? `<h3 id="props-${slug(n)}"><code>${n}</code></h3>` : ''}<div class="tw" tabindex="0"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead><tbody>${PROPS[n].map((p) => `<tr><td><code>${p.name}</code>${p.optional ? '' : ' <span class="req">required</span>'}</td><td><code>${esc(p.type)}</code></td><td>${DEFAULTS[n]?.[p.name] ? `<code>${esc(DEFAULTS[n][p.name])}</code>` : ''}</td><td>${p.deprecated ? '<strong>Deprecated.</strong> ' : ''}${esc((p.doc || '').replace('@deprecated', ''))}${p.inherited ? 'Native attribute (all others pass through)' : ''}</td></tr>`).join('')}</tbody></table></div>`).join('')
-      + `<p class="muted">Generated from <code>packages/react/src/${CHART_NAMES.has(propNames[0]) ? 'charts' : 'monodot'}.d.ts</code>. Defaults read from the source.</p>`;
+    body += `<h2 id="props">Props</h2>` + propNames.map((n) => `${propNames.length > 1 || n !== c ? `<h3 id="props-${slug(n)}"><code>${n}</code></h3>` : ''}<div class="tw" tabindex="0"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead><tbody>${PROPS[n].map((p) => `<tr><td><code>${p.name}</code>${p.optional ? '' : ' <span class="req">required</span>'}</td><td><code>${esc(p.type)}</code></td><td>${DEFAULTS[n]?.[p.name] ? `<code>${esc(DEFAULTS[n][p.name])}</code>` : ''}</td><td>${p.deprecated ? '<strong>Deprecated.</strong> ' : ''}${esc((p.doc || '').replace('@deprecated', ''))}${p.inherited ? 'Native attribute (all others pass through)' : ''}</td></tr>`).join('')}</tbody></table></div>`).join('')
+      + `<p class="muted">Import from <code>@studio/monodot-react${ENTRIES[FILE_OF[propNames[0]]] ? '/' + ENTRIES[FILE_OF[propNames[0]]] : ''}</code>. Generated from <code>packages/react/src/${FILE_OF[propNames[0]]}.d.ts</code>. Defaults read from the source.</p>`;
   }
 
   // States + accessibility

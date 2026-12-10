@@ -19,6 +19,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Toast `variant: 'error'`, same as `'alert'` (the word Alert uses).
 - Tests: `e2e/audit.spec.mjs` (₹ spacing in all three browsers), "controls grow with their text" at a 200% default font size, contrast gate for slider/progress tracks (Monodot).
 
+### Docs site
+- Props tables and playgrounds for the 0.6.0 entry points (DataTable, Calendar + DatePicker, DateRangePicker, CommandPalette, TreeView, Form fields, Loading); keyboard tables for them and Toast; defaults for components written as `(p)` (e.g. Button `variant`, Slider `min`/`max`, Textarea `rows`); Checkbox lists checkbox attributes.
+- `npm run docs:check`: links and anchors, coverage of every exported component, Space Grotesk files, console errors and axe (WCAG 2.2 AA) on every page in both themes, search, every playground.
+- Code blocks are keyboard-scrollable (`tabindex=0`); the playground canvas is a labelled group.
+- Getting started: install `^0.7.0`, all entry points, `useTheme` returns `preference` and `theme`. Migration: 0.5 → 0.7.
+
+### Release
+- React Native package ships only `src`, `tokens`, `README.md`; the release dry run checks both packages on PRs and import-tests the RN tarball (against the test stubs).
+- `release:version` moves the hand-written notes under "Unreleased" into the release entry.
+
 ### Changed (Monodot)
 - **Web type tokens are rem** (`--type-*-font-size`, `-line-height`, `-letter-spacing`; 16px = 1rem). A user's browser or OS default font size now scales Monodot text. Spacing, radii and control sizes stay px. Native outputs unchanged (sp/pt already scale).
 - Buttons, inputs, badges, chips, menu/sidebar items, pager and command button use `min-height`, so they grow with larger text instead of letting it spill.
@@ -31,12 +41,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Showcase: Cover title, slider value and empty-state glyph use the display weight (600) instead of Doto's 700; DataTable preview stacks dark above light.
 
 ### Fixed (Monodot)
+- DataTable on phones (card layout): the search box's `aria-controls` pointed at a table that is not rendered; the card list now has that id (axe `aria-valid-attr-value`).
+- React Native types: `MonodotProvider` `fonts` accepts `display` (it only listed the deprecated `dot`).
 - **₹ touched the next digit** in the display face (Space Grotesk's own ₹ has a thin right side bearing). The self-hosted Space Grotesk Latin Ext file has ₹ 0.07em wider (`tools/fonts/patch-rupee.py`, OFL Modified Version; outline unchanged).
 - NavBar no longer overflows at 320px (items shrink from 56px to the 44px minimum).
 - Calendar weekday headers had no accessible text (only an `abbr`); they now include the full day name.
 - Pressed (`:active`) state was missing on Calendar days, command items and button, combobox options, DataTable sort, range presets, toast action and tree rows.
 
 ## 0.6.0 (2026-12-10)
+
+Not published. The display face change below and the RN 0.3.0 font default landed after the 0.6.0 commit, with no version bump. The first published release (above) contains all of it.
 
 Advanced components, built by reference (WAI-ARIA APG patterns; behaviour from Radix, React Aria, TanStack Table, cmdk, GOV.UK, Material 3). React Native package 0.3.0. No new runtime dependencies.
 

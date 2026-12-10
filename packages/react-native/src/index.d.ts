@@ -1,7 +1,7 @@
 import type * as React from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 export type Mode = 'dark' | 'light';
-export declare function MonodotProvider(p: { mode?: Mode; locale?: string; fonts?: Partial<Record<'dot' | 'sans' | 'sansMedium' | 'mono', string>>; children?: React.ReactNode }): React.ReactElement;
+export declare function MonodotProvider(p: { mode?: Mode; locale?: string; fonts?: Partial<Record<'display' | 'sans' | 'sansMedium' | 'mono', string>> & { /** @deprecated Use `display`. */ dot?: string }; children?: React.ReactNode }): React.ReactElement;
 export declare function useMonodot(): { mode: Mode; t: any; c: Record<string, any>; r: Record<string, number>; s: Record<string, number>; fonts: Record<string, string>; indic: boolean };
 export declare function useReducedMotion(): boolean;
 export declare const tokenSets: { dark: any; light: any };

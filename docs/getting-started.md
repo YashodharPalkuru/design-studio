@@ -6,8 +6,8 @@ Monodot for a React 18 or 19 web app in about 10 minutes. React Native, Flutter,
 
 | Route | When | Command |
 |---|---|---|
-| A. GitHub Packages (private) | After the first release is published | `npm install @studio/monodot-react@npm:@yashodharpalkuru/monodot-react@^0.5.0` |
-| B. Tarball | Before any release, or offline | In this repo: `npm run build && cd packages/react && npm pack`. In the app: `npm install /path/to/studio-monodot-react-0.5.0.tgz` |
+| A. GitHub Packages (private) | After the first release is published | `npm install @studio/monodot-react@npm:@yashodharpalkuru/monodot-react@^0.7.0` |
+| B. Tarball | Before any release, or offline | In this repo: `npm run build && cd packages/react && npm pack`. In the app: `npm install /path/to/studio-monodot-react-<version>.tgz` |
 
 Route A needs a one-time token and an `.npmrc`: [Releasing → Consume the package](releasing.md#consume-the-package). Both routes keep the import name `@studio/monodot-react`.
 
@@ -37,7 +37,9 @@ import '@studio/monodot-react/monodot.css';
 
 ```jsx
 import { useTheme } from '@studio/monodot-react';
-const { theme, setTheme } = useTheme();   // 'dark' (default) | 'light' | 'system'
+const { preference, theme, setTheme } = useTheme();
+// preference: 'dark' (default) | 'light' | 'system'   theme: what is shown now, 'dark' | 'light'
+// setTheme('system') follows the OS; setTheme('dark' | 'light') saves a choice
 ```
 
 ## 4. First screen
@@ -76,6 +78,12 @@ export default function App() {
 | `/chart` | Chart colours for other chart libraries |
 | `/india` | ₹, lakh/crore, IST, phone |
 | `/theme` | Theme functions without React (SSR, build config) |
+| `/forms` | `Field`, `Form` + `useForm` + `ErrorSummary`, `AmountInput`, `PhoneInput` |
+| `/dates` | `Calendar`, `DatePicker`, `DateRangePicker`, IST date helpers |
+| `/command` | `CommandPalette` (⌘K), `CommandButton` |
+| `/tree` | `TreeView` |
+| `/data-table` | `DataTable` (sort, filter, select, paginate, cards on phones) |
+| `/motion` | `PageTransition`, `LoadingRegion`, `SkeletonText`, `SkeletonCard` |
 | `/tokens.css`, `/monodot.css`, `/fonts/fonts.css` | Styles |
 
 ## Requirements
