@@ -47,7 +47,7 @@ Rules:
 | `cd packages/react && npm test` | Render + a11y smoke test of all components. |
 | `npm test` | Everything CI runs: build, contrast, unit, bundle, browser tests. |
 | `npm run test:e2e` | Browser tests only (Chromium). First time: `npx playwright install chromium`. |
-| `npm run test:update` | Accept intentional visual changes (rewrites baselines). Review the PNG diff before committing. |
+| Visual baselines | Regenerated in CI only (see CI below). |
 | `npm run new-brand -- <slug> "<Name>"` | Copies `brands/_template`. Edit its primitives + `brand.json`, build, check. |
 
 ## Outputs per brand
@@ -85,7 +85,7 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 - Storybook, Figma library.
 
 ## CI
-`.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines were made on Linux Chromium 1.63; if CI fonts render slightly differently, run the workflow manually with **update_snapshots** to regenerate them on the runner.
+`.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines are rendered on the CI runner (ubuntu-24.04, Chromium from Playwright 1.63), so visual tests run in CI only. After an intended visual change: Actions → CI → Run workflow → tick **update_snapshots**; it commits new baselines. Review the PNG diff in that commit.
 
 ## Fonts
 ```css

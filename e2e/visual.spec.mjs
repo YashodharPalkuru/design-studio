@@ -2,6 +2,10 @@
 import { readdirSync, existsSync } from 'node:fs';
 import { test, expect } from './helpers.mjs';
 
+// Baselines are rendered on the GitHub Actions Ubuntu runner; text anti-aliasing differs on other machines,
+// so these run in CI only. Locally: VISUAL=1 npm run test:e2e (expect small font diffs).
+test.skip(!process.env.CI && !process.env.VISUAL, 'visual baselines are CI-only');
+
 const dir = 'showcase/monodot/components';
 const comps = readdirSync(dir).filter((c) => existsSync(`${dir}/${c}/preview.html`));
 
