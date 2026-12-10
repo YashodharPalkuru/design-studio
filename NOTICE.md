@@ -8,6 +8,8 @@
 | Lucide icons 1.89.0 | ISC; Feather-derived icons MIT | Vendored in `vendor/lucide-static-1.89.0/` with LICENSE; 64 built into `packages/react/src/icons.js`. Keep the licence text in source/notices. No UI attribution needed. |
 | Tabler Icons 3.57.0 (brand-linkedin, brand-github, brand-x) | MIT | Vendored in `vendor/tabler-icons-3.57.0/` with LICENSE; built into `packages/react/src/icons.js`. Keep the licence text in notices. |
 | React, React DOM | MIT | Peer dependency. |
+| Remotion 4.0.549 (`remotion`, `@remotion/*`) | Remotion License: free for individuals and companies of up to 3 people; company licence otherwise | Dependency of `packages/video` only (not of any published package). Source-available, not open source. See `packages/video/node_modules/remotion/LICENSE.md` and docs/video.md. |
+| Noto Sans Devanagari | SIL Open Font License 1.1 | Fontsource 5.3.2 woff2 (400, 600; Devanagari subset) in `packages/video/fonts/`, with `OFL-NotoSansDevanagari.txt`. Unmodified. For Hindi captions and titles in video. |
 | Style Dictionary | Apache-2.0 | Build tool only. |
 | Playwright, axe-core | Apache-2.0, MPL-2.0 | Test tools; not in any package. The built docs site (`docs-site/`, not committed) copies `axe.min.js` unmodified with its licence (`assets/axe.LICENSE.txt`) for the playground's accessibility check. |
 

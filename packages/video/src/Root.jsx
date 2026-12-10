@@ -1,0 +1,26 @@
+import React from 'react';
+import { Composition, Still } from 'remotion';
+import { videoTokens } from './generated/video-tokens.js';
+import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
+
+const F = videoTokens.format;
+const brandProps = { brand: 'monodot', mode: undefined, guides: false };
+// Pass another brand at render time: --props='{"brand":"inkfold"}' (or the Studio props panel).
+
+export function Root() {
+  return (
+    <>
+      <Composition id="SampleVideo" component={SampleVideo} width={F['landscape-1080'].width} height={F['landscape-1080'].height} fps={30} durationInFrames={1242} defaultProps={brandProps} />
+      <Composition id="SampleVideo4K" component={SampleVideo} width={F['landscape-4k'].width} height={F['landscape-4k'].height} fps={30} durationInFrames={1242} defaultProps={brandProps} />
+      <Composition id="SampleVideo24" component={SampleVideo} width={1920} height={1080} fps={24} durationInFrames={994} defaultProps={brandProps} />
+      <Composition id="SampleShort" component={SampleShort} width={F.vertical.width} height={F.vertical.height} fps={30} durationInFrames={420} defaultProps={brandProps} />
+      <Composition id="SampleSquare" component={SampleSquare} width={F.square.width} height={F.square.height} fps={30} durationInFrames={180} defaultProps={brandProps} />
+      <Still id="ThumbWords" component={ThumbnailStill} width={1280} height={720} defaultProps={{ ...brandProps, variant: 'words', kicker: 'System design', words: 'Caching, simply', accent: 'simply' }} />
+      <Still id="ThumbNumber" component={ThumbnailStill} width={1280} height={720} defaultProps={{ ...brandProps, variant: 'number', kicker: 'p95 latency', number: '11×', words: 'Faster APIs' }} />
+      <Still id="ThumbCode" component={ThumbnailStill} width={1280} height={720} defaultProps={{ ...brandProps, variant: 'code', kicker: 'Redis', words: 'Cache aside, explained', accent: 'aside,', code: 'if (hit) return hit;\nconst row = await db.find(id);\nredis.set(key, row);' }} />
+      {['landscape-1080', 'vertical', 'square', 'thumbnail'].map((f) => (
+        <Still key={f} id={`Safe-${f}`} component={SafeZones} width={F[f].width} height={F[f].height} defaultProps={{ ...brandProps, format: f }} />
+      ))}
+    </>
+  );
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@studio/video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube video kit for Design Studio brands (Remotion).",
+  "scripts": {
+    "sync": "node scripts/sync-brands.mjs",
+    "studio": "npm run sync && remotion studio src/index.jsx",
+    "render": "node scripts/render.mjs",
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/layout-utils": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549"
+  }
+}

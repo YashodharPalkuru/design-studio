@@ -1,0 +1,12 @@
+{
+  "$description": "Video settings for Monodot. Read only by packages/video (not by the token build).",
+  "defaultMode": "dark",
+  "motif": "dot-grid",
+  "dark": {
+    "$description": "Softer than the UI: pure white on pure black blooms and smears on phone OLEDs and in YouTube's compression, and dot-matrix display text loses its dots. Near-black ground, off-white ink (still 15:1).",
+    "bg": "surface",
+    "surface": "surface-2",
+    "ink": "neutral.100"
+  },
+  "light": {}
+}

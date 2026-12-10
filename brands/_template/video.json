@@ -1,0 +1,7 @@
+{
+  "$description": "Video settings for a brand. Read only by packages/video (not by the token build). Values in dark/light are token paths in the built theme (e.g. \"surface\", \"neutral.100\") or hex. Leave empty to use the UI theme as is.",
+  "defaultMode": null,
+  "motif": "none",
+  "dark": {},
+  "light": {}
+}
