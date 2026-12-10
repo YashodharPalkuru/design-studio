@@ -38,7 +38,7 @@ class MonodotDark {
     static const colorChartMono1 = Color(0xFFFFFFFF); /** Monochrome series 1 (default). Max 3 mono series. */
     static const colorChartMono2 = Color(0xFFA6A6A6);
     static const colorChartMono3 = Color(0xFF6E6E6E);
-    static const colorChartOther = Color(0xFF6B6B6B); /** Folded "Other" series, after the last cat slot. */
+    static const colorChartOther = Color(0xFF8C8C8C); /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
     static const colorChartSeq1 = Color(0xFF2E2E2E); /** Sequential (magnitude), 1 = least. Neutral, one hue. */
     static const colorChartSeq2 = Color(0xFF4A4A4A);
     static const colorChartSeq3 = Color(0xFF696969);

@@ -37,7 +37,7 @@ object MonodotDark {
   val colorChartMono1 = Color(0xffffffff)
   val colorChartMono2 = Color(0xffa6a6a6)
   val colorChartMono3 = Color(0xff6e6e6e)
-  val colorChartOther = Color(0xff6b6b6b)
+  val colorChartOther = Color(0xff8c8c8c)
   val colorChartSeq1 = Color(0xff2e2e2e)
   val colorChartSeq2 = Color(0xff4a4a4a)
   val colorChartSeq3 = Color(0xff696969)
@@ -149,11 +149,15 @@ object MonodotDark {
   val componentSegmentedBg = Color(0xff1e1e1e)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xff111111)
+  val componentSelectionBarColor = Color(0xffffffff)
+  val componentSelectionBarWidth = 2.dp
+  val componentSelectionFontWeight = FontWeight(500)
   val componentSheetHandle = Color(0xff6b6b6b)
   val componentSheetMaxWidth = 640.dp
   val componentSidebarActiveIcon = Color(0xffffffff)
   val componentSidebarWidth = 248.dp
   val componentSidebarWidthCollapsed = 80.dp
+  val componentSkeletonBg = Color(0xff262626)
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xffffffff)
   val componentSliderThumb = 20.dp

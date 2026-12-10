@@ -221,7 +221,7 @@ export const ColorChartCat4: string;
 export const ColorChartCat5: string;
 /** Categorical slot 6 (teal). Assign in order, never cycle. */
 export const ColorChartCat6: string;
-/** Folded "Other" series, after the last cat slot. */
+/** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
 export const ColorChartOther: string;
 /** Sequential (magnitude), 1 = least. Neutral, one hue. */
 export const ColorChartSeq1: string;

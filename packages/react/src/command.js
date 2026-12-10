@@ -66,7 +66,7 @@ export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey 
   const onKey = (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
-    else if (e.key === 'Enter') { e.preventDefault(); run(flat[act]); }
+    else if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); run(flat[act]); } // the Enter that ends an IME composition is not a command
   };
   let n = -1;
   return h('dialog', { ref: dlg, className: cx('md-dialog md-cmd', className), 'aria-label': label,
@@ -82,7 +82,7 @@ export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey 
           g.name ? h('div', { id: `${id}-g-${gi}`, role: 'presentation', className: 'md-cmd-group-label' }, g.name) : null,
           g.items.map(({ c }) => { n += 1; const i = n;
             return h('div', { key: c.id || c.label, id: `${id}-o-${i}`, role: 'option', 'aria-selected': i === act, 'aria-disabled': c.disabled || undefined, 'data-active': i === act,
-              className: cx('md-cmd-item', i === act && 'is-active'), onMouseMove: () => !c.disabled && active !== i && setActive(i), onClick: () => run(c) },
+              className: cx('md-cmd-item', i === act && 'is-active md-is-active-desc'), onMouseMove: () => !c.disabled && active !== i && setActive(i), onClick: () => run(c) },
               c.icon ? h(Icon, { icon: c.icon, size: 'sm' }) : null, h('span', { className: 'md-cmd-label' }, c.label),
               c.shortcut ? h('kbd', { className: 'md-kbd', 'aria-label': formatShortcut(c.shortcut).replace(/\+/g, ' ') }, formatShortcut(c.shortcut)) : null); })))
           : h('div', { className: 'md-cmd-empty' }, emptyText)),

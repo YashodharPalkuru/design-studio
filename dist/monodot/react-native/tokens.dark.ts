@@ -272,7 +272,7 @@ export const tokens = {
         "5": "#8264c8",
         "6": "#018d87"
       },
-      "other": "#6b6b6b",
+      "other": "#8c8c8c",
       "seq": {
         "1": "#2e2e2e",
         "2": "#4a4a4a",

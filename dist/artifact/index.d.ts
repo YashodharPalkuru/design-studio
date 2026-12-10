@@ -79,6 +79,8 @@ export declare function useTheme(opts?: { fallback?: ThemePreference }): { prefe
 /* ---- SiteHeader, Timeline ---- */
 export declare function SiteHeader(p: { brand?: React.ReactNode; links?: { label: string; href: string; current?: boolean }[]; actions?: React.ReactNode; /** nav aria-label */ label?: string; sticky?: boolean; className?: string }): React.ReactElement;
 export declare function Timeline(p: { items: { id?: string; title: React.ReactNode; meta?: React.ReactNode; subtitle?: React.ReactNode; content?: React.ReactNode; current?: boolean }[]; label?: string; headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }): React.ReactElement;
+/** Arrow key as the user means it: ArrowLeft/ArrowRight are swapped when the element is right-to-left. */
+export declare function logicalKey(e: { key: string; currentTarget?: EventTarget | null; target?: EventTarget | null }): string;
 
 /* ---- theme.d.ts ---- */
 export type ThemePreference = 'dark' | 'light' | 'system';
@@ -108,7 +110,7 @@ type Common = {
   /** Visible caption; also the table caption. */
   title: React.ReactNode;
   description?: React.ReactNode;
-  /** Value formatter for axis, labels and table. Default: Indian grouping, 1 decimal. Try formatCompactINR. */
+  /** Value formatter for axis, labels and table. Default: Indian grouping, 1 decimal. Try formatCompactINR (axis ticks then share one unit, e.g. ₹0.5 L … ₹2 L). */
   format?: (v: number) => string;
   /** Show the Table/Chart switch (default true). */
   table?: boolean;
@@ -129,7 +131,8 @@ type XY<R> = Common & {
 export declare function LineChart<R extends Record<string, any>>(p: XY<R> & { area?: boolean; zero?: boolean; /** series key drawn in the one red */ highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
 export declare function AreaChart<R extends Record<string, any>>(p: XY<R> & { zero?: boolean; highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
 export declare function BarChart<R extends Record<string, any>>(p: XY<R> & { orientation?: 'vertical' | 'horizontal'; /** category (x value) drawn in red; single series */ highlight?: any; /** series key drawn in red */ highlightSeries?: string; valueLabels?: 'auto' | boolean }): React.ReactElement;
-export declare function DonutChart(p: Common & { data: { label: string; value: number }[]; /** label drawn in red, others grey */ highlight?: string; centerLabel?: string; centerValue?: React.ReactNode; size?: number; /** slices before folding into Other (default 6) */ max?: number; otherLabel?: string }): React.ReactElement;
+export declare function DonutChart(p: Common & { data: { label: string; value: number }[]; /** label drawn in red, others grey */ highlight?: string;
+  /** 'mono' (default): slices largest first on the grey sequential ramp. 'categorical': hues, only when slice identity must match another chart (ignored with highlight). */ palette?: 'mono' | 'categorical'; centerLabel?: string; centerValue?: React.ReactNode; size?: number; /** slices before folding into Other (default 6) */ max?: number; otherLabel?: string }): React.ReactElement;
 export declare function Sparkline(p: { data: number[]; /** Accessible name, e.g. "Net worth, last 12 months" */ label: string; width?: number | 'fill'; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean; className?: string }): React.ReactElement;
 
 /* ---- forms.d.ts ---- */
@@ -189,7 +192,7 @@ export type Column<R> = { key: string; label: string; numeric?: boolean; sortabl
 export type Sort = { key: string; dir: 'asc' | 'desc' } | null;
 type Key = string | number;
 export declare function DataTable<R extends Record<string, any>>(p: {
-  columns: Column<R>[]; rows: R[]; caption: string; rowKey?: string | ((r: R) => Key); rowLabel?: (r: R) => string; rowHeader?: boolean;
+  columns: Column<R>[]; rows?: R[]; caption: string; /** Default 'id'. Rows without a key fall back to their index in `rows` (dev warning). */ rowKey?: string | ((r: R) => Key); rowLabel?: (r: R) => string; rowHeader?: boolean;
   loading?: boolean; loadingRows?: number; error?: React.ReactNode | boolean; onRetry?: () => void; emptyTitle?: React.ReactNode; emptyBody?: React.ReactNode; noResultsTitle?: React.ReactNode;
   selectable?: boolean; selected?: Key[]; onSelectedChange?: (keys: Key[]) => void; bulkActions?: (rows: R[]) => React.ReactNode;
   sort?: Sort; defaultSort?: Sort; onSortChange?: (s: Sort) => void;
@@ -224,7 +227,7 @@ export declare function usePrefersReducedMotion(): boolean;
 /** Fade + 8px rise when transitionKey changes; none under reduced motion. Focuses the new page's h1. */
 export declare function PageTransition(p: React.HTMLAttributes<HTMLElement> & { transitionKey: React.Key; as?: string; focusOnChange?: boolean; children?: React.ReactNode }): React.ReactElement;
 export declare function useDelayedFlag(on: boolean, o?: { delay?: number; minDuration?: number }): boolean;
-/** Skeleton only after `delay` ms, kept for `minDuration` ms. aria-busy + one "Loading …" announcement. */
-export declare function LoadingRegion(p: { loading: boolean; label?: string; fallback?: React.ReactNode; delay?: number; minDuration?: number; className?: string; children?: React.ReactNode }): React.ReactElement;
+/** Skeleton only after `delay` ms, kept for `minDuration` ms. aria-busy + polite "Loading …" / "… loaded" announcements. */
+export declare function LoadingRegion(p: { loading: boolean; label?: string; /** Default `Loading ${label}`. */ loadingText?: string; /** Default `${Label} loaded`, said when loading ends. */ loadedText?: string; fallback?: React.ReactNode; delay?: number; minDuration?: number; className?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function SkeletonText(p: { lines?: number; className?: string }): React.ReactElement;
 export declare function SkeletonCard(p: { className?: string }): React.ReactElement;

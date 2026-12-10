@@ -194,7 +194,7 @@
   --chart-cat-4: #1b9247; /** Categorical slot 4 (green). Assign in order, never cycle. */
   --chart-cat-5: #8264c8; /** Categorical slot 5 (violet). Assign in order, never cycle. */
   --chart-cat-6: #018d87; /** Categorical slot 6 (teal). Assign in order, never cycle. */
-  --chart-other: #6b6b6b; /** Folded "Other" series, after the last cat slot. */
+  --chart-other: #8c8c8c; /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
   --chart-seq-1: #2e2e2e; /** Sequential (magnitude), 1 = least. Neutral, one hue. */
   --chart-seq-2: #4a4a4a;
   --chart-seq-3: #696969;

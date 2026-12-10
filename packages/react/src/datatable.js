@@ -3,10 +3,12 @@
 // State model: TanStack Table (controlled or internal state, `manual` for server-side data). Keyboard: WAI-ARIA APG Data Grid
 // (one tab stop, arrows move between cells, Home/End, Ctrl+Home/End, PageUp/PageDown). Sort semantics: aria-sort on the header.
 import * as React from 'react';
-import { Icon, Button, Pagination, Skeleton, Popover } from './monodot.js';
+import { Icon, Button, Pagination, Skeleton, Popover, logicalKey } from './monodot.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
+let warnedKey = false;
+const warnKey = () => { if (warnedKey || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warnedKey = true; if (typeof console !== 'undefined') console.warn('[monodot] DataTable: rows need a unique `id` or `rowKey`; falling back to the row index.'); };
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Default comparison: numbers as numbers, text with numeric collation ("Item 2" before "Item 10"). Empty values last. */
@@ -52,15 +54,20 @@ export function DataTable(props) {
   React.useEffect(() => { if (layout !== 'auto' || typeof ResizeObserver === 'undefined' || !wrap.current) return; const ro = new ResizeObserver(([e]) => setNarrow(e.contentRect.width < cardBreakpoint)); ro.observe(wrap.current); return () => ro.disconnect(); }, [layout, cardBreakpoint]);
   const cards = layout === 'cards' || (layout === 'auto' && narrow);
   const cols = columns.filter((c) => !hidden.includes(c.key));
-  const keyOf = (r, i) => (typeof rowKey === 'function' ? rowKey(r) : r[rowKey] ?? i);
+  // Rows without a key fall back to their index in `rows`, the same on every page, filter and in bulkActions.
+  const srcIndex = React.useMemo(() => new Map(rows.map((r, i) => [r, i])), [rows]);
+  const keyOf = (r) => { const k = typeof rowKey === 'function' ? rowKey(r) : r[rowKey]; if (k != null) return k; warnKey(); return srcIndex.get(r); };
   const res = manual ? { rows, filtered: rows, total: totalRows ?? rows.length, pageCount: Math.max(1, Math.ceil((totalRows ?? rows.length) / pageSize)), page } : processRows(rows, columns, { sort, query, filters, page, pageSize });
   const filtering = !!(query && query.trim()) || Object.values(filters).some((v) => v != null && v !== '');
   const selSet = new Set(selected);
   const allKeys = res.filtered.map(keyOf); const onCount = allKeys.filter((k) => selSet.has(k)).length;
   const toggleRow = (k) => setSelected(selSet.has(k) ? selected.filter((x) => x !== k) : [...selected, k]);
   const toggleAll = () => setSelected(onCount === allKeys.length ? selected.filter((k) => !allKeys.includes(k)) : [...new Set([...selected, ...allKeys])]);
-  const cycleSort = (c) => { const next = !sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null; setSort(next); setPage(1); };
   const [status, setStatus] = React.useState('');
+  const dirText = (c, d) => (c.numeric ? (d === 'asc' ? 'low to high' : 'high to low') : d === 'asc' ? 'A to Z' : 'Z to A');
+  const applySort = (next) => { setSort(next); setPage(1); const c = next && columns.find((x) => x.key === next.key);
+    setStatus(c ? `Sorted by ${c.label}, ${next.dir === 'asc' ? 'ascending' : 'descending'}` : 'Sort removed'); };
+  const cycleSort = (c) => applySort(!sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null);
   React.useEffect(() => { if (!loading && !error) setStatus(filtering ? `${res.total} row${res.total === 1 ? '' : 's'} found` : ''); }, [res.total, filtering, loading, error]);
 
   // Keyboard grid: active cell { r, c }, r = 0 is the header row.
@@ -71,12 +78,15 @@ export function DataTable(props) {
     if (!wantFocus.current || !grid.current) return; wantFocus.current = false;
     const cell = grid.current.querySelector(`[data-cell="${act.r}-${act.c}"]`); if (!cell) return;
     const inner = cell.querySelector(FOCUSABLE); (inner || cell).focus();
+    // Keep the focused cell clear of the sticky header row (WCAG 2.4.11).
+    const sc = cell.closest('.md-dt-scroll'); const th = grid.current.tHead;
+    if (act.r > 0 && sc && th) { const d = cell.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientTop - th.offsetHeight; if (d < 0) sc.scrollTop += d; }
   });
   const move = (r, c) => { setActive({ r: Math.max(0, Math.min(nRows - 1, r)), c: Math.max(0, Math.min(nCols - 1, c)) }); wantFocus.current = true; };
   const onGridKey = (e) => {
     if (!keyboardNavigation) return;
     const t = e.target; if (t.matches('input[type=text], input:not([type]), select, textarea')) return;
-    const { r, c } = act; const ctrl = e.ctrlKey || e.metaKey; const k = e.key;
+    const { r, c } = act; const ctrl = e.ctrlKey || e.metaKey; const k = logicalKey(e); // RTL: ArrowLeft moves to the visual left
     const map = { ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], Home: ctrl ? [0, 0] : [r, 0], End: ctrl ? [nRows - 1, nCols - 1] : [r, nCols - 1], PageDown: [r + 5, c], PageUp: [r - 5, c] };
     if (map[k]) { e.preventDefault(); move(...map[k]); }
   };
@@ -86,13 +96,19 @@ export function DataTable(props) {
   } : {};
   // Controls inside cells are not separate tab stops: the grid has one tab stop (APG).
   React.useEffect(() => { if (!keyboardNavigation || !grid.current) return; grid.current.querySelectorAll('[data-cell] ' + FOCUSABLE.split(', ').join(', [data-cell] ')).forEach((el) => { const cell = el.closest('[data-cell]'); el.tabIndex = cell && cell.getAttribute('tabindex') === '0' ? 0 : -1; if (cell && cell.getAttribute('tabindex') === '0') cell.tabIndex = -1; }); });
+  // Buttons that remove themselves ("Clear selection", "Clear filters") hand focus to the next sensible control (WCAG 2.4.3).
+  const refocus = React.useRef(null);
+  React.useEffect(() => { const sel = refocus.current; if (!sel || !wrap.current) return; refocus.current = null; const el = wrap.current.querySelector(sel); if (el) el.focus(); });
 
+  const indet = (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; };
   const selectCol = (r, k, labelText) => h(r === 0 ? 'th' : 'td', { key: '__sel', scope: r === 0 ? 'col' : undefined, className: 'md-dt-sel', ...cellProps(r, 0) },
     // The label makes a 44px touch target around the 20px box.
     h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': labelText, checked: r === 0 ? onCount > 0 && onCount === allKeys.length : selSet.has(k),
-      ref: r === 0 ? (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; } : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) })));
+      ref: r === 0 ? indet : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) })));
   const ariaSort = (c) => (sort && sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined);
-  const head = h('thead', null, h('tr', null,
+  const from = res.total ? (res.page - 1) * pageSize + 1 : 0; const to = Math.min(res.page * pageSize, res.total);
+  const paged = !loading && !error && res.rows.length > 0 && res.rows.length < res.total; // APG: rows not all in the DOM
+  const head = h('thead', null, h('tr', { 'aria-rowindex': paged ? 1 : undefined },
     selectable ? selectCol(0, null, 'Select all rows') : null,
     cols.map((c, ci) => h('th', { key: c.key, scope: 'col', 'aria-sort': ariaSort(c), className: cx(c.numeric && 'is-num'), style: c.width ? { width: c.width } : undefined, ...cellProps(0, ci + (selectable ? 1 : 0)) },
       c.sortable ? h('button', { type: 'button', className: 'md-dt-sort', onClick: () => cycleSort(c) }, c.label,
@@ -100,18 +116,18 @@ export function DataTable(props) {
   const span = nCols;
   let body;
   if (loading) body = Array.from({ length: Math.min(pageSize, props.loadingRows || 5) }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, Array.from({ length: span }, (_, j) => h('td', { key: j }, h(Skeleton, { height: 14, width: j === 0 && selectable ? 20 : '70%' })))));
-  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
+  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' || React.isValidElement(error) ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
   else if (!res.rows.length) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg' },
     h('strong', null, filtering ? noResultsTitle : emptyTitle), !filtering && emptyBody ? h('span', null, emptyBody) : null,
-    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); } }, 'Clear filters') : null)));
-  else body = res.rows.map((row, ri) => { const k = keyOf(row, ri); const r = ri + 1;
-    return h('tr', { key: k, 'aria-selected': selectable ? selSet.has(k) : undefined, className: cx(selSet.has(k) && 'is-sel') },
+    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); refocus.current = '.md-dt-search input, .md-dt-filter select'; } }, 'Clear filters') : null)));
+  else body = res.rows.map((row, ri) => { const k = keyOf(row); const r = ri + 1;
+    return h('tr', { key: k, 'aria-rowindex': paged ? from + ri + 1 : undefined, 'aria-selected': selectable ? selSet.has(k) : undefined, className: cx(selSet.has(k) && 'is-sel') },
       selectable ? selectCol(r, k, `Select row ${props.rowLabel ? props.rowLabel(row) : r}`) : null,
       cols.map((c, ci) => h(ci === 0 && props.rowHeader !== false ? 'th' : 'td', { key: c.key, scope: ci === 0 && props.rowHeader !== false ? 'row' : undefined, className: cx(c.numeric && 'is-num', ci === 0 && 'md-dt-rowhead'), ...cellProps(r, ci + (selectable ? 1 : 0)) }, c.render ? c.render(row) : valueOf(c, row)))); });
 
-  const cardList = () => loading ? h('ul', { className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
+  const cardList = () => loading ? h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
     : error || !res.rows.length ? h('table', { className: 'md-table md-dt-table' }, h('tbody', null, body))
-    : h('ul', { className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row, ri); const [first, ...rest] = cols;
+    : h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row); const [first, ...rest] = cols;
       return h('li', { key: k, className: cx('md-dt-card', selSet.has(k) && 'is-sel') },
         h('div', { className: 'md-dt-card-head' }, selectable ? h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': `Select ${props.rowLabel ? props.rowLabel(row) : 'row ' + (ri + 1)}`, checked: selSet.has(k), onChange: () => toggleRow(k) })) : null,
           h('span', { className: 'md-dt-card-title' }, first.render ? first.render(row) : valueOf(first, row))),
@@ -120,7 +136,15 @@ export function DataTable(props) {
 
   const filterCols = columns.filter((c) => c.filter === 'select');
   const optionsFor = (c) => c.filterOptions || [...new Set(rows.map((r) => textOf(c, r)).filter(Boolean))].sort(compareValues).map((v) => ({ value: v, label: v }));
-  const from = res.total ? (res.page - 1) * pageSize + 1 : 0; const to = Math.min(res.page * pageSize, res.total);
+  // Card layout has no header row, so sorting and select-all move to a bar above the cards (WCAG 1.4.10: no loss of function).
+  const sortCols = cols.filter((c) => c.sortable);
+  const cardBar = cards && !loading && !error && res.total > 0 && (selectable || sortCols.length) ? h('div', { className: 'md-dt-cardbar' },
+    selectable ? h('label', { className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box md-dt-selall', checked: onCount > 0 && onCount === allKeys.length, ref: indet, onChange: toggleAll }),
+      h('span', { className: 'md-check-text' }, h('span', null, `Select all (${allKeys.length})`))) : null,
+    sortCols.length ? h('label', { className: 'md-dt-size md-dt-sortby' }, h('span', null, 'Sort by'), h('span', { className: 'md-select' },
+      h('select', { className: 'md-input', value: sort && sort.dir ? `${sort.key}:${sort.dir}` : '', onChange: (e) => { const [key, dir] = e.target.value.split(':'); applySort(key ? { key, dir } : null); } },
+        h('option', { value: '' }, 'Original order'), sortCols.flatMap((c) => (c.numeric ? ['desc', 'asc'] : ['asc', 'desc']).map((d) => h('option', { key: c.key + d, value: `${c.key}:${d}` }, `${c.label}, ${dirText(c, d)}`)))),
+      h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null) : null;
   return h('div', { ref: wrap, className: cx('md-dt', cards && 'is-cards', className) },
     h('div', { className: 'md-dt-toolbar' },
       searchable ? h('div', { className: 'md-dt-search' }, h(Icon, { name: 'search', size: 'sm' }), h('input', { type: 'search', className: 'md-input', 'aria-label': searchLabel, placeholder: searchLabel, 'aria-controls': id + '-t', value: query, onChange: (e) => { setQuery(e.target.value); setPage(1); } })) : null,
@@ -130,11 +154,11 @@ export function DataTable(props) {
         columns.some((c) => c.hideable !== false) ? h(Popover, { label: 'Columns', icon: 'columns-3', align: 'end' }, h('fieldset', { className: 'md-fieldset md-dt-cols' }, h('legend', { className: 'md-field-label' }, 'Show columns'),
           columns.filter((c) => c.hideable !== false).map((c) => h('label', { key: c.key, className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box', checked: !hidden.includes(c.key), disabled: !hidden.includes(c.key) && cols.length === 1,
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
-    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r, i) => selSet.has(keyOf(r, i)))) : null,
-      h(Button, { size: 'sm', variant: 'ghost', onClick: () => setSelected([]) }, 'Clear selection')) : null,
-    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
+    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r) => selSet.has(keyOf(r)))) : null,
+      h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setSelected([]); refocus.current = '.md-dt-selall, .md-dt-table thead input, .md-dt-cards input, [data-cell][tabindex="0"]'; } }, 'Clear selection')) : null,
+    cardBar, cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
        role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
-      h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
+      h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-rowcount': paged ? res.total + 1 : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
         className: 'md-table md-dt-table', onKeyDown: onGridKey }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null, head, h('tbody', null, body))),
     !loading && !error && res.total > 0 ? h('div', { className: 'md-dt-foot' },
       h('span', { className: 'md-dt-count' }, `${from}–${to} of ${res.total}`),

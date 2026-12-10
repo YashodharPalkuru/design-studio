@@ -28,15 +28,15 @@ Links were current when written (Dec 2026); the build container could not open t
 
 | Feature | How |
 |---|---|
-| Sort | Header buttons; `aria-sort`; text uses numeric collation ("Item 2" before "Item 10"); empty values last; stable |
+| Sort | Header buttons; `aria-sort`; text uses numeric collation ("Item 2" before "Item 10"); empty values last; stable. Each change is announced ("Sorted by Amount, descending") |
 | Filter | Search box (all `searchable` columns) + `filter: 'select'` per column; result count announced |
 | Columns | "Columns" popover with checkboxes; the last visible column cannot be hidden |
 | Pages | 10/25/50 rows, `Pagination`, "1–10 of 57" |
-| Selection | Checkbox column; header is indeterminate when some are selected; selects all **filtered** rows; bulk bar with "Clear selection" |
-| States | `loading` (skeleton rows), `error` + `onRetry`, empty (first use) vs no results (with "Clear filters") |
-| Keyboard | Tab enters the grid once; arrows, Home/End, Ctrl+Home/End, PageUp/PageDown; Space toggles a row checkbox; Tab leaves. `keyboardNavigation={false}` gives a plain table (better for read-only data with screen readers in browse mode) |
-| Sticky header | `maxHeight` makes the body scroll under a sticky header |
-| Phones | Below 600px **container** width each row becomes a card (first column as title, the rest as label/value). `layout="table"` to keep the table |
+| Selection | Checkbox column; header is indeterminate when some are selected; selects all **filtered** rows; bulk bar with "Clear selection" (focus moves to the select-all checkbox). Rows are keyed by `id` or `rowKey`; rows without one fall back to their index in `rows` (same on every page and in `bulkActions`) with a development warning |
+| States | `loading` (skeleton rows), `error` (string or element) + `onRetry`, empty (first use) vs no results (with "Clear filters", which returns focus to the search box) |
+| Keyboard | Tab enters the grid once; arrows (mirrored in `dir="rtl"`), Home/End, Ctrl+Home/End, PageUp/PageDown; Space toggles a row checkbox; Tab leaves. When paged, the grid has `aria-rowcount` and rows `aria-rowindex`. `keyboardNavigation={false}` gives a plain table (better for read-only data with screen readers in browse mode) |
+| Sticky header | `maxHeight` makes the body scroll under a sticky header; keyboard focus scrolls so the header never covers the focused cell |
+| Phones | Below 600px **container** width each row becomes a card (first column as title, the rest as label/value). A bar above the cards keeps "Select all (n)" and a "Sort by" select (column and direction). `layout="table"` to keep the table |
 | Server data | `manual` + `totalRows`; listen to `onSortChange`, `onQueryChange`, `onFiltersChange`, `onPageChange` |
 
 ## Dates (India first)
@@ -46,7 +46,18 @@ Links were current when written (Dec 2026); the build container could not open t
 - Weeks start on Sunday (CLDR for India); `weekStart={1}` for Monday.
 - Presets: Today, Yesterday, Last 7 days, Last 30 days, This month, Last month, This financial year, Last financial year (1 April – 31 March).
 - `locale="hi"`: Hindi month and day names, buttons, presets, messages; `lang="hi"` on the panel. Digits stay 0-9 (CLDR default for Hindi).
-- Phones: one month in a bottom sheet; desktop: two months side by side.
+- Phones: one month in a bottom sheet over a scrim, with a handle (like `Sheet`); a tap on the scrim closes it. Desktop: two months side by side.
+- Fields use the forms `Field` layout: label, format hint, error (alert icon, hidden "Error:"), then the inputs. The DD/MM/YYYY hint stays visible next to an error.
+- The calendar sizes its day cells to its container, not the window (44px down to 33px; narrower boxes scroll sideways). Range inputs stack below about 22rem so the whole date shows.
+- Previous/Next month at `min`/`max` are `aria-disabled` and keep focus; Escape always closes the popup. In right-to-left pages ArrowLeft/ArrowRight follow the reading direction.
+- The range between start and end has `--line-strong` top and bottom edges: the fill alone is under 3:1.
+- The popup is named from `label` even when it is JSX ("Choose date: <label>").
+- Hindi preset labels and messages are a first pass; they still need review by a native speaker.
+
+## TreeView and CommandPalette
+
+- TreeView: the selected row has an ink bar on its inline-start edge and medium weight (`md-is-selected`), not only a fill. Long labels wrap instead of being cut off. With `selectionMode="none"` Enter on a parent opens or closes it, like a click. In right-to-left pages ArrowLeft opens and ArrowRight closes.
+- CommandPalette: the active option (the `aria-activedescendant` target) gets the focus ring (`md-is-active-desc`) as well as the fill. The Enter that finishes an IME composition (Hindi or Telugu transliteration keyboards) does not run a command.
 
 ## Toasts
 

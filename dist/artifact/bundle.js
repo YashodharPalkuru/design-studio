@@ -49,18 +49,33 @@ return { createThemeScript, themeScript, getThemePreference, setTheme, subscribe
 __m['india'] = (function () {
 // Indian number, currency, date and phone formatting. No dependencies, no ICU: output is identical in every browser and in Node.
 const trim = (s) => s.replace(/\.?0+$/, '');
-const fix = (n, d) => { const f = 10 ** d; return Math.round((Math.abs(n) + Number.EPSILON) * f) / f; };
+// Rounds |n| / 10^shift to d decimals, half-up on its shortest decimal form (what String(n) and Intl en-IN use, so 4.265 -> 4.27),
+// by moving the decimal point in the digit string: no float maths, no exponent form. Returns [intDigits, fracDigits].
+// Digits are exact up to Number.MAX_SAFE_INTEGER; above that they are the shortest decimal of the double (as Intl shows it).
+const roundDec = (n, d, shift = 0) => {
+  const [m, e = '0'] = String(Math.abs(n)).split('e'), [i, f = ''] = m.split('.');
+  let s = i + f, pt = i.length + Number(e) - shift;
+  if (pt < 0) { s = '0'.repeat(-pt) + s; pt = 0; }
+  s = s.padEnd(pt + d + 1, '0');
+  let q = s.slice(0, pt + d) || '0';
+  if (s[pt + d] >= '5') { let k = q.length - 1; while (k >= 0 && q[k] === '9') k--; q = k < 0 ? '1' + '0'.repeat(q.length) : q.slice(0, k) + (+q[k] + 1) + '0'.repeat(q.length - k - 1); }
+  q = q.padStart(d + 1, '0');
+  return [q.slice(0, q.length - d).replace(/^0+(?=\d)/, ''), q.slice(q.length - d)];
+};
+const plain = (n, d, shift) => roundDec(n, d, shift).join('.').replace(/\.$/, ''); // '1234.57', no grouping
 
-/** Indian digit grouping of an integer string: "1234567" -> "12,34,567". */
-function groupIndian(int) { const t = String(int); return t.length > 3 ? t.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + t.slice(-3) : t; }
+/** Indian digit grouping of an integer string or number: "1234567" -> "12,34,567". Numbers of 1e21 and above are written out in full. */
+function groupIndian(int) { const t = typeof int === 'number' && Math.abs(int) >= 1e21 ? (int < 0 ? '-' : '') + plain(int, 0) : String(int); return t.length > 3 ? t.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + t.slice(-3) : t; }
 /** 1234567.5 -> "12,34,567.5" (lakh grouping). decimals: max fraction digits (default 2, trailing zeros trimmed unless fixed). */
 function formatNumberIN(n, { decimals = 2, fixed = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const v = fix(n, decimals); const [int, frac = ''] = v.toFixed(decimals).split('.');
-  const g = groupIndian(int);
-  const f = fixed ? frac : trim('0.' + frac).slice(2);
-  return (n < 0 && v !== 0 ? '-' : '') + g + (f ? '.' + f : '');
+  return numIN(n, decimals, fixed, 0);
 }
+const numIN = (n, decimals, fixed, shift) => {
+  const [int, frac] = roundDec(n, decimals, shift);
+  const f = fixed ? frac : frac.replace(/0+$/, '');
+  return (n < 0 && /[1-9]/.test(int + frac) ? '-' : '') + groupIndian(int) + (f ? '.' + f : '');
+};
 // U+200A hair space after ₹, for display text drawn with an unpatched Space Grotesk (React Native, native apps, video, a
 // Google Fonts copy) where ₹ touches the next digit. Not needed with Monodot's self-hosted web fonts. Screen readers ignore it
 // and parseINR accepts it.
@@ -79,15 +94,17 @@ function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code =
   } else s = formatNumberIN(n, { decimals: fractionDigits, fixed: true });
   return s.startsWith('-') ? '-' + pre + s.slice(1) : pre + s;
 }
-/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. hairSpace: as formatINR. */
+/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. The value is rounded before the unit is
+ *  chosen, so 99,99,999 is ₹1 Cr, not ₹100 L. 1,000 or more of a unit is shown whole and grouped (₹1,250 Cr, ₹1,000 L Cr).
+ *  At most 7 characters before the unit (₹ included, minus sign not) below ₹1,000 L Cr (1e15). hairSpace: as formatINR. */
 function formatCompactINR(n, { symbol = true, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
-  const unit = (v, u) => `${sign}${cur}${trim(fix(v, 2).toFixed(2))} ${u}`;
-  if (a >= 1e12) return unit(a / 1e12, 'L Cr');
-  if (a >= 1e7) return a >= 1e10 ? `${sign}${cur}${formatNumberIN(a / 1e7, { decimals: 0 })} Cr` : unit(a / 1e7, 'Cr');
-  if (a >= 1e5) return unit(a / 1e5, 'L');
-  return `${sign}${cur}${formatNumberIN(a, { decimals: 0 })}`;
+  const a = Math.abs(n), cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '', whole = plain(a, 0), sign = n < 0 && whole !== '0' ? '-' : '';
+  const unit = (shift, u) => { const v = plain(a, 2, shift); return `${sign}${cur}${Number(v) >= 1000 ? groupIndian(plain(a, 0, shift)) : trim(v)} ${u}`; };
+  if (Number(whole) < 1e5) return `${sign}${cur}${groupIndian(whole)}`;
+  if (Number(plain(a, 2, 5)) < 100) return unit(5, 'L');
+  if (Number(plain(a, 0, 7)) < 1e5) return unit(7, 'Cr');
+  return unit(12, 'L Cr');
 }
 /** parseINR("₹ 12,34,567.50") -> 1234567.5. Returns NaN when it is not a number. */
 function parseINR(s) {
@@ -101,9 +118,15 @@ const ist = (d) => new Date(new Date(d).getTime() + IST);
 const p2 = (n) => String(n).padStart(2, '0');
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-/** Calendar fields of an instant as seen in IST, or null for an invalid date. */
+// Engines roll an impossible ISO date over ('2026-02-29' -> 1 Mar) instead of rejecting it, so check the day of the month.
+const badISODay = (d) => {
+  const m = typeof d === 'string' && /^\s*([+-]\d{6}|\d{4})-(\d\d)-(\d\d)/.exec(d); if (!m) return false;
+  const y = +m[1], mo = +m[2], leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+  return +m[3] > [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+};
+/** Calendar fields of an instant as seen in IST, or null for an invalid date (including impossible ISO days like '2026-02-30'). */
 function istParts(d) {
-  const t = ist(d); if (Number.isNaN(t.getTime())) return null;
+  const t = ist(d); if (Number.isNaN(t.getTime()) || badISODay(d)) return null;
   return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), minute: t.getUTCMinutes(), second: t.getUTCSeconds(), weekday: t.getUTCDay() };
 }
 /** "10 Dec 2026" in IST. style: 'medium' (default) | 'long' "10 December 2026" | 'numeric' "10/12/2026" | 'iso' "2026-12-10" | 'weekday' "Thu, 10 Dec 2026". */
@@ -139,7 +162,7 @@ function financialYearIST(d, { short = false } = {}) {
 /** formatPercent(0.1234) -> "12.3%"; sign: true -> "+12.3%" for gains. */
 function formatPercent(ratio, { digits = 1, sign = false } = {}) {
   if (!Number.isFinite(ratio)) return '–';
-  const s = formatNumberIN(ratio * 100, { decimals: digits, fixed: true });
+  const s = numIN(ratio, digits, true, -2); // ×100 by moving the decimal point, so 0.04265 is 4.265 exactly
   return (sign && Number(s.replace(/,/g, '')) > 0 ? '+' : '') + s + '%';
 }
 
@@ -148,9 +171,9 @@ function formatPercent(ratio, { digits = 1, sign = false } = {}) {
 function parsePhoneIN(s) {
   if (s == null) return null;
   const raw = String(s).trim();
-  if (!/^[+\d][\d\s().-]*$/.test(raw)) return null;
+  if (!/^\(?\+?[\d\s().-]+$/.test(raw)) return null; // at most one +, first or just after an opening bracket: (+91) 98765 43210
   let d = raw.replace(/\D/g, '');
-  if (raw.startsWith('+')) { if (!d.startsWith('91')) return null; d = d.slice(2); }
+  if (/^\(?\+/.test(raw)) { if (!d.startsWith('91')) return null; d = d.slice(2); }
   else if (d.length === 14 && d.startsWith('0091')) d = d.slice(4);
   else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
   else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
@@ -255,9 +278,10 @@ function arcPath(cx, cy, r, ir, a0, a1) {
   return `M${r2(x0)} ${r2(y0)}A${r} ${r} 0 ${large} 1 ${r2(x1)} ${r2(y1)}L${r2(x2)} ${r2(y2)}A${ir} ${ir} 0 ${large} 0 ${r2(x3)} ${r2(y3)}Z`;
 }
 
-/** Slices for a donut: at most `max` (default 6) entries, the rest folded into "Other". Negative values count as 0. */
+/** Slices for a donut, largest first (stable for ties), clockwise from 12 o'clock: at most `max` (default 6) entries,
+ * the smallest folded into "Other". Negative values count as 0. */
 function donutSlices(data, { max = 6, otherLabel = 'Other' } = {}) {
-  const rows = data.map((d) => ({ label: d.label, value: Math.max(0, Number(d.value) || 0) }));
+  const rows = data.map((d, i) => [{ label: d.label, value: Math.max(0, Number(d.value) || 0) }, i]).sort((a, b) => b[0].value - a[0].value || a[1] - b[1]).map((x) => x[0]);
   let list = rows;
   if (rows.length > max) { const keep = rows.slice(0, max - 1); const rest = rows.slice(max - 1).reduce((s, d) => s + d.value, 0); list = [...keep, { label: otherLabel, value: rest, other: true }]; }
   const total = list.reduce((s, d) => s + d.value, 0);
@@ -322,6 +346,14 @@ const cx = (...a) => a.filter(Boolean).join(' ');
 // Deprecated prop aliases: still work, warn once in development. Removal planned for 1.0 (see CHANGELOG).
 const warned = {};
 const deprecated = (what, use) => { if (warned[what] || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warned[what] = 1; if (typeof console !== 'undefined') console.warn(`[monodot] ${what} is deprecated, use ${use}`); };
+// Arrow keys in right-to-left text: ArrowLeft/ArrowRight swap so "next" always moves visually forward (APG, RTL).
+function logicalKey(e) {
+  const k = e.key;
+  if (k !== 'ArrowLeft' && k !== 'ArrowRight') return k;
+  const el = e.currentTarget && e.currentTarget.nodeType === 1 ? e.currentTarget : e.target;
+  const rtl = el && typeof getComputedStyle === 'function' && getComputedStyle(el).direction === 'rtl';
+  return rtl ? (k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft') : k;
+}
 const omit = (o, keys) => { const r = {}; for (const k in o) if (!keys.includes(k)) r[k] = o[k]; return r; };
 
 /* ---------- Icon: Lucide (pinned, vendored) at 1.5 stroke ---------- */
@@ -859,7 +891,7 @@ function useTheme({ fallback = 'dark' } = {}) {
   return { preference, theme, setTheme: React.useCallback((p) => setTheme(p), []) };
 }
 
-return { themeScript, createThemeScript, getThemePreference, setTheme, iconNames, Icon, Button, IconButton, Input, Textarea, Select, DateField, Checkbox, RadioGroup, Toggle, Slider, SegmentedControl, Tabs, NavBar, TopBar, Sidebar, Card, List, ListItem, Badge, Avatar, Table, Progress, Skeleton, EmptyState, Dialog, Sheet, ToastProvider, useToast, useSnackbar, Tooltip, Menu, Container, Grid, Col, Stack, AppShell, Text, Link, Divider, Chip, Alert, Accordion, Breadcrumb, Pagination, Popover, Combobox, FileUpload, SiteHeader, Timeline, useTheme };
+return { themeScript, createThemeScript, getThemePreference, setTheme, logicalKey, iconNames, Icon, Button, IconButton, Input, Textarea, Select, DateField, Checkbox, RadioGroup, Toggle, Slider, SegmentedControl, Tabs, NavBar, TopBar, Sidebar, Card, List, ListItem, Badge, Avatar, Table, Progress, Skeleton, EmptyState, Dialog, Sheet, ToastProvider, useToast, useSnackbar, Tooltip, Menu, Container, Grid, Col, Stack, AppShell, Text, Link, Divider, Chip, Alert, Accordion, Breadcrumb, Pagination, Popover, Combobox, FileUpload, SiteHeader, Timeline, useTheme };
 })();
 __m['charts'] = (function () {
 // Monodot chart components: LineChart, AreaChart, BarChart, DonutChart, Sparkline. SVG, no dependencies.
@@ -868,25 +900,37 @@ __m['charts'] = (function () {
 // Every chart (except Sparkline) can switch to a data table. Rules: docs/charts.md.
 var React = window.React;
 var { Table } = __m['monodot'];
-var { seriesStyle, monoStyle, highlight: HIGHLIGHT, other: OTHER, chrome } = __m['chart'];
+var { seriesStyle, monoStyle, sequential, highlight: HIGHLIGHT, other: OTHER, chrome } = __m['chart'];
 var { niceTicks, linear, extent, linePath, areaPath, arcPath, donutSlices, spreadLabels, labelStride, summarize, pickStyles } = __m['chart-geom'];
-var { formatNumberIN } = __m['india'];
+var { formatNumberIN, formatCompactINR } = __m['india'];
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
-const CHAR = 7; // approx. width of one caption character (Space Mono 11px)
+const CHAR = 7.5; // first-paint estimate of one caption character (Space Mono 11px); replaced by the measured width after mount
 const defaultFormat = (v) => formatNumberIN(v, { decimals: 1 });
+// Axis ticks use one unit per axis, chosen from the largest tick: "₹0.5 L, ₹1 L", not "₹50,000, ₹1 L".
+const axisFormat = (format, ticks) => {
+  if (format !== formatCompactINR) return format;
+  const top = Math.max(...ticks.map(Math.abs)); const [d, u] = top >= 1e7 ? [1e7, 'Cr'] : top >= 1e5 ? [1e5, 'L'] : [];
+  return d ? (v) => (v < 0 ? '-₹' : '₹') + formatNumberIN(Math.abs(v) / d, { decimals: 2 }) + (v ? ' ' + u : '') : format;
+};
 const useIso = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
+// Width of the container, the root font scale (1 at 16px) and the measured width of one label character (monospace),
+// so margins follow text-only zoom and the real font instead of a fixed px-per-character guess.
 function useWidth(initial) {
-  const ref = React.useRef(null); const [w, setW] = React.useState(initial);
+  const ref = React.useRef(null); const [w, setW] = React.useState(initial); const [fs, setFs] = React.useState(1); const [cw, setCw] = React.useState(0);
   useIso(() => {
     const el = ref.current; if (!el) return;
-    const read = () => { const v = Math.round(el.getBoundingClientRect().width); if (v > 0) setW(v); };
-    read(); if (typeof ResizeObserver === 'undefined') return;
+    const read = () => {
+      const v = Math.round(el.getBoundingClientRect().width); if (v > 0) setW(v); setFs(parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1);
+      let c = 0; el.querySelectorAll('text').forEach((t) => { const n = t.textContent.length; if (n && t.getBBox) c = Math.max(c, t.getBBox().width / n); }); if (c) setCw(Math.ceil(c * 10) / 10);
+    };
+    read(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ref.current && read());
+    if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(read); ro.observe(el); return () => ro.disconnect();
   }, []);
-  return [ref, w];
+  return [ref, w, fs, cw || CHAR * fs];
 }
 
 /* Marker shapes (second channel after colour). */
@@ -915,8 +959,9 @@ function ChartFrame({ title, description, kind, tableColumns, tableRows, tableKe
   return h('figure', { className: cx('md-chart', className) },
     h('div', { className: 'md-chart-head' },
       h('figcaption', { className: 'md-chart-title' }, title, description ? h('span', { className: 'md-chart-desc' }, description) : null),
+      // Toggle button: the name stays "Table view of …" and aria-pressed carries the state (APG: a toggle's label must not change).
       showToggle && tableColumns ? h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm md-chart-toggle', 'aria-pressed': table, onClick: () => setTable((t) => !t) },
-        table ? 'Chart' : 'Table', h('span', { className: 'md-visually-hidden' }, table ? ' view' : ' view of ' + kind)) : null),
+        'Table', h('span', { className: 'md-visually-hidden' }, ' view of ' + kind)) : null),
     table ? h(Table, { caption: typeof title === 'string' ? title : kind, columns: tableColumns, rows: tableRows, rowKey: tableKey, className: 'md-chart-table' }) : children,
     !table && legend ? legend : null);
 }
@@ -931,26 +976,26 @@ function tableFor(data, x, series, format, xLabel) {
 
 /* ---------- LineChart / AreaChart ---------- */
 function LineChart({ title, description, data, x, xLabel, series, height = 240, format = defaultFormat, xFormat = String, area = false, zero, palette = 'auto', highlight, markers = 'auto', table = true, className }) {
-  const [ref, W] = useWidth(600); const n = data.length;
+  const [ref, W, fs, C] = useWidth(600); const n = data.length;
   const styles = pickStyles(series, { palette, highlight }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key), { zero: zero ?? area });
-  const ticks = niceTicks(lo, hi, height < 180 ? 3 : 4); const y0 = ticks[0]; const y1 = ticks[ticks.length - 1];
+  const ticks = niceTicks(lo, hi, height < 180 ? 3 : 4); const y0 = ticks[0]; const y1 = ticks[ticks.length - 1]; const tf = axisFormat(format, ticks);
   const direct = series.length > 1 && series.length <= 4;
-  const left = Math.max(...ticks.map((t) => format(t).length)) * CHAR + 10;
-  const right = direct ? Math.max(...series.map((s) => s.label.length)) * CHAR + 18 : 12;
-  const top = 10; const bottom = 26; const pw = Math.max(40, W - left - right); const ph = height - top - bottom;
+  const left = Math.max(...ticks.map((t) => tf(t).length)) * C + 10;
+  const right = direct ? Math.max(...series.map((s) => s.label.length)) * C + 18 : 12;
+  const top = 10; const bottom = 12 + 14 * fs; const pw = Math.max(40, W - left - right); const ph = height - top - bottom;
   const X = (i) => left + (n <= 1 ? pw / 2 : (i * pw) / (n - 1)); const Y = linear(y0, y1, top + ph, top);
-  const stride = labelStride(data.map((d) => xFormat(d[x])), pw);
+  const stride = labelStride(data.map((d) => xFormat(d[x])), pw, C);
   const showAll = markers === true || (markers === 'auto' && n <= 12);
   const pts = series.map((s) => data.map((d, i) => [X(i), Number.isFinite(Number(d[s.key])) && d[s.key] !== null && d[s.key] !== '' ? Y(Number(d[s.key])) : null]));
   const lastY = pts.map((p) => { for (let i = p.length - 1; i >= 0; i--) if (p[i][1] != null) return p[i][1]; return top; });
-  const labelY = direct ? spreadLabels(lastY, 14, top + 4, top + ph) : [];
+  const labelY = direct ? spreadLabels(lastY, 14 * fs, top + 4, top + ph) : [];
   const [cols, rows] = tableFor(data, x, series, format, xLabel);
   const order = styles.map((st, i) => i).sort((a, b) => (styles[a].highlighted ? 1 : 0) - (styles[b].highlighted ? 1 : 0)); // highlighted drawn last
   const svg = h('svg', { width: W, height, viewBox: `0 0 ${W} ${height}`, role: 'img', 'aria-label': `${area ? 'Area' : 'Line'} chart. ${summarize(data, x, series, format)}`, className: 'md-chart-svg' },
     ticks.map((t) => h('g', { key: 't' + t },
       h('line', { x1: left, x2: left + pw, y1: Y(t), y2: Y(t), stroke: t === 0 ? chrome.axis : chrome.grid, strokeWidth: 1 }),
-      h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, format(t)))),
+      h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, tf(t)))),
     data.map((d, i) => i % stride === 0 ? h('text', { key: 'x' + i, x: X(i), y: height - 8, textAnchor: n <= 1 ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }, xFormat(d[x])) : null),
     order.map((si) => { const st = styles[si]; const p = pts[si]; return h('g', { key: series[si].key },
       area ? h('path', { d: areaPath(p, Y(Math.max(y0, Math.min(0, y1)))), fill: st.color, fillOpacity: st.highlighted ? 0.2 : 0.12, stroke: 'none' }) : null,
@@ -965,25 +1010,25 @@ function AreaChart(p) { return h(LineChart, { ...p, area: true }); }
 
 /* ---------- BarChart ---------- */
 function BarChart({ title, description, data, x, xLabel, series, height, orientation = 'vertical', format = defaultFormat, xFormat = String, highlight, highlightSeries, palette = 'auto', valueLabels = 'auto', table = true, className }) {
-  const [ref, W] = useWidth(600); const uid = React.useId().replace(/:/g, '');
+  const [ref, W, fs, C] = useWidth(600); const uid = React.useId().replace(/:/g, '');
   const n = data.length; const m = series.length; const horiz = orientation === 'horizontal';
   const styles = pickStyles(series, { palette, highlight: highlightSeries }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key)); const ticks = niceTicks(lo, hi, 4);
-  const t0 = ticks[0]; const t1 = ticks[ticks.length - 1];
+  const t0 = ticks[0]; const t1 = ticks[ticks.length - 1]; const tf = axisFormat(format, ticks);
   let showVals = valueLabels === true || (valueLabels === 'auto' && n * m <= 12);
   const cats = data.map((d) => xFormat(d[x]));
   const fillFor = (d, si) => (m === 1 && highlight != null && d[x] === highlight ? HIGHLIGHT : m === 1 ? styles[0].color : barFill(uid, styles[si], si));
   let body; let Hh;
   if (!horiz) {
     Hh = height ?? 240;
-    const left = Math.max(...ticks.map((t) => format(t).length)) * CHAR + 10; const bottom = 26;
+    const left = Math.max(...ticks.map((t) => tf(t).length)) * C + 10; const bottom = 12 + 14 * fs;
     const pw = Math.max(40, W - left - 8); const band = pw / Math.max(1, n);
     // 'auto' drops value labels when the widest one cannot fit its bar slot (narrow screens); the table keeps the numbers.
-    if (valueLabels === 'auto' && showVals) { const widest = Math.max(...data.flatMap((d) => series.map((s) => format(Number(d[s.key]) || 0).length))) * CHAR; if (widest > band / m - 2) showVals = false; }
-    const top = showVals ? 20 : 10; const ph = Hh - top - bottom;
-    const bw = Math.min(48, (band * 0.72) / m); const Y = linear(t0, t1, top + ph, top); const stride = labelStride(cats, pw);
+    if (valueLabels === 'auto' && showVals) { const widest = Math.max(...data.flatMap((d) => series.map((s) => format(Number(d[s.key]) || 0).length))) * C; if (widest > band / m - 2) showVals = false; }
+    const top = showVals ? 8 + 12 * fs : 10; const ph = Hh - top - bottom;
+    const bw = Math.min(48, (band * 0.72) / m); const Y = linear(t0, t1, top + ph, top); const stride = labelStride(cats, pw, C);
     body = [
-      ticks.map((t) => h('g', { key: 't' + t }, h('line', { x1: left, x2: left + pw, y1: Y(t), y2: Y(t), stroke: t === 0 ? chrome.axis : chrome.grid }), h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, format(t)))),
+      ticks.map((t) => h('g', { key: 't' + t }, h('line', { x1: left, x2: left + pw, y1: Y(t), y2: Y(t), stroke: t === 0 ? chrome.axis : chrome.grid }), h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, tf(t)))),
       data.map((d, i) => { const gx = left + i * band + (band - bw * m) / 2; return h('g', { key: 'b' + i },
         series.map((s, si) => { const v = Number(d[s.key]) || 0; const ya = Y(Math.max(0, v)); const yb = Y(Math.min(0, v)); const bx = gx + si * bw;
           return h('g', { key: s.key }, h('rect', { x: bx + 1, y: ya, width: Math.max(1, bw - 2), height: Math.max(1, yb - ya), rx: 2, fill: fillFor(d, si) }),
@@ -991,12 +1036,12 @@ function BarChart({ title, description, data, x, xLabel, series, height, orienta
         i % stride === 0 ? h('text', { x: left + i * band + band / 2, y: Hh - 8, textAnchor: 'middle' }, cats[i]) : null); }),
     ];
   } else {
-    const rowH = Math.max(28, m * 16 + 12); Hh = height ?? n * rowH + 28;
-    const left = Math.min(W * 0.4, Math.max(...cats.map((c) => c.length)) * CHAR + 12); const right = showVals ? Math.max(...data.flatMap((d) => series.map((s) => format(Number(d[s.key]) || 0).length))) * CHAR + 12 : 12;
-    const top = 4; const bottom = 24; const pw = Math.max(40, W - left - right); const ph = Hh - top - bottom; const band = ph / Math.max(1, n);
-    const bh = Math.min(28, (band * 0.72) / m); const X = linear(t0, t1, left, left + pw); const tickStride = labelStride(ticks.map(format), pw);
+    const rowH = Math.max(28 * fs, m * 16 + 12); const bottom = 10 + 14 * fs; Hh = height ?? n * rowH + 4 + bottom;
+    const left = Math.min(W * 0.4, Math.max(...cats.map((c) => c.length)) * C + 12); const right = showVals ? Math.max(...data.flatMap((d) => series.map((s) => format(Number(d[s.key]) || 0).length))) * C + 12 : 12;
+    const top = 4; const pw = Math.max(40, W - left - right); const ph = Hh - top - bottom; const band = ph / Math.max(1, n);
+    const bh = Math.min(28, (band * 0.72) / m); const X = linear(t0, t1, left, left + pw); const tickStride = labelStride(ticks.map(tf), pw, C);
     body = [
-      ticks.map((t, ti) => h('g', { key: 't' + t }, h('line', { y1: top, y2: top + ph, x1: X(t), x2: X(t), stroke: t === 0 ? chrome.axis : chrome.grid }), ti % tickStride === 0 ? h('text', { y: Hh - 6, x: X(t), textAnchor: 'middle' }, format(t)) : null)),
+      ticks.map((t, ti) => h('g', { key: 't' + t }, h('line', { y1: top, y2: top + ph, x1: X(t), x2: X(t), stroke: t === 0 ? chrome.axis : chrome.grid }), ti % tickStride === 0 ? h('text', { y: Hh - 6, x: X(t), textAnchor: 'middle' }, tf(t)) : null)),
       data.map((d, i) => { const gy = top + i * band + (band - bh * m) / 2; return h('g', { key: 'b' + i },
         h('text', { x: left - 8, y: top + i * band + band / 2, dy: '0.32em', textAnchor: 'end', className: 'md-chart-cat' }, cats[i]),
         series.map((s, si) => { const v = Number(d[s.key]) || 0; const xa = X(Math.min(0, v)); const xb = X(Math.max(0, v)); const by = gy + si * bh;
@@ -1013,19 +1058,25 @@ function BarChart({ title, description, data, x, xLabel, series, height, orienta
 }
 
 /* ---------- DonutChart ---------- */
-function DonutChart({ title, description, data, format = defaultFormat, highlight, centerLabel = 'Total', centerValue, size = 200, max = 6, otherLabel = 'Other', table = true, className }) {
+// Default: one grey ramp, largest slice strongest (part-to-whole needs no hue identity); `highlight` is the only red.
+// palette="categorical" only when slice identity must match another chart on the page.
+function DonutChart({ title, description, data, format = defaultFormat, highlight, palette = 'mono', centerLabel = 'Total', centerValue, size = 200, max = 6, otherLabel = 'Other', table = true, className }) {
+  const uid = React.useId().replace(/:/g, '');
   const { total, slices } = donutSlices(data, { max, otherLabel });
-  let g = 0;
-  const colors = slices.map((s, i) => s.other ? { color: OTHER, marker: 'plus' } : highlight != null ? (s.label === highlight ? { color: HIGHLIGHT, marker: 'circle' } : { ...monoStyle(Math.min(2, g++)) }) : seriesStyle(Math.min(5, i)));
-  const r = size / 2; const ir = r * 0.62; const pad = slices.filter((s) => s.value > 0).length > 1 ? 0.025 : 0;
+  const hl = (s) => highlight != null && s.label === highlight; const cat = palette === 'categorical' && highlight == null;
+  const n = slices.filter((s) => !s.other && !hl(s)).length; const lo = n >= 6 ? 2 : 3; let g = 0;
+  const colors = slices.map((s, i) => s.other ? `url(#${uid}-other)` : hl(s) ? HIGHLIGHT : cat ? seriesStyle(Math.min(5, i)).color : sequential(n <= 1 ? 7 : 7 - (g++ * (7 - lo)) / (n - 1)));
+  const r = size / 2; const ir = r * 0.62; const sep = slices.filter((s) => s.value > 0).length > 1;
   const pct = (s) => (Math.round(s.share * 1000) / 10).toString().replace(/\.0$/, '') + '%';
+  // Centre text is sized from the hole, so larger text settings cannot push it into the ring.
   const svg = h('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}`, role: 'img', className: 'md-chart-svg md-donut-svg',
     'aria-label': `Donut chart. ${centerLabel} ${format(total)}. ` + slices.map((s) => `${s.label} ${pct(s)}`).join(', ') + '.' },
-    slices.map((s, i) => s.value > 0 ? h('path', { key: i, d: arcPath(r, r, r, ir, s.a0 + pad / 2, Math.max(s.a0 + pad / 2 + 0.001, s.a1 - pad / 2)), fill: colors[i].color }) : null),
-    h('text', { x: r, y: r - 8, textAnchor: 'middle', className: 'md-donut-label' }, centerLabel),
-    h('text', { x: r, y: r + 14, textAnchor: 'middle', className: 'md-donut-value' }, centerValue ?? format(total)));
-  const legend = h('ul', { className: 'md-donut-legend' }, slices.map((s, i) => h('li', { key: i, className: s.label === highlight ? 'is-highlight' : undefined },
-    h('svg', { width: 12, height: 12, 'aria-hidden': true }, h('rect', { width: 12, height: 12, rx: 3, fill: colors[i].color })),
+    h('defs', null, h('pattern', { id: `${uid}-other`, width: 6, height: 6, patternUnits: 'userSpaceOnUse' }, h('rect', { width: 6, height: 6, fill: OTHER }), h('path', { d: PATTERNS[1], stroke: 'var(--surface)', strokeWidth: 1.5, strokeLinecap: 'round' }))),
+    slices.map((s, i) => s.value > 0 ? h('path', { key: i, d: arcPath(r, r, r, ir, s.a0, Math.max(s.a0 + 0.001, s.a1)), fill: colors[i], stroke: sep ? 'var(--surface)' : undefined, strokeWidth: sep ? 2 : undefined, strokeLinejoin: 'round' }) : null),
+    h('text', { x: r, y: r - ir * 0.13, textAnchor: 'middle', className: 'md-donut-label', style: { fontSize: `min(var(--type-caption-font-size), ${Math.round(ir * 0.18)}px)` } }, centerLabel),
+    h('text', { x: r, y: r + ir * 0.23, textAnchor: 'middle', className: 'md-donut-value', style: { fontSize: `min(var(--type-heading-font-size), ${Math.round(ir * 0.33)}px)` } }, centerValue ?? format(total)));
+  const legend = h('ul', { className: 'md-donut-legend' }, slices.map((s, i) => h('li', { key: i, className: hl(s) ? 'is-highlight' : undefined },
+    h('svg', { width: 12, height: 12, 'aria-hidden': true, className: 'md-chart-swatch' }, h('rect', { width: 12, height: 12, rx: 3, fill: colors[i] })),
     h('span', { className: 'md-donut-name' }, s.label), h('span', { className: 'md-donut-num' }, format(s.value)), h('span', { className: 'md-donut-pct' }, pct(s)))));
   const cols = [{ key: 'label', label: 'Item' }, { key: 'value', label: 'Value', numeric: true, render: (r) => format(r.value) }, { key: 'share', label: 'Share', numeric: true, render: pct }];
   return h(ChartFrame, { title, description, kind: 'donut chart', tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
@@ -1072,13 +1123,18 @@ function maskAmountIN(input, { decimals = 2, maxDigits = 13 } = {}) {
   return { display: groupIN(int) + (frac !== null ? '.' + frac : ''), value };
 }
 
-/** Indian mobile: drops a +91 / 91 / 0 prefix, keeps 10 digits, shows '98765 43210'. */
+/** Indian mobile: shows '98765 43210'. A +91 / 91 / 0091 / 0 prefix is dropped only once the whole number is there (12, 14 or
+ *  11 digits, and the rest is a mobile: the same rule as parsePhoneIN), so 91234 56789 stays as typed and a pasted
+ *  '0091 98765 43210' works. Until then the digits are kept and shown after the prefix ('91 98765 4'), so no typed digit is
+ *  dropped or changed silently (a pasted '+91' is always dropped); `value` is then longer than 10 digits and isMobileIN is false. */
 function maskPhoneIN(input) {
-  let d = String(input ?? '').replace(/\D/g, '');
-  if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
-  else if (d.length > 10 && d.startsWith('0')) d = d.slice(1);
-  d = d.slice(0, 10);
-  return { display: d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d, value: d };
+  const s = String(input ?? ''); let d = s.replace(/\D/g, '');
+  if (/^\s*\(?\+91/.test(s)) d = d.slice(2); // an explicit +91 (pasted) is always the country code
+  const p = d.startsWith('00') ? 4 : d.startsWith('91') ? 2 : d.startsWith('0') ? 1 : 0; // length of the prefix being typed, if any
+  d = d.slice(0, 10 + p);
+  if (d.length === 10 + p && p && (p !== 4 || d.startsWith('0091')) && /^[6-9]/.test(d.slice(p))) d = d.slice(p);
+  const five = (x) => (x.length > 5 ? x.slice(0, 5) + ' ' + x.slice(5) : x);
+  return { display: d.length > 10 ? d.slice(0, p) + ' ' + five(d.slice(p)) : five(d), value: d };
 }
 /** Valid Indian mobile number: 10 digits starting 6 to 9. */
 const isMobileIN = (digits) => /^[6-9]\d{9}$/.test(String(digits ?? ''));
@@ -1154,7 +1210,7 @@ const LABELS = {
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     daysShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
     prevMonth: 'Previous month', nextMonth: 'Next month', today: 'Today', clear: 'Clear', apply: 'Apply', cancel: 'Cancel',
-    start: 'Start date', end: 'End date', choose: 'Choose dates', chooseDate: 'Choose date', selected: 'selected', presets: 'Quick ranges',
+    start: 'Start date', end: 'End date', choose: 'Choose dates', chooseDate: 'Choose date', error: 'Error:', selected: 'selected', presets: 'Quick ranges',
     format: 'DD/MM/YYYY', invalid: 'Enter a real date, like 31/03/2027', beforeMin: 'Date must be on or after', afterMax: 'Date must be on or before', order: 'End date must be on or after the start date',
     p: { today: 'Today', yesterday: 'Yesterday', last7: 'Last 7 days', last30: 'Last 30 days', thisMonth: 'This month', lastMonth: 'Last month', thisFY: 'This financial year', lastFY: 'Last financial year' },
   },
@@ -1164,7 +1220,7 @@ const LABELS = {
     days: ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'],
     daysShort: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
     prevMonth: 'पिछला महीना', nextMonth: 'अगला महीना', today: 'आज', clear: 'हटाएँ', apply: 'लागू करें', cancel: 'रद्द करें',
-    start: 'शुरू की तारीख़', end: 'आख़िरी तारीख़', choose: 'तारीख़ें चुनें', chooseDate: 'तारीख़ चुनें', selected: 'चुनी गई', presets: 'तुरंत चुनें',
+    start: 'शुरू की तारीख़', end: 'आख़िरी तारीख़', choose: 'तारीख़ें चुनें', chooseDate: 'तारीख़ चुनें', error: 'त्रुटि:', selected: 'चुनी गई', presets: 'तुरंत चुनें',
     format: 'दिन/महीना/साल', invalid: 'सही तारीख़ लिखें, जैसे 31/03/2027', beforeMin: 'तारीख़ इससे पहले की नहीं हो सकती:', afterMax: 'तारीख़ इसके बाद की नहीं हो सकती:', order: 'आख़िरी तारीख़ शुरू की तारीख़ से पहले नहीं हो सकती',
     p: { today: 'आज', yesterday: 'कल', last7: 'पिछले 7 दिन', last30: 'पिछले 30 दिन', thisMonth: 'इस महीने', lastMonth: 'पिछले महीने', thisFY: 'इस वित्त वर्ष', lastFY: 'पिछले वित्त वर्ष' },
   },
@@ -1336,7 +1392,7 @@ __m['dates'] = (function () {
 // "today" is the date in IST, financial-year presets, English or Hindi labels (locale 'en' | 'hi').
 // Keyboard: WAI-ARIA APG Date Picker Dialog + Grid. Range behaviour: React Aria RangeCalendar (click start, click end, preview between).
 var React = window.React;
-var { Icon, IconButton } = __m['monodot'];
+var { Icon, IconButton, logicalKey } = __m['monodot'];
 var { todayIST, addDays, addMonths, startOfMonth, startOfWeek, endOfWeek, monthGrid, compareDates, parseDateInput, formatDate, formatDateRange, labelsFor, rangePresets, inRange, clampDate } = __m['date-core'];
 var { todayIST, addDays, addMonths, formatDate, formatDateRange, parseDateInput, rangePresets, financialYear, monthGrid, labelsFor } = __m['date-core'];
 
@@ -1369,7 +1425,7 @@ function Calendar({ value, defaultValue, onChange, range = false, min, max, isDa
     setAnchor(null); setHover(null); setMsg(`${formatDateRange(s, e, { locale })} ${L.selected}`); commit({ start: s, end: e });
   };
   const onKey = (e) => {
-    const k = e.key; let d = null;
+    const k = logicalKey(e); let d = null;
     if (k === 'ArrowLeft') d = addDays(focused, -1); else if (k === 'ArrowRight') d = addDays(focused, 1);
     else if (k === 'ArrowUp') d = addDays(focused, -7); else if (k === 'ArrowDown') d = addDays(focused, 7);
     else if (k === 'Home') d = startOfWeek(focused, weekStart); else if (k === 'End') d = endOfWeek(focused, weekStart);
@@ -1377,6 +1433,8 @@ function Calendar({ value, defaultValue, onChange, range = false, min, max, isDa
     if (d) { e.preventDefault(); moveTo(d); if (anchor) setHover(clampDate(d, min, max)); }
   };
   const lo = anchor && hover ? (hover < anchor ? hover : anchor) : sel.start; const hi = anchor && hover ? (hover < anchor ? anchor : hover) : anchor ? anchor : sel.end;
+  // At min/max the month buttons are aria-disabled, not disabled: a disabled button drops focus to <body> (APG Date Picker Dialog).
+  const atMin = !!min && view <= startOfMonth(min); const atMax = !!max && addMonths(last, 1) > max;
   const heads = Array.from({ length: 7 }, (_, i) => (i + weekStart) % 7);
   const grid = (m, gi) => {
     const tid = `${id}-t${gi}`;
@@ -1396,11 +1454,23 @@ function Calendar({ value, defaultValue, onChange, range = false, min, max, isDa
   };
   return h('div', { ref: root, className: cx('md-cal', months > 1 && 'is-multi', className), role: 'group', 'aria-label': label || (range ? L.choose : L.chooseDate), lang: isHi(locale) ? 'hi' : undefined, onKeyDown: onKey },
     h('div', { className: 'md-cal-nav' },
-      h(IconButton, { icon: 'chevron-left', label: L.prevMonth, variant: 'ghost', size: 'sm', disabled: !!min && view <= startOfMonth(min), onClick: () => { setView(addMonths(view, -1)); setFocused(clampDate(addMonths(focused, -1), min, max)); } }),
-      h(IconButton, { icon: 'chevron-right', label: L.nextMonth, variant: 'ghost', size: 'sm', disabled: !!max && addMonths(last, 1) > max, onClick: () => { setView(addMonths(view, 1)); setFocused(clampDate(addMonths(focused, 1), min, max)); } })),
+      h(IconButton, { icon: 'chevron-left', label: L.prevMonth, variant: 'ghost', size: 'sm', 'aria-disabled': atMin || undefined, onClick: () => { if (atMin) return; setView(addMonths(view, -1)); setFocused(clampDate(addMonths(focused, -1), min, max)); } }),
+      h(IconButton, { icon: 'chevron-right', label: L.nextMonth, variant: 'ghost', size: 'sm', 'aria-disabled': atMax || undefined, onClick: () => { if (atMax) return; setView(addMonths(view, 1)); setFocused(clampDate(addMonths(focused, 1), min, max)); } })),
     h('div', { className: 'md-cal-months' }, Array.from({ length: months }, (_, i) => grid(addMonths(view, i), i))),
     h('div', { className: 'md-visually-hidden', role: 'status' }, msg));
 }
+
+/* ---------- Field parts shared by the pickers: the forms.js Field layout (label, hint, error, then control) ---------- */
+// The format hint stays visible next to an error: the user needs it most when the date was wrong.
+const fieldMsgs = (id, hint, err, L) => [
+  h('div', { key: 'h', id: id + '-hint', className: 'md-field-hint' }, hint || L.format),
+  err ? h('div', { key: 'e', id: id + '-error', className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, L.error + ' '), err)) : null];
+const describedBy = (id, err) => (err ? `${id}-error ${id}-hint` : id + '-hint');
+// Anchored popover on wider screens; on phones a bottom sheet over a scrim, with a handle, like Sheet.
+// Named by aria-labelledby on a hidden copy of the label, which may be JSX. tabIndex -1 keeps focus inside when the panel's padding is clicked.
+const popPanel = (p, id, title, label, className, kids) => p.open ? [h('div', { key: 's', className: 'md-date-scrim', 'aria-hidden': true }),
+  h('div', { key: 'p', ref: p.panel, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id + '-dlg', tabIndex: -1, className, onKeyDown: p.onKeyDown },
+    h('span', { id: id + '-dlg', hidden: true }, title, label ? ': ' : null, label), h('span', { className: 'md-sheet-handle md-date-handle', 'aria-hidden': true }), ...kids)] : null;
 
 /* ---------- Popup shared by the pickers: modal dialog, focus trapped, Escape returns focus ---------- */
 function usePopup() {
@@ -1410,17 +1480,20 @@ function usePopup() {
     if (!open) return;
     // The calendar focuses its day itself (autoFocus); this only covers a panel without one.
     const t = setTimeout(() => { const p = panel.current; if (!p || p.contains(document.activeElement)) return; const el = p.querySelector('.md-cal-day[tabindex="0"]') || p.querySelector('button'); el && el.focus(); }, 0);
-    const away = (e) => { if (panel.current && !panel.current.contains(e.target) && !(btn.current && btn.current.contains(e.target))) close(false); };
-    document.addEventListener('mousedown', away);
-    return () => { clearTimeout(t); document.removeEventListener('mousedown', away); };
+    // A press outside closes without moving focus (the user is going somewhere else); a tap on the phone scrim returns focus to the button.
+    const away = (e) => { if (panel.current && !panel.current.contains(e.target) && !(btn.current && btn.current.contains(e.target))) close(!!(e.target.closest && e.target.closest('.md-date-scrim'))); };
+    // Escape still closes if focus has left the panel (e.g. a click on its padding in a browser that does not focus it).
+    const esc = (e) => { if (e.key === 'Escape' && panel.current && !panel.current.contains(document.activeElement)) { e.preventDefault(); close(); } };
+    document.addEventListener('mousedown', away); document.addEventListener('keydown', esc);
+    return () => { clearTimeout(t); document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
   }, [open]);
   const onKeyDown = (e) => {
-    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
     if (e.key !== 'Tab') return;
     const els = [...panel.current.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), [tabindex="0"]')];
-    if (!els.length) return; const first = els[0], lastEl = els[els.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
-    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    if (!els.length) return; const first = els[0], lastEl = els[els.length - 1]; const at = els.indexOf(document.activeElement);
+    if (e.shiftKey && at <= 0) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && (at === -1 || at === els.length - 1)) { e.preventDefault(); first.focus(); }
   };
   return { open, setOpen, close, btn, panel, onKeyDown };
 }
@@ -1447,19 +1520,19 @@ function DatePicker({ label, value, defaultValue, onChange, min, max, isDateDisa
   const [inner, setInner] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : inner;
   const set = (d) => { if (value === undefined) setInner(d); onChange && onChange(d); };
   const t = useDateText(cur, locale, set, { min, max }); const p = usePopup();
-  const err = error || t.err; const hintId = id + '-hint';
-  return h('div', { className: cx('md-field md-datepicker', className), lang: isHi(locale) ? 'hi' : undefined },
+  const err = error || t.err;
+  return h('div', { className: cx('md-field md-datepicker', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined },
     h('label', { className: 'md-field-label', htmlFor: id }, label),
-    h('div', { id: hintId, className: cx('md-field-hint', err && 'is-error') }, err || hint || L.format),
+    ...fieldMsgs(id, hint, err, L),
     h('div', { className: 'md-date-row' },
-      h('input', { id, name, className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, value: t.text, disabled, 'aria-describedby': hintId, 'aria-invalid': err ? 'true' : undefined,
+      h('input', { id, name, className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, value: t.text, disabled, 'aria-describedby': describedBy(id, err), 'aria-invalid': err ? 'true' : undefined,
         onChange: (e) => t.setText(e.target.value), onBlur: t.blur, onKeyDown: (e) => { if (e.key === 'Enter') t.blur(); if (e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); p.setOpen(true); } } }),
       h('button', { ref: p.btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', disabled, 'aria-label': `${L.chooseDate}${cur ? ', ' + formatDate(cur, { style: 'long', locale }) : ''}`, 'aria-haspopup': 'dialog', 'aria-expanded': p.open, onClick: () => p.setOpen(!p.open) }, h(Icon, { name: 'calendar' }))),
-    p.open ? h('div', { ref: p.panel, role: 'dialog', 'aria-modal': 'true', 'aria-label': `${L.chooseDate}: ${label}`, className: 'md-date-pop', onKeyDown: p.onKeyDown },
-      h(Calendar, { value: cur, onChange: (d) => { set(d); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, autoFocus: true }),
-      h('div', { className: 'md-date-foot' },
+    popPanel(p, id, L.chooseDate, label, 'md-date-pop', [
+      h(Calendar, { key: 'c', value: cur, onChange: (d) => { set(d); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, autoFocus: true }),
+      h('div', { key: 'f', className: 'md-date-foot' },
         h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm', onClick: () => { set(clampDate(today || todayIST(), min, max)); p.close(); } }, L.today),
-        h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm', onClick: () => p.close() }, L.cancel))) : null);
+        h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm', onClick: () => p.close() }, L.cancel))]));
 }
 
 /* ---------- DateRangePicker ---------- */
@@ -1472,21 +1545,21 @@ function DateRangePicker({ label, value, defaultValue, onChange, min, max, isDat
   const te = useDateText(cur.end, locale, (d) => set({ start: cur.start, end: d }), { min: cur.start || min, max });
   const p = usePopup();
   const list = presets === true ? rangePresets(today || todayIST(), locale).filter((x) => (!min || x.start >= min) && (!max || x.end <= max)) : presets || [];
-  const err = error || ts.err || te.err; const hintId = id + '-hint';
+  const err = error || ts.err || te.err; const desc = describedBy(id, err);
   const [phone, setPhone] = React.useState(false);
   React.useEffect(() => { if (typeof matchMedia !== 'function') return; const mq = matchMedia('(max-width: 599px)'); const f = () => setPhone(mq.matches); f(); mq.addEventListener && mq.addEventListener('change', f); return () => mq.removeEventListener && mq.removeEventListener('change', f); }, []);
-  return h('fieldset', { className: cx('md-fieldset md-field md-datepicker md-daterange', className), lang: isHi(locale) ? 'hi' : undefined, 'aria-describedby': hintId },
+  return h('fieldset', { className: cx('md-fieldset md-field md-datepicker md-daterange', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined, 'aria-describedby': desc },
     h('legend', { className: 'md-field-label' }, label),
-    h('div', { id: hintId, className: cx('md-field-hint', err && 'is-error') }, err || hint || L.format),
+    ...fieldMsgs(id, hint, err, L),
     h('div', { className: 'md-date-row' },
-      h('input', { id: id + '-s', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': startLabel || L.start, value: ts.text, disabled, 'aria-invalid': ts.err || error ? 'true' : undefined, 'aria-describedby': hintId, onChange: (e) => ts.setText(e.target.value), onBlur: ts.blur, onKeyDown: (e) => e.key === 'Enter' && ts.blur() }),
+      h('input', { id: id + '-s', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': startLabel || L.start, value: ts.text, disabled, 'aria-invalid': ts.err || error ? 'true' : undefined, 'aria-describedby': desc, onChange: (e) => ts.setText(e.target.value), onBlur: ts.blur, onKeyDown: (e) => e.key === 'Enter' && ts.blur() }),
       h('span', { className: 'md-date-dash', 'aria-hidden': true }, '–'),
-      h('input', { id: id + '-e', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': endLabel || L.end, value: te.text, disabled, 'aria-invalid': te.err || error ? 'true' : undefined, 'aria-describedby': hintId, onChange: (e) => te.setText(e.target.value), onBlur: te.blur, onKeyDown: (e) => e.key === 'Enter' && te.blur() }),
+      h('input', { id: id + '-e', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': endLabel || L.end, value: te.text, disabled, 'aria-invalid': te.err || error ? 'true' : undefined, 'aria-describedby': desc, onChange: (e) => te.setText(e.target.value), onBlur: te.blur, onKeyDown: (e) => e.key === 'Enter' && te.blur() }),
       h('button', { ref: p.btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', disabled, 'aria-label': `${L.choose}${cur.start ? ', ' + formatDateRange(cur.start, cur.end, { locale }) : ''}`, 'aria-haspopup': 'dialog', 'aria-expanded': p.open, onClick: () => p.setOpen(!p.open) }, h(Icon, { name: 'calendar-range' }))),
-    p.open ? h('div', { ref: p.panel, role: 'dialog', 'aria-modal': 'true', 'aria-label': `${L.choose}: ${label}`, className: 'md-date-pop md-range-pop', onKeyDown: p.onKeyDown },
-      list.length ? h('div', { className: 'md-range-presets', role: 'group', 'aria-label': L.presets }, list.map((x) => h('button', { key: x.id, type: 'button', className: cx('md-range-preset', cur.start === x.start && cur.end === x.end && 'is-on'), 'aria-pressed': cur.start === x.start && cur.end === x.end,
+    popPanel(p, id, L.choose, label, 'md-date-pop md-range-pop', [
+      list.length ? h('div', { key: 'r', className: 'md-range-presets', role: 'group', 'aria-label': L.presets }, list.map((x) => h('button', { key: x.id, type: 'button', className: cx('md-range-preset', cur.start === x.start && cur.end === x.end && 'is-on'), 'aria-pressed': cur.start === x.start && cur.end === x.end,
         onClick: () => { set({ start: x.start, end: x.end }); p.close(); } }, x.label))) : null,
-      h(Calendar, { range: true, value: cur, onChange: (v) => { set(v); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, months: phone ? 1 : months, autoFocus: true })) : null);
+      h(Calendar, { key: 'c', range: true, value: cur, onChange: (v) => { set(v); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, months: phone ? 1 : months, autoFocus: true })]));
 }
 
 return { todayIST, addDays, addMonths, formatDate, formatDateRange, parseDateInput, rangePresets, financialYear, monthGrid, labelsFor, Calendar, DatePicker, DateRangePicker };
@@ -1560,7 +1633,7 @@ function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+
   const onKey = (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
-    else if (e.key === 'Enter') { e.preventDefault(); run(flat[act]); }
+    else if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); run(flat[act]); } // the Enter that ends an IME composition is not a command
   };
   let n = -1;
   return h('dialog', { ref: dlg, className: cx('md-dialog md-cmd', className), 'aria-label': label,
@@ -1576,7 +1649,7 @@ function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+
           g.name ? h('div', { id: `${id}-g-${gi}`, role: 'presentation', className: 'md-cmd-group-label' }, g.name) : null,
           g.items.map(({ c }) => { n += 1; const i = n;
             return h('div', { key: c.id || c.label, id: `${id}-o-${i}`, role: 'option', 'aria-selected': i === act, 'aria-disabled': c.disabled || undefined, 'data-active': i === act,
-              className: cx('md-cmd-item', i === act && 'is-active'), onMouseMove: () => !c.disabled && active !== i && setActive(i), onClick: () => run(c) },
+              className: cx('md-cmd-item', i === act && 'is-active md-is-active-desc'), onMouseMove: () => !c.disabled && active !== i && setActive(i), onClick: () => run(c) },
               c.icon ? h(Icon, { icon: c.icon, size: 'sm' }) : null, h('span', { className: 'md-cmd-label' }, c.label),
               c.shortcut ? h('kbd', { className: 'md-kbd', 'aria-label': formatShortcut(c.shortcut).replace(/\+/g, ' ') }, formatShortcut(c.shortcut)) : null); })))
           : h('div', { className: 'md-cmd-empty' }, emptyText)),
@@ -1594,9 +1667,9 @@ return { isMac, formatShortcut, matchShortcut, scoreCommand, CommandPalette, Com
 })();
 __m['tree'] = (function () {
 // Monodot TreeView: files, folders, nested navigation. WAI-ARIA APG Tree View pattern (roving tabindex, type-ahead, * expands siblings).
-// Behaviour cross-checked with React Aria Tree and Ariakit. Nodes: [{ id, label, icon?, children?, disabled?, href? }].
+// Behaviour cross-checked with React Aria Tree and Ariakit. Nodes: [{ id, label, icon?, meta?, children?, disabled? }]; navigate with onAction.
 var React = window.React;
-var { Icon } = __m['monodot'];
+var { Icon, logicalKey } = __m['monodot'];
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -1625,14 +1698,14 @@ function TreeView({ items, label, expanded: expProp, defaultExpanded, onExpanded
   const go = (id) => { setFocus(id); want.current = true; };
   const onKey = (e) => {
     const i = vis.findIndex((v) => v.n.id === cur); if (i < 0) return; const v = vis[i]; const n = v.n; const has = !!(n.children && n.children.length);
-    const k = e.key; let handled = true;
+    const k = logicalKey(e); let handled = true; // ArrowRight/Left swap in RTL: "expand" points along the reading direction
     if (k === 'ArrowDown') { if (vis[i + 1]) go(vis[i + 1].n.id); }
     else if (k === 'ArrowUp') { if (vis[i - 1]) go(vis[i - 1].n.id); }
     else if (k === 'ArrowRight') { if (has && !expanded.has(n.id)) toggle(n.id, true); else if (has) go(n.children[0].id); }
     else if (k === 'ArrowLeft') { if (has && expanded.has(n.id)) toggle(n.id, false); else if (v.parent != null) go(v.parent); }
     else if (k === 'Home') go(vis[0].n.id);
     else if (k === 'End') go(vis[vis.length - 1].n.id);
-    else if (k === 'Enter') { select(n); onAction && !n.disabled && onAction(n); }
+    else if (k === 'Enter') { select(n); if (has && selectionMode === 'none') toggle(n.id); onAction && !n.disabled && onAction(n); } // same as a click
     else if (k === ' ' && selectionMode !== 'none') select(n, true);
     else if (k === '*') { const sibs = (v.parent == null ? items : findNode(items, v.parent).children).filter((x) => x.children && x.children.length); const s = new Set(expanded); sibs.forEach((x) => s.add(x.id)); setExp(s); }
     else if (k.length === 1 && /\S/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -1648,7 +1721,7 @@ function TreeView({ items, label, expanded: expProp, defaultExpanded, onExpanded
       'aria-expanded': has ? open : undefined, 'aria-selected': selectionMode === 'none' ? undefined : sel, 'aria-disabled': n.disabled || undefined, className: 'md-tree-item',
       onFocus: (e) => { if (e.target === e.currentTarget && focus !== n.id) setFocus(n.id); },
       onClick: (e) => { e.stopPropagation(); setFocus(n.id); if (has && e.target.closest('.md-tree-twisty')) return toggle(n.id); select(n, e.metaKey || e.ctrlKey); if (has && selectionMode === 'none') toggle(n.id); onAction && !n.disabled && onAction(n); } },
-      h('div', { className: cx('md-tree-row', sel && 'is-sel', n.disabled && 'is-disabled'), style: { '--md-tree-depth': depth - 1 } },
+      h('div', { className: cx('md-tree-row', sel && 'is-sel md-is-selected', n.disabled && 'is-disabled'), style: { '--md-tree-depth': depth - 1 } },
         has ? h('span', { className: cx('md-tree-twisty', open && 'is-open'), 'aria-hidden': true }, h(Icon, { name: 'chevron-right', size: 'sm' })) : h('span', { className: 'md-tree-twisty', 'aria-hidden': true }),
         n.icon !== null ? h(Icon, { icon: n.icon || (has ? (open ? 'folder-open' : 'folder') : 'file'), size: 'sm' }) : null,
         h('span', { className: 'md-tree-label' }, n.label),
@@ -1667,10 +1740,12 @@ __m['datatable'] = (function () {
 // State model: TanStack Table (controlled or internal state, `manual` for server-side data). Keyboard: WAI-ARIA APG Data Grid
 // (one tab stop, arrows move between cells, Home/End, Ctrl+Home/End, PageUp/PageDown). Sort semantics: aria-sort on the header.
 var React = window.React;
-var { Icon, Button, Pagination, Skeleton, Popover } = __m['monodot'];
+var { Icon, Button, Pagination, Skeleton, Popover, logicalKey } = __m['monodot'];
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
+let warnedKey = false;
+const warnKey = () => { if (warnedKey || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warnedKey = true; if (typeof console !== 'undefined') console.warn('[monodot] DataTable: rows need a unique `id` or `rowKey`; falling back to the row index.'); };
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Default comparison: numbers as numbers, text with numeric collation ("Item 2" before "Item 10"). Empty values last. */
@@ -1716,15 +1791,20 @@ function DataTable(props) {
   React.useEffect(() => { if (layout !== 'auto' || typeof ResizeObserver === 'undefined' || !wrap.current) return; const ro = new ResizeObserver(([e]) => setNarrow(e.contentRect.width < cardBreakpoint)); ro.observe(wrap.current); return () => ro.disconnect(); }, [layout, cardBreakpoint]);
   const cards = layout === 'cards' || (layout === 'auto' && narrow);
   const cols = columns.filter((c) => !hidden.includes(c.key));
-  const keyOf = (r, i) => (typeof rowKey === 'function' ? rowKey(r) : r[rowKey] ?? i);
+  // Rows without a key fall back to their index in `rows`, the same on every page, filter and in bulkActions.
+  const srcIndex = React.useMemo(() => new Map(rows.map((r, i) => [r, i])), [rows]);
+  const keyOf = (r) => { const k = typeof rowKey === 'function' ? rowKey(r) : r[rowKey]; if (k != null) return k; warnKey(); return srcIndex.get(r); };
   const res = manual ? { rows, filtered: rows, total: totalRows ?? rows.length, pageCount: Math.max(1, Math.ceil((totalRows ?? rows.length) / pageSize)), page } : processRows(rows, columns, { sort, query, filters, page, pageSize });
   const filtering = !!(query && query.trim()) || Object.values(filters).some((v) => v != null && v !== '');
   const selSet = new Set(selected);
   const allKeys = res.filtered.map(keyOf); const onCount = allKeys.filter((k) => selSet.has(k)).length;
   const toggleRow = (k) => setSelected(selSet.has(k) ? selected.filter((x) => x !== k) : [...selected, k]);
   const toggleAll = () => setSelected(onCount === allKeys.length ? selected.filter((k) => !allKeys.includes(k)) : [...new Set([...selected, ...allKeys])]);
-  const cycleSort = (c) => { const next = !sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null; setSort(next); setPage(1); };
   const [status, setStatus] = React.useState('');
+  const dirText = (c, d) => (c.numeric ? (d === 'asc' ? 'low to high' : 'high to low') : d === 'asc' ? 'A to Z' : 'Z to A');
+  const applySort = (next) => { setSort(next); setPage(1); const c = next && columns.find((x) => x.key === next.key);
+    setStatus(c ? `Sorted by ${c.label}, ${next.dir === 'asc' ? 'ascending' : 'descending'}` : 'Sort removed'); };
+  const cycleSort = (c) => applySort(!sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null);
   React.useEffect(() => { if (!loading && !error) setStatus(filtering ? `${res.total} row${res.total === 1 ? '' : 's'} found` : ''); }, [res.total, filtering, loading, error]);
 
   // Keyboard grid: active cell { r, c }, r = 0 is the header row.
@@ -1735,12 +1815,15 @@ function DataTable(props) {
     if (!wantFocus.current || !grid.current) return; wantFocus.current = false;
     const cell = grid.current.querySelector(`[data-cell="${act.r}-${act.c}"]`); if (!cell) return;
     const inner = cell.querySelector(FOCUSABLE); (inner || cell).focus();
+    // Keep the focused cell clear of the sticky header row (WCAG 2.4.11).
+    const sc = cell.closest('.md-dt-scroll'); const th = grid.current.tHead;
+    if (act.r > 0 && sc && th) { const d = cell.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientTop - th.offsetHeight; if (d < 0) sc.scrollTop += d; }
   });
   const move = (r, c) => { setActive({ r: Math.max(0, Math.min(nRows - 1, r)), c: Math.max(0, Math.min(nCols - 1, c)) }); wantFocus.current = true; };
   const onGridKey = (e) => {
     if (!keyboardNavigation) return;
     const t = e.target; if (t.matches('input[type=text], input:not([type]), select, textarea')) return;
-    const { r, c } = act; const ctrl = e.ctrlKey || e.metaKey; const k = e.key;
+    const { r, c } = act; const ctrl = e.ctrlKey || e.metaKey; const k = logicalKey(e); // RTL: ArrowLeft moves to the visual left
     const map = { ArrowRight: [r, c + 1], ArrowLeft: [r, c - 1], ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], Home: ctrl ? [0, 0] : [r, 0], End: ctrl ? [nRows - 1, nCols - 1] : [r, nCols - 1], PageDown: [r + 5, c], PageUp: [r - 5, c] };
     if (map[k]) { e.preventDefault(); move(...map[k]); }
   };
@@ -1750,13 +1833,19 @@ function DataTable(props) {
   } : {};
   // Controls inside cells are not separate tab stops: the grid has one tab stop (APG).
   React.useEffect(() => { if (!keyboardNavigation || !grid.current) return; grid.current.querySelectorAll('[data-cell] ' + FOCUSABLE.split(', ').join(', [data-cell] ')).forEach((el) => { const cell = el.closest('[data-cell]'); el.tabIndex = cell && cell.getAttribute('tabindex') === '0' ? 0 : -1; if (cell && cell.getAttribute('tabindex') === '0') cell.tabIndex = -1; }); });
+  // Buttons that remove themselves ("Clear selection", "Clear filters") hand focus to the next sensible control (WCAG 2.4.3).
+  const refocus = React.useRef(null);
+  React.useEffect(() => { const sel = refocus.current; if (!sel || !wrap.current) return; refocus.current = null; const el = wrap.current.querySelector(sel); if (el) el.focus(); });
 
+  const indet = (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; };
   const selectCol = (r, k, labelText) => h(r === 0 ? 'th' : 'td', { key: '__sel', scope: r === 0 ? 'col' : undefined, className: 'md-dt-sel', ...cellProps(r, 0) },
     // The label makes a 44px touch target around the 20px box.
     h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': labelText, checked: r === 0 ? onCount > 0 && onCount === allKeys.length : selSet.has(k),
-      ref: r === 0 ? (el) => { if (el) el.indeterminate = onCount > 0 && onCount < allKeys.length; } : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) })));
+      ref: r === 0 ? indet : undefined, onChange: () => (r === 0 ? toggleAll() : toggleRow(k)) })));
   const ariaSort = (c) => (sort && sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined);
-  const head = h('thead', null, h('tr', null,
+  const from = res.total ? (res.page - 1) * pageSize + 1 : 0; const to = Math.min(res.page * pageSize, res.total);
+  const paged = !loading && !error && res.rows.length > 0 && res.rows.length < res.total; // APG: rows not all in the DOM
+  const head = h('thead', null, h('tr', { 'aria-rowindex': paged ? 1 : undefined },
     selectable ? selectCol(0, null, 'Select all rows') : null,
     cols.map((c, ci) => h('th', { key: c.key, scope: 'col', 'aria-sort': ariaSort(c), className: cx(c.numeric && 'is-num'), style: c.width ? { width: c.width } : undefined, ...cellProps(0, ci + (selectable ? 1 : 0)) },
       c.sortable ? h('button', { type: 'button', className: 'md-dt-sort', onClick: () => cycleSort(c) }, c.label,
@@ -1764,18 +1853,18 @@ function DataTable(props) {
   const span = nCols;
   let body;
   if (loading) body = Array.from({ length: Math.min(pageSize, props.loadingRows || 5) }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, Array.from({ length: span }, (_, j) => h('td', { key: j }, h(Skeleton, { height: 14, width: j === 0 && selectable ? 20 : '70%' })))));
-  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
+  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' || React.isValidElement(error) ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
   else if (!res.rows.length) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg' },
     h('strong', null, filtering ? noResultsTitle : emptyTitle), !filtering && emptyBody ? h('span', null, emptyBody) : null,
-    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); } }, 'Clear filters') : null)));
-  else body = res.rows.map((row, ri) => { const k = keyOf(row, ri); const r = ri + 1;
-    return h('tr', { key: k, 'aria-selected': selectable ? selSet.has(k) : undefined, className: cx(selSet.has(k) && 'is-sel') },
+    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); refocus.current = '.md-dt-search input, .md-dt-filter select'; } }, 'Clear filters') : null)));
+  else body = res.rows.map((row, ri) => { const k = keyOf(row); const r = ri + 1;
+    return h('tr', { key: k, 'aria-rowindex': paged ? from + ri + 1 : undefined, 'aria-selected': selectable ? selSet.has(k) : undefined, className: cx(selSet.has(k) && 'is-sel') },
       selectable ? selectCol(r, k, `Select row ${props.rowLabel ? props.rowLabel(row) : r}`) : null,
       cols.map((c, ci) => h(ci === 0 && props.rowHeader !== false ? 'th' : 'td', { key: c.key, scope: ci === 0 && props.rowHeader !== false ? 'row' : undefined, className: cx(c.numeric && 'is-num', ci === 0 && 'md-dt-rowhead'), ...cellProps(r, ci + (selectable ? 1 : 0)) }, c.render ? c.render(row) : valueOf(c, row)))); });
 
-  const cardList = () => loading ? h('ul', { className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
+  const cardList = () => loading ? h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
     : error || !res.rows.length ? h('table', { className: 'md-table md-dt-table' }, h('tbody', null, body))
-    : h('ul', { className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row, ri); const [first, ...rest] = cols;
+    : h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row); const [first, ...rest] = cols;
       return h('li', { key: k, className: cx('md-dt-card', selSet.has(k) && 'is-sel') },
         h('div', { className: 'md-dt-card-head' }, selectable ? h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': `Select ${props.rowLabel ? props.rowLabel(row) : 'row ' + (ri + 1)}`, checked: selSet.has(k), onChange: () => toggleRow(k) })) : null,
           h('span', { className: 'md-dt-card-title' }, first.render ? first.render(row) : valueOf(first, row))),
@@ -1784,7 +1873,15 @@ function DataTable(props) {
 
   const filterCols = columns.filter((c) => c.filter === 'select');
   const optionsFor = (c) => c.filterOptions || [...new Set(rows.map((r) => textOf(c, r)).filter(Boolean))].sort(compareValues).map((v) => ({ value: v, label: v }));
-  const from = res.total ? (res.page - 1) * pageSize + 1 : 0; const to = Math.min(res.page * pageSize, res.total);
+  // Card layout has no header row, so sorting and select-all move to a bar above the cards (WCAG 1.4.10: no loss of function).
+  const sortCols = cols.filter((c) => c.sortable);
+  const cardBar = cards && !loading && !error && res.total > 0 && (selectable || sortCols.length) ? h('div', { className: 'md-dt-cardbar' },
+    selectable ? h('label', { className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box md-dt-selall', checked: onCount > 0 && onCount === allKeys.length, ref: indet, onChange: toggleAll }),
+      h('span', { className: 'md-check-text' }, h('span', null, `Select all (${allKeys.length})`))) : null,
+    sortCols.length ? h('label', { className: 'md-dt-size md-dt-sortby' }, h('span', null, 'Sort by'), h('span', { className: 'md-select' },
+      h('select', { className: 'md-input', value: sort && sort.dir ? `${sort.key}:${sort.dir}` : '', onChange: (e) => { const [key, dir] = e.target.value.split(':'); applySort(key ? { key, dir } : null); } },
+        h('option', { value: '' }, 'Original order'), sortCols.flatMap((c) => (c.numeric ? ['desc', 'asc'] : ['asc', 'desc']).map((d) => h('option', { key: c.key + d, value: `${c.key}:${d}` }, `${c.label}, ${dirText(c, d)}`)))),
+      h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null) : null;
   return h('div', { ref: wrap, className: cx('md-dt', cards && 'is-cards', className) },
     h('div', { className: 'md-dt-toolbar' },
       searchable ? h('div', { className: 'md-dt-search' }, h(Icon, { name: 'search', size: 'sm' }), h('input', { type: 'search', className: 'md-input', 'aria-label': searchLabel, placeholder: searchLabel, 'aria-controls': id + '-t', value: query, onChange: (e) => { setQuery(e.target.value); setPage(1); } })) : null,
@@ -1794,11 +1891,11 @@ function DataTable(props) {
         columns.some((c) => c.hideable !== false) ? h(Popover, { label: 'Columns', icon: 'columns-3', align: 'end' }, h('fieldset', { className: 'md-fieldset md-dt-cols' }, h('legend', { className: 'md-field-label' }, 'Show columns'),
           columns.filter((c) => c.hideable !== false).map((c) => h('label', { key: c.key, className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box', checked: !hidden.includes(c.key), disabled: !hidden.includes(c.key) && cols.length === 1,
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
-    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r, i) => selSet.has(keyOf(r, i)))) : null,
-      h(Button, { size: 'sm', variant: 'ghost', onClick: () => setSelected([]) }, 'Clear selection')) : null,
-    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
+    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r) => selSet.has(keyOf(r)))) : null,
+      h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setSelected([]); refocus.current = '.md-dt-selall, .md-dt-table thead input, .md-dt-cards input, [data-cell][tabindex="0"]'; } }, 'Clear selection')) : null,
+    cardBar, cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
        role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
-      h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
+      h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-rowcount': paged ? res.total + 1 : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
         className: 'md-table md-dt-table', onKeyDown: onGridKey }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null, head, h('tbody', null, body))),
     !loading && !error && res.total > 0 ? h('div', { className: 'md-dt-foot' },
       h('span', { className: 'md-dt-count' }, `${from}–${to} of ${res.total}`),
@@ -1845,7 +1942,7 @@ function PageTransition({ transitionKey, as = 'main', focusOnChange = true, clas
 
 /**
  * Shows `fallback` (skeletons) only if loading lasts longer than `delay` ms, then keeps it at least `minDuration` ms,
- * so fast loads do not flash. Sets aria-busy and announces "Loading <label>" once.
+ * so fast loads do not flash. Sets aria-busy, announces "Loading <label>" once and "<label> loaded" when it ends.
  */
 function useDelayedFlag(on, { delay = 300, minDuration = 500 } = {}) {
   const [show, setShow] = React.useState(false); const since = React.useRef(0);
@@ -1856,10 +1953,13 @@ function useDelayedFlag(on, { delay = 300, minDuration = 500 } = {}) {
   }, [on]);
   return show;
 }
-function LoadingRegion({ loading, label = 'content', fallback, delay = 300, minDuration = 500, className, children }) {
+function LoadingRegion({ loading, label = 'content', loadingText = `Loading ${label}`, loadedText = `${label.charAt(0).toUpperCase() + label.slice(1)} loaded`, fallback, delay = 300, minDuration = 500, className, children }) {
   const show = useDelayedFlag(loading, { delay, minDuration });
+  // Polite status both ways (APG: aria-busy + live region): silence after "Loading" leaves screen reader users waiting. Focus stays where it is.
+  const [done, setDone] = React.useState(false); const was = React.useRef(loading);
+  React.useEffect(() => { if (was.current && !loading) setDone(true); else if (loading) setDone(false); was.current = loading; }, [loading]);
   return h('div', { className: cx('md-loading-region', className), 'aria-busy': loading || show || undefined },
-    h('span', { className: 'md-visually-hidden', role: 'status' }, loading ? `Loading ${label}` : ''),
+    h('span', { className: 'md-visually-hidden', role: 'status' }, loading ? loadingText : done ? loadedText : ''),
     show ? fallback || h(SkeletonText, null) : loading ? null : children);
 }
 

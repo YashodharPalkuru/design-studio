@@ -193,7 +193,7 @@ export const ColorChartCat3 = "#a557aa"; // Categorical slot 3 (pink). Assign in
 export const ColorChartCat4 = "#1b9247"; // Categorical slot 4 (green). Assign in order, never cycle.
 export const ColorChartCat5 = "#8264c8"; // Categorical slot 5 (violet). Assign in order, never cycle.
 export const ColorChartCat6 = "#018d87"; // Categorical slot 6 (teal). Assign in order, never cycle.
-export const ColorChartOther = "#6b6b6b"; // Folded "Other" series, after the last cat slot.
+export const ColorChartOther = "#8c8c8c"; // Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface.
 export const ColorChartSeq1 = "#2e2e2e"; // Sequential (magnitude), 1 = least. Neutral, one hue.
 export const ColorChartSeq2 = "#4a4a4a";
 export const ColorChartSeq3 = "#696969";

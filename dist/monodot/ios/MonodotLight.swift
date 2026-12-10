@@ -35,7 +35,7 @@ public class MonodotLight {
     public static let colorChartMono1 = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1) /** Monochrome series 1 (default). Max 3 mono series. */
     public static let colorChartMono2 = UIColor(red: 0.251, green: 0.251, blue: 0.251, alpha: 1)
     public static let colorChartMono3 = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
-    public static let colorChartOther = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Folded "Other" series, after the last cat slot. */
+    public static let colorChartOther = UIColor(red: 0.431, green: 0.431, blue: 0.431, alpha: 1) /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
     public static let colorChartSeq1 = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1) /** Sequential (magnitude), 1 = least. Neutral, one hue. */
     public static let colorChartSeq2 = UIColor(red: 0.769, green: 0.769, blue: 0.769, alpha: 1)
     public static let colorChartSeq3 = UIColor(red: 0.631, green: 0.631, blue: 0.631, alpha: 1)

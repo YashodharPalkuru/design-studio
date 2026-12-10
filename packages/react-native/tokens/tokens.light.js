@@ -167,12 +167,18 @@ export const tokens = {
       "duration": 240,
       "distance": 8
     },
+    "selection": {
+      "bar-width": 2,
+      "bar-color": "#000000",
+      "font-weight": 500
+    },
+    "skeleton": {
+      "bg": "#dedede",
+      "duration": 1600
+    },
     "spinner": {
       "duration": 900,
       "stagger": 150
-    },
-    "skeleton": {
-      "duration": 1600
     },
     "hit": {
       "min": 44
@@ -266,7 +272,7 @@ export const tokens = {
         "5": "#6040a1",
         "6": "#018d87"
       },
-      "other": "#8c8c8c",
+      "other": "#6e6e6e",
       "seq": {
         "1": "#e8e8e8",
         "2": "#c4c4c4",
