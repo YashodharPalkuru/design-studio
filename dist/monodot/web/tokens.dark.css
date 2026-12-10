@@ -45,10 +45,10 @@
   --neutral-900: #1e1e1e;
   --neutral-950: #111111;
   --neutral-1000: #000000;
-  --red-50: #fdeeee;
-  --red-400: #ff4d52;
-  --red-500: #d71921;
-  --red-950: #2a0b0c;
+  --red-50: #fdeef1;
+  --red-400: #ff4f70;
+  --red-500: #c20f3c;
+  --red-950: #2a0b12;
   --bg: #000000;
   --surface: #111111;
   --surface-2: #1e1e1e;
@@ -57,18 +57,18 @@
   --ink-3: #6e6e6e;
   --line: #262626;
   --line-strong: #6b6b6b;
-  --accent: #d71921;
+  --accent: #c20f3c;
   --on-accent: #ffffff;
-  --accent-text: #ff4d52;
-  --accent-soft: #2a0b0c;
+  --accent-text: #ff4f70;
+  --accent-soft: #2a0b12;
   --inverse: #ffffff;
   --on-inverse: #000000;
-  --focus: #ff4d52;
+  --focus: #ff4f70;
   --scrim: rgba(0, 0, 0, 0.64);
   --chart-mono-1: #ffffff; /** Monochrome series 1 (default). Max 3 mono series. */
   --chart-mono-2: #a6a6a6;
-  --chart-mono-3: #6e6e6e;
-  --chart-highlight: #d71921; /** The one signal: a single series or point the reader must see. Never with cat.*. */
+  --chart-mono-3: #777777;
+  --chart-highlight: #c20f3c; /** The one signal: a single series or point the reader must see. Never with cat.*. */
   --chart-cat-1: #59a0f9; /** Categorical slot 1 (blue). Assign in order, never cycle. */
   --chart-cat-2: #ca8907; /** Categorical slot 2 (amber). Assign in order, never cycle. */
   --chart-cat-3: #a557aa; /** Categorical slot 3 (pink). Assign in order, never cycle. */
@@ -161,7 +161,7 @@
   --component-button-height-sm: 36px;
   --component-button-radius: 8px; /** Secondary, inverse, ghost and all small buttons. */
   --component-button-padding-x: 24px;
-  --component-button-bg-primary: #d71921;
+  --component-button-bg-primary: #c20f3c;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #6b6b6b;
   --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
@@ -170,7 +170,7 @@
   --component-input-padding-x: 16px;
   --component-input-bg: #111111;
   --component-input-border: #6b6b6b;
-  --component-input-border-error: #ff4d52;
+  --component-input-border-error: #ff4f70;
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
@@ -188,7 +188,7 @@
   --component-nav-indicator: #ffffff;
   --component-focus-ring-width: 2px;
   --component-focus-ring-offset: 2px;
-  --component-focus-ring-color: #ff4d52;
+  --component-focus-ring-color: #ff4f70;
   --component-icon-button-size: 48px;
   --component-icon-button-size-sm: 36px;
   --component-icon-button-radius: 999px;

@@ -12,7 +12,7 @@
           "$value": "{color.neutral.400}"
         },
         "3": {
-          "$value": "{color.neutral.600}"
+          "$value": "#777777"
         }
       },
       "highlight": {

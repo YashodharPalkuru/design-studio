@@ -49,18 +49,18 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/ink-3 | color/neutral/600 → #6E6E6E | color/neutral/500 → #8A8A8A |
 | color/line | color/neutral/850 → #262626 | color/neutral/150 → #DEDEDE |
 | color/line-strong | color/neutral/650 → #6B6B6B | color/neutral/450 → #8C8C8C |
-| color/accent | color/red/500 → #D71921 | color/red/500 → #D71921 |
+| color/accent | color/red/500 → #C20F3C | color/red/500 → #C20F3C |
 | color/on-accent | color/neutral/0 → #FFFFFF | color/neutral/0 → #FFFFFF |
-| color/accent-text | color/red/400 → #FF4D52 | color/red/500 → #D71921 |
-| color/accent-soft | color/red/950 → #2A0B0C | color/red/50 → #FDEEEE |
+| color/accent-text | color/red/400 → #FF4F70 | color/red/500 → #C20F3C |
+| color/accent-soft | color/red/950 → #2A0B12 | color/red/50 → #FDEEF1 |
 | color/inverse | color/neutral/0 → #FFFFFF | color/neutral/1000 → #000000 |
 | color/on-inverse | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
-| color/focus | color/red/400 → #FF4D52 | color/red/500 → #D71921 |
+| color/focus | color/red/400 → #FF4F70 | color/red/500 → #C20F3C |
 | color/scrim | #000000A3 | #00000066 |
 | color/chart/mono/1 | color/neutral/0 → #FFFFFF | color/neutral/1000 → #000000 |
-| color/chart/mono/2 | color/neutral/400 → #A6A6A6 | #404040 |
-| color/chart/mono/3 | color/neutral/600 → #6E6E6E | color/neutral/450 → #8C8C8C |
-| color/chart/highlight | color/accent → #D71921 | color/accent → #D71921 |
+| color/chart/mono/2 | color/neutral/400 → #A6A6A6 | #2A2A2A |
+| color/chart/mono/3 | #777777 | color/neutral/450 → #8C8C8C |
+| color/chart/highlight | color/accent → #C20F3C | color/accent → #C20F3C |
 | color/chart/cat/1 | #59A0F9 | #337BD0 |
 | color/chart/cat/2 | #CA8907 | #C38406 |
 | color/chart/cat/3 | #A557AA | #803385 |
@@ -96,7 +96,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/button/height-sm | — | 36px | 36px |
 | component/button/radius | radius/sm | 8px | 8px |
 | component/button/padding-x | space/5 | 24px | 24px |
-| component/button/bg-primary | color/accent | #D71921 | #D71921 |
+| component/button/bg-primary | color/accent | #C20F3C | #C20F3C |
 | component/button/fg-primary | color/on-accent | #FFFFFF | #FFFFFF |
 | component/button/border-secondary | color/line-strong | #6B6B6B | #8C8C8C |
 | component/button/radius-primary | radius/pill | 999px | 999px |
@@ -105,7 +105,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/input/padding-x | space/4 | 16px | 16px |
 | component/input/bg | color/surface | #111111 | #FFFFFF |
 | component/input/border | color/line-strong | #6B6B6B | #8C8C8C |
-| component/input/border-error | color/accent-text | #FF4D52 | #D71921 |
+| component/input/border-error | color/accent-text | #FF4F70 | #C20F3C |
 | component/card/radius | radius/lg | 28px | 28px |
 | component/card/padding | space/5 | 24px | 24px |
 | component/card/bg | color/surface | #111111 | #FFFFFF |
@@ -123,7 +123,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/nav/indicator | color/ink | #FFFFFF | #000000 |
 | component/focus-ring/width | — | 2px | 2px |
 | component/focus-ring/offset | — | 2px | 2px |
-| component/focus-ring/color | color/focus | #FF4D52 | #D71921 |
+| component/focus-ring/color | color/focus | #FF4F70 | #C20F3C |
 | component/icon-button/size | size/touch-min | 48px | 48px |
 | component/icon-button/size-sm | — | 36px | 36px |
 | component/icon-button/radius | radius/pill | 999px | 999px |

@@ -9,7 +9,7 @@
           "$description": "Monochrome series 1 (default). Max 3 mono series."
         },
         "2": {
-          "$value": "#404040"
+          "$value": "#2A2A2A"
         },
         "3": {
           "$value": "{color.neutral.450}"

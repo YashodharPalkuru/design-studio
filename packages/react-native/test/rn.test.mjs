@@ -24,7 +24,7 @@ ok('every component renders in dark and light without throwing', () => {
 ok('Button: role, state, tokens, 44dp hit area on small', () => {
   const r = render(h(M.Button, { variant: 'primary', size: 'sm', loading: true }, 'Go'));
   const p = one(r, (x) => x.accessibilityRole === 'button'); assert.deepEqual(p.props.accessibilityState, { disabled: true, busy: true });
-  assert.equal(flat(p.props.style).backgroundColor, '#d71921'); assert.equal(flat(p.props.style).height, 36); assert.ok(p.props.hitSlop.top >= 4);
+  assert.equal(flat(p.props.style).backgroundColor, '#c20f3c'); assert.equal(flat(p.props.style).height, 36); assert.ok(p.props.hitSlop.top >= 4);
   const big = one(render(h(M.Button, { variant: 'primary' }, 'Go')), (x) => x.accessibilityRole === 'button'); assert.equal(flat(big.props.style).borderRadius, 999); assert.equal(flat(big.props.style).height, 48);
 });
 ok('Button disabled uses the opacity token', () => {
@@ -39,7 +39,7 @@ ok('Toggle press flips state and calls onChange', () => {
 });
 ok('Input: label, hint/error wiring, error colour token', () => {
   const r = render(h(M.Input, { label: 'Name', error: 'Required' })); const i = one(r, (x) => x.accessibilityLabel === 'Name' && x.editable !== undefined);
-  assert.equal(i.props.accessibilityHint, 'Required'); assert.equal(flat(i.props.style).borderColor, '#ff4d52');
+  assert.equal(i.props.accessibilityHint, 'Required'); assert.equal(flat(i.props.style).borderColor, '#ff4f70');
 });
 ok('Checkbox, Radio, Segmented, Tabs expose selection state', () => {
   assert.equal(one(render(h(M.Checkbox, { label: 'A', defaultValue: true })), (x) => x.accessibilityRole === 'checkbox').props.accessibilityState.checked, true);

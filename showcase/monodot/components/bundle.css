@@ -62,7 +62,7 @@
   --component-button-height-sm: 36px;
   --component-button-radius: 8px; /** Secondary, inverse, ghost and all small buttons. */
   --component-button-padding-x: 24px;
-  --component-button-bg-primary: #d71921;
+  --component-button-bg-primary: #c20f3c;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #6b6b6b;
   --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
@@ -71,7 +71,7 @@
   --component-input-padding-x: 16px;
   --component-input-bg: #111111;
   --component-input-border: #6b6b6b;
-  --component-input-border-error: #ff4d52;
+  --component-input-border-error: #ff4f70;
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
@@ -89,7 +89,7 @@
   --component-nav-indicator: #ffffff;
   --component-focus-ring-width: 2px;
   --component-focus-ring-offset: 2px;
-  --component-focus-ring-color: #ff4d52;
+  --component-focus-ring-color: #ff4f70;
   --component-icon-button-size: 48px;
   --component-icon-button-size-sm: 36px;
   --component-icon-button-radius: 999px;
@@ -146,12 +146,12 @@
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
 }
 [data-theme="light"] {
-  --component-button-bg-primary: #d71921;
+  --component-button-bg-primary: #c20f3c;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #8c8c8c;
   --component-input-bg: #ffffff;
   --component-input-border: #8c8c8c;
-  --component-input-border-error: #d71921;
+  --component-input-border-error: #c20f3c;
   --component-card-bg: #ffffff;
   --component-list-divider: #dedede;
   --component-toggle-track-on: #000000;
@@ -159,7 +159,7 @@
   --component-toggle-thumb-on: #ffffff;
   --component-toggle-thumb-off: #555555;
   --component-nav-indicator: #000000;
-  --component-focus-ring-color: #d71921;
+  --component-focus-ring-color: #c20f3c;
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
   --component-checkbox-border: #8c8c8c;

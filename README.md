@@ -26,7 +26,7 @@ tokens/core/*.json     ─┼─► npm run build ─► dist/<brand>/ web · re
 
 | Tier | Where | Example | Who changes it |
 |---|---|---|---|
-| 1. Primitives | `brands/<b>/primitives.json` | `color.red.500 = #D71921` | Brand designer |
+| 1. Primitives | `brands/<b>/primitives.json` | `color.red.500 = #C20F3C` | Brand designer |
 | 2. Semantic (per mode) | `brands/<b>/semantic.dark.json`, `semantic.light.json` | `color.accent = {color.red.500}` | Brand designer |
 | 3. Component | `brands/<b>/component.json` | `component.button.radius = {radius.pill}` | Design system owner |
 | Core (shared) | `tokens/core/` | `space.4 = 16px`, `duration.fast = 160ms` | Studio-wide |

@@ -11,18 +11,18 @@
   --ink-3: #8a8a8a;
   --line: #dedede;
   --line-strong: #8c8c8c;
-  --accent: #d71921;
+  --accent: #c20f3c;
   --on-accent: #ffffff;
-  --accent-text: #d71921;
-  --accent-soft: #fdeeee;
+  --accent-text: #c20f3c;
+  --accent-soft: #fdeef1;
   --inverse: #000000;
   --on-inverse: #ffffff;
-  --focus: #d71921;
+  --focus: #c20f3c;
   --scrim: rgba(0, 0, 0, 0.4);
   --chart-mono-1: #000000; /** Monochrome series 1 (default). Max 3 mono series. */
-  --chart-mono-2: #404040;
+  --chart-mono-2: #2a2a2a;
   --chart-mono-3: #8c8c8c;
-  --chart-highlight: #d71921; /** The one signal: a single series or point the reader must see. Never with cat.*. */
+  --chart-highlight: #c20f3c; /** The one signal: a single series or point the reader must see. Never with cat.*. */
   --chart-cat-1: #337bd0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
   --chart-cat-2: #c38406; /** Categorical slot 2 (amber). Assign in order, never cycle. */
   --chart-cat-3: #803385; /** Categorical slot 3 (pink). Assign in order, never cycle. */
@@ -52,12 +52,12 @@
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2;
   --shadow-2: 0 8px 32px rgba(0,0,0,0.12);
-  --component-button-bg-primary: #d71921;
+  --component-button-bg-primary: #c20f3c;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #8c8c8c;
   --component-input-bg: #ffffff;
   --component-input-border: #8c8c8c;
-  --component-input-border-error: #d71921;
+  --component-input-border-error: #c20f3c;
   --component-card-bg: #ffffff;
   --component-list-divider: #dedede;
   --component-toggle-track-on: #000000;
@@ -65,7 +65,7 @@
   --component-toggle-thumb-on: #ffffff;
   --component-toggle-thumb-off: #555555;
   --component-nav-indicator: #000000;
-  --component-focus-ring-color: #d71921;
+  --component-focus-ring-color: #c20f3c;
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
   --component-checkbox-border: #8c8c8c;

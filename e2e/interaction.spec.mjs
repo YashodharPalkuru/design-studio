@@ -242,9 +242,9 @@ test('Red budget: toggle-on, active nav and tabs are ink, not red', async ({ pag
       return { toggle: g('.md-toggle', 'backgroundColor'), thumb: g('.md-toggle', 'backgroundColor', '::after'), dot: g('[aria-current="page"] .md-nav-dot', 'backgroundColor'),
         tab: g('.md-tab[aria-selected="true"]', 'backgroundColor', '::after'), side: g('.md-sidebar-item .md-icon', 'color'), ink: getComputedStyle(document.body).getPropertyValue('--ink').trim() };
     });
-    const red = /^rgb\(2(1\d|55), (25|77|\d{1,2}), (3\d|82|\d{1,2})\)$/; // #d71921 / #ff4d52 family
-    for (const k of ['toggle', 'dot', 'tab', 'side']) expect(c[k], `${theme} ${k}`).not.toMatch(/^rgb\(215, 25, 33\)|^rgb\(255, 77, 82\)/);
-    expect(red.test('rgb(215, 25, 33)')).toBe(true);
+    const red = /^rgb\((194, 15, 60|255, 79, 112)\)$/; // #c20f3c / #ff4f70
+    for (const k of ["toggle", "dot", "tab", "side"]) expect(c[k], `${theme} ${k}`).not.toMatch(/^rgb\((194, 15, 60|255, 79, 112)\)/);
+    expect(red.test('rgb(194, 15, 60)')).toBe(true);
     expect(c.thumb, `${theme} thumb`).not.toBe(c.toggle);
   }
 });

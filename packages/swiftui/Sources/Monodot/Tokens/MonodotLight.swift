@@ -9,9 +9,9 @@
 import UIKit
 
 public class MonodotLight {
-    public static let colorAccent = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
-    public static let colorAccentSoft = UIColor(red: 0.992, green: 0.933, blue: 0.933, alpha: 1)
-    public static let colorAccentText = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
+    public static let colorAccent = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
+    public static let colorAccentSoft = UIColor(red: 0.992, green: 0.933, blue: 0.945, alpha: 1)
+    public static let colorAccentText = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
     public static let colorBg = UIColor(red: 0.949, green: 0.949, blue: 0.949, alpha: 1)
     public static let colorChartAxis = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Baseline and axis line. */
     public static let colorChartCat1 = UIColor(red: 0.200, green: 0.482, blue: 0.816, alpha: 1) /** Categorical slot 1 (blue). Assign in order, never cycle. */
@@ -30,10 +30,10 @@ public class MonodotLight {
     public static let colorChartDivPos2 = UIColor(red: 0.365, green: 0.580, blue: 0.855, alpha: 1)
     public static let colorChartDivPos3 = UIColor(red: 0.035, green: 0.380, blue: 0.733, alpha: 1) /** Diverging: most positive / above target (blue arm). */
     public static let colorChartGrid = UIColor(red: 0.871, green: 0.871, blue: 0.871, alpha: 1) /** Gridlines, hairline. */
-    public static let colorChartHighlight = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1) /** The one signal: a single series or point the reader must see. Never with cat.*. */
+    public static let colorChartHighlight = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1) /** The one signal: a single series or point the reader must see. Never with cat.*. */
     public static let colorChartLabel = UIColor(red: 0.333, green: 0.333, blue: 0.333, alpha: 1) /** Axis ticks, legend, data labels. */
     public static let colorChartMono1 = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1) /** Monochrome series 1 (default). Max 3 mono series. */
-    public static let colorChartMono2 = UIColor(red: 0.251, green: 0.251, blue: 0.251, alpha: 1)
+    public static let colorChartMono2 = UIColor(red: 0.165, green: 0.165, blue: 0.165, alpha: 1)
     public static let colorChartMono3 = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
     public static let colorChartOther = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Folded "Other" series, after the last cat slot. */
     public static let colorChartSeq1 = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1) /** Sequential (magnitude), 1 = least. Neutral, one hue. */
@@ -43,7 +43,7 @@ public class MonodotLight {
     public static let colorChartSeq5 = UIColor(red: 0.376, green: 0.376, blue: 0.376, alpha: 1)
     public static let colorChartSeq6 = UIColor(red: 0.251, green: 0.251, blue: 0.251, alpha: 1)
     public static let colorChartSeq7 = UIColor(red: 0.122, green: 0.122, blue: 0.122, alpha: 1)
-    public static let colorFocus = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
+    public static let colorFocus = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
     public static let colorInk = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let colorInk2 = UIColor(red: 0.333, green: 0.333, blue: 0.333, alpha: 1)
     public static let colorInk3 = UIColor(red: 0.541, green: 0.541, blue: 0.541, alpha: 1)
@@ -66,10 +66,10 @@ public class MonodotLight {
     public static let colorNeutral950 = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     public static let colorOnAccent = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let colorOnInverse = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
-    public static let colorRed400 = UIColor(red: 1.000, green: 0.302, blue: 0.322, alpha: 1)
-    public static let colorRed50 = UIColor(red: 0.992, green: 0.933, blue: 0.933, alpha: 1)
-    public static let colorRed500 = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
-    public static let colorRed950 = UIColor(red: 0.165, green: 0.043, blue: 0.047, alpha: 1)
+    public static let colorRed400 = UIColor(red: 1.000, green: 0.310, blue: 0.439, alpha: 1)
+    public static let colorRed50 = UIColor(red: 0.992, green: 0.933, blue: 0.945, alpha: 1)
+    public static let colorRed500 = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
+    public static let colorRed950 = UIColor(red: 0.165, green: 0.043, blue: 0.071, alpha: 1)
     public static let colorScrim = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 0.4)
     public static let colorSurface = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let colorSurface2 = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1)
@@ -79,7 +79,7 @@ public class MonodotLight {
     public static let componentBadgeBg = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1)
     public static let componentBadgeHeight = CGFloat(24)
     public static let componentBadgeRadius = CGFloat(999)
-    public static let componentButtonBgPrimary = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
+    public static let componentButtonBgPrimary = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
     public static let componentButtonBorderSecondary = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
     public static let componentButtonFgPrimary = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentButtonHeightMd = CGFloat(48)
@@ -100,7 +100,7 @@ public class MonodotLight {
     public static let componentDialogMaxWidth = CGFloat(440)
     public static let componentDialogRadius = CGFloat(28)
     public static let componentDialogScrim = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 0.4)
-    public static let componentFocusRingColor = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
+    public static let componentFocusRingColor = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
     public static let componentFocusRingOffset = CGFloat(2)
     public static let componentFocusRingWidth = CGFloat(2)
     public static let componentHitMin = CGFloat(44) /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
@@ -109,7 +109,7 @@ public class MonodotLight {
     public static let componentIconButtonSizeSm = CGFloat(36)
     public static let componentInputBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentInputBorder = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
-    public static let componentInputBorderError = UIColor(red: 0.843, green: 0.098, blue: 0.129, alpha: 1)
+    public static let componentInputBorderError = UIColor(red: 0.761, green: 0.059, blue: 0.235, alpha: 1)
     public static let componentInputHeight = CGFloat(48)
     public static let componentInputPaddingX = CGFloat(16)
     public static let componentInputRadius = CGFloat(8)
