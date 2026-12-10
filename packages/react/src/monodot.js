@@ -1,5 +1,5 @@
 // Monodot React components. ESM source; no JSX, no build step needed.
-// Peer: react@18 / react-dom@18. Styles: ./monodot.css + tokens.css from @studio/tokens.
+// Peer: react@18 or 19. Styles: @studio/monodot-react/tokens.css + @studio/monodot-react/monodot.css.
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ICONS, ALIASES } from './icons.js';
@@ -420,4 +420,39 @@ export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, c
     files.length ? h('ul', { className: 'md-drop-files', 'aria-label': 'Selected files' }, files.map((f, i) => h('li', { key: f.name + i, className: 'md-drop-file' },
       h(Icon, { name: 'file', size: 'sm' }), h('span', { className: 'md-drop-name' }, f.name), h('span', { className: 'md-field-count' }, fmtSize(f.size)),
       h(IconButton, { icon: 'x', label: `Remove ${f.name}`, variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
+}
+
+/* ---------- Theme ---------- */
+// Sets <html data-theme>. Dark is the default. 'system' follows prefers-color-scheme and updates live.
+const THEME_KEY = 'monodot-theme';
+const themeSubs = new Set();
+const prefersLight = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches;
+const resolveTheme = (p) => (p === 'system' ? (prefersLight() ? 'light' : 'dark') : p === 'light' ? 'light' : 'dark');
+export const themeScript = "try{var t=localStorage.getItem('monodot-theme');if(t==='system')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}";
+let themePref = null;
+export function getThemePreference() {
+  if (themePref) return themePref;
+  try { const v = localStorage.getItem(THEME_KEY); if (v === 'light' || v === 'dark' || v === 'system') return v; } catch (e) { /* no storage */ }
+  return 'dark';
+}
+export function setTheme(preference, { persist = true } = {}) {
+  themePref = preference;
+  if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', resolveTheme(preference));
+  if (persist) { try { localStorage.setItem(THEME_KEY, preference); } catch (e) { /* no storage */ } }
+  themeSubs.forEach((f) => f());
+}
+const subscribeTheme = (f) => {
+  themeSubs.add(f);
+  // Without themeScript the page starts dark; apply a saved preference once React mounts.
+  if (typeof document !== 'undefined') { const want = resolveTheme(getThemePreference()); if (document.documentElement.getAttribute('data-theme') !== want) document.documentElement.setAttribute('data-theme', want); }
+  const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
+  const onSys = () => { if (getThemePreference() === 'system') setTheme('system', { persist: false }); };
+  mq && mq.addEventListener && mq.addEventListener('change', onSys);
+  return () => { themeSubs.delete(f); mq && mq.removeEventListener && mq.removeEventListener('change', onSys); };
+};
+const themeSnapshot = () => getThemePreference() + ':' + resolveTheme(getThemePreference());
+export function useTheme() {
+  const snap = React.useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'dark:dark');
+  const [preference, theme] = snap.split(':');
+  return { preference, theme, setTheme: React.useCallback((p) => setTheme(p), []) };
 }

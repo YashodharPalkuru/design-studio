@@ -1,12 +1,12 @@
 # Chart colours
 
-Tokens: `--chart-cat-1…6`, `--chart-seq-1…5`, `--chart-div-neg/pos/mid` (dark and light). Helpers: `@studio/monodot-react/chart` (`seriesStyle(i)`, `sequential(k)`, `diverging(v)`).
+Tokens (dark and light): `--chart-mono-1…3` + `--chart-highlight` (default), `--chart-cat-1…6`, `--chart-other`, `--chart-seq-1…7`, `--chart-div-neg-1…3` / `--chart-div-pos-1…3` (`--chart-div-neg`/`-pos` = strongest step), `--chart-div-mid`, `--chart-grid/axis/label`. Helpers: `@studio/monodot-react/chart` (`monoStyle(i)`, `highlight`, `seriesStyle(i)`, `other`, `sequential(k)` k 1–7, `diverging(v, max?)`, `chrome`).
 
 | Job | Tokens | Rule |
 |---|---|---|
 | Categorical (which series) | `chart-cat-1…6` | Fixed order, never cycled. A 7th series is not a new colour: fold into "Other" or use small multiples. `seriesStyle(i)` also returns a dash pattern and marker shape, so colour is never the only channel. |
-| Sequential (how much) | `chart-seq-1…5` | One ink ramp. Light mode: darker is more. Dark mode flips: lighter is more. |
-| Diverging (which side of zero) | `chart-div-neg`, `chart-div-pos`, `chart-div-mid` | Negative red, positive ink, neutral midpoint. Red here means "below baseline", so use it only on charts where that is the message. |
+| Sequential (how much) | `chart-seq-1…7` | One ink ramp. Light mode: darker is more. Dark mode flips: lighter is more. |
+| Diverging (which side of zero) | `chart-div-neg-1…3`, `chart-div-pos-1…3`, `chart-div-mid` | Negative red, positive ink, neutral midpoint. Red here means "below baseline", so use it only on charts where that is the message. |
 | Status | none | Monodot has no green/yellow status colours. Use icon + label. |
 
 Chart text uses `ink` and `ink-2`, never the series colour. Grid lines `line`, axes `ink-2`. Direct labels for up to 4 series; a legend for 2 or more.

@@ -6,7 +6,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 |---|---|
 | `brands/`, `tokens/core/` | Design tokens (DTCG JSON). One folder per design system. |
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
-| `packages/react/` | `@studio/monodot-react`: 43 accessible React components + responsive layout (AppShell, Grid, Stack) |
+| `packages/react/` | `@studio/monodot-react`: 43 accessible React components + responsive layout (AppShell, Grid, Stack). Setup: `packages/react/README.md` |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
 | `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
 | `e2e/` | Playwright browser tests: interactions, axe accessibility scan, visual baselines |
@@ -97,5 +97,7 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 ## Fonts
 ```css
 @import '@studio/monodot-react/fonts/fonts.css'; /* or copy packages/react/fonts/ to your static folder */
+@import '@studio/monodot-react/tokens.css';
+@import '@studio/monodot-react/monodot.css';
 ```
 The showcase page still loads fonts from Google Fonts (the page host can't serve font files); products should self-host.

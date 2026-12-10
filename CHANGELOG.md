@@ -2,6 +2,24 @@
 
 Semantic versioning for `@studio/monodot-react` and the token package. Before 1.0, minor versions may change visuals or rename props; every rename keeps a deprecated alias for one minor version and warns once in development.
 
+## 0.4.0 (2026-12-10)
+
+Found by consuming the packed package in fresh Vite apps (React 18 and 19).
+
+### Changed (breaking)
+- `monodot.css` no longer styles `body`. Add `class="md-root"` to `<body>` or your app root for the page background, text colour and font.
+
+### Added
+- React 19 support: peer range `^18.2.0 || ^19.0.0`.
+- `@studio/monodot-react/tokens.css`: tokens ship inside the package (copied from `dist/monodot/web/tokens.css` at pack time).
+- Theme helper: `useTheme()`, `setTheme('dark' | 'light' | 'system')`, `getThemePreference()`, `themeScript` (no-flash inline script). Dark stays the default.
+- Package README; `files` list (tests no longer shipped).
+
+### Fixed
+- Types: `Text` `as` used the global `JSX` namespace (error with React 19 types); now `React.JSX`.
+- Package version matches the CHANGELOG.
+- `docs/charts.md`: sequential ramp is 7 steps; lists all chart tokens and helpers.
+
 ## 0.3.0 (2026-12-10)
 
 ### Added

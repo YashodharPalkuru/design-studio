@@ -46,7 +46,7 @@ export declare function Stack(p: { direction?: 'row' | 'column'; gap?: 0|1|2|3|4
 export declare function AppShell(p: { items: { id: string; icon: IconSource; label: string; badge?: string }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; title: React.ReactNode; onBack?: () => void; actions?: React.ReactNode; brand?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
 
 /* ---- Text, Link, Divider, Chip, Alert, Accordion, Breadcrumb, Pagination, Popover, Combobox, FileUpload ---- */
-export declare function Text(p: React.HTMLAttributes<HTMLElement> & { variant?: 'display-xl' | 'display-l' | 'display-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption'; as?: keyof JSX.IntrinsicElements; tone?: 'secondary' }): React.ReactElement;
+export declare function Text(p: React.HTMLAttributes<HTMLElement> & { variant?: 'display-xl' | 'display-l' | 'display-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption'; as?: keyof React.JSX.IntrinsicElements; tone?: 'secondary' }): React.ReactElement;
 export declare function Link(p: React.AnchorHTMLAttributes<HTMLAnchorElement> & { external?: boolean }): React.ReactElement;
 export declare function Divider(p: { orientation?: 'horizontal' | 'vertical'; label?: string; className?: string }): React.ReactElement;
 export declare function Chip(p: { label: string; selected?: boolean; onClick?: () => void; onRemove?: () => void; icon?: IconSource; disabled?: boolean; className?: string }): React.ReactElement;
@@ -57,3 +57,12 @@ export declare function Pagination(p: { page?: number; defaultPage?: number; pag
 export declare function Popover(p: { label: string; icon?: IconSource; trigger?: React.ReactNode; align?: 'start' | 'end'; children?: React.ReactNode; className?: string }): React.ReactElement;
 export declare function Combobox<T extends string | number = string>(p: { label: string; options: { value: T; label: string; disabled?: boolean }[]; value?: T | null; defaultValue?: T | null; onChange?: (value: T) => void; placeholder?: string; hint?: string; error?: string; emptyText?: string; disabled?: boolean; className?: string; id?: string }): React.ReactElement;
 export declare function FileUpload(p: { label?: string; accept?: string; multiple?: boolean; maxSize?: number; hint?: string; onChange?: (files: File[]) => void; className?: string }): React.ReactElement;
+
+/* ---- Theme. Dark is the default; preference is kept in localStorage ('monodot-theme'). ---- */
+export type ThemePreference = 'dark' | 'light' | 'system';
+export type Theme = 'dark' | 'light';
+/** Inline this in <head> (before CSS paints) to apply a saved preference without a flash. */
+export declare const themeScript: string;
+export declare function getThemePreference(): ThemePreference;
+export declare function setTheme(preference: ThemePreference, opts?: { persist?: boolean }): void;
+export declare function useTheme(): { preference: ThemePreference; theme: Theme; setTheme: (preference: ThemePreference) => void };
