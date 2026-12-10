@@ -1,0 +1,157 @@
+name: Release
+
+# Dry run on every PR that touches a package or changeset. Publishing happens ONLY when the repo
+# owner runs this workflow by hand on main with publish = true and types the version to confirm.
+# See docs/releasing.md.
+on:
+  pull_request:
+    paths:
+      - 'packages/react/**'
+      - 'packages/react-native/**'
+      - '.changeset/**'
+      - 'tools/release/**'
+      - 'CHANGELOG.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to release
+        type: choice
+        options:
+          - '@studio/monodot-react'
+          - '@studio/monodot-react-native'
+        default: '@studio/monodot-react'
+      publish:
+        description: Publish to GitHub Packages after the dry run passes (main only)
+        type: boolean
+        default: false
+      confirm_version:
+        description: 'Required when publish is on: the exact version being published, e.g. 0.6.0'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    name: Dry run (pack + checks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      file: ${{ steps.meta.outputs.file }}
+      published: ${{ steps.meta.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/react/package-lock.json
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix packages/react
+      - name: Build tokens
+        run: npm run build
+      - name: Unit tests (release tooling, props reader)
+        run: node --test tools/release/release.test.mjs
+      - name: Validate changesets
+        run: npm run release:version -- --dry
+      - name: Pack and check
+        # PRs check the React package only. The React Native package fails the "no tests shipped"
+        # check until packages/react-native/package.json gets a "files" list.
+        env:
+          PKG: ${{ github.event_name == 'workflow_dispatch' && inputs.package || '@studio/monodot-react' }}
+        run: npm run release:check -- "$PKG"
+      - name: Read result
+        id: meta
+        run: |
+          node -e '
+            const m = require("./.release/manifest.json").packages[0];
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${m.version}\nfile=${m.file}\npublished=${m.published}\n`);
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ steps.meta.outputs.version }}
+          path: |
+            .release/*.tgz
+            .release/manifest.json
+            .release/SHA256SUMS
+            .release/report.md
+          retention-days: 30
+
+  publish:
+    name: Publish to GitHub Packages
+    needs: dry-run
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release # optional: add protection rules in Settings → Environments
+    permissions:
+      contents: write # tag + GitHub release
+      packages: write # npm publish to npm.pkg.github.com
+    env:
+      VERSION: ${{ needs.dry-run.outputs.version }}
+      FILE: ${{ needs.dry-run.outputs.file }}
+      NAME: ${{ needs.dry-run.outputs.published }}
+      PKG: ${{ inputs.package }}
+      CONFIRM: ${{ inputs.confirm_version }}
+    steps:
+      - name: Confirm version
+        run: |
+          if [ "$CONFIRM" != "$VERSION" ]; then
+            echo "::error::confirm_version '$CONFIRM' does not match the package version $VERSION. Nothing published."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-${{ needs.dry-run.outputs.version }}
+          path: .release
+      - name: Verify checksum of the dry-run tarball
+        working-directory: .release
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@${{ github.repository_owner }}'
+      - name: Refuse to republish a version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if npm view "$NAME@$VERSION" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "::error::$NAME@$VERSION is already published. Bump the version (changeset) first."
+            exit 1
+          fi
+      - name: Publish the exact tarball from the dry run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # No --provenance: npm provenance needs a public repo and the npmjs registry.
+        run: npm publish ".release/$FILE" --registry https://npm.pkg.github.com
+      - name: Tag and GitHub release (checksums attached as notes)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${PKG#@studio/}@$VERSION"
+          {
+            echo "Published \`$NAME@$VERSION\` to GitHub Packages from commit ${GITHUB_SHA::7}."
+            echo
+            echo "Install: see docs/releasing.md (Consume the package)."
+            echo
+            echo '```'
+            cat .release/SHA256SUMS
+            echo '```'
+          } > notes.md
+          gh release create "$TAG" ".release/$FILE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md

@@ -84,6 +84,6 @@ npm ci --prefix tools/figma && npm run figma:check
 
 New brands (`npm run new-brand`) get a Figma export automatically; collection names use the brand's display name.
 
-Rebuild guide for components: [component-spec.md](component-spec.md).
+Rebuild guide for components: [component-spec.md](component-spec.md). Library structure, naming and build checklist: [library.md](library.md).
 
 Sources: [Figma: Modes for variables (import/export)](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables) · [DTCG Format 2025.10](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) · [Tokens Studio: export themes (Pro)](https://docs.tokens.studio/figma/export/themes) · [Tokens Studio JSON](https://docs.tokens.studio/tokens/json-schema)

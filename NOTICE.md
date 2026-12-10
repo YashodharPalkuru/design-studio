@@ -9,6 +9,6 @@
 | Tabler Icons 3.57.0 (brand-linkedin, brand-github, brand-x) | MIT | Vendored in `vendor/tabler-icons-3.57.0/` with LICENSE; built into `packages/react/src/icons.js`. Keep the licence text in notices. |
 | React, React DOM | MIT | Peer dependency. |
 | Style Dictionary | Apache-2.0 | Build tool only. |
-| Playwright, axe-core | Apache-2.0, MPL-2.0 | Test tools only; not shipped. |
+| Playwright, axe-core | Apache-2.0, MPL-2.0 | Test tools; not in any package. The built docs site (`docs-site/`, not committed) copies `axe.min.js` unmodified with its licence (`assets/axe.LICENSE.txt`) for the playground's accessibility check. |
 
 All tokens, components, icons in `packages/react` and docs here are original to this repository. The only third-party logos are the LinkedIn, GitHub and X marks (via Tabler); they are trademarks of their owners and are for linking to the matching profile only.
