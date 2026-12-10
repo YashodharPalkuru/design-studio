@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
 import {
-  Container, Grid, Col, Stack, Text, Link, IconButton, Badge, Chip, Card, Divider, Alert, Tooltip, Icon,
+  Container, Grid, Col, Stack, Text, Link, IconButton, Badge, Chip, Card, Divider, Alert, Tooltip, Icon, useTheme,
 } from '@studio/monodot-react';
 import { person, links, stats, about, experience, work, next, skills, pillars, education } from './content.js';
 
@@ -20,15 +19,6 @@ function Verify({ note }) {
 function countReview() {
   const all = [...links, ...stats, ...experience, ...experience.flatMap((e) => e.groups), ...work, ...skills];
   return all.filter((x) => x.review).map((x) => x.review);
-}
-
-function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'dark');
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('theme', theme); } catch { /* private mode */ }
-  }, [theme]);
-  return [theme, () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))];
 }
 
 const NAV = [
@@ -74,7 +64,8 @@ function Section({ id, label, title, children }) {
 }
 
 export default function App() {
-  const [theme, toggle] = useTheme();
+  const { theme, setTheme } = useTheme();
+  const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const open = countReview();
   return (
     <>
