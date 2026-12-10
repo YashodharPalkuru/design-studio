@@ -1,0 +1,9 @@
+{
+  "name": "Lapisleaf",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "defaultMode": "light",
+  "description": "Blue ink on cool paper: bookish serif display, crisp sans text, tighter radii, one lapis-blue accent. Light first. Errors in brick red."
+}

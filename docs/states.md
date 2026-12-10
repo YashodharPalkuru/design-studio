@@ -38,7 +38,7 @@
 | Case | Rule | Where tested |
 |---|---|---|
 | Long labels | Button, Chip, Tab: single line, grow with content (keep ≤ 20 characters). TopBar title: ellipsis. ListItem and Table cells: wrap. Card value: scales down in its column, then wraps. | `Card values scale…` |
-| Large numbers | Dot-matrix values: 6 characters is the design limit. Use `formatCompactINR` for lakh/crore. | Card test |
+| Large numbers | Display values: 6 characters is the design limit. Use `formatCompactINR` for lakh/crore. | Card test |
 | Many items | Menu and Combobox scroll at 280px. Tabs scroll horizontally. Pagination collapses with ellipsis. | Pagination, Combobox tests |
 | No data | Table `empty`, EmptyState (one action), Combobox `emptyText`. | Table render test |
 | Slow data | Skeleton for layout, Progress for known duration, Button `loading` for actions. | – |

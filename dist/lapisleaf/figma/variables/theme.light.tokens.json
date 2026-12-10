@@ -1,0 +1,1803 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.964706,
+          0.956863,
+          0.933333
+        ],
+        "alpha": 1,
+        "hex": "#F6F4EE"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/50"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.996078,
+          0.984314
+        ],
+        "alpha": 1,
+        "hex": "#FFFEFB"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "surface-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.92549,
+          0.913725,
+          0.882353
+        ],
+        "alpha": 1,
+        "hex": "#ECE9E1"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/100"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.090196,
+          0.101961,
+          0.129412
+        ],
+        "alpha": 1,
+        "hex": "#171A21"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "ink-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.290196,
+          0.301961,
+          0.337255
+        ],
+        "alpha": 1,
+        "hex": "#4A4D56"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/700"
+        }
+      }
+    },
+    "ink-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.462745,
+          0.45098,
+          0.423529
+        ],
+        "alpha": 1,
+        "hex": "#76736C"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/500"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.866667,
+          0.85098,
+          0.811765
+        ],
+        "alpha": 1,
+        "hex": "#DDD9CF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/150"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.517647,
+          0.505882,
+          0.478431
+        ],
+        "alpha": 1,
+        "hex": "#84817A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/450"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.227451,
+          0.435294,
+          0.690196
+        ],
+        "alpha": 1,
+        "hex": "#3A6FB0"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/lapis/500"
+        }
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.996078,
+          0.984314
+        ],
+        "alpha": 1,
+        "hex": "#FFFEFB"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.184314,
+          0.384314,
+          0.639216
+        ],
+        "alpha": 1,
+        "hex": "#2F62A3"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/lapis/600"
+        }
+      }
+    },
+    "accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.905882,
+          0.933333,
+          0.972549
+        ],
+        "alpha": 1,
+        "hex": "#E7EEF8"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/lapis/50"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.090196,
+          0.101961,
+          0.129412
+        ],
+        "alpha": 1,
+        "hex": "#171A21"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.996078,
+          0.984314
+        ],
+        "alpha": 1,
+        "hex": "#FFFEFB"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.227451,
+          0.435294,
+          0.690196
+        ],
+        "alpha": 1,
+        "hex": "#3A6FB0"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/lapis/500"
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.090196,
+          0.101961,
+          0.129412
+        ],
+        "alpha": 0.322,
+        "hex": "#171A21"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.662745,
+          0.227451,
+          0.14902
+        ],
+        "alpha": 1,
+        "hex": "#A93A26"
+      },
+      "$description": "Errors and destructive actions. Never the accent.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/brick/600"
+        }
+      }
+    },
+    "danger-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.662745,
+          0.227451,
+          0.14902
+        ],
+        "alpha": 1,
+        "hex": "#A93A26"
+      },
+      "$description": "Errors and destructive actions. Never the accent.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/brick/600"
+        }
+      }
+    },
+    "danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.984314,
+          0.917647,
+          0.898039
+        ],
+        "alpha": 1,
+        "hex": "#FBEAE5"
+      },
+      "$description": "Errors and destructive actions. Never the accent.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Lapisleaf Primitives",
+          "targetVariableName": "color/brick/50"
+        }
+      }
+    },
+    "chart": {
+      "mono": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.ink}",
+          "$description": "Monochrome series 1 (default). Max 3 mono series."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.247059,
+              0.262745,
+              0.298039
+            ],
+            "alpha": 1,
+            "hex": "#3F434C"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.517647,
+              0.505882,
+              0.478431
+            ],
+            "alpha": 1,
+            "hex": "#84817A"
+          },
+          "$extensions": {
+            "com.figma.aliasData": {
+              "targetVariableSetName": "Lapisleaf Primitives",
+              "targetVariableName": "color/neutral/450"
+            }
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.accent}",
+        "$description": "The one signal: lapis blue. Never with cat.*."
+      },
+      "cat": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.478431,
+              0.062745
+            ],
+            "alpha": 1,
+            "hex": "#A87A10"
+          },
+          "$description": "Categorical slot 1 (ochre). Assign in order, never cycle."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.541176,
+              0.247059,
+              0.478431
+            ],
+            "alpha": 1,
+            "hex": "#8A3F7A"
+          },
+          "$description": "Categorical slot 2 (plum). Assign in order, never cycle."
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.533333,
+              0.74902,
+              0.486275
+            ],
+            "alpha": 1,
+            "hex": "#88BF7C"
+          },
+          "$description": "Categorical slot 3 (green). Assign in order, never cycle."
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.760784,
+              0.270588,
+              0.431373
+            ],
+            "alpha": 1,
+            "hex": "#C2456E"
+          },
+          "$description": "Categorical slot 4 (rose). Assign in order, never cycle."
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.368627,
+              0.678431,
+              0.886275
+            ],
+            "alpha": 1,
+            "hex": "#5EADE2"
+          },
+          "$description": "Categorical slot 5 (sky). Assign in order, never cycle."
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.752941,
+              0.337255,
+              0.184314
+            ],
+            "alpha": 1,
+            "hex": "#C0562F"
+          },
+          "$description": "Categorical slot 6 (clay). Assign in order, never cycle."
+        }
+      },
+      "other": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.517647,
+            0.505882,
+            0.478431
+          ],
+          "alpha": 1,
+          "hex": "#84817A"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "color/neutral/450"
+          }
+        }
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.901961,
+              0.929412,
+              0.964706
+            ],
+            "alpha": 1,
+            "hex": "#E6EDF6"
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.764706,
+              0.827451,
+              0.917647
+            ],
+            "alpha": 1,
+            "hex": "#C3D3EA"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.603922,
+              0.713725,
+              0.862745
+            ],
+            "alpha": 1,
+            "hex": "#9AB6DC"
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.458824,
+              0.611765,
+              0.815686
+            ],
+            "alpha": 1,
+            "hex": "#759CD0"
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.333333,
+              0.521569,
+              0.760784
+            ],
+            "alpha": 1,
+            "hex": "#5585C2"
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.227451,
+              0.435294,
+              0.690196
+            ],
+            "alpha": 1,
+            "hex": "#3A6FB0"
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.141176,
+              0.298039,
+              0.501961
+            ],
+            "alpha": 1,
+            "hex": "#244C80"
+          }
+        }
+      },
+      "div": {
+        "neg-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.27451,
+              0.164706
+            ],
+            "alpha": 1,
+            "hex": "#A8462A"
+          }
+        },
+        "neg-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.478431,
+              0.333333
+            ],
+            "alpha": 1,
+            "hex": "#CC7A55"
+          }
+        },
+        "neg-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.901961,
+              0.690196,
+              0.576471
+            ],
+            "alpha": 1,
+            "hex": "#E6B093"
+          }
+        },
+        "mid": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886275,
+              0.87451,
+              0.847059
+            ],
+            "alpha": 1,
+            "hex": "#E2DFD8"
+          }
+        },
+        "neg": {
+          "$type": "color",
+          "$value": "{color.chart.div.neg-3}"
+        },
+        "pos": {
+          "$type": "color",
+          "$value": "{color.chart.div.pos-3}"
+        },
+        "pos-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.662745,
+              0.764706,
+              0.894118
+            ],
+            "alpha": 1,
+            "hex": "#A9C3E4"
+          }
+        },
+        "pos-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.435294,
+              0.592157,
+              0.8
+            ],
+            "alpha": 1,
+            "hex": "#6F97CC"
+          }
+        },
+        "pos-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.184314,
+              0.368627,
+              0.611765
+            ],
+            "alpha": 1,
+            "hex": "#2F5E9C"
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "height-md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 38,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Secondary, inverse, ghost and small buttons (12px). Primary stays pill.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg-primary": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "fg-primary": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border-secondary": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "radius-primary": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$description": "Primary button at default (48px) size only.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/sm"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "border-error": {
+        "$type": "color",
+        "$value": "{color.danger-text}"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "value-min-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling).",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "list": {
+      "row-min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      }
+    },
+    "toggle": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track-on": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "track-off": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "thumb-on": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "thumb-off": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    },
+    "nav": {
+      "item-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus}"
+      }
+    },
+    "icon-button": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "size-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "checkbox": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 7,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg-checked": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "slider": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "thumb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "segmented": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "tabs": {
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "badge": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.accent-soft}"
+      }
+    },
+    "avatar": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "table": {
+      "header": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "cell-padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "dialog": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      }
+    },
+    "sheet": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "max-visible": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "Toasts shown at once; more wait in a queue."
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "delay": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "menu": {
+      "min-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "item-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "topbar": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 248,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "width-collapsed": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "active-icon": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "indeterminate-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "data-table": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "header-bg": {
+        "$type": "color",
+        "$value": "{color.bg}",
+        "$description": "Sticky header background; matches the page."
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "card-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "space/3"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "calendar": {
+      "cell-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Day button. Meets the 44px hit area on touch.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.inverse}",
+        "$description": "Selected day and range ends. Ink, not accent (red budget)."
+      },
+      "selected-fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "range-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "today-mark": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      }
+    },
+    "tree": {
+      "indent": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "row-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      }
+    },
+    "command": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "list-max-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "active-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      }
+    },
+    "snackbar": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "action-min-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 10,
+          "unit": "s"
+        },
+        "$description": "Messages with an action stay at least this long (Material 3).",
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "error-summary": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.danger-text}",
+        "$description": "Lapisleaf: errors use danger, not the accent."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "page-transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.24,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "duration/base"
+          },
+          "com.figma.scopes": []
+        }
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Lapisleaf Primitives",
+            "targetVariableName": "motion/distance/md"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "spinner": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.9,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.15,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "hit": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -9,13 +9,13 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `packages/react/` | `@studio/monodot-react`: 45 accessible React components, 5 charts (`/charts`), responsive layout (AppShell, Grid, Stack). Setup: `packages/react/README.md` |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
 | `packages/video/` | YouTube video kit (Remotion): video tokens, safe zones, frame-based motion, title card, lower third, chapter, code, terminal, quote, stat, chart, end screen, captions (EN + HI), thumbnails. Any brand. Guide: `docs/video.md` |
-| `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
+| `packages/react/fonts/` | Self-hosted fonts: Space Grotesk, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
 | `e2e/` | Playwright browser tests: interactions, axe, touch (iPhone/Android emulation), zoom and text spacing, visual baselines. Policy: `docs/testing/README.md` |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 | `templates/`, `tools/create-app/` | Starter apps wired to Monodot (Vite, Next.js, Expo) and the CLI that creates them: `npm run create-app -- web my-app`. See `templates/README.md` |
 
-Design systems: **Monodot** (minimal monochrome, one red signal, dot-matrix display).
+Design systems: **Monodot** (minimal monochrome, one red signal, Space Grotesk display).
 
 ```
 brands/<brand>/*.json  ─┐
@@ -36,7 +36,7 @@ tokens/core/*.json     ─┼─► npm run build ─► dist/<brand>/ web · re
 Rules:
 - Product code uses **semantic or component** tokens only. Never primitives, never hex.
 - Every brand keeps the **same semantic names**. That is what makes brands swappable.
-- Brands: `monodot` (dark-first) and `inkfold` (light-first stress test; findings in `docs/brands/inkfold.md`).
+- Brands: `monodot` (dark-first), `inkfold` (light-first stress test; findings in `docs/brands/inkfold.md`) and `lapisleaf` (light-first, blue accent; `docs/brands/lapisleaf.md`).
 - Format is W3C DTCG JSON (`$value`, `$type`), built with Style Dictionary 5.8.0.
 
 ## Commands

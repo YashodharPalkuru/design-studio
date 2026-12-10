@@ -23,7 +23,9 @@ export const tokens = {
       "radius": 28,
       "padding": 24,
       "bg": "#ffffff",
-      "value-min-size": 20
+      "value-min-size": 20,
+      "value-tracking": -0.02,
+      "value-tabular": 1
     },
     "list": {
       "row-min-height": 56,
@@ -298,35 +300,38 @@ export const tokens = {
     "pill": 999
   },
   "font": {
-    "dot": "Doto",
+    "display": "Space Grotesk",
+    "dot": "Space Grotesk",
     "sans": "Inter",
     "mono": "Space Mono"
   },
   "type": {
     "display-xl": {
-      "font-family": "Doto",
+      "font-family": "Space Grotesk",
       "font-size": 72,
       "line-height": 72,
-      "font-weight": 700,
-      "letter-spacing": 1.44,
+      "font-weight": 600,
+      "letter-spacing": -2.16,
       "font-size-compact": 48,
-      "line-height-compact": 52
+      "line-height-compact": 52,
+      "letter-spacing-compact": -1.44
     },
     "display-l": {
-      "font-family": "Doto",
+      "font-family": "Space Grotesk",
       "font-size": 48,
       "line-height": 52,
-      "font-weight": 700,
-      "letter-spacing": 0.96,
+      "font-weight": 600,
+      "letter-spacing": -1.2,
       "font-size-compact": 36,
-      "line-height-compact": 40
+      "line-height-compact": 40,
+      "letter-spacing-compact": -0.9
     },
     "display-m": {
-      "font-family": "Doto",
+      "font-family": "Space Grotesk",
       "font-size": 32,
       "line-height": 36,
-      "font-weight": 700,
-      "letter-spacing": 0.64
+      "font-weight": 600,
+      "letter-spacing": -0.64
     },
     "headline-l": {
       "font-family": "Inter",

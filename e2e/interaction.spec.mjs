@@ -6,11 +6,16 @@ test('fonts are self-hosted and load', async ({ page }) => {
   await mount(page, `return h('div', null, h(M.Card, { label: 'Battery', value: '72%' }), h(M.Button, null, 'Save'), h('p', null, '₹1,20,000'))`);
   await page.evaluate(() => document.fonts.ready);
   const ok = await page.evaluate(async () => {
-    const want = ['400 16px Inter', '500 16px Inter', '400 12px "Space Mono"', '700 12px "Space Mono"', '700 48px Doto'];
+    const want = ['400 16px Inter', '500 16px Inter', '400 12px "Space Mono"', '700 12px "Space Mono"', '600 48px "Space Grotesk"', '700 48px "Space Grotesk"'];
     await Promise.all(want.map((f) => document.fonts.load(f, 'A₹')));
     return want.map((f) => [f, document.fonts.check(f, 'A₹')]);
   });
   for (const [f, loaded] of ok) expect(loaded, f).toBe(true);
+  const v = await page.locator('.md-card-value').evaluate((el) => { const cs = getComputedStyle(el); return { family: cs.fontFamily, weight: cs.fontWeight, ls: cs.letterSpacing, ff: cs.fontFeatureSettings, size: cs.fontSize }; });
+  expect(v.family).toMatch(/^"?Space Grotesk"?,/);
+  expect(v.weight).toBe('600');
+  expect(v.ff).toContain('"tnum"');
+  expect(parseFloat(v.ls) / parseFloat(v.size)).toBeCloseTo(-0.02, 3);
 });
 
 test('Toggle switches by click and keyboard', async ({ page }) => {

@@ -627,10 +627,20 @@
     }
   },
   "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "Space Grotesk",
+      "$description": "Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text. Stack: Space Grotesk, Inter, Helvetica Neue, Arial, sans-serif.",
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_FAMILY"
+        ]
+      }
+    },
     "dot": {
       "$type": "fontFamily",
-      "$value": "Doto",
-      "$description": "Dot-matrix display. Numbers and short codes only. Stack: Doto, Space Mono, monospace.",
+      "$value": "{font.display}",
+      "$description": "Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display.",
       "$extensions": {
         "com.figma.scopes": [
           "FONT_FAMILY"
@@ -662,7 +672,7 @@
     "display-xl": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}",
+        "$value": "{font.display}",
         "$extensions": {
           "com.figma.scopes": [
             "FONT_FAMILY"
@@ -695,7 +705,7 @@
       },
       "font-weight": {
         "$type": "number",
-        "$value": 700,
+        "$value": 600,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -705,9 +715,10 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": {
-          "value": 1.44,
+          "value": -2.16,
           "unit": "px"
         },
+        "$description": "-0.03em of the font size.",
         "$extensions": {
           "com.figma.scopes": [
             "LETTER_SPACING"
@@ -738,12 +749,25 @@
             "LINE_HEIGHT"
           ]
         }
+      },
+      "letter-spacing-compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": -1.44,
+          "unit": "px"
+        },
+        "$description": "Tracking at the compact size (-0.03em).",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
       }
     },
     "display-l": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}",
+        "$value": "{font.display}",
         "$extensions": {
           "com.figma.scopes": [
             "FONT_FAMILY"
@@ -776,7 +800,7 @@
       },
       "font-weight": {
         "$type": "number",
-        "$value": 700,
+        "$value": 600,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -786,9 +810,10 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": {
-          "value": 0.96,
+          "value": -1.2,
           "unit": "px"
         },
+        "$description": "-0.025em of the font size.",
         "$extensions": {
           "com.figma.scopes": [
             "LETTER_SPACING"
@@ -819,12 +844,25 @@
             "LINE_HEIGHT"
           ]
         }
+      },
+      "letter-spacing-compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.9,
+          "unit": "px"
+        },
+        "$description": "Tracking at the compact size (-0.025em).",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
       }
     },
     "display-m": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}",
+        "$value": "{font.display}",
         "$extensions": {
           "com.figma.scopes": [
             "FONT_FAMILY"
@@ -857,7 +895,7 @@
       },
       "font-weight": {
         "$type": "number",
-        "$value": 700,
+        "$value": 600,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -867,9 +905,10 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": {
-          "value": 0.64,
+          "value": -0.64,
           "unit": "px"
         },
+        "$description": "-0.02em of the font size.",
         "$extensions": {
           "com.figma.scopes": [
             "LETTER_SPACING"

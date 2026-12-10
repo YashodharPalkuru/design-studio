@@ -11,8 +11,8 @@ dependencies:
 flutter:
   fonts:
     # Add the font files to this package (static instances) under these families.
-    - family: Doto
-      fonts: [{ asset: fonts/Doto-Bold.ttf, weight: 700 }]
+    - family: Space Grotesk
+      fonts: [{ asset: fonts/SpaceGrotesk-SemiBold.ttf, weight: 600 }, { asset: fonts/SpaceGrotesk-Bold.ttf, weight: 700 }]
     - family: Inter
       fonts: [{ asset: fonts/Inter-Regular.ttf, weight: 400 }, { asset: fonts/Inter-Medium.ttf, weight: 500 }]
     - family: Space Mono

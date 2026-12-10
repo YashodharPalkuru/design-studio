@@ -19,7 +19,9 @@ export const ComponentInputBorderError = "#ff5438";
 export const ComponentCardRadius = "28px";
 export const ComponentCardPadding = "24px";
 export const ComponentCardBg = "#111111";
-export const ComponentCardValueMinSize = "20px"; // Smallest dot-matrix value size when a card is narrow (container-query scaling).
+export const ComponentCardValueMinSize = "20px"; // Smallest display value size when a card is narrow (container-query scaling).
+export const ComponentCardValueTracking = -0.02; // Letter-spacing of the card value, in em (multiply by the font size).
+export const ComponentCardValueTabular = 1; // 1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump.
 export const ComponentListRowMinHeight = "56px";
 export const ComponentListRadius = "16px";
 export const ComponentListDivider = "#262626";
@@ -212,7 +214,20 @@ export const RadiusSm = "8px";
 export const RadiusMd = "16px";
 export const RadiusLg = "28px";
 export const RadiusPill = "999px";
-export const FontDot = ["Doto", "Space Mono", "monospace"]; // Dot-matrix display. Numbers and short codes only.
+export const FontDisplay = [
+  "Space Grotesk",
+  "Inter",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+]; // Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text.
+export const FontDot = [
+  "Space Grotesk",
+  "Inter",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+]; // Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display.
 export const FontSans = [
   "Inter",
   "Noto Sans",
@@ -223,25 +238,45 @@ export const FontSans = [
   "sans-serif",
 ]; // Text. Noto fallbacks cover Indian scripts.
 export const FontMono = ["Space Mono", "JetBrains Mono", "monospace"]; // UPPERCASE labels.
-export const TypeDisplayXlFontFamily = ["Doto", "Space Mono", "monospace"];
+export const TypeDisplayXlFontFamily = [
+  "Space Grotesk",
+  "Inter",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+];
 export const TypeDisplayXlFontSize = "72px";
 export const TypeDisplayXlLineHeight = "72px";
-export const TypeDisplayXlFontWeight = 700;
-export const TypeDisplayXlLetterSpacing = "1.44px";
+export const TypeDisplayXlFontWeight = 600;
+export const TypeDisplayXlLetterSpacing = "-2.16px"; // -0.03em of the font size.
 export const TypeDisplayXlFontSizeCompact = "48px"; // Use below 600px / on phones.
 export const TypeDisplayXlLineHeightCompact = "52px";
-export const TypeDisplayLFontFamily = ["Doto", "Space Mono", "monospace"];
+export const TypeDisplayXlLetterSpacingCompact = "-1.44px"; // Tracking at the compact size (-0.03em).
+export const TypeDisplayLFontFamily = [
+  "Space Grotesk",
+  "Inter",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+];
 export const TypeDisplayLFontSize = "48px";
 export const TypeDisplayLLineHeight = "52px";
-export const TypeDisplayLFontWeight = 700;
-export const TypeDisplayLLetterSpacing = "0.96px";
+export const TypeDisplayLFontWeight = 600;
+export const TypeDisplayLLetterSpacing = "-1.2px"; // -0.025em of the font size.
 export const TypeDisplayLFontSizeCompact = "36px"; // Use below 600px / on phones.
 export const TypeDisplayLLineHeightCompact = "40px";
-export const TypeDisplayMFontFamily = ["Doto", "Space Mono", "monospace"];
+export const TypeDisplayLLetterSpacingCompact = "-0.9px"; // Tracking at the compact size (-0.025em).
+export const TypeDisplayMFontFamily = [
+  "Space Grotesk",
+  "Inter",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+];
 export const TypeDisplayMFontSize = "32px";
 export const TypeDisplayMLineHeight = "36px";
-export const TypeDisplayMFontWeight = 700;
-export const TypeDisplayMLetterSpacing = "0.64px";
+export const TypeDisplayMFontWeight = 600;
+export const TypeDisplayMLetterSpacing = "-0.64px"; // -0.02em of the font size.
 export const TypeHeadlineLFontFamily = [
   "Inter",
   "Noto Sans",

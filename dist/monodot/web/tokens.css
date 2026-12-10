@@ -21,7 +21,9 @@
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
-  --component-card-value-min-size: 20px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
+  --component-card-value-min-size: 20px; /** Smallest display value size when a card is narrow (container-query scaling). */
+  --component-card-value-tracking: -0.02; /** Letter-spacing of the card value, in em (multiply by the font size). */
+  --component-card-value-tabular: 1; /** 1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump. */
   --component-list-row-min-height: 56px;
   --component-list-radius: 16px;
   --component-list-divider: #262626;
@@ -214,28 +216,31 @@
   --radius-md: 16px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --font-dot: Doto, 'Space Mono', monospace; /** Dot-matrix display. Numbers and short codes only. */
+  --font-display: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif; /** Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text. */
+  --font-dot: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif; /** Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display. */
   --font-sans: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif; /** Text. Noto fallbacks cover Indian scripts. */
   --font-mono: 'Space Mono', 'JetBrains Mono', monospace; /** UPPERCASE labels. */
-  --type-display-xl-font-family: Doto, 'Space Mono', monospace;
+  --type-display-xl-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
   --type-display-xl-font-size: 72px;
   --type-display-xl-line-height: 72px;
-  --type-display-xl-font-weight: 700;
-  --type-display-xl-letter-spacing: 1.44px;
+  --type-display-xl-font-weight: 600;
+  --type-display-xl-letter-spacing: -2.16px; /** -0.03em of the font size. */
   --type-display-xl-font-size-compact: 48px; /** Use below 600px / on phones. */
   --type-display-xl-line-height-compact: 52px;
-  --type-display-l-font-family: Doto, 'Space Mono', monospace;
+  --type-display-xl-letter-spacing-compact: -1.44px; /** Tracking at the compact size (-0.03em). */
+  --type-display-l-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
   --type-display-l-font-size: 48px;
   --type-display-l-line-height: 52px;
-  --type-display-l-font-weight: 700;
-  --type-display-l-letter-spacing: 0.96px;
+  --type-display-l-font-weight: 600;
+  --type-display-l-letter-spacing: -1.2px; /** -0.025em of the font size. */
   --type-display-l-font-size-compact: 36px; /** Use below 600px / on phones. */
   --type-display-l-line-height-compact: 40px;
-  --type-display-m-font-family: Doto, 'Space Mono', monospace;
+  --type-display-l-letter-spacing-compact: -0.9px; /** Tracking at the compact size (-0.025em). */
+  --type-display-m-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
   --type-display-m-font-size: 32px;
   --type-display-m-line-height: 36px;
-  --type-display-m-font-weight: 700;
-  --type-display-m-letter-spacing: 0.64px;
+  --type-display-m-font-weight: 600;
+  --type-display-m-letter-spacing: -0.64px; /** -0.02em of the font size. */
   --type-headline-l-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
   --type-headline-l-font-size: 56px; /** Large sans headline for words (hero, page title). Display styles are for numbers and short codes. */
   --type-headline-l-line-height: 60px;

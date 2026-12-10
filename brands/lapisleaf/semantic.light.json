@@ -1,0 +1,78 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.50}"
+    },
+    "surface": {
+      "$value": "{color.neutral.0}"
+    },
+    "surface-2": {
+      "$value": "{color.neutral.100}"
+    },
+    "ink": {
+      "$value": "{color.neutral.1000}"
+    },
+    "ink-2": {
+      "$value": "{color.neutral.700}"
+    },
+    "ink-3": {
+      "$value": "{color.neutral.500}"
+    },
+    "line": {
+      "$value": "{color.neutral.150}"
+    },
+    "line-strong": {
+      "$value": "{color.neutral.450}"
+    },
+    "accent": {
+      "$value": "{color.lapis.500}"
+    },
+    "on-accent": {
+      "$value": "{color.neutral.0}"
+    },
+    "accent-text": {
+      "$value": "{color.lapis.600}"
+    },
+    "accent-soft": {
+      "$value": "{color.lapis.50}"
+    },
+    "inverse": {
+      "$value": "{color.neutral.1000}"
+    },
+    "on-inverse": {
+      "$value": "{color.neutral.0}"
+    },
+    "focus": {
+      "$value": "{color.lapis.500}"
+    },
+    "scrim": {
+      "$value": "#171A2152"
+    },
+    "danger": {
+      "$value": "{color.brick.600}",
+      "$description": "Errors and destructive actions. Never the accent."
+    },
+    "danger-text": {
+      "$value": "{color.brick.600}",
+      "$description": "Errors and destructive actions. Never the accent."
+    },
+    "danger-soft": {
+      "$value": "{color.brick.50}",
+      "$description": "Errors and destructive actions. Never the accent."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Web only; native platforms use surface contrast + 1px border. Light: one tight neutral shadow, crisper than Inkfold.",
+    "0": {
+      "$value": "none"
+    },
+    "1": {
+      "$value": "0 1px 2px rgba(23,26,33,0.08), 0 1px 6px rgba(23,26,33,0.05)"
+    },
+    "2": {
+      "$value": "0 10px 30px rgba(23,26,33,0.16)"
+    }
+  }
+}

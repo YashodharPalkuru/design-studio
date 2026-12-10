@@ -7,7 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 // Per-weight imports: importing the package root would bundle every weight (~6 MB of fonts).
-import { Doto_700Bold } from '@expo-google-fonts/doto/700Bold';
+import { SpaceGrotesk_600SemiBold } from '@expo-google-fonts/space-grotesk/600SemiBold';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { SpaceMono_400Regular } from '@expo-google-fonts/space-mono/400Regular';
@@ -17,12 +17,12 @@ import { Dashboard } from './src/components/Dashboard';
 SplashScreen.preventAutoHideAsync();
 
 // Font names that Monodot components ask for, mapped to the names useFonts registers.
-const fonts = { dot: 'Doto_700Bold', sans: 'Inter_400Regular', sansMedium: 'Inter_500Medium', mono: 'SpaceMono_400Regular' };
+const fonts = { display: 'SpaceGrotesk_600SemiBold', sans: 'Inter_400Regular', sansMedium: 'Inter_500Medium', mono: 'SpaceMono_400Regular' };
 
 export type ThemePreference = 'system' | 'dark' | 'light';
 
 export default function App() {
-  const [loaded, error] = useFonts({ Doto_700Bold, Inter_400Regular, Inter_500Medium, SpaceMono_400Regular });
+  const [loaded, error] = useFonts({ SpaceGrotesk_600SemiBold, Inter_400Regular, Inter_500Medium, SpaceMono_400Regular });
   const system = useColorScheme();
   // Not persisted: add expo-secure-store or AsyncStorage if the choice should survive restarts.
   const [preference, setPreference] = useState<ThemePreference>('system');
