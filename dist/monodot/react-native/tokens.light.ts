@@ -1,10 +1,193 @@
 // Generated. Do not edit. monodot / light
 export const tokens = {
+  "component": {
+    "button": {
+      "height-md": 48,
+      "height-sm": 36,
+      "radius": 8,
+      "padding-x": 24,
+      "bg-primary": "#d02a06",
+      "fg-primary": "#ffffff",
+      "border-secondary": "#8c8c8c",
+      "radius-primary": 999
+    },
+    "input": {
+      "height": 48,
+      "radius": 8,
+      "padding-x": 16,
+      "bg": "#ffffff",
+      "border": "#8c8c8c",
+      "border-error": "#d02a06"
+    },
+    "card": {
+      "radius": 28,
+      "padding": 24,
+      "bg": "#ffffff",
+      "value-min-size": 20
+    },
+    "list": {
+      "row-min-height": 56,
+      "radius": 16,
+      "divider": "#dedede"
+    },
+    "toggle": {
+      "width": 48,
+      "height": 28,
+      "track-on": "#000000",
+      "track-off": "#e8e8e8",
+      "thumb-on": "#ffffff",
+      "thumb-off": "#555555"
+    },
+    "nav": {
+      "item-size": 56,
+      "indicator": "#000000"
+    },
+    "focus-ring": {
+      "width": 2,
+      "offset": 2,
+      "color": "#d02a06"
+    },
+    "icon-button": {
+      "size": 48,
+      "size-sm": 36,
+      "radius": 999
+    },
+    "checkbox": {
+      "size": 20,
+      "radius": 6,
+      "bg-checked": "#000000",
+      "mark": "#ffffff",
+      "border": "#8c8c8c"
+    },
+    "slider": {
+      "track": "#e8e8e8",
+      "fill": "#000000",
+      "thumb": 20
+    },
+    "segmented": {
+      "bg": "#e8e8e8",
+      "selected-bg": "#ffffff",
+      "radius": 999
+    },
+    "tabs": {
+      "indicator": "#000000",
+      "gap": 24
+    },
+    "badge": {
+      "height": 24,
+      "radius": 999,
+      "bg": "#e8e8e8"
+    },
+    "avatar": {
+      "sm": 32,
+      "md": 40,
+      "lg": 64
+    },
+    "table": {
+      "header": "#555555",
+      "divider": "#dedede",
+      "cell-padding-x": 16
+    },
+    "dialog": {
+      "radius": 28,
+      "max-width": 440,
+      "bg": "#ffffff",
+      "scrim": "#00000066"
+    },
+    "sheet": {
+      "max-width": 640,
+      "handle": "#8c8c8c"
+    },
+    "toast": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "radius": 16,
+      "duration": 4000,
+      "max-visible": 3
+    },
+    "tooltip": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "delay": 400
+    },
+    "menu": {
+      "min-width": 200,
+      "item-height": 44,
+      "radius": 16
+    },
+    "topbar": {
+      "height": 64
+    },
+    "sidebar": {
+      "width": 248,
+      "width-collapsed": 80,
+      "active-icon": "#000000"
+    },
+    "progress": {
+      "height": 4,
+      "track": "#e8e8e8",
+      "fill": "#000000",
+      "indeterminate-duration": 1400,
+      "dot-size": 8
+    },
+    "data-table": {
+      "row-height": 48,
+      "header-bg": "#f2f2f2",
+      "selected-bg": "#e8e8e8",
+      "card-gap": 12
+    },
+    "calendar": {
+      "cell-size": 44,
+      "selected-bg": "#000000",
+      "selected-fg": "#ffffff",
+      "range-bg": "#e8e8e8",
+      "today-mark": "#000000"
+    },
+    "tree": {
+      "indent": 20,
+      "row-height": 40,
+      "selected-bg": "#e8e8e8"
+    },
+    "command": {
+      "width": 640,
+      "list-max-height": 400,
+      "active-bg": "#e8e8e8"
+    },
+    "snackbar": {
+      "duration": 6000,
+      "action-min-duration": 10000
+    },
+    "error-summary": {
+      "border": "#d02a06",
+      "border-width": 4
+    },
+    "page-transition": {
+      "duration": 240,
+      "distance": 8
+    },
+    "spinner": {
+      "duration": 900,
+      "stagger": 150
+    },
+    "skeleton": {
+      "duration": 1600
+    },
+    "hit": {
+      "min": 44
+    }
+  },
   "duration": {
     "instant": 80,
     "fast": 160,
     "base": 240,
     "slow": 400
+  },
+  "motion": {
+    "distance": {
+      "sm": 4,
+      "md": 8,
+      "lg": 16
+    }
   },
   "opacity": {
     "disabled": 0.4,
@@ -206,146 +389,6 @@ export const tokens = {
       "line-height": 14,
       "font-weight": 400,
       "letter-spacing": 0.66
-    }
-  },
-  "component": {
-    "button": {
-      "height-md": 48,
-      "height-sm": 36,
-      "radius": 8,
-      "padding-x": 24,
-      "bg-primary": "#d02a06",
-      "fg-primary": "#ffffff",
-      "border-secondary": "#8c8c8c",
-      "radius-primary": 999
-    },
-    "input": {
-      "height": 48,
-      "radius": 8,
-      "padding-x": 16,
-      "bg": "#ffffff",
-      "border": "#8c8c8c",
-      "border-error": "#d02a06"
-    },
-    "card": {
-      "radius": 28,
-      "padding": 24,
-      "bg": "#ffffff",
-      "value-min-size": 20
-    },
-    "list": {
-      "row-min-height": 56,
-      "radius": 16,
-      "divider": "#dedede"
-    },
-    "toggle": {
-      "width": 48,
-      "height": 28,
-      "track-on": "#000000",
-      "track-off": "#e8e8e8",
-      "thumb-on": "#ffffff",
-      "thumb-off": "#555555"
-    },
-    "nav": {
-      "item-size": 56,
-      "indicator": "#000000"
-    },
-    "focus-ring": {
-      "width": 2,
-      "offset": 2,
-      "color": "#d02a06"
-    },
-    "icon-button": {
-      "size": 48,
-      "size-sm": 36,
-      "radius": 999
-    },
-    "checkbox": {
-      "size": 20,
-      "radius": 6,
-      "bg-checked": "#000000",
-      "mark": "#ffffff",
-      "border": "#8c8c8c"
-    },
-    "slider": {
-      "track": "#e8e8e8",
-      "fill": "#000000",
-      "thumb": 20
-    },
-    "segmented": {
-      "bg": "#e8e8e8",
-      "selected-bg": "#ffffff",
-      "radius": 999
-    },
-    "tabs": {
-      "indicator": "#000000",
-      "gap": 24
-    },
-    "badge": {
-      "height": 24,
-      "radius": 999,
-      "bg": "#e8e8e8"
-    },
-    "avatar": {
-      "sm": 32,
-      "md": 40,
-      "lg": 64
-    },
-    "table": {
-      "header": "#555555",
-      "divider": "#dedede",
-      "cell-padding-x": 16
-    },
-    "dialog": {
-      "radius": 28,
-      "max-width": 440,
-      "bg": "#ffffff",
-      "scrim": "#00000066"
-    },
-    "sheet": {
-      "max-width": 640,
-      "handle": "#8c8c8c"
-    },
-    "toast": {
-      "bg": "#000000",
-      "fg": "#ffffff",
-      "radius": 16,
-      "duration": 4000
-    },
-    "tooltip": {
-      "bg": "#000000",
-      "fg": "#ffffff",
-      "delay": 400
-    },
-    "menu": {
-      "min-width": 200,
-      "item-height": 44,
-      "radius": 16
-    },
-    "topbar": {
-      "height": 64
-    },
-    "sidebar": {
-      "width": 248,
-      "width-collapsed": 80,
-      "active-icon": "#000000"
-    },
-    "progress": {
-      "height": 4,
-      "track": "#e8e8e8",
-      "fill": "#000000",
-      "indeterminate-duration": 1400,
-      "dot-size": 8
-    },
-    "spinner": {
-      "duration": 900,
-      "stagger": 150
-    },
-    "skeleton": {
-      "duration": 1600
-    },
-    "hit": {
-      "min": 44
     }
   }
 } as const;

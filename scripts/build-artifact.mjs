@@ -1,7 +1,7 @@
 // Builds the classic-script bundle used by the Monodot design-system page from packages/react.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 // Tiny module wrapper: each source file becomes a function scope; imports read from earlier modules.
-const ORDER = ['icons', 'theme', 'india', 'chart', 'chart-geom', 'monodot', 'charts'];
+const ORDER = ['icons', 'theme', 'india', 'chart', 'chart-geom', 'monodot', 'charts', 'mask', 'date-core', 'forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
 const exportsOf = {};
 const destructure = (list) => '{ ' + list.split(',').map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^(\w+)\s+as\s+(\w+)$/, '$1: $2')).join(', ') + ' }';
 const wrapped = ORDER.map((m) => {
@@ -18,12 +18,13 @@ const wrapped = ORDER.map((m) => {
   return `__m['${m}'] = (function () {\n${code}\nreturn { ${names.join(', ')} };\n})();`;
 });
 const LAYOUT = ['Container', 'Col', 'Stack'];
-const comps = [...exportsOf.monodot, ...exportsOf.charts].filter((n, i, a) => /^[A-Z]/.test(n) && !LAYOUT.includes(n) && a.indexOf(n) === i);
+const NEW = ['forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
+const comps = [...exportsOf.monodot, ...exportsOf.charts, ...NEW.flatMap((m) => exportsOf[m])].filter((n, i, a) => /^[A-Z]/.test(n) && !LAYOUT.includes(n) && a.indexOf(n) === i);
 const body = `var __m = {};\n${wrapped.join('\n')}`;
 if (/<\/script|<!--/i.test(body)) throw new Error('bundle contains a forbidden sequence');
 const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: comps.map((name) => ({ name })) })} */`;
 mkdirSync('dist/artifact', { recursive: true });
-writeFileSync('dist/artifact/bundle.js', `${header}\n(function () {\n${body}\nwindow.Monodot = Object.assign(window.Monodot || {}, __m.monodot, __m.charts, { india: __m.india });\n})();\n`);
+writeFileSync('dist/artifact/bundle.js', `${header}\n(function () {\n${body}\nwindow.Monodot = Object.assign(window.Monodot || {}, __m.monodot, __m.charts, ${NEW.map((m) => `__m['${m}']`).join(', ')}, { india: __m.india });\n})();\n`);
 const fonts = "@import url('https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap');\n";
 const helpers = `body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .md-modes { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }

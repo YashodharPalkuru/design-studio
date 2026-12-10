@@ -87,6 +87,11 @@ public class MonodotDark {
     public static let componentButtonPaddingX = CGFloat(24)
     public static let componentButtonRadius = CGFloat(8) /** Secondary, inverse, ghost and all small buttons. */
     public static let componentButtonRadiusPrimary = CGFloat(999) /** Primary button at default (48px) size only. */
+    public static let componentCalendarCellSize = CGFloat(44) /** Day button. Meets the 44px hit area on touch. */
+    public static let componentCalendarRangeBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
+    public static let componentCalendarSelectedBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1) /** Selected day and range ends. Ink, not accent (red budget). */
+    public static let componentCalendarSelectedFg = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
+    public static let componentCalendarTodayMark = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentCardBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     public static let componentCardPadding = CGFloat(24)
     public static let componentCardRadius = CGFloat(28)
@@ -96,10 +101,19 @@ public class MonodotDark {
     public static let componentCheckboxMark = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let componentCheckboxRadius = CGFloat(6)
     public static let componentCheckboxSize = CGFloat(20)
+    public static let componentCommandActiveBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
+    public static let componentCommandListMaxHeight = CGFloat(400)
+    public static let componentCommandWidth = CGFloat(640)
+    public static let componentDataTableCardGap = CGFloat(12)
+    public static let componentDataTableHeaderBg = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1) /** Sticky header background; matches the page. */
+    public static let componentDataTableRowHeight = CGFloat(48)
+    public static let componentDataTableSelectedBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let componentDialogBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     public static let componentDialogMaxWidth = CGFloat(440)
     public static let componentDialogRadius = CGFloat(28)
     public static let componentDialogScrim = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 0.6392156862745098)
+    public static let componentErrorSummaryBorder = UIColor(red: 1.000, green: 0.329, blue: 0.220, alpha: 1) /** Errors may use red (red budget). */
+    public static let componentErrorSummaryBorderWidth = CGFloat(4)
     public static let componentFocusRingColor = UIColor(red: 1.000, green: 0.329, blue: 0.220, alpha: 1)
     public static let componentFocusRingOffset = CGFloat(2)
     public static let componentFocusRingWidth = CGFloat(2)
@@ -121,6 +135,8 @@ public class MonodotDark {
     public static let componentMenuRadius = CGFloat(16)
     public static let componentNavIndicator = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentNavItemSize = CGFloat(56)
+    public static let componentPageTransitionDistance = CGFloat(8)
+    public static let componentPageTransitionDuration = TimeInterval(0.24)
     public static let componentProgressDotSize = CGFloat(8)
     public static let componentProgressFill = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentProgressHeight = CGFloat(4)
@@ -138,6 +154,8 @@ public class MonodotDark {
     public static let componentSliderFill = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)
     public static let componentSliderTrack = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
+    public static let componentSnackbarActionMinDuration = TimeInterval(10) /** Messages with an action stay at least this long (Material 3). */
+    public static let componentSnackbarDuration = TimeInterval(6)
     public static let componentSpinnerDuration = TimeInterval(0.9)
     public static let componentSpinnerStagger = TimeInterval(0.15)
     public static let componentTableCellPaddingX = CGFloat(16)
@@ -148,6 +166,7 @@ public class MonodotDark {
     public static let componentToastBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentToastDuration = TimeInterval(4)
     public static let componentToastFg = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
+    public static let componentToastMaxVisible = CGFloat(3) /** Toasts shown at once; more wait in a queue. */
     public static let componentToastRadius = CGFloat(16)
     public static let componentToggleHeight = CGFloat(28)
     public static let componentToggleThumbOff = UIColor(red: 0.651, green: 0.651, blue: 0.651, alpha: 1)
@@ -159,6 +178,9 @@ public class MonodotDark {
     public static let componentTooltipDelay = TimeInterval(0.4)
     public static let componentTooltipFg = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let componentTopbarHeight = CGFloat(64)
+    public static let componentTreeIndent = CGFloat(20)
+    public static let componentTreeRowHeight = CGFloat(40)
+    public static let componentTreeSelectedBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let durationBase = TimeInterval(0.24)
     public static let durationFast = TimeInterval(0.16)
     public static let durationInstant = TimeInterval(0.08)
@@ -166,6 +188,9 @@ public class MonodotDark {
     public static let fontDot = "Doto" /** Dot-matrix display. Numbers and short codes only. */
     public static let fontMono = "Space Mono" /** UPPERCASE labels. */
     public static let fontSans = "Inter" /** Text. Noto fallbacks cover Indian scripts. */
+    public static let motionDistanceLg = CGFloat(16)
+    public static let motionDistanceMd = CGFloat(8)
+    public static let motionDistanceSm = CGFloat(4)
     public static let opacityDisabled = CGFloat(0.4)
     public static let opacityPressed = CGFloat(0.12)
     public static let radius0 = CGFloat(0)

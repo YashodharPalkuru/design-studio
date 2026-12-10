@@ -5,7 +5,9 @@ const DIR = 'vendor/lucide-static-1.89.0/icons/';
 const LIST = ['house', 'search', 'bell', 'sliders-horizontal', 'user', 'users', 'wifi', 'moon', 'sun', 'battery-medium', 'plus', 'minus', 'check', 'x',
   'chevron-right', 'chevron-left', 'chevron-down', 'chevron-up', 'arrow-left', 'arrow-right', 'menu', 'ellipsis', 'ellipsis-vertical', 'calendar', 'clock', 'info', 'triangle-alert', 'circle-check',
   'trash-2', 'pencil', 'copy', 'share-2', 'download', 'upload', 'external-link', 'link', 'log-out', 'log-in', 'settings', 'lock', 'eye', 'eye-off', 'mail', 'phone', 'map-pin',
-  'heart', 'star', 'bookmark', 'camera', 'image', 'mic', 'play', 'pause', 'message-circle', 'send', 'filter', 'refresh-cw', 'house-plus', 'file', 'folder', 'credit-card', 'indian-rupee', 'globe', 'zap'];
+  'heart', 'star', 'bookmark', 'camera', 'image', 'mic', 'play', 'pause', 'message-circle', 'send', 'filter', 'refresh-cw', 'house-plus', 'file', 'folder', 'credit-card', 'indian-rupee', 'globe', 'zap',
+  // 0.6.0: DataTable, DateRangePicker, CommandPalette, TreeView
+  'arrow-up', 'arrow-down', 'arrow-up-down', 'columns-3', 'command', 'corner-down-left', 'folder-open', 'chevrons-left', 'chevrons-right', 'circle-x', 'calendar-range'];
 // Older Monodot names keep working
 export const ALIASES = { home: 'house', sliders: 'sliders-horizontal', battery: 'battery-medium', more: 'ellipsis', alert: 'triangle-alert', trash: 'trash-2', edit: 'pencil', logout: 'log-out' };
 // Brand marks (Lucide has none): Tabler Icons 3.57.0, MIT, outline. Same 24px grid and round caps.

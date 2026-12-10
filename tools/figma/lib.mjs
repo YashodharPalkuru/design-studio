@@ -11,7 +11,8 @@ export function loadBrand(brand) {
     core: core.reduce((a, d) => deepMerge(a, d), {}),
     primitives: readJson(`brands/${brand}/primitives.json`),
     brand: readJson(`brands/${brand}/brand.json`),
-    component: readJson(`brands/${brand}/component.json`),
+    // Same fallback as build.mjs: component tokens a brand does not define come from the template.
+    component: brand === '_template' ? readJson(`brands/${brand}/component.json`) : deepMerge(readJson('brands/_template/component.json'), readJson(`brands/${brand}/component.json`)),
   };
   // Chart colours live in their own file per mode; they belong to the same themed set.
   for (const mode of cfg.modes) {

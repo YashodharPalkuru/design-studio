@@ -89,6 +89,8 @@ for (const brand of brands) {
     const isDefault = mode === cfg.defaultMode;
     const sd = new StyleDictionary({
       log: { verbosity: 'silent', warnings: 'disabled' },
+      // Component tokens a brand does not define yet come from the template (new components work in every brand).
+      include: brand === '_template' ? [] : ['brands/_template/component.json'],
       source: ['tokens/core/*.json', `brands/${brand}/primitives.json`, `brands/${brand}/brand.json`, `brands/${brand}/semantic.${mode}.json`, `brands/${brand}/chart.${mode}.json`, `brands/${brand}/component.json`],
       platforms: {
         css: { transformGroup: 'studio/css', buildPath: out + 'web/', files: [{ destination: `tokens.${mode}.css`, format: 'css/variables', filter: isDefault ? undefined : (t) => ['color', 'shadow'].includes(t.$type ?? t.type) && !['neutral','red'].includes(t.path[1]),

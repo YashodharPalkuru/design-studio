@@ -89,6 +89,11 @@ public class InkfoldDark {
     public static let componentButtonPaddingX = CGFloat(24)
     public static let componentButtonRadius = CGFloat(999) /** Secondary, inverse, ghost and all small buttons. */
     public static let componentButtonRadiusPrimary = CGFloat(999) /** Primary button at default (48px) size only. */
+    public static let componentCalendarCellSize = CGFloat(44) /** Day button. Meets the 44px hit area on touch. */
+    public static let componentCalendarRangeBg = UIColor(red: 0.165, green: 0.145, blue: 0.122, alpha: 1)
+    public static let componentCalendarSelectedBg = UIColor(red: 0.957, green: 0.933, blue: 0.894, alpha: 1) /** Selected day and range ends. Ink, not accent (red budget). */
+    public static let componentCalendarSelectedFg = UIColor(red: 0.118, green: 0.102, blue: 0.086, alpha: 1)
+    public static let componentCalendarTodayMark = UIColor(red: 0.957, green: 0.933, blue: 0.894, alpha: 1)
     public static let componentCardBg = UIColor(red: 0.125, green: 0.110, blue: 0.090, alpha: 1)
     public static let componentCardPadding = CGFloat(24)
     public static let componentCardRadius = CGFloat(28)
@@ -98,10 +103,19 @@ public class InkfoldDark {
     public static let componentCheckboxMark = UIColor(red: 0.071, green: 0.141, blue: 0.098, alpha: 1)
     public static let componentCheckboxRadius = CGFloat(7)
     public static let componentCheckboxSize = CGFloat(20)
+    public static let componentCommandActiveBg = UIColor(red: 0.165, green: 0.145, blue: 0.122, alpha: 1)
+    public static let componentCommandListMaxHeight = CGFloat(400)
+    public static let componentCommandWidth = CGFloat(640)
+    public static let componentDataTableCardGap = CGFloat(12)
+    public static let componentDataTableHeaderBg = UIColor(red: 0.090, green: 0.078, blue: 0.059, alpha: 1) /** Sticky header background; matches the page. */
+    public static let componentDataTableRowHeight = CGFloat(48)
+    public static let componentDataTableSelectedBg = UIColor(red: 0.165, green: 0.145, blue: 0.122, alpha: 1)
     public static let componentDialogBg = UIColor(red: 0.125, green: 0.110, blue: 0.090, alpha: 1)
     public static let componentDialogMaxWidth = CGFloat(440)
     public static let componentDialogRadius = CGFloat(28)
     public static let componentDialogScrim = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 0.6392156862745098)
+    public static let componentErrorSummaryBorder = UIColor(red: 0.561, green: 0.816, blue: 0.659, alpha: 1) /** Errors may use red (red budget). */
+    public static let componentErrorSummaryBorderWidth = CGFloat(4)
     public static let componentFocusRingColor = UIColor(red: 0.561, green: 0.816, blue: 0.659, alpha: 1)
     public static let componentFocusRingOffset = CGFloat(2)
     public static let componentFocusRingWidth = CGFloat(3)
@@ -123,6 +137,8 @@ public class InkfoldDark {
     public static let componentMenuRadius = CGFloat(18)
     public static let componentNavIndicator = UIColor(red: 0.561, green: 0.816, blue: 0.659, alpha: 1)
     public static let componentNavItemSize = CGFloat(56)
+    public static let componentPageTransitionDistance = CGFloat(8)
+    public static let componentPageTransitionDuration = TimeInterval(0.28)
     public static let componentProgressDotSize = CGFloat(8)
     public static let componentProgressFill = UIColor(red: 0.373, green: 0.682, blue: 0.498, alpha: 1)
     public static let componentProgressHeight = CGFloat(6)
@@ -140,6 +156,8 @@ public class InkfoldDark {
     public static let componentSliderFill = UIColor(red: 0.373, green: 0.682, blue: 0.498, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)
     public static let componentSliderTrack = UIColor(red: 0.165, green: 0.145, blue: 0.122, alpha: 1)
+    public static let componentSnackbarActionMinDuration = TimeInterval(10) /** Messages with an action stay at least this long (Material 3). */
+    public static let componentSnackbarDuration = TimeInterval(6)
     public static let componentSpinnerDuration = TimeInterval(0.9)
     public static let componentSpinnerStagger = TimeInterval(0.15)
     public static let componentTableCellPaddingX = CGFloat(16)
@@ -150,6 +168,7 @@ public class InkfoldDark {
     public static let componentToastBg = UIColor(red: 0.957, green: 0.933, blue: 0.894, alpha: 1)
     public static let componentToastDuration = TimeInterval(4)
     public static let componentToastFg = UIColor(red: 0.118, green: 0.102, blue: 0.086, alpha: 1)
+    public static let componentToastMaxVisible = CGFloat(3) /** Toasts shown at once; more wait in a queue. */
     public static let componentToastRadius = CGFloat(28)
     public static let componentToggleHeight = CGFloat(32)
     public static let componentToggleThumbOff = UIColor(red: 0.737, green: 0.690, blue: 0.631, alpha: 1)
@@ -161,6 +180,9 @@ public class InkfoldDark {
     public static let componentTooltipDelay = TimeInterval(0.4)
     public static let componentTooltipFg = UIColor(red: 0.118, green: 0.102, blue: 0.086, alpha: 1)
     public static let componentTopbarHeight = CGFloat(64)
+    public static let componentTreeIndent = CGFloat(20)
+    public static let componentTreeRowHeight = CGFloat(40)
+    public static let componentTreeSelectedBg = UIColor(red: 0.165, green: 0.145, blue: 0.122, alpha: 1)
     public static let durationBase = TimeInterval(0.28)
     public static let durationFast = TimeInterval(0.18)
     public static let durationInstant = TimeInterval(0.1)
@@ -168,6 +190,9 @@ public class InkfoldDark {
     public static let fontDot = "Fraunces" /** Display serif. Token name 'dot' kept for component compatibility: it is the display face, not a dot-matrix face, in Inkfold. */
     public static let fontMono = "DM Mono" /** Labels and figures. */
     public static let fontSans = "Figtree" /** Text. Noto fallbacks cover Indian scripts. */
+    public static let motionDistanceLg = CGFloat(16)
+    public static let motionDistanceMd = CGFloat(8)
+    public static let motionDistanceSm = CGFloat(4)
     public static let opacityDisabled = CGFloat(0.4)
     public static let opacityPressed = CGFloat(0.12)
     public static let radius0 = CGFloat(0)

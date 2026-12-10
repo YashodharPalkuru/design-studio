@@ -161,6 +161,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/toast/fg | color/on-inverse | #000000 | #FFFFFF |
 | component/toast/radius | radius/md | 16px | 16px |
 | component/toast/duration | — | 4000ms | 4000ms |
+| component/toast/max-visible | — | 3 | 3 |
 | component/tooltip/bg | color/inverse | #FFFFFF | #000000 |
 | component/tooltip/fg | color/on-inverse | #000000 | #FFFFFF |
 | component/tooltip/delay | — | 400ms | 400ms |
@@ -176,6 +177,28 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/progress/fill | color/ink | #FFFFFF | #000000 |
 | component/progress/indeterminate-duration | — | 1400ms | 1400ms |
 | component/progress/dot-size | — | 8px | 8px |
+| component/data-table/row-height | — | 48px | 48px |
+| component/data-table/header-bg | color/bg | #000000 | #F2F2F2 |
+| component/data-table/selected-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/data-table/card-gap | space/3 | 12px | 12px |
+| component/calendar/cell-size | — | 44px | 44px |
+| component/calendar/selected-bg | color/inverse | #FFFFFF | #000000 |
+| component/calendar/selected-fg | color/on-inverse | #000000 | #FFFFFF |
+| component/calendar/range-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/calendar/today-mark | color/ink | #FFFFFF | #000000 |
+| component/tree/indent | — | 20px | 20px |
+| component/tree/row-height | — | 40px | 40px |
+| component/tree/selected-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/command/width | — | 640px | 640px |
+| component/command/list-max-height | — | 400px | 400px |
+| component/command/active-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/snackbar/duration | — | 6000ms | 6000ms |
+| component/snackbar/action-min-duration | — | 10000ms | 10000ms |
+| component/error-summary/border | color/accent-text | #FF5438 | #D02A06 |
+| component/error-summary/border-width | — | 4px | 4px |
+| component/page-transition/duration | duration/base | 240ms | 240ms |
+| component/page-transition/distance | motion/distance/md | 8px | 8px |
+| component/page-transition/easing | ease/enter | 0, 0, 0, 1 | 0, 0, 0, 1 |
 | component/spinner/duration | — | 900ms | 900ms |
 | component/spinner/stagger | — | 150ms | 150ms |
 | component/skeleton/duration | — | 1600ms | 1600ms |
@@ -185,6 +208,8 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 
 - ease.standard (cubicBezier)
 - ease.exit (cubicBezier)
+- ease.enter (cubicBezier)
 - shadow.0 (shadow)
 - shadow.1 (shadow)
 - shadow.2 (shadow)
+- component.page-transition.easing (cubicBezier)

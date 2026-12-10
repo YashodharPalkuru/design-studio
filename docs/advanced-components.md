@@ -1,0 +1,68 @@
+# Advanced components (0.6.0)
+
+Built by reference: each component follows a WAI-ARIA Authoring Practices (APG) pattern for roles and keys, and copies behaviour from 2 or 3 mature systems. No new runtime dependencies.
+
+| Component | Import | APG pattern | Behaviour references | What we took |
+|---|---|---|---|---|
+| DataTable | `@studio/monodot-react/data-table` | [Grid (data grid)](https://www.w3.org/WAI/ARIA/apg/patterns/grid/), [Sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) | [TanStack Table](https://tanstack.com/table/latest), React Aria Table, GOV.UK table | Controlled-or-internal state and `manual` server mode (TanStack); one tab stop + arrow keys (APG); `aria-sort` on headers; numbers sort largest first on first click |
+| Calendar, DatePicker, DateRangePicker | `@studio/monodot-react/dates` | [Date picker dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) | [React Aria DateRangePicker / RangeCalendar](https://react-spectrum.adobe.com/react-aria/DateRangePicker.html), GOV.UK date input | Text entry always allowed (picker optional); range = click start, click end, preview between (React Aria); PageUp/PageDown months, Shift for years (APG) |
+| Toast queue, Snackbar | `@studio/monodot-react` (`useToast`, `useSnackbar`) | Live regions (`status` / `alert`) | [Radix Toast](https://www.radix-ui.com/primitives/docs/components/toast), [Material 3 Snackbar](https://m3.material.io/components/snackbar/guidelines), Sonner | F8 to reach the region and pause on hover/focus/hidden tab (Radix); one snackbar at a time, action keeps it ≥10s (M3); stack with a "+N more" count instead of dropping (Sonner) |
+| CommandPalette | `@studio/monodot-react/command` | [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) inside [modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | [cmdk](https://github.com/pacocoursey/cmdk), [Ariakit Combobox](https://ariakit.org/components/combobox), Linear/Raycast | Groups + ranked filter (prefix > word > substring > keyword > fuzzy, cmdk); focus stays in the input, `aria-activedescendant` (APG); ⌘K / Ctrl+K, ignores IME composition |
+| TreeView | `@studio/monodot-react/tree` | [Tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | [React Aria Tree](https://react-spectrum.adobe.com/react-aria/Tree.html), Ariakit, VS Code explorer | Roving tabindex, Right/Left open/close/parent, type-ahead, `*` expands siblings (APG); single/multiple/none selection (React Aria) |
+| Field, Form, ErrorSummary | `@studio/monodot-react/forms` | Form labels and errors (WCAG 3.3.1, 3.3.3) | [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/) and [error message](https://design-system.service.gov.uk/components/error-message/), React Hook Form | Summary on submit, takes focus, links jump to fields; error text above the input and in `aria-describedby`; validate on submit, then live (GOV.UK) |
+| AmountInput, PhoneInput | `@studio/monodot-react/forms` | — | Razorpay/UPI app inputs, GOV.UK "don't break paste" | ₹ lakh/crore grouping while typing with a stable caret; +91 prefix; paste "+91 98765-43210" works; you store plain digits |
+| PageTransition, LoadingRegion, Skeleton* | `@studio/monodot-react/motion` | WCAG 2.3.3, 2.2.2 | Material 3 motion, IBM Carbon motion | Tokens for duration, easing, distance; no movement under reduced motion; skeleton only after 300ms (see [motion.md](motion.md)) |
+
+Links were current when written (Dec 2026); the build container could not open them, so they were not re-checked live.
+
+## DataTable
+
+```js
+<DataTable caption="Invoices" columns={[
+  { key: 'name', label: 'Invoice', sortable: true },
+  { key: 'city', label: 'City', sortable: true, filter: 'select' },
+  { key: 'amt', label: 'Amount', numeric: true, sortable: true, render: (r) => formatINR(r.amt) },
+]} rows={rows} selectable rowLabel={(r) => r.name} bulkActions={(rs) => <Button size="sm">Export {rs.length}</Button>} maxHeight={480} />
+```
+
+| Feature | How |
+|---|---|
+| Sort | Header buttons; `aria-sort`; text uses numeric collation ("Item 2" before "Item 10"); empty values last; stable |
+| Filter | Search box (all `searchable` columns) + `filter: 'select'` per column; result count announced |
+| Columns | "Columns" popover with checkboxes; the last visible column cannot be hidden |
+| Pages | 10/25/50 rows, `Pagination`, "1–10 of 57" |
+| Selection | Checkbox column; header is indeterminate when some are selected; selects all **filtered** rows; bulk bar with "Clear selection" |
+| States | `loading` (skeleton rows), `error` + `onRetry`, empty (first use) vs no results (with "Clear filters") |
+| Keyboard | Tab enters the grid once; arrows, Home/End, Ctrl+Home/End, PageUp/PageDown; Space toggles a row checkbox; Tab leaves. `keyboardNavigation={false}` gives a plain table (better for read-only data with screen readers in browse mode) |
+| Sticky header | `maxHeight` makes the body scroll under a sticky header |
+| Phones | Below 600px **container** width each row becomes a card (first column as title, the rest as label/value). `layout="table"` to keep the table |
+| Server data | `manual` + `totalRows`; listen to `onSortChange`, `onQueryChange`, `onFiltersChange`, `onPageChange` |
+
+## Dates (India first)
+
+- A date is `'YYYY-MM-DD'` with no time zone. "Today" is the date in IST (UTC+05:30) on any device.
+- Input is day first: 31/03/2027, 31-3-27, 31.03.2027 all work. Impossible dates (31/02) get "Enter a real date, like 31/03/2027".
+- Weeks start on Sunday (CLDR for India); `weekStart={1}` for Monday.
+- Presets: Today, Yesterday, Last 7 days, Last 30 days, This month, Last month, This financial year, Last financial year (1 April – 31 March).
+- `locale="hi"`: Hindi month and day names, buttons, presets, messages; `lang="hi"` on the panel. Digits stay 0-9 (CLDR default for Hindi).
+- Phones: one month in a bottom sheet; desktop: two months side by side.
+
+## Toasts
+
+```js
+const toast = useToast();
+toast('Invoice saved');
+toast('Payment failed', { variant: 'alert' });     // assertive live region
+toast.snackbar('Invoice archived', { action: { label: 'Undo', onClick: undo } });
+toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Could not save' });
+```
+
+Up to 3 toasts at once (`component.toast.max-visible`); more wait in a queue. Timers pause while the pointer or focus is inside, and while the tab is hidden. F8 moves focus to the newest; Escape dismisses it and returns focus.
+
+## Known limits
+
+- DataTable: no column resizing, no virtualised rows (use `manual` paging above a few thousand rows), no editable cells.
+- TreeView: no drag and drop, no lazy loading built in (load children, then pass new `items`).
+- CommandPalette: flat commands; nested pages ("Go to › Project") are not built.
+- Calendar: Gregorian only; no Indian national (Saka) calendar or Hindu lunar dates.
+- React Native: AmountInput, PhoneInput, ErrorSummary, toasts, Calendar, DateRangePicker, SkeletonText. DataTable, TreeView and CommandPalette are web only (desktop patterns). Not run on a device.

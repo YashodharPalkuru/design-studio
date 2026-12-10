@@ -3,6 +3,50 @@
  */
 
 [data-theme="light"] {
+  --component-button-bg-primary: #d02a06;
+  --component-button-fg-primary: #ffffff;
+  --component-button-border-secondary: #8c8c8c;
+  --component-input-bg: #ffffff;
+  --component-input-border: #8c8c8c;
+  --component-input-border-error: #d02a06;
+  --component-card-bg: #ffffff;
+  --component-list-divider: #dedede;
+  --component-toggle-track-on: #000000;
+  --component-toggle-track-off: #e8e8e8;
+  --component-toggle-thumb-on: #ffffff;
+  --component-toggle-thumb-off: #555555;
+  --component-nav-indicator: #000000;
+  --component-focus-ring-color: #d02a06;
+  --component-checkbox-bg-checked: #000000;
+  --component-checkbox-mark: #ffffff;
+  --component-checkbox-border: #8c8c8c;
+  --component-slider-track: #e8e8e8;
+  --component-slider-fill: #000000;
+  --component-segmented-bg: #e8e8e8;
+  --component-segmented-selected-bg: #ffffff;
+  --component-tabs-indicator: #000000;
+  --component-badge-bg: #e8e8e8;
+  --component-table-header: #555555;
+  --component-table-divider: #dedede;
+  --component-dialog-bg: #ffffff;
+  --component-dialog-scrim: rgba(0, 0, 0, 0.4);
+  --component-sheet-handle: #8c8c8c;
+  --component-toast-bg: #000000;
+  --component-toast-fg: #ffffff;
+  --component-tooltip-bg: #000000;
+  --component-tooltip-fg: #ffffff;
+  --component-sidebar-active-icon: #000000;
+  --component-progress-track: #e8e8e8;
+  --component-progress-fill: #000000;
+  --component-data-table-header-bg: #f2f2f2; /** Sticky header background; matches the page. */
+  --component-data-table-selected-bg: #e8e8e8;
+  --component-calendar-selected-bg: #000000; /** Selected day and range ends. Ink, not accent (red budget). */
+  --component-calendar-selected-fg: #ffffff;
+  --component-calendar-range-bg: #e8e8e8;
+  --component-calendar-today-mark: #000000;
+  --component-tree-selected-bg: #e8e8e8;
+  --component-command-active-bg: #e8e8e8;
+  --component-error-summary-border: #d02a06; /** Errors may use red (red budget). */
   --bg: #f2f2f2;
   --surface: #ffffff;
   --surface-2: #e8e8e8;
@@ -52,39 +96,4 @@
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2;
   --shadow-2: 0 8px 32px rgba(0,0,0,0.12);
-  --component-button-bg-primary: #d02a06;
-  --component-button-fg-primary: #ffffff;
-  --component-button-border-secondary: #8c8c8c;
-  --component-input-bg: #ffffff;
-  --component-input-border: #8c8c8c;
-  --component-input-border-error: #d02a06;
-  --component-card-bg: #ffffff;
-  --component-list-divider: #dedede;
-  --component-toggle-track-on: #000000;
-  --component-toggle-track-off: #e8e8e8;
-  --component-toggle-thumb-on: #ffffff;
-  --component-toggle-thumb-off: #555555;
-  --component-nav-indicator: #000000;
-  --component-focus-ring-color: #d02a06;
-  --component-checkbox-bg-checked: #000000;
-  --component-checkbox-mark: #ffffff;
-  --component-checkbox-border: #8c8c8c;
-  --component-slider-track: #e8e8e8;
-  --component-slider-fill: #000000;
-  --component-segmented-bg: #e8e8e8;
-  --component-segmented-selected-bg: #ffffff;
-  --component-tabs-indicator: #000000;
-  --component-badge-bg: #e8e8e8;
-  --component-table-header: #555555;
-  --component-table-divider: #dedede;
-  --component-dialog-bg: #ffffff;
-  --component-dialog-scrim: rgba(0, 0, 0, 0.4);
-  --component-sheet-handle: #8c8c8c;
-  --component-toast-bg: #000000;
-  --component-toast-fg: #ffffff;
-  --component-tooltip-bg: #000000;
-  --component-tooltip-fg: #ffffff;
-  --component-sidebar-active-icon: #000000;
-  --component-progress-track: #e8e8e8;
-  --component-progress-fill: #000000;
 }

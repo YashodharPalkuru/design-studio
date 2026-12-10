@@ -90,6 +90,11 @@ class MonodotLight {
     static const componentButtonPaddingX = 24.0;
     static const componentButtonRadius = 8.0; /** Secondary, inverse, ghost and all small buttons. */
     static const componentButtonRadiusPrimary = 999.0; /** Primary button at default (48px) size only. */
+    static const componentCalendarCellSize = 44.0; /** Day button. Meets the 44px hit area on touch. */
+    static const componentCalendarRangeBg = Color(0xFFE8E8E8);
+    static const componentCalendarSelectedBg = Color(0xFF000000); /** Selected day and range ends. Ink, not accent (red budget). */
+    static const componentCalendarSelectedFg = Color(0xFFFFFFFF);
+    static const componentCalendarTodayMark = Color(0xFF000000);
     static const componentCardBg = Color(0xFFFFFFFF);
     static const componentCardPadding = 24.0;
     static const componentCardRadius = 28.0;
@@ -99,10 +104,19 @@ class MonodotLight {
     static const componentCheckboxMark = Color(0xFFFFFFFF);
     static const componentCheckboxRadius = 6.0;
     static const componentCheckboxSize = 20.0;
+    static const componentCommandActiveBg = Color(0xFFE8E8E8);
+    static const componentCommandListMaxHeight = 400.0;
+    static const componentCommandWidth = 640.0;
+    static const componentDataTableCardGap = 12.0;
+    static const componentDataTableHeaderBg = Color(0xFFF2F2F2); /** Sticky header background; matches the page. */
+    static const componentDataTableRowHeight = 48.0;
+    static const componentDataTableSelectedBg = Color(0xFFE8E8E8);
     static const componentDialogBg = Color(0xFFFFFFFF);
     static const componentDialogMaxWidth = 440.0;
     static const componentDialogRadius = 28.0;
     static const componentDialogScrim = Color(0x66000000);
+    static const componentErrorSummaryBorder = Color(0xFFD02A06); /** Errors may use red (red budget). */
+    static const componentErrorSummaryBorderWidth = 4.0;
     static const componentFocusRingColor = Color(0xFFD02A06);
     static const componentFocusRingOffset = 2.0;
     static const componentFocusRingWidth = 2.0;
@@ -124,6 +138,8 @@ class MonodotLight {
     static const componentMenuRadius = 16.0;
     static const componentNavIndicator = Color(0xFF000000);
     static const componentNavItemSize = 56.0;
+    static const componentPageTransitionDistance = 8.0;
+    static const componentPageTransitionDuration = Duration(milliseconds: 240);
     static const componentProgressDotSize = 8.0;
     static const componentProgressFill = Color(0xFF000000);
     static const componentProgressHeight = 4.0;
@@ -141,6 +157,8 @@ class MonodotLight {
     static const componentSliderFill = Color(0xFF000000);
     static const componentSliderThumb = 20.0;
     static const componentSliderTrack = Color(0xFFE8E8E8);
+    static const componentSnackbarActionMinDuration = Duration(milliseconds: 10000); /** Messages with an action stay at least this long (Material 3). */
+    static const componentSnackbarDuration = Duration(milliseconds: 6000);
     static const componentSpinnerDuration = Duration(milliseconds: 900);
     static const componentSpinnerStagger = Duration(milliseconds: 150);
     static const componentTableCellPaddingX = 16.0;
@@ -151,6 +169,7 @@ class MonodotLight {
     static const componentToastBg = Color(0xFF000000);
     static const componentToastDuration = Duration(milliseconds: 4000);
     static const componentToastFg = Color(0xFFFFFFFF);
+    static const componentToastMaxVisible = 3; /** Toasts shown at once; more wait in a queue. */
     static const componentToastRadius = 16.0;
     static const componentToggleHeight = 28.0;
     static const componentToggleThumbOff = Color(0xFF555555);
@@ -162,6 +181,9 @@ class MonodotLight {
     static const componentTooltipDelay = Duration(milliseconds: 400);
     static const componentTooltipFg = Color(0xFFFFFFFF);
     static const componentTopbarHeight = 64.0;
+    static const componentTreeIndent = 20.0;
+    static const componentTreeRowHeight = 40.0;
+    static const componentTreeSelectedBg = Color(0xFFE8E8E8);
     static const durationBase = Duration(milliseconds: 240);
     static const durationFast = Duration(milliseconds: 160);
     static const durationInstant = Duration(milliseconds: 80);
@@ -169,6 +191,9 @@ class MonodotLight {
     static const fontDot = 'Doto'; /** Dot-matrix display. Numbers and short codes only. */
     static const fontMono = 'Space Mono'; /** UPPERCASE labels. */
     static const fontSans = 'Inter'; /** Text. Noto fallbacks cover Indian scripts. */
+    static const motionDistanceLg = 16.0;
+    static const motionDistanceMd = 8.0;
+    static const motionDistanceSm = 4.0;
     static const opacityDisabled = 0.4;
     static const opacityPressed = 0.12;
     static const radius0 = 0.0;
