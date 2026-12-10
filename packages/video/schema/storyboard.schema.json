@@ -226,6 +226,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -507,6 +523,22 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -812,6 +844,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -1093,6 +1141,22 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -1398,6 +1462,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -1679,6 +1759,22 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -1984,6 +2080,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -2265,6 +2377,22 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -2570,6 +2698,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -2851,6 +2995,331 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "PointerHand"
+       },
+       "props": {
+        "$ref": "#/$defs/PointerHandProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -3156,6 +3625,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -3449,6 +3934,22 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Lanes"
             },
             "props": {
@@ -3730,6 +4231,22 @@
             },
             "props": {
              "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -4353,10 +4870,17 @@
      "type": "string",
      "enum": [
       "idle",
+      "wave",
       "point",
-      "think",
+      "pointUp",
+      "hold",
       "explain",
-      "cheer"
+      "think",
+      "shrug",
+      "cheer",
+      "thumbsUp",
+      "oops",
+      "wow"
      ]
     },
     "poses": {
@@ -4368,10 +4892,17 @@
         "type": "string",
         "enum": [
          "idle",
+         "wave",
          "point",
-         "think",
+         "pointUp",
+         "hold",
          "explain",
-         "cheer"
+         "think",
+         "shrug",
+         "cheer",
+         "thumbsUp",
+         "oops",
+         "wow"
         ]
        },
        "at": {
@@ -4382,6 +4913,69 @@
        "pose"
       ]
      }
+    },
+    "expression": {
+     "description": "default: the pose's own face",
+     "type": "string",
+     "enum": [
+      "neutral",
+      "smile",
+      "grin",
+      "curious",
+      "surprised",
+      "concerned"
+     ]
+    },
+    "expressions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "expression": {
+        "type": "string",
+        "enum": [
+         "neutral",
+         "smile",
+         "grin",
+         "curious",
+         "surprised",
+         "concerned"
+        ]
+       },
+       "at": {
+        "$ref": "#/$defs/At"
+       }
+      },
+      "required": [
+       "expression"
+      ]
+     }
+    },
+    "outfit": {
+     "type": "string",
+     "enum": [
+      "casual",
+      "lab",
+      "site",
+      "workshop",
+      "space"
+     ]
+    },
+    "look": {
+     "description": "face + hair parts preset id (avatar/rig.ts LOOKS)",
+     "type": "string"
+    },
+    "talk": {
+     "description": "'voice' = lip flap while this scene's words are spoken",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "string",
+       "const": "voice"
+      }
+     ]
     },
     "x": {
      "type": "number"
@@ -4410,6 +5004,34 @@
      "$ref": "#/$defs/At"
     }
    }
+  },
+  "PointerHandProps": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "angle": {
+     "description": "0 = points right, 90 = down",
+     "type": "number"
+    },
+    "size": {
+     "type": "number"
+    },
+    "tap": {
+     "type": "boolean"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
   },
   "LanesProps": {
    "type": "object",

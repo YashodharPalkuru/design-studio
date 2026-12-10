@@ -3,14 +3,14 @@ import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import tokens, { type Lang, type Mode, type SpringName } from './tokens.ts';
 import { buildBitTheme, type BitTheme } from './theme.ts';
 
-type Ctx = BitTheme & { cues: Record<string, number> };
+type Ctx = BitTheme & { cues: Record<string, number>; words: Array<{ start: number; end: number }> };
 const BitCtx = createContext<Ctx | null>(null);
 
-/** Theme for every Bit Explorer component. cues = frame (relative to scene start) of each voice cue in this scene. */
-export function BitProvider({ mode = 'light', lang = 'en', cues = {}, children }: { mode?: Mode; lang?: Lang; cues?: Record<string, number>; children: React.ReactNode }) {
+/** Theme for every Bit Explorer component. cues = frame (relative to scene start) of each voice cue in this scene; words = spoken word times (s) for lip flap. */
+export function BitProvider({ mode = 'light', lang = 'en', cues = {}, words, children }: { mode?: Mode; lang?: Lang; cues?: Record<string, number>; words?: Array<{ start: number; end: number }>; children: React.ReactNode }) {
   const { width, height, fps } = useVideoConfig();
   const parent = useContext(BitCtx);
-  const value = useMemo(() => ({ ...buildBitTheme({ mode, lang, width, height, fps }), cues: { ...(parent?.cues || {}), ...cues } }), [mode, lang, width, height, fps, cues, parent]);
+  const value = useMemo(() => ({ ...buildBitTheme({ mode, lang, width, height, fps }), cues: { ...(parent?.cues || {}), ...cues }, words: words ?? parent?.words ?? [] }), [mode, lang, width, height, fps, cues, words, parent]);
   return <BitCtx.Provider value={value}>{children}</BitCtx.Provider>;
 }
 

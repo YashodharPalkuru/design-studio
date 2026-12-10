@@ -9,6 +9,7 @@ import { estimate, fromCharAlignment, fromMarks, scriptText, segments, toSsml } 
 import { buildPlan } from '../src/bit/storyboard/plan.ts';
 import { curve, exitPoint, ticks } from '../src/bit/geometry.ts';
 import { POSES, armPoints } from '../src/bit/avatar-poses.ts';
+import { EXPRESSIONS, FACES, LOOKS, OUTFITS, OUTFIT_TOPICS, POSE_FACE, POSE_NAMES, isBlinking, legPoints, mixPose, mouthOpen } from '../src/bit/avatar/rig.ts';
 import { fontFiles } from '../src/bit/fonts.ts';
 import { contrast } from '../src/core/color.js';
 
@@ -105,4 +106,37 @@ test('avatar rig: every pose keeps hands near the body (no flying limbs)', () =>
   for (const [name, p] of Object.entries(POSES)) for (const side of [-1, 1] as const) {
     const { h } = armPoints(side < 0 ? p.l : p.r, side); assert.ok(h.x > -120 && h.x < 520 && h.y > 0 && h.y < 820, `${name} ${side}`);
   }
+});
+
+test('avatar v2: 12 poses, 6 expressions, 5 outfits; every pose has a default face; v1 names still valid', () => {
+  assert.equal(POSE_NAMES.length, 12); assert.equal(EXPRESSIONS.length, 6); assert.equal(OUTFITS.length, 5);
+  for (const p of POSE_NAMES) { assert.ok(POSES[p], p); assert.ok(EXPRESSIONS.includes(POSE_FACE[p]), p); }
+  for (const e of EXPRESSIONS) assert.ok(FACES[e], e);
+  for (const o of OUTFITS) assert.ok(OUTFIT_TOPICS[o].length > 0);
+  for (const v1 of ['idle', 'point', 'think', 'explain', 'cheer']) assert.ok((POSE_NAMES as readonly string[]).includes(v1), `v1 pose ${v1}`);
+  for (const [id, L] of Object.entries(LOOKS)) { assert.equal(L.id, id); assert.ok(L.head.rx > 60 && L.head.ry > 60); }
+});
+
+test('avatar v2: think puts a hand at the chin; legs stay on the ground', () => {
+  const { h } = armPoints(POSES.think.r, 1); assert.ok(Math.hypot(h.x - 205, h.y - 240) < 30, `chin hand at ${h.x},${h.y}`);
+  for (const p of POSE_NAMES) for (const side of [-1, 1] as const) {
+    const legs = POSES[p].legs ?? { l: { a1: 3, b: 1 }, r: { a1: 3, b: 1 } };
+    const { a } = legPoints(side < 0 ? legs.l : legs.r, side); assert.ok(a.y > 730 && a.y < 790, `${p} ankle ${a.y}`);
+  }
+});
+
+test('avatar v2: blend switches hand shape at the midpoint; stills never blink; lips move only on words', () => {
+  assert.equal(mixPose(POSES.idle, POSES.point, 0.4).r.hand, 'open'); assert.equal(mixPose(POSES.idle, POSES.point, 0.6).r.hand, 'point');
+  assert.equal(isBlinking(0, 1, 5), false);
+  let blinks = 0; for (let f = 0; f < 300; f++) if (isBlinking(f, 30)) blinks++; assert.ok(blinks >= 6 && blinks <= 12, `blink frames ${blinks}`);
+  const words = [{ start: 1, end: 2 }];
+  assert.equal(mouthOpen(15, 30, 'voice', words), 0); assert.ok(mouthOpen(45, 30, 'voice', words) >= 0); assert.equal(mouthOpen(45, 30, false, words), 0);
+});
+
+test('schema: Avatar v2 props + PointerHand validate', () => {
+  const st = structuredClone(read('../src/bit/stories/demo.json'));
+  st.scenes[0].layers.push({ component: 'Avatar', props: { pose: 'thumbsUp', expression: 'grin', outfit: 'lab', look: 'bit', talk: 'voice', expressions: [{ expression: 'surprised', at: 'switches' }] } });
+  st.scenes[0].layers.push({ component: 'PointerHand', props: { x: 900, y: 500, angle: 45 } });
+  assert.equal(Story.safeParse(st).success, true);
+  st.scenes[0].layers[1].props.outfit = 'tuxedo'; assert.equal(Story.safeParse(st).success, false);
 });
