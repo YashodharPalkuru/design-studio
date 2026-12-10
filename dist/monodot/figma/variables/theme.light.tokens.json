@@ -1,0 +1,1558 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.94902,
+          0.94902,
+          0.94902
+        ],
+        "alpha": 1,
+        "hex": "#F2F2F2"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/50"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "surface-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.909804,
+          0.909804,
+          0.909804
+        ],
+        "alpha": 1,
+        "hex": "#E8E8E8"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/100"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "ink-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.333333,
+          0.333333,
+          0.333333
+        ],
+        "alpha": 1,
+        "hex": "#555555"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/700"
+        }
+      }
+    },
+    "ink-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.541176,
+          0.541176,
+          0.541176
+        ],
+        "alpha": 1,
+        "hex": "#8A8A8A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/500"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.870588,
+          0.870588,
+          0.870588
+        ],
+        "alpha": 1,
+        "hex": "#DEDEDE"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/150"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.54902,
+          0.54902,
+          0.54902
+        ],
+        "alpha": 1,
+        "hex": "#8C8C8C"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/450"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.843137,
+          0.098039,
+          0.129412
+        ],
+        "alpha": 1,
+        "hex": "#D71921"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/500"
+        }
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.843137,
+          0.098039,
+          0.129412
+        ],
+        "alpha": 1,
+        "hex": "#D71921"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/500"
+        }
+      }
+    },
+    "accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.992157,
+          0.933333,
+          0.933333
+        ],
+        "alpha": 1,
+        "hex": "#FDEEEE"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/50"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.843137,
+          0.098039,
+          0.129412
+        ],
+        "alpha": 1,
+        "hex": "#D71921"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/500"
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.4,
+        "hex": "#000000"
+      }
+    },
+    "chart": {
+      "mono": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "hex": "#000000"
+          },
+          "$description": "Monochrome series 1 (default). Max 3 mono series.",
+          "$extensions": {
+            "com.figma.aliasData": {
+              "targetVariableSetName": "Monodot Primitives",
+              "targetVariableName": "color/neutral/1000"
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.25098,
+              0.25098,
+              0.25098
+            ],
+            "alpha": 1,
+            "hex": "#404040"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.54902,
+              0.54902,
+              0.54902
+            ],
+            "alpha": 1,
+            "hex": "#8C8C8C"
+          },
+          "$extensions": {
+            "com.figma.aliasData": {
+              "targetVariableSetName": "Monodot Primitives",
+              "targetVariableName": "color/neutral/450"
+            }
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.accent}",
+        "$description": "The one signal: a single series or point the reader must see. Never with cat.*."
+      },
+      "cat": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2,
+              0.482353,
+              0.815686
+            ],
+            "alpha": 1,
+            "hex": "#337BD0"
+          },
+          "$description": "Categorical slot 1 (blue). Assign in order, never cycle."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.764706,
+              0.517647,
+              0.023529
+            ],
+            "alpha": 1,
+            "hex": "#C38406"
+          },
+          "$description": "Categorical slot 2 (amber). Assign in order, never cycle."
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.501961,
+              0.2,
+              0.521569
+            ],
+            "alpha": 1,
+            "hex": "#803385"
+          },
+          "$description": "Categorical slot 3 (pink). Assign in order, never cycle."
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.007843,
+              0.415686,
+              0.180392
+            ],
+            "alpha": 1,
+            "hex": "#026A2E"
+          },
+          "$description": "Categorical slot 4 (green). Assign in order, never cycle."
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.376471,
+              0.25098,
+              0.631373
+            ],
+            "alpha": 1,
+            "hex": "#6040A1"
+          },
+          "$description": "Categorical slot 5 (violet). Assign in order, never cycle."
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.003922,
+              0.552941,
+              0.529412
+            ],
+            "alpha": 1,
+            "hex": "#018D87"
+          },
+          "$description": "Categorical slot 6 (teal). Assign in order, never cycle."
+        }
+      },
+      "other": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.54902,
+            0.54902,
+            0.54902
+          ],
+          "alpha": 1,
+          "hex": "#8C8C8C"
+        },
+        "$description": "Folded \"Other\" series, after the last cat slot.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "color/neutral/450"
+          }
+        }
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.909804,
+              0.909804,
+              0.909804
+            ],
+            "alpha": 1,
+            "hex": "#E8E8E8"
+          },
+          "$description": "Sequential (magnitude), 1 = least. Neutral, one hue."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.768627,
+              0.768627,
+              0.768627
+            ],
+            "alpha": 1,
+            "hex": "#C4C4C4"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.631373,
+              0.631373,
+              0.631373
+            ],
+            "alpha": 1,
+            "hex": "#A1A1A1"
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.501961,
+              0.501961,
+              0.501961
+            ],
+            "alpha": 1,
+            "hex": "#808080"
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.376471,
+              0.376471,
+              0.376471
+            ],
+            "alpha": 1,
+            "hex": "#606060"
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.25098,
+              0.25098,
+              0.25098
+            ],
+            "alpha": 1,
+            "hex": "#404040"
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.121569,
+              0.121569,
+              0.121569
+            ],
+            "alpha": 1,
+            "hex": "#1F1F1F"
+          }
+        }
+      },
+      "div": {
+        "neg-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.745098,
+              0.133333,
+              0.164706
+            ],
+            "alpha": 1,
+            "hex": "#BE222A"
+          },
+          "$description": "Diverging: most negative / below target (red arm)."
+        },
+        "neg-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.839216,
+              0.439216,
+              0.411765
+            ],
+            "alpha": 1,
+            "hex": "#D67069"
+          }
+        },
+        "neg-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.933333,
+              0.701961,
+              0.678431
+            ],
+            "alpha": 1,
+            "hex": "#EEB3AD"
+          }
+        },
+        "mid": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.909804,
+              0.909804,
+              0.909804
+            ],
+            "alpha": 1,
+            "hex": "#E8E8E8"
+          },
+          "$description": "Diverging midpoint: zero / on target."
+        },
+        "neg": {
+          "$type": "color",
+          "$value": "{color.chart.div.neg-3}",
+          "$description": "Alias: strongest negative (diverging(v) helper)."
+        },
+        "pos": {
+          "$type": "color",
+          "$value": "{color.chart.div.pos-3}",
+          "$description": "Alias: strongest positive."
+        },
+        "pos-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.666667,
+              0.780392,
+              0.921569
+            ],
+            "alpha": 1,
+            "hex": "#AAC7EB"
+          }
+        },
+        "pos-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.364706,
+              0.580392,
+              0.854902
+            ],
+            "alpha": 1,
+            "hex": "#5D94DA"
+          }
+        },
+        "pos-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.035294,
+              0.380392,
+              0.733333
+            ],
+            "alpha": 1,
+            "hex": "#0961BB"
+          },
+          "$description": "Diverging: most positive / above target (blue arm)."
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.line}",
+        "$description": "Gridlines, hairline."
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.line-strong}",
+        "$description": "Baseline and axis line."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.ink-2}",
+        "$description": "Axis ticks, legend, data labels."
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "height-md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Secondary, inverse, ghost and all small buttons.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/sm"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg-primary": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "fg-primary": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border-secondary": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "radius-primary": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$description": "Primary button at default (48px) size only.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/sm"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "border-error": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "value-min-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling).",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "list": {
+      "row-min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      }
+    },
+    "toggle": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track-on": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "track-off": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "thumb-on": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "thumb-off": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    },
+    "nav": {
+      "item-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      }
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus}"
+      }
+    },
+    "icon-button": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "size-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "checkbox": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg-checked": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "slider": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "thumb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "segmented": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "tabs": {
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "badge": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      }
+    },
+    "avatar": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "table": {
+      "header": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "cell-padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "dialog": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      }
+    },
+    "sheet": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "delay": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "menu": {
+      "min-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "item-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Monodot Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "topbar": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 248,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "width-collapsed": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "active-icon": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "indeterminate-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "spinner": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.9,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.15,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "hit": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  }
+}

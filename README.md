@@ -7,7 +7,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `brands/`, `tokens/core/` | Design tokens (DTCG JSON). One folder per design system. |
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
 | `packages/react/` | `@studio/monodot-react`: 43 accessible React components + responsive layout (AppShell, Grid, Stack) |
-| `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts |
+| `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
 | `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
 | `e2e/` | Playwright browser tests: interactions, axe accessibility scan, visual baselines |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
@@ -42,6 +42,7 @@ Rules:
 |---|---|
 | `npm install` | Once. |
 | `npm run build` | All brands. `npm run build -- monodot` for one. |
+| `npm run figma` | Figma export: variables (native import) + Tokens Studio file in `dist/<brand>/figma/`. `npm run figma:check` validates (needs `npm ci --prefix tools/figma`). Guide: `docs/figma/README.md`. |
 | `npm run check` | Contrast gate: 15 text/control pairs × every mode. Run in CI. |
 | `npm run sync:native` | Copy generated tokens into the RN, Flutter, SwiftUI, Compose packages. |
 | `npm run check:native` | Static check: every token the native libraries use exists; brackets balance. Not a compiler. |

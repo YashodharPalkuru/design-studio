@@ -8,10 +8,11 @@
     "check": "node scripts/check-contrast.mjs && node scripts/check-chart.mjs",
     "artifact": "node scripts/build-artifact.mjs",
     "icons": "node scripts/gen-icons.mjs",
-    "test": "npm run build && npm run sync:native && npm run check && npm run check:native && npm --prefix packages/react test && npm --prefix packages/react-native test && npm run artifact && playwright test",
+    "test": "npm run build && npm run sync:native && npm run check && npm run check:native && npm run figma && npm run figma:check && npm --prefix packages/react test && npm --prefix packages/react-native test && npm run artifact && playwright test",
     "test:e2e": "playwright test",
     "docs": "node scripts/build-docs.mjs",
-    "figma": "node scripts/export-figma.mjs",
+    "figma": "node tools/figma/build-figma.mjs",
+    "figma:check": "node tools/figma/validate.mjs",
     "sync:native": "node scripts/sync-native.mjs",
     "check:native": "node scripts/check-native.mjs"
   },

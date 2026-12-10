@@ -1,0 +1,12 @@
+{
+  "name": "@studio/figma-export-check",
+  "private": true,
+  "type": "module",
+  "description": "Validation-only dependencies for the Figma export (npm run figma:check).",
+  "devDependencies": {
+    "@figma/plugin-typings": "1.143.0",
+    "@tokens-studio/sd-transforms": "2.0.3",
+    "@tokens-studio/types": "0.5.2",
+    "style-dictionary": "5.8.0"
+  }
+}
