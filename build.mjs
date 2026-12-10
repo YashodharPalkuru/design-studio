@@ -25,6 +25,13 @@ StyleDictionary.registerTransform({
   name: 'fontFamily/first', type: 'value', filter: (t) => (t.$type ?? t.type) === 'fontFamily',
   transform: (t) => { const v = t.$value ?? t.value; return Array.isArray(v) ? v[0] : String(v).split(',')[0].replace(/["']/g, '').trim(); },
 });
+// Web text sizes in rem (16px = 1rem), so a user's browser or system default font size scales Monodot text.
+// Only type.* font-size / line-height / letter-spacing; spacing, radii and control sizes stay px. Native platforms keep numbers (sp/pt scale there).
+const isTypeText = (t) => t.path[0] === 'type' && /^(font-size|line-height|letter-spacing)(-compact)?$/.test(t.path[t.path.length - 1]);
+StyleDictionary.registerTransform({
+  name: 'size/textRem', type: 'value', filter: (t) => (t.$type ?? t.type) === 'dimension' && isTypeText(t),
+  transform: (t) => { const v = t.$value ?? t.value; if (!(typeof v === 'string' && /^-?[\d.]+px$/.test(v))) return v; const r = parseFloat(v) / 16; return r === 0 ? '0' : `${+r.toFixed(4)}rem`; },
+});
 const typ = (t) => t.$type ?? t.type;
 const val = (t) => t.$value ?? t.value;
 const isText = (t) => ['font-size', 'line-height', 'letter-spacing'].includes(t.path[t.path.length - 1]);
@@ -42,7 +49,7 @@ nativeValue('studio/dart', (t) => { const v = val(t), k = typ(t);
 StyleDictionary.registerTransformGroup({ name: 'studio/ios', transforms: ['attribute/cti', 'name/camel', 'color/UIColorSwift', 'studio/swift'] });
 StyleDictionary.registerTransformGroup({ name: 'studio/android', transforms: ['attribute/cti', 'name/camel', 'color/composeColor', 'studio/compose'] });
 StyleDictionary.registerTransformGroup({ name: 'studio/flutter', transforms: ['attribute/cti', 'name/camel', 'color/hex8flutter', 'studio/dart'] });
-StyleDictionary.registerTransformGroup({ name: 'studio/css', transforms: ['name/studio', 'fontFamily/css', 'cubicBezier/css', 'shadow/css/shorthand', 'color/css'] });
+StyleDictionary.registerTransformGroup({ name: 'studio/css', transforms: ['name/studio', 'size/textRem', 'fontFamily/css', 'cubicBezier/css', 'shadow/css/shorthand', 'color/css'] });
 StyleDictionary.registerTransformGroup({ name: 'studio/rn', transforms: ['name/camel', 'size/pxToNumber', 'duration/msToNumber', 'fontFamily/first', 'color/hex'] });
 
 // React Native: nested object with plain numbers (dp)

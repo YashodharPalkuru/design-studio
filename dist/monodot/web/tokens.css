@@ -221,72 +221,72 @@
   --font-sans: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif; /** Text. Noto fallbacks cover Indian scripts. */
   --font-mono: 'Space Mono', 'JetBrains Mono', monospace; /** UPPERCASE labels. */
   --type-display-xl-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
-  --type-display-xl-font-size: 72px;
-  --type-display-xl-line-height: 72px;
+  --type-display-xl-font-size: 4.5rem;
+  --type-display-xl-line-height: 4.5rem;
   --type-display-xl-font-weight: 600;
-  --type-display-xl-letter-spacing: -2.16px; /** -0.03em of the font size. */
-  --type-display-xl-font-size-compact: 48px; /** Use below 600px / on phones. */
-  --type-display-xl-line-height-compact: 52px;
-  --type-display-xl-letter-spacing-compact: -1.44px; /** Tracking at the compact size (-0.03em). */
+  --type-display-xl-letter-spacing: -0.135rem; /** -0.03em of the font size. */
+  --type-display-xl-font-size-compact: 3rem; /** Use below 600px / on phones. */
+  --type-display-xl-line-height-compact: 3.25rem;
+  --type-display-xl-letter-spacing-compact: -0.09rem; /** Tracking at the compact size (-0.03em). */
   --type-display-l-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
-  --type-display-l-font-size: 48px;
-  --type-display-l-line-height: 52px;
+  --type-display-l-font-size: 3rem;
+  --type-display-l-line-height: 3.25rem;
   --type-display-l-font-weight: 600;
-  --type-display-l-letter-spacing: -1.2px; /** -0.025em of the font size. */
-  --type-display-l-font-size-compact: 36px; /** Use below 600px / on phones. */
-  --type-display-l-line-height-compact: 40px;
-  --type-display-l-letter-spacing-compact: -0.9px; /** Tracking at the compact size (-0.025em). */
+  --type-display-l-letter-spacing: -0.075rem; /** -0.025em of the font size. */
+  --type-display-l-font-size-compact: 2.25rem; /** Use below 600px / on phones. */
+  --type-display-l-line-height-compact: 2.5rem;
+  --type-display-l-letter-spacing-compact: -0.0563rem; /** Tracking at the compact size (-0.025em). */
   --type-display-m-font-family: 'Space Grotesk', Inter, 'Helvetica Neue', Arial, sans-serif;
-  --type-display-m-font-size: 32px;
-  --type-display-m-line-height: 36px;
+  --type-display-m-font-size: 2rem;
+  --type-display-m-line-height: 2.25rem;
   --type-display-m-font-weight: 600;
-  --type-display-m-letter-spacing: -0.64px; /** -0.02em of the font size. */
+  --type-display-m-letter-spacing: -0.04rem; /** -0.02em of the font size. */
   --type-headline-l-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-headline-l-font-size: 56px; /** Large sans headline for words (hero, page title). Display styles are for numbers and short codes. */
-  --type-headline-l-line-height: 60px;
+  --type-headline-l-font-size: 3.5rem; /** Large sans headline for words (hero, page title). Display styles are for numbers and short codes. */
+  --type-headline-l-line-height: 3.75rem;
   --type-headline-l-font-weight: 500;
-  --type-headline-l-letter-spacing: -1.68px;
-  --type-headline-l-font-size-compact: 36px; /** Use below 600px / on phones. */
-  --type-headline-l-line-height-compact: 40px;
+  --type-headline-l-letter-spacing: -0.105rem;
+  --type-headline-l-font-size-compact: 2.25rem; /** Use below 600px / on phones. */
+  --type-headline-l-line-height-compact: 2.5rem;
   --type-headline-m-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-headline-m-font-size: 40px; /** Sans section headline. */
-  --type-headline-m-line-height: 44px;
+  --type-headline-m-font-size: 2.5rem; /** Sans section headline. */
+  --type-headline-m-line-height: 2.75rem;
   --type-headline-m-font-weight: 500;
-  --type-headline-m-letter-spacing: -1px;
-  --type-headline-m-font-size-compact: 30px; /** Use below 600px / on phones. */
-  --type-headline-m-line-height-compact: 36px;
+  --type-headline-m-letter-spacing: -0.0625rem;
+  --type-headline-m-font-size-compact: 1.875rem; /** Use below 600px / on phones. */
+  --type-headline-m-line-height-compact: 2.25rem;
   --type-title-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-title-font-size: 28px;
-  --type-title-line-height: 34px;
+  --type-title-font-size: 1.75rem;
+  --type-title-line-height: 2.125rem;
   --type-title-font-weight: 400;
-  --type-title-letter-spacing: -0.56px;
-  --type-title-font-size-compact: 24px; /** Use below 600px / on phones. */
-  --type-title-line-height-compact: 30px;
+  --type-title-letter-spacing: -0.035rem;
+  --type-title-font-size-compact: 1.5rem; /** Use below 600px / on phones. */
+  --type-title-line-height-compact: 1.875rem;
   --type-heading-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-heading-font-size: 20px;
-  --type-heading-line-height: 28px;
+  --type-heading-font-size: 1.25rem;
+  --type-heading-line-height: 1.75rem;
   --type-heading-font-weight: 500;
-  --type-heading-letter-spacing: -0.2px;
+  --type-heading-letter-spacing: -0.0125rem;
   --type-body-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-body-font-size: 16px;
-  --type-body-line-height: 24px;
+  --type-body-font-size: 1rem;
+  --type-body-line-height: 1.5rem;
   --type-body-font-weight: 400;
-  --type-body-letter-spacing: 0px;
+  --type-body-letter-spacing: 0;
   --type-body-s-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
-  --type-body-s-font-size: 14px;
-  --type-body-s-line-height: 20px;
+  --type-body-s-font-size: 0.875rem;
+  --type-body-s-line-height: 1.25rem;
   --type-body-s-font-weight: 400;
-  --type-body-s-letter-spacing: 0px;
+  --type-body-s-letter-spacing: 0;
   --type-label-font-family: 'Space Mono', 'JetBrains Mono', monospace;
-  --type-label-font-size: 12px;
-  --type-label-line-height: 16px;
+  --type-label-font-size: 0.75rem;
+  --type-label-line-height: 1rem;
   --type-label-font-weight: 400;
-  --type-label-letter-spacing: 0.96px;
+  --type-label-letter-spacing: 0.06rem;
   --type-caption-font-family: 'Space Mono', 'JetBrains Mono', monospace;
-  --type-caption-font-size: 11px;
-  --type-caption-line-height: 14px;
+  --type-caption-font-size: 0.6875rem;
+  --type-caption-line-height: 0.875rem;
   --type-caption-font-weight: 400;
-  --type-caption-letter-spacing: 0.66px;
+  --type-caption-letter-spacing: 0.0413rem;
   --shadow-0: none;
   --shadow-1: 0 0 0 1px #262626;
   --shadow-2: 0 0 0 1px #333333, 0 16px 48px rgba(0,0,0,0.6);
