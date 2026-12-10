@@ -1,0 +1,298 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, [data-theme="light"] {
+  --component-button-height-md: 48px;
+  --component-button-height-sm: 38px;
+  --component-button-radius: 12px; /** Secondary, inverse, ghost and small buttons (12px). Primary stays pill. */
+  --component-button-padding-x: 24px;
+  --component-button-bg-primary: #3a6fb0;
+  --component-button-fg-primary: #fffefb;
+  --component-button-border-secondary: #84817a;
+  --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
+  --component-input-height: 48px;
+  --component-input-radius: 8px;
+  --component-input-padding-x: 16px;
+  --component-input-bg: #fffefb;
+  --component-input-border: #84817a;
+  --component-input-border-error: #a93a26;
+  --component-card-radius: 20px;
+  --component-card-padding: 24px;
+  --component-card-bg: #fffefb;
+  --component-card-value-min-size: 24px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
+  --component-list-row-min-height: 56px;
+  --component-list-radius: 20px;
+  --component-list-divider: #ddd9cf;
+  --component-toggle-width: 52px;
+  --component-toggle-height: 32px;
+  --component-toggle-track-on: #3a6fb0;
+  --component-toggle-track-off: #ece9e1;
+  --component-toggle-thumb-on: #fffefb;
+  --component-toggle-thumb-off: #4a4d56;
+  --component-nav-item-size: 56px;
+  --component-nav-indicator: #2f62a3;
+  --component-focus-ring-width: 3px;
+  --component-focus-ring-offset: 2px;
+  --component-focus-ring-color: #3a6fb0;
+  --component-icon-button-size: 48px;
+  --component-icon-button-size-sm: 36px;
+  --component-icon-button-radius: 999px;
+  --component-checkbox-size: 20px;
+  --component-checkbox-radius: 7px;
+  --component-checkbox-bg-checked: #3a6fb0;
+  --component-checkbox-mark: #fffefb;
+  --component-checkbox-border: #84817a;
+  --component-slider-track: #ece9e1;
+  --component-slider-fill: #3a6fb0;
+  --component-slider-thumb: 20px;
+  --component-segmented-bg: #ece9e1;
+  --component-segmented-selected-bg: #fffefb;
+  --component-segmented-radius: 999px;
+  --component-tabs-indicator: #3a6fb0;
+  --component-tabs-gap: 24px;
+  --component-badge-height: 24px;
+  --component-badge-radius: 999px;
+  --component-badge-bg: #e7eef8;
+  --component-avatar-sm: 32px;
+  --component-avatar-md: 40px;
+  --component-avatar-lg: 64px;
+  --component-table-header: #4a4d56;
+  --component-table-divider: #ddd9cf;
+  --component-table-cell-padding-x: 16px;
+  --component-dialog-radius: 20px;
+  --component-dialog-max-width: 440px;
+  --component-dialog-bg: #fffefb;
+  --component-dialog-scrim: rgba(23, 26, 33, 0.32);
+  --component-sheet-max-width: 640px;
+  --component-sheet-handle: #84817a;
+  --component-toast-bg: #171a21;
+  --component-toast-fg: #fffefb;
+  --component-toast-radius: 20px;
+  --component-toast-duration: 4000ms;
+  --component-toast-max-visible: 3; /** Toasts shown at once; more wait in a queue. */
+  --component-tooltip-bg: #171a21;
+  --component-tooltip-fg: #fffefb;
+  --component-tooltip-delay: 400ms;
+  --component-menu-min-width: 200px;
+  --component-menu-item-height: 44px;
+  --component-menu-radius: 12px;
+  --component-topbar-height: 64px;
+  --component-sidebar-width: 248px;
+  --component-sidebar-width-collapsed: 80px;
+  --component-sidebar-active-icon: #2f62a3;
+  --component-progress-height: 6px;
+  --component-progress-track: #ece9e1;
+  --component-progress-fill: #3a6fb0;
+  --component-progress-indeterminate-duration: 1400ms;
+  --component-progress-dot-size: 8px;
+  --component-data-table-row-height: 48px;
+  --component-data-table-header-bg: #f6f4ee; /** Sticky header background; matches the page. */
+  --component-data-table-selected-bg: #ece9e1;
+  --component-data-table-card-gap: 12px;
+  --component-calendar-cell-size: 44px; /** Day button. Meets the 44px hit area on touch. */
+  --component-calendar-selected-bg: #171a21; /** Selected day and range ends. Ink, not accent (red budget). */
+  --component-calendar-selected-fg: #fffefb;
+  --component-calendar-range-bg: #ece9e1;
+  --component-calendar-today-mark: #171a21;
+  --component-tree-indent: 20px;
+  --component-tree-row-height: 40px;
+  --component-tree-selected-bg: #ece9e1;
+  --component-command-width: 640px;
+  --component-command-list-max-height: 400px;
+  --component-command-active-bg: #ece9e1;
+  --component-snackbar-duration: 6000ms;
+  --component-snackbar-action-min-duration: 10000ms; /** Messages with an action stay at least this long (Material 3). */
+  --component-error-summary-border: #a93a26; /** Lapisleaf: errors use danger, not the accent. */
+  --component-error-summary-border-width: 4px;
+  --component-page-transition-duration: 240ms;
+  --component-page-transition-distance: 8px;
+  --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-spinner-duration: 900ms;
+  --component-spinner-stagger: 150ms;
+  --component-skeleton-duration: 1600ms;
+  --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 905px;
+  --breakpoint-lg: 1240px;
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 380ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1); /** Gentle ease-out. */
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45); /** Accelerate: things leaving. */
+  --ease-enter: cubic-bezier(0, 0, 0, 1); /** Decelerate: things arriving on screen. */
+  --motion-distance-sm: 4px;
+  --motion-distance-md: 8px;
+  --motion-distance-lg: 16px;
+  --opacity-disabled: 0.4;
+  --opacity-pressed: 0.12;
+  --size-touch-min: 48px; /** Min touch target (Android 48dp, iOS 44pt). */
+  --size-icon: 24px;
+  --size-icon-sm: 20px;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --z-nav: 800;
+  --z-tooltip: 900;
+  --z-menu: 950;
+  --z-toast: 1000;
+  --neutral-0: #fffefb;
+  --neutral-50: #f6f4ee;
+  --neutral-100: #ece9e1;
+  --neutral-150: #ddd9cf;
+  --neutral-400: #a8adb8;
+  --neutral-450: #84817a;
+  --neutral-500: #76736c;
+  --neutral-550: #7d828e;
+  --neutral-700: #4a4d56;
+  --neutral-800: #333743;
+  --neutral-850: #23262e;
+  --neutral-900: #1a1d24;
+  --neutral-950: #121419;
+  --neutral-1000: #171a21;
+  --chalk: #eef0f4; /** Cool off-white used as ink on dark. */
+  --lapis-50: #e7eef8;
+  --lapis-300: #a9c6ee;
+  --lapis-400: #7fa8de;
+  --lapis-500: #3a6fb0;
+  --lapis-600: #2f62a3;
+  --lapis-900: #0e1c2e;
+  --lapis-950: #18243a;
+  --brick-50: #fbeae5;
+  --brick-300: #f2937b;
+  --brick-600: #a93a26;
+  --brick-950: #2e1814;
+  --bg: #f6f4ee;
+  --surface: #fffefb;
+  --surface-2: #ece9e1;
+  --ink: #171a21;
+  --ink-2: #4a4d56;
+  --ink-3: #76736c;
+  --line: #ddd9cf;
+  --line-strong: #84817a;
+  --accent: #3a6fb0;
+  --on-accent: #fffefb;
+  --accent-text: #2f62a3;
+  --accent-soft: #e7eef8;
+  --inverse: #171a21;
+  --on-inverse: #fffefb;
+  --focus: #3a6fb0;
+  --scrim: rgba(23, 26, 33, 0.32);
+  --danger: #a93a26; /** Errors and destructive actions. Never the accent. */
+  --danger-text: #a93a26; /** Errors and destructive actions. Never the accent. */
+  --danger-soft: #fbeae5; /** Errors and destructive actions. Never the accent. */
+  --chart-mono-1: #171a21; /** Monochrome series 1 (default). Max 3 mono series. */
+  --chart-mono-2: #3f434c;
+  --chart-mono-3: #84817a;
+  --chart-highlight: #3a6fb0; /** The one signal: lapis blue. Never with cat.*. */
+  --chart-cat-1: #a87a10; /** Categorical slot 1 (ochre). Assign in order, never cycle. */
+  --chart-cat-2: #8a3f7a; /** Categorical slot 2 (plum). Assign in order, never cycle. */
+  --chart-cat-3: #88bf7c; /** Categorical slot 3 (green). Assign in order, never cycle. */
+  --chart-cat-4: #c2456e; /** Categorical slot 4 (rose). Assign in order, never cycle. */
+  --chart-cat-5: #5eade2; /** Categorical slot 5 (sky). Assign in order, never cycle. */
+  --chart-cat-6: #c0562f; /** Categorical slot 6 (clay). Assign in order, never cycle. */
+  --chart-other: #84817a;
+  --chart-seq-1: #e6edf6;
+  --chart-seq-2: #c3d3ea;
+  --chart-seq-3: #9ab6dc;
+  --chart-seq-4: #759cd0;
+  --chart-seq-5: #5585c2;
+  --chart-seq-6: #3a6fb0;
+  --chart-seq-7: #244c80;
+  --chart-div-neg-3: #a8462a;
+  --chart-div-neg-2: #cc7a55;
+  --chart-div-neg-1: #e6b093;
+  --chart-div-mid: #e2dfd8;
+  --chart-div-neg: #a8462a;
+  --chart-div-pos: #2f5e9c;
+  --chart-div-pos-1: #a9c3e4;
+  --chart-div-pos-2: #6f97cc;
+  --chart-div-pos-3: #2f5e9c;
+  --chart-grid: #ddd9cf;
+  --chart-axis: #84817a;
+  --chart-label: #4a4d56;
+  --radius-0: 0px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-dot: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif; /** Display serif (bookish). Token name 'dot' kept for component compatibility. */
+  --font-sans: 'Public Sans', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif; /** Text. Noto fallbacks cover Indian scripts. */
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace; /** Labels and figures. */
+  --type-display-xl-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-xl-font-size: 64px;
+  --type-display-xl-line-height: 68px;
+  --type-display-xl-font-weight: 500;
+  --type-display-xl-letter-spacing: -1.28px;
+  --type-display-xl-font-size-compact: 44px; /** Use below 600px / on phones. */
+  --type-display-xl-line-height-compact: 48px;
+  --type-headline-l-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-l-font-size: 56px;
+  --type-headline-l-line-height: 60px;
+  --type-headline-l-font-weight: 400;
+  --type-headline-l-letter-spacing: -1.12px;
+  --type-headline-l-font-size-compact: 36px; /** Use below 600px / on phones. */
+  --type-headline-l-line-height-compact: 40px;
+  --type-headline-m-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-m-font-size: 40px;
+  --type-headline-m-line-height: 44px;
+  --type-headline-m-font-weight: 400;
+  --type-headline-m-letter-spacing: -0.6px;
+  --type-headline-m-font-size-compact: 30px; /** Use below 600px / on phones. */
+  --type-headline-m-line-height-compact: 36px;
+  --type-display-l-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-l-font-size: 44px;
+  --type-display-l-line-height: 50px;
+  --type-display-l-font-weight: 500;
+  --type-display-l-letter-spacing: -0.66px;
+  --type-display-l-font-size-compact: 34px; /** Use below 600px / on phones. */
+  --type-display-l-line-height-compact: 40px;
+  --type-display-m-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-m-font-size: 32px;
+  --type-display-m-line-height: 38px;
+  --type-display-m-font-weight: 500;
+  --type-display-m-letter-spacing: -0.32px;
+  --type-title-font-family: Newsreader, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-title-font-size: 28px;
+  --type-title-line-height: 34px;
+  --type-title-font-weight: 500;
+  --type-title-letter-spacing: -0.28px;
+  --type-title-font-size-compact: 24px; /** Use below 600px / on phones. */
+  --type-title-line-height-compact: 30px;
+  --type-heading-font-family: 'Public Sans', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-heading-font-size: 20px;
+  --type-heading-line-height: 28px;
+  --type-heading-font-weight: 600;
+  --type-heading-letter-spacing: -0.1px;
+  --type-body-font-family: 'Public Sans', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-body-font-size: 16px;
+  --type-body-line-height: 24px;
+  --type-body-font-weight: 400;
+  --type-body-letter-spacing: 0px;
+  --type-body-s-font-family: 'Public Sans', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-body-s-font-size: 14px;
+  --type-body-s-line-height: 20px;
+  --type-body-s-font-weight: 400;
+  --type-body-s-letter-spacing: 0px;
+  --type-label-font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --type-label-font-size: 12px;
+  --type-label-line-height: 16px;
+  --type-label-font-weight: 500;
+  --type-label-letter-spacing: 0.48px;
+  --type-caption-font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --type-caption-font-size: 12px;
+  --type-caption-line-height: 16px;
+  --type-caption-font-weight: 400;
+  --type-caption-letter-spacing: 0.24px;
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(23,26,33,0.08), 0 1px 6px rgba(23,26,33,0.05);
+  --shadow-2: 0 10px 30px rgba(23,26,33,0.16);
+}

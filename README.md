@@ -35,7 +35,7 @@ tokens/core/*.json     ─┼─► npm run build ─► dist/<brand>/ web · re
 Rules:
 - Product code uses **semantic or component** tokens only. Never primitives, never hex.
 - Every brand keeps the **same semantic names**. That is what makes brands swappable.
-- Brands: `monodot` (dark-first) and `inkfold` (light-first stress test; findings in `docs/brands/inkfold.md`).
+- Brands: `monodot` (dark-first), `inkfold` (light-first stress test; findings in `docs/brands/inkfold.md`) and `lapisleaf` (light-first, blue accent; `docs/brands/lapisleaf.md`).
 - Format is W3C DTCG JSON (`$value`, `$type`), built with Style Dictionary 5.8.0.
 
 ## Commands

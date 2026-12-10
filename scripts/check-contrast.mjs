@@ -1,10 +1,11 @@
 // npm run check: WCAG contrast gate for every brand x mode. Exits 1 on failure.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-const PAIRS = [ // [fg, bg, min]
+const PAIRS = [ // [fg, bg, min, optional] — optional pairs are checked only when the brand defines the fg token
   ['ink', 'bg', 4.5], ['ink', 'surface', 4.5], ['ink', 'surface-2', 4.5],
   ['ink-2', 'bg', 4.5], ['ink-2', 'surface', 4.5], ['ink-2', 'surface-2', 4.5],
   ['accent-text', 'bg', 4.5], ['accent-text', 'surface', 4.5], ['accent-text', 'accent-soft', 4.5],
   ['on-accent', 'accent', 4.5], ['on-inverse', 'inverse', 4.5],
+  ['danger-text', 'bg', 4.5, true], ['danger-text', 'surface', 4.5, true], ['danger-text', 'danger-soft', 4.5, true],
   ['line-strong', 'bg', 3], ['line-strong', 'surface', 3], ['focus', 'bg', 3], ['focus', 'surface', 3],
 ];
 const lum = (hex) => { const n = hex.replace('#', '').slice(0, 6); return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255)
@@ -18,7 +19,8 @@ for (const brand of readdirSync('brands').filter((b) => !b.startsWith('_') && ex
     const vars = { ...base };
     for (const [, k, v] of readFileSync(`dist/${brand}/web/tokens.${mode}.css`, 'utf8').matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6,8})\b/g)) vars[k] = v;
     if (mode === cfg.defaultMode) Object.assign(base, vars);
-    for (const [fg, bg, min] of PAIRS) {
+    for (const [fg, bg, min, optional] of PAIRS) {
+      if (optional && !vars[fg]) continue;
       if (!vars[fg] || !vars[bg]) { console.log(`?  ${brand}/${mode} ${fg} on ${bg}: missing`); fail++; continue; }
       const r = ratio(vars[fg], vars[bg]);
       const ok = r >= min; if (!ok) fail++;
