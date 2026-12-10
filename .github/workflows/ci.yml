@@ -51,6 +51,8 @@ jobs:
         run: npm run check
       - name: Sync native packages
         run: npm run sync:native
+      - name: Static check of Swift, Kotlin, Dart libraries (not a compiler)
+        run: npm run check:native
       - name: Unit tests (server render, icons, formatting)
         run: npm --prefix packages/react test
       - name: Unit tests (React Native, stubbed)
@@ -62,7 +64,7 @@ jobs:
           npm run docs
       - name: Generated files are committed
         run: |
-          git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js
+          git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js packages/flutter/monodot/lib/src/tokens packages/swiftui/Sources/Monodot/Tokens packages/compose/monodot/src/main/kotlin/studio/monodot/tokens
           cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
           cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
       - name: Browser tests (interaction, axe, visual)

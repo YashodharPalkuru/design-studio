@@ -44,6 +44,9 @@ Rules:
 | `npm run build` | All brands. `npm run build -- monodot` for one. |
 | `npm run figma` | Figma export: variables (native import) + Tokens Studio file in `dist/<brand>/figma/`. `npm run figma:check` validates (needs `npm ci --prefix tools/figma`). Guide: `docs/figma/README.md`. |
 | `npm run check` | Contrast gate: 15 text/control pairs × every mode. Run in CI. |
+| `npm run sync:native` | Copy generated tokens into the RN, Flutter, SwiftUI, Compose packages. |
+| `npm run check:native` | Static check: every token the native libraries use exists; brackets balance. Not a compiler. |
+| `npm run docs` | Build the static docs site into `docs-site/`. |
 | `npm run artifact` | Rebuild the showcase page bundle from `packages/react`. |
 | `cd packages/react && npm test` | Render + a11y smoke test of all components. |
 | `npm test` | Everything CI runs: build, contrast, unit, bundle, browser tests. |
@@ -79,11 +82,14 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 | Real browser (Chromium) | 19 interaction tests: keyboard (tabs, menu, slider, toggle), dialog/sheet, toast, tooltip, focus ring, AppShell phone/desktop, reduced motion, forced colours, Hindi labels, self-hosted fonts, no external requests |
 | Accessibility scan | axe-core, WCAG 2.2 A/AA, all form/data components, dark + light: 0 violations |
 | Visual regression | 66 baselines: 33 previews × desktop 960px + phone 390px, dark + light in each |
-| Firefox / Safari / real phones | **Not tested** |
+| React Native library (23 components) | Tests against a stub of `react-native`: structure, a11y props, token use. No device or simulator |
+| Flutter, SwiftUI, Compose libraries | **Not compiled, not run.** Static check only (`check:native`) |
+| Firefox / WebKit | Interaction + axe suites run in CI (see Actions for the latest result) |
+| Safari on a real iPhone, real Android | **Not tested** |
 
 ## Not built yet
-- Native component libraries (React Native, Flutter, SwiftUI, Compose): specs and tokens are ready in `docs/components.md`.
-- Storybook, Figma library.
+- A compiled, device-tested pass of the Flutter, SwiftUI and Compose libraries. See `docs/native-libraries.md`.
+- Real Figma library (token export exists; never imported into Figma).
 
 ## CI
 `.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines are rendered on the CI runner (ubuntu-24.04, Chromium from Playwright 1.63), so visual tests run in CI only. After an intended visual change: Actions → CI → Run workflow → tick **update_snapshots**; it commits new baselines. Review the PNG diff in that commit.
