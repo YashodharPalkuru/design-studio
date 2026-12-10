@@ -57,7 +57,7 @@ Sizes are px at the 1080p reference. They scale with the frame (×2 at 4K; Short
 
 Why 56 px for reading: a 1920-wide frame in the YouTube portrait player is about 360 CSS px wide (×0.19), and full-screen landscape about 800 (×0.42). 56 px becomes about 10.5 and 23.5 px.
 
-**Dot-matrix display (Monodot's Doto):** display sizes have a floor of 120 px, tracking 0 and line height at least 1.1. Below that the dots merge after YouTube compression. Use dot-matrix for numbers and short Latin titles only, never for Hindi or body text. The kit detects this from `dot-matrix-families` in the tokens, so it switches off on its own if Monodot's display font changes to Space Grotesk.
+**Dot-matrix display faces (e.g. Doto, Monodot's display face before 0.6.0):** display sizes have a floor of 120 px, tracking 0 and line height at least 1.1. Below that the dots merge after YouTube compression. Use dot-matrix for numbers and short Latin titles only, never for Hindi or body text. The kit detects this from `dot-matrix-families` in the tokens, so with Monodot's current Space Grotesk display these rules are off.
 
 **Softer dark:** Monodot dark video uses `#111111` ground and `#E8E8E8` ink (15:1), not pure white on pure black. Pure black and white bloom on phone OLED screens, and compression smears them. Set this per brand in `brands/<brand>/video.json`.
 

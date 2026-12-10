@@ -9,6 +9,9 @@ const fmt = (kind, v) => ({ inr: (x) => formatINR(x, { fractionDigits: 0 }), 'in
 
 const warned = new Set();
 
+/** Some display faces (Space Grotesk) draw ₹ touching the next digit; give it a hair of space. */
+const Rupee = ({ text }) => (text.startsWith('₹') ? <><span style={{ marginRight: '0.06em' }}>₹</span>{text.slice(1)}</> : text);
+
 /** Accent bar that grows from the left: the shared "signal" across components. */
 function Bar({ p, width, height, color }) {
   const t = useTheme();
@@ -170,7 +173,7 @@ export function StatReveal({ value, from = 0, format = 'number', label, note, al
   return (
     <div style={{ position: 'absolute', left: r.x, top: r.y, width: r.width, height: r.height, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: align === 'center' ? 'center' : 'flex-start', textAlign: align, gap: t.px(24) }}>
       {label && <Rise><Label color={t.color.accentText}>{label}</Label></Rise>}
-      <div style={{ ...t.type.stat, fontSize: fitLine(fmt(format, Math.max(value, from)), t.type.stat, r.width), color: t.color.ink, whiteSpace: 'nowrap' }}>{fmt(format, v)}</div>
+      <div style={{ ...t.type.stat, fontSize: fitLine(fmt(format, Math.max(value, from)), t.type.stat, r.width), color: t.color.ink, whiteSpace: 'nowrap' }}><Rupee text={fmt(format, v)} /></div>
       {note && <Rise delay={ms(M.pattern.stat.count)}><div style={{ ...t.type.body, color: t.color.ink2, maxWidth: r.width * 0.8 }}>{note}</div></Rise>}
     </div>
   );
