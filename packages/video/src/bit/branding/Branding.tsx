@@ -135,7 +135,7 @@ function ProfileBody({ variant, circle }: { variant: ProfileVariant; circle: boo
     <AbsoluteFill style={{ background: circle ? 'transparent' : bg }}>
       <AbsoluteFill style={{ borderRadius: circle ? '50%' : 0, overflow: 'hidden', background: bg }}>
         {/* Head and shoulders, nudged up so the circle crop keeps the chin and badge. */}
-        <Bust cx={W / 2} cy={W * 0.55} size={W * 0.98} pose="idle" y0={120} y1={440} />
+        <Bust cx={W / 2} cy={W * 0.56} size={W * 0.98} pose="idle" y0={40} y1={450} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
