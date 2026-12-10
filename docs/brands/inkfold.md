@@ -11,7 +11,7 @@ Preview: `npm run build && npm run artifact`, then `node e2e/server.mjs` and ope
 | Mood | Minimal, monochrome, device-like | Warm, editorial, friendly |
 | Default mode | Dark | Light (warm paper) |
 | Accent | One red signal | One moss green |
-| Display face | Doto (dot matrix) | Fraunces (soft serif) |
+| Display face | Space Grotesk 600 (Doto before 0.6) | Fraunces (soft serif) |
 | Text / labels | Inter / Space Mono | Figtree / DM Mono |
 | Shape | Sharp-ish, pill primary only | Rounded everywhere, all buttons pill |
 | Elevation | Hairlines | Soft warm shadows (light), hairlines (dark) |
@@ -62,7 +62,7 @@ Severity: **H** = wrong meaning or broken look, **M** = brand cannot express its
 | 1 | H | `monodot.css` 36, 250, 373-374 | Error hint, error Alert and danger menu item use `accent-text` / `accent-soft` | Errors render **green** (see screenshots) | Add semantic `danger`, `danger-text`, `danger-soft`; Monodot aliases them to its red |
 | 2 | M | `monodot.css`, 16 rules | `text-transform: uppercase` + `font-mono` hardcoded on buttons, labels, tabs, table headers | Inkfold cannot have sentence-case labels or sans buttons | Tokens `type.label.text-transform`, `component.button.font-family` |
 | 3 | M | `.md-tab::after` 143, `.md-nav-dot` 79, radio 118 | Selected tab and nav item = 4 px dot (Monodot motif) | Indicator is a tiny dot, not an underline or pill | `component.tabs.indicator-shape` (dot / underline) + width/height tokens |
-| 4 | M | `font.dot` name; `.md-card-value` 45, `.md-slider-val` 122, `.md-empty-glyph` 209 | Token named for dot-matrix; glyph and slider use weight `700` literal; card value `line-height: 1.08`, `letter-spacing: .02em` | Works, but semantics wrong and weights not brandable | Rename to `font.display` (keep `dot` alias); use `type.display-*` weight/spacing tokens |
+| 4 | M | `font.dot` name; `.md-card-value` 45, `.md-slider-val` 122, `.md-empty-glyph` 209 | Token named for dot-matrix; glyph and slider use weight `700` literal; card value `line-height: 1.08`, `letter-spacing: .02em` | Works, but semantics wrong and weights not brandable | Done for Monodot: `font.display` + deprecated `dot` alias; card value tracking/figures are tokens with CSS fallbacks. Inkfold still defines only `font.dot` (works via fallback). Literal 700 weights remain |
 | 5 | M | `monodot.js` 24-26, `.md-icon` 5 | Lucide at 1.5 stroke and 24 px fixed in code | Cannot use a softer 2 px stroke or rounded icon set | `--icon-stroke`, `--icon-size` tokens; `Icon` reads stroke from CSS |
 | 6 | L | `theme.js` 3, 8-17 | Storage key fixed to `monodot-theme`; default `dark` unless every call passes `fallback` (0.5.0 added the option) | Two brands on one origin share a preference; easy to forget `fallback: 'light'` | `createTheme({ key, fallback })` once, or default from `brand.config.json` |
 | 7 | M | `tokens/core/motion.json` | Motion is core-only; Inkfold overrides by path collision (Style Dictionary warnings are off) | Works by accident; a collision warning would flag it | Move `duration`/`ease` into brand tier, defaults in `_template` |

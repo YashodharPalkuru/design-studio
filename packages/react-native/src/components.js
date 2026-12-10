@@ -17,7 +17,7 @@ export function Text({ variant = 'body', tone, style, children, ...rest }) {
   const { t, c, fonts, indic } = useMonodot(); const ty = t.type[TAGS[variant]];
   const dot = variant.startsWith('display'), mono = variant === 'label' || variant === 'caption';
   const headline = variant.startsWith('headline');
-  const family = dot ? fonts.dot : mono ? (indic ? fonts.sans : fonts.mono) : variant === 'heading' || headline ? fonts.sansMedium : fonts.sans;
+  const family = dot ? fonts.display : mono ? (indic ? fonts.sans : fonts.mono) : variant === 'heading' || headline ? fonts.sansMedium : fonts.sans;
   const heading = variant === 'title' || variant === 'heading' || headline;
   // Headlines use the phone (compact) size: this library targets phones.
   const size = headline ? ty['font-size-compact'] : ty['font-size']; const lh = headline ? ty['line-height-compact'] : ty['line-height'];

@@ -8,13 +8,13 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
 | `packages/react/` | `@studio/monodot-react`: 45 accessible React components, 5 charts (`/charts`), responsive layout (AppShell, Grid, Stack). Setup: `packages/react/README.md` |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
-| `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
+| `packages/react/fonts/` | Self-hosted fonts: Space Grotesk, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
 | `e2e/` | Playwright browser tests: interactions, axe, touch (iPhone/Android emulation), zoom and text spacing, visual baselines. Policy: `docs/testing/README.md` |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 | `templates/`, `tools/create-app/` | Starter apps wired to Monodot (Vite, Next.js, Expo) and the CLI that creates them: `npm run create-app -- web my-app`. See `templates/README.md` |
 
-Design systems: **Monodot** (minimal monochrome, one red signal, dot-matrix display).
+Design systems: **Monodot** (minimal monochrome, one red signal, Space Grotesk display).
 
 ```
 brands/<brand>/*.json  ─┐

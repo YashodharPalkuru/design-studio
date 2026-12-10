@@ -6,14 +6,15 @@ import light from '../tokens/tokens.light.js';
 
 export const tokenSets = { dark: dark.tokens ?? dark, light: light.tokens ?? light };
 // Font family names as registered in the app (Expo useFonts / react-native.config.js). RN cannot use variable fonts reliably: ship static instances.
-export const defaultFonts = { dot: 'Doto-Bold', sans: 'Inter-Regular', sansMedium: 'Inter-Medium', mono: 'SpaceMono-Regular' };
+// `dot` is the deprecated name of `display` (Doto until 0.3): a `fonts.dot` you pass still sets the display face.
+export const defaultFonts = { display: 'SpaceGrotesk-SemiBold', sans: 'Inter-Regular', sansMedium: 'Inter-Medium', mono: 'SpaceMono-Regular' };
 const INDIC = /^(hi|mr|te|ta|kn|ml|bn|gu|pa|or)\b/i;
 const Ctx = React.createContext(null);
 
 /** mode: 'dark' | 'light'. locale: BCP-47 ("hi-IN") switches labels to sentence case and taller lines for Indian scripts. */
 export function MonodotProvider({ mode = 'dark', locale = 'en', fonts, children }) {
   const value = React.useMemo(() => {
-    const t = tokenSets[mode]; const indic = INDIC.test(locale); const f = { ...defaultFonts, ...fonts };
+    const t = tokenSets[mode]; const indic = INDIC.test(locale); const f = { ...defaultFonts, ...fonts }; if (fonts?.dot && !fonts.display) f.display = fonts.dot; f.dot = f.display;
     return { mode, t, c: t.color, r: t.radius, s: t.space, fonts: f, indic };
   }, [mode, locale, fonts]);
   return React.createElement(Ctx.Provider, { value }, children);

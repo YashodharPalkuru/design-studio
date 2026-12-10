@@ -15,7 +15,7 @@ Route A needs a one-time token and an `.npmrc`: [Releasing → Consume the packa
 
 ```js
 // main.jsx: order matters (tokens first)
-import '@studio/monodot-react/fonts/fonts.css';  // self-hosted Doto, Inter, Space Mono (OFL)
+import '@studio/monodot-react/fonts/fonts.css';  // self-hosted Space Grotesk, Inter, Space Mono (OFL)
 import '@studio/monodot-react/tokens.css';
 import '@studio/monodot-react/monodot.css';
 ```

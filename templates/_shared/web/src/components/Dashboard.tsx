@@ -57,7 +57,7 @@ export function Dashboard({ appTitle }: { appTitle: string }) {
             <Text variant="body-s" tone="secondary">Updated {formatDateTimeIST(updatedAt, { zone: true })}</Text>
           </Stack>
           {/* Grid columns: 4 on phones, 8 from sm, 12 from lg. So "half" is sm={4} and lg={6}.
-              The large dot-matrix KPI values need about 260 px, so cards stay 2 across on desktop. */}
+              The large display KPI values need about 260 px, so cards stay 2 across on desktop. */}
           <Grid>
             {kpis.map((k) => (
               <Col key={k.id} span={4} sm={4} lg={6}>

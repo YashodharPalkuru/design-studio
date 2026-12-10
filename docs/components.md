@@ -28,7 +28,7 @@ Web components live in `packages/react`. Native teams build from this table plus
 | Table | Data; numbers right-aligned, tabular | hover row | `component.table.*` | FlatList rows | DataTable | Table (macOS/iPad) | LazyColumn |
 | Progress | Bar or dot segments; red marks the head | determinate, indeterminate | `component.progress.*` | View | LinearProgressIndicator | ProgressView | LinearProgressIndicator |
 | Skeleton | Loading placeholder | pulse (off with reduced motion) | `surface-2` | View + Animated | Shimmer/AnimatedOpacity | redacted(.placeholder) | placeholder modifier |
-| EmptyState | Nothing to show + 1 action | — | `font.dot`, `ink-3` | View | Column | ContentUnavailableView | Column |
+| EmptyState | Nothing to show + 1 action | — | `font.display`, `ink-3` | View | Column | ContentUnavailableView | Column |
 | Dialog | Blocking decision, ≤ 2 actions | open | `component.dialog.*` | Modal | AlertDialog | .alert / .sheet | AlertDialog |
 | Sheet | Contextual panel from bottom | open | `component.sheet.*` | @gorhom/bottom-sheet | showModalBottomSheet | .sheet(detents) | ModalBottomSheet |
 | Toast | Brief result; queue of 3, `toast.promise` | neutral, alert, queued | `component.toast.*` | built (0.3.0) | SnackBar | custom overlay | Snackbar |
@@ -63,7 +63,7 @@ Web components live in `packages/react`. Native teams build from this table plus
 
 ## 0.5.0 notes
 - `Button` / `IconButton` with `href` render a link with the same look. Use a link for navigation, a button for actions. Disabled links drop `href` and set `aria-disabled`.
-- `Text` `headline-l` (56/36px) and `headline-m` (40/30px): Inter Medium for words. `display-*` (Doto) stays for numbers and short codes.
+- `Text` `headline-l` (56/36px) and `headline-m` (40/30px): Inter Medium for words. `display-*` (Space Grotesk 600) stays for numbers and short codes.
 - Icons: `brand-linkedin`, `brand-github`, `brand-x` (Tabler, MIT, 1.5 stroke). Only to link to the matching profile.
 - `Tooltip` wraps a non-focusable child (Badge, Icon) in a focusable span; the closed bubble takes no space.
 - `AppShell` shows `brand` in the top bar below 905px. `TopBar` takes `leading`.

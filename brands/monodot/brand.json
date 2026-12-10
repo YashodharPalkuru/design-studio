@@ -19,13 +19,19 @@
   },
   "font": {
     "$type": "fontFamily",
-    "dot": {
+    "display": {
       "$value": [
-        "Doto",
-        "Space Mono",
-        "monospace"
+        "Space Grotesk",
+        "Inter",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
       ],
-      "$description": "Dot-matrix display. Numbers and short codes only."
+      "$description": "Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text."
+    },
+    "dot": {
+      "$value": "{font.display}",
+      "$description": "Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display."
     },
     "sans": {
       "$value": [
@@ -52,7 +58,7 @@
     "display-xl": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}"
+        "$value": "{font.display}"
       },
       "font-size": {
         "$type": "dimension",
@@ -64,11 +70,12 @@
       },
       "font-weight": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": 600
       },
       "letter-spacing": {
         "$type": "dimension",
-        "$value": "1.44px"
+        "$value": "-2.16px",
+        "$description": "-0.03em of the font size."
       },
       "font-size-compact": {
         "$type": "dimension",
@@ -78,12 +85,17 @@
       "line-height-compact": {
         "$type": "dimension",
         "$value": "52px"
+      },
+      "letter-spacing-compact": {
+        "$type": "dimension",
+        "$value": "-1.44px",
+        "$description": "Tracking at the compact size (-0.03em)."
       }
     },
     "display-l": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}"
+        "$value": "{font.display}"
       },
       "font-size": {
         "$type": "dimension",
@@ -95,11 +107,12 @@
       },
       "font-weight": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": 600
       },
       "letter-spacing": {
         "$type": "dimension",
-        "$value": "0.96px"
+        "$value": "-1.2px",
+        "$description": "-0.025em of the font size."
       },
       "font-size-compact": {
         "$type": "dimension",
@@ -109,12 +122,17 @@
       "line-height-compact": {
         "$type": "dimension",
         "$value": "40px"
+      },
+      "letter-spacing-compact": {
+        "$type": "dimension",
+        "$value": "-0.9px",
+        "$description": "Tracking at the compact size (-0.025em)."
       }
     },
     "display-m": {
       "font-family": {
         "$type": "fontFamily",
-        "$value": "{font.dot}"
+        "$value": "{font.display}"
       },
       "font-size": {
         "$type": "dimension",
@@ -126,11 +144,12 @@
       },
       "font-weight": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": 600
       },
       "letter-spacing": {
         "$type": "dimension",
-        "$value": "0.64px"
+        "$value": "-0.64px",
+        "$description": "-0.02em of the font size."
       }
     },
     "headline-l": {

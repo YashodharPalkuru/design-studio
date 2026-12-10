@@ -9,7 +9,7 @@ import { MonodotProvider, Button, Card, Toggle } from '@studio/monodot-react-nat
 
 Setup
 1. `npm i react-native-svg`. Icons are the Lucide subset drawn at 1.5 stroke.
-2. Load static font files under these names (RN does not handle variable fonts reliably): `Doto-Bold`, `Inter-Regular`, `Inter-Medium`, `SpaceMono-Regular`. Rename with the `fonts` prop.
+2. Load static font files under these names (RN does not handle variable fonts reliably): `SpaceGrotesk-SemiBold`, `Inter-Regular`, `Inter-Medium`, `SpaceMono-Regular`. Rename with the `fonts` prop.
 3. `locale="hi-IN"` (any Indian-script language) turns off uppercase and letter spacing and raises line height, like the web `lang` rules.
 
 Included: Text, Icon, Button, IconButton, Input, Toggle, Checkbox, RadioGroup, SegmentedControl, Card, List, ListItem, Badge, Chip, Avatar, Divider, Alert, Progress, Skeleton, EmptyState, Dialog, Tabs, Link, Timeline.

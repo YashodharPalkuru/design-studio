@@ -68,7 +68,7 @@ If an import fails, run `npm run figma:check` first, then send the Figma error t
 | Choice | Why |
 |---|---|
 | 2 collections (Primitives, Theme); components live in Theme | Component colours alias moded semantic colours; one moded collection keeps aliases in-file |
-| Font families exported as the first family only (Doto, Inter, Space Mono) | Figma accepts one string; full stack kept in the description |
+| Font families exported as the first family only (Space Grotesk, Inter, Space Mono) | Figma accepts one string; full stack kept in the description |
 | Font weights as `number` variables | Figma's import table has no fontWeight type |
 | Shadows, easing curves not exported as variables | No Figma variable type; shadows go to effect styles |
 | Tokens Studio file uses legacy `value`/`type` | Default plugin format; widest support |

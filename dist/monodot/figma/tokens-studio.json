@@ -255,10 +255,15 @@
       }
     },
     "font": {
-      "dot": {
-        "value": "Doto",
+      "display": {
+        "value": "Space Grotesk",
         "type": "fontFamilies",
-        "description": "Dot-matrix display. Numbers and short codes only. Stack: Doto, Space Mono, monospace."
+        "description": "Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text. Stack: Space Grotesk, Inter, Helvetica Neue, Arial, sans-serif."
+      },
+      "dot": {
+        "value": "{font.display}",
+        "type": "fontFamilies",
+        "description": "Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display."
       },
       "sans": {
         "value": "Inter",
@@ -274,7 +279,7 @@
     "type": {
       "display-xl": {
         "font-family": {
-          "value": "{font.dot}",
+          "value": "{font.display}",
           "type": "fontFamilies"
         },
         "font-size": {
@@ -286,12 +291,13 @@
           "type": "lineHeights"
         },
         "font-weight": {
-          "value": "Bold",
+          "value": "SemiBold",
           "type": "fontWeights"
         },
         "letter-spacing": {
-          "value": "1.44px",
-          "type": "letterSpacing"
+          "value": "-2.16px",
+          "type": "letterSpacing",
+          "description": "-0.03em of the font size."
         },
         "font-size-compact": {
           "value": "48px",
@@ -301,11 +307,16 @@
         "line-height-compact": {
           "value": "52px",
           "type": "lineHeights"
+        },
+        "letter-spacing-compact": {
+          "value": "-1.44px",
+          "type": "sizing",
+          "description": "Tracking at the compact size (-0.03em)."
         }
       },
       "display-l": {
         "font-family": {
-          "value": "{font.dot}",
+          "value": "{font.display}",
           "type": "fontFamilies"
         },
         "font-size": {
@@ -317,12 +328,13 @@
           "type": "lineHeights"
         },
         "font-weight": {
-          "value": "Bold",
+          "value": "SemiBold",
           "type": "fontWeights"
         },
         "letter-spacing": {
-          "value": "0.96px",
-          "type": "letterSpacing"
+          "value": "-1.2px",
+          "type": "letterSpacing",
+          "description": "-0.025em of the font size."
         },
         "font-size-compact": {
           "value": "36px",
@@ -332,11 +344,16 @@
         "line-height-compact": {
           "value": "40px",
           "type": "lineHeights"
+        },
+        "letter-spacing-compact": {
+          "value": "-0.9px",
+          "type": "sizing",
+          "description": "Tracking at the compact size (-0.025em)."
         }
       },
       "display-m": {
         "font-family": {
-          "value": "{font.dot}",
+          "value": "{font.display}",
           "type": "fontFamilies"
         },
         "font-size": {
@@ -348,12 +365,13 @@
           "type": "lineHeights"
         },
         "font-weight": {
-          "value": "Bold",
+          "value": "SemiBold",
           "type": "fontWeights"
         },
         "letter-spacing": {
-          "value": "0.64px",
-          "type": "letterSpacing"
+          "value": "-0.64px",
+          "type": "letterSpacing",
+          "description": "-0.02em of the font size."
         }
       },
       "headline-l": {
@@ -1334,7 +1352,17 @@
         "value-min-size": {
           "value": "20px",
           "type": "sizing",
-          "description": "Smallest dot-matrix value size when a card is narrow (container-query scaling)."
+          "description": "Smallest display value size when a card is narrow (container-query scaling)."
+        },
+        "value-tracking": {
+          "value": -0.02,
+          "type": "number",
+          "description": "Letter-spacing of the card value, in em (multiply by the font size)."
+        },
+        "value-tabular": {
+          "value": 1,
+          "type": "number",
+          "description": "1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump."
         }
       },
       "list": {
