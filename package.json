@@ -8,10 +8,11 @@
     "check": "node scripts/check-contrast.mjs",
     "artifact": "node scripts/build-artifact.mjs",
     "icons": "node scripts/gen-icons.mjs",
-    "test": "npm run build && npm run check && npm --prefix packages/react test && npm run artifact && npm run figma && playwright test",
+    "test": "npm run build && npm run check && npm --prefix packages/react test && npm run artifact && npm run figma && npm run figma:check && playwright test",
     "test:e2e": "playwright test",
     "docs": "node scripts/build-docs.mjs",
-    "figma": "node scripts/export-figma.mjs"
+    "figma": "node tools/figma/build-figma.mjs",
+    "figma:check": "node tools/figma/validate.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

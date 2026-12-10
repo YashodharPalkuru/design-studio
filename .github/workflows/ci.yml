@@ -33,13 +33,19 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             packages/react/package-lock.json
+            tools/figma/package-lock.json
       - name: Install
         run: |
           npm ci
           npm ci --prefix packages/react
+          npm ci --prefix tools/figma
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
+      - name: Figma export (build + validate)
+        run: |
+          npm run figma
+          npm run figma:check
       - name: Contrast check (WCAG pairs)
         run: npm run check
       - name: Unit tests (server render, icons)
@@ -48,7 +54,6 @@ jobs:
         run: |
           npm run icons
           npm run artifact
-          npm run figma
           npm run docs
       - name: Generated files are committed
         run: |
