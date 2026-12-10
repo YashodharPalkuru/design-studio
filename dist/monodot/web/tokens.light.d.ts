@@ -49,6 +49,7 @@ export const ComponentCheckboxRadius: string;
 export const ComponentCheckboxBgChecked: string;
 export const ComponentCheckboxMark: string;
 export const ComponentCheckboxBorder: string;
+/** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
 export const ComponentSliderTrack: string;
 export const ComponentSliderFill: string;
 export const ComponentSliderThumb: string;
@@ -89,12 +90,13 @@ export const ComponentSidebarWidth: string;
 export const ComponentSidebarWidthCollapsed: string;
 export const ComponentSidebarActiveIcon: string;
 export const ComponentProgressHeight: string;
+/** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
 export const ComponentProgressTrack: string;
 export const ComponentProgressFill: string;
 export const ComponentProgressIndeterminateDuration: string;
 export const ComponentProgressDotSize: string;
 export const ComponentDataTableRowHeight: string;
-/** Sticky header background; matches the page. */
+/** Sticky header background; matches the table body (surface) so header and rows read as one block. */
 export const ComponentDataTableHeaderBg: string;
 export const ComponentDataTableSelectedBg: string;
 export const ComponentDataTableCardGap: string;

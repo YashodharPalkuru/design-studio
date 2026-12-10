@@ -248,6 +248,7 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   const add = React.useCallback((kind, msg, opts = {}) => {
     if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
+    if (opts.variant === 'error') opts = { ...opts, variant: 'alert' }; // same word as Alert's variant
     const id = opts.id || uid();
     const base = kind === 'snackbar' ? snackbarDuration : duration;
     // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
@@ -300,8 +301,8 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
   const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
     onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
-    h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
-    h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
     toasts.length > max ? h('p', { className: 'md-toast-more' }, `+${toasts.length - max} more`) : null);
   return h(ToastCtx.Provider, { value: api }, children, mounted && typeof document !== 'undefined' ? createPortal(regionEl, document.body) : null);
 }
@@ -452,7 +453,7 @@ export function Popover({ label, icon, trigger, children, align = 'start', class
 }
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No matches', disabled, className, id: idProp }) {
+export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No results', disabled, className, id: idProp }) {
   const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);

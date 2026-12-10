@@ -110,7 +110,7 @@ class MonodotLight {
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
     static const componentDataTableCardGap = 12.0;
-    static const componentDataTableHeaderBg = Color(0xFFF2F2F2); /** Sticky header background; matches the page. */
+    static const componentDataTableHeaderBg = Color(0xFFFFFFFF); /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     static const componentDataTableRowHeight = 48.0;
     static const componentDataTableSelectedBg = Color(0xFFE8E8E8);
     static const componentDialogBg = Color(0xFFFFFFFF);
@@ -146,7 +146,7 @@ class MonodotLight {
     static const componentProgressFill = Color(0xFF000000);
     static const componentProgressHeight = 4.0;
     static const componentProgressIndeterminateDuration = Duration(milliseconds: 1400);
-    static const componentProgressTrack = Color(0xFFE8E8E8);
+    static const componentProgressTrack = Color(0xFF8C8C8C); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     static const componentSegmentedBg = Color(0xFFE8E8E8);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFFFFFFFF);
@@ -158,7 +158,7 @@ class MonodotLight {
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFF000000);
     static const componentSliderThumb = 20.0;
-    static const componentSliderTrack = Color(0xFFE8E8E8);
+    static const componentSliderTrack = Color(0xFF8C8C8C); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     static const componentSnackbarActionMinDuration = Duration(milliseconds: 10000); /** Messages with an action stay at least this long (Material 3). */
     static const componentSnackbarDuration = Duration(milliseconds: 6000);
     static const componentSpinnerDuration = Duration(milliseconds: 900);

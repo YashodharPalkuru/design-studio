@@ -49,7 +49,7 @@ export function Calendar({ value, defaultValue, onChange, range = false, min, ma
     return h('div', { key: m, className: 'md-cal-month' },
       h('div', { id: tid, className: 'md-cal-title', 'aria-live': gi === 0 ? 'polite' : undefined }, formatDate(m, { style: 'month', locale })),
       h('table', { role: 'grid', className: 'md-cal-grid', 'aria-labelledby': tid, 'aria-multiselectable': range || undefined },
-        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]))))),
+        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]), h('span', { className: 'md-visually-hidden' }, L.days[d]))))),
         h('tbody', null, monthGrid(m, weekStart).map((w, wi) => h('tr', { key: wi }, w.map(({ date, outside }) => {
           if (outside) return h('td', { key: date, role: 'gridcell', className: 'md-cal-out' });
           const dis = disabled(date); const isSel = range ? inRange(date, lo, hi) || date === anchor : date === sel.start;

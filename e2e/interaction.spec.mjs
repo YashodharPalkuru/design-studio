@@ -132,9 +132,11 @@ test('Toast appears in a live region and can be dismissed', async ({ page }) => 
   await mount(page, `function T() { const toast = M.useToast(); return h(M.Button, { onClick: () => toast('Saved', { persist: true }) }, 'Save'); }
     return h(M.ToastProvider, null, h(T))`);
   await page.getByRole('button', { name: 'Save' }).click();
-  await expect(page.getByRole('status')).toContainText('Saved');
+  // Live region: aria-live on the list (role=status is not allowed on <ol>, axe aria-allowed-role).
+  const live = page.locator('ol[aria-live="polite"]');
+  await expect(live).toContainText('Saved');
   await page.getByRole('button', { name: 'Dismiss' }).click();
-  await expect(page.getByRole('status')).not.toContainText('Saved');
+  await expect(live).not.toContainText('Saved');
 });
 
 test('Tooltip shows on keyboard focus and hides on Escape', async ({ page }) => {

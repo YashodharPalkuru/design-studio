@@ -90,3 +90,11 @@ test('chart helpers', () => {
   assert.equal(C.diverging(-10, 30), 'var(--chart-div-neg-1)');
   assert.equal(C.diverging(25, 30), 'var(--chart-div-pos-3)');
 });
+
+test('hairSpace option puts U+200A after ₹ and round-trips through parseINR', () => {
+  assert.equal(F.formatCompactINR(12500000, { hairSpace: true }), '₹ 1.25 Cr');
+  assert.equal(F.formatINR(-1234.5, { hairSpace: true }), '-₹ 1,234.50');
+  assert.equal(F.formatINR(1234.5, { hairSpace: true, code: true }), 'INR 1,234.50');
+  assert.equal(F.parseINR(F.formatINR(1234567.5, { hairSpace: true })), 1234567.5);
+  assert.equal(F.formatCompactINR(45000), '₹45,000'); // default unchanged
+});

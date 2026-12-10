@@ -228,7 +228,7 @@ test('Toasts queue (3 visible), pause on hover, F8 and Escape', async ({ page })
   await page.mouse.move(0, 0);
   await expect(page.getByText('Saved')).toBeHidden({ timeout: 4000 });
   await page.getByRole('button', { name: 'Alert' }).click();
-  await expect(page.locator('[role=alert] .md-toast')).toContainText('Payment failed');
+  await expect(page.locator('[aria-live=assertive] .md-toast')).toContainText('Payment failed');
   await page.getByRole('button', { name: 'Alert' }).focus();
   await page.keyboard.press('F8');
   await expect(page.locator('.md-toast').first()).toBeFocused();

@@ -9,8 +9,9 @@ const fmt = (kind, v) => ({ inr: (x) => formatINR(x, { fractionDigits: 0 }), 'in
 
 const warned = new Set();
 
-/** Some display faces (Space Grotesk) draw ₹ touching the next digit; give it a hair of space. */
-const Rupee = ({ text }) => (text.startsWith('₹') ? <><span style={{ marginRight: '0.06em' }}>₹</span>{text.slice(1)}</> : text);
+/** ₹ spacing in Space Grotesk is fixed in the font file itself (packages/react/fonts, tools/fonts/patch-rupee.py), which
+ *  sync-brands copies here, so no extra margin. A brand whose display face still crowds ₹ can use formatINR's hairSpace option. */
+const Rupee = ({ text }) => text;
 
 /** Accent bar that grows from the left: the shared "signal" across components. */
 function Bar({ p, width, height, color }) {

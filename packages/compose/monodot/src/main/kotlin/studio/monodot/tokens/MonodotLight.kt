@@ -109,7 +109,7 @@ object MonodotLight {
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
   val componentDataTableCardGap = 12.dp
-  val componentDataTableHeaderBg = Color(0xfff2f2f2)
+  val componentDataTableHeaderBg = Color(0xffffffff)
   val componentDataTableRowHeight = 48.dp
   val componentDataTableSelectedBg = Color(0xffe8e8e8)
   val componentDialogBg = Color(0xffffffff)
@@ -145,7 +145,7 @@ object MonodotLight {
   val componentProgressFill = Color(0xff000000)
   val componentProgressHeight = 4.dp
   val componentProgressIndeterminateDuration = 1400
-  val componentProgressTrack = Color(0xffe8e8e8)
+  val componentProgressTrack = Color(0xff8c8c8c)
   val componentSegmentedBg = Color(0xffe8e8e8)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xffffffff)
@@ -157,7 +157,7 @@ object MonodotLight {
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xff000000)
   val componentSliderThumb = 20.dp
-  val componentSliderTrack = Color(0xffe8e8e8)
+  val componentSliderTrack = Color(0xff8c8c8c)
   val componentSnackbarActionMinDuration = 10000
   val componentSnackbarDuration = 6000
   val componentSpinnerDuration = 900
