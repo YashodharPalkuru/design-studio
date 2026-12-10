@@ -1,0 +1,66 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.950}"
+    },
+    "surface": {
+      "$value": "{color.neutral.900}"
+    },
+    "surface-2": {
+      "$value": "{color.neutral.850}"
+    },
+    "ink": {
+      "$value": "{color.paper}"
+    },
+    "ink-2": {
+      "$value": "{color.neutral.400}"
+    },
+    "ink-3": {
+      "$value": "{color.neutral.500}"
+    },
+    "line": {
+      "$value": "{color.neutral.800}"
+    },
+    "line-strong": {
+      "$value": "{color.neutral.500}"
+    },
+    "accent": {
+      "$value": "{color.moss.400}"
+    },
+    "on-accent": {
+      "$value": "{color.moss.900}"
+    },
+    "accent-text": {
+      "$value": "{color.moss.300}"
+    },
+    "accent-soft": {
+      "$value": "{color.moss.950}"
+    },
+    "inverse": {
+      "$value": "{color.paper}"
+    },
+    "on-inverse": {
+      "$value": "{color.neutral.1000}"
+    },
+    "focus": {
+      "$value": "{color.moss.300}"
+    },
+    "scrim": {
+      "$value": "#000000A3"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Web only; native platforms use surface contrast + 1px border. Light uses soft warm shadows (Polaris-style elevation) instead of hairlines.",
+    "0": {
+      "$value": "none"
+    },
+    "1": {
+      "$value": "0 0 0 1px #38312A"
+    },
+    "2": {
+      "$value": "0 0 0 1px #38312A, 0 16px 44px rgba(0,0,0,0.55)"
+    }
+  }
+}

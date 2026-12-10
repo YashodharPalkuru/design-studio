@@ -1,0 +1,1533 @@
+{
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.968627,
+          0.94902,
+          0.913725
+        ],
+        "alpha": 1,
+        "hex": "#F7F2E9"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/50"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.992157,
+          0.972549
+        ],
+        "alpha": 1,
+        "hex": "#FFFDF8"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "surface-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.937255,
+          0.905882,
+          0.854902
+        ],
+        "alpha": 1,
+        "hex": "#EFE7DA"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/100"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.117647,
+          0.101961,
+          0.086275
+        ],
+        "alpha": 1,
+        "hex": "#1E1A16"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "ink-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.352941,
+          0.309804,
+          0.266667
+        ],
+        "alpha": 1,
+        "hex": "#5A4F44"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/700"
+        }
+      }
+    },
+    "ink-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.541176,
+          0.494118,
+          0.439216
+        ],
+        "alpha": 1,
+        "hex": "#8A7E70"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/500"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.890196,
+          0.847059,
+          0.780392
+        ],
+        "alpha": 1,
+        "hex": "#E3D8C7"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/150"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.54902,
+          0.498039,
+          0.431373
+        ],
+        "alpha": 1,
+        "hex": "#8C7F6E"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/450"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.184314,
+          0.415686,
+          0.290196
+        ],
+        "alpha": 1,
+        "hex": "#2F6A4A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/moss/500"
+        }
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.992157,
+          0.972549
+        ],
+        "alpha": 1,
+        "hex": "#FFFDF8"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.184314,
+          0.415686,
+          0.290196
+        ],
+        "alpha": 1,
+        "hex": "#2F6A4A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/moss/500"
+        }
+      }
+    },
+    "accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.894118,
+          0.937255,
+          0.901961
+        ],
+        "alpha": 1,
+        "hex": "#E4EFE6"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/moss/50"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.117647,
+          0.101961,
+          0.086275
+        ],
+        "alpha": 1,
+        "hex": "#1E1A16"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.992157,
+          0.972549
+        ],
+        "alpha": 1,
+        "hex": "#FFFDF8"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.184314,
+          0.415686,
+          0.290196
+        ],
+        "alpha": 1,
+        "hex": "#2F6A4A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Inkfold Primitives",
+          "targetVariableName": "color/moss/500"
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.117647,
+          0.101961,
+          0.086275
+        ],
+        "alpha": 0.322,
+        "hex": "#1E1A16"
+      }
+    },
+    "chart": {
+      "mono": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.ink}",
+          "$description": "Monochrome series 1 (default). Max 3 mono series."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.290196,
+              0.25098,
+              0.219608
+            ],
+            "alpha": 1,
+            "hex": "#4A4038"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.54902,
+              0.498039,
+              0.431373
+            ],
+            "alpha": 1,
+            "hex": "#8C7F6E"
+          },
+          "$extensions": {
+            "com.figma.aliasData": {
+              "targetVariableSetName": "Inkfold Primitives",
+              "targetVariableName": "color/neutral/450"
+            }
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.accent}",
+        "$description": "The one signal: moss green. Never with cat.*."
+      },
+      "cat": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.227451,
+              0.435294,
+              0.690196
+            ],
+            "alpha": 1,
+            "hex": "#3A6FB0"
+          },
+          "$description": "Categorical slot 1 (blue). Assign in order, never cycle."
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.752941,
+              0.337255,
+              0.184314
+            ],
+            "alpha": 1,
+            "hex": "#C0562F"
+          },
+          "$description": "Categorical slot 2 (clay). Assign in order, never cycle."
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.541176,
+              0.247059,
+              0.478431
+            ],
+            "alpha": 1,
+            "hex": "#8A3F7A"
+          },
+          "$description": "Categorical slot 3 (plum). Assign in order, never cycle."
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.478431,
+              0.062745
+            ],
+            "alpha": 1,
+            "hex": "#A87A10"
+          },
+          "$description": "Categorical slot 4 (ochre). Assign in order, never cycle."
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.380392,
+              0.313725,
+              0.658824
+            ],
+            "alpha": 1,
+            "hex": "#6150A8"
+          },
+          "$description": "Categorical slot 5 (violet). Assign in order, never cycle."
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.760784,
+              0.270588,
+              0.431373
+            ],
+            "alpha": 1,
+            "hex": "#C2456E"
+          },
+          "$description": "Categorical slot 6 (rose). Assign in order, never cycle."
+        }
+      },
+      "other": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.54902,
+            0.498039,
+            0.431373
+          ],
+          "alpha": 1,
+          "hex": "#8C7F6E"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "color/neutral/450"
+          }
+        }
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.909804,
+              0.937255,
+              0.901961
+            ],
+            "alpha": 1,
+            "hex": "#E8EFE6"
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.772549,
+              0.862745,
+              0.796078
+            ],
+            "alpha": 1,
+            "hex": "#C5DCCB"
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.611765,
+              0.764706,
+              0.658824
+            ],
+            "alpha": 1,
+            "hex": "#9CC3A8"
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.443137,
+              0.654902,
+              0.517647
+            ],
+            "alpha": 1,
+            "hex": "#71A784"
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.298039,
+              0.545098,
+              0.392157
+            ],
+            "alpha": 1,
+            "hex": "#4C8B64"
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.184314,
+              0.415686,
+              0.290196
+            ],
+            "alpha": 1,
+            "hex": "#2F6A4A"
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.105882,
+              0.290196,
+              0.192157
+            ],
+            "alpha": 1,
+            "hex": "#1B4A31"
+          }
+        }
+      },
+      "div": {
+        "neg-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.658824,
+              0.27451,
+              0.164706
+            ],
+            "alpha": 1,
+            "hex": "#A8462A"
+          }
+        },
+        "neg-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.478431,
+              0.333333
+            ],
+            "alpha": 1,
+            "hex": "#CC7A55"
+          }
+        },
+        "neg-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.901961,
+              0.690196,
+              0.576471
+            ],
+            "alpha": 1,
+            "hex": "#E6B093"
+          }
+        },
+        "mid": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.890196,
+              0.870588,
+              0.839216
+            ],
+            "alpha": 1,
+            "hex": "#E3DED6"
+          }
+        },
+        "neg": {
+          "$type": "color",
+          "$value": "{color.chart.div.neg-3}"
+        },
+        "pos": {
+          "$type": "color",
+          "$value": "{color.chart.div.pos-3}"
+        },
+        "pos-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.662745,
+              0.764706,
+              0.894118
+            ],
+            "alpha": 1,
+            "hex": "#A9C3E4"
+          }
+        },
+        "pos-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.435294,
+              0.592157,
+              0.8
+            ],
+            "alpha": 1,
+            "hex": "#6F97CC"
+          }
+        },
+        "pos-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.184314,
+              0.368627,
+              0.611765
+            ],
+            "alpha": 1,
+            "hex": "#2F5E9C"
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "height-md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 38,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$description": "Secondary, inverse, ghost and all small buttons.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg-primary": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "fg-primary": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border-secondary": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "radius-primary": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$description": "Primary button at default (48px) size only.",
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/sm"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "border-error": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "value-min-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling).",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "list": {
+      "row-min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      }
+    },
+    "toggle": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track-on": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "track-off": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "thumb-on": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "thumb-off": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    },
+    "nav": {
+      "item-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus}"
+      }
+    },
+    "icon-button": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "size/touch-min"
+          },
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "size-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "checkbox": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 7,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg-checked": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "slider": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "thumb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "segmented": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "tabs": {
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "space/5"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "badge": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/pill"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.accent-soft}"
+      }
+    },
+    "avatar": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "table": {
+      "header": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "cell-padding-x": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "space/4"
+          },
+          "com.figma.scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "dialog": {
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 440,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      }
+    },
+    "sheet": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/lg"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "delay": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "menu": {
+      "min-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "item-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.aliasData": {
+            "targetVariableSetName": "Inkfold Primitives",
+            "targetVariableName": "radius/md"
+          },
+          "com.figma.scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "topbar": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 248,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "width-collapsed": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "active-icon": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "indeterminate-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.4,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "spinner": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.9,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": {
+          "value": 0.15,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
+    "hit": {
+      "min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "0": {
+        "$value": "#FFFDF8"
+      },
+      "50": {
+        "$value": "#F7F2E9"
+      },
+      "100": {
+        "$value": "#EFE7DA"
+      },
+      "150": {
+        "$value": "#E3D8C7"
+      },
+      "450": {
+        "$value": "#8C7F6E"
+      },
+      "500": {
+        "$value": "#8A7E70"
+      },
+      "700": {
+        "$value": "#5A4F44"
+      },
+      "400": {
+        "$value": "#BCB0A1"
+      },
+      "800": {
+        "$value": "#38312A"
+      },
+      "850": {
+        "$value": "#2A251F"
+      },
+      "900": {
+        "$value": "#201C17"
+      },
+      "950": {
+        "$value": "#17140F"
+      },
+      "1000": {
+        "$value": "#1E1A16"
+      }
+    },
+    "paper": {
+      "$description": "Warm off-white used as ink on dark.",
+      "$value": "#F4EEE4"
+    },
+    "moss": {
+      "50": {
+        "$value": "#E4EFE6"
+      },
+      "300": {
+        "$value": "#8FD0A8"
+      },
+      "400": {
+        "$value": "#5FAE7F"
+      },
+      "500": {
+        "$value": "#2F6A4A"
+      },
+      "900": {
+        "$value": "#122419"
+      },
+      "950": {
+        "$value": "#1D2E23"
+      }
+    }
+  }
+}
