@@ -9,7 +9,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `packages/react/` | `@studio/monodot-react`: 45 accessible React components, 5 charts (`/charts`), responsive layout (AppShell, Grid, Stack). Setup: `packages/react/README.md` |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
 | `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
-| `e2e/` | Playwright browser tests: interactions, axe accessibility scan, visual baselines |
+| `e2e/` | Playwright browser tests: interactions, axe, touch (iPhone/Android emulation), zoom and text spacing, visual baselines. Policy: `docs/testing/README.md` |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 | `templates/`, `tools/create-app/` | Starter apps wired to Monodot (Vite, Next.js, Expo) and the CLI that creates them: `npm run create-app -- web my-app`. See `templates/README.md` |
@@ -53,7 +53,7 @@ Rules:
 | `cd packages/react && npm test` | Render + a11y smoke test of all components. |
 | `npm test` | Everything CI runs: build, contrast, unit, bundle, browser tests. |
 | `npm run test:e2e` | Browser tests only (Chromium). First time: `npx playwright install chromium`. |
-| Visual baselines | Regenerated in CI only (see CI below). |
+| Visual baselines | Regenerated in CI only: add the `update-snapshots` label to the PR (see `docs/testing/README.md`). |
 | `npm run new-brand -- <slug> "<Name>"` | Copies `brands/_template`. Edit its primitives + `brand.json`, build, check. |
 
 ## Outputs per brand
@@ -87,14 +87,15 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 | React Native library (23 components) | Tests against a stub of `react-native`: structure, a11y props, token use. No device or simulator |
 | Flutter, SwiftUI, Compose libraries | **Not compiled, not run.** Static check only (`check:native`) |
 | Firefox / WebKit | Interaction + axe suites run in CI (see Actions for the latest result) |
-| Safari on a real iPhone, real Android | **Not tested** |
+| iPhone (WebKit) and Android 360px (Chromium) emulation | Touch, target size, reflow, axe; iPhone visual baselines |
+| Safari on a real iPhone, real Android, screen readers | **Not automated.** Manual pack: `docs/testing/manual-test-pack.md` |
 
 ## Not built yet
 - A compiled, device-tested pass of the Flutter, SwiftUI and Compose libraries. See `docs/native-libraries.md`.
 - Real Figma library (token export exists; never imported into Figma).
 
 ## CI
-`.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines are rendered on the CI runner (ubuntu-24.04, Chromium from Playwright 1.63), so visual tests run in CI only. After an intended visual change: Actions → CI → Run workflow → tick **update_snapshots**; it commits new baselines. Review the PNG diff in that commit.
+`.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Every PR gets a visual-diff comment and, if anything changed, a `visual-diffs` artifact. Visual baselines are rendered on the CI runner (ubuntu-24.04, Playwright 1.63), so visual tests run in CI only. After an intended visual change: add the `update-snapshots` label to the PR; a bot commits new baselines and re-runs CI. Review the PNGs in that commit. Fallback: Actions → CI → Run workflow → tick **update_snapshots**.
 
 ## Fonts
 ```css

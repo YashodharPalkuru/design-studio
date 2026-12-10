@@ -14,8 +14,8 @@ Every Monodot component, on every platform, must meet this list. `npm run check`
 | Names | Every control has an accessible name | `IconButton`, `Toggle`, `NavBar` items require `label` |
 | Status messages | Announced without focus move | Toasts in `role="status"` `aria-live="polite"` |
 | Motion | Respect user setting | `prefers-reduced-motion` turns animation off |
-| Text resize | 200% zoom, no loss | rem/px tokens + flexible layouts; test at 200% |
-| Reflow | 320px wide, no 2-D scroll | Only `Table` may scroll horizontally (in a focusable region) |
+| Text resize | 200% zoom, no loss | Flexible layouts; page zoom tested in CI (`e2e/zoom.spec.mjs`). Type tokens are px, so the browser's default font size setting is not honoured (known gap) |
+| Reflow | 320px wide, no 2-D scroll | Only `Table` may scroll horizontally (in a focusable region). Tested in CI; NavBar is a known 8px overflow |
 | Forced colours | Windows High Contrast | `forced-colors` rules give borders back |
 | Dragging (2.5.7) | A non-drag alternative | Slider is keyboard-operable; sheets close by button and Esc |
 | Language | Set `lang` | Needed for Indian-script rules and screen readers |
@@ -30,4 +30,6 @@ Every Monodot component, on every platform, must meet this list. `npm run check`
 | Flutter | `Semantics` widgets, `MediaQuery.textScaler` honoured, 48dp targets |
 
 ## Manual test before each release
+Full steps and results table: `docs/testing/manual-test-pack.md`.
+
 1. Keyboard only, full flow. 2. Screen reader: VoiceOver (macOS/iOS) and TalkBack or NVDA. 3. Zoom 200% and 320px width. 4. Dark + light. 5. Reduced motion on.
