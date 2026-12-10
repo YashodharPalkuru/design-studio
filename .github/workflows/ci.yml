@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       update_snapshots:
-        description: Regenerate visual baselines on the CI runner and commit them
+        description: Regenerate visual baselines on the CI runner and commit them (on a PR, prefer the update-snapshots label)
         type: boolean
         default: false
 
@@ -21,9 +21,10 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write # only used by the update_snapshots run
+      pull-requests: write # visual diff comment
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,9 +74,51 @@ jobs:
           git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js packages/flutter/monodot/lib/src/tokens packages/swiftui/Sources/Monodot/Tokens packages/compose/monodot/src/main/kotlin/studio/monodot/tokens
           cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
           cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
-      - name: Browser tests (interaction, axe, visual)
+      # Desktop Chromium/Firefox/WebKit, iPhone (WebKit) and Android (Chromium) emulation. See docs/testing/README.md.
+      - name: Browser tests (interaction, axe, zoom, mobile emulation, visual)
+        id: e2e
         if: ${{ !inputs.update_snapshots }}
         run: npx playwright test
+      - name: Visual diff report
+        id: vreport
+        if: ${{ !cancelled() && steps.e2e.outcome != 'skipped' }}
+        run: |
+          node scripts/visual-report.mjs > /dev/null
+          cat visual-diffs/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "images=$(find visual-diffs -name '*.png' | wc -l)" >> "$GITHUB_OUTPUT"
+      - name: Upload visual diffs
+        id: vdiff
+        if: ${{ !cancelled() && steps.vreport.outputs.images != '' && steps.vreport.outputs.images != '0' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: visual-diffs
+          retention-days: 14
+      # One sticky comment per PR, updated on every run. Also runs for the CI re-run that the baseline bot dispatches.
+      - name: Comment visual diff on the PR
+        if: ${{ !cancelled() && steps.vreport.outcome == 'success' && github.event_name != 'push' }}
+        continue-on-error: true # a fork PR gets a read-only token; the job summary still has the report
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_URL: ${{ steps.vdiff.outputs.artifact-url }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            let number = context.payload.pull_request && context.payload.pull_request.number;
+            if (!number) {
+              const prs = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${context.ref.replace('refs/heads/', '')}` });
+              number = prs.data[0] && prs.data[0].number;
+            }
+            if (!number) return core.info('No open PR for this ref; report is in the job summary.');
+            let body = fs.readFileSync('visual-diffs/summary.md', 'utf8');
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            body += process.env.ARTIFACT_URL ? `\n[Download visual-diffs](${process.env.ARTIFACT_URL}) · [CI run](${run})\n` : `\n[CI run](${run})\n`;
+            const marker = '<!-- monodot-visual-diff -->';
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number, per_page: 100 });
+            const mine = comments.find((c) => c.user.type === 'Bot' && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
       - name: Regenerate visual baselines
         if: ${{ inputs.update_snapshots }}
         run: |
@@ -84,7 +127,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add e2e/__screenshots__
           git diff --cached --quiet || (git commit -m "Update visual baselines from CI runner" && git push)
-      - uses: actions/upload-artifact@v4
+      - name: Upload Playwright report (failures only)
+        uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: playwright-report

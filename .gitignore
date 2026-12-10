@@ -4,3 +4,5 @@ test-results/
 playwright-report/
 docs-site/
 sites/*/dist/
+reports/
+visual-diffs/
