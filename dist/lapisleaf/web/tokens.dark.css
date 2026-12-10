@@ -1,0 +1,105 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="dark"] {
+  --chalk: #eef0f4; /** Cool off-white used as ink on dark. */
+  --lapis-50: #e7eef8;
+  --lapis-300: #a9c6ee;
+  --lapis-400: #7fa8de;
+  --lapis-500: #3a6fb0;
+  --lapis-600: #2f62a3;
+  --lapis-900: #0e1c2e;
+  --lapis-950: #18243a;
+  --brick-50: #fbeae5;
+  --brick-300: #f2937b;
+  --brick-600: #a93a26;
+  --brick-950: #2e1814;
+  --bg: #121419;
+  --surface: #1a1d24;
+  --surface-2: #23262e;
+  --ink: #eef0f4;
+  --ink-2: #a8adb8;
+  --ink-3: #7d828e;
+  --line: #333743;
+  --line-strong: #7d828e;
+  --accent: #7fa8de;
+  --on-accent: #0e1c2e;
+  --accent-text: #a9c6ee;
+  --accent-soft: #18243a;
+  --inverse: #eef0f4;
+  --on-inverse: #171a21;
+  --focus: #a9c6ee;
+  --scrim: rgba(0, 0, 0, 0.64);
+  --danger: #f2937b; /** Errors and destructive actions. Never the accent. */
+  --danger-text: #f2937b; /** Errors and destructive actions. Never the accent. */
+  --danger-soft: #2e1814; /** Errors and destructive actions. Never the accent. */
+  --chart-mono-1: #eef0f4; /** Monochrome series 1 (default). Max 3 mono series. */
+  --chart-mono-2: #b4b9c4;
+  --chart-mono-3: #757a85;
+  --chart-highlight: #7fa8de; /** The one signal: lapis blue. Never with cat.*. */
+  --chart-cat-1: #d39337; /** Categorical slot 1 (ochre). Assign in order, never cycle. */
+  --chart-cat-2: #b25ca1; /** Categorical slot 2 (plum). Assign in order, never cycle. */
+  --chart-cat-3: #2b7440; /** Categorical slot 3 (green). Assign in order, never cycle. */
+  --chart-cat-4: #da6a8e; /** Categorical slot 4 (rose). Assign in order, never cycle. */
+  --chart-cat-5: #2a669f; /** Categorical slot 5 (sky). Assign in order, never cycle. */
+  --chart-cat-6: #d9734b; /** Categorical slot 6 (clay). Assign in order, never cycle. */
+  --chart-other: #76736c;
+  --chart-seq-1: #1c2430;
+  --chart-seq-2: #233651;
+  --chart-seq-3: #2f4c73;
+  --chart-seq-4: #3f6598;
+  --chart-seq-5: #5a83bd;
+  --chart-seq-6: #7fa8de;
+  --chart-seq-7: #b5cef0;
+  --chart-div-neg-3: #e07a52;
+  --chart-div-neg-2: #9a5136;
+  --chart-div-neg-1: #6a3e2c;
+  --chart-div-mid: #33363c;
+  --chart-div-neg: #e07a52;
+  --chart-div-pos: #6fa0dd;
+  --chart-div-pos-1: #30496a;
+  --chart-div-pos-2: #41689b;
+  --chart-div-pos-3: #6fa0dd;
+  --chart-grid: #333743;
+  --chart-axis: #7d828e;
+  --chart-label: #a8adb8;
+  --shadow-0: none;
+  --shadow-1: 0 0 0 1px #333743;
+  --shadow-2: 0 0 0 1px #333743, 0 16px 44px rgba(0,0,0,0.55);
+  --component-button-bg-primary: #7fa8de;
+  --component-button-fg-primary: #0e1c2e;
+  --component-button-border-secondary: #7d828e;
+  --component-input-bg: #1a1d24;
+  --component-input-border: #7d828e;
+  --component-input-border-error: #f2937b;
+  --component-card-bg: #1a1d24;
+  --component-list-divider: #333743;
+  --component-toggle-track-on: #7fa8de;
+  --component-toggle-track-off: #23262e;
+  --component-toggle-thumb-on: #0e1c2e;
+  --component-toggle-thumb-off: #a8adb8;
+  --component-nav-indicator: #a9c6ee;
+  --component-focus-ring-color: #a9c6ee;
+  --component-checkbox-bg-checked: #7fa8de;
+  --component-checkbox-mark: #0e1c2e;
+  --component-checkbox-border: #7d828e;
+  --component-slider-track: #23262e;
+  --component-slider-fill: #7fa8de;
+  --component-segmented-bg: #23262e;
+  --component-segmented-selected-bg: #1a1d24;
+  --component-tabs-indicator: #7fa8de;
+  --component-badge-bg: #18243a;
+  --component-table-header: #a8adb8;
+  --component-table-divider: #333743;
+  --component-dialog-bg: #1a1d24;
+  --component-dialog-scrim: rgba(0, 0, 0, 0.64);
+  --component-sheet-handle: #7d828e;
+  --component-toast-bg: #eef0f4;
+  --component-toast-fg: #171a21;
+  --component-tooltip-bg: #eef0f4;
+  --component-tooltip-fg: #171a21;
+  --component-sidebar-active-icon: #a9c6ee;
+  --component-progress-track: #23262e;
+  --component-progress-fill: #7fa8de;
+}

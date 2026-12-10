@@ -1,0 +1,114 @@
+{
+  "color": {
+    "$type": "color",
+    "chart": {
+      "$description": "Chart colours. Rules: docs/charts.md, docs/brands/lapisleaf.md. Checked by scripts/check-chart.mjs.",
+      "mono": {
+        "1": {
+          "$value": "{color.ink}",
+          "$description": "Monochrome series 1 (default). Max 3 mono series."
+        },
+        "2": {
+          "$value": "#3F434C"
+        },
+        "3": {
+          "$value": "{color.neutral.450}"
+        }
+      },
+      "highlight": {
+        "$value": "{color.accent}",
+        "$description": "The one signal: lapis blue. Never with cat.*."
+      },
+      "cat": {
+        "1": {
+          "$value": "#A87A10",
+          "$description": "Categorical slot 1 (ochre). Assign in order, never cycle."
+        },
+        "2": {
+          "$value": "#8A3F7A",
+          "$description": "Categorical slot 2 (plum). Assign in order, never cycle."
+        },
+        "3": {
+          "$value": "#88BF7C",
+          "$description": "Categorical slot 3 (green). Assign in order, never cycle."
+        },
+        "4": {
+          "$value": "#C2456E",
+          "$description": "Categorical slot 4 (rose). Assign in order, never cycle."
+        },
+        "5": {
+          "$value": "#5EADE2",
+          "$description": "Categorical slot 5 (sky). Assign in order, never cycle."
+        },
+        "6": {
+          "$value": "#C0562F",
+          "$description": "Categorical slot 6 (clay). Assign in order, never cycle."
+        }
+      },
+      "other": {
+        "$value": "{color.neutral.450}"
+      },
+      "seq": {
+        "1": {
+          "$value": "#E6EDF6"
+        },
+        "2": {
+          "$value": "#C3D3EA"
+        },
+        "3": {
+          "$value": "#9AB6DC"
+        },
+        "4": {
+          "$value": "#759CD0"
+        },
+        "5": {
+          "$value": "#5585C2"
+        },
+        "6": {
+          "$value": "#3A6FB0"
+        },
+        "7": {
+          "$value": "#244C80"
+        }
+      },
+      "div": {
+        "neg-3": {
+          "$value": "#A8462A"
+        },
+        "neg-2": {
+          "$value": "#CC7A55"
+        },
+        "neg-1": {
+          "$value": "#E6B093"
+        },
+        "mid": {
+          "$value": "#E2DFD8"
+        },
+        "neg": {
+          "$value": "{color.chart.div.neg-3}"
+        },
+        "pos": {
+          "$value": "{color.chart.div.pos-3}"
+        },
+        "pos-1": {
+          "$value": "#A9C3E4"
+        },
+        "pos-2": {
+          "$value": "#6F97CC"
+        },
+        "pos-3": {
+          "$value": "#2F5E9C"
+        }
+      },
+      "grid": {
+        "$value": "{color.line}"
+      },
+      "axis": {
+        "$value": "{color.line-strong}"
+      },
+      "label": {
+        "$value": "{color.ink-2}"
+      }
+    }
+  }
+}

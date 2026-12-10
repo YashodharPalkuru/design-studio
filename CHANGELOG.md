@@ -2,6 +2,13 @@
 
 Semantic versioning for `@studio/monodot-react` and the token package. Before 1.0, minor versions may change visuals or rename props; every rename keeps a deprecated alias for one minor version and warns once in development.
 
+## Unreleased
+
+### Added
+- Brand `lapisleaf`: light-first, lapis-blue accent `#3A6FB0`, Newsreader / Public Sans / IBM Plex Mono (OFL, self-hosted). See `docs/brands/lapisleaf.md`.
+- Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Error hint, error Alert and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
+- `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.
+
 ## 0.5.0 (2026-12-10)
 
 From the portfolio build and the adoption notes. React Native package 0.2.0.
