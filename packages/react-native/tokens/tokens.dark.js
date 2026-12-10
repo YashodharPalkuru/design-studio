@@ -1,0 +1,310 @@
+// Generated. Do not edit. monodot / dark
+export const tokens = {
+  "duration": {
+    "instant": 80,
+    "fast": 160,
+    "base": 240,
+    "slow": 400
+  },
+  "opacity": {
+    "disabled": 0.4,
+    "pressed": 0.12
+  },
+  "size": {
+    "touch-min": 48,
+    "icon": 24,
+    "icon-sm": 20
+  },
+  "space": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 24,
+    "6": 32,
+    "7": 48,
+    "8": 64,
+    "9": 96
+  },
+  "color": {
+    "neutral": {
+      "0": "#ffffff",
+      "50": "#f2f2f2",
+      "100": "#e8e8e8",
+      "150": "#dedede",
+      "400": "#a6a6a6",
+      "450": "#8c8c8c",
+      "500": "#8a8a8a",
+      "600": "#6e6e6e",
+      "650": "#6b6b6b",
+      "700": "#555555",
+      "850": "#262626",
+      "900": "#1e1e1e",
+      "950": "#111111",
+      "1000": "#000000"
+    },
+    "red": {
+      "50": "#fdeeee",
+      "400": "#ff4d52",
+      "500": "#d71921",
+      "950": "#2a0b0c"
+    },
+    "bg": "#000000",
+    "surface": "#111111",
+    "surface-2": "#1e1e1e",
+    "ink": "#ffffff",
+    "ink-2": "#a6a6a6",
+    "ink-3": "#6e6e6e",
+    "line": "#262626",
+    "line-strong": "#6b6b6b",
+    "accent": "#d71921",
+    "on-accent": "#ffffff",
+    "accent-text": "#ff4d52",
+    "accent-soft": "#2a0b0c",
+    "inverse": "#ffffff",
+    "on-inverse": "#000000",
+    "focus": "#ff4d52",
+    "scrim": "#000000a3",
+    "chart": {
+      "cat-1": "#338ced",
+      "cat-2": "#e76624",
+      "cat-3": "#00a888",
+      "cat-4": "#d28e05",
+      "cat-5": "#e24d8b",
+      "cat-6": "#0aac23",
+      "seq-1": "#555555",
+      "seq-2": "#6e6e6e",
+      "seq-3": "#8a8a8a",
+      "seq-4": "#b8b8b8",
+      "seq-5": "#ffffff",
+      "div-neg": "#ff4d52",
+      "div-pos": "#b8b8b8",
+      "div-mid": "#2a2a2a"
+    }
+  },
+  "radius": {
+    "0": 0,
+    "sm": 8,
+    "md": 16,
+    "lg": 28,
+    "pill": 999
+  },
+  "font": {
+    "dot": "Doto",
+    "sans": "Inter",
+    "mono": "Space Mono"
+  },
+  "type": {
+    "display-xl": {
+      "font-family": "Doto",
+      "font-size": 72,
+      "line-height": 72,
+      "font-weight": 700,
+      "letter-spacing": 1.44,
+      "font-size-compact": 48,
+      "line-height-compact": 52
+    },
+    "display-l": {
+      "font-family": "Doto",
+      "font-size": 48,
+      "line-height": 52,
+      "font-weight": 700,
+      "letter-spacing": 0.96,
+      "font-size-compact": 36,
+      "line-height-compact": 40
+    },
+    "display-m": {
+      "font-family": "Doto",
+      "font-size": 32,
+      "line-height": 36,
+      "font-weight": 700,
+      "letter-spacing": 0.64
+    },
+    "title": {
+      "font-family": "Inter",
+      "font-size": 28,
+      "line-height": 34,
+      "font-weight": 400,
+      "letter-spacing": -0.56,
+      "font-size-compact": 24,
+      "line-height-compact": 30
+    },
+    "heading": {
+      "font-family": "Inter",
+      "font-size": 20,
+      "line-height": 28,
+      "font-weight": 500,
+      "letter-spacing": -0.2
+    },
+    "body": {
+      "font-family": "Inter",
+      "font-size": 16,
+      "line-height": 24,
+      "font-weight": 400,
+      "letter-spacing": 0
+    },
+    "body-s": {
+      "font-family": "Inter",
+      "font-size": 14,
+      "line-height": 20,
+      "font-weight": 400,
+      "letter-spacing": 0
+    },
+    "label": {
+      "font-family": "Space Mono",
+      "font-size": 12,
+      "line-height": 16,
+      "font-weight": 400,
+      "letter-spacing": 0.96
+    },
+    "caption": {
+      "font-family": "Space Mono",
+      "font-size": 11,
+      "line-height": 14,
+      "font-weight": 400,
+      "letter-spacing": 0.66
+    }
+  },
+  "component": {
+    "button": {
+      "height-md": 48,
+      "height-sm": 36,
+      "radius": 8,
+      "padding-x": 24,
+      "bg-primary": "#d71921",
+      "fg-primary": "#ffffff",
+      "border-secondary": "#6b6b6b",
+      "radius-primary": 999
+    },
+    "input": {
+      "height": 48,
+      "radius": 8,
+      "padding-x": 16,
+      "bg": "#111111",
+      "border": "#6b6b6b",
+      "border-error": "#ff4d52"
+    },
+    "card": {
+      "radius": 28,
+      "padding": 24,
+      "bg": "#111111",
+      "value-min-size": 20
+    },
+    "list": {
+      "row-min-height": 56,
+      "radius": 16,
+      "divider": "#262626"
+    },
+    "toggle": {
+      "width": 48,
+      "height": 28,
+      "track-on": "#ffffff",
+      "track-off": "#1e1e1e",
+      "thumb-on": "#000000",
+      "thumb-off": "#a6a6a6"
+    },
+    "nav": {
+      "item-size": 56,
+      "indicator": "#ffffff"
+    },
+    "focus-ring": {
+      "width": 2,
+      "offset": 2,
+      "color": "#ff4d52"
+    },
+    "icon-button": {
+      "size": 48,
+      "size-sm": 36,
+      "radius": 999
+    },
+    "checkbox": {
+      "size": 20,
+      "radius": 6,
+      "bg-checked": "#ffffff",
+      "mark": "#000000",
+      "border": "#6b6b6b"
+    },
+    "slider": {
+      "track": "#1e1e1e",
+      "fill": "#ffffff",
+      "thumb": 20
+    },
+    "segmented": {
+      "bg": "#1e1e1e",
+      "selected-bg": "#111111",
+      "radius": 999
+    },
+    "tabs": {
+      "indicator": "#ffffff",
+      "gap": 24
+    },
+    "badge": {
+      "height": 24,
+      "radius": 999,
+      "bg": "#1e1e1e"
+    },
+    "avatar": {
+      "sm": 32,
+      "md": 40,
+      "lg": 64
+    },
+    "table": {
+      "header": "#a6a6a6",
+      "divider": "#262626",
+      "cell-padding-x": 16
+    },
+    "dialog": {
+      "radius": 28,
+      "max-width": 440,
+      "bg": "#111111",
+      "scrim": "#000000a3"
+    },
+    "sheet": {
+      "max-width": 640,
+      "handle": "#6b6b6b"
+    },
+    "toast": {
+      "bg": "#ffffff",
+      "fg": "#000000",
+      "radius": 16,
+      "duration": 4000
+    },
+    "tooltip": {
+      "bg": "#ffffff",
+      "fg": "#000000",
+      "delay": 400
+    },
+    "menu": {
+      "min-width": 200,
+      "item-height": 44,
+      "radius": 16
+    },
+    "topbar": {
+      "height": 64
+    },
+    "sidebar": {
+      "width": 248,
+      "width-collapsed": 80,
+      "active-icon": "#ffffff"
+    },
+    "progress": {
+      "height": 4,
+      "track": "#1e1e1e",
+      "fill": "#ffffff",
+      "indeterminate-duration": 1400,
+      "dot-size": 8
+    },
+    "spinner": {
+      "duration": 900,
+      "stagger": 150
+    },
+    "skeleton": {
+      "duration": 1600
+    },
+    "hit": {
+      "min": 44
+    }
+  }
+};
+export default tokens;
