@@ -2,6 +2,6 @@ node_modules/
 .DS_Store
 test-results/
 playwright-report/
-docs-site/
+/docs-site/
 sites/*/dist/
 .release/
