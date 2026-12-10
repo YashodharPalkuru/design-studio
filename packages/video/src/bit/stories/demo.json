@@ -58,7 +58,8 @@
       "y": 980,
       "height": 700,
       "facing": "left",
-      "at": 100
+      "at": 100,
+      "talk": "voice"
      }
     }
    ]
@@ -338,7 +339,7 @@
      "props": {
       "poses": [
        {
-        "pose": "idle"
+        "pose": "wave"
        },
        {
         "pose": "cheer",
@@ -347,7 +348,8 @@
       ],
       "x": 1450,
       "y": 1000,
-      "height": 700
+      "height": 700,
+      "talk": "voice"
      }
     }
    ],

@@ -1,6 +1,7 @@
 // Storyboard schema (zod 4). One file holds a whole video in en + hi + te; the `lang` prop picks one at render.
 // Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
 import { z } from 'zod';
+import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -13,7 +14,8 @@ export const Text = z.union([z.string(), L]).meta({ id: 'Text' });
 const At = z.union([z.string().describe('voice cue id from {{cue}} in narration'), z.number().describe('delay in ms from scene start')]).meta({ id: 'At' }).optional();
 const Box = z.object({ x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional() }).describe('1080-reference px; omit = safe area').meta({ id: 'Box' }).optional();
 const Pt = z.object({ x: z.number(), y: z.number() });
-const Pose = z.enum(['idle', 'point', 'think', 'explain', 'cheer']);
+const Pose = z.enum(POSE_NAMES);
+const Expression = z.enum(EXPRESSIONS);
 
 const PropsRaw = {
   Title: z.object({ kicker: Text.optional(), text: Text.optional(), accent: Text.optional(), size: z.enum(['h1', 'h2', 'h3']).optional(), align: z.enum(['left', 'center']).optional(), at: At, box: Box }),
@@ -34,7 +36,14 @@ const PropsRaw = {
     edges: z.array(z.object({ from: z.string(), to: z.string(), label: Text.optional(), bend: z.number().optional(), highlight: z.boolean().optional(), dashed: z.boolean().optional(), cue: z.string().optional() })).optional(),
     at: At, box: Box,
   }),
-  Avatar: z.object({ pose: Pose.optional(), poses: z.array(z.object({ pose: Pose, at: At })).optional(), x: z.number().optional(), y: z.number().optional(), height: z.number().optional(), facing: z.enum(['left', 'right']).optional(), src: z.string().optional().describe('image mode: file in public/ or https URL'), badge: z.boolean().optional(), at: At }),
+  Avatar: z.object({
+    pose: Pose.optional(), poses: z.array(z.object({ pose: Pose, at: At })).optional(),
+    expression: Expression.optional().describe('default: the pose\'s own face'), expressions: z.array(z.object({ expression: Expression, at: At })).optional(),
+    outfit: z.enum(OUTFITS).optional(), look: z.string().optional().describe('face + hair parts preset id (avatar/rig.ts LOOKS)'),
+    talk: z.union([z.boolean(), z.literal('voice')]).optional().describe("'voice' = lip flap while this scene's words are spoken"),
+    x: z.number().optional(), y: z.number().optional(), height: z.number().optional(), facing: z.enum(['left', 'right']).optional(), src: z.string().optional().describe('image mode: file in public/ or https URL'), badge: z.boolean().optional(), at: At,
+  }),
+  PointerHand: z.object({ x: z.number(), y: z.number(), angle: z.number().optional().describe('0 = points right, 90 = down'), size: z.number().optional(), tap: z.boolean().optional(), at: At }),
   Lanes: z.object({ lanes: z.array(z.object({ label: Text, items: z.array(z.object({ label: Text, span: z.number().positive().optional(), highlight: z.boolean().optional(), cue: z.string().optional() })) })).min(1), at: At, box: Box }),
   Rows: z.object({ rows: z.array(z.object({ label: Text, value: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), title: Text.optional(), at: At, box: Box }),
   Breath: z.object({ text: Text.optional(), at: At, box: Box }),
