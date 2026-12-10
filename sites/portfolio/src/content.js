@@ -15,7 +15,7 @@ export const person = {
 export const links = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/yashodhar-palkuru', handle: 'in/yashodhar-palkuru' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/YashodharPalkuru', handle: 'YashodharPalkuru' },
-  { id: 'x', label: 'X', href: 'https://x.com/IYashodhar', handle: '@IYashodhar', review: 'Account has 0 posts. Keep or drop until posting starts?' },
+  { id: 'x', label: 'X', href: 'https://x.com/IYashodhar', handle: '@IYashodhar' },
 ];
 
 export const stats = [
@@ -37,7 +37,7 @@ export const experience = [
     role: 'Lead Software Engineer',
     period: 'Nov 2022 – Present',
     place: 'Hyderabad',
-    review: 'LinkedIn shows Senior SE until Aug 2024, Lead from Sep 2024. Resume used.',
+    progression: 'Senior Software Engineer, Nov 2022 – Aug 2024 · Lead Software Engineer, Sep 2024 – Present',
     groups: [
       {
         title: 'Magnit Pulse · Teams-native workforce app (ground-up MVP)',
@@ -46,7 +46,6 @@ export const experience = [
           'Led the SAP Fieldglass integration across 8 approval workflow types (work orders, timesheets, expense sheets, SOW), so approvals happen inside Microsoft Teams.',
           'Lead a team of 8 (5–6 developers, 2 QA): planning, technical design, cross-team coordination and delivery.',
         ],
-        review: 'Employer policy: is Pulse architecture detail OK to publish?',
       },
       {
         title: 'WAND · enterprise contingent-workforce platform',
@@ -57,17 +56,15 @@ export const experience = [
           'Built a Swedish work-legislation compliance engine with tenure-limit tracking and alerts.',
           'Acting DBA for the Oracle to PostgreSQL migration: set up every environment and monitored Airflow pipelines to zero data loss.',
         ],
-        review: '"600+ clients, 124 countries" left out until employer policy is checked.',
       },
     ],
     stack: ['Java', 'Spring Boot', 'Node.js', 'React', 'TypeScript', 'Python', 'AWS Lambda', 'DynamoDB', 'PostgreSQL', 'Airflow', 'Teams SDK'],
   },
   {
     company: 'HealthcareNow',
-    role: 'Lead Software Engineer',
-    period: 'Aug 2021 – Nov 2022',
+    role: 'Project Leader',
+    period: 'Aug 2021 – Dec 2022',
     place: 'Hyderabad',
-    review: 'LinkedIn says "Project Leader", ending Dec 2022. Resume used.',
     groups: [
       {
         points: [

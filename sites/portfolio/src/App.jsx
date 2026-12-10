@@ -175,6 +175,7 @@ export default function App() {
                     <Verify note={e.review} />
                   </Stack>
                   <Text tone="secondary">{e.company}</Text>
+                  {e.progression && <Text variant="body-s" tone="secondary">{e.progression}</Text>}
                   {e.groups.map((g, i) => (
                     <div key={i} className="pf-group">
                       {g.title && (

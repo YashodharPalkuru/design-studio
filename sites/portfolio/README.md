@@ -11,18 +11,14 @@ VITE_REVIEW=0 npm run build   # clean build, no badges
 npm test          # privacy + build smoke test (run after build)
 ```
 
-Content lives in `src/content.js`. Source of truth: the Aug 2026 resume, then the Personal Branding project's LinkedIn drafts ("resume is truth").
+Content lives in `src/content.js`. Source of truth: LinkedIn for titles and dates (Yash confirmed 2026-12-10), otherwise the Aug 2026 resume. "600+ clients / 124 countries" stays off the site (Yash's call).
 No phone number, email or address is on the page; `npm test` fails if one is added.
 
 ## Open items before going public
 
 | Item | Why |
 |---|---|
-| Magnit title dates | LinkedIn: Senior SE until Aug 2024, Lead from Sep 2024; resume: Lead from Nov 2022 |
-| HealthcareNow title | LinkedIn "Project Leader" to Dec 2022; resume "Lead Software Engineer" to Nov 2022 |
-| Pulse architecture detail, "600+ clients / 124 countries" | Employer social-media / confidentiality policy unchecked (count left out) |
 | Year ranges on two work cards | Guessed |
-| X handle | Account has no posts yet |
 | AI skills | Resume says "familiar"; shown as learning in public |
 
 ## Monodot friction log
