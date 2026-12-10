@@ -8,6 +8,7 @@ import { loadBitFonts } from './fonts.ts';
 import * as K from './components/index.ts';
 import { Icon } from './icons/Icon.tsx';
 import * as D from './diagrams/parts.tsx';
+import * as T from './templates/scenes.tsx';
 import { Story, localize, type ComponentName, type LangT, type SceneT, type StoryT } from './storyboard/schema.ts';
 import { estimate, type VoiceTiming } from './storyboard/voice.ts';
 import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
@@ -20,9 +21,10 @@ const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   Title: K.Title, BigNumber: K.BigNumber, LowerThird: K.LowerThird, Chip: K.Chip, Arrow: K.Arrow, Timeline: K.Timeline,
   BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, PointerHand: K.PointerHand, Icon,
   Layers: D.Layers, SignalWave: D.SignalWave, Circuit: D.Circuit, Pipes: D.Pipes, CrossSection: D.CrossSection, Cutaway: D.Cutaway, Split: D.Split, ZoomIn: D.ZoomIn, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
+  ColdOpen: T.ColdOpen, Hook: T.Hook, Steps: T.Steps, MythFact: T.MythFact, Compare: T.Compare, Recap: T.Recap, Outro: T.Outro,
 };
 /** Which prop receives the scene's on-screen `text`. */
-const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title' };
+const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title', ColdOpen: 'text', Hook: 'question', Steps: 'title', Recap: 'title', Outro: 'text' };
 
 export const calculateStoryMetadata: CalculateMetadataFunction<StoryProps> = async ({ props, abortSignal }) => {
   const story = Story.parse(props.story);
