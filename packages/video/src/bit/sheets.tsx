@@ -15,7 +15,7 @@ function useFontsReady() {
   useEffect(() => { loadBitFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
 }
 
-export function AvatarSheet({ mode = 'light', sheet = 'poses', look = 'bit' }: { mode?: 'light' | 'dark'; sheet?: SheetName; look?: string }) {
+export function AvatarSheet({ mode = 'light', sheet = 'poses', look = 'yash' }: { mode?: 'light' | 'dark'; sheet?: SheetName; look?: string }) {
   useFontsReady();
   return (
     <BitProvider mode={mode} lang="en">
@@ -95,14 +95,14 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
       <>
         {title('Avatar v2 · looks = swappable face parts, same rig')}
         {ids.map((id, i) => {
-          const L = LOOKS[id]; const cx = 260 + i * 460;
+          const L = LOOKS[id]; const gap = 1800 / ids.length; const cx = 60 + gap / 2 + i * gap;
           return (
             <React.Fragment key={id}>
-              <div style={{ position: 'absolute', left: t.px(cx - 210), top: t.px(150), width: t.px(420), height: t.px(560), overflow: 'hidden' }}>
-                <K.Avatar pose="idle" expression="smile" look={id} x={210} y={1470} height={1500} at={-5000} badge={false} />
+              <div style={{ position: 'absolute', left: t.px(cx - gap / 2 + 6), top: t.px(150), width: t.px(gap - 12), height: t.px(560), overflow: 'hidden' }}>
+                <K.Avatar pose="idle" expression="smile" look={id} x={gap / 2 - 6} y={1470} height={1500} at={-5000} badge={false} />
               </div>
-              <Label x={cx} y={740} text={id} accent={id === 'bit'} />
-              <Small x={cx} y={790} w={420} text={`hair ${L.hair} · glasses ${L.glasses} · beard ${L.beard}${L.moustache ? ' + moustache' : ''} · jaw ${L.head.jaw ?? 0}`} />
+              <Label x={cx} y={740} text={id} accent={id === 'yash'} />
+              <Small x={cx} y={790} w={gap - 20} text={`hair ${L.hair} · glasses ${L.glasses} · beard ${L.beard}${L.moustache ? ' + moustache' : ''} · jaw ${L.head.jaw ?? 0}`} />
             </React.Fragment>
           );
         })}
@@ -133,7 +133,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
 }
 
 /** 12 s motion check: cycles every pose with its default face, talks over the middle, blinks. */
-export function AvatarReel({ mode = 'light', outfit = 'casual', look = 'bit' }: { mode?: 'light' | 'dark'; outfit?: (typeof OUTFITS)[number]; look?: string }) {
+export function AvatarReel({ mode = 'light', outfit = 'casual', look = 'yash' }: { mode?: 'light' | 'dark'; outfit?: (typeof OUTFITS)[number]; look?: string }) {
   useFontsReady();
   const poses = POSE_NAMES.map((p, i) => ({ pose: p as PoseName, at: i * 1000 }));
   return (

@@ -73,12 +73,12 @@ One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeS
 | Automatic | blink every 3.4 s (3 frames, not on stills), breathing, lip flap | `talk: "voice"` opens the mouth only while this scene's words are spoken (word times from the voice timing). `talk: true` flaps all the time. |
 | Hands (5) | open, fist, point, thumb, palm | Thumb is drawn upright whatever the forearm angle. `PointerHand` is the same hand, standalone, for pointing at diagram parts. |
 | Outfits (5) | casual (default, computing), lab (chemistry, materials, batteries, chips), site (civil, bridges, mining), workshop (mechanical, engines, electronics), space (aerospace) | One red detail each: badge, pen cap, helmet dot, apron dot, mission patch. |
-| Looks | `bit` (default) + parts demo `crop`, `wavy`, `side` | A look = head shape, hair, glasses, beard, moustache. Poses, expressions, outfits and voice sync do not change when the look changes. |
+| Looks | `yash` (default, likeness), `yashPlain` (no glasses), `bit` (generic) + parts demo `crop`, `wavy`, `side` | A look = head shape, hair, glasses, beard, moustache. Poses, expressions, outfits and voice sync do not change when the look changes. |
 | Image mode | `src` | Photo or illustration file in `public/` or https URL replaces the drawing. |
 
-**Likeness (Yash, 10 Dec 2026).** The presenter will be a stylised drawing based on Yash's photos: a new entry in `LOOKS` (custom hair path allowed). The photos are reference only: never committed, published or uploaded.
+**Likeness (Yash, 10 Dec 2026).** The presenter is a stylised drawing based on Yash's photos (`yash`: tousled hair, moustache joined to a short beard, firmer jaw, rectangular glasses). Monochrome like the rest of the kit; beard in mid-grey so the mouth reads. The photos were viewed as reference only: not downloaded, committed, published or uploaded.
 
-Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look bit] [--reel]` → `out/bit/sheets/*.png`, `out/bit/avatar-reel-<mode>.mp4` (12 s, every pose, talking 2–9 s).
+Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look yash] [--reel]` → `out/bit/sheets/*.png`, `out/bit/avatar-reel-<mode>.mp4` (12 s, every pose, talking 2–9 s).
 
 ## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
 

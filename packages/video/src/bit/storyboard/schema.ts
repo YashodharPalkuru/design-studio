@@ -39,7 +39,7 @@ const PropsRaw = {
   Avatar: z.object({
     pose: Pose.optional(), poses: z.array(z.object({ pose: Pose, at: At })).optional(),
     expression: Expression.optional().describe('default: the pose\'s own face'), expressions: z.array(z.object({ expression: Expression, at: At })).optional(),
-    outfit: z.enum(OUTFITS).optional(), look: z.string().optional().describe('face + hair parts preset id (avatar/rig.ts LOOKS)'),
+    outfit: z.enum(OUTFITS).optional(), look: z.string().optional().describe('face + hair parts preset id (avatar/rig.ts LOOKS); default yash'),
     talk: z.union([z.boolean(), z.literal('voice')]).optional().describe("'voice' = lip flap while this scene's words are spoken"),
     x: z.number().optional(), y: z.number().optional(), height: z.number().optional(), facing: z.enum(['left', 'right']).optional(), src: z.string().optional().describe('image mode: file in public/ or https URL'), badge: z.boolean().optional(), at: At,
   }),

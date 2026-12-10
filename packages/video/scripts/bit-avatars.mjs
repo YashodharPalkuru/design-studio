@@ -1,5 +1,5 @@
 // Avatar review stills (+ optional motion reel), without rendering the whole demo.
-//   node scripts/bit-avatars.mjs [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look bit] [--reel]
+//   node scripts/bit-avatars.mjs [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look yash] [--reel]
 // Output: out/bit/sheets/<sheet>-<mode>.png, out/bit/avatar-reel-<mode>.mp4
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
@@ -12,7 +12,7 @@ const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const sheets = arg('sheets', 'poses,expressions,outfits,looks,hands').split(',');
 const modes = arg('mode', 'light,dark').split(',');
-const look = arg('look', 'bit');
+const look = arg('look', 'yash');
 const browserExecutable = process.env.REMOTION_BROWSER || undefined;
 execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' });
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });

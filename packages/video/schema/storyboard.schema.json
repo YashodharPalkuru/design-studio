@@ -4962,7 +4962,7 @@
      ]
     },
     "look": {
-     "description": "face + hair parts preset id (avatar/rig.ts LOOKS)",
+     "description": "face + hair parts preset id (avatar/rig.ts LOOKS); default yash",
      "type": "string"
     },
     "talk": {
