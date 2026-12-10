@@ -5,10 +5,10 @@
   "scripts": {
     "build": "node build.mjs",
     "new-brand": "node scripts/new-brand.mjs",
-    "check": "node scripts/check-contrast.mjs",
+    "check": "node scripts/check-contrast.mjs && node scripts/check-chart.mjs",
     "artifact": "node scripts/build-artifact.mjs",
     "icons": "node scripts/gen-icons.mjs",
-    "test": "npm run build && npm run check && npm --prefix packages/react test && npm run artifact && playwright test",
+    "test": "npm run build && npm run check && npm --prefix packages/react test && npm --prefix packages/format test && npm run artifact && playwright test",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

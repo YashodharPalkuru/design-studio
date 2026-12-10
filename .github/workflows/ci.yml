@@ -40,10 +40,12 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
-      - name: Contrast check (WCAG pairs)
+      - name: Contrast check (WCAG pairs, chart colours)
         run: npm run check
       - name: Unit tests (server render, icons)
         run: npm --prefix packages/react test
+      - name: Unit tests (India formatting)
+        run: npm --prefix packages/format test
       - name: Build icons and page bundle
         run: |
           npm run icons

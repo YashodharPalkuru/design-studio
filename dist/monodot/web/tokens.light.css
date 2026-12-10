@@ -19,6 +19,34 @@
   --on-inverse: #ffffff;
   --focus: #d71921;
   --scrim: rgba(0, 0, 0, 0.4);
+  --chart-mono-1: #000000; /** Monochrome series 1 (default). Max 3 mono series. */
+  --chart-mono-2: #404040;
+  --chart-mono-3: #8c8c8c;
+  --chart-highlight: #d71921; /** The one signal: a single series or point the reader must see. Never with cat.*. */
+  --chart-cat-1: #337bd0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
+  --chart-cat-2: #c38406; /** Categorical slot 2 (amber). Assign in order, never cycle. */
+  --chart-cat-3: #803385; /** Categorical slot 3 (pink). Assign in order, never cycle. */
+  --chart-cat-4: #026a2e; /** Categorical slot 4 (green). Assign in order, never cycle. */
+  --chart-cat-5: #6040a1; /** Categorical slot 5 (violet). Assign in order, never cycle. */
+  --chart-cat-6: #018d87; /** Categorical slot 6 (teal). Assign in order, never cycle. */
+  --chart-other: #8c8c8c; /** Folded "Other" series, after the last cat slot. */
+  --chart-seq-1: #e8e8e8; /** Sequential (magnitude), 1 = least. Neutral, one hue. */
+  --chart-seq-2: #c4c4c4;
+  --chart-seq-3: #a1a1a1;
+  --chart-seq-4: #808080;
+  --chart-seq-5: #606060;
+  --chart-seq-6: #404040;
+  --chart-seq-7: #1f1f1f;
+  --chart-div-neg-3: #be222a; /** Diverging: most negative / below target (red arm). */
+  --chart-div-neg-2: #d67069;
+  --chart-div-neg-1: #eeb3ad;
+  --chart-div-mid: #e8e8e8; /** Diverging midpoint: zero / on target. */
+  --chart-div-pos-1: #aac7eb;
+  --chart-div-pos-2: #5d94da;
+  --chart-div-pos-3: #0961bb; /** Diverging: most positive / above target (blue arm). */
+  --chart-grid: #dedede; /** Gridlines, hairline. */
+  --chart-axis: #8c8c8c; /** Baseline and axis line. */
+  --chart-label: #555555; /** Axis ticks, legend, data labels. */
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2;
   --shadow-2: 0 8px 32px rgba(0,0,0,0.12);
