@@ -1,6 +1,8 @@
 # Button
 
-Pill-shaped action with an uppercase mono label; red `primary` is the one signal per view.
+Action with an uppercase mono label; red `primary` is the one signal per view.
+
+Shape (decided 2026-12-10, "Mix"): primary at 48px is a **pill**; secondary, inverse, ghost and every `sm` button use **8px** corners (`radius-sm`). Toggles, NavBar and IconButton stay round.
 
 | Variant | Use | Tokens |
 |---|---|---|

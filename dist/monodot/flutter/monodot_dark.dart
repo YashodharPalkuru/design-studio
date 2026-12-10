@@ -58,7 +58,8 @@ class MonodotDark {
     static const componentButtonHeightMd = 48.0;
     static const componentButtonHeightSm = 36.0;
     static const componentButtonPaddingX = 24.0;
-    static const componentButtonRadius = 999.0;
+    static const componentButtonRadius = 8.0; /** Secondary, inverse, ghost and all small buttons. */
+    static const componentButtonRadiusPrimary = 999.0; /** Primary button at default (48px) size only. */
     static const componentCardBg = Color(0xFF111111);
     static const componentCardPadding = 24.0;
     static const componentCardRadius = 28.0;

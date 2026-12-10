@@ -154,11 +154,12 @@ export const tokens = {
     "button": {
       "height-md": 48,
       "height-sm": 36,
-      "radius": 999,
+      "radius": 8,
       "padding-x": 24,
       "bg-primary": "#d71921",
       "fg-primary": "#ffffff",
-      "border-secondary": "#8c8c8c"
+      "border-secondary": "#8c8c8c",
+      "radius-primary": 999
     },
     "input": {
       "height": 48,

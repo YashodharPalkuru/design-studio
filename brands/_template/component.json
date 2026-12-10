@@ -11,7 +11,8 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{radius.pill}"
+        "$value": "{radius.sm}",
+        "$description": "Secondary, inverse, ghost and all small buttons."
       },
       "padding-x": {
         "$type": "dimension",
@@ -28,6 +29,11 @@
       "border-secondary": {
         "$type": "color",
         "$value": "{color.line-strong}"
+      },
+      "radius-primary": {
+        "$type": "dimension",
+        "$value": "{radius.pill}",
+        "$description": "Primary button at default (48px) size only."
       }
     },
     "input": {

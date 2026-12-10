@@ -12,11 +12,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 /* Button */
 .md-btn { font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-pill); border: 1px solid var(--line-strong);
+  height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
   background: none; color: var(--ink); cursor: pointer; white-space: nowrap;
   transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
 .md-btn-sm { height: 36px; padding: 0 var(--space-4); }
 .md-btn:hover { background: var(--surface-2); }
+.md-btn-primary:not(.md-btn-sm) { border-radius: var(--radius-pill); }
 .md-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .md-btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
 .md-btn-inverse { background: var(--inverse); border-color: var(--inverse); color: var(--on-inverse); }

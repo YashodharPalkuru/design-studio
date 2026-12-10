@@ -125,11 +125,12 @@
   --shadow-2: 0 0 0 1px #333333, 0 16px 48px rgba(0,0,0,0.6);
   --component-button-height-md: 48px;
   --component-button-height-sm: 36px;
-  --component-button-radius: 999px;
+  --component-button-radius: 8px; /** Secondary, inverse, ghost and all small buttons. */
   --component-button-padding-x: 24px;
   --component-button-bg-primary: #d71921;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #6b6b6b;
+  --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
   --component-input-height: 48px;
   --component-input-radius: 8px;
   --component-input-padding-x: 16px;

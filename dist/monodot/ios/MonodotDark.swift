@@ -55,7 +55,8 @@ public class MonodotDark {
     public static let componentButtonHeightMd = CGFloat(48)
     public static let componentButtonHeightSm = CGFloat(36)
     public static let componentButtonPaddingX = CGFloat(24)
-    public static let componentButtonRadius = CGFloat(999)
+    public static let componentButtonRadius = CGFloat(8) /** Secondary, inverse, ghost and all small buttons. */
+    public static let componentButtonRadiusPrimary = CGFloat(999) /** Primary button at default (48px) size only. */
     public static let componentCardBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
     public static let componentCardPadding = CGFloat(24)
     public static let componentCardRadius = CGFloat(28)

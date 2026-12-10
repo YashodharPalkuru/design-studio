@@ -163,11 +163,14 @@ export const Shadow1: string;
 export const Shadow2: string;
 export const ComponentButtonHeightMd: string;
 export const ComponentButtonHeightSm: string;
+/** Secondary, inverse, ghost and all small buttons. */
 export const ComponentButtonRadius: string;
 export const ComponentButtonPaddingX: string;
 export const ComponentButtonBgPrimary: string;
 export const ComponentButtonFgPrimary: string;
 export const ComponentButtonBorderSecondary: string;
+/** Primary button at default (48px) size only. */
+export const ComponentButtonRadiusPrimary: string;
 export const ComponentInputHeight: string;
 export const ComponentInputRadius: string;
 export const ComponentInputPaddingX: string;

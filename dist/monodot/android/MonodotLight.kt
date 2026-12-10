@@ -57,7 +57,8 @@ object MonodotLight {
   val componentButtonHeightMd = 48.dp
   val componentButtonHeightSm = 36.dp
   val componentButtonPaddingX = 24.dp
-  val componentButtonRadius = 999.dp
+  val componentButtonRadius = 8.dp
+  val componentButtonRadiusPrimary = 999.dp
   val componentCardBg = Color(0xffffffff)
   val componentCardPadding = 24.dp
   val componentCardRadius = 28.dp
