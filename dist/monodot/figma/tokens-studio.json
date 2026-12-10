@@ -190,19 +190,19 @@
       },
       "red": {
         "50": {
-          "value": "#FDF0EA",
+          "value": "#FDEFEC",
           "type": "color"
         },
         "400": {
-          "value": "#FF6038",
+          "value": "#FF5438",
           "type": "color"
         },
         "500": {
-          "value": "#CC3503",
+          "value": "#D02A06",
           "type": "color"
         },
         "950": {
-          "value": "#2A110A",
+          "value": "#2A0F0B",
           "type": "color"
         }
       }

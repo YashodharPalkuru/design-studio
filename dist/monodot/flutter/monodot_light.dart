@@ -12,9 +12,9 @@ import 'dart:ui';
 class MonodotLight {
     MonodotLight._();
 
-    static const colorAccent = Color(0xFFCC3503);
-    static const colorAccentSoft = Color(0xFFFDF0EA);
-    static const colorAccentText = Color(0xFFCC3503);
+    static const colorAccent = Color(0xFFD02A06);
+    static const colorAccentSoft = Color(0xFFFDEFEC);
+    static const colorAccentText = Color(0xFFD02A06);
     static const colorBg = Color(0xFFF2F2F2);
     static const colorChartAxis = Color(0xFF8C8C8C); /** Baseline and axis line. */
     static const colorChartCat1 = Color(0xFF337BD0); /** Categorical slot 1 (blue). Assign in order, never cycle. */
@@ -33,7 +33,7 @@ class MonodotLight {
     static const colorChartDivPos2 = Color(0xFF5D94DA);
     static const colorChartDivPos3 = Color(0xFF0961BB); /** Diverging: most positive / above target (blue arm). */
     static const colorChartGrid = Color(0xFFDEDEDE); /** Gridlines, hairline. */
-    static const colorChartHighlight = Color(0xFFCC3503); /** The one signal: a single series or point the reader must see. Never with cat.*. */
+    static const colorChartHighlight = Color(0xFFD02A06); /** The one signal: a single series or point the reader must see. Never with cat.*. */
     static const colorChartLabel = Color(0xFF555555); /** Axis ticks, legend, data labels. */
     static const colorChartMono1 = Color(0xFF000000); /** Monochrome series 1 (default). Max 3 mono series. */
     static const colorChartMono2 = Color(0xFF404040);
@@ -46,7 +46,7 @@ class MonodotLight {
     static const colorChartSeq5 = Color(0xFF606060);
     static const colorChartSeq6 = Color(0xFF404040);
     static const colorChartSeq7 = Color(0xFF1F1F1F);
-    static const colorFocus = Color(0xFFCC3503);
+    static const colorFocus = Color(0xFFD02A06);
     static const colorInk = Color(0xFF000000);
     static const colorInk2 = Color(0xFF555555);
     static const colorInk3 = Color(0xFF8A8A8A);
@@ -69,10 +69,10 @@ class MonodotLight {
     static const colorNeutral950 = Color(0xFF111111);
     static const colorOnAccent = Color(0xFFFFFFFF);
     static const colorOnInverse = Color(0xFFFFFFFF);
-    static const colorRed400 = Color(0xFFFF6038);
-    static const colorRed50 = Color(0xFFFDF0EA);
-    static const colorRed500 = Color(0xFFCC3503);
-    static const colorRed950 = Color(0xFF2A110A);
+    static const colorRed400 = Color(0xFFFF5438);
+    static const colorRed50 = Color(0xFFFDEFEC);
+    static const colorRed500 = Color(0xFFD02A06);
+    static const colorRed950 = Color(0xFF2A0F0B);
     static const colorScrim = Color(0x66000000);
     static const colorSurface = Color(0xFFFFFFFF);
     static const colorSurface2 = Color(0xFFE8E8E8);
@@ -82,7 +82,7 @@ class MonodotLight {
     static const componentBadgeBg = Color(0xFFE8E8E8);
     static const componentBadgeHeight = 24.0;
     static const componentBadgeRadius = 999.0;
-    static const componentButtonBgPrimary = Color(0xFFCC3503);
+    static const componentButtonBgPrimary = Color(0xFFD02A06);
     static const componentButtonBorderSecondary = Color(0xFF8C8C8C);
     static const componentButtonFgPrimary = Color(0xFFFFFFFF);
     static const componentButtonHeightMd = 48.0;
@@ -103,7 +103,7 @@ class MonodotLight {
     static const componentDialogMaxWidth = 440.0;
     static const componentDialogRadius = 28.0;
     static const componentDialogScrim = Color(0x66000000);
-    static const componentFocusRingColor = Color(0xFFCC3503);
+    static const componentFocusRingColor = Color(0xFFD02A06);
     static const componentFocusRingOffset = 2.0;
     static const componentFocusRingWidth = 2.0;
     static const componentHitMin = 44.0; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
@@ -112,7 +112,7 @@ class MonodotLight {
     static const componentIconButtonSizeSm = 36.0;
     static const componentInputBg = Color(0xFFFFFFFF);
     static const componentInputBorder = Color(0xFF8C8C8C);
-    static const componentInputBorderError = Color(0xFFCC3503);
+    static const componentInputBorderError = Color(0xFFD02A06);
     static const componentInputHeight = 48.0;
     static const componentInputPaddingX = 16.0;
     static const componentInputRadius = 8.0;

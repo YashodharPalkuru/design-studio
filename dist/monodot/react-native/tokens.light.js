@@ -45,10 +45,10 @@ export const tokens = {
       "1000": "#000000"
     },
     "red": {
-      "50": "#fdf0ea",
-      "400": "#ff6038",
-      "500": "#cc3503",
-      "950": "#2a110a"
+      "50": "#fdefec",
+      "400": "#ff5438",
+      "500": "#d02a06",
+      "950": "#2a0f0b"
     },
     "bg": "#f2f2f2",
     "surface": "#ffffff",
@@ -58,13 +58,13 @@ export const tokens = {
     "ink-3": "#8a8a8a",
     "line": "#dedede",
     "line-strong": "#8c8c8c",
-    "accent": "#cc3503",
+    "accent": "#d02a06",
     "on-accent": "#ffffff",
-    "accent-text": "#cc3503",
-    "accent-soft": "#fdf0ea",
+    "accent-text": "#d02a06",
+    "accent-soft": "#fdefec",
     "inverse": "#000000",
     "on-inverse": "#ffffff",
-    "focus": "#cc3503",
+    "focus": "#d02a06",
     "scrim": "#00000066",
     "chart": {
       "mono": {
@@ -72,7 +72,7 @@ export const tokens = {
         "2": "#404040",
         "3": "#8c8c8c"
       },
-      "highlight": "#cc3503",
+      "highlight": "#d02a06",
       "cat": {
         "1": "#337bd0",
         "2": "#c38406",
@@ -196,7 +196,7 @@ export const tokens = {
       "height-sm": 36,
       "radius": 8,
       "padding-x": 24,
-      "bg-primary": "#cc3503",
+      "bg-primary": "#d02a06",
       "fg-primary": "#ffffff",
       "border-secondary": "#8c8c8c",
       "radius-primary": 999
@@ -207,7 +207,7 @@ export const tokens = {
       "padding-x": 16,
       "bg": "#ffffff",
       "border": "#8c8c8c",
-      "border-error": "#cc3503"
+      "border-error": "#d02a06"
     },
     "card": {
       "radius": 28,
@@ -235,7 +235,7 @@ export const tokens = {
     "focus-ring": {
       "width": 2,
       "offset": 2,
-      "color": "#cc3503"
+      "color": "#d02a06"
     },
     "icon-button": {
       "size": 48,

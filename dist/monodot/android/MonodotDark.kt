@@ -11,9 +11,9 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.text.font.FontWeight
 
 object MonodotDark {
-  val colorAccent = Color(0xffcc3503)
-  val colorAccentSoft = Color(0xff2a110a)
-  val colorAccentText = Color(0xffff6038)
+  val colorAccent = Color(0xffd02a06)
+  val colorAccentSoft = Color(0xff2a0f0b)
+  val colorAccentText = Color(0xffff5438)
   val colorBg = Color(0xff000000)
   val colorChartAxis = Color(0xff6b6b6b)
   val colorChartCat1 = Color(0xff59a0f9)
@@ -32,7 +32,7 @@ object MonodotDark {
   val colorChartDivPos2 = Color(0xff3772bb)
   val colorChartDivPos3 = Color(0xff4c99f8)
   val colorChartGrid = Color(0xff262626)
-  val colorChartHighlight = Color(0xffcc3503)
+  val colorChartHighlight = Color(0xffd02a06)
   val colorChartLabel = Color(0xffa6a6a6)
   val colorChartMono1 = Color(0xffffffff)
   val colorChartMono2 = Color(0xffa6a6a6)
@@ -45,7 +45,7 @@ object MonodotDark {
   val colorChartSeq5 = Color(0xffababab)
   val colorChartSeq6 = Color(0xffd1d1d1)
   val colorChartSeq7 = Color(0xffffffff)
-  val colorFocus = Color(0xffff6038)
+  val colorFocus = Color(0xffff5438)
   val colorInk = Color(0xffffffff)
   val colorInk2 = Color(0xffa6a6a6)
   val colorInk3 = Color(0xff6e6e6e)
@@ -68,10 +68,10 @@ object MonodotDark {
   val colorNeutral950 = Color(0xff111111)
   val colorOnAccent = Color(0xffffffff)
   val colorOnInverse = Color(0xff000000)
-  val colorRed400 = Color(0xffff6038)
-  val colorRed50 = Color(0xfffdf0ea)
-  val colorRed500 = Color(0xffcc3503)
-  val colorRed950 = Color(0xff2a110a)
+  val colorRed400 = Color(0xffff5438)
+  val colorRed50 = Color(0xfffdefec)
+  val colorRed500 = Color(0xffd02a06)
+  val colorRed950 = Color(0xff2a0f0b)
   val colorScrim = Color(0xa3000000)
   val colorSurface = Color(0xff111111)
   val colorSurface2 = Color(0xff1e1e1e)
@@ -81,7 +81,7 @@ object MonodotDark {
   val componentBadgeBg = Color(0xff1e1e1e)
   val componentBadgeHeight = 24.dp
   val componentBadgeRadius = 999.dp
-  val componentButtonBgPrimary = Color(0xffcc3503)
+  val componentButtonBgPrimary = Color(0xffd02a06)
   val componentButtonBorderSecondary = Color(0xff6b6b6b)
   val componentButtonFgPrimary = Color(0xffffffff)
   val componentButtonHeightMd = 48.dp
@@ -102,7 +102,7 @@ object MonodotDark {
   val componentDialogMaxWidth = 440.dp
   val componentDialogRadius = 28.dp
   val componentDialogScrim = Color(0xa3000000)
-  val componentFocusRingColor = Color(0xffff6038)
+  val componentFocusRingColor = Color(0xffff5438)
   val componentFocusRingOffset = 2.dp
   val componentFocusRingWidth = 2.dp
   val componentHitMin = 44.dp
@@ -111,7 +111,7 @@ object MonodotDark {
   val componentIconButtonSizeSm = 36.dp
   val componentInputBg = Color(0xff111111)
   val componentInputBorder = Color(0xff6b6b6b)
-  val componentInputBorderError = Color(0xffff6038)
+  val componentInputBorderError = Color(0xffff5438)
   val componentInputHeight = 48.dp
   val componentInputPaddingX = 16.dp
   val componentInputRadius = 8.dp
