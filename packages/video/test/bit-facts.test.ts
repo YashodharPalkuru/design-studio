@@ -120,3 +120,16 @@ test('CLI: bit:check exits 0 on the demo (draft) and 1 at stage voice', () => {
   assert.match(execFileSync(process.execPath, [cli, 'check', demo], { encoding: 'utf8' }), /0 errors/);
   assert.equal(spawnSync(process.execPath, [cli, 'check', demo, '--stage', 'voice'], { encoding: 'utf8' }).status, 1);
 });
+
+test('research statuses (bit-explorer-research): WRONG/UNVERIFIED block, ESTIMATE needs a hedge, tertiary-only', () => {
+  const s = sheet();
+  s.claims[0].status = 'WRONG'; s.claims[1].status = 'UNVERIFIED'; s.claims[2].status = 'STALE';
+  s.claims[8].status = 'ESTIMATE'; // transistor-switch: scene narration has no hedge word
+  s.claims[4].sources = s.claims[4].sources.map((x) => ({ ...x, type: 'tertiary' as const }));
+  const is = run(story(), s);
+  for (const k of ['STATUS_WRONG', 'STATUS_UNVERIFIED']) assert.ok(codes(is, 'error').includes(k), k);
+  for (const k of ['STATUS_STALE', 'ESTIMATE_UNHEDGED', 'TERTIARY_ONLY']) assert.ok(codes(is, 'warn').includes(k), k);
+  assert.ok(!is.some((i) => i.code === 'ESTIMATE_UNHEDGED' && i.claim === 'moores-law-two-years'), '"about every two years" is hedged');
+  const v = codes(run(story(), s, { stage: 'voice' }), 'error');
+  assert.ok(v.includes('STATUS_STALE') && v.includes('TERTIARY_ONLY'));
+});

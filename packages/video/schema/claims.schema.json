@@ -161,6 +161,26 @@
       "low"
      ]
     },
+    "status": {
+     "description": "bit-explorer-research verdict: ESTIMATE needs a hedge in narration; WEAK hedge or cut; STALE re-check; WRONG/UNVERIFIED never ship",
+     "type": "string",
+     "enum": [
+      "VERIFIED",
+      "ESTIMATE",
+      "WEAK",
+      "STALE",
+      "WRONG",
+      "UNVERIFIED"
+     ]
+    },
+    "ref": {
+     "description": "Row id in the research notes (bit-explorer-research C1, C2…)",
+     "type": "string"
+    },
+    "onScreenCite": {
+     "description": "≤ 6-word source tag for a hero number or chart, e.g. \"Source: Intel\"",
+     "type": "string"
+    },
     "verified": {
      "type": "boolean",
      "description": "true only after a PERSON has opened the sources and confirmed the claim"

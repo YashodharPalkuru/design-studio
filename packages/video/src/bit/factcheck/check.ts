@@ -21,6 +21,8 @@ export const LIMITS = {
 
 /** Banned in narration (bit-explorer-script skill, rule 10) plus calls to action. */
 export const BANNED = ['freaking', 'insane', 'mind-blowing', 'mind blowing', "you won't believe", 'ladies and gentlemen', 'evil', 'like and subscribe', 'smash that'];
+/** Words that mark a spoken estimate. Magnitude words ("billions") already hedge. */
+const HEDGE = /\b(about|roughly|around|nearly|almost|approximately|estimated?|some|up to|more than|over|under|less than|hundreds|thousands|millions|billions|trillions)\b/i;
 const MARKER = /\[VERIFY\]|\bTODO\b|\bTBD\b|\bXXX\b/;
 const SCRIPT: Record<'hi' | 'te', RegExp> = { hi: /[ऀ-ॿ]/, te: /[ఀ-౿]/ };
 
@@ -92,6 +94,13 @@ export function check(story: StoryT, sheet: ClaimsSheetT | null, opts: CheckOpti
     if (age < 0) add({ ...at, level: 'error', code: 'CHECKED_IN_FUTURE', message: `checked date ${c.checked} is after ${today}` });
     else if (age > LIMITS.maxSourceAgeDays) add({ ...at, level: 'warn', code: 'CHECK_STALE', message: `sources last checked ${c.checked} (${Math.round(age)} days ago); re-check before voicing` });
     if (c.confidence === 'low') add({ ...at, level: strict ? 'error' : 'warn', code: 'LOW_CONFIDENCE', message: 'confidence is low: find a better source, soften the wording, or cut it' });
+    if (c.status === 'WRONG' || c.status === 'UNVERIFIED') add({ ...at, level: 'error', code: `STATUS_${c.status}`, message: c.status === 'WRONG' ? 'research found the source contradicts this claim; use the rewrite' : 'no acceptable source found; cut it' });
+    if (c.status === 'STALE') add({ ...at, level: strict ? 'error' : 'warn', code: 'STATUS_STALE', message: 'figure is older than 12 months: re-check, or say "as of <year>"' });
+    if (c.status === 'WEAK') add({ ...at, level: 'warn', code: 'STATUS_WEAK', message: 'weak sourcing: hedge in the same clause and name the source, or cut' });
+    if (c.status === 'ESTIMATE' && !c.scenes.some((id) => HEDGE.test(speakable(story.scenes.find((x) => x.id === id)?.narration.en ?? '')))) add({ ...at, level: 'warn', code: 'ESTIMATE_UNHEDGED', message: 'an estimate is spoken without "about / roughly / around / nearly"' });
+    if (!c.status) add({ ...at, level: 'info', code: 'NO_STATUS', message: 'no research status (VERIFIED, ESTIMATE, WEAK…)' });
+    if (c.sources.length && c.sources.every((s) => s.type === 'tertiary')) add({ ...at, level: strict ? 'error' : 'warn', code: 'TERTIARY_ONLY', message: 'only tertiary sources (Wikipedia etc.); find the primary it cites' });
+    if (c.onScreenCite && wordsOf(c.onScreenCite).length > LIMITS.screenWords) add({ ...at, level: 'warn', code: 'CITE_LONG', message: `on-screen cite is over ${LIMITS.screenWords} words` });
     if (!c.verified) add({ ...at, level: strict ? 'error' : 'warn', code: 'CLAIM_UNVERIFIED', message: 'not verified by a person yet (set verified + verifiedBy after reading the sources)' });
     else if (!c.verifiedBy) add({ ...at, level: 'error', code: 'VERIFIED_WITHOUT_NAME', message: 'verified is true but verifiedBy is empty' });
     if (MARKER.test(c.text)) add({ ...at, level: strict ? 'error' : 'warn', code: 'MARKER_LEFT', message: 'claim text still has a placeholder' });

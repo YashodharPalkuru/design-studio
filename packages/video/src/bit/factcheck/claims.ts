@@ -18,6 +18,9 @@ export const Source = z.object({
 }).meta({ id: 'ClaimSource' });
 
 export const Confidence = z.enum(['high', 'medium', 'low']);
+/** Research verdict, same values as the bit-explorer-research skill. Separate from `verified`, which only a person sets. */
+export const STATUSES = ['VERIFIED', 'ESTIMATE', 'WEAK', 'STALE', 'WRONG', 'UNVERIFIED'] as const;
+export const Status = z.enum(STATUSES);
 
 export const Claim = z.object({
   id: Id,
@@ -29,6 +32,9 @@ export const Claim = z.object({
   sources: z.array(Source).describe('At least one; primary first'),
   checked: Day.describe('Date the sources were last opened and read'),
   confidence: Confidence,
+  status: Status.optional().describe('bit-explorer-research verdict: ESTIMATE needs a hedge in narration; WEAK hedge or cut; STALE re-check; WRONG/UNVERIFIED never ship'),
+  ref: z.string().optional().describe('Row id in the research notes (bit-explorer-research C1, C2…)'),
+  onScreenCite: z.string().optional().describe('≤ 6-word source tag for a hero number or chart, e.g. "Source: Intel"'),
   verified: z.boolean().describe('true only after a PERSON has opened the sources and confirmed the claim'),
   verifiedBy: z.string().optional(),
   notes: z.string().optional(),
