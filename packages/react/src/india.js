@@ -12,11 +12,16 @@ export function formatNumberIN(n, { decimals = 2, fixed = false } = {}) {
   const f = fixed ? frac : trim('0.' + frac).slice(2);
   return (n < 0 && v !== 0 ? '-' : '') + g + (f ? '.' + f : '');
 }
+// U+200A hair space after ₹, for display text drawn with an unpatched Space Grotesk (React Native, native apps, video, a
+// Google Fonts copy) where ₹ touches the next digit. Not needed with Monodot's self-hosted web fonts. Screen readers ignore it
+// and parseINR accepts it.
+const RUPEE_GAP = '\u200A';
 /** formatINR(1234567.5) -> "₹12,34,567.50". fractionDigits: 2 by default; 0 for whole rupees.
- *  paise: true -> input is integer paise (exact; preferred for money). code: true -> "INR 12,34,567.50". */
-export function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code = false } = {}) {
+ *  paise: true -> input is integer paise (exact; preferred for money). code: true -> "INR 12,34,567.50".
+ *  hairSpace: true -> "₹\u200A12,34,567.50" (see RUPEE_GAP above). */
+export function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code = false, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const pre = code ? 'INR ' : symbol ? '₹' : '';
+  const pre = code ? 'INR ' : symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
   let s;
   if (paise) {
     const p = Math.round(n), a = Math.abs(p), r = Math.floor(a / 100), rem = a % 100;
@@ -25,10 +30,10 @@ export function formatINR(n, { fractionDigits = 2, symbol = true, paise = false,
   } else s = formatNumberIN(n, { decimals: fractionDigits, fixed: true });
   return s.startsWith('-') ? '-' + pre + s.slice(1) : pre + s;
 }
-/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. */
-export function formatCompactINR(n, { symbol = true } = {}) {
+/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. hairSpace: as formatINR. */
+export function formatCompactINR(n, { symbol = true, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? '₹' : '';
+  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
   const unit = (v, u) => `${sign}${cur}${trim(fix(v, 2).toFixed(2))} ${u}`;
   if (a >= 1e12) return unit(a / 1e12, 'L Cr');
   if (a >= 1e7) return a >= 1e10 ? `${sign}${cur}${formatNumberIN(a / 1e7, { decimals: 0 })} Cr` : unit(a / 1e7, 'Cr');

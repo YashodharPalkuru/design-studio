@@ -61,11 +61,16 @@ function formatNumberIN(n, { decimals = 2, fixed = false } = {}) {
   const f = fixed ? frac : trim('0.' + frac).slice(2);
   return (n < 0 && v !== 0 ? '-' : '') + g + (f ? '.' + f : '');
 }
+// U+200A hair space after ₹, for display text drawn with an unpatched Space Grotesk (React Native, native apps, video, a
+// Google Fonts copy) where ₹ touches the next digit. Not needed with Monodot's self-hosted web fonts. Screen readers ignore it
+// and parseINR accepts it.
+const RUPEE_GAP = '\u200A';
 /** formatINR(1234567.5) -> "₹12,34,567.50". fractionDigits: 2 by default; 0 for whole rupees.
- *  paise: true -> input is integer paise (exact; preferred for money). code: true -> "INR 12,34,567.50". */
-function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code = false } = {}) {
+ *  paise: true -> input is integer paise (exact; preferred for money). code: true -> "INR 12,34,567.50".
+ *  hairSpace: true -> "₹\u200A12,34,567.50" (see RUPEE_GAP above). */
+function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code = false, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const pre = code ? 'INR ' : symbol ? '₹' : '';
+  const pre = code ? 'INR ' : symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
   let s;
   if (paise) {
     const p = Math.round(n), a = Math.abs(p), r = Math.floor(a / 100), rem = a % 100;
@@ -74,10 +79,10 @@ function formatINR(n, { fractionDigits = 2, symbol = true, paise = false, code =
   } else s = formatNumberIN(n, { decimals: fractionDigits, fixed: true });
   return s.startsWith('-') ? '-' + pre + s.slice(1) : pre + s;
 }
-/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. */
-function formatCompactINR(n, { symbol = true } = {}) {
+/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. hairSpace: as formatINR. */
+function formatCompactINR(n, { symbol = true, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? '₹' : '';
+  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
   const unit = (v, u) => `${sign}${cur}${trim(fix(v, 2).toFixed(2))} ${u}`;
   if (a >= 1e12) return unit(a / 1e12, 'L Cr');
   if (a >= 1e7) return a >= 1e10 ? `${sign}${cur}${formatNumberIN(a / 1e7, { decimals: 0 })} Cr` : unit(a / 1e7, 'Cr');
@@ -554,6 +559,7 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   const add = React.useCallback((kind, msg, opts = {}) => {
     if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
+    if (opts.variant === 'error') opts = { ...opts, variant: 'alert' }; // same word as Alert's variant
     const id = opts.id || uid();
     const base = kind === 'snackbar' ? snackbarDuration : duration;
     // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
@@ -606,8 +612,8 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
   const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
     onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
-    h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
-    h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
     toasts.length > max ? h('p', { className: 'md-toast-more' }, `+${toasts.length - max} more`) : null);
   return h(ToastCtx.Provider, { value: api }, children, mounted && typeof document !== 'undefined' ? createPortal(regionEl, document.body) : null);
 }
@@ -758,7 +764,7 @@ function Popover({ label, icon, trigger, children, align = 'start', className })
 }
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No matches', disabled, className, id: idProp }) {
+function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No results', disabled, className, id: idProp }) {
   const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);
@@ -1377,7 +1383,7 @@ function Calendar({ value, defaultValue, onChange, range = false, min, max, isDa
     return h('div', { key: m, className: 'md-cal-month' },
       h('div', { id: tid, className: 'md-cal-title', 'aria-live': gi === 0 ? 'polite' : undefined }, formatDate(m, { style: 'month', locale })),
       h('table', { role: 'grid', className: 'md-cal-grid', 'aria-labelledby': tid, 'aria-multiselectable': range || undefined },
-        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]))))),
+        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]), h('span', { className: 'md-visually-hidden' }, L.days[d]))))),
         h('tbody', null, monthGrid(m, weekStart).map((w, wi) => h('tr', { key: wi }, w.map(({ date, outside }) => {
           if (outside) return h('td', { key: date, role: 'gridcell', className: 'md-cal-out' });
           const dis = disabled(date); const isSel = range ? inRange(date, lo, hi) || date === anchor : date === sel.start;
@@ -1758,7 +1764,7 @@ function DataTable(props) {
   const span = nCols;
   let body;
   if (loading) body = Array.from({ length: Math.min(pageSize, props.loadingRows || 5) }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, Array.from({ length: span }, (_, j) => h('td', { key: j }, h(Skeleton, { height: 14, width: j === 0 && selectable ? 20 : '70%' })))));
-  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
+  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
   else if (!res.rows.length) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg' },
     h('strong', null, filtering ? noResultsTitle : emptyTitle), !filtering && emptyBody ? h('span', null, emptyBody) : null,
     filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); } }, 'Clear filters') : null)));
@@ -1798,7 +1804,7 @@ function DataTable(props) {
       h('span', { className: 'md-dt-count' }, `${from}–${to} of ${res.total}`),
       pageSizes.length > 1 ? h('label', { className: 'md-dt-size' }, h('span', null, 'Rows per page'), h('span', { className: 'md-select' }, h('select', { className: 'md-input', value: pageSize, onChange: (e) => { setPageSize(Number(e.target.value)); setPage(1); } }, pageSizes.map((n) => h('option', { key: n, value: n }, n))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null,
       res.pageCount > 1 ? h(Pagination, { page: res.page, pageCount: res.pageCount, onChange: setPage, label: `${caption || 'Table'} pages` }) : null) : null,
-    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? 'Loading' : status));
+    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? 'Loading rows' : status));
 }
 
 return { compareValues, processRows, DataTable };

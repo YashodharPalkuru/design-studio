@@ -1467,8 +1467,9 @@
       },
       "slider": {
         "track": {
-          "value": "{color.surface-2}",
-          "type": "color"
+          "value": "{color.line-strong}",
+          "type": "color",
+          "description": "Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range."
         },
         "fill": {
           "value": "{color.ink}",
@@ -1650,8 +1651,9 @@
           "type": "sizing"
         },
         "track": {
-          "value": "{color.surface-2}",
-          "type": "color"
+          "value": "{color.line-strong}",
+          "type": "color",
+          "description": "Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range."
         },
         "fill": {
           "value": "{color.ink}",
@@ -1672,9 +1674,9 @@
           "type": "sizing"
         },
         "header-bg": {
-          "value": "{color.bg}",
+          "value": "{color.surface}",
           "type": "color",
-          "description": "Sticky header background; matches the page."
+          "description": "Sticky header background; matches the table body (surface) so header and rows read as one block."
         },
         "selected-bg": {
           "value": "{color.surface-2}",

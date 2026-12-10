@@ -10,6 +10,7 @@
 | `formatCompactINR(1250000)` | for display values and charts | `₹12.5 L` |
 | `formatCompactINR(12500000)` | | `₹1.25 Cr` |
 | `formatCompactINR(3.5e12)` | | `₹3.5 L Cr` |
+| `formatCompactINR(12500000, { hairSpace: true })` | display text in React Native, native apps or video, where Space Grotesk is not Monodot's patched web file | `₹\u200A1.25 Cr` (hair space; screen readers ignore it, `parseINR` accepts it) |
 | `parseINR('₹ 12,34,567.50')` | user input back to a number | `1234567.5` |
 | `formatDateIST(date)` | IST, no locale needed | `10 Dec 2026` |
 | `formatTimeIST(date, { hour12: true })` | | `1:45 pm` |

@@ -35,7 +35,7 @@ export declare function EmptyState(p: { glyph?: string; title: React.ReactNode; 
 export declare function Dialog(p: { open: boolean; onClose?: () => void; title: React.ReactNode; actions?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function Sheet(p: { open: boolean; onClose?: () => void; title: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function ToastProvider(p: { duration?: number; snackbarDuration?: number; /** Toasts visible at once; the rest queue. Default 3. */ max?: number; label?: string; /** Moves focus to the region. Default 'F8'. */ hotkey?: string; children?: React.ReactNode }): React.ReactElement;
-export type ToastOptions = { id?: string; variant?: 'neutral' | 'alert'; /** @deprecated use variant */ tone?: 'neutral' | 'alert'; action?: { label: string; onClick: () => void }; duration?: number; persist?: boolean; onDismiss?: () => void };
+export type ToastOptions = { id?: string; /** 'error' is the same as 'alert' (matches Alert). */ variant?: 'neutral' | 'alert' | 'error'; /** @deprecated use variant */ tone?: 'neutral' | 'alert'; action?: { label: string; onClick: () => void }; duration?: number; persist?: boolean; onDismiss?: () => void };
 export interface ToastApi {
   (message: React.ReactNode, opts?: ToastOptions): string;
   /** One at a time, bottom; for "Archived · Undo". */

@@ -107,7 +107,7 @@ public class MonodotDark {
     public static let componentCommandListMaxHeight = CGFloat(400)
     public static let componentCommandWidth = CGFloat(640)
     public static let componentDataTableCardGap = CGFloat(12)
-    public static let componentDataTableHeaderBg = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1) /** Sticky header background; matches the page. */
+    public static let componentDataTableHeaderBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1) /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     public static let componentDataTableRowHeight = CGFloat(48)
     public static let componentDataTableSelectedBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let componentDialogBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
@@ -143,7 +143,7 @@ public class MonodotDark {
     public static let componentProgressFill = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentProgressHeight = CGFloat(4)
     public static let componentProgressIndeterminateDuration = TimeInterval(1.4)
-    public static let componentProgressTrack = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
+    public static let componentProgressTrack = UIColor(red: 0.420, green: 0.420, blue: 0.420, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     public static let componentSegmentedBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let componentSegmentedRadius = CGFloat(999)
     public static let componentSegmentedSelectedBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
@@ -155,7 +155,7 @@ public class MonodotDark {
     public static let componentSkeletonDuration = TimeInterval(1.6)
     public static let componentSliderFill = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)
-    public static let componentSliderTrack = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
+    public static let componentSliderTrack = UIColor(red: 0.420, green: 0.420, blue: 0.420, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     public static let componentSnackbarActionMinDuration = TimeInterval(10) /** Messages with an action stay at least this long (Material 3). */
     public static let componentSnackbarDuration = TimeInterval(6)
     public static let componentSpinnerDuration = TimeInterval(0.9)

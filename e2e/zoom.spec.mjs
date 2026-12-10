@@ -18,9 +18,7 @@ const open = (page, c) => openPreview(page, c, { stack: true });
 // Known defects, owned by packages/react. Listed here so CI stays green for everything else and still catches
 // new problems. Each is shown as an annotation in the report. If a known defect is fixed, the test fails until
 // its line is removed, so this list cannot go stale. Log each one in docs/testing/README.md, "Known failures".
-const KNOWN = {
-  'NavBar@320': 'Bottom nav does not shrink below about 328px; at 400% zoom the page scrolls sideways by 8px.',
-};
+const KNOWN = {};
 
 // Elements whose text is cut off: they hide overflow and their content is bigger than their box.
 // Ignores scroll containers (overflow auto/scroll), which the user can scroll, and visually-hidden text.
@@ -80,11 +78,8 @@ test('Text spacing override (1.4.12): no text is cut off', async ({ page }) => {
   expect([...new Set(problems)]).toEqual([]);
 });
 
-// Known gap: type tokens are px (dist/monodot/web/tokens.css), so the browser's default font size setting does not
-// enlarge Monodot text. Page zoom still works (tested above), so WCAG 1.4.4 passes. Marked as an expected failure:
-// when tokens move to rem this test starts passing, Playwright reports it, and the `test.fail` line must be removed.
+// Type tokens are rem on the web (build.mjs size/textRem), so the browser's default font size setting enlarges Monodot text.
 test('Default font size 200%: text grows with the root font size (rem)', async ({ page }) => {
-  test.fail(true, 'Type tokens are px, not rem. See docs/testing/README.md, "Known failures".');
   await page.goto('/harness');
   await page.evaluate(() => {
     const M = window.Monodot, h = React.createElement;
@@ -96,4 +91,21 @@ test('Default font size 200%: text grows with the root font size (rem)', async (
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   const zoomed = await size();
   base.forEach((b, i) => expect(zoomed[i], `element ${i}`).toBeGreaterThanOrEqual(b * 1.9));
+});
+
+// Controls must grow with their text: at a 200% default font size no button, field, chip or badge may be shorter
+// than one line of its own text (fixed heights would make the text spill out of the control).
+test('Default font size 200%: controls grow with their text', async ({ page }) => {
+  await page.setViewportSize({ width: 960, height: 640 });
+  const problems = [];
+  for (const c of previews) {
+    await open(page, c);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const found = await page.evaluate(() => [...document.querySelectorAll('.md-btn, .md-input, .md-chip, .md-badge, .md-menu-item, .md-pager-btn, .md-seg-item, .md-sidebar-item, .md-tab, .md-li')]
+      .filter((e) => e.getClientRects().length && e.textContent.trim() && !e.closest('.md-visually-hidden'))
+      .filter((e) => { const lh = parseFloat(getComputedStyle(e).lineHeight); return Number.isFinite(lh) && e.getBoundingClientRect().height + 0.5 < lh; })
+      .map((e) => `${String(e.className).split(' ')[0]} "${e.textContent.trim().slice(0, 16)}" ${Math.round(e.getBoundingClientRect().height)}px < line ${getComputedStyle(e).lineHeight}`));
+    problems.push(...found.map((f) => `${c}: ${f}`));
+  }
+  expect([...new Set(problems)]).toEqual([]);
 });

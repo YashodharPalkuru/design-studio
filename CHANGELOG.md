@@ -9,6 +9,26 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Field errors, error hint, error Alert, ErrorSummary links and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
 - `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.
 - Video: Bit Explorer channel kit in `packages/video/src/bit/` (tokens.ts, 14 components incl. 5-pose avatar and arrowed timeline, zod storyboard in en/hi/te with JSON Schema, voice-timing adapters, `calculateMetadata` voice sync, local fonts incl. Noto Sans Telugu). See `docs/bit-explorer.md`.
+- `formatINR` / `formatCompactINR` option `hairSpace`: puts U+200A after ₹ for text drawn with an unpatched Space Grotesk (React Native, native apps, video). Not needed on the web with Monodot's fonts.
+- Toast `variant: 'error'`, same as `'alert'` (the word Alert uses).
+- Tests: `e2e/audit.spec.mjs` (₹ spacing in all three browsers), "controls grow with their text" at a 200% default font size, contrast gate for slider/progress tracks (Monodot).
+
+### Changed (Monodot)
+- **Web type tokens are rem** (`--type-*-font-size`, `-line-height`, `-letter-spacing`; 16px = 1rem). A user's browser or OS default font size now scales Monodot text. Spacing, radii and control sizes stay px. Native outputs unchanged (sp/pt already scale).
+- Buttons, inputs, badges, chips, menu/sidebar items, pager and command button use `min-height`, so they grow with larger text instead of letting it spill.
+- Slider and progress track: `surface-2` → `line-strong` (3:1 against the page, WCAG 1.4.11).
+- DataTable sticky header uses `component.data-table.header-bg`, now `color.surface` (was a page-colour token the CSS ignored).
+- Touch screens (`pointer: coarse`): checkbox/radio rows, slider, tree rows and the command button get 44px targets. Tabs and DataTable sort buttons get a 44px hit area everywhere.
+- Toast lists use `aria-live` without `role` (`role="status"`/`"alert"` are not allowed on `<ol>`). Same announcements.
+- Default copy: DataTable error "Could not load the data. Check your connection and try again."; DataTable loading status "Loading rows"; Combobox empty text "No results" (same as CommandPalette).
+- Reduced-motion override applies to Monodot elements only (was every element on the page).
+- Showcase: Cover title, slider value and empty-state glyph use the display weight (600) instead of Doto's 700; DataTable preview stacks dark above light.
+
+### Fixed (Monodot)
+- **₹ touched the next digit** in the display face (Space Grotesk's own ₹ has a thin right side bearing). The self-hosted Space Grotesk Latin Ext file has ₹ 0.07em wider (`tools/fonts/patch-rupee.py`, OFL Modified Version; outline unchanged).
+- NavBar no longer overflows at 320px (items shrink from 56px to the 44px minimum).
+- Calendar weekday headers had no accessible text (only an `abbr`); they now include the full day name.
+- Pressed (`:active`) state was missing on Calendar days, command items and button, combobox options, DataTable sort, range presets, toast action and tree rows.
 
 ## 0.6.0 (2026-12-10)
 
