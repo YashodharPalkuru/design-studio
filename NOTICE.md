@@ -3,6 +3,7 @@
 | Component | Licence | Where |
 |---|---|---|
 | Doto, Inter, Space Mono | SIL Open Font License 1.1 | Self-hosted woff2 subsets from Fontsource 5.3.1 in `packages/react/fonts/`, with `OFL-*.txt`. Ship those licence files with the fonts. Unmodified (subset files as published), so no Reserved Font Name issue. |
+| Fraunces, Figtree, DM Mono (Inkfold brand) | SIL Open Font License 1.1 | Self-hosted woff2 subsets from Fontsource 5.3.1 in `brands/inkfold/fonts/`, with `OFL-*.txt`. Unmodified. |
 | Noto Sans family | SIL Open Font License 1.1 | Fallback only for Indian scripts; not bundled. |
 | Lucide icons 1.89.0 | ISC; Feather-derived icons MIT | Vendored in `vendor/lucide-static-1.89.0/` with LICENSE; 64 built into `packages/react/src/icons.js`. Keep the licence text in source/notices. No UI attribution needed. |
 | Tabler Icons 3.57.0 (brand-linkedin, brand-github, brand-x) | MIT | Vendored in `vendor/tabler-icons-3.57.0/` with LICENSE; built into `packages/react/src/icons.js`. Keep the licence text in notices. |

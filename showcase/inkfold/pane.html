@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- One brand x one mode, rendered with the unchanged @studio/monodot-react components.
+     Usage: pane.html?brand=inkfold&theme=light  (served from the repo root, e.g. node e2e/server.mjs) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand pane</title>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var brand = /^[a-z][a-z0-9-]*$/.test(q.get('brand') || '') ? q.get('brand') : 'monodot';
+    var theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.brand = brand;
+    var fonts = brand === 'monodot' ? '/packages/react/fonts/fonts.css' : '/brands/' + brand + '/fonts/fonts.css';
+    [fonts, '/dist/' + brand + '/web/tokens.css', '/packages/react/src/monodot.css'].forEach(function (href) {
+      document.write('<link rel="stylesheet" href="' + href + '">');
+    });
+  })();
+</script>
+<script src="/packages/react/node_modules/react/umd/react.production.min.js"></script>
+<script src="/packages/react/node_modules/react-dom/umd/react-dom.production.min.js"></script>
+<script src="/dist/artifact/bundle.js"></script>
+<style>
+  body { margin: 0; }
+  .pv { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
+  .pv-sec { display: flex; flex-direction: column; gap: var(--space-3); }
+  .pv-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .pv-sw { display: flex; gap: 2px; height: 28px; }
+  .pv-sw span { flex: 1; border-radius: var(--radius-sm); }
+  .pv-bars { display: flex; align-items: flex-end; gap: var(--space-2); height: 96px; padding-bottom: 1px; border-bottom: 1px solid var(--chart-axis); }
+  .pv-bars span { flex: 1; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+</style>
+</head>
+<body class="md-root">
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  var sec = function (label) { return h('div', { className: 'pv-sec' }, h(M.Text, { variant: 'label', tone: 'secondary' }, label), [].slice.call(arguments, 1)); };
+  var opts = [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }];
+  var cssVar = function (n) { return 'var(--' + n + ')'; };
+  var sw = function (names) { return h('div', { className: 'pv-sw' }, names.map(function (n) { return h('span', { key: n, title: n, style: { background: cssVar(n) } }); })); };
+  function Gallery() {
+    return h('div', { className: 'pv' },
+      h(M.SiteHeader, { brand: 'Ledger', links: [{ label: 'Work', href: '#', current: true }, { label: 'Notes', href: '#' }], actions: h(M.Button, { size: 'sm' }, 'Contact') }),
+      sec('Type',
+        h(M.Text, { variant: 'headline-m' }, 'Books that balance themselves'),
+        h(M.Text, { variant: 'display-l' }, '₹4.2 L'),
+        h(M.Text, { variant: 'title' }, 'Quarterly review'),
+        h(M.Text, { variant: 'body' }, 'Spending is 12% under plan. Three invoices are waiting for approval.'),
+        h(M.Text, { variant: 'caption', tone: 'secondary' }, 'Updated 10 Dec, 10:15 IST')),
+      sec('Buttons',
+        h('div', { className: 'md-row' },
+          h(M.Button, { variant: 'primary' }, 'Approve'), h(M.Button, null, 'Review'),
+          h(M.Button, { variant: 'inverse' }, 'Export'), h(M.Button, { variant: 'ghost' }, 'Skip')),
+        h('div', { className: 'md-row' },
+          h(M.Button, { size: 'sm', icon: 'plus' }, 'Add'), h(M.Button, { disabled: true }, 'Disabled'),
+          h(M.IconButton, { icon: 'search', label: 'Search' }), h(M.IconButton, { icon: 'plus', label: 'Add', variant: 'primary' }))),
+      sec('Inputs',
+        h('div', { className: 'pv-2' },
+          h(M.Input, { label: 'Name', placeholder: 'Asha Rao' }),
+          h(M.Input, { label: 'PAN', defaultValue: 'ABCDE1234', error: 'Must be 10 characters' })),
+        h(M.Select, { label: 'Period', options: opts, defaultValue: 'week' }),
+        h(M.SegmentedControl, { label: 'Range', options: opts, defaultValue: 'week' }),
+        h('div', { className: 'pv-2' },
+          h('div', { className: 'pv-sec' },
+            h(M.Checkbox, { label: 'Email receipts', defaultChecked: true }),
+            h(M.Toggle, { label: 'Auto-approve', defaultChecked: true }),
+            h(M.Toggle, { label: 'Weekly digest' })),
+          h(M.RadioGroup, { label: 'Plan', name: 'plan', options: [{ value: 'a', label: 'Monthly' }, { value: 'b', label: 'Yearly' }], defaultValue: 'b' })),
+        h(M.Slider, { label: 'Budget', defaultValue: 60 })),
+      sec('Chips and badges',
+        h('div', { className: 'md-row' },
+          h(M.Chip, { label: 'All', selected: true }), h(M.Chip, { label: 'Unpaid' }), h(M.Chip, { label: 'Hyderabad', onRemove: function () {} }),
+          h(M.Badge, null, 'Draft'), h(M.Badge, { variant: 'accent', dot: true }, 'Live'), h(M.Badge, { variant: 'outline' }, 'v2'),
+          h(M.Avatar, { name: 'Asha Rao' }))),
+      sec('Cards',
+        h('div', { className: 'pv-2' },
+          h(M.Card, { label: 'Revenue', value: '₹18.4 Cr' }, h('p', { className: 'md-card-body' }, 'Up 8% on last quarter')),
+          h(M.Card, { label: 'Open orders', value: '214', live: true, raised: true }, h('p', { className: 'md-card-body' }, 'Live')))),
+      sec('Tabs',
+        h(M.Tabs, { label: 'Sections', tabs: [{ id: 'a', label: 'Overview', content: h(M.Text, { variant: 'body-s', tone: 'secondary' }, 'Overview content') }, { id: 'b', label: 'Activity', content: 'b' }, { id: 'c', label: 'Files', content: 'c' }] })),
+      sec('List',
+        h(M.List, { label: 'Settings' },
+          h(M.ListItem, { icon: 'bell', title: 'Notifications', subtitle: 'Email and push', trailing: h(M.Icon, { name: 'chevron-right' }), onClick: function () {} }),
+          h(M.ListItem, { icon: 'lock', title: 'Security', meta: '2FA on' }))),
+      sec('Table',
+        h(M.Table, { caption: 'Invoices', columns: [{ key: 'id', label: 'Invoice' }, { key: 'who', label: 'Client' }, { key: 'amt', label: 'Amount', numeric: true }],
+          rows: [{ id: 'INV-204', who: 'Kaveri Foods', amt: '₹1,20,000' }, { id: 'INV-205', who: 'Nila Textiles', amt: '₹48,500' }], rowKey: 'id' })),
+      sec('Feedback',
+        h(M.Alert, { title: 'Payment received' }, '₹48,500 from Nila Textiles.'),
+        h(M.Alert, { variant: 'error', title: 'Sync failed' }, 'Retry in a few minutes.'),
+        h(M.Progress, { label: 'Upload', value: 64 }),
+        h(M.Progress, { label: 'Step', value: 3, max: 5, variant: 'dots' })),
+      sec('Navigation',
+        h(M.Breadcrumb, { items: [{ label: 'Home', href: '#' }, { label: 'Invoices', href: '#' }, { label: 'INV-204' }] }),
+        h(M.Pagination, { pageCount: 8, defaultPage: 3 }),
+        h(M.NavBar, { label: 'Main', defaultValue: 'home', items: [{ id: 'home', icon: 'house', label: 'Home' }, { id: 'search', icon: 'search', label: 'Search' }, { id: 'me', icon: 'user', label: 'Me', badge: '2' }] })),
+      sec('Timeline',
+        h(M.Timeline, { items: [{ title: 'Invoice sent', meta: '8 Dec' }, { title: 'Payment received', meta: '10 Dec', current: true }] })),
+      sec('Charts (charts entry)',
+        h(M.BarChart, { title: 'Revenue by quarter', data: [{ q: 'Q1', v: 12 }, { q: 'Q2', v: 15 }, { q: 'Q3', v: 11 }, { q: 'Q4', v: 18 }], x: 'q', series: [{ key: 'v', label: 'Revenue (₹ Cr)' }], highlight: 'Q4', height: 200 }),
+        h(M.LineChart, { title: 'Orders by city', data: [{ m: 'Jul', a: 30, b: 22, c: 15, d: 9 }, { m: 'Aug', a: 34, b: 25, c: 18, d: 12 }, { m: 'Sep', a: 31, b: 29, c: 21, d: 14 }, { m: 'Oct', a: 38, b: 27, c: 25, d: 19 }], x: 'm',
+          series: [{ key: 'a', label: 'Hyderabad' }, { key: 'b', label: 'Pune' }, { key: 'c', label: 'Chennai' }, { key: 'd', label: 'Kochi' }], height: 200 }),
+        h(M.DonutChart, { title: 'Spend mix', data: [{ label: 'Rent', value: 40 }, { label: 'Payroll', value: 35 }, { label: 'Tools', value: 15 }, { label: 'Travel', value: 10 }], highlight: 'Payroll', size: 160 })),
+      sec('Empty state',
+        h(M.EmptyState, { glyph: '0', title: 'No invoices yet', body: 'Create one to get started.', action: h(M.Button, { size: 'sm' }, 'New invoice') })),
+      sec('Chart colours: mono + highlight, categorical, sequential, diverging',
+        h('div', { className: 'pv-bars' }, ['chart-mono-1', 'chart-mono-2', 'chart-mono-3', 'chart-highlight', 'chart-mono-1', 'chart-mono-2'].map(function (n, i) {
+          return h('span', { key: i, style: { background: cssVar(n), height: [60, 45, 70, 92, 50, 38][i] + '%' } }); })),
+        sw(['chart-cat-1', 'chart-cat-2', 'chart-cat-3', 'chart-cat-4', 'chart-cat-5', 'chart-cat-6', 'chart-other']),
+        sw(['chart-seq-1', 'chart-seq-2', 'chart-seq-3', 'chart-seq-4', 'chart-seq-5', 'chart-seq-6', 'chart-seq-7']),
+        sw(['chart-div-neg-3', 'chart-div-neg-2', 'chart-div-neg-1', 'chart-div-mid', 'chart-div-pos-1', 'chart-div-pos-2', 'chart-div-pos-3']))
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Gallery));
+</script>
+</body>
+</html>

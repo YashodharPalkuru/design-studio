@@ -1,0 +1,97 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="dark"] {
+  --paper: #f4eee4; /** Warm off-white used as ink on dark. */
+  --moss-50: #e4efe6;
+  --moss-300: #8fd0a8;
+  --moss-400: #5fae7f;
+  --moss-500: #2f6a4a;
+  --moss-900: #122419;
+  --moss-950: #1d2e23;
+  --bg: #17140f;
+  --surface: #201c17;
+  --surface-2: #2a251f;
+  --ink: #f4eee4;
+  --ink-2: #bcb0a1;
+  --ink-3: #8a7e70;
+  --line: #38312a;
+  --line-strong: #8a7e70;
+  --accent: #5fae7f;
+  --on-accent: #122419;
+  --accent-text: #8fd0a8;
+  --accent-soft: #1d2e23;
+  --inverse: #f4eee4;
+  --on-inverse: #1e1a16;
+  --focus: #8fd0a8;
+  --scrim: rgba(0, 0, 0, 0.64);
+  --chart-mono-1: #f4eee4; /** Monochrome series 1 (default). Max 3 mono series. */
+  --chart-mono-2: #c4bbae;
+  --chart-mono-3: #7e7266;
+  --chart-highlight: #5fae7f; /** The one signal: moss green. Never with cat.*. */
+  --chart-cat-1: #6a8fe0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
+  --chart-cat-2: #d9734b; /** Categorical slot 2 (clay). Assign in order, never cycle. */
+  --chart-cat-3: #b25ca1; /** Categorical slot 3 (plum). Assign in order, never cycle. */
+  --chart-cat-4: #d39337; /** Categorical slot 4 (ochre). Assign in order, never cycle. */
+  --chart-cat-5: #8a78d0; /** Categorical slot 5 (violet). Assign in order, never cycle. */
+  --chart-cat-6: #da6a8e; /** Categorical slot 6 (rose). Assign in order, never cycle. */
+  --chart-other: #8a7e70;
+  --chart-seq-1: #24312a;
+  --chart-seq-2: #2f4a3a;
+  --chart-seq-3: #3e6750;
+  --chart-seq-4: #528669;
+  --chart-seq-5: #6ca684;
+  --chart-seq-6: #8fc6a3;
+  --chart-seq-7: #bce3c9;
+  --chart-div-neg-3: #e07a52;
+  --chart-div-neg-2: #9a5136;
+  --chart-div-neg-1: #6a3e2c;
+  --chart-div-mid: #3a3632;
+  --chart-div-neg: #e07a52;
+  --chart-div-pos: #6fa0dd;
+  --chart-div-pos-1: #30496a;
+  --chart-div-pos-2: #41689b;
+  --chart-div-pos-3: #6fa0dd;
+  --chart-grid: #38312a;
+  --chart-axis: #8a7e70;
+  --chart-label: #bcb0a1;
+  --shadow-0: none;
+  --shadow-1: 0 0 0 1px #38312A;
+  --shadow-2: 0 0 0 1px #38312A, 0 16px 44px rgba(0,0,0,0.55);
+  --component-button-bg-primary: #5fae7f;
+  --component-button-fg-primary: #122419;
+  --component-button-border-secondary: #8a7e70;
+  --component-input-bg: #201c17;
+  --component-input-border: #8a7e70;
+  --component-input-border-error: #8fd0a8;
+  --component-card-bg: #201c17;
+  --component-list-divider: #38312a;
+  --component-toggle-track-on: #5fae7f;
+  --component-toggle-track-off: #2a251f;
+  --component-toggle-thumb-on: #122419;
+  --component-toggle-thumb-off: #bcb0a1;
+  --component-nav-indicator: #8fd0a8;
+  --component-focus-ring-color: #8fd0a8;
+  --component-checkbox-bg-checked: #5fae7f;
+  --component-checkbox-mark: #122419;
+  --component-checkbox-border: #8a7e70;
+  --component-slider-track: #2a251f;
+  --component-slider-fill: #5fae7f;
+  --component-segmented-bg: #2a251f;
+  --component-segmented-selected-bg: #201c17;
+  --component-tabs-indicator: #5fae7f;
+  --component-badge-bg: #1d2e23;
+  --component-table-header: #bcb0a1;
+  --component-table-divider: #38312a;
+  --component-dialog-bg: #201c17;
+  --component-dialog-scrim: rgba(0, 0, 0, 0.64);
+  --component-sheet-handle: #8a7e70;
+  --component-toast-bg: #f4eee4;
+  --component-toast-fg: #1e1a16;
+  --component-tooltip-bg: #f4eee4;
+  --component-tooltip-fg: #1e1a16;
+  --component-sidebar-active-icon: #8fd0a8;
+  --component-progress-track: #2a251f;
+  --component-progress-fill: #5fae7f;
+}

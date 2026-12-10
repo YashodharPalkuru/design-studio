@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Monodot vs Inkfold: the same unchanged components, re-skinned only by tokens.
+     Run `npm run build && npm run artifact`, then `node e2e/server.mjs` and open http://localhost:4173/showcase/inkfold/compare.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monodot vs Inkfold</title>
+<style>
+  body { margin: 0; font: 14px/20px system-ui, sans-serif; background: #ddd; color: #111; }
+  header { display: flex; gap: 16px; align-items: center; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ccc; position: sticky; top: 0; z-index: 1; }
+  header h1 { font-size: 16px; margin: 0; flex: 1; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .col h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 0; padding: 8px 16px; background: #f4f4f4; }
+  iframe { display: block; width: 100%; border: 0; height: 2400px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Same components, two brands (tokens only)</h1>
+  <label><input type="radio" name="t" value="light" checked> Light</label>
+  <label><input type="radio" name="t" value="dark"> Dark</label>
+</header>
+<div class="cols">
+  <div class="col"><h2>Monodot</h2><iframe id="a" title="Monodot"></iframe></div>
+  <div class="col"><h2>Inkfold</h2><iframe id="b" title="Inkfold"></iframe></div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search), theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+  function load(t) {
+    document.querySelector('input[value="' + t + '"]').checked = true;
+    document.getElementById('a').src = 'pane.html?brand=monodot&theme=' + t;
+    document.getElementById('b').src = 'pane.html?brand=inkfold&theme=' + t;
+  }
+  document.querySelectorAll('input[name="t"]').forEach(function (r) { r.onchange = function () { load(r.value); }; });
+  document.querySelectorAll('iframe').forEach(function (f) { f.onload = function () { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} }; });
+  load(theme);
+</script>
+</body>
+</html>
