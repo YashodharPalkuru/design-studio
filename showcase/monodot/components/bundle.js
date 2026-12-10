@@ -595,7 +595,9 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
   }, [add, dismiss]);
   const restore = () => { const el = back.current; back.current = null; if (el && el.focus && document.contains(el)) el.focus(); };
   const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) restore(); };
+  // Hover handlers sit on each toast: the region itself has pointer-events: none (clicks pass through to the page).
   const item = (t) => h('li', { key: t.id, className: cx(t.kind === 'snackbar' ? 'md-toast md-snackbar' : 'md-toast', t.variant === 'alert' && 'is-alert'), tabIndex: -1, 'aria-atomic': true,
+    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
     onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(t); } } },
     t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null,
     h('span', { className: 'md-toast-msg' }, t.msg),
@@ -603,7 +605,6 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
     h('button', { type: 'button', className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
   const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
-    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
     onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
     h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
     h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),
@@ -1788,7 +1789,8 @@ function DataTable(props) {
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
     selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r, i) => selSet.has(keyOf(r, i)))) : null,
       h(Button, { size: 'sm', variant: 'ghost', onClick: () => setSelected([]) }, 'Clear selection')) : null,
-    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? undefined : 0, role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
+    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
+       role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
       h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
         className: 'md-table md-dt-table', onKeyDown: onGridKey }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null, head, h('tbody', null, body))),
     !loading && !error && res.total > 0 ? h('div', { className: 'md-dt-foot' },

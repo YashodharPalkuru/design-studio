@@ -131,7 +131,8 @@ export function DataTable(props) {
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
     selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r, i) => selSet.has(keyOf(r, i)))) : null,
       h(Button, { size: 'sm', variant: 'ghost', onClick: () => setSelected([]) }, 'Clear selection')) : null,
-    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? undefined : 0, role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
+    cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
+       role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
       h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
         className: 'md-table md-dt-table', onKeyDown: onGridKey }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null, head, h('tbody', null, body))),
     !loading && !error && res.total > 0 ? h('div', { className: 'md-dt-foot' },

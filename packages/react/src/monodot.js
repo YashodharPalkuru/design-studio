@@ -289,7 +289,9 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
   }, [add, dismiss]);
   const restore = () => { const el = back.current; back.current = null; if (el && el.focus && document.contains(el)) el.focus(); };
   const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) restore(); };
+  // Hover handlers sit on each toast: the region itself has pointer-events: none (clicks pass through to the page).
   const item = (t) => h('li', { key: t.id, className: cx(t.kind === 'snackbar' ? 'md-toast md-snackbar' : 'md-toast', t.variant === 'alert' && 'is-alert'), tabIndex: -1, 'aria-atomic': true,
+    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
     onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(t); } } },
     t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null,
     h('span', { className: 'md-toast-msg' }, t.msg),
@@ -297,7 +299,6 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
     h('button', { type: 'button', className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
   const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
-    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
     onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
     h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
     h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),

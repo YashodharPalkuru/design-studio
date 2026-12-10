@@ -218,7 +218,7 @@ test('Toasts queue (3 visible), pause on hover, F8 and Escape', async ({ page })
   await expect(page.getByText('+1 more')).toBeVisible();
   await page.evaluate(() => window.__t.clear());
   await page.getByRole('button', { name: 'Toast' }).click();
-  await page.locator('.md-toasts').hover();
+  await page.locator('.md-toast').first().hover();
   await page.waitForTimeout(2000);
   await expect(page.getByText('Saved')).toBeVisible(); // paused while hovered
   await page.mouse.move(0, 0);
