@@ -1,9 +1,10 @@
 import type * as React from 'react';
-export type IconName = 'home' | 'search' | 'bell' | 'sliders' | 'user' | 'wifi' | 'moon' | 'battery' | 'plus' | 'minus' | 'check' | 'x' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'menu' | 'more' | 'calendar' | 'info' | 'alert' | 'trash' | 'edit' | 'logout';
+export type IconName = 'house' | 'search' | 'bell' | 'sliders-horizontal' | 'user' | 'users' | 'wifi' | 'moon' | 'sun' | 'battery-medium' | 'plus' | 'minus' | 'check' | 'x' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'chevron-up' | 'arrow-left' | 'arrow-right' | 'menu' | 'ellipsis' | 'ellipsis-vertical' | 'calendar' | 'clock' | 'info' | 'triangle-alert' | 'circle-check' | 'trash-2' | 'pencil' | 'copy' | 'share-2' | 'download' | 'upload' | 'external-link' | 'link' | 'log-out' | 'log-in' | 'settings' | 'lock' | 'eye' | 'eye-off' | 'mail' | 'phone' | 'map-pin' | 'heart' | 'star' | 'bookmark' | 'camera' | 'image' | 'mic' | 'play' | 'pause' | 'message-circle' | 'send' | 'filter' | 'refresh-cw' | 'house-plus' | 'file' | 'folder' | 'credit-card' | 'indian-rupee' | 'globe' | 'zap' | 'home' | 'sliders' | 'battery' | 'more' | 'alert' | 'trash' | 'edit' | 'logout';
 export declare const iconNames: IconName[];
 type Opt = { value: string; label: string; disabled?: boolean; description?: string };
 type FieldProps = { label?: string; hint?: string; error?: string };
-export declare function Icon(p: { name: IconName; size?: 'md' | 'sm'; label?: string; className?: string }): React.ReactElement;
+/** Built-in Lucide icon by `name`, or any lucide-react component via `icon` (drawn at 1.5 stroke). */
+export declare function Icon(p: { name?: IconName; icon?: React.ComponentType<any>; size?: 'md' | 'sm'; label?: string; className?: string }): React.ReactElement;
 export declare function Button(p: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: IconName; loading?: boolean }): React.ReactElement;
 export declare function IconButton(p: React.ButtonHTMLAttributes<HTMLButtonElement> & { icon: IconName; label: string; variant?: 'ghost' | 'primary'; size?: 'md' | 'sm' }): React.ReactElement;
 export declare function Input(p: React.InputHTMLAttributes<HTMLInputElement> & FieldProps): React.ReactElement;

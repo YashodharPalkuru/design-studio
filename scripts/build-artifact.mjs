@@ -6,6 +6,7 @@ const comps = names.filter((n) => /^[A-Z]/.test(n) && !['Container', 'Col', 'Sta
 let body = src
   .replace(/^import \* as React from 'react';$/m, 'var React = window.React;')
   .replace(/^import \{ createPortal \} from 'react-dom';$/m, 'var createPortal = window.ReactDOM.createPortal;')
+  .replace(/^import \{ ICONS, ALIASES \} from '\.\/icons\.js';$/m, readFileSync('packages/react/src/icons.js', 'utf8').replace(/^\/\/.*$/m, ''))
   .replace(/^export (function|const) /gm, '$1 ');
 if (/<\/script|<!--/i.test(body)) throw new Error('bundle contains a forbidden sequence');
 const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: comps.map((name) => ({ name })) })} */`;

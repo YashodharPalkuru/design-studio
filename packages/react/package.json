@@ -5,8 +5,22 @@
   "type": "module",
   "main": "src/monodot.js",
   "types": "src/monodot.d.ts",
-  "exports": { ".": { "types": "./src/monodot.d.ts", "default": "./src/monodot.js" }, "./monodot.css": "./src/monodot.css" },
-  "peerDependencies": { "react": "^18.2.0", "react-dom": "^18.2.0" },
-  "devDependencies": { "react": "18.3.1", "react-dom": "18.3.1" },
-  "scripts": { "test": "node test/render.test.mjs" }
+  "exports": {
+    ".": {
+      "types": "./src/monodot.d.ts",
+      "default": "./src/monodot.js"
+    },
+    "./monodot.css": "./src/monodot.css"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "scripts": {
+    "test": "node test/render.test.mjs && node test/icon.test.mjs"
+  }
 }

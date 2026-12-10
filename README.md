@@ -8,6 +8,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
 | `packages/react/` | `@studio/monodot-react`: 29 accessible React components + responsive layout (AppShell, Grid, Stack) |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts |
+| `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 
 Design systems: **Monodot** (minimal monochrome, one red signal, dot-matrix display).

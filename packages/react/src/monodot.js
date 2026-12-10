@@ -2,42 +2,22 @@
 // Peer: react@18 / react-dom@18. Styles: ./monodot.css + tokens.css from @studio/tokens.
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { ICONS, ALIASES } from './icons.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
 const omit = (o, keys) => { const r = {}; for (const k in o) if (!keys.includes(k)) r[k] = o[k]; return r; };
 
-/* ---------- Icon: 24px grid, 1.5 stroke, round caps (Phosphor Light-compatible look) ---------- */
-const P = {
-  home: [['path', { d: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z' }]],
-  search: [['circle', { cx: 11, cy: 11, r: 6 }], ['path', { d: 'm20 20-4.5-4.5' }]],
-  bell: [['path', { d: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z' }], ['path', { d: 'M10 20.5a2 2 0 0 0 4 0' }]],
-  sliders: [['path', { d: 'M4 7h10M18 7h2M4 17h4M12 17h8' }], ['circle', { cx: 16, cy: 7, r: 2 }], ['circle', { cx: 10, cy: 17, r: 2 }]],
-  user: [['circle', { cx: 12, cy: 8, r: 4 }], ['path', { d: 'M4 20a8 8 0 0 1 16 0' }]],
-  wifi: [['path', { d: 'M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0' }], ['circle', { cx: 12, cy: 19, r: 0.6 }]],
-  moon: [['path', { d: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z' }]],
-  battery: [['rect', { x: 3, y: 7, width: 16, height: 10, rx: 2 }], ['path', { d: 'M21 10.5v3' }]],
-  plus: [['path', { d: 'M12 5v14M5 12h14' }]],
-  minus: [['path', { d: 'M5 12h14' }]],
-  check: [['path', { d: 'm5 12.5 4.5 4.5L19 7.5' }]],
-  x: [['path', { d: 'M6 6l12 12M18 6 6 18' }]],
-  'chevron-right': [['path', { d: 'm9 6 6 6-6 6' }]],
-  'chevron-left': [['path', { d: 'm15 6-6 6 6 6' }]],
-  'chevron-down': [['path', { d: 'm6 9 6 6 6-6' }]],
-  menu: [['path', { d: 'M4 7h16M4 12h16M4 17h16' }]],
-  more: [['circle', { cx: 6, cy: 12, r: 0.8 }], ['circle', { cx: 12, cy: 12, r: 0.8 }], ['circle', { cx: 18, cy: 12, r: 0.8 }]],
-  calendar: [['rect', { x: 4, y: 5, width: 16, height: 15, rx: 2 }], ['path', { d: 'M4 10h16M8 3v4M16 3v4' }]],
-  info: [['circle', { cx: 12, cy: 12, r: 8.5 }], ['path', { d: 'M12 11v5' }], ['circle', { cx: 12, cy: 8, r: 0.6 }]],
-  alert: [['path', { d: 'M12 4 21 19H3z' }], ['path', { d: 'M12 10v4' }], ['circle', { cx: 12, cy: 16.5, r: 0.6 }]],
-  trash: [['path', { d: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13' }]],
-  edit: [['path', { d: 'M5 19h4L19 9l-4-4L5 15z' }]],
-  logout: [['path', { d: 'M10 5H5v14h5M14 8l4 4-4 4M18 12H9' }]],
-};
-export const iconNames = Object.keys(P);
-export function Icon({ name, size, label, className }) {
-  return h('svg', { className: cx('md-icon', size === 'sm' && 'md-icon-sm', className), viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-    strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': label ? undefined : true, 'aria-label': label, role: label ? 'img' : undefined },
-  (P[name] || []).map((x, i) => h(x[0], { key: i, ...x[1] })));
+/* ---------- Icon: Lucide (pinned, vendored) at 1.5 stroke ---------- */
+export const iconNames = Object.keys(ICONS);
+// name: a built-in icon (see icons.js) or an alias. icon: any Lucide React component (lucide-react), drawn at Monodot's stroke.
+export function Icon({ name, icon, size, label, className }) {
+  const cls = cx('md-icon', size === 'sm' && 'md-icon-sm', className);
+  const a11y = { 'aria-hidden': label ? undefined : true, 'aria-label': label, role: label ? 'img' : undefined };
+  if (icon) return h(icon, { className: cls, strokeWidth: 1.5, absoluteStrokeWidth: false, ...a11y });
+  const nodes = ICONS[ALIASES[name] || name] || [];
+  return h('svg', { className: cls, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', ...a11y },
+    nodes.map(([tag, attrs], i) => h(tag, { key: i, ...attrs })));
 }
 
 /* ---------- Actions ---------- */

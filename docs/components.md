@@ -34,7 +34,7 @@ Web components live in `packages/react`. Native teams build from this table plus
 | Toast | Brief result, optional undo | neutral, alert | `component.toast.*` | custom / burnt | SnackBar | custom overlay | Snackbar |
 | Tooltip | Name of an icon control | hidden, shown | `component.tooltip.*` | — (use labels) | Tooltip | .help() (macOS) | PlainTooltip |
 | Menu | Overflow actions | open, item focus, danger | `component.menu.*` | ActionSheet / context menu | PopupMenuButton | Menu | DropdownMenu |
-| Icon | 24px, 1.5 stroke, round caps | sm 20, md 24 | `size.icon*` | react-native-svg / phosphor-react-native | phosphor_flutter | SF Symbols (light) or Phosphor | phosphor-icons Compose |
+| Icon | Lucide, 24px, 1.5 stroke, round caps | sm 20, md 24 | `size.icon*` | lucide-react-native@1.89.0 (`strokeWidth={1.5}`) | vendored SVGs via flutter_svg | vendored SVGs (asset catalog) | vendored SVGs → Vector Drawables |
 
 ## Writing rules
 - Labels: verb first, sentence case in code; CSS uppercases mono labels (Latin only).
