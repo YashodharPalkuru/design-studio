@@ -133,3 +133,22 @@ test('research statuses (bit-explorer-research): WRONG/UNVERIFIED block, ESTIMAT
   const v = codes(run(story(), s, { stage: 'voice' }), 'error');
   assert.ok(v.includes('STATUS_STALE') && v.includes('TERTIARY_ONLY'));
 });
+
+test('number + map pieces: Counter, BigReveal, UnitConvert (value + rate), ScaleLadder, Map values/markers need claims', () => {
+  const raw = structuredClone(demoRaw);
+  const L = (s: string) => ({ en: s, hi: 'हिंदी ' + s, te: 'తెలుగు ' + s });
+  const scene = (id: string, component: string, props: object) => ({ id, component, narration: L('A short line.'), props });
+  raw.scenes.push(
+    scene('n-counter', 'Counter', { value: 4200000000, currency: 'USD' }),
+    scene('n-reveal', 'BigReveal', { value: 31557600 }),
+    scene('n-convert', 'UnitConvert', { value: 1000, from: 'USD', to: 'INR', rate: { value: 92.74, asOf: '10 Dec 2026', source: 'Wise' } }),
+    scene('n-ladder', 'ScaleLadder', { steps: [{ label: L('Grain'), value: 0.06 }, { label: L('Field'), value: 7140 }] }),
+    scene('n-map', 'Map', { map: 'india', values: { TG: 35 }, markers: [{ lon: 78.47, lat: 17.38, value: 10 }] }),
+  );
+  const st = Story.parse(raw);
+  const s = sheet();
+  s.claims.push({ id: 'covered', text: 'Covered values.', kind: 'number', values: [4200000000, 1000, 7140, 35], scenes: ['n-counter', 'n-convert', 'n-ladder', 'n-map'], sources: s.claims[3].sources, checked: TODAY, confidence: 'high', verified: false });
+  const miss = run(st, s).filter((i) => i.code === 'DATA_UNSOURCED').map((i) => `${i.scene} ${i.where}`).sort();
+  assert.deepEqual(miss, ['n-convert props.rate.value', 'n-ladder props.steps[0].value', 'n-map props.markers[0].value', 'n-reveal props.value']);
+  assert.ok(!run(st, s).some((i) => i.code === 'NUMBER_UNSOURCED' && i.scene === 'n-convert'), 'rate asOf date and source are metadata, not claims');
+});
