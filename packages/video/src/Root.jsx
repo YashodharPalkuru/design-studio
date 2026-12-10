@@ -4,6 +4,8 @@ import { videoTokens } from './generated/video-tokens.js';
 import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
 import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
 import demo from './bit/stories/demo.json';
+import { MotionReel, REEL_FRAMES } from './bit/motion/Reel.tsx';
+import { CaptionPreview, calculateCaptionPreview } from './bit/captions/Preview.tsx';
 import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
 import { ThumbnailStill as BitThumbnail } from './bit/thumbs/Thumbnail.tsx';
@@ -37,6 +39,10 @@ export function Root() {
       {/* Thumbnails: a short composition so entry springs settle; render the last frame at scale 2 (3840 x 2160). */}
       <Composition id="BitThumb" component={BitThumbnail} width={1920} height={1080} fps={30} durationInFrames={60} defaultProps={{ thumb: thumbs.thumbs[0], lang: 'en', variant: 'A', guides: false }} />
       <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
+      {/* Bit Explorer motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
+      <Composition id="BitMotionReel" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
+      <Composition id="BitCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
+      <Composition id="BitCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />
     </>
   );
 }

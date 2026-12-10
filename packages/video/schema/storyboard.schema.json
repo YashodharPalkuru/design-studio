@@ -673,6 +673,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -683,8 +696,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -1318,6 +1343,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -1328,8 +1366,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -1963,6 +2013,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -1973,8 +2036,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -2608,6 +2683,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -2618,8 +2706,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -3253,6 +3353,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -3263,8 +3376,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -3898,6 +4023,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -3908,8 +4046,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -4543,6 +4693,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -4553,8 +4716,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -5188,6 +5363,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -5198,8 +5386,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -5833,6 +6033,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -5843,8 +6056,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -6478,6 +6703,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -6488,8 +6726,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -7123,6 +7373,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -7133,8 +7396,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -7768,6 +8043,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -7778,8 +8066,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -8413,6 +8713,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -8423,8 +8736,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -9058,6 +9383,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -9068,8 +9406,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -9703,6 +10053,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -9713,8 +10076,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -10348,6 +10723,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -10358,8 +10746,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -10993,6 +11393,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -11003,8 +11416,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -11638,6 +12063,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -11648,8 +12086,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -12283,6 +12733,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -12293,8 +12756,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -12928,6 +13403,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -12938,8 +13426,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -13573,6 +14073,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -13583,8 +14096,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -14218,6 +14743,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -14228,8 +14766,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -14863,6 +15413,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -14873,8 +15436,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -15508,6 +16083,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -15518,8 +16106,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -16153,6 +16753,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -16163,8 +16776,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -16798,6 +17423,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -16808,8 +17446,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -17443,6 +18093,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -17453,8 +18116,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -18088,6 +18763,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -18098,8 +18786,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -18733,6 +19433,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -18743,8 +19456,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -19378,6 +20103,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -19388,8 +20126,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -20023,6 +20773,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -20033,8 +20796,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -20668,6 +21443,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -20678,8 +21466,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -21313,6 +22113,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -21323,8 +22136,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -21958,6 +22783,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -21968,8 +22806,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
@@ -22603,6 +23453,19 @@
            "push",
            "static"
           ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough"
+          ]
          }
         }
        },
@@ -22613,8 +23476,20 @@
        },
        "captions": {
         "default": false,
-        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
-        "type": "boolean"
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
        },
        "component": {
         "type": "string",
