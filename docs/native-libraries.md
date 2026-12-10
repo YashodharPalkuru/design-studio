@@ -18,7 +18,7 @@ Every `MonodotDark.x` or `MonodotLight.x` used in Swift, Kotlin and Dart exists 
 | Red budget | Red only for primary action, error, live, focus. Toggle-on is ink. |
 | Buttons | Primary is a pill, others 8px radius. |
 | Hit area | 44 minimum. |
-| Fonts | Doto, Inter, Space Mono (OFL). Bundle them yourself, then map them. |
+| Fonts | Space Grotesk, Inter, Space Mono (OFL). Bundle them yourself, then map them. |
 | Indian scripts | `indic` switch: no uppercase, no tracking, taller lines. |
 | Motion | Respect the platform's reduce-motion setting. |
 

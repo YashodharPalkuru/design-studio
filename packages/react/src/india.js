@@ -25,7 +25,7 @@ export function formatINR(n, { fractionDigits = 2, symbol = true, paise = false,
   } else s = formatNumberIN(n, { decimals: fractionDigits, fixed: true });
   return s.startsWith('-') ? '-' + pre + s.slice(1) : pre + s;
 }
-/** Compact for dot-matrix values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. */
+/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. */
 export function formatCompactINR(n, { symbol = true } = {}) {
   if (!Number.isFinite(n)) return '–';
   const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? '₹' : '';

@@ -20,8 +20,17 @@ Advanced components, built by reference (WAI-ARIA APG patterns; behaviour from R
 - Docs: `docs/advanced-components.md` (references, keyboard, limits), `docs/motion.md`, `docs/content-writing.md` (English and Hindi). Showcase previews for the new components.
 
 ### Changed
+- Display face: Doto → **Space Grotesk**, because Doto read too close to Nothing's dot-matrix look (OFL, Fontsource 5.3.1 variable, Latin + Latin Ext, 41 KB). `display-xl/l/m` weight 700 → 600, tracking +0.02em → −0.03 / −0.025 / −0.02em, with `letter-spacing-compact` tokens for phone sizes.
+- Card value: tracking −0.02em and tabular figures (tokens `component.card.value-tracking`, `value-tabular`).
+- Native: Swift/Compose/Flutter tokens regenerated; Flutter `pubspec.yaml` expects `SpaceGrotesk-SemiBold.ttf` / `-Bold.ttf`; React Native default display font `SpaceGrotesk-SemiBold`; Expo template uses `@expo-google-fonts/space-grotesk`.
 - Toast region is a labelled `section` ("Notifications (F8)") with polite and assertive lists; the snackbar sits below toasts.
 - Under reduced motion, dialogs, sheets, toasts, popovers and skeletons no longer move at all (were 1ms).
+
+### Deprecated
+- Token `font.dot` (`--font-dot`, `fontDot`): now an alias of the new `font.display`. Component CSS reads `var(--font-display, var(--font-dot))`, so brands that only define `font.dot` (Inkfold) are unchanged. React Native `fonts.dot` still works and sets `fonts.display`.
+
+### Removed
+- Doto woff2 files and `OFL-Doto.txt` from `packages/react/fonts/`.
 
 ### Fixed
 - `test/icon.test.mjs` exited before its regression check ran.

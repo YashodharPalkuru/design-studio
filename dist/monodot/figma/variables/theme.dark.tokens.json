@@ -885,12 +885,22 @@
           "value": 20,
           "unit": "px"
         },
-        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling).",
+        "$description": "Smallest display value size when a card is narrow (container-query scaling).",
         "$extensions": {
           "com.figma.scopes": [
             "WIDTH_HEIGHT"
           ]
         }
+      },
+      "value-tracking": {
+        "$type": "number",
+        "$value": -0.02,
+        "$description": "Letter-spacing of the card value, in em (multiply by the font size)."
+      },
+      "value-tabular": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump."
       }
     },
     "list": {

@@ -15,9 +15,9 @@ Figma native import cannot create text styles. Create these by hand and bind eac
 
 | Style | Family | Weight | Size / line | Tracking | Compact size / line |
 |---|---|---|---|---|---|
-| display-xl | Doto | 700 (Bold) | 72px / 72px | 1.44px | 48px / 52px |
-| display-l | Doto | 700 (Bold) | 48px / 52px | 0.96px | 36px / 40px |
-| display-m | Doto | 700 (Bold) | 32px / 36px | 0.64px | — |
+| display-xl | Space Grotesk | 600 (SemiBold) | 72px / 72px | -2.16px | 48px / 52px |
+| display-l | Space Grotesk | 600 (SemiBold) | 48px / 52px | -1.2px | 36px / 40px |
+| display-m | Space Grotesk | 600 (SemiBold) | 32px / 36px | -0.64px | — |
 | headline-l | Inter | 500 (Medium) | 56px / 60px | -1.68px | 36px / 40px |
 | headline-m | Inter | 500 (Medium) | 40px / 44px | -1px | 30px / 36px |
 | title | Inter | 400 (Regular) | 28px / 34px | -0.56px | 24px / 30px |
@@ -112,6 +112,8 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/card/padding | space/5 | 24px | 24px |
 | component/card/bg | color/surface | #111111 | #FFFFFF |
 | component/card/value-min-size | — | 20px | 20px |
+| component/card/value-tracking | — | -0.02 | -0.02 |
+| component/card/value-tabular | — | 1 | 1 |
 | component/list/row-min-height | — | 56px | 56px |
 | component/list/radius | radius/md | 16px | 16px |
 | component/list/divider | color/line | #262626 | #DEDEDE |

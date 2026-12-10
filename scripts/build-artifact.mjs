@@ -25,7 +25,7 @@ if (/<\/script|<!--/i.test(body)) throw new Error('bundle contains a forbidden s
 const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: comps.map((name) => ({ name })) })} */`;
 mkdirSync('dist/artifact', { recursive: true });
 writeFileSync('dist/artifact/bundle.js', `${header}\n(function () {\n${body}\nwindow.Monodot = Object.assign(window.Monodot || {}, __m.monodot, __m.charts, ${NEW.map((m) => `__m['${m}']`).join(', ')}, { india: __m.india });\n})();\n`);
-const fonts = "@import url('https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap');\n";
+const fonts = "@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap');\n";
 const helpers = `body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .md-modes { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }
 .md-pane { background: var(--bg); color: var(--ink); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }

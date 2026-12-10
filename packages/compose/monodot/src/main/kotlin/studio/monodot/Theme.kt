@@ -88,7 +88,7 @@ fun MonodotTheme(mode: MonodotMode = if (isSystemInDarkTheme()) MonodotMode.Dark
     )
 }
 
-/** Font families are the token names; bundle Doto, Inter and Space Mono in res/font and map them here. */
+/** Font families are the token names; bundle Space Grotesk, Inter and Space Mono in res/font and map them here. */
 object MonodotFonts {
     var display: FontFamily = FontFamily.Default
     var text: FontFamily = FontFamily.Default

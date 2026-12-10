@@ -59,6 +59,7 @@ export default { darkMode: ['selector', '[data-theme="dark"]'], theme: {
     "pressed": "var(--opacity-pressed)"
   },
   "fontFamily": {
+    "display": "var(--font-display)",
     "dot": "var(--font-dot)",
     "sans": "var(--font-sans)",
     "mono": "var(--font-mono)"

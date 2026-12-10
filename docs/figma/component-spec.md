@@ -6,7 +6,7 @@ Build each component as a Figma component set with auto layout, bound to variabl
 
 | Rule | Figma build |
 |---|---|
-| Text styles | `label` and `caption` = Space Mono, Text case **Upper**. `body`, `body-s`, `heading`, `title` = Inter. Dot-matrix numbers = Doto (`display-*`) |
+| Text styles | `label` and `caption` = Space Mono, Text case **Upper**. `body`, `body-s`, `heading`, `title` = Inter. Display numbers = Space Grotesk SemiBold 600 (`display-*`), tracking −3 / −2.5 / −2 % |
 | Focus | Outside stroke `component/focus-ring/width` (2), colour `component/focus-ring/color`, 2px gap (`component/focus-ring/offset`). Rows and menu items: inside stroke instead |
 | Hover | Fill `color/surface-2` (secondary/ghost/rows). Primary: same fill, +8% brightness. Inverse: 88% opacity. Desktop only |
 | Pressed | Extra top layer filled with the current text colour at `opacity/pressed` (12%) |
@@ -38,7 +38,7 @@ Build each component as a Figma component set with auto layout, bound to variabl
 | Checkbox | Horizontal, gap `space/3`, box top-aligned (+2) | Box `component/checkbox/size` (20) | off: `color/surface` / 1.5px `component/checkbox/border`. on: `component/checkbox/bg-checked`, check mark 2px `component/checkbox/mark` | `component/checkbox/radius` (6) | body + body-s description `color/ink-2` | checked | off, on, pressed (stroke `color/ink`), focus, disabled |
 | Radio | As Checkbox | 20 | as Checkbox; on: 8px dot `color/on-inverse` | pill | as Checkbox | checked | as Checkbox |
 | Toggle | Absolute thumb | `component/toggle/width` × `component/toggle/height` (48×28); thumb 16, inset 5, travels 20 | off: `component/toggle/track-off` / 1px `color/line-strong`, thumb `component/toggle/thumb-off`. on: `component/toggle/track-on`, thumb `component/toggle/thumb-on` | pill | — | on/off | off, on, pressed (90% brightness), focus, disabled |
-| Slider | Track 4px + thumb; value readout Doto 20/24 above | Thumb `component/slider/thumb` (20) with 4px `color/bg` ring | Track `component/slider/track`, fill `component/slider/fill`, thumb `color/ink` | pill | Doto value | — | default, focus, disabled |
+| Slider | Track 4px + thumb; value readout Space Grotesk Bold 20/24 above | Thumb `component/slider/thumb` (20) with 4px `color/bg` ring | Track `component/slider/track`, fill `component/slider/fill`, thumb `color/ink` | pill | Doto value | — | default, focus, disabled |
 | SegmentedControl | Horizontal, pad + gap `space/1` | Item pad 10 × `space/4` | `component/segmented/bg`; selected item `component/segmented/selected-bg` + `shadow/1`, text `color/ink`; others `color/ink-2` | `component/segmented/radius` (pill) | label | items 2–4 | selected, pressed, focus |
 | FileUpload | Horizontal, gap `space/3`, pad `space/5` | Fill width | `color/surface` / 1px **dashed** `color/line-strong`; drag-over: `color/surface-2`, stroke `color/ink` | `radius/md` | body-s | file row: min H 44, `radius/sm` | idle, drag-over, with files, error |
 
@@ -57,7 +57,7 @@ Build each component as a Figma component set with auto layout, bound to variabl
 
 | Component | Auto layout | Size | Fill / stroke | Radius | Text | Variants | States |
 |---|---|---|---|---|---|---|---|
-| Card | Vertical, gap `space/3`, pad `component/card/padding` (24; 16 on phones) | Fill | `component/card/bg`; raised: + `shadow/1` | `component/card/radius` (28) | label (head, `color/ink-2`), Doto display-l value (min `component/card/value-min-size`), body-s body | raised; live dot (8px `color/accent`) | — |
+| Card | Vertical, gap `space/3`, pad `component/card/padding` (24; 16 on phones) | Fill | `component/card/bg`; raised: + `shadow/1` | `component/card/radius` (28) | label (head, `color/ink-2`), Space Grotesk display-l value, tracking −2 %, tabular figures (min `component/card/value-min-size`), body-s body | raised; live dot (8px `color/accent`) | — |
 | List / ListItem | Rows: horizontal, gap `space/4`, pad `space/3` × `space/4` | Min H `component/list/row-min-height` (56) | List `color/surface`; divider 1px `component/list/divider` from x=56 | `component/list/radius` (16) | body title, body-s sub, label meta | leading icon/avatar; trailing meta/chevron/toggle | clickable: hover, pressed, focus (inside) |
 | Accordion | As List; header row + panel pad 0 × `space/4` × `space/4` | Header min H 56 | `color/surface`; dividers `color/line`; chevron `color/ink-2` rotates 180° open | `radius/md` | body header, body-s panel `color/ink-2` | expanded | hover, pressed, focus |
 | Table | Cells pad `space/3` × `component/table/cell-padding-x` | Fill | Wrapper `color/surface`; rows 1px `component/table/divider`; header text `component/table/header` | `radius/md` | caption (header), body-s (cells); numbers right-aligned, tabular | — | row hover `color/surface-2` |
@@ -65,7 +65,7 @@ Build each component as a Figma component set with auto layout, bound to variabl
 | Avatar | Centre | `component/avatar/sm|md|lg` (32/40/64) | `color/surface-2`, initials `color/ink`; photo greyscale | pill | caption / label / heading by size | size; image/initials | — |
 | Text | — | — | `color/ink`; secondary `color/ink-2` | — | one of the 9 styles | style ×9 | — |
 | Divider | 1px `color/line`; labelled: line–caption–line, gap `space/3` | Fill | — | — | caption `color/ink-2` | horizontal, vertical, labelled | — |
-| EmptyState | Vertical centre, gap `space/3`, pad `space/8` × `space/5` | Fill | Glyph Doto display-xl `color/ink-3` | — | heading title, body-s body (max ~36ch) + 1 Button | — | — |
+| EmptyState | Vertical centre, gap `space/3`, pad `space/8` × `space/5` | Fill | Glyph Space Grotesk display-xl `color/ink-3` | — | heading title, body-s body (max ~36ch) + 1 Button | — | — |
 | Icon | — | 24 / 20 | current colour | — | — | 64 Lucide icons | — |
 
 ## Feedback and overlays
