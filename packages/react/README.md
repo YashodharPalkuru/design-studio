@@ -1,6 +1,6 @@
 # @studio/monodot-react
 
-Monodot design system for React 18 and 19: 43 accessible components, responsive layout, theme helper, Indian formatting and chart colour helpers. Plain ES modules, no build step, no runtime dependencies.
+Monodot design system for React 18 and 19: 45 accessible components, 5 charts, responsive layout, site header, theme helper, Indian formatting. Plain ES modules, no build step, no runtime dependencies.
 
 Internal package: not published to npm. Install from a packed tarball (see Install).
 
@@ -47,7 +47,9 @@ import { monoStyle, highlight } from '@studio/monodot-react/chart';
 | `/monodot.css` | Component styles (`md-` prefix) | |
 | `/fonts/fonts.css` | Self-hosted fonts | |
 | `/india` | ₹, lakh/crore, IST, phone | `docs/india-formatting.md` |
+| `/charts` | `LineChart`, `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` (SVG, table view, no dependencies) | `docs/charts.md` |
 | `/chart` | Chart colours for any chart library | `docs/charts.md` |
+| `/theme` | Theme functions without React (`createThemeScript`, `setTheme`) for build configs and SSR | below |
 
 ## Theme
 
@@ -61,6 +63,17 @@ setTheme('light');  // saved in localStorage ('monodot-theme'); 'system' follows
 ```
 
 To avoid a dark-to-light flash on load, inline `themeScript` in `<head>` (copy its string, or render it server-side with `dangerouslySetInnerHTML`).
+
+Follow the OS when nothing is saved: `useTheme({ fallback: 'system' })` plus `createThemeScript({ fallback: 'system' })`. Import from `@studio/monodot-react/theme` in a Vite or Node config (no React):
+
+```js
+import { createThemeScript } from '@studio/monodot-react/theme';
+// vite.config: transformIndexHtml: (html) => html.replace('</head>', `<script>${createThemeScript()}</script></head>`)
+```
+
+## Installing from a local folder
+
+Prefer the packed `.tgz`. A `file:../packages/react` directory link resolves React from the library's own `node_modules` too, so two copies of React load (invalid hook call). If you must link the folder, add `resolve: { dedupe: ['react', 'react-dom'] }` in Vite. Re-packing with the same version can be served from npm's cache: reinstall after removing the package from `package-lock.json`.
 
 ## Requirements
 

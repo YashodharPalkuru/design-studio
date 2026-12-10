@@ -63,5 +63,30 @@ ok('Icon draws SVG children from the Lucide subset at 1.5 stroke; labelled icons
   const s = one(render(h(M.Icon, { name: 'home', label: 'Home' })), (x) => x.viewBox === '0 0 24 24'); assert.equal(s.props.strokeWidth, 1.5); assert.equal(s.props.accessibilityLabel, 'Home');
   assert.ok(s.findAll((n) => n.type === 'Path').length > 0);
 });
+ok('0.5.0: link buttons, headline, brand icons, Timeline', () => {
+  assert.equal(one(render(h(M.Button, { href: 'https://github.com/' }, 'GitHub')), (x) => x.accessibilityRole === 'link').props.accessibilityRole, 'link');
+  const ib = one(render(h(M.IconButton, { icon: 'brand-linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' })), (x) => x.accessibilityRole === 'link'); assert.equal(typeof ib.props.onPress, 'function');
+  const hl = one(render(h(M.Text, { variant: 'headline-l' }, 'Hi')), (x) => x.accessibilityRole === 'header'); const st = flat(hl.props.style);
+  assert.equal(st.fontSize, 36); assert.equal(st.fontFamily, 'Inter-Medium');
+  for (const n of ['brand-linkedin', 'brand-github', 'brand-x']) assert.ok(one(render(h(M.Icon, { name: n })), (x) => x.viewBox === '0 0 24 24').findAll((k) => k.type === 'Path').length > 0, n);
+  const tl = render(h(M.Timeline, { label: 'Work', items: [{ title: 'Lead', meta: '2024', current: true }, { title: 'Engineer' }] }));
+  assert.equal(one(tl, (x) => x.accessibilityRole === 'list').props.accessibilityLabel, 'Work');
+});
+const rows = [{ m: 'Jul', a: 185000, b: 120500 }, { m: 'Aug', a: 185000, b: 98000 }, { m: 'Sep', a: 190000, b: 143000 }];
+ok('0.5.0 charts: one accessible image each, chart tokens, highlight', () => {
+  const S = [{ key: 'a', label: 'Income' }, { key: 'b', label: 'Spend' }];
+  for (const mode of ['dark', 'light']) {
+    const ln = render(h(M.LineChart, { title: 'Cash', data: rows, x: 'm', series: S, highlight: 'b' }), mode);
+    const img = one(ln, (x) => x.accessibilityRole === 'image'); assert.match(img.props.accessibilityLabel, /^Cash\. Line chart\. Income: 185000 to 190000, high 190000 in Sep\./);
+    const strokes = ln.root.findAll((n) => n.type === 'Path' && n.props.fill === 'none').map((n) => n.props.stroke);
+    assert.ok(strokes.includes(mode === 'dark' ? '#d02a06' : M.tokenSets.light.color.chart.highlight));
+    render(h(M.AreaChart, { title: 'A', data: rows, x: 'm', series: [S[0]] }), mode);
+    const bar = render(h(M.BarChart, { title: 'B', data: rows, x: 'm', series: [S[1]], highlight: 'Sep' }), mode);
+    assert.equal(bar.root.findAll((n) => n.type === 'Rect' && n.props.fill === M.tokenSets[mode].color.chart.highlight).length, 1);
+    const d = render(h(M.DonutChart, { title: 'Assets', data: [{ label: 'MF', value: 3 }, { label: 'EPF', value: 1 }] }), mode);
+    assert.match(one(d, (x) => x.accessibilityRole === 'image').props.accessibilityLabel, /Total 4\. MF 75%, EPF 25%\./);
+    assert.match(one(render(h(M.Sparkline, { data: [1, 3, 2], label: 'Trend' }), mode), (x) => x.accessibilityRole === 'image').props.accessibilityLabel, /^Trend: 1 to 2, low 1, high 3$/);
+  }
+});
 ok('Provider required', () => assert.throws(() => TestRenderer.create(h(M.Text, null, 'x')), /MonodotProvider/));
 console.log(`${n} groups passed (stubbed react-native: structure and props only)`);

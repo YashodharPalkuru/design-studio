@@ -12,13 +12,16 @@ const HIT = 44; // minimum pointer/touch target (dp)
 const slop = (size) => { const p = Math.max(0, Math.ceil((HIT - size) / 2)); return { top: p, bottom: p, left: p, right: p }; };
 
 /* ---------- Text ---------- */
-const TAGS = { 'display-xl': 'display-xl', 'display-l': 'display-l', 'display-m': 'display-m', title: 'title', heading: 'heading', body: 'body', 'body-s': 'body-s', label: 'label', caption: 'caption' };
+const TAGS = { 'display-xl': 'display-xl', 'display-l': 'display-l', 'display-m': 'display-m', 'headline-l': 'headline-l', 'headline-m': 'headline-m', title: 'title', heading: 'heading', body: 'body', 'body-s': 'body-s', label: 'label', caption: 'caption' };
 export function Text({ variant = 'body', tone, style, children, ...rest }) {
   const { t, c, fonts, indic } = useMonodot(); const ty = t.type[TAGS[variant]];
   const dot = variant.startsWith('display'), mono = variant === 'label' || variant === 'caption';
-  const family = dot ? fonts.dot : mono ? (indic ? fonts.sans : fonts.mono) : variant === 'heading' ? fonts.sansMedium : fonts.sans;
-  const heading = variant === 'title' || variant === 'heading';
-  return h(RNText, { accessibilityRole: heading ? 'header' : undefined, ...rest, style: [{ fontFamily: family, fontSize: ty['font-size'], lineHeight: indic ? ty['font-size'] * 1.6 : ty['line-height'], letterSpacing: indic ? 0 : ty['letter-spacing'], color: tone === 'secondary' ? c['ink-2'] : c.ink, textTransform: mono && !indic ? 'uppercase' : 'none' }, style] }, children);
+  const headline = variant.startsWith('headline');
+  const family = dot ? fonts.dot : mono ? (indic ? fonts.sans : fonts.mono) : variant === 'heading' || headline ? fonts.sansMedium : fonts.sans;
+  const heading = variant === 'title' || variant === 'heading' || headline;
+  // Headlines use the phone (compact) size: this library targets phones.
+  const size = headline ? ty['font-size-compact'] : ty['font-size']; const lh = headline ? ty['line-height-compact'] : ty['line-height'];
+  return h(RNText, { accessibilityRole: heading ? 'header' : undefined, ...rest, style: [{ fontFamily: family, fontSize: size, lineHeight: indic ? size * 1.6 : lh, letterSpacing: indic ? 0 : ty['letter-spacing'], color: tone === 'secondary' ? c['ink-2'] : c.ink, textTransform: mono && !indic ? 'uppercase' : 'none' }, style] }, children);
 }
 
 /* ---------- Icon (Lucide subset, 1.5 stroke) ---------- */
@@ -35,19 +38,20 @@ function Press({ style, overlay, disabled, children, small, ...rest }) {
 }
 
 /* ---------- Button, IconButton ---------- */
-export function Button({ variant = 'secondary', size = 'md', icon, loading, disabled, onPress, children, accessibilityLabel }) {
+// href: opens the URL (Linking) and is announced as a link.
+export function Button({ variant = 'secondary', size = 'md', icon, loading, disabled, onPress, href, children, accessibilityLabel }) {
   const { t, c } = useMonodot(); const b = t.component.button; const sm = size === 'sm';
   const fill = variant === 'primary' ? b['bg-primary'] : variant === 'inverse' ? c.inverse : 'transparent';
   const fg = variant === 'primary' ? b['fg-primary'] : variant === 'inverse' ? c['on-inverse'] : c.ink;
   const border = variant === 'secondary' ? b['border-secondary'] : fill;
   const radius = variant === 'primary' && !sm ? b['radius-primary'] : b.radius;
-  return h(Press, { accessibilityRole: 'button', accessibilityLabel, accessibilityState: { disabled: !!(disabled || loading), busy: !!loading }, disabled: disabled || loading, onPress, small: sm, overlay: fg,
+  return h(Press, { accessibilityRole: href ? 'link' : 'button', accessibilityLabel, accessibilityState: { disabled: !!(disabled || loading), busy: !!loading }, disabled: disabled || loading, onPress: onPress || (href ? () => Linking.openURL(href) : undefined), small: sm, overlay: fg,
     style: { height: sm ? b['height-sm'] : b['height-md'], paddingHorizontal: variant === 'ghost' ? t.space[3] : sm ? t.space[4] : b['padding-x'], borderRadius: radius, borderWidth: 1, borderColor: variant === 'ghost' ? 'transparent' : border, backgroundColor: fill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: t.space[2] } },
   icon && !loading ? h(Icon, { name: icon, size: 20, color: fg }) : null, loading ? h(Text, { variant: 'label', style: { color: fg } }, '···') : null, h(Text, { variant: 'label', style: { color: fg } }, children));
 }
-export function IconButton({ icon, label, variant = 'secondary', size = 'md', disabled, onPress }) {
+export function IconButton({ icon, label, variant = 'secondary', size = 'md', disabled, onPress, href }) {
   const { t, c } = useMonodot(); const b = t.component['icon-button']; const dim = size === 'sm' ? b['size-sm'] : b.size; const primary = variant === 'primary';
-  return h(Press, { accessibilityRole: 'button', accessibilityLabel: label, accessibilityState: { disabled: !!disabled }, disabled, onPress, small: size === 'sm', overlay: primary ? c['on-accent'] : c.ink,
+  return h(Press, { accessibilityRole: href ? 'link' : 'button', accessibilityLabel: label, accessibilityState: { disabled: !!disabled }, disabled, onPress: onPress || (href ? () => Linking.openURL(href) : undefined), small: size === 'sm', overlay: primary ? c['on-accent'] : c.ink,
     style: { width: dim, height: dim, borderRadius: b.radius, borderWidth: 1, borderColor: variant === 'ghost' ? 'transparent' : primary ? c.accent : c['line-strong'], backgroundColor: primary ? c.accent : 'transparent', alignItems: 'center', justifyContent: 'center' } },
   h(Icon, { name: icon, color: primary ? c['on-accent'] : c.ink }));
 }
@@ -166,4 +170,18 @@ export function Tabs({ tabs, value, defaultValue, onChange, label }) {
 export function Link({ href, onPress, children }) {
   const { c } = useMonodot();
   return h(Pressable, { accessibilityRole: 'link', hitSlop: slop(24), onPress: onPress || (() => Linking.openURL(href)) }, h(Text, { style: { textDecorationLine: 'underline', color: c.ink } }, children));
+}
+
+/* ---------- Timeline ---------- */
+export function Timeline({ items, label }) {
+  const { t, c } = useMonodot();
+  return h(View, { accessibilityRole: 'list', accessibilityLabel: label }, items.map((it, i) => h(View, { key: it.id ?? i, style: { flexDirection: 'row', gap: t.space[4], paddingBottom: i === items.length - 1 ? 0 : t.space[5] } },
+    h(View, { style: { width: 8, alignItems: 'center' } },
+      h(View, { style: { width: 8, height: 8, marginTop: 6, borderRadius: 4, borderWidth: 1, borderColor: it.current ? c.ink : c['ink-2'], backgroundColor: it.current ? c.ink : c.bg } }),
+      i === items.length - 1 ? null : h(View, { style: { flex: 1, width: 1, marginTop: 4, borderLeftWidth: 1, borderStyle: 'dotted', borderColor: c['line-strong'] } })),
+    h(View, { style: { flex: 1, gap: t.space[1] } },
+      it.meta ? h(Text, { variant: 'caption', tone: 'secondary' }, it.meta) : null,
+      h(Text, { variant: 'heading' }, it.title),
+      it.subtitle ? h(Text, { variant: 'body-s', tone: 'secondary' }, it.subtitle) : null,
+      it.content ?? null))));
 }
