@@ -37,13 +37,18 @@ jobs:
         run: |
           npm ci
           npm ci --prefix packages/react
+          npm install --prefix packages/react-native --no-audit --no-fund
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
       - name: Contrast check (WCAG pairs)
         run: npm run check
-      - name: Unit tests (server render, icons)
+      - name: Sync native packages
+        run: npm run sync:native
+      - name: Unit tests (server render, icons, formatting)
         run: npm --prefix packages/react test
+      - name: Unit tests (React Native, stubbed)
+        run: npm --prefix packages/react-native test
       - name: Build icons and page bundle
         run: |
           npm run icons
@@ -52,7 +57,7 @@ jobs:
           npm run docs
       - name: Generated files are committed
         run: |
-          git diff --exit-code -- dist packages/react/src/icons.js
+          git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js
           cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
           cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
       - name: Browser tests (interaction, axe, visual)
