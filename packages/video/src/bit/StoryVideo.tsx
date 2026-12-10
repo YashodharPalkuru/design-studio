@@ -14,7 +14,7 @@ export type StoryProps = { story: unknown; lang: LangT; mode?: 'light' | 'dark';
 
 const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   Title: K.Title, BigNumber: K.BigNumber, LowerThird: K.LowerThird, Chip: K.Chip, Arrow: K.Arrow, Timeline: K.Timeline,
-  BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
+  BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, PointerHand: K.PointerHand, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
   Sources: K.Sources,
 };
 /** Which prop receives the scene's on-screen `text`. */
@@ -50,7 +50,7 @@ export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) 
         const p = plan.scenes[i];
         return (
           <Sequence key={sc.id} from={p.from} durationInFrames={p.duration} name={`${i + 1}. ${sc.id} (${sc.component})`}>
-            <BitProvider mode={m} lang={lang} cues={p.cues}>
+            <BitProvider mode={m} lang={lang} cues={p.cues} words={p.words}>
               <SceneView scene={sc} plan={p} lang={lang} />
             </BitProvider>
           </Sequence>
@@ -86,28 +86,4 @@ function SceneView({ scene, plan, lang }: { scene: SceneT; plan: ScenePlan; lang
   );
 }
 
-/** Still: the five avatar poses + image mode note, for review. */
-export function AvatarSheet({ mode = 'light' }: { mode?: 'light' | 'dark' }) {
-  useFontsReady();
-  const poses = ['idle', 'point', 'think', 'explain', 'cheer'] as const;
-  return (
-    <BitProvider mode={mode} lang="en">
-      <K.Ground drift={false} />
-      <SheetBody poses={poses} />
-    </BitProvider>
-  );
-}
-function SheetBody({ poses }: { poses: readonly ('idle' | 'point' | 'think' | 'explain' | 'cheer')[] }) {
-  const t = useBit();
-  return (
-    <>
-      <div style={{ position: 'absolute', left: t.px(128), top: t.px(80), ...t.text('label'), color: t.c.ink2 }}>Avatar · 5 poses · SVG · {t.mode}</div>
-      {poses.map((p, i) => (
-        <React.Fragment key={p}>
-          <K.Avatar pose={p} x={260 + i * 350} y={900} height={600} facing="right" at={-5000} />
-          <div style={{ position: 'absolute', left: t.px(260 + i * 350) - t.px(150), width: t.px(300), top: t.px(940), textAlign: 'center', ...t.text('label'), color: p === 'point' ? t.c.accentText : t.c.ink }}>{p}</div>
-        </React.Fragment>
-      ))}
-    </>
-  );
-}
+export { AvatarSheet, AvatarReel } from './sheets.tsx';

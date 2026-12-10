@@ -1,4 +1,4 @@
-# Bit Explorer video kit (v1)
+# Bit Explorer video kit
 
 Faceless explainer channel kit, built on the Monodot video kit (`packages/video`). One storyboard JSON renders in English, Hindi or Telugu; scene lengths follow the voice.
 
@@ -18,7 +18,7 @@ The proof repo was not in this repo, project files or the connected Mac folders 
 
 | Proof problem | v1 |
 |---|---|
-| 1. Grey SVG avatar | `Avatar`: original geometric presenter, 5 poses (idle, point, think, explain, cheer) blended on a spring, idle breathing, one red badge. `src` switches to image mode (Open Peeps, Humaaans, own art). |
+| 1. Grey SVG avatar | `Avatar`: original presenter, 12 poses, 6 expressions, 5 outfits, swappable looks (v2, see below), blended on a spring, breathing, blink, lip flap, one red detail. `src` switches to image mode (Open Peeps, Humaaans, own art). |
 | 2. Plain 6 px timeline | `Timeline`: axis draws in and ends in an arrow, nice ticks + year labels, events with leader lines alternating above/below (collision → next level), highlight = red dot + pulse ring, events land on voice cues. |
 | 3. Hard-coded px/colour/timing, no dark | `tokens.ts` (colour light+dark, type, space, radius, stroke, shadow, motion, grid). Components read tokens only. Light + dark tested. |
 | 4. One-off scene functions | 14 props-driven components + a registry; scenes are data. |
@@ -55,11 +55,30 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 | Timeline | events {at, label, sub, highlight, cue}, from/to, tickStep | axis draw → ticks → events in order or on cue |
 | BarChart | bars {label, value, display, highlight}, scale linear/log | staggered grow, values fade in at the end |
 | Diagram | nodes {id, label, x, y, shape, highlight}, edges {from, to, label, dashed} | nodes pop; edges draw border-to-border after both ends exist |
-| Avatar | pose or poses [{pose, at}], x, y, height, facing, src | gentle spring between poses, breathing |
+| Avatar | pose or poses [{pose, at}], expression or expressions [{expression, at}], outfit, look, talk, x, y, height, facing, src | gentle spring between poses, breathing, blink, lip flap on voice words. See Avatar v2 below |
+| PointerHand | x, y (fingertip), angle, size, tap | pops in, taps toward the target |
 | Caption | text or timed words | current word turns red (Shorts only; long videos upload .srt) |
 | Lanes / Rows / Breath | lanes, rows, text | slide along lanes / rise rows / pulsing dot + blur-in statement |
 
 `at` on any component = a cue id (from `{{cue}}` in narration) or a delay in ms.
+
+## Avatar v2 (`src/bit/avatar/rig.ts`, `components/Avatar.tsx`)
+
+One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeScript, so tests check it.
+
+| Part | Set | Notes |
+|---|---|---|
+| Poses (12) | idle, wave, point, pointUp, hold, explain, think, shrug, cheer, thumbsUp, oops, wow | v1 names still work. Two-bone arms and legs; bones can foreshorten (`u`, `f`) so think puts a hand on the chin. Front arms get a paper-coloured gap so they read on the black sweater. |
+| Expressions (6) | neutral, smile, grin, curious, surprised, concerned | Brows, eyes, mouth as data (`FACES`). Each pose has a default face (`POSE_FACE`); `expression` or timed `expressions` override it. |
+| Automatic | blink every 3.4 s (3 frames, not on stills), breathing, lip flap | `talk: "voice"` opens the mouth only while this scene's words are spoken (word times from the voice timing). `talk: true` flaps all the time. |
+| Hands (5) | open, fist, point, thumb, palm | Thumb is drawn upright whatever the forearm angle. `PointerHand` is the same hand, standalone, for pointing at diagram parts. |
+| Outfits (5) | casual (default, computing), lab (chemistry, materials, batteries, chips), site (civil, bridges, mining), workshop (mechanical, engines, electronics), space (aerospace) | One red detail each: badge, pen cap, helmet dot, apron dot, mission patch. |
+| Looks | `bit` (default) + parts demo `crop`, `wavy`, `side` | A look = head shape, hair, glasses, beard, moustache. Poses, expressions, outfits and voice sync do not change when the look changes. |
+| Image mode | `src` | Photo or illustration file in `public/` or https URL replaces the drawing. |
+
+**Likeness (Yash, 10 Dec 2026).** The presenter will be a stylised drawing based on Yash's photos: a new entry in `LOOKS` (custom hair path allowed). The photos are reference only: never committed, published or uploaded.
+
+Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look bit] [--reel]` → `out/bit/sheets/*.png`, `out/bit/avatar-reel-<mode>.mp4` (12 s, every pose, talking 2–9 s).
 
 ## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
 

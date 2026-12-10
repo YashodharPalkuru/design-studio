@@ -20,8 +20,10 @@ const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDi
 const out = join(pkg, 'out/bit'); mkdirSync(out, { recursive: true });
 
 for (const m of mode ? [mode] : ['light', 'dark']) {
-  const composition = await selectComposition({ serveUrl, id: 'BitAvatars', inputProps: { mode: m }, browserExecutable });
-  await renderStill({ composition, serveUrl, inputProps: { mode: m }, output: join(out, `avatars-${m}.png`), browserExecutable });
+  for (const sheet of ['poses', 'expressions', 'outfits']) {
+    const composition = await selectComposition({ serveUrl, id: 'BitAvatars', inputProps: { mode: m, sheet }, browserExecutable });
+    await renderStill({ composition, serveUrl, inputProps: { mode: m, sheet }, output: join(out, `avatars-${sheet}-${m}.png`), browserExecutable });
+  }
 }
 for (const lang of langs) {
   const inputProps = { story, lang, voice: 'auto', ...(mode ? { mode } : {}) };
