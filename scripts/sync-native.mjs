@@ -9,4 +9,5 @@ for (const m of ['dark', 'light']) {
   cp(`dist/monodot/android/Monodot${M}.kt`, 'packages/compose/monodot/src/main/kotlin/studio/monodot/tokens', `Monodot${M}.kt`);
 }
 copyFileSync('packages/react/src/icons.js', 'packages/react-native/src/icons.js');
+copyFileSync('packages/react/src/chart-geom.js', 'packages/react-native/src/chart-geom.js');
 console.log('native packages synced');

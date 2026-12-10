@@ -2,7 +2,7 @@
 
 Web components live in `packages/react`. Native teams build from this table plus `component.*` tokens. Native implementations are **not built yet**; mapping shows the closest platform control to wrap.
 
-## Inventory (43)
+## Inventory (45 + 5 charts)
 
 | Component | Purpose | States | Key tokens | React Native | Flutter | SwiftUI | Compose |
 |---|---|---|---|---|---|---|---|
@@ -45,7 +45,21 @@ Web components live in `packages/react`. Native teams build from this table plus
 | Popover | Non-modal panel by a button | closed, open | `surface`, `shadow-2` | Modal (transparent) | MenuAnchor / OverlayPortal | .popover | Popup |
 | Combobox | Type to filter, pick one | closed, open, active option, empty, error | `component.input.*` | custom (TextInput + list) | Autocomplete / DropdownMenu editable | custom | ExposedDropdownMenu editable |
 | FileUpload | Drop zone + file list, type/size checks | idle, drag, error | `line-strong`, `surface` | document-picker | file_picker | fileImporter | ActivityResultContracts |
+| SiteHeader | Website header: brand, page links, actions; menu button below 905px | current, open, focus | `line`, `bg`, `component.topbar.height` | — (use app navigation) | — | — | — |
+| Timeline | Ordered events: work history, releases | default, current | `line-strong`, `ink-2` | View list | custom Column | custom | custom Column |
+| LineChart / AreaChart | Trend over time (`/charts`) | chart, table view | `chart.*` | react-native-svg (built) | fl_chart / CustomPainter | Swift Charts | Vico / Canvas |
+| BarChart | Compare categories | chart, table view, highlight | `chart.*` | react-native-svg (built) | fl_chart | Swift Charts | Vico / Canvas |
+| DonutChart | Parts of a whole, ≤6 | chart, table view, highlight | `chart.*` | react-native-svg (built) | fl_chart | Swift Charts (SectorMark) | Canvas |
+| Sparkline | Word-sized trend | — | `chart.mono-1` | react-native-svg (built) | CustomPainter | Swift Charts | Canvas |
 | Icon | Lucide, 24px, 1.5 stroke, round caps | sm 20, md 24 | `size.icon*` | lucide-react-native@1.89.0 (`strokeWidth={1.5}`) | vendored SVGs via flutter_svg | vendored SVGs (asset catalog) | vendored SVGs → Vector Drawables |
+
+## 0.5.0 notes
+- `Button` / `IconButton` with `href` render a link with the same look. Use a link for navigation, a button for actions. Disabled links drop `href` and set `aria-disabled`.
+- `Text` `headline-l` (56/36px) and `headline-m` (40/30px): Inter Medium for words. `display-*` (Doto) stays for numbers and short codes.
+- Icons: `brand-linkedin`, `brand-github`, `brand-x` (Tabler, MIT, 1.5 stroke). Only to link to the matching profile.
+- `Tooltip` wraps a non-focusable child (Badge, Icon) in a focusable span; the closed bubble takes no space.
+- `AppShell` shows `brand` in the top bar below 905px. `TopBar` takes `leading`.
+- `Grid` inside `AppShell` (or a `Col`) uses the content width for its 4/8/12 columns; elsewhere the window width.
 
 ## Writing rules
 - Labels: verb first, sentence case in code; CSS uppercases mono labels (Latin only).

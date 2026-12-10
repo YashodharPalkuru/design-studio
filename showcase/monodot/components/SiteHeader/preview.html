@@ -1,0 +1,20 @@
+<!-- @dsCard group="Navigation" height=260 subtitle="Dark and light side by side" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SiteHeader — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function Demo() {
+    return h("div", { style: { display: "flex", flexDirection: "column", gap: "var(--space-4)" } },
+      h(M.SiteHeader, { sticky: false, brand: h("a", { href: "#" }, "Asha Rao"), links: [{ label: "Work", href: "#work", current: true }, { label: "About", href: "#about" }, { label: "Writing", href: "#writing" }],
+        actions: h(M.IconButton, { icon: "moon", label: "Theme", variant: "ghost" }) }),
+      h("div", { className: "md-row" }, h(M.Button, { href: "#work", variant: "primary" }, "See work"), h(M.IconButton, { href: "https://github.com/", icon: "brand-github", label: "GitHub" }),
+        h(M.IconButton, { href: "https://www.linkedin.com/", icon: "brand-linkedin", label: "LinkedIn" }), h(M.IconButton, { href: "https://x.com/", icon: "brand-x", label: "X" })));
+  }
+  function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "md-modes" }, Pane("dark"), Pane("light")));
+</script>
+</body>
+</html>

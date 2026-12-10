@@ -71,7 +71,7 @@ jobs:
           npm run docs
       - name: Generated files are committed
         run: |
-          git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js packages/flutter/monodot/lib/src/tokens packages/swiftui/Sources/Monodot/Tokens packages/compose/monodot/src/main/kotlin/studio/monodot/tokens
+          git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js packages/react-native/src/chart-geom.js packages/flutter/monodot/lib/src/tokens packages/swiftui/Sources/Monodot/Tokens packages/compose/monodot/src/main/kotlin/studio/monodot/tokens
           cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
           cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
       # Desktop Chromium/Firefox/WebKit, iPhone (WebKit) and Android (Chromium) emulation. See docs/testing/README.md.

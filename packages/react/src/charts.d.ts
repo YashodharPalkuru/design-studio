@@ -1,0 +1,30 @@
+import type * as React from 'react';
+export type Series = { key: string; label: string };
+type Common = {
+  /** Visible caption; also the table caption. */
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** Value formatter for axis, labels and table. Default: Indian grouping, 1 decimal. Try formatCompactINR. */
+  format?: (v: number) => string;
+  /** Show the Table/Chart switch (default true). */
+  table?: boolean;
+  className?: string;
+};
+type XY<R> = Common & {
+  data: R[];
+  /** Key of the category / x value in each row. */
+  x: keyof R & string;
+  /** Header of the x column in the table view. */
+  xLabel?: string;
+  series: Series[];
+  xFormat?: (v: any) => string;
+  height?: number;
+  /** 'auto': grey ramp up to 3 series, categorical above. */
+  palette?: 'auto' | 'mono' | 'categorical';
+};
+export declare function LineChart<R extends Record<string, any>>(p: XY<R> & { area?: boolean; zero?: boolean; /** series key drawn in the one red */ highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
+export declare function AreaChart<R extends Record<string, any>>(p: XY<R> & { zero?: boolean; highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
+export declare function BarChart<R extends Record<string, any>>(p: XY<R> & { orientation?: 'vertical' | 'horizontal'; /** category (x value) drawn in red; single series */ highlight?: any; /** series key drawn in red */ highlightSeries?: string; valueLabels?: 'auto' | boolean }): React.ReactElement;
+export declare function DonutChart(p: Common & { data: { label: string; value: number }[]; /** label drawn in red, others grey */ highlight?: string; centerLabel?: string; centerValue?: React.ReactNode; size?: number; /** slices before folding into Other (default 6) */ max?: number; otherLabel?: string }): React.ReactElement;
+export declare function Sparkline(p: { data: number[]; /** Accessible name, e.g. "Net worth, last 12 months" */ label: string; width?: number | 'fill'; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean; className?: string }): React.ReactElement;
+export * from './chart.js';

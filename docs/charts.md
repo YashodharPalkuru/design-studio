@@ -22,4 +22,30 @@ Chart text uses `ink` and `ink-2`, never the series colour. Grid lines `line`, a
 
 The light-mode warning means: **always show direct value labels or a table view** on light charts. The tritan figure on light is below the 6 floor for one pair, so keep the dash/marker encoding. Colours come from the validated default data-viz palette (first six slots, red removed to protect the red budget); not hand-picked.
 
-The categorical colours are the only chroma in Monodot, and they belong to data, not chrome. Sequential and diverging ramps are monochrome. Charts are not built as components yet: the tokens and helpers are ready for any chart library.
+The categorical colours are the only chroma in Monodot, and they belong to data, not chrome. Sequential and diverging ramps are monochrome. Chart components are in `@studio/monodot-react/charts` (below); the tokens and helpers also work with any chart library.
+
+## Components (`@studio/monodot-react/charts`, 0.5.0)
+
+SVG, no dependencies, width follows the container. React Native has the same five (no table view).
+
+| Component | Use | Key props | Colour rule |
+|---|---|---|---|
+| `LineChart` | Trend over time, up to 6 series | `data`, `x`, `series`, `format`, `highlight` (series key), `zero`, `markers` | ≤3 series: grey ramp + optional red series; 4-6: categorical |
+| `AreaChart` | One or two totals over time | as LineChart | as LineChart |
+| `BarChart` | Compare categories; `orientation="horizontal"` for long names | `highlight` (one category in red), `highlightSeries`, `valueLabels` | One series: grey bars. 2+: categorical + fill pattern per series |
+| `DonutChart` | Parts of a whole, ≤6 slices (rest folds into Other) | `highlight` (one slice red, others grey), `centerLabel`, `centerValue` | Legend always lists value and % |
+| `Sparkline` | Word-sized trend in text, tables, cards | `label` (required), `width` (`'fill'`), `highlightLast` | Ink only; red last point optional |
+
+```jsx
+import { LineChart, BarChart } from '@studio/monodot-react/charts';
+import { formatCompactINR } from '@studio/monodot-react/india';
+<LineChart title="Cash flow" data={rows} x="month" series={[{ key: 'income', label: 'Income' }, { key: 'spend', label: 'Spend' }]} format={formatCompactINR} highlight="spend" />
+```
+
+Accessibility
+- Each chart is a `<figure>` with a visible `<figcaption>` (`title`) and an SVG `role="img"` whose name summarises the data ("Income: ₹1.85 L to ₹1.95 L, high ₹1.95 L in Nov").
+- **Table** button (`aria-pressed`) swaps the chart for a real data table. Turn off with `table={false}` only when the same numbers are on the page.
+- Never colour alone: lines get dash + marker shape, bars get fill patterns, donuts list values and %. Up to 4 line series are labelled at the line end; more get a legend.
+- Tested: axe WCAG 2.2 AA (chart and table view, dark and light), resize, table switch (`e2e/v05.spec.mjs`).
+
+Not included: hover tooltips, zoom, stacked bars, dual axes, animation.

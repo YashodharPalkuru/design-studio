@@ -5,8 +5,9 @@
 | Doto, Inter, Space Mono | SIL Open Font License 1.1 | Self-hosted woff2 subsets from Fontsource 5.3.1 in `packages/react/fonts/`, with `OFL-*.txt`. Ship those licence files with the fonts. Unmodified (subset files as published), so no Reserved Font Name issue. |
 | Noto Sans family | SIL Open Font License 1.1 | Fallback only for Indian scripts; not bundled. |
 | Lucide icons 1.89.0 | ISC; Feather-derived icons MIT | Vendored in `vendor/lucide-static-1.89.0/` with LICENSE; 64 built into `packages/react/src/icons.js`. Keep the licence text in source/notices. No UI attribution needed. |
+| Tabler Icons 3.57.0 (brand-linkedin, brand-github, brand-x) | MIT | Vendored in `vendor/tabler-icons-3.57.0/` with LICENSE; built into `packages/react/src/icons.js`. Keep the licence text in notices. |
 | React, React DOM | MIT | Peer dependency. |
 | Style Dictionary | Apache-2.0 | Build tool only. |
 | Playwright, axe-core | Apache-2.0, MPL-2.0 | Test tools only; not shipped. |
 
-All tokens, components, icons in `packages/react` and docs here are original to this repository. No third-party brand names, logos or proprietary fonts are used.
+All tokens, components, icons in `packages/react` and docs here are original to this repository. The only third-party logos are the LinkedIn, GitHub and X marks (via Tabler); they are trademarks of their owners and are for linking to the matching profile only.

@@ -145,6 +145,40 @@ export const TypeDisplayMFontSize: string;
 export const TypeDisplayMLineHeight: string;
 export const TypeDisplayMFontWeight: number;
 export const TypeDisplayMLetterSpacing: string;
+export const TypeHeadlineLFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+/** Large sans headline for words (hero, page title). Display styles are for numbers and short codes. */
+export const TypeHeadlineLFontSize: string;
+export const TypeHeadlineLLineHeight: string;
+export const TypeHeadlineLFontWeight: number;
+export const TypeHeadlineLLetterSpacing: string;
+/** Use below 600px / on phones. */
+export const TypeHeadlineLFontSizeCompact: string;
+export const TypeHeadlineLLineHeightCompact: string;
+export const TypeHeadlineMFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+/** Sans section headline. */
+export const TypeHeadlineMFontSize: string;
+export const TypeHeadlineMLineHeight: string;
+export const TypeHeadlineMFontWeight: number;
+export const TypeHeadlineMLetterSpacing: string;
+/** Use below 600px / on phones. */
+export const TypeHeadlineMFontSizeCompact: string;
+export const TypeHeadlineMLineHeightCompact: string;
 export const TypeTitleFontFamily: [
   string,
   string,
