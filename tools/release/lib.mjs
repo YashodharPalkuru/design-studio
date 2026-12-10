@@ -1,0 +1,82 @@
+// Shared release config and helpers. Changeset files use the Changesets format
+// (https://github.com/changesets/changesets) so the real tool can replace these scripts later.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+export const REGISTRY = 'https://npm.pkg.github.com';
+
+/** Packages this repo can release. `changelog` must match the CHANGELOG entry for the version. */
+export const PACKAGES = {
+  '@studio/monodot-react': {
+    dir: 'packages/react',
+    prepack: true, // copies dist/monodot/web/tokens.css in (packages/react/scripts/copy-tokens.mjs)
+    required: ['package.json', 'README.md', 'src/monodot.js', 'src/monodot.d.ts', 'src/monodot.css', 'tokens.css', 'fonts/fonts.css'],
+    smoke: true, // import every JS entry from the packed tarball
+    maxKB: 900,
+    changelog: (v) => new RegExp(`^## ${esc(v)} \\(`, 'm'),
+  },
+  '@studio/monodot-react-native': {
+    dir: 'packages/react-native',
+    prepack: false,
+    required: ['package.json', 'README.md', 'src/index.js', 'src/index.d.ts'],
+    smoke: false, // needs react-native; not available in CI
+    maxKB: 600,
+    changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
+  },
+};
+export const FORBIDDEN = [/^test\//, /(^|\/)node_modules\//, /(^|\/)\.env/, /\.DS_Store$/, /\.tgz$/, /^scripts\//, /(^|\/)\.npmrc$/];
+
+function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+export const readJSON = (f) => JSON.parse(readFileSync(f, 'utf8'));
+export const sh = (cmd, opts = {}) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }).trim();
+
+/** GitHub Packages requires the npm scope to be the repository owner (lowercase). */
+export function owner() {
+  if (process.env.GITHUB_REPOSITORY_OWNER) return process.env.GITHUB_REPOSITORY_OWNER.toLowerCase();
+  const url = sh('git remote get-url origin');
+  return url.match(/github\.com[/:]([^/]+)\//i)[1].toLowerCase();
+}
+export function repoSlug() {
+  if (process.env.GITHUB_REPOSITORY) return process.env.GITHUB_REPOSITORY;
+  return sh('git remote get-url origin').match(/github\.com[/:]([^/]+\/[^/.]+)/i)[1];
+}
+/** '@studio/monodot-react' → '@<owner>/monodot-react' (the name it has on GitHub Packages). */
+export const publishedName = (name) => `@${owner()}/${name.split('/')[1]}`;
+
+/** Parse .changeset/*.md: [{ file, bumps: { pkg: 'patch'|'minor'|'major' }, summary }]. */
+export function readChangesets(dir = '.changeset') {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => {
+    const src = readFileSync(`${dir}/${f}`, 'utf8');
+    const m = src.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!m) throw new Error(`${dir}/${f}: missing --- front matter`);
+    const bumps = {};
+    for (const line of m[1].split('\n').filter((l) => l.trim())) {
+      const b = line.match(/^\s*["']?(@[^"':]+)["']?\s*:\s*(patch|minor|major)\s*$/);
+      if (!b) throw new Error(`${dir}/${f}: bad line "${line}" (want "@scope/name": patch|minor|major)`);
+      if (!PACKAGES[b[1]]) throw new Error(`${dir}/${f}: unknown package ${b[1]} (known: ${Object.keys(PACKAGES).join(', ')})`);
+      bumps[b[1]] = b[2];
+    }
+    if (!m[2].trim()) throw new Error(`${dir}/${f}: empty summary`);
+    return { file: `${dir}/${f}`, bumps, summary: m[2].trim() };
+  });
+}
+
+const ORDER = { patch: 0, minor: 1, major: 2 };
+export const maxBump = (a, b) => (!a ? b : ORDER[b] > ORDER[a] ? b : a);
+
+/** Semver bump. Before 1.0, a breaking change is a minor bump; 'major' on 0.x needs graduate=true (→ 1.0.0). */
+export function bump(version, kind, { graduate = false } = {}) {
+  const [maj, min, pat] = version.split('-')[0].split('.').map(Number);
+  if (kind === 'major' && maj === 0 && !graduate) throw new Error(`major bump on ${version}: before 1.0 use "minor" for breaking changes, or pass --graduate to release 1.0.0`);
+  if (kind === 'major') return `${maj + 1}.0.0`;
+  if (kind === 'minor') return `${maj}.${min + 1}.0`;
+  return `${maj}.${min}.${pat + 1}`;
+}
+
+/** Summary line "Added: x" → section "Added". Default "Changed". */
+export const SECTIONS = ['Breaking', 'Added', 'Changed', 'Deprecated', 'Removed', 'Fixed', 'Security'];
+export function sectionOf(summary) {
+  const m = summary.match(/^(Breaking|Added|Changed|Deprecated|Removed|Fixed|Security):\s*/i);
+  return m ? [SECTIONS.find((s) => s.toLowerCase() === m[1].toLowerCase()), summary.slice(m[0].length)] : ['Changed', summary];
+}

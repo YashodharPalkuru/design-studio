@@ -15,6 +15,10 @@
     "figma:check": "node tools/figma/validate.mjs",
     "sync:native": "node scripts/sync-native.mjs",
     "check:native": "node scripts/check-native.mjs",
+    "changeset": "node tools/release/changeset.mjs",
+    "release:version": "node tools/release/version.mjs",
+    "release:check": "node tools/release/pack.mjs",
+    "figma:library": "node tools/figma/build-library.mjs",
     "create-app": "node tools/create-app/create-app.mjs",
     "test:templates": "node tools/create-app/smoke.mjs"
   },
