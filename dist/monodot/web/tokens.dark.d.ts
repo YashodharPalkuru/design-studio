@@ -21,8 +21,12 @@ export const ComponentInputBorderError: string;
 export const ComponentCardRadius: string;
 export const ComponentCardPadding: string;
 export const ComponentCardBg: string;
-/** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
+/** Smallest display value size when a card is narrow (container-query scaling). */
 export const ComponentCardValueMinSize: string;
+/** Letter-spacing of the card value, in em (multiply by the font size). */
+export const ComponentCardValueTracking: number;
+/** 1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump. */
+export const ComponentCardValueTabular: number;
 export const ComponentListRowMinHeight: string;
 export const ComponentListRadius: string;
 export const ComponentListDivider: string;
@@ -244,32 +248,41 @@ export const RadiusSm: string;
 export const RadiusMd: string;
 export const RadiusLg: string;
 export const RadiusPill: string;
-/** Dot-matrix display. Numbers and short codes only. */
-export const FontDot: [string, string, string];
+/** Display face (Space Grotesk 600, tight tracking). Numbers, short codes and big Latin words. Not for Indic text. */
+export const FontDisplay: [string, string, string, string, string];
+/** Deprecated alias of font.display (was the Doto dot-matrix face until 0.6). Use font.display. */
+export const FontDot: [string, string, string, string, string];
 /** Text. Noto fallbacks cover Indian scripts. */
 export const FontSans: [string, string, string, string, string, string, string];
 /** UPPERCASE labels. */
 export const FontMono: [string, string, string];
-export const TypeDisplayXlFontFamily: [string, string, string];
+export const TypeDisplayXlFontFamily: [string, string, string, string, string];
 export const TypeDisplayXlFontSize: string;
 export const TypeDisplayXlLineHeight: string;
 export const TypeDisplayXlFontWeight: number;
+/** -0.03em of the font size. */
 export const TypeDisplayXlLetterSpacing: string;
 /** Use below 600px / on phones. */
 export const TypeDisplayXlFontSizeCompact: string;
 export const TypeDisplayXlLineHeightCompact: string;
-export const TypeDisplayLFontFamily: [string, string, string];
+/** Tracking at the compact size (-0.03em). */
+export const TypeDisplayXlLetterSpacingCompact: string;
+export const TypeDisplayLFontFamily: [string, string, string, string, string];
 export const TypeDisplayLFontSize: string;
 export const TypeDisplayLLineHeight: string;
 export const TypeDisplayLFontWeight: number;
+/** -0.025em of the font size. */
 export const TypeDisplayLLetterSpacing: string;
 /** Use below 600px / on phones. */
 export const TypeDisplayLFontSizeCompact: string;
 export const TypeDisplayLLineHeightCompact: string;
-export const TypeDisplayMFontFamily: [string, string, string];
+/** Tracking at the compact size (-0.025em). */
+export const TypeDisplayLLetterSpacingCompact: string;
+export const TypeDisplayMFontFamily: [string, string, string, string, string];
 export const TypeDisplayMFontSize: string;
 export const TypeDisplayMLineHeight: string;
 export const TypeDisplayMFontWeight: number;
+/** -0.02em of the font size. */
 export const TypeDisplayMLetterSpacing: string;
 export const TypeHeadlineLFontFamily: [
   string,
