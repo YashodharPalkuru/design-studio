@@ -4,6 +4,8 @@ import { videoTokens } from './generated/video-tokens.js';
 import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
 import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
 import demo from './bit/stories/demo.json';
+import { MotionReel, REEL_FRAMES } from './bit/motion/Reel.tsx';
+import { CaptionPreview, calculateCaptionPreview } from './bit/captions/Preview.tsx';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -27,6 +29,10 @@ export function Root() {
       <Composition id="BitDemo" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: demo, lang: 'en', voice: 'auto' }} />
       <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light', sheet: 'poses', look: 'bit' }} />
       <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
+      {/* Bit Explorer motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
+      <Composition id="BitMotionReel" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
+      <Composition id="BitCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
+      <Composition id="BitCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />
     </>
   );
 }

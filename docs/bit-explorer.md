@@ -160,3 +160,56 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 | `tsc` strict over `src/bit` | ElevenLabs/Google/Azure/Sarvam responses against the live APIs |
 | Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
 | Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |
+
+## Motion presets and caption styles
+
+Code: `packages/video/src/bit/motion/` and `packages/video/src/bit/captions/`. All timing comes from `tokens.ts` (`motion.duration`, `motion.ease`, `motion.spring`). Kind of Burgundy is a reference for pace and restraint only; no art or exact moves are copied (I still could not watch it from the sandbox).
+
+```bash
+cd packages/video
+npm run bit:motion                 # out/bit/motion/: reel mp4, transition stills light+dark, caption stills (3 styles × en/hi/te × light/dark), Shorts mp4s, .srt/.vtt
+npm run bit:motion -- --stills-only
+npm run studio                     # BitMotionReel, BitCaptionsShort, BitCaptionsLandscape
+```
+
+### 10 signature moves
+
+| # | Move | Kind | Use it for | Timing (tokens) |
+|---|---|---|---|---|
+| 1 | `dotWipe` | transition | Chapter change. Ground dots swell diagonally to solid ink, then shrink away. | 500 ms each side, `draw` ease |
+| 2 | `iris` | transition | "Zoom into the idea". Scene closes to the red dot; next opens from it. | 450 ms, `draw` |
+| 3 | `lineWipe` | transition | Topic switch inside a chapter. Red line sweeps and clears; second sweep lays the new scene. | 450 ms, `draw` |
+| 4 | `pan` | transition | Next step of a sequence. Content slides 22% left/in from the right with a fade. | 450 ms, `exit`/`enter` |
+| 5 | `zoomThrough` | transition | One level deeper. Push 1.6× and fade, next settles from 0.88×. | 400 ms, `exit`/`enter` |
+| 6 | `Reveal` | move | Text and blocks rise through a mask (default entry). | `slow` 700 ms, `enter` |
+| 7 | `PopIn` | move | Nodes, chips, icons. Scale 0.6→1 on the `pop` spring (small overshoot). | spring `pop` |
+| 8 | `DrawOn` | move | Any SVG path draws on (`pathLength=1`, no measuring); solid or dashed. | `draw` 900 ms |
+| 9 | `Spotlight` | move | Dim the frame to the ground colour except one box; red outline draws round it. `until` fades it out. | `slow` in, `base` out |
+| 10 | `Mark` | move | Stress one word: red underline wipes in, or `kind="fill"` soft red behind it. | `slow`, `draw` |
+
+Plus `Stagger` (gives children `at` = start + i × 90 ms). Every move takes `at` = cue id or ms, like the v1 components.
+
+**In a storyboard:** `"motion": { "transition": "iris" }` on a scene sets how it hands over to the next scene (this scene's exit half and the next scene's entry half). Without it, v1 behaviour stays (`fade`/`cut`, `rise`). Transitions never overlap scenes: each half plays inside its own scene, and the cover moves (dot, iris, line) fully hide the frame at the cut. Rule of thumb: one signature transition per chapter; `fade` or `cut` inside a chapter.
+
+### Caption styles
+
+| Style | For | Look | Size @1080 | Lines × chars (en / hi / te) |
+|---|---|---|---|---|
+| `karaoke` | Shorts | Whole phrase shown; spoken word on a red pill, unspoken words grey | Inter 700, 76 px (hi 71, te 68) | 2 × 18 / 16 / 13 |
+| `build` | Shorts | Words appear as spoken (left-aligned so nothing re-centres); newest word red | same | same |
+| `standard` | Long videos | 2 lines, no highlight. Prefer uploading the `.srt` (same pages) | Inter 600, 54 px | 2 × 42 |
+
+- **Words come from the voice timing** (`plan.words`, per scene). Real TTS with timestamps gives exact highlights; `estimate` spreads words by character share, so highlights drift until real voice is in.
+- **Pages** break at sentence ends (`. ? ! ।`), pauses over 600 ms, 2.6 s (Shorts) / 6 s (standard), and at commas once half full. Two lines are balanced, preferring a break after punctuation. A page stays up 400 ms after its last word, or until the next page.
+- **Fonts per language:** the theme's stack (Inter + Noto Sans Devanagari / Noto Sans Telugu, bundled). Indic size × `script.scale`, line height from `script`, no tracking. Line length counts grapheme clusters, so a Telugu conjunct counts once. Advance per grapheme measured in Chromium (`scripts/bit-caption-measure.mjs`: en 0.47, hi 0.57, te 0.73 em at 700) plus ~12% margin.
+- **Safe zones** (docs/video.md): Shorts captions sit inside left 9% / right 18%, bottom edge 3% above the 33% bottom keep-out. Landscape: inside the 5% title safe. `guides: true` on `BitCaptionsShort` shades the keep-out zones.
+- **Contrast** (tested, both modes, box composited over pure white AND pure black footage): ink ≥ 7:1, grey unspoken words ≥ 4.5:1, red active word ≥ 4.5:1 (nudged in place if the box would push it under), white on red pill 5.2:1.
+- **Storyboard:** `"captions": true` = `karaoke` on vertical, `standard` on landscape; or name a style. `planCues()` + `toSrt()`/`toVtt()` export the same pages as subtitle files (`npm run bit:motion` writes `demo-transistors.<lang>.srt/.vtt`).
+
+### Tested / not tested (motion + captions)
+
+| Tested | Not tested |
+|---|---|
+| `test/bit-motion-captions.test.ts` (14): every transition untouched away from the cut and fully hidden at it; whole frames at 30/60 fps; dot cover has no gaps; move curves; schema accepts/rejects; safe-zone maths vs docs/video.md; contrast pairs both modes; type floors; grapheme counting; pagination, line fit for the demo in en/hi/te × 3 styles; SRT export, no overlaps, ends inside video | Real phone / YouTube Shorts player (UI overlay positions are secondary-source, see docs/video.md) |
+| `tsc` strict, `bit:schema --check`, full `npm test` | Highlight timing against a real TTS voice (estimate only) |
+| Renders: reel (15 s, light), transition stills light + dark, caption stills 3 styles × en/hi/te × light/dark, karaoke Shorts en + te | Hindi/Telugu line breaks by a native reader; motion side by side with the reference channel |
