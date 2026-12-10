@@ -12,9 +12,8 @@ Next.js (App Router) + TypeScript app using the Monodot design system (__MONODOT
 | Where | What |
 |---|---|
 | `src/components/Dashboard.tsx` | Demo page: `AppShell`, `Grid`, cards, chart, table, theme toggle. Replace it. |
-| `src/components/BarChart.tsx` | SVG bar chart on Monodot chart tokens |
 | `src/data/demo.ts` | Demo data |
-| `src/app/theme-script.ts`, rendered in `<head>` by `src/app/layout.tsx` | Pre-paint theme script (no dark/light flash) |
+| `src/app/layout.tsx` | CSS imports and the pre-paint theme script in `<head>` (no dark/light flash) |
 | `vendor/*.tgz` | Packed Monodot library. Commit it. |
 
 Monodot rules: use tokens (`var(--...)`) for colour, space and type; one red signal per screen; dark is the default theme. Docs: design-studio `packages/react/README.md`, `docs/`.

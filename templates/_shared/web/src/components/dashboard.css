@@ -1,6 +1,1 @@
-/* App-level styles. Use Monodot tokens (var(--...)), never raw colours. */
-.app-chart { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2, 8px); }
-.app-chart-plot { min-width: 0; overflow: hidden; }
-.app-chart-title { font: inherit; color: var(--ink-2); }
-.app-chart svg { display: block; overflow: visible; }
-.app-chart-tick, .app-chart-value { font-family: var(--font-mono); font-size: 12px; }
+/* App-level styles. Use Monodot tokens (var(--...)) for colour, space and type, never raw values. */

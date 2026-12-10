@@ -14,7 +14,6 @@ Expo (React Native) app for Android and iOS using the Monodot design system (__M
 |---|---|
 | `App.tsx` | Fonts (Doto, Inter, Space Mono), splash screen, `MonodotProvider`, light/dark from the OS + toggle |
 | `src/components/Dashboard.tsx` | Demo screen: cards, chart, list. Replace it. |
-| `src/components/BarChart.tsx` | `react-native-svg` bar chart on Monodot chart tokens |
 | `src/lib/india.js` | ₹, lakh/crore, IST helpers (copied from design-studio; do not edit) |
 | `vendor/*.tgz` | Packed `@studio/monodot-react-native`. Commit it. |
 

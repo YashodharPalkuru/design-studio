@@ -14,7 +14,7 @@ New apps that already use Monodot: tokens, fonts, component styles, no-flash the
 
 Options: `npm run create-app -- <template> <name> [dir] [--no-install]`. Default `dir` is `../<name>`, next to this repo.
 
-What the CLI does: copies `templates/<t>` (plus `_shared/`), fills in the name, packs the local Monodot package into `<app>/vendor/*.tgz`, points `package.json` at it (`file:vendor/...`), copies the library's `themeScript` into the app, and runs `npm install`. Commit `vendor/`: the app then builds anywhere, including its CI, without access to this repo.
+What the CLI does: copies `templates/<t>` (plus `_shared/`), fills in the name, packs the local Monodot package into `<app>/vendor/*.tgz`, points `package.json` at it (`file:vendor/...`), and runs `npm install`. Commit `vendor/`: the app then builds anywhere, including its CI, without access to this repo.
 
 ## Templates
 
@@ -24,8 +24,8 @@ What the CLI does: copies `templates/<t>` (plus `_shared/`), fills in the name, 
 | Based on | `create-vite` react-ts | `create-next-app` (`--ts --app --src-dir --eslint`) | `create-expo-app` blank-typescript |
 | Monodot | `@studio/monodot-react` | `@studio/monodot-react` | `@studio/monodot-react-native` |
 | Layout demo | `AppShell` (sidebar ≥ 905 px, bottom bar on phones), `Grid`/`Col`, `Card`, `Table` | same | Header, 1 or 2 column cards (≥ 600 px), `List` |
-| Theme | Inline `themeScript` in `index.html` before paint, toggle via `useTheme` | Inline `themeScript` in `<head>` (server-rendered), `suppressHydrationWarning` | Follows OS (`userInterfaceStyle: automatic`), toggle in memory, splash held until fonts load |
-| Chart | SVG bar chart: grey bars, one red highlight, chart tokens, hidden data table | same | `react-native-svg` bar chart, one summary label |
+| Theme | `createThemeScript()` from `/theme` inlined into `index.html` by a Vite plugin, before paint; toggle via `useTheme` | `createThemeScript()` rendered in `<head>` by the root layout (Server Component), `suppressHydrationWarning` | Follows OS (`userInterfaceStyle: automatic`), toggle in memory, splash held until fonts load |
+| Chart | `BarChart` from `/charts`: one red highlight, table view switch | same | `BarChart` from the RN package (`react-native-svg`), one summary label |
 | ₹ / IST | `@studio/monodot-react/india` | same | same helpers, copied to `src/lib/india.js` |
 | A11y lint | oxlint `jsx-a11y` (+ react, typescript) | `eslint-config-next` + oxlint `jsx-a11y` | `eslint-config-expo` only (see Limits) |
 | CI (`.github/workflows/ci.yml`) | lint, type check, build | lint, type check, build | lint, type check, `expo-doctor`, JS bundle for Android + iOS |
@@ -52,6 +52,6 @@ What the CLI does: copies `templates/<t>` (plus `_shared/`), fills in the name, 
 |---|---|
 | Expo | Not run on a simulator or device. No native build (`eas build`). Fonts, SVG and VoiceOver/TalkBack untested on device. |
 | RN a11y lint | No maintained ESLint 9+ plugin for React Native accessibility (`eslint-plugin-react-native-a11y` supports ESLint ≤ 8). Monodot RN components set roles and labels; check screens with VoiceOver/TalkBack. |
-| Theme copy | `themeScript` is copied at creation. If Monodot changes it, re-copy it from `packages/react/src/monodot.js`. |
+| India helpers on RN | `src/lib/india.js` is a copy (the web package can't be installed next to React Native: it peers on `react-dom`). Re-copy after Monodot changes it. |
 | Updating Monodot | Pack the new version into `vendor/`, delete the old `.tgz`, then `npm install ./vendor/<new>.tgz`. npm caches `file:` tarballs by version, so re-packing the same version needs a version bump. |
 | Browsers | Smoke test uses Chromium only. |

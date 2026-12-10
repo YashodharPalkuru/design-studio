@@ -4,7 +4,8 @@ import "@studio/monodot-react/fonts/fonts.css";
 import "@studio/monodot-react/tokens.css";
 import "@studio/monodot-react/monodot.css";
 import "../components/dashboard.css";
-import { themeScript } from "./theme-script";
+// The /theme entry has no React, so a Server Component can import it.
+import { createThemeScript } from "@studio/monodot-react/theme";
 
 export const metadata: Metadata = {
   title: "__APP_TITLE__",
@@ -20,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: the theme script sets data-theme before React hydrates (same pattern as next-themes).
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Applies the saved theme before first paint (no dark/light flash). */}
+        <script dangerouslySetInnerHTML={{ __html: createThemeScript() }} />
       </head>
       <body className="md-root">{children}</body>
     </html>

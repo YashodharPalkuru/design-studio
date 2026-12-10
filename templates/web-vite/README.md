@@ -12,9 +12,8 @@ Vite + React + TypeScript app using the Monodot design system (__MONODOT_VERSION
 | Where | What |
 |---|---|
 | `src/components/Dashboard.tsx` | Demo page: `AppShell`, `Grid`, cards, chart, table, theme toggle. Replace it. |
-| `src/components/BarChart.tsx` | SVG bar chart on Monodot chart tokens |
 | `src/data/demo.ts` | Demo data |
-| `index.html` (inline script before the app loads) | Pre-paint theme script (no dark/light flash) |
+| `vite.config.ts` | Inserts Monodot's pre-paint theme script into `index.html` (no dark/light flash) |
 | `vendor/*.tgz` | Packed Monodot library. Commit it. |
 
 Monodot rules: use tokens (`var(--...)`) for colour, space and type; one red signal per screen; dark is the default theme. Docs: design-studio `packages/react/README.md`, `docs/`.

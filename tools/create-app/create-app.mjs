@@ -47,14 +47,6 @@ function parseArgs(argv) {
 
 const titleCase = (s) => s.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
-function themeScript() {
-  // The library's pre-paint theme snippet, read from source so the app always matches the packed version.
-  const src = readFileSync(join(ROOT, 'packages/react/src/monodot.js'), 'utf8');
-  const m = src.match(/export const themeScript = ("(?:[^"\\]|\\.)*");/);
-  if (!m) fail('could not find themeScript in packages/react/src/monodot.js');
-  return JSON.parse(m[1]);
-}
-
 function ensureTokens() {
   if (existsSync(join(ROOT, 'dist/monodot/web/tokens.css'))) return;
   console.log('Building tokens (dist/monodot/web/tokens.css is missing)...');
@@ -95,15 +87,12 @@ function main() {
   }
 
   const monodotVersion = JSON.parse(readFileSync(join(ROOT, 'packages/react/package.json'), 'utf8')).version;
-  const script = themeScript();
   const values = { __APP_NAME__: name, __APP_TITLE__: titleCase(name) };
   for (const p of t.packages) values[PKG_PLACEHOLDER[p]] = `file:vendor/${packed[p].file}`;
   for (const file of walk(dir)) {
     if (!TEXT_EXT.test(file) || file.startsWith(vendor)) continue;
     let s = readFileSync(file, 'utf8');
     const before = s;
-    // In TS/JS the snippet goes in as a string literal; in HTML as raw script text.
-    s = s.replaceAll('"__MONODOT_THEME_SCRIPT__"', JSON.stringify(script)).replaceAll('__MONODOT_THEME_SCRIPT__', script);
     for (const [k, v] of Object.entries(values)) s = s.replaceAll(k, v);
     s = s.replaceAll('__MONODOT_VERSION__', monodotVersion);
     if (s !== before) writeFileSync(file, s);

@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { AppShell, Grid, Col, Card, Text, Stack, IconButton, Table, Badge, EmptyState, useTheme } from '@studio/monodot-react';
 import { formatINR, formatCompactINR, formatNumberIN, formatPercent, formatDateTimeIST, financialYearIST } from '@studio/monodot-react/india';
-import { BarChart } from './BarChart';
+import { BarChart } from '@studio/monodot-react/charts';
 import { kpis, monthly, orders, updatedAt, type Kpi, type Order } from '../data/demo';
 
 const NAV = [
@@ -67,8 +67,16 @@ export function Dashboard({ appTitle }: { appTitle: string }) {
               </Col>
             ))}
             <Col span={4} sm={8} lg={12}>
-              <Card label="Revenue, last 6 months">
-                <BarChart title="Monthly revenue" data={monthly.map((m) => ({ label: m.month, value: m.revenue }))} format={(v) => formatCompactINR(v)} />
+              <Card>
+                <BarChart
+                  title="Monthly revenue"
+                  data={monthly}
+                  x="month"
+                  xLabel="Month"
+                  series={[{ key: 'revenue', label: 'Revenue' }]}
+                  highlight={monthly[monthly.length - 1].month}
+                  format={(v) => formatCompactINR(v)}
+                />
               </Card>
             </Col>
             <Col span={4} sm={8} lg={12}>
