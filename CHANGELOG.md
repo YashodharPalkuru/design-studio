@@ -2,6 +2,17 @@
 
 Semantic versioning for `@studio/monodot-react` and the token package. Before 1.0, minor versions may change visuals or rename props; every rename keeps a deprecated alias for one minor version and warns once in development.
 
+## 0.3.0 (2026-12-10)
+
+### Added
+- 11 components: Text, Link, Divider, Chip, Alert, Accordion, Breadcrumb, Pagination, Popover, Combobox, FileUpload (43 total). Table gained `loading`, `loadingRows`, `empty`.
+- `docs/states.md`: state matrix and edge cases (long text, empty, loading, error, Indian scripts).
+- `@studio/monodot-react/india`: `formatINR`, `formatCompactINR` (lakh/crore), `formatNumberIN`, `parseINR`, IST date/time, phone. No `Intl` (works on Hermes).
+- `@studio/monodot-react/chart` plus chart tokens (`color.chart.*`): highlight-first default, 6 categorical, sequential, diverging. `docs/charts.md`.
+- Static docs site: `npm run docs`.
+- Native component libraries: React Native (23 components, stub-tested), Flutter (13), SwiftUI (12), Compose (12). Flutter, SwiftUI and Compose are **uncompiled**. `docs/native-libraries.md`.
+- `npm run check:native`, `npm run sync:native`.
+
 ## 0.2.0 (2026-12-10)
 
 ### Changed (visual)
