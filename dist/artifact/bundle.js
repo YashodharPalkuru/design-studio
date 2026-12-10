@@ -559,6 +559,7 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   const add = React.useCallback((kind, msg, opts = {}) => {
     if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
+    if (opts.variant === 'error') opts = { ...opts, variant: 'alert' }; // same word as Alert's variant
     const id = opts.id || uid();
     const base = kind === 'snackbar' ? snackbarDuration : duration;
     // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
@@ -611,8 +612,8 @@ function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max
   const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
     onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
-    h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
-    h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
+    h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
     toasts.length > max ? h('p', { className: 'md-toast-more' }, `+${toasts.length - max} more`) : null);
   return h(ToastCtx.Provider, { value: api }, children, mounted && typeof document !== 'undefined' ? createPortal(regionEl, document.body) : null);
 }
@@ -1382,7 +1383,7 @@ function Calendar({ value, defaultValue, onChange, range = false, min, max, isDa
     return h('div', { key: m, className: 'md-cal-month' },
       h('div', { id: tid, className: 'md-cal-title', 'aria-live': gi === 0 ? 'polite' : undefined }, formatDate(m, { style: 'month', locale })),
       h('table', { role: 'grid', className: 'md-cal-grid', 'aria-labelledby': tid, 'aria-multiselectable': range || undefined },
-        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]))))),
+        h('thead', null, h('tr', null, heads.map((d) => h('th', { key: d, scope: 'col', abbr: L.days[d] }, h('span', { 'aria-hidden': true }, L.daysShort[d]), h('span', { className: 'md-visually-hidden' }, L.days[d]))))),
         h('tbody', null, monthGrid(m, weekStart).map((w, wi) => h('tr', { key: wi }, w.map(({ date, outside }) => {
           if (outside) return h('td', { key: date, role: 'gridcell', className: 'md-cal-out' });
           const dis = disabled(date); const isSel = range ? inRange(date, lo, hi) || date === anchor : date === sel.start;
