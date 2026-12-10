@@ -6,6 +6,8 @@ import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './b
 import demo from './bit/stories/demo.json';
 import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
+import { Banner, EndScreen, PlaylistCover, Profile, ShortsCover } from './bit/branding/Branding.tsx';
+import { BANNER, END_SCREEN, PLAYLIST, PROFILE, SHORTS, WATERMARK } from './bit/branding/specs.ts';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -31,6 +33,13 @@ export function Root() {
       <Still id="BitIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ mode: 'light', page: 0 }} />
       <Composition id="BitParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{ mode: 'light' }} />
       <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
+      {/* @BitExplorer channel art (src/bit/branding). Render all: npm run bit:branding */}
+      <Still id="BitBanner" component={Banner} width={BANNER.width} height={BANNER.height} defaultProps={{ mode: 'light', guides: false }} />
+      <Still id="BitProfile" component={Profile} width={PROFILE.width} height={PROFILE.height} defaultProps={{ variant: 'light', circle: false }} />
+      <Still id="BitWatermark" component={Profile} width={WATERMARK.width} height={WATERMARK.height} defaultProps={{ variant: 'light', circle: true }} />
+      <Composition id="BitEndScreen" component={EndScreen} width={END_SCREEN.width} height={END_SCREEN.height} fps={30} durationInFrames={END_SCREEN.seconds * 30} defaultProps={{ mode: 'light', guides: false }} />
+      <Still id="BitPlaylistCover" component={PlaylistCover} width={PLAYLIST.width} height={PLAYLIST.height} defaultProps={{ mode: 'light' }} />
+      <Still id="BitShortsCover" component={ShortsCover} width={SHORTS.width} height={SHORTS.height} defaultProps={{ mode: 'light', guides: false }} />
     </>
   );
 }

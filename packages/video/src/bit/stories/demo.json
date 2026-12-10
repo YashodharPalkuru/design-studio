@@ -9,6 +9,9 @@
  "fps": 30,
  "format": "landscape",
  "mode": "light",
+ "music": {
+  "bed": "focus"
+ },
  "scenes": [
   {
    "id": "intro",
@@ -61,6 +64,12 @@
       "at": 100,
       "talk": "voice"
      }
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "pop",
+     "at": "switches"
     }
    ]
   },
@@ -117,7 +126,17 @@
       "sub": "Apple M2 Ultra"
      }
     ]
-   }
+   },
+   "sfx": [
+    {
+     "sound": "tick",
+     "at": "t1947"
+    },
+    {
+     "sound": "tick",
+     "at": "t1971"
+    }
+   ]
   },
   {
    "id": "count",
@@ -152,6 +171,12 @@
       "y": 180,
       "at": 0
      }
+    }
+   ],
+   "sfx": [
+    {
+     "sound": "tick",
+     "at": "count"
     }
    ]
   },
@@ -205,7 +230,13 @@
       "highlight": true
      }
     ]
-   }
+   },
+   "sfx": [
+    {
+     "sound": "whoosh",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "switch",
@@ -295,7 +326,17 @@
       "cue": "flow"
      }
     ]
-   }
+   },
+   "sfx": [
+    {
+     "sound": "click",
+     "at": "gate"
+    },
+    {
+     "sound": "whoosh",
+     "at": "flow"
+    }
+   ]
   },
   {
    "id": "breath",
@@ -353,7 +394,13 @@
      }
     }
    ],
-   "duration": 3.2
+   "duration": 3.2,
+   "sfx": [
+    {
+     "sound": "pop",
+     "at": "next"
+    }
+   ]
   }
  ]
 }

@@ -189,3 +189,80 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 | `tsc` strict over `src/bit` | ElevenLabs/Google/Azure/Sarvam responses against the live APIs |
 | Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
 | Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |
+
+## Sound pack (`src/bit/audio/`)
+
+Four UI sounds and three loopable music beds, **synthesised in code** (our own work, no licence to track). `npm run bit:audio` writes them to `public/bit/audio/` (48 kHz WAV, git-ignored, same bytes every run). `bit:render` and `studio` run it for you.
+
+| Id | Kind | Length | Use |
+|---|---|---|---|
+| `click` | sfx | 60 ms | chip, row, list item appears |
+| `tick` | sfx | 80 ms | timeline marks, counters |
+| `pop` | sfx | 140 ms | node / badge / number lands |
+| `whoosh` | sfx (stereo L→R) | 700 ms | scene change, camera move |
+| `focus` | bed, 84 bpm, 45.7 s loop | | default under narration (pad + sparse pluck) |
+| `curious` | bed, 100 bpm, 38.4 s loop | | setups, "how does this work?" |
+| `build` | bed, 112 bpm, 34.3 s loop | | intro, outro, montage (kick + pulse) |
+
+### Storyboard fields (optional; old storyboards are unchanged)
+
+```json
+{ "music": { "bed": "focus" },
+  "scenes": [{ "id": "timeline", "sfx": [{ "sound": "tick", "at": "t1947" }], "music": "on" }] }
+```
+
+- `music.bed`: built-in id or a file in `public/`. Optional `under` (dB under voice, default −18), `open` (dB with no voice, −8), `duck` (true), `fadeIn` / `fadeOut` ms.
+- `scene.sfx[]`: `sound` (id or file), `at` (voice cue id or ms from scene start), `gain` (dB). A cue that is not in the narration fails validation.
+- `scene.music`: `on` (ducks under voice), `open` (no duck), `off` (muted, 300 ms ramps).
+- Wiring: `audio/Soundtrack.tsx` (Remotion `<Audio>`, bed looped with a per-frame volume curve), rules in `audio/mix.ts`.
+
+### Levels
+
+| Stage | Target | How |
+|---|---|---|
+| Voice stem | −16 LUFS | `npm run bit:loudnorm -- --stem voice.wav` before `bit:voice import` |
+| Bed stem | −16 LUFS, peak ≤ −1 dBFS | generator (own BS.1770 meter, matches ffmpeg `ebur128` to 0.1 LU) |
+| SFX stem | peak −1 dBFS | generator |
+| Bed under voice | −18 dB (≈ −34 LUFS) | ducking: 180 ms attack before words, 500 ms release, pauses < 700 ms stay ducked |
+| Bed alone | −8 dB | title cards, breaths, montage |
+| SFX in mix | −12 to −18 dB by sound | `LEVELS.sfx` in `mix.ts` |
+| **Master (upload)** | **−14 LUFS integrated, ≤ −1 dBTP** | `npm run bit:loudnorm -- out/bit/bit-demo-en.mp4` (two-pass: measure, one linear gain, 4× oversampled limiter only if peaks need it; video stream copied) |
+
+Why −14: YouTube turns loud uploads down to about −14 LUFS and does **not** turn quiet ones up ([Production Advice](https://productionadvice.co.uk/stats-for-nerds/); YouTube publishes no number, its [Stable volume](https://support.google.com/youtube/answer/16619284) page is qualitative). −1 dBTP leaves room for YouTube's re-encode; the script aims at −2 because AAC adds up to ~0.8 dB of overshoot (seen in testing). Check any file: `npm run bit:loudnorm -- --check file.mp4`.
+
+### Third-party audio sources (checked 10 Dec 2026, official pages; not legal advice)
+
+| Source | Licence | Credit | Monetised YouTube | Risk |
+|---|---|---|---|---|
+| **YouTube Audio Library** | YouTube's own terms, inside Studio | No for "Attribution not required" tracks; **yes** (description) for Creative Commons tracks | Yes, and "won't be claimed … through Content ID" | Lowest. Terms don't cover use **off** YouTube ([help](https://support.google.com/youtube/answer/3376882)) |
+| **Sonniss GDC bundle** (2026) | Royalty-free, commercial, lifetime | Not required | Yes | Low. **AI/ML training prohibited** ([gdc.sonniss.com](https://gdc.sonniss.com/)). SFX only, no music |
+| **Pixabay** | Pixabay Content License | Not required | Yes, inside a larger work; not standalone | Medium: Pixabay's own FAQ says Content ID **may still flag** legal use; tracks with a shield icon are registered and come with a certificate ([licence](https://pixabay.com/service/license/), [FAQ](https://pixabay.com/service/faq/)) |
+| **Freesound** | Per file: CC0 / CC BY / CC BY-NC | CC0 no; BY yes | **CC0 only** for us (BY-NC bars earning) | Medium: uploads are user-submitted and moderated, not rights-verified ([FAQ](https://freesound.org/help/faq)) |
+
+**Shortlist:** 1) our built-ins, 2) YouTube Audio Library ("Attribution not required" filter) for music, 3) Sonniss GDC for real-world SFX, 4) Pixabay / Freesound CC0 only when 1–3 lack it, with the download page saved. Rule: any third-party file goes in `public/assets/<source>/` with a `NOTICE.md` line (source, licence, URL, date); keep the licence PDF/screenshot for disputes.
+
+Not verified: Pixabay's full licence text (summary only), Sonniss redistribution terms (full licence page blocked by this sandbox's proxy), whether YouTube Audio Library tracks may be used in videos also posted elsewhere.
+
+## Channel branding (`src/bit/branding/`)
+
+Remotion stills from Monodot tokens and the kit's own Avatar. `npm run bit:branding [-- --video]` → `out/bit/branding/` (light + dark, `-guides` versions show safe zones).
+
+| Asset | Size | Spec ([YouTube help](https://support.google.com/youtube/answer/10456525)) | Composition |
+|---|---|---|---|
+| Banner | 2560×1440 | min 2048×1152, safe 1235×338 (= 1544×423 here), ≤ 6 MB | `BitBanner` |
+| Profile picture | 800×800 | square, shown as a circle down to 98×98, ≤ 15 MB | `BitProfile` (`variant`: light / red / dark) |
+| Watermark | 300×300 | square, ≥ 150×150, < 1 MB | `BitWatermark` |
+| End screen | 1920×1080, 20 s | last 5–20 s, video ≥ 25 s, ≤ 4 elements ([help](https://support.google.com/youtube/answer/6388789)) | `BitEndScreen` (slots for 2 videos + subscribe) |
+| Playlist / series cover | 1280×720 | thumbnail spec | `BitPlaylistCover` (3 sample series) |
+| Shorts cover | 1080×1920 | custom Shorts thumbnails rolled out to YPP creators Jul 2026 ([Tubefilter](https://www.tubefilter.com/2026/07/24/youtube-shorts-custom-thumbnails-neal-mohan-feature-update/)) | `BitShortsCover` |
+
+Notes: phones show only the banner safe box, so the presenter is cropped inside it and the topic "orbit" is TV-only decoration. Custom playlist cover upload is **unsure** (≈ 60% not available; a 2024 report said playlists use a video's thumbnail): use the covers as the first video's thumbnail or a series title card. The presenter here is the v1 avatar on `main`; if the avatar v2 PR keeps `<Avatar>`'s props, branding picks it up with no change.
+
+### Sound + branding: what was tested
+
+| Tested | Not tested |
+|---|---|
+| `npm test`: 10 new tests (BS.1770 meter vs reference sine, SFX peaks/ends, bed loudness + seamless loop seam, WAV round trip, schema back-compat + cue checks, sfx frame placement, ducking curve, banner safe-area maths, end-screen slot layout) | **Listening.** Sounds were checked by meter and spectrogram only; nobody has heard them yet |
+| Generated stems measured with ffmpeg `ebur128`: all beds −16.0 LUFS | Whether the beds feel good musically (simple synthesis, not a composer) |
+| EN demo rendered with bed + 8 SFX + espeak placeholder voice; mastered −20.7 → −14.3 LUFS, TP −2.0 dBTP | Mix against a real TTS voice; YouTube player playback |
+| `tsc` strict; all branding stills rendered light + dark, sizes under YouTube limits; profile checked at 98 px | Upload of any asset (nothing uploaded); banner on a real phone / TV |

@@ -11,6 +11,7 @@ import * as D from './diagrams/parts.tsx';
 import { Story, localize, type ComponentName, type LangT, type SceneT, type StoryT } from './storyboard/schema.ts';
 import { estimate, type VoiceTiming } from './storyboard/voice.ts';
 import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
+import { Soundtrack } from './audio/Soundtrack.tsx';
 
 export type StoryProps = { story: unknown; lang: LangT; mode?: 'light' | 'dark'; voice?: 'auto' | 'estimate'; plan?: Plan };
 
@@ -58,6 +59,7 @@ export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) 
           </Sequence>
         );
       })}
+      <Soundtrack story={story} plan={plan} />
     </BitProvider>
   );
 }

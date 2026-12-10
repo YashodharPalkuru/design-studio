@@ -51,7 +51,7 @@ jobs:
       - name: Video kit + Bit Explorer kit (tokens, contrast, schema, voice timing, typecheck; no render)
         run: |
           node packages/video/scripts/sync-brands.mjs
-          node --test packages/video/test/kit.test.mjs packages/video/test/bit.test.ts
+          node --test packages/video/test/kit.test.mjs packages/video/test/bit.test.ts packages/video/test/bit-audio.test.ts
           npm --prefix packages/video run typecheck
           npm --prefix packages/video run bit:schema -- --check
       - name: Figma export (build + validate)
