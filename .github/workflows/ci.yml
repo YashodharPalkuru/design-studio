@@ -54,6 +54,8 @@ jobs:
           node --test packages/video/test/kit.test.mjs packages/video/test/bit*.test.ts
           npm --prefix packages/video run typecheck
           npm --prefix packages/video run bit:schema -- --check
+          npm --prefix packages/video run bit:facts -- schema --check
+          npm --prefix packages/video run bit:check -- src/bit/stories/demo.json
       - name: Figma export (build + validate)
         run: |
           npm run figma

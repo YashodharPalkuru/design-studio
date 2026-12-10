@@ -79,6 +79,14 @@ const PropsRaw = {
   Recap: z.object({ title: Text.optional(), points: z.array(z.union([Text, z.object({ text: Text, icon: IconName.optional(), cue: z.string().optional() })])).min(1).max(5), at: At }),
   Outro: z.object({ text: Text.optional(), accent: Text.optional(), next: Text.optional(), handle: z.string().optional(), subscribeLabel: Text.optional(), nextLabel: Text.optional(), guides: z.boolean().optional().describe('dashed end-screen slots (preview only)'), at: At }),
   ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
+  Sources: z.object({
+    title: Text.optional(), note: Text.optional(),
+    more: Text.optional().describe('Footer word after the count of sources not shown (evidence variant)'),
+    variant: z.enum(['evidence', 'index', 'list']).optional().describe('evidence (default): up to 3 documents with the quote highlighted; index: count + publishers; list: numbered list'),
+    items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional(), quote: z.string().optional(), type: z.enum(['primary', 'secondary', 'tertiary']).optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),
+    at: At, box: Box,
+  }),
+  Cite: z.object({ text: Text.describe('Claim onScreenCite, e.g. "Source: Intel"'), at: At, box: Box }),
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
@@ -87,6 +95,9 @@ export const COMPONENTS = Object.keys(Props) as ComponentName[];
 
 const layer = <K extends ComponentName>(k: K) => z.object({ component: z.literal(k), props: Props[k] });
 export const Layer = z.discriminatedUnion('component', COMPONENTS.map(layer) as unknown as [ReturnType<typeof layer>, ...ReturnType<typeof layer>[]]);
+
+/** Script skeleton beats, in order (see src/bit/script/script-template.md). */
+export const SECTIONS = ['cold_open', 'primer', 'problem', 'mechanism', 'history', 'twist', 'big_picture', 'close', 'sources'] as const;
 
 export const Motion = z.object({
   enter: z.enum(['fade', 'rise', 'cut']).default('fade'),
@@ -108,6 +119,7 @@ export const Music = z.object({
 
 const SceneBase = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'kebab-case id'),
+  section: z.enum(SECTIONS).optional().describe('Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks'),
   narration: L.describe('Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.'),
   text: L.optional().describe("Main on-screen text; becomes the component's text prop (label for BigNumber)"),
   layers: z.array(Layer).default([]).describe('Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)'),
