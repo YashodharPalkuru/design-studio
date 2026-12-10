@@ -12,7 +12,7 @@ test('fonts are self-hosted and load', async ({ page }) => {
   });
   for (const [f, loaded] of ok) expect(loaded, f).toBe(true);
   const v = await page.locator('.md-card-value').evaluate((el) => { const cs = getComputedStyle(el); return { family: cs.fontFamily, weight: cs.fontWeight, ls: cs.letterSpacing, ff: cs.fontFeatureSettings, size: cs.fontSize }; });
-  expect(v.family).toMatch(/^"Space Grotesk"/);
+  expect(v.family).toMatch(/^"?Space Grotesk"?,/);
   expect(v.weight).toBe('600');
   expect(v.ff).toContain('"tnum"');
   expect(parseFloat(v.ls) / parseFloat(v.size)).toBeCloseTo(-0.02, 3);
