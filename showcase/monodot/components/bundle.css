@@ -111,8 +111,15 @@
   --component-spinner-stagger: 150ms;
   --component-skeleton-duration: 1600ms;
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
+  --ease-enter: cubic-bezier(0, 0, 0, 1); /** Decelerate: things arriving on screen. */
+  --motion-distance-sm: 4px;
+  --motion-distance-md: 8px;
+  --motion-distance-lg: 16px;
   --opacity-disabled: 0.4;
   --opacity-pressed: 0.12;
+  --size-touch-min: 48px; /** Min touch target (Android 48dp, iOS 44pt). */
+  --size-icon: 24px;
+  --size-icon-sm: 20px;
   --z-nav: 800;
   --z-tooltip: 900;
   --z-menu: 950;

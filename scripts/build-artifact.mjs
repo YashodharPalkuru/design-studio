@@ -1,5 +1,5 @@
 // Builds the classic-script bundle used by the Monodot design-system page from packages/react.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 // Tiny module wrapper: each source file becomes a function scope; imports read from earlier modules.
 const ORDER = ['icons', 'theme', 'india', 'chart', 'chart-geom', 'monodot', 'charts', 'mask', 'date-core', 'forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
 const exportsOf = {};
@@ -20,9 +20,15 @@ const wrapped = ORDER.map((m) => {
 const LAYOUT = ['Container', 'Col', 'Stack'];
 const NEW = ['forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
 const comps = [...exportsOf.monodot, ...exportsOf.charts, ...NEW.flatMap((m) => exportsOf[m])].filter((n, i, a) => /^[A-Z]/.test(n) && !LAYOUT.includes(n) && a.indexOf(n) === i);
+// The page lists the header's components as rows; an export with no preview folder shows an empty "No preview yet" row.
+// So the header names the preview folders: exports first (in export order), then group previews (Charts, Form, Loading, Toast).
+// Every export is still on window.Monodot and is documented in its group's README.
+const PREVIEWS = 'showcase/monodot/components';
+const previewDirs = readdirSync(PREVIEWS).filter((d) => d !== 'Cover' && existsSync(`${PREVIEWS}/${d}/preview.html`));
+const listed = [...comps.filter((n) => previewDirs.includes(n)), ...previewDirs.filter((d) => !comps.includes(d))];
 const body = `var __m = {};\n${wrapped.join('\n')}`;
 if (/<\/script|<!--/i.test(body)) throw new Error('bundle contains a forbidden sequence');
-const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: comps.map((name) => ({ name })) })} */`;
+const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: listed.map((name) => ({ name })) })} */`;
 mkdirSync('dist/artifact', { recursive: true });
 writeFileSync('dist/artifact/bundle.js', `${header}\n(function () {\n${body}\nwindow.Monodot = Object.assign(window.Monodot || {}, __m.monodot, __m.charts, ${NEW.map((m) => `__m['${m}']`).join(', ')}, { india: __m.india });\n})();\n`);
 // Fonts: the page loads the self-hosted files listed in showcase/monodot/tokens.json type.fonts (packages/react/fonts),
@@ -37,11 +43,25 @@ const helpers = `body { margin: 0; background: var(--bg); color: var(--ink); fon
 const css = readFileSync('packages/react/src/monodot.css', 'utf8').replace(/^body \{[^\n]*\n/m, '');
 // The page host supplies colour/space/radius tokens; component, type, z-index and state tokens come from the token build.
 const tokenCss = readFileSync('dist/monodot/web/tokens.css', 'utf8');
-const keep = /^\s*--(component-|type-|z-|opacity-pressed|opacity-disabled)/;
+// size-, motion- and ease-enter are not page token families either (icon sizes, touch target, motion distances).
+const keep = /^\s*--(component-|type-|z-|opacity-pressed|opacity-disabled|size-|motion-|ease-enter)/;
 const pickBlock = (selector) => { const i = tokenCss.indexOf(selector + ' {'); const body = tokenCss.slice(tokenCss.indexOf('{', i) + 1, tokenCss.indexOf('\n}', i)); return body.split('\n').filter((l) => keep.test(l)).join('\n'); };
 const tokenBlock = `/* Generated from dist/monodot/web/tokens.css */\n:root, [data-theme="dark"] {\n${pickBlock(':root, [data-theme="dark"]')}\n}\n[data-theme="light"] {\n${pickBlock('[data-theme="light"]')}\n}\n`;
 writeFileSync('dist/artifact/bundle.css', fonts + tokenBlock + helpers + css);
-console.log('artifact bundle:', comps.length, 'components');
+// Every var() the page CSS reads must be defined: by bundle.css, by the page's tokens.json (the page turns each token into --<name>),
+// or inline by a component (style={{ '--x': ... }}). An undefined one silently breaks a calc() on the page only (apps load all of tokens.css).
+// --font-dot is only ever the fallback inside var(--font-display, ...), which the page defines.
+{
+  const out = fonts + tokenBlock + helpers + css, js = readFileSync('dist/artifact/bundle.js', 'utf8');
+  const page = JSON.parse(readFileSync('showcase/monodot/tokens.json', 'utf8'));
+  const defined = new Set([...out.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
+  for (const fam of Object.values(page)) for (const t of fam?.tokens || []) defined.add(`--${t.name}`);
+  for (const k of Object.keys(page.type?.families || {})) defined.add(`--font-${k}`);
+  for (const [, n] of js.matchAll(/['"](--[\w-]+)['"]/g)) defined.add(n);
+  const missing = [...new Set([...out.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]))].filter((n) => !defined.has(n) && n !== '--font-dot');
+  if (missing.length) throw new Error(`page CSS reads undefined custom properties: ${missing.join(', ')}`);
+}
+console.log('artifact bundle:', comps.length, 'components,', listed.length, 'page rows');
 
 // components/index.d.ts for the page (types as docs): the package's .d.ts files in one file, one React import.
 // File-private type names that two files share (e.g. Common) get the file name as a suffix in the later file.
