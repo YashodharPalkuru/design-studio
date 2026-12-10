@@ -57,7 +57,8 @@ for (const s of report.suites || []) walk(s, s.file);
 const projects = [...new Set(rows.map((r) => r.project))].sort();
 const count = (p, st) => rows.filter((r) => r.project === p && r.state === st).length;
 const changed = rows.filter((r) => r.state !== 'same');
-const sha = (process.env.GITHUB_SHA || '').slice(0, 7);
+// On a PR, GITHUB_SHA is the temporary merge commit; REPORT_SHA (set in ci.yml) is the PR's head commit.
+const sha = (process.env.REPORT_SHA || process.env.GITHUB_SHA || '').slice(0, 7);
 
 let md = `${MARKER}\n### Visual diff ${changed.filter((r) => r.state !== 'flaky').length ? '— changes found' : '— no changes'}\n\n`;
 if (!rows.length) md += 'No screenshots were compared in this run.\n';

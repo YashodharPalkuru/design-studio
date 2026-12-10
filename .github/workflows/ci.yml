@@ -82,6 +82,8 @@ jobs:
       - name: Visual diff report
         id: vreport
         if: ${{ !cancelled() && steps.e2e.outcome != 'skipped' }}
+        env:
+          REPORT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node scripts/visual-report.mjs > /dev/null
           cat visual-diffs/summary.md >> "$GITHUB_STEP_SUMMARY"
