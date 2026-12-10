@@ -903,14 +903,17 @@ function BarChart({ title, description, data, x, xLabel, series, height, orienta
   const styles = pickStyles(series, { palette, highlight: highlightSeries }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key)); const ticks = niceTicks(lo, hi, 4);
   const t0 = ticks[0]; const t1 = ticks[ticks.length - 1];
-  const showVals = valueLabels === true || (valueLabels === 'auto' && n * m <= 12);
+  let showVals = valueLabels === true || (valueLabels === 'auto' && n * m <= 12);
   const cats = data.map((d) => xFormat(d[x]));
   const fillFor = (d, si) => (m === 1 && highlight != null && d[x] === highlight ? HIGHLIGHT : m === 1 ? styles[0].color : barFill(uid, styles[si], si));
   let body; let Hh;
   if (!horiz) {
     Hh = height ?? 240;
-    const left = Math.max(...ticks.map((t) => format(t).length)) * CHAR + 10; const top = showVals ? 20 : 10; const bottom = 26;
-    const pw = Math.max(40, W - left - 8); const ph = Hh - top - bottom; const band = pw / Math.max(1, n);
+    const left = Math.max(...ticks.map((t) => format(t).length)) * CHAR + 10; const bottom = 26;
+    const pw = Math.max(40, W - left - 8); const band = pw / Math.max(1, n);
+    // 'auto' drops value labels when the widest one cannot fit its bar slot (narrow screens); the table keeps the numbers.
+    if (valueLabels === 'auto' && showVals) { const widest = Math.max(...data.flatMap((d) => series.map((s) => format(Number(d[s.key]) || 0).length))) * CHAR; if (widest > band / m - 2) showVals = false; }
+    const top = showVals ? 20 : 10; const ph = Hh - top - bottom;
     const bw = Math.min(48, (band * 0.72) / m); const Y = linear(t0, t1, top + ph, top); const stride = labelStride(cats, pw);
     body = [
       ticks.map((t) => h('g', { key: 't' + t }, h('line', { x1: left, x2: left + pw, y1: Y(t), y2: Y(t), stroke: t === 0 ? chrome.axis : chrome.grid }), h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, format(t)))),
