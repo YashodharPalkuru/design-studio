@@ -1,0 +1,16 @@
+{
+  "size": {
+    "$type": "dimension",
+    "$description": "Platform minimums.",
+    "touch-min": {
+      "$value": "48px",
+      "$description": "Min touch target (Android 48dp, iOS 44pt)."
+    },
+    "icon": {
+      "$value": "24px"
+    },
+    "icon-sm": {
+      "$value": "20px"
+    }
+  }
+}

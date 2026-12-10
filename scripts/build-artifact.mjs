@@ -1,0 +1,23 @@
+// Builds the classic-script bundle used by the Monodot design-system page from packages/react.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+const src = readFileSync('packages/react/src/monodot.js', 'utf8');
+const names = [...src.matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1]);
+const comps = names.filter((n) => /^[A-Z]/.test(n));
+let body = src
+  .replace(/^import \* as React from 'react';$/m, 'var React = window.React;')
+  .replace(/^import \{ createPortal \} from 'react-dom';$/m, 'var createPortal = window.ReactDOM.createPortal;')
+  .replace(/^export (function|const) /gm, '$1 ');
+if (/<\/script|<!--/i.test(body)) throw new Error('bundle contains a forbidden sequence');
+const header = `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Monodot', components: comps.map((name) => ({ name })) })} */`;
+mkdirSync('dist/artifact', { recursive: true });
+writeFileSync('dist/artifact/bundle.js', `${header}\n(function () {\n${body}\nwindow.Monodot = Object.assign(window.Monodot || {}, { ${names.join(', ')} });\n})();\n`);
+const fonts = "@import url('https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap');\n";
+const helpers = `body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.md-modes { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }
+.md-pane { background: var(--bg); color: var(--ink); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.md-pane-tag { font-family: var(--font-mono); font-size: 11px; line-height: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.md-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+`;
+const css = readFileSync('packages/react/src/monodot.css', 'utf8').replace(/^body \{[^\n]*\n/m, '');
+writeFileSync('dist/artifact/bundle.css', fonts + helpers + css);
+console.log('artifact bundle:', comps.length, 'components');

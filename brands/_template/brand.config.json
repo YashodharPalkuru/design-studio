@@ -1,0 +1,9 @@
+{
+  "name": "Template",
+  "modes": [
+    "dark",
+    "light"
+  ],
+  "defaultMode": "light",
+  "description": "Copy me. Change primitives + brand.json; keep semantic names identical."
+}

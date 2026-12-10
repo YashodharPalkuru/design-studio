@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navigation" height=150 subtitle="Dark and light side by side" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>NavBar — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function Demo() {
+    return h("div", null, h(M.NavBar, { label: "Main", defaultValue: "home", items: [
+      { id: "home", icon: "home", label: "Home" }, { id: "search", icon: "search", label: "Search" },
+      { id: "alerts", icon: "bell", label: "Alerts" }, { id: "settings", icon: "sliders", label: "Settings" }, { id: "me", icon: "user", label: "Profile" }] }));
+  }
+  function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "md-modes" }, Pane("dark"), Pane("light")));
+</script>
+</body>
+</html>

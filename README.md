@@ -1,0 +1,76 @@
+# Design Studio
+
+Reusable design systems for all my projects. One source of design decisions, many brands, every platform.
+
+| Folder | What |
+|---|---|
+| `brands/`, `tokens/core/` | Design tokens (DTCG JSON). One folder per design system. |
+| `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
+| `packages/react/` | `@studio/monodot-react`: 29 accessible React components + CSS |
+| `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts |
+| `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
+
+Design systems: **Monodot** (minimal monochrome, one red signal, dot-matrix display).
+
+```
+brands/<brand>/*.json  ─┐
+tokens/core/*.json     ─┼─► npm run build ─► dist/<brand>/ web · react-native · ios · android · flutter
+                        │
+                        └─► npm run check ─► WCAG contrast gate (fails the build if a pair drops)
+```
+
+## Token tiers
+
+| Tier | Where | Example | Who changes it |
+|---|---|---|---|
+| 1. Primitives | `brands/<b>/primitives.json` | `color.red.500 = #D71921` | Brand designer |
+| 2. Semantic (per mode) | `brands/<b>/semantic.dark.json`, `semantic.light.json` | `color.accent = {color.red.500}` | Brand designer |
+| 3. Component | `brands/<b>/component.json` | `component.button.radius = {radius.pill}` | Design system owner |
+| Core (shared) | `tokens/core/` | `space.4 = 16px`, `duration.fast = 160ms` | Studio-wide |
+
+Rules:
+- Product code uses **semantic or component** tokens only. Never primitives, never hex.
+- Every brand keeps the **same semantic names**. That is what makes brands swappable.
+- Format is W3C DTCG JSON (`$value`, `$type`), built with Style Dictionary 5.8.0.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm install` | Once. |
+| `npm run build` | All brands. `npm run build -- monodot` for one. |
+| `npm run check` | Contrast gate: 15 text/control pairs × every mode. Run in CI. |
+| `npm run artifact` | Rebuild the showcase page bundle from `packages/react`. |
+| `cd packages/react && npm test` | Render + a11y smoke test of all components. |
+| `npm run new-brand -- <slug> "<Name>"` | Copies `brands/_template`. Edit its primitives + `brand.json`, build, check. |
+
+## Outputs per brand
+
+| Platform | File(s) | Use |
+|---|---|---|
+| Web CSS | `web/tokens.css` (all modes) | `<html data-theme="dark">`. Vars: `--bg`, `--space-4`, `--radius-pill`… |
+| Tailwind | `web/tailwind.preset.js` | `presets: [monodot]` → `bg-surface text-ink rounded-pill p-4` |
+| JS/TS | `web/tokens.<mode>.js` + `.d.ts` | Charts, canvas, emails |
+| React Native | `react-native/tokens.<mode>.ts` | Numbers in dp: `tokens.space[4] // 16` |
+| iOS | `ios/<Brand><Mode>.swift` | `MonodotDark.colorBg`, `CGFloat`, `TimeInterval` |
+| Android | `android/<Brand><Mode>.kt` | Compose: `16.dp`, text `16.sp`, `FontWeight(400)` |
+| Flutter | `flutter/<brand>_<mode>.dart` | `Color`, `double`, `Duration`, `FontWeight` |
+
+Web-only (not emitted to native): shadows, easing curves, breakpoints. Native apps use surface contrast + 1px border instead of shadows; use the platform's standard curves.
+
+## Verified vs not
+
+| | Status |
+|---|---|
+| Build for all 7 targets | Ran, clean |
+| TypeScript (web + RN) | Type-checked with `tsc --strict` |
+| Contrast gate | 30/30 pass (Monodot dark + light) |
+| Tailwind preset | Loads; not tested inside a Tailwind project |
+| Swift / Kotlin / Dart | Generated, **not compiled** (no toolchains here) |
+
+| React components | 28/28 server-render + a11y attribute checks pass; all 29 page previews render |
+| Interaction in a real browser | **Not yet tested** (keyboard flows, dialogs, menus) |
+
+## Not built yet
+- Native component libraries (React Native, Flutter, SwiftUI, Compose): specs and tokens are ready in `docs/components.md`.
+- Storybook, visual regression tests, Figma library, CI.

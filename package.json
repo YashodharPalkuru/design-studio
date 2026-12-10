@@ -1,0 +1,14 @@
+{
+  "name": "design-studio-tokens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "new-brand": "node scripts/new-brand.mjs",
+    "check": "node scripts/check-contrast.mjs",
+    "artifact": "node scripts/build-artifact.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  }
+}

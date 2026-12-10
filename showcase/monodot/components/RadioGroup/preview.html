@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=200 subtitle="Dark and light side by side" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RadioGroup — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function Demo() {
+    return h(M.RadioGroup,{label:"Plan",defaultValue:"pro",options:[{value:"free",label:"Free"},{value:"pro",label:"Pro",description:"₹199 / month"},{value:"team",label:"Team",disabled:true}]});
+  }
+  function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "md-modes" }, Pane("dark"), Pane("light")));
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Button
+
+Pill-shaped action with an uppercase mono label; red `primary` is the one signal per view.
+
+| Variant | Use | Tokens |
+|---|---|---|
+| `primary` | The single most important action. Max one per screen. | `accent`, `on-accent` |
+| `secondary` (default) | Everything else. | `line-strong` border, `ink` |
+| `inverse` | Strong emphasis when red would mean danger/record. | `inverse`, `on-inverse` |
+| `ghost` | Low-stakes: Skip, Later. | `ink`, no border |
+
+- Sizes: `md` 48px (default, touch), `sm` 36px (dense desktop).
+- Label: verb, 1 to 2 words, UPPERCASE via CSS. Write it in sentence case in code.
+- Icon optional, left, 20px, 1.5 stroke.
+- Focus: 2px `focus` ring, 2px offset. Disabled: `opacity-disabled`.
+- Don't: two primary buttons side by side, gradients, shadows.

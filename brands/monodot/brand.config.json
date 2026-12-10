@@ -1,0 +1,9 @@
+{
+  "name": "Monodot",
+  "modes": [
+    "dark",
+    "light"
+  ],
+  "defaultMode": "dark",
+  "description": "Minimal monochrome, one red signal, dot-matrix display."
+}

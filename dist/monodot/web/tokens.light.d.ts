@@ -1,0 +1,232 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+export const BreakpointSm: string;
+export const BreakpointMd: string;
+export const BreakpointLg: string;
+export const DurationInstant: string;
+export const DurationFast: string;
+export const DurationBase: string;
+export const DurationSlow: string;
+export const EaseStandard: [number, number, number, number];
+export const EaseExit: [number, number, number, number];
+export const OpacityDisabled: number;
+export const OpacityPressed: number;
+/** Min touch target (Android 48dp, iOS 44pt). */
+export const SizeTouchMin: string;
+export const SizeIcon: string;
+export const SizeIconSm: string;
+export const Space0: string;
+export const Space1: string;
+export const Space2: string;
+export const Space3: string;
+export const Space4: string;
+export const Space5: string;
+export const Space6: string;
+export const Space7: string;
+export const Space8: string;
+export const Space9: string;
+export const ColorNeutral0: string;
+export const ColorNeutral50: string;
+export const ColorNeutral100: string;
+export const ColorNeutral150: string;
+export const ColorNeutral400: string;
+export const ColorNeutral450: string;
+export const ColorNeutral500: string;
+export const ColorNeutral600: string;
+export const ColorNeutral650: string;
+export const ColorNeutral700: string;
+export const ColorNeutral850: string;
+export const ColorNeutral900: string;
+export const ColorNeutral950: string;
+export const ColorNeutral1000: string;
+export const ColorRed50: string;
+export const ColorRed400: string;
+export const ColorRed500: string;
+export const ColorRed950: string;
+export const ColorBg: string;
+export const ColorSurface: string;
+export const ColorSurface2: string;
+export const ColorInk: string;
+export const ColorInk2: string;
+export const ColorInk3: string;
+export const ColorLine: string;
+export const ColorLineStrong: string;
+export const ColorAccent: string;
+export const ColorOnAccent: string;
+export const ColorAccentText: string;
+export const ColorAccentSoft: string;
+export const ColorInverse: string;
+export const ColorOnInverse: string;
+export const ColorFocus: string;
+export const ColorScrim: string;
+export const Radius0: string;
+export const RadiusSm: string;
+export const RadiusMd: string;
+export const RadiusLg: string;
+export const RadiusPill: string;
+/** Dot-matrix display. Numbers and short codes only. */
+export const FontDot: [string, string, string];
+/** Text. Noto fallbacks cover Indian scripts. */
+export const FontSans: [string, string, string, string, string, string, string];
+/** UPPERCASE labels. */
+export const FontMono: [string, string, string];
+export const TypeDisplayXlFontFamily: [string, string, string];
+export const TypeDisplayXlFontSize: string;
+export const TypeDisplayXlLineHeight: string;
+export const TypeDisplayXlFontWeight: number;
+export const TypeDisplayXlLetterSpacing: string;
+export const TypeDisplayLFontFamily: [string, string, string];
+export const TypeDisplayLFontSize: string;
+export const TypeDisplayLLineHeight: string;
+export const TypeDisplayLFontWeight: number;
+export const TypeDisplayLLetterSpacing: string;
+export const TypeDisplayMFontFamily: [string, string, string];
+export const TypeDisplayMFontSize: string;
+export const TypeDisplayMLineHeight: string;
+export const TypeDisplayMFontWeight: number;
+export const TypeDisplayMLetterSpacing: string;
+export const TypeTitleFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+export const TypeTitleFontSize: string;
+export const TypeTitleLineHeight: string;
+export const TypeTitleFontWeight: number;
+export const TypeTitleLetterSpacing: string;
+export const TypeHeadingFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+export const TypeHeadingFontSize: string;
+export const TypeHeadingLineHeight: string;
+export const TypeHeadingFontWeight: number;
+export const TypeHeadingLetterSpacing: string;
+export const TypeBodyFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+export const TypeBodyFontSize: string;
+export const TypeBodyLineHeight: string;
+export const TypeBodyFontWeight: number;
+export const TypeBodyLetterSpacing: string;
+export const TypeBodySFontFamily: [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+export const TypeBodySFontSize: string;
+export const TypeBodySLineHeight: string;
+export const TypeBodySFontWeight: number;
+export const TypeBodySLetterSpacing: string;
+export const TypeLabelFontFamily: [string, string, string];
+export const TypeLabelFontSize: string;
+export const TypeLabelLineHeight: string;
+export const TypeLabelFontWeight: number;
+export const TypeLabelLetterSpacing: string;
+export const TypeCaptionFontFamily: [string, string, string];
+export const TypeCaptionFontSize: string;
+export const TypeCaptionLineHeight: string;
+export const TypeCaptionFontWeight: number;
+export const TypeCaptionLetterSpacing: string;
+export const Shadow0: string;
+export const Shadow1: string;
+export const Shadow2: string;
+export const ComponentButtonHeightMd: string;
+export const ComponentButtonHeightSm: string;
+export const ComponentButtonRadius: string;
+export const ComponentButtonPaddingX: string;
+export const ComponentButtonBgPrimary: string;
+export const ComponentButtonFgPrimary: string;
+export const ComponentButtonBorderSecondary: string;
+export const ComponentInputHeight: string;
+export const ComponentInputRadius: string;
+export const ComponentInputPaddingX: string;
+export const ComponentInputBg: string;
+export const ComponentInputBorder: string;
+export const ComponentInputBorderError: string;
+export const ComponentCardRadius: string;
+export const ComponentCardPadding: string;
+export const ComponentCardBg: string;
+export const ComponentListRowMinHeight: string;
+export const ComponentListRadius: string;
+export const ComponentListDivider: string;
+export const ComponentToggleWidth: string;
+export const ComponentToggleHeight: string;
+export const ComponentToggleTrackOn: string;
+export const ComponentToggleTrackOff: string;
+export const ComponentToggleThumbOn: string;
+export const ComponentToggleThumbOff: string;
+export const ComponentNavItemSize: string;
+export const ComponentNavIndicator: string;
+export const ComponentFocusRingWidth: string;
+export const ComponentFocusRingOffset: string;
+export const ComponentFocusRingColor: string;
+export const ComponentIconButtonSize: string;
+export const ComponentIconButtonSizeSm: string;
+export const ComponentIconButtonRadius: string;
+export const ComponentCheckboxSize: string;
+export const ComponentCheckboxRadius: string;
+export const ComponentCheckboxBgChecked: string;
+export const ComponentCheckboxMark: string;
+export const ComponentCheckboxBorder: string;
+export const ComponentSliderTrack: string;
+export const ComponentSliderFill: string;
+export const ComponentSliderThumb: string;
+export const ComponentSegmentedBg: string;
+export const ComponentSegmentedSelectedBg: string;
+export const ComponentSegmentedRadius: string;
+export const ComponentTabsIndicator: string;
+export const ComponentTabsGap: string;
+export const ComponentBadgeHeight: string;
+export const ComponentBadgeRadius: string;
+export const ComponentBadgeBg: string;
+export const ComponentAvatarSm: string;
+export const ComponentAvatarMd: string;
+export const ComponentAvatarLg: string;
+export const ComponentTableHeader: string;
+export const ComponentTableDivider: string;
+export const ComponentTableCellPaddingX: string;
+export const ComponentDialogRadius: string;
+export const ComponentDialogMaxWidth: string;
+export const ComponentDialogBg: string;
+export const ComponentDialogScrim: string;
+export const ComponentSheetMaxWidth: string;
+export const ComponentSheetHandle: string;
+export const ComponentToastBg: string;
+export const ComponentToastFg: string;
+export const ComponentToastRadius: string;
+export const ComponentToastDuration: string;
+export const ComponentTooltipBg: string;
+export const ComponentTooltipFg: string;
+export const ComponentTooltipDelay: string;
+export const ComponentMenuMinWidth: string;
+export const ComponentMenuItemHeight: string;
+export const ComponentMenuRadius: string;
+export const ComponentTopbarHeight: string;
+export const ComponentSidebarWidth: string;
+export const ComponentSidebarWidthCollapsed: string;
+export const ComponentSidebarActiveIcon: string;
+export const ComponentProgressHeight: string;
+export const ComponentProgressTrack: string;
+export const ComponentProgressFill: string;

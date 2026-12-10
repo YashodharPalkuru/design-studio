@@ -1,0 +1,16 @@
+<!-- @dsCard group="Overlays" height=120 subtitle="Dark and light side by side" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dialog — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function Demo() {
+    var s=React.useState(false);return h("div",null,h(M.Button,{onClick:function(){s[1](true);}},"Open dialog"),h(M.Dialog,{open:s[0],onClose:function(){s[1](false);},title:"Delete recording?",actions:h(React.Fragment,null,h(M.Button,{variant:"ghost",onClick:function(){s[1](false);}},"Cancel"),h(M.Button,{variant:"primary",onClick:function(){s[1](false);}},"Delete"))},"This can’t be undone."));
+  }
+  function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "md-modes" }, Pane("dark"), Pane("light")));
+</script>
+</body>
+</html>

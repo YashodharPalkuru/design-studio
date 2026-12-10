@@ -1,0 +1,42 @@
+# Component specs (all platforms)
+
+Web components live in `packages/react`. Native teams build from this table plus `component.*` tokens. Native implementations are **not built yet**; mapping shows the closest platform control to wrap.
+
+## Inventory (29)
+
+| Component | Purpose | States | Key tokens | React Native | Flutter | SwiftUI | Compose |
+|---|---|---|---|---|---|---|---|
+| Button | Action. Max 1 `primary` per view | default, hover, pressed, focus, disabled, loading | `component.button.*` | Pressable | FilledButton/OutlinedButton | Button + custom style | Button / OutlinedButton |
+| IconButton | Icon-only action; `label` required | same as Button | `component.icon-button.*` | Pressable | IconButton | Button(image) | IconButton |
+| Input | Single-line text | default, focus, error, disabled | `component.input.*` | TextInput | TextField | TextField | OutlinedTextField |
+| Textarea | Multi-line text + counter | + count | `component.input.*` | TextInput multiline | TextField maxLines | TextEditor | OutlinedTextField |
+| Select | Pick 1 of many (native picker) | default, focus, error | `component.input.*` | Picker / ActionSheet | DropdownMenu | Picker | ExposedDropdownMenu |
+| DateField | Date entry (native picker) | default, focus, error | `component.input.*` | DateTimePicker | showDatePicker | DatePicker | DatePickerDialog |
+| Checkbox | Multi-select, submitted later | off, on, focus, disabled | `component.checkbox.*` | Pressable + icon | Checkbox | Toggle(.checkbox) (macOS) / custom | Checkbox |
+| RadioGroup | 1 of 2–5 visible options | off, on, focus, disabled | `component.checkbox.*` | custom | RadioListTile | Picker(.radioGroup) / custom | RadioButton |
+| Toggle | Immediate on/off | off, on, focus, disabled | `component.toggle.*` | Switch (styled) | Switch | Toggle | Switch |
+| Slider | Value in a range, live readout | default, focus, disabled | `component.slider.*` | @react-native-community/slider | Slider | Slider | Slider |
+| SegmentedControl | 2–4 views of same content | off, on, focus | `component.segmented.*` | custom | SegmentedButton | Picker(.segmented) | SegmentedButton |
+| Tabs | Peer sections, keyboard arrows | selected, focus | `component.tabs.*` | react-native-tab-view | TabBar | TabView(.page) / custom | TabRow |
+| NavBar | Bottom app nav, 3–5 items | current, focus | `component.nav.*` | Bottom tabs (custom tabBar) | NavigationBar | TabView | NavigationBar |
+| TopBar | Title, back, actions | — | `component.topbar.*` | Stack header | AppBar | NavigationStack toolbar | TopAppBar |
+| Sidebar | Desktop/tablet nav, collapsible | current, hover, focus, collapsed | `component.sidebar.*` | Drawer | NavigationRail/Drawer | NavigationSplitView | NavigationRail |
+| Card | Widget surface, dot value, live dot | default, raised | `component.card.*` | View | Card | custom | Card |
+| List / ListItem | Grouped rows | default, pressed, focus | `component.list.*` | FlatList + Pressable | ListTile | List | ListItem |
+| Badge | Short status label | neutral, outline, accent, inverse | `component.badge.*` | View + Text | Badge/Chip | Text + capsule | Badge |
+| Avatar | Person; greyscale photo or initials | sm, md, lg | `component.avatar.*` | Image | CircleAvatar | AsyncImage + clip | AsyncImage + clip |
+| Table | Data; numbers right-aligned, tabular | hover row | `component.table.*` | FlatList rows | DataTable | Table (macOS/iPad) | LazyColumn |
+| Progress | Bar or dot segments; red marks the head | determinate, indeterminate | `component.progress.*` | View | LinearProgressIndicator | ProgressView | LinearProgressIndicator |
+| Skeleton | Loading placeholder | pulse (off with reduced motion) | `surface-2` | View + Animated | Shimmer/AnimatedOpacity | redacted(.placeholder) | placeholder modifier |
+| EmptyState | Nothing to show + 1 action | — | `font.dot`, `ink-3` | View | Column | ContentUnavailableView | Column |
+| Dialog | Blocking decision, ≤ 2 actions | open | `component.dialog.*` | Modal | AlertDialog | .alert / .sheet | AlertDialog |
+| Sheet | Contextual panel from bottom | open | `component.sheet.*` | @gorhom/bottom-sheet | showModalBottomSheet | .sheet(detents) | ModalBottomSheet |
+| Toast | Brief result, optional undo | neutral, alert | `component.toast.*` | custom / burnt | SnackBar | custom overlay | Snackbar |
+| Tooltip | Name of an icon control | hidden, shown | `component.tooltip.*` | — (use labels) | Tooltip | .help() (macOS) | PlainTooltip |
+| Menu | Overflow actions | open, item focus, danger | `component.menu.*` | ActionSheet / context menu | PopupMenuButton | Menu | DropdownMenu |
+| Icon | 24px, 1.5 stroke, round caps | sm 20, md 24 | `size.icon*` | react-native-svg / phosphor-react-native | phosphor_flutter | SF Symbols (light) or Phosphor | phosphor-icons Compose |
+
+## Writing rules
+- Labels: verb first, sentence case in code; CSS uppercases mono labels (Latin only).
+- Errors: say how to fix ("Use 8 characters or more"), not "Invalid".
+- Numbers: real values, units in `caption` style ("72%", "9 H LEFT").
