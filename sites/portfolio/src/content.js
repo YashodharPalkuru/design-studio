@@ -97,8 +97,8 @@ export const experience = [
 ];
 
 export const work = [
-  { id: 'pulse', tag: 'AWS · Serverless', title: 'Client API for a Teams-native app', body: 'API Gateway, Lambda and DynamoDB behind a workforce app, with per-client keys and usage plans.', year: '2024–' , review: 'Year range guessed from the brief. Confirm.' },
-  { id: 'fieldglass', tag: 'Integration', title: 'Approvals inside Microsoft Teams', body: 'SAP Fieldglass work orders, timesheets, expenses and SOW approvals, 8 workflow types, without leaving Teams.', year: '2024–', review: 'Year range guessed. Confirm.' },
+  { id: 'pulse', tag: 'AWS · Serverless', title: 'Client API for a Teams-native app', body: 'API Gateway, Lambda and DynamoDB behind a workforce app, with per-client keys and usage plans.', year: '2024–' },
+  { id: 'fieldglass', tag: 'Integration', title: 'Approvals inside Microsoft Teams', body: 'SAP Fieldglass work orders, timesheets, expenses and SOW approvals, 8 workflow types, without leaving Teams.', year: '2024–' },
   { id: 'workflow', tag: 'Platform', title: 'Multi-level approval engine', body: 'Unlimited approval levels, dynamic assignees and escalation, reused by every module of a hospital system.', year: '2021–22' },
   { id: 'compliance', tag: 'Compliance', title: 'GDPR and Swedish labour rules', body: 'Right-to-erasure, retention enforcement and tenure-limit alerts for temporary-worker contracts.', year: '2022–' },
   { id: 'migration', tag: 'Data', title: 'Oracle to PostgreSQL, zero data loss', body: 'Acting DBA: every environment set up, Airflow migration pipelines watched to completion.', year: '2022–' },
@@ -115,7 +115,7 @@ export const skills = [
   { group: 'Frontend', items: ['React', 'Angular', 'AngularJS', 'HTML', 'CSS'] },
   { group: 'Data & pipelines', items: ['PostgreSQL', 'Oracle', 'DynamoDB', 'Kafka', 'Apache Airflow', 'MySQL'] },
   { group: 'Cloud & infra', items: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Secrets Manager', 'GCP', 'Docker', 'Jenkins'] },
-  { group: 'AI', items: ['MCP', 'LLMs', 'RAG', 'AI agents', 'AI-assisted development', 'scikit-learn', 'TensorFlow'], review: 'Resume says "familiar" with LLMs, RAG, agents, MCP. Shown as learning, not expertise.' },
+  { group: 'AI', items: ['MCP', 'LLMs', 'RAG', 'AI agents', 'AI-assisted development', 'scikit-learn', 'TensorFlow'] },
 ];
 
 export const pillars = [

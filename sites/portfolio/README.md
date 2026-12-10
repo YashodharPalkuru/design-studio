@@ -16,10 +16,7 @@ No phone number, email or address is on the page; `npm test` fails if one is add
 
 ## Open items before going public
 
-| Item | Why |
-|---|---|
-| Year ranges on two work cards | Guessed |
-| AI skills | Resume says "familiar"; shown as learning in public |
+None. Yash answered all Verify items on 2026-12-10. The `review` field and badges stay available for future unconfirmed claims.
 
 ## Monodot friction log
 

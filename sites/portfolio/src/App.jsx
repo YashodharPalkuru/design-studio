@@ -72,7 +72,7 @@ export default function App() {
       <a href="#main" className="pf-skip">Skip to content</a>
       <Header theme={theme} onTheme={toggle} />
       <main id="main">
-        {REVIEW && (
+        {REVIEW && open.length > 0 && (
           <Container className="pf-review">
             <Alert title={`Review build: ${open.length} items need your confirmation`}>
               Items marked Verify come from your resume or LinkedIn drafts but conflict, guess, or may fall under employer policy. Build with VITE_REVIEW=0 to hide the marks.
@@ -208,7 +208,7 @@ export default function App() {
                     <Verify note={s.review} />
                   </Stack>
                   <div className="pf-chips">{s.items.map((i) => <Chip key={i} label={i} />)}</div>
-                  {s.group === 'AI' && <Text variant="body-s" tone="secondary">Learning in public: building an MCP server and writing up what works in enterprise settings.</Text>}
+                  {s.group === 'AI' && <Text variant="body-s" tone="secondary">Proficient with LLMs, RAG, AI agents and MCP. Next: an open-source MCP server and write-ups on what works in enterprise settings.</Text>}
                 </Stack>
               </Col>
             ))}
