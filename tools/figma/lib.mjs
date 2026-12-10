@@ -1,5 +1,5 @@
 // Shared helpers for the Figma export: load a brand's DTCG sources, flatten, resolve references.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -13,7 +13,11 @@ export function loadBrand(brand) {
     brand: readJson(`brands/${brand}/brand.json`),
     component: readJson(`brands/${brand}/component.json`),
   };
-  for (const mode of cfg.modes) sets[`semantic/${mode}`] = readJson(`brands/${brand}/semantic.${mode}.json`);
+  // Chart colours live in their own file per mode; they belong to the same themed set.
+  for (const mode of cfg.modes) {
+    const chart = `brands/${brand}/chart.${mode}.json`;
+    sets[`semantic/${mode}`] = deepMerge(readJson(`brands/${brand}/semantic.${mode}.json`), existsSync(chart) ? readJson(chart) : {});
+  }
   return { cfg, sets };
 }
 

@@ -670,61 +670,151 @@
         "type": "color"
       },
       "chart": {
-        "cat-1": {
-          "value": "#338ced",
-          "type": "color"
+        "mono": {
+          "1": {
+            "value": "{color.neutral.0}",
+            "type": "color",
+            "description": "Monochrome series 1 (default). Max 3 mono series."
+          },
+          "2": {
+            "value": "{color.neutral.400}",
+            "type": "color"
+          },
+          "3": {
+            "value": "{color.neutral.600}",
+            "type": "color"
+          }
         },
-        "cat-2": {
-          "value": "#e76624",
-          "type": "color"
+        "highlight": {
+          "value": "{color.accent}",
+          "type": "color",
+          "description": "The one signal: a single series or point the reader must see. Never with cat.*."
         },
-        "cat-3": {
-          "value": "#00a888",
-          "type": "color"
+        "cat": {
+          "1": {
+            "value": "#59A0F9",
+            "type": "color",
+            "description": "Categorical slot 1 (blue). Assign in order, never cycle."
+          },
+          "2": {
+            "value": "#CA8907",
+            "type": "color",
+            "description": "Categorical slot 2 (amber). Assign in order, never cycle."
+          },
+          "3": {
+            "value": "#A557AA",
+            "type": "color",
+            "description": "Categorical slot 3 (pink). Assign in order, never cycle."
+          },
+          "4": {
+            "value": "#1B9247",
+            "type": "color",
+            "description": "Categorical slot 4 (green). Assign in order, never cycle."
+          },
+          "5": {
+            "value": "#8264C8",
+            "type": "color",
+            "description": "Categorical slot 5 (violet). Assign in order, never cycle."
+          },
+          "6": {
+            "value": "#018D87",
+            "type": "color",
+            "description": "Categorical slot 6 (teal). Assign in order, never cycle."
+          }
         },
-        "cat-4": {
-          "value": "#d28e05",
-          "type": "color"
+        "other": {
+          "value": "{color.neutral.650}",
+          "type": "color",
+          "description": "Folded \"Other\" series, after the last cat slot."
         },
-        "cat-5": {
-          "value": "#e24d8b",
-          "type": "color"
+        "seq": {
+          "1": {
+            "value": "#2E2E2E",
+            "type": "color",
+            "description": "Sequential (magnitude), 1 = least. Neutral, one hue."
+          },
+          "2": {
+            "value": "#4A4A4A",
+            "type": "color"
+          },
+          "3": {
+            "value": "#696969",
+            "type": "color"
+          },
+          "4": {
+            "value": "#898989",
+            "type": "color"
+          },
+          "5": {
+            "value": "#ABABAB",
+            "type": "color"
+          },
+          "6": {
+            "value": "#D1D1D1",
+            "type": "color"
+          },
+          "7": {
+            "value": "#FFFFFF",
+            "type": "color"
+          }
         },
-        "cat-6": {
-          "value": "#0aac23",
-          "type": "color"
+        "div": {
+          "neg-3": {
+            "value": "#F75D59",
+            "type": "color",
+            "description": "Diverging: most negative / below target (red arm)."
+          },
+          "neg-2": {
+            "value": "#B54A46",
+            "type": "color"
+          },
+          "neg-1": {
+            "value": "#7A3A36",
+            "type": "color"
+          },
+          "mid": {
+            "value": "#353535",
+            "type": "color",
+            "description": "Diverging midpoint: zero / on target."
+          },
+          "neg": {
+            "value": "{color.chart.div.neg-3}",
+            "type": "color",
+            "description": "Alias: strongest negative (diverging(v) helper)."
+          },
+          "pos": {
+            "value": "{color.chart.div.pos-3}",
+            "type": "color",
+            "description": "Alias: strongest positive."
+          },
+          "pos-1": {
+            "value": "#2B5180",
+            "type": "color"
+          },
+          "pos-2": {
+            "value": "#3772BB",
+            "type": "color"
+          },
+          "pos-3": {
+            "value": "#4C99F8",
+            "type": "color",
+            "description": "Diverging: most positive / above target (blue arm)."
+          }
         },
-        "seq-1": {
-          "value": "#555555",
-          "type": "color"
+        "grid": {
+          "value": "{color.line}",
+          "type": "color",
+          "description": "Gridlines, hairline."
         },
-        "seq-2": {
-          "value": "#6e6e6e",
-          "type": "color"
+        "axis": {
+          "value": "{color.line-strong}",
+          "type": "color",
+          "description": "Baseline and axis line."
         },
-        "seq-3": {
-          "value": "#8a8a8a",
-          "type": "color"
-        },
-        "seq-4": {
-          "value": "#b8b8b8",
-          "type": "color"
-        },
-        "seq-5": {
-          "value": "#ffffff",
-          "type": "color"
-        },
-        "div-neg": {
-          "value": "#ff4d52",
-          "type": "color"
-        },
-        "div-pos": {
-          "value": "#b8b8b8",
-          "type": "color"
-        },
-        "div-mid": {
-          "value": "#2a2a2a",
-          "type": "color"
+        "label": {
+          "value": "{color.ink-2}",
+          "type": "color",
+          "description": "Axis ticks, legend, data labels."
         }
       }
     },
@@ -841,61 +931,151 @@
         "type": "color"
       },
       "chart": {
-        "cat-1": {
-          "value": "#257de0",
-          "type": "color"
+        "mono": {
+          "1": {
+            "value": "{color.neutral.1000}",
+            "type": "color",
+            "description": "Monochrome series 1 (default). Max 3 mono series."
+          },
+          "2": {
+            "value": "#404040",
+            "type": "color"
+          },
+          "3": {
+            "value": "{color.neutral.450}",
+            "type": "color"
+          }
         },
-        "cat-2": {
-          "value": "#f47230",
-          "type": "color"
+        "highlight": {
+          "value": "{color.accent}",
+          "type": "color",
+          "description": "The one signal: a single series or point the reader must see. Never with cat.*."
         },
-        "cat-3": {
-          "value": "#00b894",
-          "type": "color"
+        "cat": {
+          "1": {
+            "value": "#337BD0",
+            "type": "color",
+            "description": "Categorical slot 1 (blue). Assign in order, never cycle."
+          },
+          "2": {
+            "value": "#C38406",
+            "type": "color",
+            "description": "Categorical slot 2 (amber). Assign in order, never cycle."
+          },
+          "3": {
+            "value": "#803385",
+            "type": "color",
+            "description": "Categorical slot 3 (pink). Assign in order, never cycle."
+          },
+          "4": {
+            "value": "#026A2E",
+            "type": "color",
+            "description": "Categorical slot 4 (green). Assign in order, never cycle."
+          },
+          "5": {
+            "value": "#6040A1",
+            "type": "color",
+            "description": "Categorical slot 5 (violet). Assign in order, never cycle."
+          },
+          "6": {
+            "value": "#018D87",
+            "type": "color",
+            "description": "Categorical slot 6 (teal). Assign in order, never cycle."
+          }
         },
-        "cat-4": {
-          "value": "#f2a600",
-          "type": "color"
+        "other": {
+          "value": "{color.neutral.450}",
+          "type": "color",
+          "description": "Folded \"Other\" series, after the last cat slot."
         },
-        "cat-5": {
-          "value": "#ee7fac",
-          "type": "color"
+        "seq": {
+          "1": {
+            "value": "#E8E8E8",
+            "type": "color",
+            "description": "Sequential (magnitude), 1 = least. Neutral, one hue."
+          },
+          "2": {
+            "value": "#C4C4C4",
+            "type": "color"
+          },
+          "3": {
+            "value": "#A1A1A1",
+            "type": "color"
+          },
+          "4": {
+            "value": "#808080",
+            "type": "color"
+          },
+          "5": {
+            "value": "#606060",
+            "type": "color"
+          },
+          "6": {
+            "value": "#404040",
+            "type": "color"
+          },
+          "7": {
+            "value": "#1F1F1F",
+            "type": "color"
+          }
         },
-        "cat-6": {
-          "value": "#008a17",
-          "type": "color"
+        "div": {
+          "neg-3": {
+            "value": "#BE222A",
+            "type": "color",
+            "description": "Diverging: most negative / below target (red arm)."
+          },
+          "neg-2": {
+            "value": "#D67069",
+            "type": "color"
+          },
+          "neg-1": {
+            "value": "#EEB3AD",
+            "type": "color"
+          },
+          "mid": {
+            "value": "#E8E8E8",
+            "type": "color",
+            "description": "Diverging midpoint: zero / on target."
+          },
+          "neg": {
+            "value": "{color.chart.div.neg-3}",
+            "type": "color",
+            "description": "Alias: strongest negative (diverging(v) helper)."
+          },
+          "pos": {
+            "value": "{color.chart.div.pos-3}",
+            "type": "color",
+            "description": "Alias: strongest positive."
+          },
+          "pos-1": {
+            "value": "#AAC7EB",
+            "type": "color"
+          },
+          "pos-2": {
+            "value": "#5D94DA",
+            "type": "color"
+          },
+          "pos-3": {
+            "value": "#0961BB",
+            "type": "color",
+            "description": "Diverging: most positive / above target (blue arm)."
+          }
         },
-        "seq-1": {
-          "value": "#a6a6a6",
-          "type": "color"
+        "grid": {
+          "value": "{color.line}",
+          "type": "color",
+          "description": "Gridlines, hairline."
         },
-        "seq-2": {
-          "value": "#8a8a8a",
-          "type": "color"
+        "axis": {
+          "value": "{color.line-strong}",
+          "type": "color",
+          "description": "Baseline and axis line."
         },
-        "seq-3": {
-          "value": "#6e6e6e",
-          "type": "color"
-        },
-        "seq-4": {
-          "value": "#4a4a4a",
-          "type": "color"
-        },
-        "seq-5": {
-          "value": "#111111",
-          "type": "color"
-        },
-        "div-neg": {
-          "value": "#d71921",
-          "type": "color"
-        },
-        "div-pos": {
-          "value": "#4a4a4a",
-          "type": "color"
-        },
-        "div-mid": {
-          "value": "#efefef",
-          "type": "color"
+        "label": {
+          "value": "{color.ink-2}",
+          "type": "color",
+          "description": "Axis ticks, legend, data labels."
         }
       }
     },

@@ -65,20 +65,54 @@ export const ColorInverse: string;
 export const ColorOnInverse: string;
 export const ColorFocus: string;
 export const ColorScrim: string;
+/** Monochrome series 1 (default). Max 3 mono series. */
+export const ColorChartMono1: string;
+export const ColorChartMono2: string;
+export const ColorChartMono3: string;
+/** The one signal: a single series or point the reader must see. Never with cat.*. */
+export const ColorChartHighlight: string;
+/** Categorical slot 1 (blue). Assign in order, never cycle. */
 export const ColorChartCat1: string;
+/** Categorical slot 2 (amber). Assign in order, never cycle. */
 export const ColorChartCat2: string;
+/** Categorical slot 3 (pink). Assign in order, never cycle. */
 export const ColorChartCat3: string;
+/** Categorical slot 4 (green). Assign in order, never cycle. */
 export const ColorChartCat4: string;
+/** Categorical slot 5 (violet). Assign in order, never cycle. */
 export const ColorChartCat5: string;
+/** Categorical slot 6 (teal). Assign in order, never cycle. */
 export const ColorChartCat6: string;
+/** Folded "Other" series, after the last cat slot. */
+export const ColorChartOther: string;
+/** Sequential (magnitude), 1 = least. Neutral, one hue. */
 export const ColorChartSeq1: string;
 export const ColorChartSeq2: string;
 export const ColorChartSeq3: string;
 export const ColorChartSeq4: string;
 export const ColorChartSeq5: string;
-export const ColorChartDivNeg: string;
-export const ColorChartDivPos: string;
+export const ColorChartSeq6: string;
+export const ColorChartSeq7: string;
+/** Diverging: most negative / below target (red arm). */
+export const ColorChartDivNeg3: string;
+export const ColorChartDivNeg2: string;
+export const ColorChartDivNeg1: string;
+/** Diverging midpoint: zero / on target. */
 export const ColorChartDivMid: string;
+/** Alias: strongest negative (diverging(v) helper). */
+export const ColorChartDivNeg: string;
+/** Alias: strongest positive. */
+export const ColorChartDivPos: string;
+export const ColorChartDivPos1: string;
+export const ColorChartDivPos2: string;
+/** Diverging: most positive / above target (blue arm). */
+export const ColorChartDivPos3: string;
+/** Gridlines, hairline. */
+export const ColorChartGrid: string;
+/** Baseline and axis line. */
+export const ColorChartAxis: string;
+/** Axis ticks, legend, data labels. */
+export const ColorChartLabel: string;
 export const Radius0: string;
 export const RadiusSm: string;
 export const RadiusMd: string;

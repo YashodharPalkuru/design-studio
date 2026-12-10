@@ -47,7 +47,7 @@ jobs:
         run: |
           npm run figma
           npm run figma:check
-      - name: Contrast check (WCAG pairs)
+      - name: Contrast check (WCAG pairs, chart colours)
         run: npm run check
       - name: Sync native packages
         run: npm run sync:native

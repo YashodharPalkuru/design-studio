@@ -1,0 +1,124 @@
+{
+  "color": {
+    "$type": "color",
+    "chart": {
+      "$description": "Chart colours. Rules: docs/charts.md. Checked by scripts/check-chart.mjs.",
+      "mono": {
+        "1": {
+          "$value": "{color.neutral.0}",
+          "$description": "Monochrome series 1 (default). Max 3 mono series."
+        },
+        "2": {
+          "$value": "{color.neutral.400}"
+        },
+        "3": {
+          "$value": "{color.neutral.600}"
+        }
+      },
+      "highlight": {
+        "$value": "{color.accent}",
+        "$description": "The one signal: a single series or point the reader must see. Never with cat.*."
+      },
+      "cat": {
+        "1": {
+          "$value": "#59A0F9",
+          "$description": "Categorical slot 1 (blue). Assign in order, never cycle."
+        },
+        "2": {
+          "$value": "#CA8907",
+          "$description": "Categorical slot 2 (amber). Assign in order, never cycle."
+        },
+        "3": {
+          "$value": "#A557AA",
+          "$description": "Categorical slot 3 (pink). Assign in order, never cycle."
+        },
+        "4": {
+          "$value": "#1B9247",
+          "$description": "Categorical slot 4 (green). Assign in order, never cycle."
+        },
+        "5": {
+          "$value": "#8264C8",
+          "$description": "Categorical slot 5 (violet). Assign in order, never cycle."
+        },
+        "6": {
+          "$value": "#018D87",
+          "$description": "Categorical slot 6 (teal). Assign in order, never cycle."
+        }
+      },
+      "other": {
+        "$value": "{color.neutral.650}",
+        "$description": "Folded \"Other\" series, after the last cat slot."
+      },
+      "seq": {
+        "1": {
+          "$value": "#2E2E2E",
+          "$description": "Sequential (magnitude), 1 = least. Neutral, one hue."
+        },
+        "2": {
+          "$value": "#4A4A4A"
+        },
+        "3": {
+          "$value": "#696969"
+        },
+        "4": {
+          "$value": "#898989"
+        },
+        "5": {
+          "$value": "#ABABAB"
+        },
+        "6": {
+          "$value": "#D1D1D1"
+        },
+        "7": {
+          "$value": "#FFFFFF"
+        }
+      },
+      "div": {
+        "neg-3": {
+          "$value": "#F75D59",
+          "$description": "Diverging: most negative / below target (red arm)."
+        },
+        "neg-2": {
+          "$value": "#B54A46"
+        },
+        "neg-1": {
+          "$value": "#7A3A36"
+        },
+        "mid": {
+          "$value": "#353535",
+          "$description": "Diverging midpoint: zero / on target."
+        },
+        "neg": {
+          "$value": "{color.chart.div.neg-3}",
+          "$description": "Alias: strongest negative (diverging(v) helper)."
+        },
+        "pos": {
+          "$value": "{color.chart.div.pos-3}",
+          "$description": "Alias: strongest positive."
+        },
+        "pos-1": {
+          "$value": "#2B5180"
+        },
+        "pos-2": {
+          "$value": "#3772BB"
+        },
+        "pos-3": {
+          "$value": "#4C99F8",
+          "$description": "Diverging: most positive / above target (blue arm)."
+        }
+      },
+      "grid": {
+        "$value": "{color.line}",
+        "$description": "Gridlines, hairline."
+      },
+      "axis": {
+        "$value": "{color.line-strong}",
+        "$description": "Baseline and axis line."
+      },
+      "label": {
+        "$value": "{color.ink-2}",
+        "$description": "Axis ticks, legend, data labels."
+      }
+    }
+  }
+}

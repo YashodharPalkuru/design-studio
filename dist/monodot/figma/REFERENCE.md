@@ -57,20 +57,36 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/on-inverse | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
 | color/focus | color/red/400 → #FF4D52 | color/red/500 → #D71921 |
 | color/scrim | #000000A3 | #00000066 |
-| color/chart/cat-1 | #338CED | #257DE0 |
-| color/chart/cat-2 | #E76624 | #F47230 |
-| color/chart/cat-3 | #00A888 | #00B894 |
-| color/chart/cat-4 | #D28E05 | #F2A600 |
-| color/chart/cat-5 | #E24D8B | #EE7FAC |
-| color/chart/cat-6 | #0AAC23 | #008A17 |
-| color/chart/seq-1 | #555555 | #A6A6A6 |
-| color/chart/seq-2 | #6E6E6E | #8A8A8A |
-| color/chart/seq-3 | #8A8A8A | #6E6E6E |
-| color/chart/seq-4 | #B8B8B8 | #4A4A4A |
-| color/chart/seq-5 | #FFFFFF | #111111 |
-| color/chart/div-neg | #FF4D52 | #D71921 |
-| color/chart/div-pos | #B8B8B8 | #4A4A4A |
-| color/chart/div-mid | #2A2A2A | #EFEFEF |
+| color/chart/mono/1 | color/neutral/0 → #FFFFFF | color/neutral/1000 → #000000 |
+| color/chart/mono/2 | color/neutral/400 → #A6A6A6 | #404040 |
+| color/chart/mono/3 | color/neutral/600 → #6E6E6E | color/neutral/450 → #8C8C8C |
+| color/chart/highlight | color/accent → #D71921 | color/accent → #D71921 |
+| color/chart/cat/1 | #59A0F9 | #337BD0 |
+| color/chart/cat/2 | #CA8907 | #C38406 |
+| color/chart/cat/3 | #A557AA | #803385 |
+| color/chart/cat/4 | #1B9247 | #026A2E |
+| color/chart/cat/5 | #8264C8 | #6040A1 |
+| color/chart/cat/6 | #018D87 | #018D87 |
+| color/chart/other | color/neutral/650 → #6B6B6B | color/neutral/450 → #8C8C8C |
+| color/chart/seq/1 | #2E2E2E | #E8E8E8 |
+| color/chart/seq/2 | #4A4A4A | #C4C4C4 |
+| color/chart/seq/3 | #696969 | #A1A1A1 |
+| color/chart/seq/4 | #898989 | #808080 |
+| color/chart/seq/5 | #ABABAB | #606060 |
+| color/chart/seq/6 | #D1D1D1 | #404040 |
+| color/chart/seq/7 | #FFFFFF | #1F1F1F |
+| color/chart/div/neg-3 | #F75D59 | #BE222A |
+| color/chart/div/neg-2 | #B54A46 | #D67069 |
+| color/chart/div/neg-1 | #7A3A36 | #EEB3AD |
+| color/chart/div/mid | #353535 | #E8E8E8 |
+| color/chart/div/neg | color/chart/div/neg-3 → #F75D59 | color/chart/div/neg-3 → #BE222A |
+| color/chart/div/pos | color/chart/div/pos-3 → #4C99F8 | color/chart/div/pos-3 → #0961BB |
+| color/chart/div/pos-1 | #2B5180 | #AAC7EB |
+| color/chart/div/pos-2 | #3772BB | #5D94DA |
+| color/chart/div/pos-3 | #4C99F8 | #0961BB |
+| color/chart/grid | color/line → #262626 | color/line → #DEDEDE |
+| color/chart/axis | color/line-strong → #6B6B6B | color/line-strong → #8C8C8C |
+| color/chart/label | color/ink-2 → #A6A6A6 | color/ink-2 → #555555 |
 
 ## Component tokens
 

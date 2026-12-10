@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monodot charts</title>
+<link rel="stylesheet" href="../../../dist/monodot/web/tokens.css">
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; }
+  .pane { background: var(--bg); color: var(--ink); padding: 24px; display: grid; gap: 16px; }
+  .card { background: var(--surface); border-radius: 12px; padding: 16px; }
+  h2 { font: 400 11px/14px "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--chart-label); margin: 0 0 10px; }
+  .sw { display: flex; gap: 4px; }
+  .sw i { flex: 1; height: 28px; border-radius: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font: 11px Inter, system-ui, sans-serif; fill: var(--chart-label); }
+</style>
+</head>
+<body>
+<div class="modes">
+  <div class="pane" data-theme="dark"></div>
+  <div class="pane" data-theme="light"></div>
+</div>
+<script>
+const sw = (names) => `<div class="sw">${names.map((n) => `<i title="${n}" style="background:var(--chart-${n})"></i>`).join('')}</div>`;
+const card = (title, body) => `<div class="card"><h2>${title}</h2>${body}</div>`;
+// Mono + highlight line chart
+const series = [[12, 14, 13, 16, 15, 17], [8, 9, 11, 10, 12, 11], [5, 6, 5, 7, 6, 8], [6, 8, 12, 15, 19, 24]];
+const x = (i) => 30 + i * 52, y = (v) => 130 - v * 4.5;
+const line = (s, c, w = 2) => `<polyline fill="none" stroke="var(--chart-${c})" stroke-width="${w}" stroke-linejoin="round" points="${s.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`;
+const grid = [0, 10, 20].map((v) => `<line x1="30" x2="290" y1="${y(v)}" y2="${y(v)}" stroke="var(--chart-${v ? 'grid' : 'axis'})"/><text x="4" y="${y(v) + 4}">${v}L</text>`).join('');
+const lines = `<svg viewBox="0 0 330 140">${grid}${line(series[0], 'mono-1')}${line(series[1], 'mono-2')}${line(series[2], 'mono-3')}${line(series[3], 'highlight')}
+  <text x="294" y="${y(24) + 4}">UPI</text><text x="294" y="${y(17) + 4}">Card</text><text x="294" y="${y(11) + 4}">Cash</text><text x="294" y="${y(8) + 4}">EMI</text></svg>`;
+// Categorical stacked bar
+const vals = [[30, 20, 15, 12, 10, 8, 5], [25, 22, 18, 10, 12, 6, 7], [28, 18, 16, 14, 9, 9, 6]];
+const cats = ['cat-1', 'cat-2', 'cat-3', 'cat-4', 'cat-5', 'cat-6', 'other'];
+const bars = `<svg viewBox="0 0 330 96">${vals.map((r, j) => { let acc = 0; return r.map((v, i) => { const w = v * 2.9; const s = `<rect x="${acc}" y="${j * 32}" width="${w - 2}" height="24" rx="2" fill="var(--chart-${cats[i]})"/>`; acc += w; return s; }).join(''); }).join('')}</svg>`;
+// Heatmap (sequential) and diverging bars
+const heat = `<svg viewBox="0 0 330 64">${Array.from({ length: 28 }, (_, i) => `<rect x="${(i % 14) * 23.5}" y="${Math.floor(i / 14) * 32}" width="21.5" height="30" rx="2" fill="var(--chart-seq-${1 + ((i * 5) % 7)})"/>`).join('')}</svg>`;
+const div = ['neg-3', 'neg-2', 'neg-1', 'mid', 'pos-1', 'pos-2', 'pos-3'];
+const dv = [-18, -11, -4, 0.6, 5, 12, 20];
+const divBars = `<svg viewBox="0 0 330 70"><line x1="165" x2="165" y1="0" y2="70" stroke="var(--chart-axis)"/>${dv.map((v, i) => `<rect x="${v < 0 ? 165 + v * 7 : 165}" y="${i * 10}" width="${Math.max(2, Math.abs(v) * 7)}" height="8" rx="2" fill="var(--chart-div-${div[i]})"/>`).join('')}</svg>`;
+const html = card('Mono + highlight (default)', lines) + card('Categorical 1-6 + other', sw(cats) + '<div style="height:12px"></div>' + bars)
+  + card('Sequential (magnitude)', sw(['seq-1', 'seq-2', 'seq-3', 'seq-4', 'seq-5', 'seq-6', 'seq-7']) + '<div style="height:12px"></div>' + heat)
+  + card('Diverging (vs target)', sw(div.map((n) => 'div-' + n)) + '<div style="height:12px"></div>' + divBars);
+document.querySelectorAll('.pane').forEach((p) => (p.innerHTML = `<h2>${p.dataset.theme}</h2>` + html));
+</script>
+</body>
+</html>
