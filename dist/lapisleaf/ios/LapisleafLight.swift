@@ -98,6 +98,11 @@ public class LapisleafLight {
     public static let componentButtonPaddingX = CGFloat(24)
     public static let componentButtonRadius = CGFloat(12) /** Secondary, inverse, ghost and small buttons (12px). Primary stays pill. */
     public static let componentButtonRadiusPrimary = CGFloat(999) /** Primary button at default (48px) size only. */
+    public static let componentCalendarCellSize = CGFloat(44) /** Day button. Meets the 44px hit area on touch. */
+    public static let componentCalendarRangeBg = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
+    public static let componentCalendarSelectedBg = UIColor(red: 0.090, green: 0.102, blue: 0.129, alpha: 1) /** Selected day and range ends. Ink, not accent (red budget). */
+    public static let componentCalendarSelectedFg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
+    public static let componentCalendarTodayMark = UIColor(red: 0.090, green: 0.102, blue: 0.129, alpha: 1)
     public static let componentCardBg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
     public static let componentCardPadding = CGFloat(24)
     public static let componentCardRadius = CGFloat(20)
@@ -107,10 +112,19 @@ public class LapisleafLight {
     public static let componentCheckboxMark = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
     public static let componentCheckboxRadius = CGFloat(7)
     public static let componentCheckboxSize = CGFloat(20)
+    public static let componentCommandActiveBg = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
+    public static let componentCommandListMaxHeight = CGFloat(400)
+    public static let componentCommandWidth = CGFloat(640)
+    public static let componentDataTableCardGap = CGFloat(12)
+    public static let componentDataTableHeaderBg = UIColor(red: 0.965, green: 0.957, blue: 0.933, alpha: 1) /** Sticky header background; matches the page. */
+    public static let componentDataTableRowHeight = CGFloat(48)
+    public static let componentDataTableSelectedBg = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
     public static let componentDialogBg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
     public static let componentDialogMaxWidth = CGFloat(440)
     public static let componentDialogRadius = CGFloat(20)
     public static let componentDialogScrim = UIColor(red: 0.090, green: 0.102, blue: 0.129, alpha: 0.3215686274509804)
+    public static let componentErrorSummaryBorder = UIColor(red: 0.663, green: 0.227, blue: 0.149, alpha: 1) /** Lapisleaf: errors use danger, not the accent. */
+    public static let componentErrorSummaryBorderWidth = CGFloat(4)
     public static let componentFocusRingColor = UIColor(red: 0.227, green: 0.435, blue: 0.690, alpha: 1)
     public static let componentFocusRingOffset = CGFloat(2)
     public static let componentFocusRingWidth = CGFloat(3)
@@ -132,6 +146,8 @@ public class LapisleafLight {
     public static let componentMenuRadius = CGFloat(12)
     public static let componentNavIndicator = UIColor(red: 0.184, green: 0.384, blue: 0.639, alpha: 1)
     public static let componentNavItemSize = CGFloat(56)
+    public static let componentPageTransitionDistance = CGFloat(8)
+    public static let componentPageTransitionDuration = TimeInterval(0.24)
     public static let componentProgressDotSize = CGFloat(8)
     public static let componentProgressFill = UIColor(red: 0.227, green: 0.435, blue: 0.690, alpha: 1)
     public static let componentProgressHeight = CGFloat(6)
@@ -149,6 +165,8 @@ public class LapisleafLight {
     public static let componentSliderFill = UIColor(red: 0.227, green: 0.435, blue: 0.690, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)
     public static let componentSliderTrack = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
+    public static let componentSnackbarActionMinDuration = TimeInterval(10) /** Messages with an action stay at least this long (Material 3). */
+    public static let componentSnackbarDuration = TimeInterval(6)
     public static let componentSpinnerDuration = TimeInterval(0.9)
     public static let componentSpinnerStagger = TimeInterval(0.15)
     public static let componentTableCellPaddingX = CGFloat(16)
@@ -159,6 +177,7 @@ public class LapisleafLight {
     public static let componentToastBg = UIColor(red: 0.090, green: 0.102, blue: 0.129, alpha: 1)
     public static let componentToastDuration = TimeInterval(4)
     public static let componentToastFg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
+    public static let componentToastMaxVisible = CGFloat(3) /** Toasts shown at once; more wait in a queue. */
     public static let componentToastRadius = CGFloat(20)
     public static let componentToggleHeight = CGFloat(32)
     public static let componentToggleThumbOff = UIColor(red: 0.290, green: 0.302, blue: 0.337, alpha: 1)
@@ -170,6 +189,9 @@ public class LapisleafLight {
     public static let componentTooltipDelay = TimeInterval(0.4)
     public static let componentTooltipFg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
     public static let componentTopbarHeight = CGFloat(64)
+    public static let componentTreeIndent = CGFloat(20)
+    public static let componentTreeRowHeight = CGFloat(40)
+    public static let componentTreeSelectedBg = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
     public static let durationBase = TimeInterval(0.24)
     public static let durationFast = TimeInterval(0.16)
     public static let durationInstant = TimeInterval(0.1)
@@ -177,6 +199,9 @@ public class LapisleafLight {
     public static let fontDot = "Newsreader" /** Display serif (bookish). Token name 'dot' kept for component compatibility. */
     public static let fontMono = "IBM Plex Mono" /** Labels and figures. */
     public static let fontSans = "Public Sans" /** Text. Noto fallbacks cover Indian scripts. */
+    public static let motionDistanceLg = CGFloat(16)
+    public static let motionDistanceMd = CGFloat(8)
+    public static let motionDistanceSm = CGFloat(4)
     public static let opacityDisabled = CGFloat(0.4)
     public static let opacityPressed = CGFloat(0.12)
     public static let radius0 = CGFloat(0)

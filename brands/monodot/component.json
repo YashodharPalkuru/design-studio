@@ -305,6 +305,11 @@
       "duration": {
         "$type": "duration",
         "$value": "4000ms"
+      },
+      "max-visible": {
+        "$type": "number",
+        "$value": 3,
+        "$description": "Toasts shown at once; more wait in a queue."
       }
     },
     "tooltip": {
@@ -398,6 +403,113 @@
         "$type": "dimension",
         "$value": "44px",
         "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size."
+      }
+    },
+    "data-table": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "header-bg": {
+        "$type": "color",
+        "$value": "{color.bg}",
+        "$description": "Sticky header background; matches the page."
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "card-gap": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      }
+    },
+    "calendar": {
+      "cell-size": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Day button. Meets the 44px hit area on touch."
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.inverse}",
+        "$description": "Selected day and range ends. Ink, not accent (red budget)."
+      },
+      "selected-fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "range-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "today-mark": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      }
+    },
+    "tree": {
+      "indent": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "row-height": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      }
+    },
+    "command": {
+      "width": {
+        "$type": "dimension",
+        "$value": "640px"
+      },
+      "list-max-height": {
+        "$type": "dimension",
+        "$value": "400px"
+      },
+      "active-bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      }
+    },
+    "snackbar": {
+      "duration": {
+        "$type": "duration",
+        "$value": "6000ms"
+      },
+      "action-min-duration": {
+        "$type": "duration",
+        "$value": "10000ms",
+        "$description": "Messages with an action stay at least this long (Material 3)."
+      }
+    },
+    "error-summary": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.accent-text}",
+        "$description": "Errors may use red (red budget)."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "4px"
+      }
+    },
+    "page-transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.base}"
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": "{motion.distance.md}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{ease.enter}"
       }
     }
   }

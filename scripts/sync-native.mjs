@@ -10,4 +10,5 @@ for (const m of ['dark', 'light']) {
 }
 copyFileSync('packages/react/src/icons.js', 'packages/react-native/src/icons.js');
 copyFileSync('packages/react/src/chart-geom.js', 'packages/react-native/src/chart-geom.js');
+for (const f of ['mask.js', 'date-core.js']) copyFileSync(`packages/react/src/${f}`, `packages/react-native/src/${f}`);
 console.log('native packages synced');

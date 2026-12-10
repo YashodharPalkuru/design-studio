@@ -6,8 +6,32 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ### Added
 - Brand `lapisleaf`: light-first, lapis-blue accent `#3A6FB0`, Newsreader / Public Sans / IBM Plex Mono (OFL, self-hosted). See `docs/brands/lapisleaf.md`.
-- Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Error hint, error Alert and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
+- Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Field errors, error hint, error Alert, ErrorSummary links and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
 - `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.
+
+## 0.6.0 (2026-12-10)
+
+Advanced components, built by reference (WAI-ARIA APG patterns; behaviour from Radix, React Aria, TanStack Table, cmdk, GOV.UK, Material 3). React Native package 0.3.0. No new runtime dependencies.
+
+### Added
+- `@studio/monodot-react/data-table`: `DataTable` with sorting (`aria-sort`, numeric collation), search and select filters, column visibility, pagination with page size, row selection (indeterminate header, bulk actions), loading / empty / no results / error + retry, APG keyboard grid (one tab stop), sticky header (`maxHeight`), card layout below 600px container width, `manual` server mode. `processRows` helper.
+- `@studio/monodot-react/dates`: `Calendar` (single or range, 1 or 2 months), `DatePicker`, `DateRangePicker`. Today in IST, day-first typing (DD/MM/YYYY), weeks start Sunday, presets incl. this/last financial year, English or Hindi (`locale="hi"`), bottom sheet on phones. Pure helpers in `date-core.js`.
+- Toast queue: up to 3 visible (`component.toast.max-visible`), the rest queue (no longer dropped); pause on hover, focus and hidden tab; F8 focuses, Escape dismisses; `toast.snackbar`, `toast.promise`, `toast.update`, `toast.dismiss`, `toast.clear`; `useSnackbar()`. Alerts go to an assertive live region. Actions keep a message at least 10s.
+- `@studio/monodot-react/command`: `CommandPalette` (⌘K / Ctrl+K, groups, ranked fuzzy filter, shortcuts, disabled items) and `CommandButton`.
+- `@studio/monodot-react/tree`: `TreeView` (APG tree: arrows, type-ahead, `*`, single/multiple/none selection).
+- `@studio/monodot-react/forms`: `Field` (label, hint, error, "(optional)" for any control), `useForm` + `Form` with `ErrorSummary` (GOV.UK pattern), `AmountInput` (₹ lakh/crore grouping while typing, stable caret), `PhoneInput` (+91, paste-safe), `maskAmountIN`, `maskPhoneIN`, `isMobileIN`.
+- `@studio/monodot-react/motion`: `PageTransition` (fade + 8px rise, focus to new page, none under reduced motion), `LoadingRegion` (delayed skeleton, no flash), `SkeletonText`, `SkeletonCard`, `usePrefersReducedMotion`, `useDelayedFlag`.
+- Tokens: `ease.enter`, `motion.distance.sm/md/lg`, `component.page-transition.*`, `component.data-table.*`, `component.calendar.*`, `component.tree.*`, `component.command.*`, `component.snackbar.*`, `component.error-summary.*`, `component.toast.max-visible`. Also in `brands/_template`.
+- 11 icons: arrow-up, arrow-down, arrow-up-down, columns-3, command, corner-down-left, folder-open, chevrons-left, chevrons-right, circle-x, calendar-range.
+- React Native 0.3.0: `AmountInput`, `PhoneInput`, `ErrorSummary`, `ToastProvider` / `useToast` / `useSnackbar`, `Calendar`, `DateRangePicker`, `SkeletonText` (shared `mask.js`, `date-core.js`).
+- Docs: `docs/advanced-components.md` (references, keyboard, limits), `docs/motion.md`, `docs/content-writing.md` (English and Hindi). Showcase previews for the new components.
+
+### Changed
+- Toast region is a labelled `section` ("Notifications (F8)") with polite and assertive lists; the snackbar sits below toasts.
+- Under reduced motion, dialogs, sheets, toasts, popovers and skeletons no longer move at all (were 1ms).
+
+### Fixed
+- `test/icon.test.mjs` exited before its regression check ran.
 
 ## 0.5.0 (2026-12-10)
 

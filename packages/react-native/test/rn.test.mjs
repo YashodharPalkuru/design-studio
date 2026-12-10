@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import * as M from '../src/index.js';
+import { announced } from 'react-native';
 const h = React.createElement;
 const render = (el, mode = 'dark', locale = 'en') => { let r; act(() => { r = TestRenderer.create(h(M.MonodotProvider, { mode, locale }, el)); }); return r; };
 const find = (r, pred) => r.root.findAll((n) => typeof n.type === 'string' && pred(n.props));
@@ -87,6 +88,45 @@ ok('0.5.0 charts: one accessible image each, chart tokens, highlight', () => {
     assert.match(one(d, (x) => x.accessibilityRole === 'image').props.accessibilityLabel, /Total 4\. MF 75%, EPF 25%\./);
     assert.match(one(render(h(M.Sparkline, { data: [1, 3, 2], label: 'Trend' }), mode), (x) => x.accessibilityRole === 'image').props.accessibilityLabel, /^Trend: 1 to 2, low 1, high 3$/);
   }
+});
+// 0.3.0
+ok('AmountInput and PhoneInput mask as you type and report plain digits', () => {
+  let got; const r = render(h(M.AmountInput, { label: 'Amount', onChange: (v) => { got = v; } }));
+  const inp = one(r, (x) => x.accessibilityLabel === 'Amount' && 'onChangeText' in x);
+  act(() => inp.props.onChangeText('1234567.891')); assert.equal(got, '1234567.89');
+  assert.equal(one(r, (x) => x.accessibilityLabel === 'Amount' && 'onChangeText' in x).props.value, '12,34,567.89');
+  assert.equal(inp.props.keyboardType, 'decimal-pad');
+  const p = render(h(M.PhoneInput, { label: 'Mobile', value: '9876543210' })); assert.equal(one(p, (x) => x.accessibilityLabel === 'Mobile' && 'onChangeText' in x).props.value, '98765 43210');
+});
+ok('ErrorSummary: alert role, links, announces', () => {
+  let pressed; const r = render(h(M.ErrorSummary, { errors: [{ id: 'amt', message: 'Enter an amount' }], onPressError: (id) => { pressed = id; } }));
+  one(r, (x) => x.accessibilityRole === 'alert'); act(() => one(r, (x) => x.accessibilityRole === 'link').props.onPress()); assert.equal(pressed, 'amt');
+  assert.ok(announced.some((s) => /There is a problem\. Enter an amount/.test(s)));
+});
+ok('Toasts: queue of max-visible, snackbar one at a time with action', () => {
+  let api; function Grab() { api = M.useToast(); return null; }
+  const r = render(h(M.ToastProvider, null, h(Grab)));
+  act(() => { for (let i = 0; i < 5; i++) api('Msg ' + i, { persist: true }); });
+  assert.equal(find(r, (x) => x.accessibilityLiveRegion === 'polite').length, 3);
+  let undo = 0; act(() => { api.snackbar('Archived', { persist: true, action: { label: 'Undo', onPress: () => { undo++; } } }); api.snackbar('Second', { persist: true }); });
+  assert.equal(find(r, (x) => x.accessibilityLiveRegion === 'polite').length, 4);
+  act(() => r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.findAll((m) => m.props.children === 'Undo').length > 0)[0].props.onPress());
+  assert.equal(undo, 1); assert.ok(announced.includes('Archived. Undo available'));
+});
+ok('Calendar: labels, selection state, range in two taps, Hindi', () => {
+  let v; const r = render(h(M.Calendar, { range: true, today: '2026-12-10', onChange: (x) => { v = x; } }));
+  const day = (lbl) => one(r, (x) => x.accessibilityRole === 'button' && x.accessibilityLabel === lbl);
+  act(() => day('Tuesday, 15 December 2026').props.onPress()); act(() => day('Tuesday, 8 December 2026').props.onPress());
+  assert.deepEqual(v, { start: '2026-12-08', end: '2026-12-15' });
+  const hi = render(h(M.Calendar, { value: '2026-12-10', today: '2026-12-10', locale: 'hi', min: '2026-12-05' }));
+  const sel = one(hi, (x) => x.accessibilityLabel === 'गुरुवार, 10 दिसंबर 2026, आज'); assert.equal(sel.props.accessibilityState.selected, true);
+  assert.equal(one(hi, (x) => x.accessibilityLabel === 'शुक्रवार, 4 दिसंबर 2026').props.accessibilityState.disabled, true);
+});
+ok('DateRangePicker: preset picks a range', () => {
+  let v; const r = render(h(M.DateRangePicker, { label: 'Period', today: '2026-12-10', onChange: (x) => { v = x; } }));
+  act(() => one(r, (x) => x.accessibilityLabel === 'Period: Choose dates').props.onPress());
+  act(() => r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.findAll((m) => m.props.children === 'Last 7 days').length > 0)[0].props.onPress());
+  assert.deepEqual(v, { start: '2026-12-04', end: '2026-12-10' });
 });
 ok('Provider required', () => assert.throws(() => TestRenderer.create(h(M.Text, null, 'x')), /MonodotProvider/));
 console.log(`${n} groups passed (stubbed react-native: structure and props only)`);

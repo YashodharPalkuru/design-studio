@@ -1,10 +1,10 @@
 import type * as React from 'react';
-export type IconName = 'house' | 'search' | 'bell' | 'sliders-horizontal' | 'user' | 'users' | 'wifi' | 'moon' | 'sun' | 'battery-medium' | 'plus' | 'minus' | 'check' | 'x' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'chevron-up' | 'arrow-left' | 'arrow-right' | 'menu' | 'ellipsis' | 'ellipsis-vertical' | 'calendar' | 'clock' | 'info' | 'triangle-alert' | 'circle-check' | 'trash-2' | 'pencil' | 'copy' | 'share-2' | 'download' | 'upload' | 'external-link' | 'link' | 'log-out' | 'log-in' | 'settings' | 'lock' | 'eye' | 'eye-off' | 'mail' | 'phone' | 'map-pin' | 'heart' | 'star' | 'bookmark' | 'camera' | 'image' | 'mic' | 'play' | 'pause' | 'message-circle' | 'send' | 'filter' | 'refresh-cw' | 'house-plus' | 'file' | 'folder' | 'credit-card' | 'indian-rupee' | 'globe' | 'zap' | 'brand-linkedin' | 'brand-github' | 'brand-x' | 'linkedin' | 'github' | 'home' | 'sliders' | 'battery' | 'more' | 'alert' | 'trash' | 'edit' | 'logout';
+export type IconName = 'house' | 'search' | 'bell' | 'sliders-horizontal' | 'user' | 'users' | 'wifi' | 'moon' | 'sun' | 'battery-medium' | 'plus' | 'minus' | 'check' | 'x' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'chevron-up' | 'arrow-left' | 'arrow-right' | 'menu' | 'ellipsis' | 'ellipsis-vertical' | 'calendar' | 'clock' | 'info' | 'triangle-alert' | 'circle-check' | 'trash-2' | 'pencil' | 'copy' | 'share-2' | 'download' | 'upload' | 'external-link' | 'link' | 'log-out' | 'log-in' | 'settings' | 'lock' | 'eye' | 'eye-off' | 'mail' | 'phone' | 'map-pin' | 'heart' | 'star' | 'bookmark' | 'camera' | 'image' | 'mic' | 'play' | 'pause' | 'message-circle' | 'send' | 'filter' | 'refresh-cw' | 'house-plus' | 'file' | 'folder' | 'credit-card' | 'indian-rupee' | 'globe' | 'zap' | 'brand-linkedin' | 'brand-github' | 'brand-x' | 'linkedin' | 'github' | 'home' | 'sliders' | 'battery' | 'more' | 'alert' | 'trash' | 'edit' | 'logout' | 'arrow-up' | 'arrow-down' | 'arrow-up-down' | 'columns-3' | 'command' | 'corner-down-left' | 'folder-open' | 'chevrons-left' | 'chevrons-right' | 'circle-x' | 'calendar-range';
 export declare const iconNames: IconName[];
 type Opt = { value: string; label: string; disabled?: boolean; description?: string };
 type FieldProps = { label?: string; hint?: string; error?: string };
 /** Built-in Lucide icon by `name`, or any lucide-react component via `icon` (drawn at 1.5 stroke). */
-type IconSource = IconName | React.ComponentType<any>;
+export type IconSource = IconName | React.ComponentType<any>;
 export declare function Icon(p: { name?: IconName; icon?: IconSource; size?: 'md' | 'sm'; label?: string; className?: string }): React.ReactElement;
 type LinkLike = { /** Renders an <a> with the same look (navigation, not an action). */ href?: string; /** Open in a new tab. Default: true for http(s) links to another origin. */ external?: boolean; target?: string; rel?: string; download?: any };
 export declare function Button(p: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & { type?: 'button' | 'submit' | 'reset' } & LinkLike & { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: IconSource; loading?: boolean }): React.ReactElement;
@@ -34,8 +34,19 @@ export declare function Skeleton(p: { width?: number | string; height?: number |
 export declare function EmptyState(p: { glyph?: string; title: React.ReactNode; body?: React.ReactNode; action?: React.ReactNode; className?: string }): React.ReactElement;
 export declare function Dialog(p: { open: boolean; onClose?: () => void; title: React.ReactNode; actions?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function Sheet(p: { open: boolean; onClose?: () => void; title: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function ToastProvider(p: { duration?: number; children?: React.ReactNode }): React.ReactElement;
-export declare function useToast(): (message: React.ReactNode, opts?: { variant?: 'neutral' | 'alert'; /** @deprecated use variant */ tone?: 'neutral' | 'alert'; action?: { label: string; onClick: () => void }; duration?: number; persist?: boolean }) => string;
+export declare function ToastProvider(p: { duration?: number; snackbarDuration?: number; /** Toasts visible at once; the rest queue. Default 3. */ max?: number; label?: string; /** Moves focus to the region. Default 'F8'. */ hotkey?: string; children?: React.ReactNode }): React.ReactElement;
+export type ToastOptions = { id?: string; variant?: 'neutral' | 'alert'; /** @deprecated use variant */ tone?: 'neutral' | 'alert'; action?: { label: string; onClick: () => void }; duration?: number; persist?: boolean; onDismiss?: () => void };
+export interface ToastApi {
+  (message: React.ReactNode, opts?: ToastOptions): string;
+  /** One at a time, bottom; for "Archived · Undo". */
+  snackbar(message: React.ReactNode, opts?: ToastOptions): string;
+  dismiss(id: string): void;
+  update(id: string, patch: Partial<ToastOptions> & { msg?: React.ReactNode }): void;
+  clear(): void;
+  promise<T>(p: Promise<T>, msgs: { loading: React.ReactNode; success: React.ReactNode | ((v: T) => React.ReactNode); error: React.ReactNode | ((e: unknown) => React.ReactNode) }): Promise<T>;
+}
+export declare function useToast(): ToastApi;
+export declare function useSnackbar(): ToastApi['snackbar'];
 export declare function Tooltip(p: { content: React.ReactNode; placement?: 'top' | 'bottom'; children: React.ReactElement }): React.ReactElement;
 export declare function Menu(p: { label: string; icon?: IconSource; align?: 'start' | 'end'; items: ({ label: string; icon?: IconSource; onClick?: () => void; /** @deprecated use onClick */ onSelect?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[] }): React.ReactElement;
 type Span = 1|2|3|4|5|6|7|8|9|10|11|12;

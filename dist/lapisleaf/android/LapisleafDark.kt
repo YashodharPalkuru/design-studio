@@ -100,6 +100,11 @@ object LapisleafDark {
   val componentButtonPaddingX = 24.dp
   val componentButtonRadius = 12.dp
   val componentButtonRadiusPrimary = 999.dp
+  val componentCalendarCellSize = 44.dp
+  val componentCalendarRangeBg = Color(0xff23262e)
+  val componentCalendarSelectedBg = Color(0xffeef0f4)
+  val componentCalendarSelectedFg = Color(0xff171a21)
+  val componentCalendarTodayMark = Color(0xffeef0f4)
   val componentCardBg = Color(0xff1a1d24)
   val componentCardPadding = 24.dp
   val componentCardRadius = 20.dp
@@ -109,10 +114,19 @@ object LapisleafDark {
   val componentCheckboxMark = Color(0xff0e1c2e)
   val componentCheckboxRadius = 7.dp
   val componentCheckboxSize = 20.dp
+  val componentCommandActiveBg = Color(0xff23262e)
+  val componentCommandListMaxHeight = 400.dp
+  val componentCommandWidth = 640.dp
+  val componentDataTableCardGap = 12.dp
+  val componentDataTableHeaderBg = Color(0xff121419)
+  val componentDataTableRowHeight = 48.dp
+  val componentDataTableSelectedBg = Color(0xff23262e)
   val componentDialogBg = Color(0xff1a1d24)
   val componentDialogMaxWidth = 440.dp
   val componentDialogRadius = 20.dp
   val componentDialogScrim = Color(0xa3000000)
+  val componentErrorSummaryBorder = Color(0xfff2937b)
+  val componentErrorSummaryBorderWidth = 4.dp
   val componentFocusRingColor = Color(0xffa9c6ee)
   val componentFocusRingOffset = 2.dp
   val componentFocusRingWidth = 3.dp
@@ -134,6 +148,8 @@ object LapisleafDark {
   val componentMenuRadius = 12.dp
   val componentNavIndicator = Color(0xffa9c6ee)
   val componentNavItemSize = 56.dp
+  val componentPageTransitionDistance = 8.dp
+  val componentPageTransitionDuration = 240
   val componentProgressDotSize = 8.dp
   val componentProgressFill = Color(0xff7fa8de)
   val componentProgressHeight = 6.dp
@@ -151,6 +167,8 @@ object LapisleafDark {
   val componentSliderFill = Color(0xff7fa8de)
   val componentSliderThumb = 20.dp
   val componentSliderTrack = Color(0xff23262e)
+  val componentSnackbarActionMinDuration = 10000
+  val componentSnackbarDuration = 6000
   val componentSpinnerDuration = 900
   val componentSpinnerStagger = 150
   val componentTableCellPaddingX = 16.dp
@@ -161,6 +179,7 @@ object LapisleafDark {
   val componentToastBg = Color(0xffeef0f4)
   val componentToastDuration = 4000
   val componentToastFg = Color(0xff171a21)
+  val componentToastMaxVisible = 3f
   val componentToastRadius = 20.dp
   val componentToggleHeight = 32.dp
   val componentToggleThumbOff = Color(0xffa8adb8)
@@ -172,6 +191,9 @@ object LapisleafDark {
   val componentTooltipDelay = 400
   val componentTooltipFg = Color(0xff171a21)
   val componentTopbarHeight = 64.dp
+  val componentTreeIndent = 20.dp
+  val componentTreeRowHeight = 40.dp
+  val componentTreeSelectedBg = Color(0xff23262e)
   val durationBase = 240
   val durationFast = 160
   val durationInstant = 100
@@ -179,6 +201,9 @@ object LapisleafDark {
   val fontDot = "Newsreader"
   val fontMono = "IBM Plex Mono"
   val fontSans = "Public Sans"
+  val motionDistanceLg = 16.dp
+  val motionDistanceMd = 8.dp
+  val motionDistanceSm = 4.dp
   val opacityDisabled = 0.4f
   val opacityPressed = 0.12f
   val radius0 = 0.dp

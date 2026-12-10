@@ -399,6 +399,13 @@
         "$value": "44px",
         "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size."
       }
+    },
+    "error-summary": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.danger-text}",
+        "$description": "Lapisleaf: errors use danger, not the accent."
+      }
     }
   }
 }

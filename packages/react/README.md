@@ -1,6 +1,6 @@
 # @studio/monodot-react
 
-Monodot design system for React 18 and 19: 45 accessible components, 5 charts, responsive layout, site header, theme helper, Indian formatting. Plain ES modules, no build step, no runtime dependencies.
+Monodot design system for React 18 and 19: 45 accessible components plus DataTable, date pickers, command palette, tree view and form patterns, 5 charts, responsive layout, site header, theme helper, Indian formatting. Plain ES modules, no build step, no runtime dependencies.
 
 Internal package: not published to npm. Install from a packed tarball (see Install).
 
@@ -50,6 +50,12 @@ import { monoStyle, highlight } from '@studio/monodot-react/chart';
 | `/charts` | `LineChart`, `AreaChart`, `BarChart`, `DonutChart`, `Sparkline` (SVG, table view, no dependencies) | `docs/charts.md` |
 | `/chart` | Chart colours for any chart library | `docs/charts.md` |
 | `/theme` | Theme functions without React (`createThemeScript`, `setTheme`) for build configs and SSR | below |
+| `/data-table` | `DataTable`: sort, filter, columns, pages, selection, states, keyboard grid, cards on phones | `docs/advanced-components.md` |
+| `/dates` | `Calendar`, `DatePicker`, `DateRangePicker` (IST today, DD/MM/YYYY, FY presets, Hindi) | `docs/advanced-components.md` |
+| `/command` | `CommandPalette` (⌘K / Ctrl+K), `CommandButton` | `docs/advanced-components.md` |
+| `/tree` | `TreeView` | `docs/advanced-components.md` |
+| `/forms` | `Field`, `useForm`, `Form`, `ErrorSummary`, `AmountInput` (₹), `PhoneInput` (+91) | `docs/advanced-components.md`, `docs/content-writing.md` |
+| `/motion` | `PageTransition`, `LoadingRegion`, `SkeletonText`, `SkeletonCard`, `usePrefersReducedMotion` | `docs/motion.md` |
 
 ## Theme
 
