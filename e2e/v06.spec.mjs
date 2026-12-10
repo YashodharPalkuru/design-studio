@@ -80,6 +80,9 @@ test('DataTable: cards on a phone, error with retry', async ({ page }) => {
   await expect(page.locator('.md-dt-cards > li')).toHaveCount(10);
   await expect(page.getByRole('table')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  // The search box controls the card list (aria-controls must point at an element that exists).
+  const ax = await new AxeBuilder({ page }).include('.md-dt').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(ax.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
   await mount(page, `window.__retry = 0; return h(M.DataTable, { caption: 'X', columns: [{ key: 'a', label: 'A' }], rows: [], error: 'Could not load invoices.', onRetry: () => { window.__retry++; } })`);
   await expect(page.getByRole('alert')).toContainText('Could not load invoices.');
   await page.getByRole('button', { name: 'Try again' }).click();

@@ -1773,9 +1773,9 @@ function DataTable(props) {
       selectable ? selectCol(r, k, `Select row ${props.rowLabel ? props.rowLabel(row) : r}`) : null,
       cols.map((c, ci) => h(ci === 0 && props.rowHeader !== false ? 'th' : 'td', { key: c.key, scope: ci === 0 && props.rowHeader !== false ? 'row' : undefined, className: cx(c.numeric && 'is-num', ci === 0 && 'md-dt-rowhead'), ...cellProps(r, ci + (selectable ? 1 : 0)) }, c.render ? c.render(row) : valueOf(c, row)))); });
 
-  const cardList = () => loading ? h('ul', { className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
+  const cardList = () => loading ? h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
     : error || !res.rows.length ? h('table', { className: 'md-table md-dt-table' }, h('tbody', null, body))
-    : h('ul', { className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row, ri); const [first, ...rest] = cols;
+    : h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-label': caption }, res.rows.map((row, ri) => { const k = keyOf(row, ri); const [first, ...rest] = cols;
       return h('li', { key: k, className: cx('md-dt-card', selSet.has(k) && 'is-sel') },
         h('div', { className: 'md-dt-card-head' }, selectable ? h('label', { className: 'md-dt-hit' }, h('input', { type: 'checkbox', className: 'md-check-box', 'aria-label': `Select ${props.rowLabel ? props.rowLabel(row) : 'row ' + (ri + 1)}`, checked: selSet.has(k), onChange: () => toggleRow(k) })) : null,
           h('span', { className: 'md-dt-card-title' }, first.render ? first.render(row) : valueOf(first, row))),
