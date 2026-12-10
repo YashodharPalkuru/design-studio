@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
 import { ICON_NAMES } from '../icons/library.ts';
 import { WAVES } from '../diagrams/math.ts';
+import { numberMapProps } from '../data-viz/schema.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -67,6 +68,7 @@ const PropsRaw = {
   Cutaway: z.object({ title: Text.optional(), parts: z.array(z.object({ icon: IconName, label: Text.optional(), highlight: z.boolean().optional() })).min(1), x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional(), open: At, at: At }),
   Split: z.object({ left: SplitSide, right: SplitSide, y: z.number().optional(), h: z.number().optional(), at: At }),
   ZoomIn: z.object({ icon: IconName, zoomIcon: IconName, x: z.number().optional(), y: z.number().optional(), size: z.number().optional(), focus: z.object({ dx: z.number(), dy: z.number(), r: z.number() }).optional(), to: z.object({ x: z.number(), y: z.number(), r: z.number() }).optional(), label: Text.optional(), at: At }),
+  ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
