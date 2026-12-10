@@ -23,8 +23,9 @@ export function curve(a: Pt, b: Pt, bend = 0) {
 }
 
 /** Where the segment from a centre toward `to` leaves a w×h box (or circle when round). */
-export function exitPoint(center: Pt, to: Pt, w: number, h: number, round = false): Pt {
+export function exitPoint(center: Pt, to: Pt, w: number, h: number, round = false, diamond = false): Pt {
   const dx = to.x - center.x, dy = to.y - center.y; const len = Math.hypot(dx, dy) || 1;
+  if (diamond) { const k = 1 / (Math.abs(dx) / (w / 2) + Math.abs(dy) / (h / 2) || 1); return { x: center.x + dx * k, y: center.y + dy * k }; }
   if (round) { const r = Math.min(w, h) / 2; return { x: center.x + (dx / len) * r, y: center.y + (dy / len) * r }; }
   const sx = dx === 0 ? Infinity : (w / 2) / Math.abs(dx), sy = dy === 0 ? Infinity : (h / 2) / Math.abs(dy);
   const s = Math.min(sx, sy);
