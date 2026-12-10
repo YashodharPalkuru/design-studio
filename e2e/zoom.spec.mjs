@@ -35,7 +35,7 @@ const clippedText = () => [...document.querySelectorAll('body *')].filter((e) =>
 }).map((e) => `${e.className || e.tagName} "${e.textContent.trim().slice(0, 24)}"`);
 
 const sideways = () => {
-  const vw = window.innerWidth;
+  const vw = document.documentElement.clientWidth; // not innerWidth, which can grow to fit overflowing content
   if (document.documentElement.scrollWidth <= vw + 1) return null;
   // Name the widest element that sticks out, ignoring content inside its own scroll box (tables, carousels).
   const out = [...document.querySelectorAll('body *')].filter((e) => {

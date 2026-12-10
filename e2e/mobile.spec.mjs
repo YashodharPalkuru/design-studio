@@ -101,9 +101,12 @@ test('Touch targets: every control on every preview meets WCAG 2.5.8 (24px or sp
 
 test('No sideways scrolling on any preview at phone width', async ({ page }) => {
   const wide = [];
-  for (const c of previews) {
+  // AppShell's preview draws fixed-size phone and desktop frames side by side; its own phone layout is tested in
+  // interaction.spec.mjs ("AppShell: bottom nav on phone").
+  for (const c of previews.filter((x) => x !== 'AppShell')) {
     await openPreview(page, c, { stack: true });
-    const [sw, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    // clientWidth, not innerWidth: mobile Chromium widens innerWidth to fit overflowing content, hiding the problem.
+    const [sw, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     if (sw > vw + 1) wide.push(`${c}: page ${sw}px wide in a ${vw}px viewport`);
   }
   expect(wide).toEqual([]);
