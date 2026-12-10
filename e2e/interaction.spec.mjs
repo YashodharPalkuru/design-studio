@@ -140,8 +140,10 @@ test('Tooltip shows on keyboard focus and hides on Escape', async ({ page }) => 
   await expect(page.getByRole('tooltip')).toHaveCSS('opacity', '1');
   await expect(page.getByRole('button', { name: 'Add' })).toHaveAccessibleDescription('Add item');
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('tooltip')).not.toHaveClass(/is-open/);
-  await expect(page.getByRole('tooltip')).toHaveCSS('opacity', '0');
+  // Closed bubble is display:none (0.5.0), so it leaves the accessibility tree and takes no space.
+  await expect(page.locator('.md-tip')).not.toHaveClass(/is-open/);
+  await expect(page.locator('.md-tip')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Add' })).toHaveAccessibleDescription('Add item');
 });
 
 test('Keyboard focus ring is visible on controls', async ({ page }) => {

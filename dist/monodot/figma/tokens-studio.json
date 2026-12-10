@@ -333,6 +333,70 @@
           "type": "letterSpacing"
         }
       },
+      "headline-l": {
+        "font-family": {
+          "value": "{font.sans}",
+          "type": "fontFamilies"
+        },
+        "font-size": {
+          "value": "56px",
+          "type": "fontSizes",
+          "description": "Large sans headline for words (hero, page title). Display styles are for numbers and short codes."
+        },
+        "line-height": {
+          "value": "60px",
+          "type": "lineHeights"
+        },
+        "font-weight": {
+          "value": "Medium",
+          "type": "fontWeights"
+        },
+        "letter-spacing": {
+          "value": "-1.68px",
+          "type": "letterSpacing"
+        },
+        "font-size-compact": {
+          "value": "36px",
+          "type": "fontSizes",
+          "description": "Use below 600px / on phones."
+        },
+        "line-height-compact": {
+          "value": "40px",
+          "type": "lineHeights"
+        }
+      },
+      "headline-m": {
+        "font-family": {
+          "value": "{font.sans}",
+          "type": "fontFamilies"
+        },
+        "font-size": {
+          "value": "40px",
+          "type": "fontSizes",
+          "description": "Sans section headline."
+        },
+        "line-height": {
+          "value": "44px",
+          "type": "lineHeights"
+        },
+        "font-weight": {
+          "value": "Medium",
+          "type": "fontWeights"
+        },
+        "letter-spacing": {
+          "value": "-1px",
+          "type": "letterSpacing"
+        },
+        "font-size-compact": {
+          "value": "30px",
+          "type": "fontSizes",
+          "description": "Use below 600px / on phones."
+        },
+        "line-height-compact": {
+          "value": "36px",
+          "type": "lineHeights"
+        }
+      },
       "title": {
         "font-family": {
           "value": "{font.sans}",
@@ -529,6 +593,48 @@
           "lineHeight": "{type.display-m.line-height}",
           "letterSpacing": "{type.display-m.letter-spacing}"
         }
+      },
+      "headline-l": {
+        "type": "typography",
+        "value": {
+          "fontFamily": "{type.headline-l.font-family}",
+          "fontWeight": "{type.headline-l.font-weight}",
+          "fontSize": "{type.headline-l.font-size}",
+          "lineHeight": "{type.headline-l.line-height}",
+          "letterSpacing": "{type.headline-l.letter-spacing}"
+        }
+      },
+      "headline-l-compact": {
+        "type": "typography",
+        "value": {
+          "fontFamily": "{type.headline-l.font-family}",
+          "fontWeight": "{type.headline-l.font-weight}",
+          "fontSize": "{type.headline-l.font-size-compact}",
+          "lineHeight": "{type.headline-l.line-height-compact}",
+          "letterSpacing": "{type.headline-l.letter-spacing}"
+        },
+        "description": "Below 600px / phones."
+      },
+      "headline-m": {
+        "type": "typography",
+        "value": {
+          "fontFamily": "{type.headline-m.font-family}",
+          "fontWeight": "{type.headline-m.font-weight}",
+          "fontSize": "{type.headline-m.font-size}",
+          "lineHeight": "{type.headline-m.line-height}",
+          "letterSpacing": "{type.headline-m.letter-spacing}"
+        }
+      },
+      "headline-m-compact": {
+        "type": "typography",
+        "value": {
+          "fontFamily": "{type.headline-m.font-family}",
+          "fontWeight": "{type.headline-m.font-weight}",
+          "fontSize": "{type.headline-m.font-size-compact}",
+          "lineHeight": "{type.headline-m.line-height-compact}",
+          "letterSpacing": "{type.headline-m.letter-spacing}"
+        },
+        "description": "Below 600px / phones."
       },
       "title": {
         "type": "typography",
