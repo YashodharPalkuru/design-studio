@@ -2,6 +2,8 @@
 // Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
 import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
+import { ICON_NAMES } from '../icons/library.ts';
+import { WAVES } from '../diagrams/math.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -15,7 +17,15 @@ const At = z.union([z.string().describe('voice cue id from {{cue}} in narration'
 const Box = z.object({ x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional() }).describe('1080-reference px; omit = safe area').meta({ id: 'Box' }).optional();
 const Pt = z.object({ x: z.number(), y: z.number() });
 const Pose = z.enum(POSE_NAMES);
+const IconName = z.enum(ICON_NAMES as [string, ...string[]]).meta({ id: 'IconName' });
 const Expression = z.enum(EXPRESSIONS);
+
+const FlowProps = z.object({
+  paths: z.array(z.object({ points: z.array(Pt).min(2), highlight: z.boolean().optional(), reverse: z.boolean().optional(), cue: z.string().optional() })).min(1),
+  parts: z.array(z.object({ icon: IconName, x: z.number(), y: z.number(), size: z.number().optional(), label: Text.optional(), labelDx: z.number().optional(), labelDy: z.number().optional(), cue: z.string().optional() })).optional(),
+  flow: z.union([z.boolean(), z.string(), z.number()]).optional().describe('false = no flow; cue id or ms = start flowing then'), speed: z.number().optional(), at: At,
+});
+const SplitSide = z.object({ title: Text, icon: IconName.optional(), value: Text.optional(), text: Text.optional() });
 
 const PropsRaw = {
   Title: z.object({ kicker: Text.optional(), text: Text.optional(), accent: Text.optional(), size: z.enum(['h1', 'h2', 'h3']).optional(), align: z.enum(['left', 'center']).optional(), at: At, box: Box }),
@@ -48,6 +58,15 @@ const PropsRaw = {
   Rows: z.object({ rows: z.array(z.object({ label: Text, value: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), title: Text.optional(), at: At, box: Box }),
   Breath: z.object({ text: Text.optional(), at: At, box: Box }),
   Caption: z.object({ text: Text.optional(), box: Box }),
+  Icon: z.object({ name: IconName, x: z.number().optional(), y: z.number().optional(), size: z.number().optional(), tone: z.enum(['ink', 'muted', 'accent', 'inverse']).optional(), accent: z.boolean().optional(), draw: z.boolean().optional(), at: At }),
+  Layers: z.object({ layers: z.array(z.object({ label: Text, sub: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), depth: z.number().optional(), thick: z.number().optional(), gap: z.number().optional(), explode: At, at: At }),
+  SignalWave: z.object({ kind: z.enum(WAVES).optional(), compare: z.enum(WAVES).optional(), x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), amp: z.number().optional(), cycles: z.number().optional(), speed: z.number().optional(), label: Text.optional(), axis: z.boolean().optional(), accent: z.boolean().optional(), at: At }),
+  Circuit: FlowProps,
+  Pipes: FlowProps,
+  CrossSection: z.object({ rings: z.array(z.object({ label: Text, highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), x: z.number().optional(), y: z.number().optional(), r: z.number().optional(), shape: z.enum(['circle', 'square']).optional(), at: At }),
+  Cutaway: z.object({ title: Text.optional(), parts: z.array(z.object({ icon: IconName, label: Text.optional(), highlight: z.boolean().optional() })).min(1), x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional(), open: At, at: At }),
+  Split: z.object({ left: SplitSide, right: SplitSide, y: z.number().optional(), h: z.number().optional(), at: At }),
+  ZoomIn: z.object({ icon: IconName, zoomIcon: IconName, x: z.number().optional(), y: z.number().optional(), size: z.number().optional(), focus: z.object({ dx: z.number(), dy: z.number(), r: z.number() }).optional(), to: z.object({ x: z.number(), y: z.number(), r: z.number() }).optional(), label: Text.optional(), at: At }),
   Sources: z.object({
     title: Text.optional(), note: Text.optional(),
     items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),

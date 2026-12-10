@@ -321,6 +321,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -649,6 +793,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -1001,6 +1289,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -1329,6 +1761,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -1681,6 +2257,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -2009,6 +2729,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -2361,6 +3225,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -2689,6 +3697,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -3041,6 +4193,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -3369,6 +4665,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -3721,6 +5161,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -4049,6 +5633,150 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -4401,6 +6129,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -4741,6 +6613,150 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -5069,6 +7085,4506 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Icon"
+       },
+       "props": {
+        "$ref": "#/$defs/IconProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Layers"
+       },
+       "props": {
+        "$ref": "#/$defs/LayersProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "SignalWave"
+       },
+       "props": {
+        "$ref": "#/$defs/SignalWaveProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Circuit"
+       },
+       "props": {
+        "$ref": "#/$defs/CircuitProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Pipes"
+       },
+       "props": {
+        "$ref": "#/$defs/PipesProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "CrossSection"
+       },
+       "props": {
+        "$ref": "#/$defs/CrossSectionProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Cutaway"
+       },
+       "props": {
+        "$ref": "#/$defs/CutawayProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Split"
+       },
+       "props": {
+        "$ref": "#/$defs/SplitProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "ZoomIn"
+       },
+       "props": {
+        "$ref": "#/$defs/ZoomInProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
             }
            },
            "required": [
@@ -5926,6 +12442,797 @@
      "$ref": "#/$defs/Box"
     }
    }
+  },
+  "IconProps": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "$ref": "#/$defs/IconName"
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "size": {
+     "type": "number"
+    },
+    "tone": {
+     "type": "string",
+     "enum": [
+      "ink",
+      "muted",
+      "accent",
+      "inverse"
+     ]
+    },
+    "accent": {
+     "type": "boolean"
+    },
+    "draw": {
+     "type": "boolean"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "IconName": {
+   "type": "string",
+   "enum": [
+    "chip",
+    "cpu",
+    "transistor",
+    "resistor",
+    "capacitor",
+    "diode",
+    "led",
+    "inductor",
+    "transformer",
+    "battery",
+    "batteryCharge",
+    "cell",
+    "plug",
+    "socket",
+    "cable",
+    "usb",
+    "switch",
+    "bulb",
+    "motherboard",
+    "ram",
+    "gpu",
+    "antenna",
+    "wifi",
+    "bluetooth",
+    "signal",
+    "oscilloscope",
+    "multimeter",
+    "solderingIron",
+    "magnet",
+    "fuse",
+    "speaker",
+    "microphone",
+    "radar",
+    "ground",
+    "laser",
+    "sensor",
+    "server",
+    "rack",
+    "database",
+    "cloud",
+    "laptop",
+    "phone",
+    "monitor",
+    "keyboard",
+    "mouse",
+    "router",
+    "network",
+    "code",
+    "terminal",
+    "bug",
+    "lock",
+    "key",
+    "shield",
+    "globe",
+    "satelliteDish",
+    "hardDrive",
+    "ssd",
+    "cpuFan",
+    "sdCard",
+    "qrCode",
+    "neuralNet",
+    "cursor",
+    "camera",
+    "printer3d",
+    "smartwatch",
+    "api",
+    "gear",
+    "gears",
+    "bolt",
+    "nut",
+    "screw",
+    "spring",
+    "bearing",
+    "piston",
+    "engine",
+    "jetEngine",
+    "propeller",
+    "fan",
+    "pulley",
+    "lever",
+    "wrench",
+    "hammer",
+    "screwdriver",
+    "pliers",
+    "sawBlade",
+    "drill",
+    "valve",
+    "pipe",
+    "pump",
+    "tank",
+    "gauge",
+    "thermometer",
+    "hydraulic",
+    "chain",
+    "conveyor",
+    "robotArm",
+    "craneHook",
+    "wheel",
+    "brakeDisc",
+    "crankshaft",
+    "cam",
+    "suspensionBridge",
+    "archBridge",
+    "beamBridge",
+    "trussBridge",
+    "building",
+    "skyscraper",
+    "house",
+    "dam",
+    "towerCrane",
+    "road",
+    "tunnel",
+    "brickWall",
+    "iBeam",
+    "column",
+    "excavator",
+    "trafficLight",
+    "railTrack",
+    "trafficCone",
+    "blueprint",
+    "solarPanel",
+    "windTurbine",
+    "pylon",
+    "lightning",
+    "flame",
+    "fuel",
+    "atom",
+    "coolingTower",
+    "factory",
+    "pumpJack",
+    "evCharger",
+    "waterWheel",
+    "powerMeter",
+    "heat",
+    "sun",
+    "hydrogen",
+    "batteryPack",
+    "car",
+    "truck",
+    "train",
+    "ship",
+    "plane",
+    "rocket",
+    "helicopter",
+    "bicycle",
+    "tyre",
+    "drone",
+    "satellite",
+    "submarine",
+    "bus",
+    "autoRickshaw",
+    "fuelPump",
+    "anchor",
+    "railCar",
+    "molecule",
+    "flask",
+    "testTube",
+    "beaker",
+    "microscope",
+    "magnifier",
+    "dna",
+    "sineWave",
+    "squareWave",
+    "prism",
+    "lens",
+    "telescope",
+    "ruler",
+    "calipers",
+    "compass",
+    "stopwatch",
+    "clock",
+    "balance",
+    "petriDish",
+    "mountain",
+    "tree",
+    "droplet",
+    "snowflake",
+    "arrowRight",
+    "arrowUp",
+    "arrowCycle",
+    "check",
+    "cross",
+    "warning",
+    "info",
+    "question",
+    "target",
+    "rupee",
+    "dollar",
+    "barChart",
+    "lineChart",
+    "pieChart",
+    "mapPin",
+    "flag",
+    "hourglass",
+    "calendar",
+    "person",
+    "people",
+    "eye",
+    "percent",
+    "plus",
+    "minus",
+    "equals",
+    "link",
+    "download",
+    "upload",
+    "star",
+    "lightbulbIdea",
+    "speedometer",
+    "versus"
+   ]
+  },
+  "LayersProps": {
+   "type": "object",
+   "properties": {
+    "layers": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "sub": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ]
+     }
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "w": {
+     "type": "number"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "thick": {
+     "type": "number"
+    },
+    "gap": {
+     "type": "number"
+    },
+    "explode": {
+     "$ref": "#/$defs/At"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "layers"
+   ]
+  },
+  "SignalWaveProps": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "sine",
+      "square",
+      "triangle",
+      "saw",
+      "pulse",
+      "noise",
+      "am",
+      "fm"
+     ]
+    },
+    "compare": {
+     "type": "string",
+     "enum": [
+      "sine",
+      "square",
+      "triangle",
+      "saw",
+      "pulse",
+      "noise",
+      "am",
+      "fm"
+     ]
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "w": {
+     "type": "number"
+    },
+    "amp": {
+     "type": "number"
+    },
+    "cycles": {
+     "type": "number"
+    },
+    "speed": {
+     "type": "number"
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "axis": {
+     "type": "boolean"
+    },
+    "accent": {
+     "type": "boolean"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   }
+  },
+  "CircuitProps": {
+   "type": "object",
+   "properties": {
+    "paths": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "points": {
+        "minItems": 2,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "x",
+          "y"
+         ]
+        }
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "reverse": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "points"
+      ]
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "icon": {
+        "$ref": "#/$defs/IconName"
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "size": {
+        "type": "number"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "labelDx": {
+        "type": "number"
+       },
+       "labelDy": {
+        "type": "number"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "icon",
+       "x",
+       "y"
+      ]
+     }
+    },
+    "flow": {
+     "description": "false = no flow; cue id or ms = start flowing then",
+     "type": [
+      "boolean",
+      "string",
+      "number"
+     ]
+    },
+    "speed": {
+     "type": "number"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "paths"
+   ]
+  },
+  "PipesProps": {
+   "type": "object",
+   "properties": {
+    "paths": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "points": {
+        "minItems": 2,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "x",
+          "y"
+         ]
+        }
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "reverse": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "points"
+      ]
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "icon": {
+        "$ref": "#/$defs/IconName"
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "size": {
+        "type": "number"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "labelDx": {
+        "type": "number"
+       },
+       "labelDy": {
+        "type": "number"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "icon",
+       "x",
+       "y"
+      ]
+     }
+    },
+    "flow": {
+     "description": "false = no flow; cue id or ms = start flowing then",
+     "type": [
+      "boolean",
+      "string",
+      "number"
+     ]
+    },
+    "speed": {
+     "type": "number"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "paths"
+   ]
+  },
+  "CrossSectionProps": {
+   "type": "object",
+   "properties": {
+    "rings": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ]
+     }
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "r": {
+     "type": "number"
+    },
+    "shape": {
+     "type": "string",
+     "enum": [
+      "circle",
+      "square"
+     ]
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "rings"
+   ]
+  },
+  "CutawayProps": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "parts": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "icon": {
+        "$ref": "#/$defs/IconName"
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "icon"
+      ]
+     }
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "w": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "open": {
+     "$ref": "#/$defs/At"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "parts"
+   ]
+  },
+  "SplitProps": {
+   "type": "object",
+   "properties": {
+    "left": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "$ref": "#/$defs/Text"
+      },
+      "icon": {
+       "$ref": "#/$defs/IconName"
+      },
+      "value": {
+       "$ref": "#/$defs/Text"
+      },
+      "text": {
+       "$ref": "#/$defs/Text"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "right": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "$ref": "#/$defs/Text"
+      },
+      "icon": {
+       "$ref": "#/$defs/IconName"
+      },
+      "value": {
+       "$ref": "#/$defs/Text"
+      },
+      "text": {
+       "$ref": "#/$defs/Text"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "left",
+    "right"
+   ]
+  },
+  "ZoomInProps": {
+   "type": "object",
+   "properties": {
+    "icon": {
+     "$ref": "#/$defs/IconName"
+    },
+    "zoomIcon": {
+     "$ref": "#/$defs/IconName"
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "size": {
+     "type": "number"
+    },
+    "focus": {
+     "type": "object",
+     "properties": {
+      "dx": {
+       "type": "number"
+      },
+      "dy": {
+       "type": "number"
+      },
+      "r": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "dx",
+      "dy",
+      "r"
+     ]
+    },
+    "to": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "r": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "x",
+      "y",
+      "r"
+     ]
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "icon",
+    "zoomIcon"
+   ]
   },
   "SourcesProps": {
    "type": "object",

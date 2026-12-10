@@ -70,7 +70,7 @@ export const inMagnitude = (mag: number, v: number) => v >= mag && v < mag * 100
 
 /** A string the viewer reads or hears, with where it came from. */
 export type Spot = { scene: string; where: string; text: string; lang: LangT };
-const SKIP_KEYS = new Set(['at', 'cue', 'id', 'from', 'to', 'src', 'pose', 'poses', 'tone', 'shape', 'size', 'align', 'facing', 'scale', 'box', 'x', 'y', 'w', 'h', 'weight', 'bend', 'height', 'tickStep', 'decimals', 'variant', 'url']);
+const SKIP_KEYS = new Set(['at', 'cue', 'id', 'from', 'to', 'src', 'pose', 'poses', 'tone', 'shape', 'size', 'align', 'facing', 'scale', 'box', 'x', 'y', 'w', 'h', 'weight', 'bend', 'height', 'tickStep', 'decimals', 'variant', 'url', 'icon', 'name', 'zoomIcon', 'kind', 'compare', 'accent', 'draw']);
 
 function walk(v: unknown, path: string, lang: LangT, push: (where: string, text: string) => void) {
   if (typeof v === 'string') { push(path, v); return; }

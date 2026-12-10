@@ -10,6 +10,8 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.
 - Video: Bit Explorer channel kit in `packages/video/src/bit/` (tokens.ts, 14 components incl. 5-pose avatar and arrowed timeline, zod storyboard in en/hi/te with JSON Schema, voice-timing adapters, `calculateMetadata` voice sync, local fonts incl. Noto Sans Telugu). See `docs/bit-explorer.md`.
 - Video, Bit Explorer avatar v2: 12 poses, 6 expressions (blink, lip flap synced to voice words), 5 hand shapes, 5 topic outfits, swappable looks (face + hair parts) for a photo-based likeness, `PointerHand`, review sheets + motion reel (`npm run bit:avatars`).
+- Video, Bit Explorer icons: 209 original line-art engineering objects in 8 categories (one 48-grid style, one red part), `Icon` component with draw-in, SVG + sprite export (`scripts/bit-icons.mjs`).
+- Video, Bit Explorer diagram parts: Layers, SignalWave, Circuit, Pipes, CrossSection, Cutaway, Split, ZoomIn; Diagram gains diamond (decision) and icon nodes. All in the storyboard schema.
 - Video: Bit Explorer script and fact tooling. Claims sheet (zod + `schema/claims.schema.json`), `bit:check` validator (every number sourced, verification + sign-off gates, en/hi/te completeness, reading speed), `Sources` end-card component, script/topic/research/quality templates in `src/bit/script/`, example `demo.claims.json`. Optional scene `section`.
 - `formatINR` / `formatCompactINR` option `hairSpace`: puts U+200A after ₹ for text drawn with an unpatched Space Grotesk (React Native, native apps, video). Not needed on the web with Monodot's fonts.
 - Toast `variant: 'error'`, same as `'alert'` (the word Alert uses).
