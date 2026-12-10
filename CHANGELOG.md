@@ -2,6 +2,27 @@
 
 Semantic versioning for `@studio/monodot-react` and the token package. Before 1.0, minor versions may change visuals or rename props; every rename keeps a deprecated alias for one minor version and warns once in development.
 
+## 0.5.0 (2026-12-10)
+
+From the portfolio build and the adoption notes. React Native package 0.2.0.
+
+### Added
+- Charts, `@studio/monodot-react/charts`: `LineChart`, `AreaChart`, `BarChart` (vertical/horizontal), `DonutChart`, `Sparkline`. SVG, no dependencies, chart tokens only, table view, direct labels, dash/marker/pattern so colour is never the only channel. React Native versions (no table view). Geometry shared in `chart-geom.js`.
+- `SiteHeader`: website header with page links, actions, and a menu button below 905px.
+- `Timeline`: ordered events (work history).
+- `Button` / `IconButton` `href` (+ `external`): render links with button looks. Native: `href` opens with `Linking`.
+- `Text` `headline-l` / `headline-m`: sans headlines. New tokens `type.headline-l`, `type.headline-m` (all platforms, Figma).
+- Brand icons `brand-linkedin`, `brand-github`, `brand-x` (aliases `linkedin`, `github`). Tabler Icons 3.57.0, MIT, see NOTICE.
+- `@studio/monodot-react/theme`: theme functions without React. `createThemeScript({ fallback })`, `useTheme({ fallback: 'system' })` to follow the OS when nothing is saved.
+- `TopBar` `leading` slot; `AppShell` shows `brand` there below 905px.
+
+### Changed
+- `Grid`/`Col` inside `AppShell` or a `Col` size their columns by the content width (container queries), not the window. Standalone pages unchanged.
+- `Tooltip`: a non-focusable child is wrapped in a focusable span (was unreachable by keyboard).
+
+### Fixed
+- A closed `Tooltip` near the right edge widened the page (horizontal scroll on phones).
+
 ## 0.4.0 (2026-12-10)
 
 Found by consuming the packed package in fresh Vite apps (React 18 and 19).

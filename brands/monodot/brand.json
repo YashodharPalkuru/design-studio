@@ -133,6 +133,70 @@
         "$value": "0.64px"
       }
     },
+    "headline-l": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{font.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "Large sans headline for words (hero, page title). Display styles are for numbers and short codes."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "60px"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": "-1.68px"
+      },
+      "font-size-compact": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "Use below 600px / on phones."
+      },
+      "line-height-compact": {
+        "$type": "dimension",
+        "$value": "40px"
+      }
+    },
+    "headline-m": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{font.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Sans section headline."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": "-1px"
+      },
+      "font-size-compact": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$description": "Use below 600px / on phones."
+      },
+      "line-height-compact": {
+        "$type": "dimension",
+        "$value": "36px"
+      }
+    },
     "title": {
       "font-family": {
         "$type": "fontFamily",

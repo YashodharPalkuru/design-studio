@@ -145,6 +145,24 @@ export const tokens = {
       "font-weight": 700,
       "letter-spacing": 0.64
     },
+    "headline-l": {
+      "font-family": "Inter",
+      "font-size": 56,
+      "line-height": 60,
+      "font-weight": 500,
+      "letter-spacing": -1.68,
+      "font-size-compact": 36,
+      "line-height-compact": 40
+    },
+    "headline-m": {
+      "font-family": "Inter",
+      "font-size": 40,
+      "line-height": 44,
+      "font-weight": 500,
+      "letter-spacing": -1,
+      "font-size-compact": 30,
+      "line-height-compact": 36
+    },
     "title": {
       "font-family": "Inter",
       "font-size": 28,

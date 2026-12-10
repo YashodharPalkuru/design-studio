@@ -18,6 +18,8 @@ Figma native import cannot create text styles. Create these by hand and bind eac
 | display-xl | Doto | 700 (Bold) | 72px / 72px | 1.44px | 48px / 52px |
 | display-l | Doto | 700 (Bold) | 48px / 52px | 0.96px | 36px / 40px |
 | display-m | Doto | 700 (Bold) | 32px / 36px | 0.64px | — |
+| headline-l | Inter | 500 (Medium) | 56px / 60px | -1.68px | 36px / 40px |
+| headline-m | Inter | 500 (Medium) | 40px / 44px | -1px | 30px / 36px |
 | title | Inter | 400 (Regular) | 28px / 34px | -0.56px | 24px / 30px |
 | heading | Inter | 500 (Medium) | 20px / 28px | -0.2px | — |
 | body | Inter | 400 (Regular) | 16px / 24px | 0px | — |
