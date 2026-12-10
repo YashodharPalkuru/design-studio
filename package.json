@@ -7,9 +7,14 @@
     "new-brand": "node scripts/new-brand.mjs",
     "check": "node scripts/check-contrast.mjs",
     "artifact": "node scripts/build-artifact.mjs",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "test": "npm run build && npm run check && npm --prefix packages/react test && npm run artifact && playwright test",
+    "test:e2e": "playwright test",
+    "test:update": "playwright test e2e/visual.spec.mjs --update-snapshots"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
     "style-dictionary": "5.8.0"
   }
 }

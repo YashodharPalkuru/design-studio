@@ -8,6 +8,8 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
 | `packages/react/` | `@studio/monodot-react`: 29 accessible React components + responsive layout (AppShell, Grid, Stack) |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts |
+| `packages/react/fonts/` | Self-hosted fonts: Doto, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
+| `e2e/` | Playwright browser tests: interactions, axe accessibility scan, visual baselines |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 
@@ -43,6 +45,9 @@ Rules:
 | `npm run check` | Contrast gate: 15 text/control pairs × every mode. Run in CI. |
 | `npm run artifact` | Rebuild the showcase page bundle from `packages/react`. |
 | `cd packages/react && npm test` | Render + a11y smoke test of all components. |
+| `npm test` | Everything CI runs: build, contrast, unit, bundle, browser tests. |
+| `npm run test:e2e` | Browser tests only (Chromium). First time: `npx playwright install chromium`. |
+| `npm run test:update` | Accept intentional visual changes (rewrites baselines). Review the PNG diff before committing. |
 | `npm run new-brand -- <slug> "<Name>"` | Copies `brands/_template`. Edit its primitives + `brand.json`, build, check. |
 
 ## Outputs per brand
@@ -69,9 +74,21 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 | Tailwind preset | Loads; not tested inside a Tailwind project |
 | Swift / Kotlin / Dart | Generated, **not compiled** (no toolchains here) |
 
-| React components | 30/30 server-render + a11y attribute checks pass; all 29 page previews render |
-| Interaction in a real browser | **Not yet tested** (keyboard flows, dialogs, menus) |
+| React components | 30/30 server-render + a11y attribute checks pass |
+| Real browser (Chromium) | 19 interaction tests: keyboard (tabs, menu, slider, toggle), dialog/sheet, toast, tooltip, focus ring, AppShell phone/desktop, reduced motion, forced colours, Hindi labels, self-hosted fonts, no external requests |
+| Accessibility scan | axe-core, WCAG 2.2 A/AA, all form/data components, dark + light: 0 violations |
+| Visual regression | 66 baselines: 33 previews × desktop 960px + phone 390px, dark + light in each |
+| Firefox / Safari / real phones | **Not tested** |
 
 ## Not built yet
 - Native component libraries (React Native, Flutter, SwiftUI, Compose): specs and tokens are ready in `docs/components.md`.
-- Storybook, visual regression tests, Figma library, CI.
+- Storybook, Figma library.
+
+## CI
+`.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines were made on Linux Chromium 1.63; if CI fonts render slightly differently, run the workflow manually with **update_snapshots** to regenerate them on the runner.
+
+## Fonts
+```css
+@import '@studio/monodot-react/fonts/fonts.css'; /* or copy packages/react/fonts/ to your static folder */
+```
+The showcase page still loads fonts from Google Fonts (the page host can't serve font files); products should self-host.

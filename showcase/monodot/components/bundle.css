@@ -38,7 +38,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .md-input:disabled { opacity: var(--opacity-disabled); }
 .md-field-hint { font-size: 14px; line-height: 20px; color: var(--ink-2); }
 .md-field-hint.is-error { color: var(--accent-text); }
-.md-field-hint.is-error::before { content: "\25CF"; margin-right: var(--space-2); font-size: 8px; vertical-align: 2px; }
+.md-field-hint.is-error::before { content: "\25CF"; content: "\25CF" / ""; margin-right: var(--space-2); font-size: 8px; vertical-align: 2px; }
 
 /* Card */
 .md-card { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); box-shadow: var(--shadow-0); min-width: 0; }

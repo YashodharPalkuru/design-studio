@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: Regenerate visual baselines on the CI runner and commit them
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write # only used by the update_snapshots run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/react/package-lock.json
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix packages/react
+          npx playwright install --with-deps chromium
+      - name: Build tokens
+        run: npm run build
+      - name: Contrast check (WCAG pairs)
+        run: npm run check
+      - name: Unit tests (server render, icons)
+        run: npm --prefix packages/react test
+      - name: Build icons and page bundle
+        run: |
+          npm run icons
+          npm run artifact
+      - name: Generated files are committed
+        run: |
+          git diff --exit-code -- dist packages/react/src/icons.js
+          cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
+          cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
+      - name: Browser tests (interaction, axe, visual)
+        if: ${{ !inputs.update_snapshots }}
+        run: npx playwright test
+      - name: Regenerate visual baselines
+        if: ${{ inputs.update_snapshots }}
+        run: |
+          npx playwright test e2e/visual.spec.mjs --update-snapshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/__screenshots__
+          git diff --cached --quiet || (git commit -m "Update visual baselines from CI runner" && git push)
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14

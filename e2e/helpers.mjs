@@ -1,0 +1,29 @@
+// Shared helpers: block every external request so a missing self-hosted font or CDN dependency fails the test.
+import { test as base, expect } from '@playwright/test';
+
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    const external = [];
+    await page.route(/^https?:\/\/(?!localhost:4173)/, (route) => { external.push(route.request().url()); route.abort(); });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await use(page);
+    expect(external, 'external requests').toEqual([]);
+    expect(errors, 'console/page errors').toEqual([]);
+  },
+});
+export { expect };
+
+// Mount a tree on /harness. `code` is a function body run in the page with M (Monodot), h, React; it returns an element.
+export async function mount(page, code, { theme = 'dark' } = {}) {
+  await page.goto('/harness');
+  await page.evaluate(([src, t]) => {
+    document.documentElement.dataset.theme = t;
+    const M = window.Monodot, h = React.createElement;
+    const el = new Function('M', 'h', 'React', src)(M, h, React);
+    window.__root = ReactDOM.createRoot(document.getElementById('root'));
+    window.__root.render(el);
+  }, [code, theme]);
+  await page.waitForFunction(() => document.getElementById('root').childElementCount > 0);
+}

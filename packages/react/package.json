@@ -10,7 +10,8 @@
       "types": "./src/monodot.d.ts",
       "default": "./src/monodot.js"
     },
-    "./monodot.css": "./src/monodot.css"
+    "./monodot.css": "./src/monodot.css",
+    "./fonts/*": "./fonts/*"
   },
   "peerDependencies": {
     "react": "^18.2.0",
