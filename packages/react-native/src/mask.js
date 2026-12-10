@@ -16,13 +16,18 @@ export function maskAmountIN(input, { decimals = 2, maxDigits = 13 } = {}) {
   return { display: groupIN(int) + (frac !== null ? '.' + frac : ''), value };
 }
 
-/** Indian mobile: drops a +91 / 91 / 0 prefix, keeps 10 digits, shows '98765 43210'. */
+/** Indian mobile: shows '98765 43210'. A +91 / 91 / 0091 / 0 prefix is dropped only once the whole number is there (12, 14 or
+ *  11 digits, and the rest is a mobile: the same rule as parsePhoneIN), so 91234 56789 stays as typed and a pasted
+ *  '0091 98765 43210' works. Until then the digits are kept and shown after the prefix ('91 98765 4'), so no typed digit is
+ *  dropped or changed silently (a pasted '+91' is always dropped); `value` is then longer than 10 digits and isMobileIN is false. */
 export function maskPhoneIN(input) {
-  let d = String(input ?? '').replace(/\D/g, '');
-  if (d.length > 10 && d.startsWith('91')) d = d.slice(2);
-  else if (d.length > 10 && d.startsWith('0')) d = d.slice(1);
-  d = d.slice(0, 10);
-  return { display: d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d, value: d };
+  const s = String(input ?? ''); let d = s.replace(/\D/g, '');
+  if (/^\s*\(?\+91/.test(s)) d = d.slice(2); // an explicit +91 (pasted) is always the country code
+  const p = d.startsWith('00') ? 4 : d.startsWith('91') ? 2 : d.startsWith('0') ? 1 : 0; // length of the prefix being typed, if any
+  d = d.slice(0, 10 + p);
+  if (d.length === 10 + p && p && (p !== 4 || d.startsWith('0091')) && /^[6-9]/.test(d.slice(p))) d = d.slice(p);
+  const five = (x) => (x.length > 5 ? x.slice(0, 5) + ' ' + x.slice(5) : x);
+  return { display: d.length > 10 ? d.slice(0, p) + ' ' + five(d.slice(p)) : five(d), value: d };
 }
 /** Valid Indian mobile number: 10 digits starting 6 to 9. */
 export const isMobileIN = (digits) => /^[6-9]\d{9}$/.test(String(digits ?? ''));

@@ -1,7 +1,7 @@
 import type * as React from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 export type Mode = 'dark' | 'light';
-export declare function MonodotProvider(p: { mode?: Mode; locale?: string; fonts?: Partial<Record<'dot' | 'sans' | 'sansMedium' | 'mono', string>>; children?: React.ReactNode }): React.ReactElement;
+export declare function MonodotProvider(p: { mode?: Mode; locale?: string; fonts?: Partial<Record<'display' | 'sans' | 'sansMedium' | 'mono', string>> & { /** @deprecated Use `display`. */ dot?: string }; children?: React.ReactNode }): React.ReactElement;
 export declare function useMonodot(): { mode: Mode; t: any; c: Record<string, any>; r: Record<string, number>; s: Record<string, number>; fonts: Record<string, string>; indic: boolean };
 export declare function useReducedMotion(): boolean;
 export declare const tokenSets: { dark: any; light: any };
@@ -47,7 +47,7 @@ type Masked = Omit<React.ComponentProps<typeof import('react-native').TextInput>
 export declare function AmountInput(p: Masked & { decimals?: 0 | 1 | 2 }): React.ReactElement;
 export declare function PhoneInput(p: Masked): React.ReactElement;
 export declare function ErrorSummary(p: { title?: string; errors: { id: string; message: string }[]; onPressError?: (id: string) => void }): React.ReactElement | null;
-export type ToastOptions = { id?: string; variant?: 'neutral' | 'alert'; action?: { label: string; onPress?: () => void; onClick?: () => void }; duration?: number; persist?: boolean };
+export type ToastOptions = { id?: string; /** 'error' is an alias of 'alert' (same word as Alert's variant). */ variant?: 'neutral' | 'alert' | 'error'; action?: { label: string; onPress?: () => void; onClick?: () => void }; duration?: number; persist?: boolean };
 export interface ToastApi { (message: string, o?: ToastOptions): string; snackbar(message: string, o?: ToastOptions): string; dismiss(id: string): void; clear(): void }
 export declare function ToastProvider(p: { duration?: number; snackbarDuration?: number; children?: React.ReactNode }): React.ReactElement;
 export declare function useToast(): ToastApi;

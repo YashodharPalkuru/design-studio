@@ -17,7 +17,7 @@ Forms, toasts and dates (0.3.0): `AmountInput` (₹), `PhoneInput` (+91), `Error
 
 Charts (0.2.0): LineChart, AreaChart, BarChart (vertical), DonutChart, Sparkline. Same props as the web charts; geometry shared (`src/chart-geom.js`, copied by `npm run sync:native`). Each chart is one accessible image whose label states the values; there is no table view on native.
 `Button`/`IconButton` take `href` (opens with `Linking`, announced as a link). `Text` has `headline-l`/`headline-m` (Inter Medium, phone sizes). Icons include `brand-linkedin`, `brand-github`, `brand-x`.
-Not built yet: Select/Combobox, DateField, Slider, Sheet, Toast, Tooltip, Menu, Table, Accordion, Breadcrumb, Pagination, Popover, FileUpload, NavBar/Sidebar/TopBar/AppShell (use your navigation library's chrome), Textarea (use `Input` with `multiline`).
+Not built yet: Select/Combobox, DateField, Slider, Sheet, Tooltip, Menu, Table, Accordion, Breadcrumb, Pagination, Popover, FileUpload, NavBar/Sidebar/TopBar/AppShell (use your navigation library's chrome), Textarea (use `Input` with `multiline`).
 
 Tokens in `tokens/` are generated (`npm run build && npm run sync:native` at the repo root). Do not edit.
 
