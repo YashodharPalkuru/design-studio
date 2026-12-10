@@ -263,3 +263,25 @@ export function Menu({ label, icon = 'more', items, align = 'end' }) {
         h('button', { key: i, role: 'menuitem', type: 'button', tabIndex: -1, disabled: it.disabled, className: cx('md-menu-item', it.danger && 'is-danger'),
           onClick: () => { it.onSelect && it.onSelect(); close(); } }, it.icon ? h(Icon, { name: it.icon, size: 'sm' }) : null, it.label))) : null);
 }
+
+/* ---------- Layout ---------- */
+// Breakpoints (tokens): base < 600 (4 cols) · sm 600–904 (8 cols) · lg >= 905 (12 cols)
+export function Container({ as = 'div', className, children }) { return h(as, { className: cx('md-container', className) }, children); }
+export function Grid({ className, children }) { return h('div', { className: cx('md-grid', className) }, children); }
+export function Col({ span = 4, sm, lg, className, children }) {
+  const s = sm ?? Math.min(span * 2, 8); const l = lg ?? Math.min(s * 1.5, 12);
+  return h('div', { className: cx('md-col', className), style: { '--s': span, '--s-sm': s, '--s-lg': l } }, children);
+}
+export function Stack({ direction = 'column', gap = 4, align, justify, wrap, as = 'div', className, children }) {
+  return h(as, { className: cx('md-stack', className), style: { flexDirection: direction, gap: `var(--space-${gap})`, alignItems: align, justifyContent: justify, flexWrap: wrap ? 'wrap' : undefined } }, children);
+}
+// AppShell: bottom NavBar under 905px of its own width, Sidebar at 905px+. Uses container queries, so it also adapts inside panels.
+export function AppShell({ items, value, defaultValue, onChange, title, onBack, actions, brand, children, className }) {
+  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
+  const pick = (id) => { set(id); onChange && onChange(id); };
+  return h('div', { className: cx('md-shell', className) },
+    h('div', { className: 'md-shell-inner' },
+      h('div', { className: 'md-shell-side' }, h(Sidebar, { items, value: cur, onChange: pick, header: brand })),
+      h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions }), h('main', { className: 'md-shell-content' }, children)),
+      h('div', { className: 'md-shell-bottom' }, h(NavBar, { items, value: cur, onChange: pick }))));
+}

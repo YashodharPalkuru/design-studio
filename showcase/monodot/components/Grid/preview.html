@@ -1,0 +1,16 @@
+<!-- @dsCard group="Layout" height=220 subtitle="4 columns under 600px, 8 from 600px, 12 from 905px" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Grid — preview</title>
+<style> .cell { background: var(--surface); border-radius: var(--radius-sm); padding: var(--space-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-2); text-transform: uppercase; } </style></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function C(p, t) { return h(M.Col, p, h("div", { className: "cell" }, t)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { style: { padding: "var(--space-5) 0" } }, h(M.Container, null, h(M.Stack, { gap: 4 },
+    h(M.Grid, null, C({ span: 4, lg: 8 }, "span 4 · lg 8"), C({ span: 4, lg: 4 }, "span 4 · lg 4")),
+    h(M.Grid, null, C({ span: 2, lg: 3 }, "2 · 3"), C({ span: 2, lg: 3 }, "2 · 3"), C({ span: 2, lg: 3 }, "2 · 3"), C({ span: 2, lg: 3 }, "2 · 3"))))));
+</script>
+</body>
+</html>

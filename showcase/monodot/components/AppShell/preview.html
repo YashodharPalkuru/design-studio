@@ -1,0 +1,27 @@
+<!-- @dsCard group="Layout" height=560 width=1360 subtitle="Same component at phone width (left) and desktop width (right)" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AppShell — preview</title>
+<style>
+  .frames { display: flex; gap: var(--space-6); padding: var(--space-5); align-items: flex-start; }
+  .frame { height: 520px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); overflow: hidden; position: relative; transform: translateZ(0); flex: none; }
+  .frame .md-shell { height: 100%; } .frame .md-shell-side .md-sidebar { height: 488px; }
+  .frame .md-shell-bottom { position: absolute; }
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  var items = [{ id: "home", icon: "home", label: "Home" }, { id: "alerts", icon: "bell", label: "Alerts", badge: "3" }, { id: "settings", icon: "sliders", label: "Settings" }, { id: "me", icon: "user", label: "Profile" }];
+  function Shell() {
+    return h(M.AppShell, { items: items, title: "Home", brand: h("span", { className: "md-card-label" }, "Monodot"), actions: h(M.IconButton, { icon: "search", label: "Search", variant: "ghost" }) },
+      h(M.Grid, null,
+        h(M.Col, { span: 2, lg: 4 }, h(M.Card, { label: "Battery", value: "72%" })),
+        h(M.Col, { span: 2, lg: 4 }, h(M.Card, { label: "Rec", value: "02:14", live: true })),
+        h(M.Col, { span: 4, lg: 4 }, h(M.Card, { label: "Steps", value: "8.4K" }))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "frames" },
+    h("div", { className: "frame", style: { width: 375 } }, h(Shell)), h("div", { className: "frame", style: { width: 920 } }, h(Shell))));
+</script>
+</body>
+</html>

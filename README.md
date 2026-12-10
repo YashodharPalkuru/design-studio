@@ -6,7 +6,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 |---|---|
 | `brands/`, `tokens/core/` | Design tokens (DTCG JSON). One folder per design system. |
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
-| `packages/react/` | `@studio/monodot-react`: 29 accessible React components + CSS |
+| `packages/react/` | `@studio/monodot-react`: 29 accessible React components + responsive layout (AppShell, Grid, Stack) |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |
 
@@ -68,7 +68,7 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 | Tailwind preset | Loads; not tested inside a Tailwind project |
 | Swift / Kotlin / Dart | Generated, **not compiled** (no toolchains here) |
 
-| React components | 28/28 server-render + a11y attribute checks pass; all 29 page previews render |
+| React components | 30/30 server-render + a11y attribute checks pass; all 29 page previews render |
 | Interaction in a real browser | **Not yet tested** (keyboard flows, dialogs, menus) |
 
 ## Not built yet

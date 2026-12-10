@@ -1,5 +1,5 @@
 // npm run check: WCAG contrast gate for every brand x mode. Exits 1 on failure.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 const PAIRS = [ // [fg, bg, min]
   ['ink', 'bg', 4.5], ['ink', 'surface', 4.5], ['ink', 'surface-2', 4.5],
   ['ink-2', 'bg', 4.5], ['ink-2', 'surface', 4.5], ['ink-2', 'surface-2', 4.5],
@@ -11,7 +11,7 @@ const lum = (hex) => { const n = hex.replace('#', '').slice(0, 6); return [0, 2,
   .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0); };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 let fail = 0;
-for (const brand of readdirSync('dist')) {
+for (const brand of readdirSync('brands').filter((b) => !b.startsWith('_') && existsSync(`dist/${b}`))) {
   const cfg = JSON.parse(readFileSync(`brands/${brand}/brand.config.json`, 'utf8'));
   const base = {};
   for (const mode of [cfg.defaultMode, ...cfg.modes.filter((m) => m !== cfg.defaultMode)]) {

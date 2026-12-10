@@ -81,11 +81,15 @@ export const TypeDisplayXlFontSize = "72px";
 export const TypeDisplayXlLineHeight = "72px";
 export const TypeDisplayXlFontWeight = 700;
 export const TypeDisplayXlLetterSpacing = "1.44px";
+export const TypeDisplayXlFontSizeCompact = "48px"; // Use below 600px / on phones.
+export const TypeDisplayXlLineHeightCompact = "52px";
 export const TypeDisplayLFontFamily = ["Doto", "Space Mono", "monospace"];
 export const TypeDisplayLFontSize = "48px";
 export const TypeDisplayLLineHeight = "52px";
 export const TypeDisplayLFontWeight = 700;
 export const TypeDisplayLLetterSpacing = "0.96px";
+export const TypeDisplayLFontSizeCompact = "36px"; // Use below 600px / on phones.
+export const TypeDisplayLLineHeightCompact = "40px";
 export const TypeDisplayMFontFamily = ["Doto", "Space Mono", "monospace"];
 export const TypeDisplayMFontSize = "32px";
 export const TypeDisplayMLineHeight = "36px";
@@ -104,6 +108,8 @@ export const TypeTitleFontSize = "28px";
 export const TypeTitleLineHeight = "34px";
 export const TypeTitleFontWeight = 400;
 export const TypeTitleLetterSpacing = "-0.56px";
+export const TypeTitleFontSizeCompact = "24px"; // Use below 600px / on phones.
+export const TypeTitleLineHeightCompact = "30px";
 export const TypeHeadingFontFamily = [
   "Inter",
   "Noto Sans",

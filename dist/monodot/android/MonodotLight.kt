@@ -167,9 +167,11 @@ object MonodotLight {
   val typeCaptionLineHeight = 14.sp
   val typeDisplayLFontFamily = "Doto"
   val typeDisplayLFontSize = 48.sp
+  val typeDisplayLFontSizeCompact = 36.dp
   val typeDisplayLFontWeight = FontWeight(700)
   val typeDisplayLLetterSpacing = 0.96.sp
   val typeDisplayLLineHeight = 52.sp
+  val typeDisplayLLineHeightCompact = 40.dp
   val typeDisplayMFontFamily = "Doto"
   val typeDisplayMFontSize = 32.sp
   val typeDisplayMFontWeight = FontWeight(700)
@@ -177,9 +179,11 @@ object MonodotLight {
   val typeDisplayMLineHeight = 36.sp
   val typeDisplayXlFontFamily = "Doto"
   val typeDisplayXlFontSize = 72.sp
+  val typeDisplayXlFontSizeCompact = 48.dp
   val typeDisplayXlFontWeight = FontWeight(700)
   val typeDisplayXlLetterSpacing = 1.44.sp
   val typeDisplayXlLineHeight = 72.sp
+  val typeDisplayXlLineHeightCompact = 52.dp
   val typeHeadingFontFamily = "Inter"
   val typeHeadingFontSize = 20.sp
   val typeHeadingFontWeight = FontWeight(500)
@@ -192,7 +196,9 @@ object MonodotLight {
   val typeLabelLineHeight = 16.sp
   val typeTitleFontFamily = "Inter"
   val typeTitleFontSize = 28.sp
+  val typeTitleFontSizeCompact = 24.dp
   val typeTitleFontWeight = FontWeight(400)
   val typeTitleLetterSpacing = -0.56.sp
   val typeTitleLineHeight = 34.sp
+  val typeTitleLineHeightCompact = 30.dp
 }

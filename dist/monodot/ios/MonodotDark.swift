@@ -165,9 +165,11 @@ public class MonodotDark {
     public static let typeCaptionLineHeight = CGFloat(14)
     public static let typeDisplayLFontFamily = "Doto"
     public static let typeDisplayLFontSize = CGFloat(48)
+    public static let typeDisplayLFontSizeCompact = CGFloat(36) /** Use below 600px / on phones. */
     public static let typeDisplayLFontWeight = CGFloat(700)
     public static let typeDisplayLLetterSpacing = CGFloat(0.96)
     public static let typeDisplayLLineHeight = CGFloat(52)
+    public static let typeDisplayLLineHeightCompact = CGFloat(40)
     public static let typeDisplayMFontFamily = "Doto"
     public static let typeDisplayMFontSize = CGFloat(32)
     public static let typeDisplayMFontWeight = CGFloat(700)
@@ -175,9 +177,11 @@ public class MonodotDark {
     public static let typeDisplayMLineHeight = CGFloat(36)
     public static let typeDisplayXlFontFamily = "Doto"
     public static let typeDisplayXlFontSize = CGFloat(72)
+    public static let typeDisplayXlFontSizeCompact = CGFloat(48) /** Use below 600px / on phones. */
     public static let typeDisplayXlFontWeight = CGFloat(700)
     public static let typeDisplayXlLetterSpacing = CGFloat(1.44)
     public static let typeDisplayXlLineHeight = CGFloat(72)
+    public static let typeDisplayXlLineHeightCompact = CGFloat(52)
     public static let typeHeadingFontFamily = "Inter"
     public static let typeHeadingFontSize = CGFloat(20)
     public static let typeHeadingFontWeight = CGFloat(500)
@@ -190,7 +194,9 @@ public class MonodotDark {
     public static let typeLabelLineHeight = CGFloat(16)
     public static let typeTitleFontFamily = "Inter"
     public static let typeTitleFontSize = CGFloat(28)
+    public static let typeTitleFontSizeCompact = CGFloat(24) /** Use below 600px / on phones. */
     public static let typeTitleFontWeight = CGFloat(400)
     public static let typeTitleLetterSpacing = CGFloat(-0.56)
     public static let typeTitleLineHeight = CGFloat(34)
+    public static let typeTitleLineHeightCompact = CGFloat(30)
 }

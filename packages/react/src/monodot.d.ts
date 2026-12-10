@@ -35,3 +35,10 @@ export declare function ToastProvider(p: { duration?: number; children?: React.R
 export declare function useToast(): (message: React.ReactNode, opts?: { tone?: 'neutral' | 'alert'; action?: { label: string; onClick: () => void }; duration?: number; persist?: boolean }) => string;
 export declare function Tooltip(p: { content: React.ReactNode; placement?: 'top' | 'bottom'; children: React.ReactElement }): React.ReactElement;
 export declare function Menu(p: { label: string; icon?: IconName; align?: 'start' | 'end'; items: ({ label: string; icon?: IconName; onSelect?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[] }): React.ReactElement;
+type Span = 1|2|3|4|5|6|7|8|9|10|11|12;
+export declare function Container(p: { as?: string; className?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Grid(p: { className?: string; children?: React.ReactNode }): React.ReactElement;
+/** span: columns below 600px (of 4); sm: 600-904px (of 8); lg: 905px+ (of 12). sm/lg default to scaled span. */
+export declare function Col(p: { span?: Span; sm?: Span; lg?: Span; className?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Stack(p: { direction?: 'row' | 'column'; gap?: 0|1|2|3|4|5|6|7|8|9; align?: string; justify?: string; wrap?: boolean; as?: string; className?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function AppShell(p: { items: { id: string; icon: IconName; label: string; badge?: string }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; title: React.ReactNode; onBack?: () => void; actions?: React.ReactNode; brand?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;

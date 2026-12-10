@@ -85,14 +85,18 @@ export const tokens = {
       "font-size": 72,
       "line-height": 72,
       "font-weight": 700,
-      "letter-spacing": 1.44
+      "letter-spacing": 1.44,
+      "font-size-compact": 48,
+      "line-height-compact": 52
     },
     "display-l": {
       "font-family": "Doto",
       "font-size": 48,
       "line-height": 52,
       "font-weight": 700,
-      "letter-spacing": 0.96
+      "letter-spacing": 0.96,
+      "font-size-compact": 36,
+      "line-height-compact": 40
     },
     "display-m": {
       "font-family": "Doto",
@@ -106,7 +110,9 @@ export const tokens = {
       "font-size": 28,
       "line-height": 34,
       "font-weight": 400,
-      "letter-spacing": -0.56
+      "letter-spacing": -0.56,
+      "font-size-compact": 24,
+      "line-height-compact": 30
     },
     "heading": {
       "font-family": "Inter",

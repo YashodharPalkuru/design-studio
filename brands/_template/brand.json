@@ -69,6 +69,15 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": "1.44px"
+      },
+      "font-size-compact": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Use below 600px / on phones."
+      },
+      "line-height-compact": {
+        "$type": "dimension",
+        "$value": "52px"
       }
     },
     "display-l": {
@@ -91,6 +100,15 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": "0.96px"
+      },
+      "font-size-compact": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "Use below 600px / on phones."
+      },
+      "line-height-compact": {
+        "$type": "dimension",
+        "$value": "40px"
       }
     },
     "display-m": {
@@ -135,6 +153,15 @@
       "letter-spacing": {
         "$type": "dimension",
         "$value": "-0.56px"
+      },
+      "font-size-compact": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Use below 600px / on phones."
+      },
+      "line-height-compact": {
+        "$type": "dimension",
+        "$value": "30px"
       }
     },
     "heading": {

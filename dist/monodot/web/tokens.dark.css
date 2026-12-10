@@ -74,11 +74,15 @@
   --type-display-xl-line-height: 72px;
   --type-display-xl-font-weight: 700;
   --type-display-xl-letter-spacing: 1.44px;
+  --type-display-xl-font-size-compact: 48px; /** Use below 600px / on phones. */
+  --type-display-xl-line-height-compact: 52px;
   --type-display-l-font-family: Doto, 'Space Mono', monospace;
   --type-display-l-font-size: 48px;
   --type-display-l-line-height: 52px;
   --type-display-l-font-weight: 700;
   --type-display-l-letter-spacing: 0.96px;
+  --type-display-l-font-size-compact: 36px; /** Use below 600px / on phones. */
+  --type-display-l-line-height-compact: 40px;
   --type-display-m-font-family: Doto, 'Space Mono', monospace;
   --type-display-m-font-size: 32px;
   --type-display-m-line-height: 36px;
@@ -89,6 +93,8 @@
   --type-title-line-height: 34px;
   --type-title-font-weight: 400;
   --type-title-letter-spacing: -0.56px;
+  --type-title-font-size-compact: 24px; /** Use below 600px / on phones. */
+  --type-title-line-height-compact: 30px;
   --type-heading-font-family: Inter, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
   --type-heading-font-size: 20px;
   --type-heading-line-height: 28px;

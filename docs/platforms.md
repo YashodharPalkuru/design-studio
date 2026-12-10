@@ -4,7 +4,7 @@ One look, native behaviour. Tokens are shared; interaction follows each platform
 
 | Topic | Web | Mobile (iOS / Android) | Desktop app (Tauri / Electron) |
 |---|---|---|---|
-| Navigation | TopBar + Sidebar ≥ 905px; NavBar below | NavBar (3–5 items) at bottom, 16px above safe area | Sidebar (collapsible to 80px rail) |
+| Navigation | `AppShell` switches automatically: Sidebar ≥ 905px, bottom NavBar below | NavBar (3–5 items) at bottom, 16px above safe area | Sidebar (collapsible to 80px rail) |
 | Back | Browser back + TopBar back | Android system back must work; iOS edge-swipe | Alt+← / Cmd+[ |
 | Density | Default (48px) | Default only | `data-density="compact"` (36px) allowed |
 | Hover | Hover states on | None; use pressed state (`opacity.pressed`) | Hover states on |
@@ -18,6 +18,8 @@ One look, native behaviour. Tokens are shared; interaction follows each platform
 | Theme | `data-theme` on `<html>`; follow `prefers-color-scheme` on first load | Follow system dark/light | Follow OS |
 
 ## Grid
+
+Use `Container`, `Grid` + `Col`, `Stack` from `@studio/monodot-react`. Display type steps down below 600px (`type.*.font-size-compact` tokens for native).
 
 | Width | Columns | Margin | Gutter |
 |---|---|---|---|

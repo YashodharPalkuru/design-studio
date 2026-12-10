@@ -168,9 +168,11 @@ class MonodotLight {
     static const typeCaptionLineHeight = 14.0;
     static const typeDisplayLFontFamily = 'Doto';
     static const typeDisplayLFontSize = 48.0;
+    static const typeDisplayLFontSizeCompact = 36.0; /** Use below 600px / on phones. */
     static const typeDisplayLFontWeight = FontWeight.w700;
     static const typeDisplayLLetterSpacing = 1.0;
     static const typeDisplayLLineHeight = 52.0;
+    static const typeDisplayLLineHeightCompact = 40.0;
     static const typeDisplayMFontFamily = 'Doto';
     static const typeDisplayMFontSize = 32.0;
     static const typeDisplayMFontWeight = FontWeight.w700;
@@ -178,9 +180,11 @@ class MonodotLight {
     static const typeDisplayMLineHeight = 36.0;
     static const typeDisplayXlFontFamily = 'Doto';
     static const typeDisplayXlFontSize = 72.0;
+    static const typeDisplayXlFontSizeCompact = 48.0; /** Use below 600px / on phones. */
     static const typeDisplayXlFontWeight = FontWeight.w700;
     static const typeDisplayXlLetterSpacing = 1.4;
     static const typeDisplayXlLineHeight = 72.0;
+    static const typeDisplayXlLineHeightCompact = 52.0;
     static const typeHeadingFontFamily = 'Inter';
     static const typeHeadingFontSize = 20.0;
     static const typeHeadingFontWeight = FontWeight.w500;
@@ -193,7 +197,9 @@ class MonodotLight {
     static const typeLabelLineHeight = 16.0;
     static const typeTitleFontFamily = 'Inter';
     static const typeTitleFontSize = 28.0;
+    static const typeTitleFontSizeCompact = 24.0; /** Use below 600px / on phones. */
     static const typeTitleFontWeight = FontWeight.w400;
     static const typeTitleLetterSpacing = -0.6;
     static const typeTitleLineHeight = 34.0;
+    static const typeTitleLineHeightCompact = 30.0;
 }

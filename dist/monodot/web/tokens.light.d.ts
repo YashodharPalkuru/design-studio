@@ -77,11 +77,17 @@ export const TypeDisplayXlFontSize: string;
 export const TypeDisplayXlLineHeight: string;
 export const TypeDisplayXlFontWeight: number;
 export const TypeDisplayXlLetterSpacing: string;
+/** Use below 600px / on phones. */
+export const TypeDisplayXlFontSizeCompact: string;
+export const TypeDisplayXlLineHeightCompact: string;
 export const TypeDisplayLFontFamily: [string, string, string];
 export const TypeDisplayLFontSize: string;
 export const TypeDisplayLLineHeight: string;
 export const TypeDisplayLFontWeight: number;
 export const TypeDisplayLLetterSpacing: string;
+/** Use below 600px / on phones. */
+export const TypeDisplayLFontSizeCompact: string;
+export const TypeDisplayLLineHeightCompact: string;
 export const TypeDisplayMFontFamily: [string, string, string];
 export const TypeDisplayMFontSize: string;
 export const TypeDisplayMLineHeight: string;
@@ -100,6 +106,9 @@ export const TypeTitleFontSize: string;
 export const TypeTitleLineHeight: string;
 export const TypeTitleFontWeight: number;
 export const TypeTitleLetterSpacing: string;
+/** Use below 600px / on phones. */
+export const TypeTitleFontSizeCompact: string;
+export const TypeTitleLineHeightCompact: string;
 export const TypeHeadingFontFamily: [
   string,
   string,

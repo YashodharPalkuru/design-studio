@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Monodot","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"Input"},{"name":"Textarea"},{"name":"Select"},{"name":"DateField"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Slider"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"NavBar"},{"name":"TopBar"},{"name":"Sidebar"},{"name":"Card"},{"name":"List"},{"name":"ListItem"},{"name":"Badge"},{"name":"Avatar"},{"name":"Table"},{"name":"Progress"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Dialog"},{"name":"Sheet"},{"name":"ToastProvider"},{"name":"Tooltip"},{"name":"Menu"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Monodot","components":[{"name":"Icon"},{"name":"Button"},{"name":"IconButton"},{"name":"Input"},{"name":"Textarea"},{"name":"Select"},{"name":"DateField"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Toggle"},{"name":"Slider"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"NavBar"},{"name":"TopBar"},{"name":"Sidebar"},{"name":"Card"},{"name":"List"},{"name":"ListItem"},{"name":"Badge"},{"name":"Avatar"},{"name":"Table"},{"name":"Progress"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Dialog"},{"name":"Sheet"},{"name":"ToastProvider"},{"name":"Tooltip"},{"name":"Menu"},{"name":"Grid"},{"name":"AppShell"}]} */
 (function () {
 // Monodot React components. ESM source; no JSX, no build step needed.
 // Peer: react@18 / react-dom@18. Styles: ./monodot.css + tokens.css from @studio/tokens.
@@ -266,5 +266,27 @@ function Menu({ label, icon = 'more', items, align = 'end' }) {
           onClick: () => { it.onSelect && it.onSelect(); close(); } }, it.icon ? h(Icon, { name: it.icon, size: 'sm' }) : null, it.label))) : null);
 }
 
-window.Monodot = Object.assign(window.Monodot || {}, { iconNames, Icon, Button, IconButton, Input, Textarea, Select, DateField, Checkbox, RadioGroup, Toggle, Slider, SegmentedControl, Tabs, NavBar, TopBar, Sidebar, Card, List, ListItem, Badge, Avatar, Table, Progress, Skeleton, EmptyState, Dialog, Sheet, ToastProvider, useToast, Tooltip, Menu });
+/* ---------- Layout ---------- */
+// Breakpoints (tokens): base < 600 (4 cols) · sm 600–904 (8 cols) · lg >= 905 (12 cols)
+function Container({ as = 'div', className, children }) { return h(as, { className: cx('md-container', className) }, children); }
+function Grid({ className, children }) { return h('div', { className: cx('md-grid', className) }, children); }
+function Col({ span = 4, sm, lg, className, children }) {
+  const s = sm ?? Math.min(span * 2, 8); const l = lg ?? Math.min(s * 1.5, 12);
+  return h('div', { className: cx('md-col', className), style: { '--s': span, '--s-sm': s, '--s-lg': l } }, children);
+}
+function Stack({ direction = 'column', gap = 4, align, justify, wrap, as = 'div', className, children }) {
+  return h(as, { className: cx('md-stack', className), style: { flexDirection: direction, gap: `var(--space-${gap})`, alignItems: align, justifyContent: justify, flexWrap: wrap ? 'wrap' : undefined } }, children);
+}
+// AppShell: bottom NavBar under 905px of its own width, Sidebar at 905px+. Uses container queries, so it also adapts inside panels.
+function AppShell({ items, value, defaultValue, onChange, title, onBack, actions, brand, children, className }) {
+  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
+  const pick = (id) => { set(id); onChange && onChange(id); };
+  return h('div', { className: cx('md-shell', className) },
+    h('div', { className: 'md-shell-inner' },
+      h('div', { className: 'md-shell-side' }, h(Sidebar, { items, value: cur, onChange: pick, header: brand })),
+      h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions }), h('main', { className: 'md-shell-content' }, children)),
+      h('div', { className: 'md-shell-bottom' }, h(NavBar, { items, value: cur, onChange: pick }))));
+}
+
+window.Monodot = Object.assign(window.Monodot || {}, { iconNames, Icon, Button, IconButton, Input, Textarea, Select, DateField, Checkbox, RadioGroup, Toggle, Slider, SegmentedControl, Tabs, NavBar, TopBar, Sidebar, Card, List, ListItem, Badge, Avatar, Table, Progress, Skeleton, EmptyState, Dialog, Sheet, ToastProvider, useToast, Tooltip, Menu, Container, Grid, Col, Stack, AppShell });
 })();

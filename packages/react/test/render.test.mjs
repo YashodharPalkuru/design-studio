@@ -31,9 +31,11 @@ const cases = {
   Sheet: h(M.Sheet, { open: false, title: 'Filters' }),
   Tooltip: h(M.Tooltip, { content: 'Hi' }, h('button', null, 'x')),
   Menu: h(M.Menu, { label: 'More', items: [{ label: 'Edit' }] }),
+  Layout: h(M.Container, null, h(M.Grid, null, h(M.Col, { span: 4, lg: 6 }, 'a'), h(M.Col, { span: 2 }, h(M.Stack, { direction: 'row', gap: 2 }, 'b')))),
+  AppShell: h(M.AppShell, { title: 'Home', items: [{ id: 'h', icon: 'home', label: 'Home' }, { id: 's', icon: 'sliders', label: 'Settings' }] }, 'content'),
   ToastProvider: h(M.ToastProvider, null, h('span', null, 'app')),
 };
-const checks = { Toggle: 'role="switch"', Tabs: 'role="tablist"', Input: 'aria-invalid="true"', Progress: 'role="progressbar"', Menu: 'aria-haspopup="menu"', Avatar: 'aria-label="Yash P"', IconButton: 'aria-label="Add"', Tooltip: 'role="tooltip"' };
+const checks = { Toggle: 'role="switch"', Tabs: 'role="tablist"', Input: 'aria-invalid="true"', Progress: 'role="progressbar"', Menu: 'aria-haspopup="menu"', Avatar: 'aria-label="Yash P"', IconButton: 'aria-label="Add"', Tooltip: 'role="tooltip"', Layout: '--s-lg:6', AppShell: 'md-shell' };
 let fail = 0;
 for (const [name, el] of Object.entries(cases)) {
   try { const html = renderToStaticMarkup(el); if (checks[name] && !html.includes(checks[name])) throw new Error('missing ' + checks[name]); console.log('ok  ', name); }

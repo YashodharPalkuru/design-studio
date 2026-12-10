@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const src = readFileSync('packages/react/src/monodot.js', 'utf8');
 const names = [...src.matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1]);
-const comps = names.filter((n) => /^[A-Z]/.test(n));
+const comps = names.filter((n) => /^[A-Z]/.test(n) && !['Container', 'Col', 'Stack'].includes(n));
 let body = src
   .replace(/^import \* as React from 'react';$/m, 'var React = window.React;')
   .replace(/^import \{ createPortal \} from 'react-dom';$/m, 'var createPortal = window.ReactDOM.createPortal;')
