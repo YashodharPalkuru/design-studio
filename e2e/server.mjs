@@ -7,6 +7,7 @@ const root = process.cwd();
 const port = Number(process.env.PORT || 4173);
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const head = `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/packages/react/fonts/fonts.css">
 <link rel="stylesheet" href="/dist/monodot/web/tokens.css">
 <link rel="stylesheet" href="/bundle.css">
