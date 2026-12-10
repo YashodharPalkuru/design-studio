@@ -140,7 +140,7 @@ export const OUTFIT_TOPICS: Record<Outfit, string> = {
  * A look = the swappable face + hair parts. The pose and expression rig never changes, so a likeness drawn
  * from a photo is just a new Look. Hair paths are functions of the head ellipse so they follow tilt and size.
  */
-export type HairStyle = 'quiff' | 'crop' | 'wavy' | 'side' | 'tousled' | 'bald';
+export type HairStyle = 'quiff' | 'crop' | 'wavy' | 'side' | 'bald';
 export type Look = {
   id: string;
   head: { rx: number; ry: number; jaw?: number }; // jaw: 0 round … 1 squarer chin
@@ -157,9 +157,5 @@ export const LOOKS: Record<string, Look> = {
   // Variants show the parts kit; a photo-based likeness is added the same way.
   crop: { id: 'crop', head: { rx: 78, ry: 88, jaw: 0.5 }, hair: 'crop', glasses: 'square', beard: 'stubble', moustache: false },
   wavy: { id: 'wavy', head: { rx: 82, ry: 84, jaw: 0.1 }, hair: 'wavy', glasses: 'none', beard: 'short', moustache: true },
-  // Yash's likeness (drawn from his photos, 10 Dec 2026; photos not stored): thick tousled hair with volume on top,
-  // moustache joined to a short full beard, longer face with a firmer jaw, rectangular glasses (yashPlain: none).
-  yash: { id: 'yash', head: { rx: 78, ry: 90, jaw: 0.55 }, hair: 'tousled', glasses: 'square', beard: 'short', moustache: true },
-  yashPlain: { id: 'yashPlain', head: { rx: 78, ry: 90, jaw: 0.55 }, hair: 'tousled', glasses: 'none', beard: 'short', moustache: true },
   side: { id: 'side', head: { rx: 78, ry: 90, jaw: 0.6 }, hair: 'side', glasses: 'round', beard: 'full', moustache: true },
 };

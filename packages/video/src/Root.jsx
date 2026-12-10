@@ -25,8 +25,8 @@ export function Root() {
       ))}
       {/* Bit Explorer channel kit: storyboard-driven, voice-synced. --props='{"lang":"te"}' */}
       <Composition id="BitDemo" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: demo, lang: 'en', voice: 'auto' }} />
-      <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light', sheet: 'poses', look: 'yash' }} />
-      <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'yash' }} />
+      <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light', sheet: 'poses', look: 'bit' }} />
+      <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
     </>
   );
 }

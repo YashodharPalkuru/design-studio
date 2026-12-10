@@ -114,8 +114,8 @@ export type SpringName = keyof typeof motion.spring;
 
 /** Presenter character colours (Monodot neutrals). Dark mode: light figure, dark features, so the face reads. */
 export const avatar = {
-  light: { body: '#000000', skin: '#FFFFFF', line: '#000000', hair: '#000000', beard: '#555555', coat: '#FFFFFF', pants: '#555555', shoe: '#000000', tape: '#8C8C8C' },
-  dark: { body: '#A6A6A6', skin: '#E8E8E8', line: '#111111', hair: '#6E6E6E', beard: '#555555', coat: '#FFFFFF', pants: '#6E6E6E', shoe: '#555555', tape: '#8A8A8A' },
+  light: { body: '#000000', skin: '#FFFFFF', line: '#000000', hair: '#000000', coat: '#FFFFFF', pants: '#555555', shoe: '#000000', tape: '#8C8C8C' },
+  dark: { body: '#A6A6A6', skin: '#E8E8E8', line: '#111111', hair: '#6E6E6E', coat: '#FFFFFF', pants: '#6E6E6E', shoe: '#555555', tape: '#8A8A8A' },
 } as const;
 
 /** Layout grid + dot-grid background. */

@@ -20,7 +20,7 @@ type Pal = { [K in keyof (typeof tokens.avatar)['light']]: string } & { paper: s
  * x, y = bottom-centre in 1080-reference px. height in the same units.
  */
 export function Avatar({
-  pose = 'idle', poses, expression, expressions, outfit = 'casual', look = 'yash', talk = false,
+  pose = 'idle', poses, expression, expressions, outfit = 'casual', look = 'bit', talk = false,
   x = 1500, y = 1000, height = 640, facing = 'right', src, badge = true, at,
 }: {
   pose?: PoseName; poses?: PoseKey[]; expression?: Expression; expressions?: ExprKey[]; outfit?: Outfit; look?: string | Look;
@@ -48,7 +48,7 @@ export function Avatar({
     const url = /^https?:/.test(src) ? src : staticFile(src);
     return <div style={wrap}><Img src={url} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom' }} /></div>;
   }
-  const L = typeof look === 'string' ? LOOKS[look] ?? LOOKS.yash : look;
+  const L = typeof look === 'string' ? LOOKS[look] ?? LOOKS.bit : look;
   const breath = Math.sin((frame / fps) * Math.PI * 2 * 0.25);
   const wave = cur.wave ? Math.sin((frame / fps) * Math.PI * 2 * 1.6) * 16 : 0;
   const open = mouthOpen(frame, fps, talk, t.words);
@@ -231,17 +231,6 @@ export function hairPath(style: Look['hair'], hx: number, hy: number, rx: number
       }
       return `${d} L ${hx + rx + 4} ${hy + 8} L ${hx + rx - 8} ${hy + 4} C ${hx + rx * 0.6} ${hy - ry * 0.5} ${hx + rx * 0.1} ${hy - ry * 0.35} ${hx - rx * 0.2} ${hy - ry * 0.52} C ${hx - rx * 0.5} ${hy - ry * 0.35} ${hx - rx + 6} ${hy - ry * 0.3} ${hx - rx + 8} ${hy + 4} Z`;
     }
-    case 'tousled':
-      // Thick, wavy, piled on top and falling across the forehead in a couple of locks; short at the sides.
-      return `M ${hx - rx - 2} ${hy - 6} C ${hx - rx - 8} ${hy - ry * 0.55} ${hx - rx - 4} ${hy - ry - 6} ${hx - rx * 0.55} ${hy - ry - 14 - hh * 0.5}`
-        + ` Q ${hx - rx * 0.45} ${hy - ry - 34 - hh} ${hx - rx * 0.15} ${hy - ry - 24 - hh}`
-        + ` Q ${hx + rx * 0.05} ${hy - ry - 42 - hh} ${hx + rx * 0.35} ${hy - ry - 27 - hh}`
-        + ` Q ${hx + rx * 0.62} ${hy - ry - 40 - hh} ${hx + rx * 0.76} ${hy - ry - 16 - hh * 0.5}`
-        + ` Q ${hx + rx + 14} ${hy - ry * 0.7} ${hx + rx + 4} ${hy - ry * 0.2} C ${hx + rx + 3} ${hy - 14} ${hx + rx + 1} ${hy - 8} ${hx + rx} ${hy - 6}`
-        + ` L ${hx + rx - 9} ${hy - 8} C ${hx + rx - 10} ${hy - ry * 0.38} ${hx + rx * 0.62} ${hy - ry * 0.52} ${hx + rx * 0.36} ${hy - ry * 0.52}`
-        + ` Q ${hx + rx * 0.16} ${hy - ry * 0.36} ${hx - rx * 0.04} ${hy - ry * 0.46}`
-        + ` Q ${hx - rx * 0.3} ${hy - ry * 0.66} ${hx - rx * 0.5} ${hy - ry * 0.48}`
-        + ` C ${hx - rx * 0.75} ${hy - ry * 0.38} ${hx - rx + 6} ${hy - ry * 0.24} ${hx - rx + 7} ${hy - 8} Z`;
     case 'quiff':
     default:
       // Skull cap a little outside the head, a pointed front flick, and a side-swept fringe (part on the left).
@@ -289,7 +278,7 @@ function Head({ hx, hy, neckTo, look, expr, gaze, blink, open, outfit, c, badge 
   // Beard hugs the jaw and stays below the mouth so the mouth reads on skin.
   const beard = look.beard === 'none' ? null : look.beard === 'stubble'
     ? <g fill={c.line} opacity={0.55}>{stubbleDots(hx, hy, rx, ry).map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={1.8} />)}</g>
-    : <path d={`M ${hx - rx + 1} ${hy + 8} C ${hx - rx} ${hy + ry * 0.9} ${hx - rx * 0.45} ${hy + ry + (look.beard === 'full' ? 22 : 8)} ${hx} ${hy + ry + (look.beard === 'full' ? 22 : 8)} C ${hx + rx * 0.45} ${hy + ry + (look.beard === 'full' ? 22 : 8)} ${hx + rx} ${hy + ry * 0.9} ${hx + rx - 1} ${hy + 8} L ${hx + rx - 12} ${hy + 10} C ${hx + rx - 16} ${hy + 50} ${hx + 32} ${hy + 68} ${hx} ${hy + 68} C ${hx - 32} ${hy + 68} ${hx - rx + 16} ${hy + 50} ${hx - rx + 12} ${hy + 10} Z`} fill={c.beard} stroke={c.line} strokeWidth={4} strokeLinejoin="round" />;
+    : <path d={`M ${hx - rx + 1} ${hy + 8} C ${hx - rx} ${hy + ry * 0.9} ${hx - rx * 0.45} ${hy + ry + (look.beard === 'full' ? 22 : 8)} ${hx} ${hy + ry + (look.beard === 'full' ? 22 : 8)} C ${hx + rx * 0.45} ${hy + ry + (look.beard === 'full' ? 22 : 8)} ${hx + rx} ${hy + ry * 0.9} ${hx + rx - 1} ${hy + 8} L ${hx + rx - 12} ${hy + 10} C ${hx + rx - 16} ${hy + 50} ${hx + 32} ${hy + 68} ${hx} ${hy + 68} C ${hx - 32} ${hy + 68} ${hx - rx + 16} ${hy + 50} ${hx - rx + 12} ${hy + 10} Z`} fill={c.hair} stroke={c.line} strokeWidth={4} strokeLinejoin="round" />;
   const hp = hairPath(look.hair, hx, hy, rx, ry, look.hairHeight ?? 0);
   const gl = look.glasses;
   return (
@@ -299,7 +288,7 @@ function Head({ hx, hy, neckTo, look, expr, gaze, blink, open, outfit, c, badge 
       {[-1, 1].map((s) => <circle key={s} cx={hx + s * rx} cy={hy + 14} r={14} fill={c.skin} stroke={c.line} strokeWidth={LW} />)}
       <path d={head} fill={c.skin} stroke={c.line} strokeWidth={LW + 1} strokeLinejoin="round" />
       {beard}
-      {look.moustache && <path d={`M ${mx - 22} ${my - 6} Q ${mx - 10} ${my - 18} ${mx} ${my - 11} Q ${mx + 10} ${my - 18} ${mx + 22} ${my - 6} Q ${mx} ${my - 9} ${mx - 22} ${my - 6} Z`} fill={look.beard === 'none' || look.beard === 'stubble' ? c.hair : c.beard} stroke={c.line} strokeWidth={3} strokeLinejoin="round" />}
+      {look.moustache && <path d={`M ${mx - 22} ${my - 6} Q ${mx - 10} ${my - 18} ${mx} ${my - 11} Q ${mx + 10} ${my - 18} ${mx + 22} ${my - 6} Q ${mx} ${my - 9} ${mx - 22} ${my - 6} Z`} fill={c.hair} stroke={c.line} strokeWidth={3} strokeLinejoin="round" />}
       {hp && <path d={hp} fill={c.hair} stroke={c.line} strokeWidth={LW} strokeLinejoin="round" />}
       <path d={`M ${hx + 2} ${hy + 24} q 7 9 -3 13`} {...ink} strokeWidth={4} />
       {eye(-1)}{eye(1)}
