@@ -10,12 +10,15 @@ YouTube video kit for every Design Studio brand, built on Remotion 4.0.549. Full
 | `src/compositions/` | Samples: `SampleVideo` (16:9, 41 s; also 4K and 24 fps), `SampleShort` (9:16, Hindi captions), `SampleSquare`, 3 thumbnails, safe-zone frames |
 | `scripts/` | `sync-brands.mjs` (brand tokens + fonts → `src/generated`, `public/fonts`), `render.mjs`, `frames.mjs` (contact-sheet stills) |
 | `fonts/` | Noto Sans Devanagari 400/600 (OFL) for Hindi |
+| `src/bit/` | **Bit Explorer channel kit** (TypeScript): `tokens.ts`, 14 components, zod storyboard (en/hi/te), voice timing adapters, `BitDemo` + `BitAvatars` compositions. Guide: [docs/bit-explorer.md](../../docs/bit-explorer.md) |
+| `schema/storyboard.schema.json` | JSON Schema generated from the zod storyboard (`npm run bit:schema`) |
 
 ```bash
 npm ci
 npm test
 npm run studio
 npm run render -- --brands monodot,inkfold [--only SampleShort] [--mode light] [--scale 3] [--guides]
+npm run bit:voice -- espeak --lang en,te && npm run bit:render -- --lang en,te   # Bit Explorer demo
 ```
 
 Chromium: Remotion downloads its own headless shell on first render. Set `REMOTION_BROWSER=/path/to/chrome-headless-shell` to use one you have.

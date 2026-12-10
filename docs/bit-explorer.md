@@ -1,0 +1,143 @@
+# Bit Explorer video kit (v1)
+
+Faceless explainer channel kit, built on the Monodot video kit (`packages/video`). One storyboard JSON renders in English, Hindi or Telugu; scene lengths follow the voice.
+
+Code: `packages/video/src/bit/` · Sample: `src/bit/stories/demo.json` · Schema: `packages/video/schema/storyboard.schema.json`
+
+```bash
+cd packages/video && npm ci
+npm run bit:voice -- espeak --lang en,te        # placeholder voice (needs espeak-ng); or import real TTS, see Voice
+npm run bit:render -- --lang en,te              # out/bit/: bit-demo-<lang>.mp4, one still per scene, avatar sheets
+npm run studio                                   # BitDemo composition; props {"lang":"te"}
+npm test && npm run typecheck && npm run bit:schema -- --check
+```
+
+## What changed from the proof (kob-remotion)
+
+The proof repo was not in this repo, project files or the connected Mac folders I could see, so the 6 scenes were rebuilt from the brief.
+
+| Proof problem | v1 |
+|---|---|
+| 1. Grey SVG avatar | `Avatar`: original geometric presenter, 5 poses (idle, point, think, explain, cheer) blended on a spring, idle breathing, one red badge. `src` switches to image mode (Open Peeps, Humaaans, own art). |
+| 2. Plain 6 px timeline | `Timeline`: axis draws in and ends in an arrow, nice ticks + year labels, events with leader lines alternating above/below (collision → next level), highlight = red dot + pulse ring, events land on voice cues. |
+| 3. Hard-coded px/colour/timing, no dark | `tokens.ts` (colour light+dark, type, space, radius, stroke, shadow, motion, grid). Components read tokens only. Light + dark tested. |
+| 4. One-off scene functions | 14 props-driven components + a registry; scenes are data. |
+| 5. Google Fonts at render | Fontsource woff2 copied to `public/fonts/bit/`, registered with `@remotion/fonts`. No network at render. |
+| 6. No Devanagari/Telugu | Noto Sans Devanagari + Noto Sans Telugu in every stack; per-script size and line height; no caps or tracking on Indic. |
+| 7. Hand-set frame numbers | `calculateMetadata` reads voice timing per language; `{{cue}}` markers in narration drive in-scene beats. |
+
+The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes → `Lanes`, Rows → `Rows`, Breath → `Breath`, Person → `Avatar` (+ `LowerThird`).
+
+## Tokens (`src/bit/tokens.ts`)
+
+| Group | Values |
+|---|---|
+| Colour | Monodot primitives only (test fails on drift). Light: bg `#F2F2F2`, ink `#000`, greys `#555/#8A8A8A`, accent `#D02A06`. Dark (video-softened): bg `#111`, ink `#E8E8E8`, accent text `#FF5438`. |
+| Type (px @1080) | number 260 / 160, h1 112, h2 80, h3 60, body 56, caption 54, label 40, labelS 32. Floor 32. |
+| Fonts | Inter (text), Space Mono (labels), **Space Grotesk 600 (big numbers, same as Monodot display)**, Noto Sans Devanagari/Telugu. `numberFace: 'doto'` brings back the dot-matrix Doto (still bundled). |
+| Script | en 1.0×, lh 1.12 · hi 0.94×, lh 1.45–1.55 · te 0.90×, lh 1.5–1.6 |
+| Space / radius / stroke | 0–192 (8-step) · 8/16/28/pill · 2/4/6/10 |
+| Motion | durations 100–1400 ms, eases standard/enter/exit/draw, springs snappy/pop/gentle, stagger 90 ms, rise 40 px, camera push 3.5%, scene pad 150/300 ms |
+| Grid | 12 col, 128 px margin, dot grid 36 px / r 2.4 |
+
+**Font decision (Yash, 10 Dec 2026).** BigNumber uses Space Grotesk 600, tracking −0.03em, matching Monodot's display face (PR 15). Doto stays bundled as an option. Known issue carried from Monodot: Space Grotesk's ₹ touches a following 1 (₹1…); avoid ₹ prefixes on BigNumber or add a thin space.
+
+## Components
+
+| Component | Key props | Motion |
+|---|---|---|
+| Ground | variant dots/plain, drift | slow grid pan |
+| Title | kicker, text, accent word(s), size | words rise through a mask, staggered |
+| BigNumber | value, from, decimals, prefix/suffix, label | count-up, Space Grotesk (en-US grouping; hi/te Indian 1,00,000) |
+| LowerThird | label, text | red bar wipes, text slides |
+| Chip | text, tone neutral/accent/inverse | spring pop |
+| Arrow | from, to, bend, tone, weight | path draws, head rides the tip |
+| Timeline | events {at, label, sub, highlight, cue}, from/to, tickStep | axis draw → ticks → events in order or on cue |
+| BarChart | bars {label, value, display, highlight}, scale linear/log | staggered grow, values fade in at the end |
+| Diagram | nodes {id, label, x, y, shape, highlight}, edges {from, to, label, dashed} | nodes pop; edges draw border-to-border after both ends exist |
+| Avatar | pose or poses [{pose, at}], x, y, height, facing, src | gentle spring between poses, breathing |
+| Caption | text or timed words | current word turns red (Shorts only; long videos upload .srt) |
+| Lanes / Rows / Breath | lanes, rows, text | slide along lanes / rise rows / pulsing dot + blur-in statement |
+
+`at` on any component = a cue id (from `{{cue}}` in narration) or a delay in ms.
+
+## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
+
+Per scene: `id`, `narration {en, hi, te}`, `text {en, hi, te}` (becomes the component's main text), `component`, `props` (typed per component), `layers` (extra components), `motion {enter, exit, camera}`, `duration` (minimum seconds), `captions`. Any prop string may be `{en, hi, te}`; the `lang` prop picks one. Validation fails if hi/te cue markers differ from en.
+
+Voice anchors: write `{{cueId}}` in the narration just before the word. The marker is removed before TTS and captions; the cue's time becomes the frame where `at: "cueId"` elements start.
+
+## Voice timing
+
+All providers are normalised to `public/bit/voice/<story>.<lang>.json`: per scene `{src, from, to, cues, words}`. `buildPlan` turns that into frames; `calculateMetadata` loads it, or estimates from reading speed (en 15, hi 13, te 12 chars/s) if missing.
+
+| Route | Provider | Command |
+|---|---|---|
+| Character timestamps, one take | ElevenLabs `/with-timestamps` | `bit:voice text` → send → `bit:voice import --elevenlabs resp.json --audio …` |
+| SSML `<mark>` timepoints | Google (Standard/WaveNet/Neural2, v1beta1), Azure bookmarks | `bit:voice ssml` → send → `bit:voice import --marks …` |
+| Segment synthesis (exact by construction) | Sarvam, Indic Parler-TTS, Google Chirp 3 HD, any | render `<scene>-<k>.wav` per cue segment → `bit:voice segments --dir …` |
+
+## Telugu voice comparison (task 6)
+
+**Not tested by ear.** No signups or paid calls were allowed, and Hugging Face is blocked from this sandbox, so no real Telugu sample was generated. The demo uses espeak-ng only to prove the sync pipeline; it sounds robotic and is not a candidate. Prices from official pages on 10 Dec 2026; ₹ at **1 USD = ₹92.74** (Wise mid-market, 10 Dec 2026). GST not included. A 10-min Telugu video ≈ 7,500 characters.
+
+| Provider | Telugu | Price | ₹ / 10-min video | Free | Timestamps | Commercial |
+|---|---|---|---|---|---|---|
+| ElevenLabs Eleven v3 / v4 | Yes (v3, v4; not Multilingual v2 / Flash) | $0.08 / 1K chars; Starter $6/mo (75K) | ₹56 | 10K chars/mo | Character-level (`/with-timestamps`) | Paid plans only; free = non-commercial + "elevenlabs.io" in title |
+| Google Cloud TTS Chirp 3 HD te-IN | Yes | $30 / 1M | ₹21 | 1M chars/mo | Chirp 3 HD ignores `<mark>` → segments | Yes (paid API) |
+| Azure Neural te-IN (ShrutiNeural, MohanNeural) | Yes | $15 / 1M (secondary source; Azure page hides prices) | ₹10 | 0.5M chars/mo | WordBoundary + bookmark events | Yes |
+| Sarvam Bulbul v3 / v4 Flash | Yes (11 languages; te-IN code not seen on the page I read) | ₹30 / ₹20 per 10K chars | ₹23 / ₹15 | ₹100 credit | None in API response → segments | Yes (paid API) |
+| AI4Bharat Indic Parler-TTS | Yes (Prakash, Lalitha recommended; Kiran) | Apache-2.0, self-host | GPU time only | — | None → segments | Yes |
+
+**Recommendation (confidence: low until you listen).** Run one 60-second Telugu paragraph through Sarvam Bulbul v3, Google Chirp 3 HD and ElevenLabs v3, then pick by ear (pronunciation of English tech words in Telugu, numbers, pace). If Sarvam wins or ties, use it for hi/te (Indic-first, ₹ billing); keep ElevenLabs or Google for English. Main downside of segment-synthesis providers: prosody can reset at each `{{cue}}`, so use few cues per sentence.
+
+Sources: [ElevenLabs API pricing](https://elevenlabs.io/pricing/api), [ElevenLabs languages](https://elevenlabs.io/docs/help-center/other/what-languages-do-you-support), [ElevenLabs publishing rights](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), [ElevenLabs timestamps](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps), [Google TTS pricing](https://cloud.google.com/text-to-speech/pricing), [Chirp 3 HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd), [Azure Speech pricing](https://azure.microsoft.com/en-in/pricing/details/speech) (free tier; prices hidden) + [secondary price source](https://texttolab.com/blog/azure-text-to-speech-pricing), [Sarvam pricing](https://www.sarvam.ai/api-pricing), [Sarvam TTS API](https://docs.sarvam.ai/api-reference-docs/text-to-speech/convert), [Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts), [USD/INR](https://wise.com/in/currency-converter/usd-to-inr-rate/history).
+
+## Asset sources for a monetized channel (task 5)
+
+Checked on the official pages, 10 Dec 2026. Not legal advice.
+
+| Source | Licence | Credit | Watch out |
+|---|---|---|---|
+| unDraw | unDraw licence | No | No AI/ML training use; no redistribution in packs; no competing service; logos in art are trademarks. |
+| Open Peeps | CC0 | No | — |
+| Humaaans | CC0 | No | — |
+| Storyset (Freepik) | Freepik terms | **Yes on free tier**; Premium removes it | No resale/stock collections; no use in trademarks/logos; animated content can't be the main element of a product for resale. |
+| Lucide | ISC (Feather-derived icons MIT) | No on-screen credit; keep licence text in repo | Already vendored in this repo. |
+| Phosphor | MIT | No on-screen credit; keep licence text | — |
+| LottieFiles (public free animations) | Lottie Simple License | Optional | No compiling files into a competing service. Check each file; paid marketplace items differ. |
+| Noto, Inter, Space Mono, Doto, Space Grotesk | SIL OFL 1.1 | No | Don't sell the font files alone. |
+
+Rule for this channel: art you didn't make goes in `public/assets/<source>/` with a line in `NOTICE.md` (source, licence, URL, date); attribution-required items go in the description template.
+
+Sources: [unDraw licence](https://undraw.co/license), [Open Peeps](https://www.openpeeps.com/), [Humaaans](https://www.humaaans.com/), [Storyset terms](https://storyset.com/terms), [Lucide licence](https://lucide.dev/license), [Phosphor licence](https://github.com/phosphor-icons/core/blob/main/LICENSE), [LottieFiles licence](https://lottiefiles.com/page/license), Fontsource package LICENSE files.
+
+## Pipeline with human gates (task 4)
+
+YouTube's YPP "inauthentic content" policy (renamed from "repetitious", 15 Jul 2025) makes mass-produced or template-looking videos ineligible; AI tools are fine if the final product shows your creative vision ([policy](https://support.google.com/youtube/answer/1311392)). So every step ends with a person's sign-off, recorded in the storyboard PR.
+
+| # | Step | Output | Human gate (you) |
+|---|---|---|---|
+| 1 | Topic | 1-line angle + why now | Is it ours, not a re-skin of another video? |
+| 2 | Research | sources list (primary first) | Every number has a source |
+| 3 | Script (en) | narration with `{{cues}}` | Read aloud; cut 20% |
+| 4 | Storyboard JSON | `stories/<id>.json` (schema-valid) | Each scene adds something visual; no slideshow scenes |
+| 5 | Translate hi/te | narration + text in hi/te | **Native speaker review** (the demo's hi/te are drafts) |
+| 6 | Voice per language | audio + timing JSON | Listen through; fix pronunciations (SSML/phonemes or respelling) |
+| 7 | Still review | `bit:render --stills-only` (light + dark) | Text fits, no overlaps, Telugu conjuncts render |
+| 8 | Final render | mp4 per language + .srt | Watch fully on a phone |
+| 9 | Thumbnail | `ThumbNumber`/`ThumbWords` stills | Readable at 160 px wide |
+| 10 | Upload | (manual) | Altered/synthetic content disclosure if needed; AI voice noted in description |
+
+## Motion reference
+
+Kind of Burgundy was named as the motion reference. I could not watch videos from this sandbox, so the motion grammar here comes from the brief (draw-on lines, count-ups, staggered rises, gentle pose changes, slow push-in) and not from studying that channel. Its art is not used. Worth one review pass side by side.
+
+## What was tested
+
+| Tested | Not tested |
+|---|---|
+| `npm test` (kit + 13 Bit tests: token drift vs Monodot, contrast, type floors, fonts present, schema valid/invalid, localize, plan, ElevenLabs + SSML adapters with synthetic data, geometry, avatar rig) | Any real TTS voice, in any language (no signups; HF blocked) |
+| `tsc` strict over `src/bit` | ElevenLabs/Google/Azure/Sarvam responses against the live APIs |
+| Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
+| Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |

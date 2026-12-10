@@ -2,6 +2,8 @@ import React from 'react';
 import { Composition, Still } from 'remotion';
 import { videoTokens } from './generated/video-tokens.js';
 import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
+import { AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
+import demo from './bit/stories/demo.json';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -21,6 +23,9 @@ export function Root() {
       {['landscape-1080', 'vertical', 'square', 'thumbnail'].map((f) => (
         <Still key={f} id={`Safe-${f}`} component={SafeZones} width={F[f].width} height={F[f].height} defaultProps={{ ...brandProps, format: f }} />
       ))}
+      {/* Bit Explorer channel kit: storyboard-driven, voice-synced. --props='{"lang":"te"}' */}
+      <Composition id="BitDemo" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: demo, lang: 'en', voice: 'auto' }} />
+      <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light' }} />
     </>
   );
 }

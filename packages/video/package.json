@@ -8,15 +8,35 @@
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs"
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/bit.test.ts",
+    "test:bit": "node --test test/bit.test.ts",
+    "typecheck": "tsc -p .",
+    "bit:schema": "node scripts/bit-schema.mjs",
+    "bit:voice": "node scripts/bit-voice.mjs",
+    "bit:render": "node scripts/bit-render.mjs"
   },
   "dependencies": {
+    "@fontsource/doto": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/noto-sans-devanagari": "5.3.2",
+    "@fontsource/noto-sans-telugu": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@fontsource/space-mono": "5.3.1",
     "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
     "@remotion/layout-utils": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
     "@remotion/renderer": "4.0.549",
+    "@remotion/zod-types": "4.0.549",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.549"
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "18.3.12",
+    "typescript": "6.0.3"
   }
 }

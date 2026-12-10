@@ -1,0 +1,108 @@
+// Storyboard schema (zod 4). One file holds a whole video in en + hi + te; the `lang` prop picks one at render.
+// Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
+import { z } from 'zod';
+
+export const LANGS = ['en', 'hi', 'te'] as const;
+export const Lang = z.enum(LANGS);
+
+/** Text in all three languages. hi/te drafts need native review before a real upload. */
+export const L = z.object({ en: z.string().min(1), hi: z.string().min(1), te: z.string().min(1) }).describe('Same text in English, Hindi, Telugu').meta({ id: 'L' });
+/** On-screen strings may be plain (same in every language: numbers, names) or localized. */
+export const Text = z.union([z.string(), L]).meta({ id: 'Text' });
+
+const At = z.union([z.string().describe('voice cue id from {{cue}} in narration'), z.number().describe('delay in ms from scene start')]).meta({ id: 'At' }).optional();
+const Box = z.object({ x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional() }).describe('1080-reference px; omit = safe area').meta({ id: 'Box' }).optional();
+const Pt = z.object({ x: z.number(), y: z.number() });
+const Pose = z.enum(['idle', 'point', 'think', 'explain', 'cheer']);
+
+const PropsRaw = {
+  Title: z.object({ kicker: Text.optional(), text: Text.optional(), accent: Text.optional(), size: z.enum(['h1', 'h2', 'h3']).optional(), align: z.enum(['left', 'center']).optional(), at: At, box: Box }),
+  BigNumber: z.object({ value: z.number(), from: z.number().optional(), decimals: z.number().int().min(0).max(3).optional(), prefix: Text.optional(), suffix: Text.optional(), label: Text.optional(), accent: z.boolean().optional(), size: z.enum(['number', 'numberS']).optional(), align: z.enum(['left', 'center']).optional(), at: At, box: Box }),
+  LowerThird: z.object({ label: Text.optional(), text: Text.optional(), at: At, box: Box }),
+  Chip: z.object({ text: Text, tone: z.enum(['neutral', 'accent', 'inverse']).optional(), x: z.number().optional(), y: z.number().optional(), at: At }),
+  Arrow: z.object({ from: Pt, to: Pt, bend: z.number().optional(), tone: z.enum(['ink', 'accent', 'muted']).optional(), weight: z.enum(['hair', 'thin', 'base', 'bold']).optional(), at: At }),
+  Timeline: z.object({
+    events: z.array(z.object({ at: z.number(), year: z.string().optional(), label: Text, sub: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1),
+    from: z.number().optional(), to: z.number().optional(), tickStep: z.number().positive().optional(), title: Text.optional(), at: At, box: Box,
+  }),
+  BarChart: z.object({
+    bars: z.array(z.object({ label: Text, value: z.number().positive(), display: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1),
+    scale: z.enum(['linear', 'log']).optional(), title: Text.optional(), note: Text.optional(), at: At, box: Box,
+  }),
+  Diagram: z.object({
+    nodes: z.array(z.object({ id: z.string(), label: Text, sub: Text.optional(), x: z.number().min(0).max(1), y: z.number().min(0).max(1), w: z.number().optional(), h: z.number().optional(), shape: z.enum(['box', 'circle', 'pill']).optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1),
+    edges: z.array(z.object({ from: z.string(), to: z.string(), label: Text.optional(), bend: z.number().optional(), highlight: z.boolean().optional(), dashed: z.boolean().optional(), cue: z.string().optional() })).optional(),
+    at: At, box: Box,
+  }),
+  Avatar: z.object({ pose: Pose.optional(), poses: z.array(z.object({ pose: Pose, at: At })).optional(), x: z.number().optional(), y: z.number().optional(), height: z.number().optional(), facing: z.enum(['left', 'right']).optional(), src: z.string().optional().describe('image mode: file in public/ or https URL'), badge: z.boolean().optional(), at: At }),
+  Lanes: z.object({ lanes: z.array(z.object({ label: Text, items: z.array(z.object({ label: Text, span: z.number().positive().optional(), highlight: z.boolean().optional(), cue: z.string().optional() })) })).min(1), at: At, box: Box }),
+  Rows: z.object({ rows: z.array(z.object({ label: Text, value: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), title: Text.optional(), at: At, box: Box }),
+  Breath: z.object({ text: Text.optional(), at: At, box: Box }),
+  Caption: z.object({ text: Text.optional(), box: Box }),
+} as const;
+/** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
+export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
+export type ComponentName = keyof typeof Props;
+export const COMPONENTS = Object.keys(Props) as ComponentName[];
+
+const layer = <K extends ComponentName>(k: K) => z.object({ component: z.literal(k), props: Props[k] });
+export const Layer = z.discriminatedUnion('component', COMPONENTS.map(layer) as unknown as [ReturnType<typeof layer>, ...ReturnType<typeof layer>[]]);
+
+export const Motion = z.object({
+  enter: z.enum(['fade', 'rise', 'cut']).default('fade'),
+  exit: z.enum(['fade', 'cut']).default('fade'),
+  camera: z.enum(['push', 'static']).default('push').describe('slow push-in over the scene'),
+}).default({ enter: 'fade', exit: 'fade', camera: 'push' });
+
+const SceneBase = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'kebab-case id'),
+  narration: L.describe('Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.'),
+  text: L.optional().describe("Main on-screen text; becomes the component's text prop (label for BigNumber)"),
+  layers: z.array(Layer).default([]).describe('Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)'),
+  motion: Motion,
+  duration: z.number().positive().optional().describe('Seconds. Minimum length; with voice the scene is at least as long as its narration'),
+  captions: z.boolean().default(false).describe('Burn narration in as a caption (Shorts). Long videos upload .srt instead'),
+});
+const sceneOf = <K extends ComponentName>(k: K) => SceneBase.extend({ component: z.literal(k), props: Props[k] });
+const cueList = (txt: string) => [...txt.matchAll(/\{\{([a-z0-9-]+)\}\}/g)].map((m) => m[1]).sort().join(',');
+export const Scene = z.discriminatedUnion('component', COMPONENTS.map(sceneOf) as unknown as [ReturnType<typeof sceneOf>, ...ReturnType<typeof sceneOf>[]])
+  .superRefine((s, ctx) => {
+    for (const lang of ['hi', 'te'] as const) if (cueList(s.narration[lang]) !== cueList(s.narration.en)) ctx.addIssue({ code: 'custom', path: ['narration', lang], message: `cue markers differ from en (${cueList(s.narration.en) || 'none'})` });
+  });
+
+export const Story = z.object({
+  $schema: z.string().optional(),
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: L,
+  fps: z.number().int().default(30),
+  format: z.enum(['landscape', 'vertical']).default('landscape'),
+  mode: z.enum(['light', 'dark']).default('light'),
+  voice: z.object({ en: z.string().optional(), hi: z.string().optional(), te: z.string().optional() }).default({}).describe('Timing JSON per language, path in public/ (see voice.ts)'),
+  scenes: z.array(Scene).min(1),
+}).superRefine((s, ctx) => {
+  const seen = new Set<string>();
+  s.scenes.forEach((sc, i) => { if (seen.has(sc.id)) ctx.addIssue({ code: 'custom', path: ['scenes', i, 'id'], message: `duplicate id ${sc.id}` }); seen.add(sc.id); });
+});
+
+export type StoryT = z.infer<typeof Story>;
+export type SceneT = z.infer<typeof Scene>;
+export type LangT = z.infer<typeof Lang>;
+
+export const CUE = /\{\{([a-z0-9-]+)\}\}/g;
+/** Narration without {{cue}} markers, for TTS and captions. */
+export const speakable = (s: string) => s.replace(CUE, '').replace(/\s{2,}/g, ' ').trim();
+
+/** Replace every {en,hi,te} object in a props tree with the string for `lang`. */
+export function localize<T>(v: T, lang: LangT): T {
+  if (Array.isArray(v)) return v.map((x) => localize(x, lang)) as T;
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    if (typeof o.en === 'string' && typeof o.hi === 'string' && typeof o.te === 'string' && Object.keys(o).length === 3) return o[lang] as T;
+    return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, localize(x, lang)])) as T;
+  }
+  return v;
+}
+
+export function toJsonSchema() {
+  return z.toJSONSchema(Story, { io: 'input', unrepresentable: 'any' });
+}
