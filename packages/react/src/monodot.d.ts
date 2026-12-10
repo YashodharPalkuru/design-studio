@@ -79,3 +79,5 @@ export declare function useTheme(opts?: { fallback?: ThemePreference }): { prefe
 /* ---- SiteHeader, Timeline ---- */
 export declare function SiteHeader(p: { brand?: React.ReactNode; links?: { label: string; href: string; current?: boolean }[]; actions?: React.ReactNode; /** nav aria-label */ label?: string; sticky?: boolean; className?: string }): React.ReactElement;
 export declare function Timeline(p: { items: { id?: string; title: React.ReactNode; meta?: React.ReactNode; subtitle?: React.ReactNode; content?: React.ReactNode; current?: boolean }[]; label?: string; headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }): React.ReactElement;
+/** Arrow key as the user means it: ArrowLeft/ArrowRight are swapped when the element is right-to-left. */
+export declare function logicalKey(e: { key: string; currentTarget?: EventTarget | null; target?: EventTarget | null }): string;

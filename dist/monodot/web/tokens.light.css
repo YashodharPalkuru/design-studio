@@ -47,6 +47,8 @@
   --component-tree-selected-bg: #e8e8e8;
   --component-command-active-bg: #e8e8e8;
   --component-error-summary-border: #d02a06; /** Errors may use red (red budget). */
+  --component-selection-bar-color: #000000;
+  --component-skeleton-bg: #dedede; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
   --bg: #f2f2f2;
   --surface: #ffffff;
   --surface-2: #e8e8e8;

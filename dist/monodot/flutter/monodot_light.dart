@@ -150,11 +150,15 @@ class MonodotLight {
     static const componentSegmentedBg = Color(0xFFE8E8E8);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFFFFFFFF);
+    static const componentSelectionBarColor = Color(0xFF000000);
+    static const componentSelectionBarWidth = 2.0; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    static const componentSelectionFontWeight = FontWeight.w500;
     static const componentSheetHandle = Color(0xFF8C8C8C);
     static const componentSheetMaxWidth = 640.0;
     static const componentSidebarActiveIcon = Color(0xFF000000);
     static const componentSidebarWidth = 248.0;
     static const componentSidebarWidthCollapsed = 80.0;
+    static const componentSkeletonBg = Color(0xFFDEDEDE); /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFF000000);
     static const componentSliderThumb = 20.0;

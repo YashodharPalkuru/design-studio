@@ -111,9 +111,13 @@
   --component-page-transition-duration: 240ms;
   --component-page-transition-distance: 8px;
   --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-selection-bar-width: 2px; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+  --component-selection-bar-color: #ffffff;
+  --component-selection-font-weight: 500;
+  --component-skeleton-bg: #262626; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+  --component-skeleton-duration: 1600ms;
   --component-spinner-duration: 900ms;
   --component-spinner-stagger: 150ms;
-  --component-skeleton-duration: 1600ms;
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
   --breakpoint-sm: 600px;
   --breakpoint-md: 905px;
@@ -341,6 +345,8 @@
   --component-tree-selected-bg: #e8e8e8;
   --component-command-active-bg: #e8e8e8;
   --component-error-summary-border: #d02a06; /** Errors may use red (red budget). */
+  --component-selection-bar-color: #000000;
+  --component-skeleton-bg: #dedede; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
   --bg: #f2f2f2;
   --surface: #ffffff;
   --surface-2: #e8e8e8;

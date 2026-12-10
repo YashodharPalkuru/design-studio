@@ -109,9 +109,13 @@
   --component-page-transition-duration: 240ms;
   --component-page-transition-distance: 8px;
   --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-selection-bar-width: 2px; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+  --component-selection-bar-color: #171a21;
+  --component-selection-font-weight: 500;
+  --component-skeleton-bg: #ddd9cf; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+  --component-skeleton-duration: 1600ms;
   --component-spinner-duration: 900ms;
   --component-spinner-stagger: 150ms;
-  --component-skeleton-duration: 1600ms;
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
   --breakpoint-sm: 600px;
   --breakpoint-md: 905px;
@@ -347,6 +351,8 @@
   --component-tree-selected-bg: #23262e;
   --component-command-active-bg: #23262e;
   --component-error-summary-border: #f2937b; /** Lapisleaf: errors use danger, not the accent. */
+  --component-selection-bar-color: #eef0f4;
+  --component-skeleton-bg: #333743; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
   --chalk: #eef0f4; /** Cool off-white used as ink on dark. */
   --lapis-50: #e7eef8;
   --lapis-300: #a9c6ee;

@@ -47,6 +47,8 @@
   --component-tree-selected-bg: #23262e;
   --component-command-active-bg: #23262e;
   --component-error-summary-border: #f2937b; /** Lapisleaf: errors use danger, not the accent. */
+  --component-selection-bar-color: #eef0f4;
+  --component-skeleton-bg: #333743; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
   --chalk: #eef0f4; /** Cool off-white used as ink on dark. */
   --lapis-50: #e7eef8;
   --lapis-300: #a9c6ee;

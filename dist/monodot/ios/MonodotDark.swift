@@ -147,11 +147,15 @@ public class MonodotDark {
     public static let componentSegmentedBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let componentSegmentedRadius = CGFloat(999)
     public static let componentSegmentedSelectedBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1)
+    public static let componentSelectionBarColor = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
+    public static let componentSelectionBarWidth = CGFloat(2) /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    public static let componentSelectionFontWeight = CGFloat(500)
     public static let componentSheetHandle = UIColor(red: 0.420, green: 0.420, blue: 0.420, alpha: 1)
     public static let componentSheetMaxWidth = CGFloat(640)
     public static let componentSidebarActiveIcon = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentSidebarWidth = CGFloat(248)
     public static let componentSidebarWidthCollapsed = CGFloat(80)
+    public static let componentSkeletonBg = UIColor(red: 0.149, green: 0.149, blue: 0.149, alpha: 1) /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     public static let componentSkeletonDuration = TimeInterval(1.6)
     public static let componentSliderFill = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)

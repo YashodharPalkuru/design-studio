@@ -11,6 +11,14 @@ const cx = (...a) => a.filter(Boolean).join(' ');
 // Deprecated prop aliases: still work, warn once in development. Removal planned for 1.0 (see CHANGELOG).
 const warned = {};
 const deprecated = (what, use) => { if (warned[what] || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warned[what] = 1; if (typeof console !== 'undefined') console.warn(`[monodot] ${what} is deprecated, use ${use}`); };
+// Arrow keys in right-to-left text: ArrowLeft/ArrowRight swap so "next" always moves visually forward (APG, RTL).
+export function logicalKey(e) {
+  const k = e.key;
+  if (k !== 'ArrowLeft' && k !== 'ArrowRight') return k;
+  const el = e.currentTarget && e.currentTarget.nodeType === 1 ? e.currentTarget : e.target;
+  const rtl = el && typeof getComputedStyle === 'function' && getComputedStyle(el).direction === 'rtl';
+  return rtl ? (k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft') : k;
+}
 const omit = (o, keys) => { const r = {}; for (const k in o) if (!keys.includes(k)) r[k] = o[k]; return r; };
 
 /* ---------- Icon: Lucide (pinned, vendored) at 1.5 stroke ---------- */

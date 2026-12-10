@@ -681,3 +681,8 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
   .md-tree-row { min-height: var(--component-hit-min); }
   .md-cmd-btn { min-height: var(--component-hit-min); }
 }
+/* Shared state recipes (audit 2026-12). Selected: fill + ink bar on the inline-start edge + medium weight (a fill alone is under 3:1).
+   Active descendant (the option Enter will pick in a listbox): the focus ring, inset, because DOM focus stays in the input. */
+.md-is-selected { position: relative; font-weight: var(--component-selection-font-weight); }
+.md-is-selected::before { content: ""; position: absolute; inset-block: var(--space-2); inset-inline-start: 0; width: var(--component-selection-bar-width); background: var(--component-selection-bar-color); border-radius: var(--radius-sm); }
+.md-is-active-desc { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: calc(var(--component-focus-ring-width) * -1); }

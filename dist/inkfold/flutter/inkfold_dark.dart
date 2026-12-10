@@ -150,11 +150,15 @@ class InkfoldDark {
     static const componentSegmentedBg = Color(0xFF2A251F);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFF201C17);
+    static const componentSelectionBarColor = Color(0xFFF4EEE4);
+    static const componentSelectionBarWidth = 2.0; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    static const componentSelectionFontWeight = FontWeight.w500;
     static const componentSheetHandle = Color(0xFF8A7E70);
     static const componentSheetMaxWidth = 640.0;
     static const componentSidebarActiveIcon = Color(0xFF8FD0A8);
     static const componentSidebarWidth = 248.0;
     static const componentSidebarWidthCollapsed = 80.0;
+    static const componentSkeletonBg = Color(0xFF38312A); /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFF5FAE7F);
     static const componentSliderThumb = 20.0;

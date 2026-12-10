@@ -156,11 +156,15 @@ public class LapisleafLight {
     public static let componentSegmentedBg = UIColor(red: 0.925, green: 0.914, blue: 0.882, alpha: 1)
     public static let componentSegmentedRadius = CGFloat(999)
     public static let componentSegmentedSelectedBg = UIColor(red: 1.000, green: 0.996, blue: 0.984, alpha: 1)
+    public static let componentSelectionBarColor = UIColor(red: 0.090, green: 0.102, blue: 0.129, alpha: 1)
+    public static let componentSelectionBarWidth = CGFloat(2) /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    public static let componentSelectionFontWeight = CGFloat(500)
     public static let componentSheetHandle = UIColor(red: 0.518, green: 0.506, blue: 0.478, alpha: 1)
     public static let componentSheetMaxWidth = CGFloat(640)
     public static let componentSidebarActiveIcon = UIColor(red: 0.184, green: 0.384, blue: 0.639, alpha: 1)
     public static let componentSidebarWidth = CGFloat(248)
     public static let componentSidebarWidthCollapsed = CGFloat(80)
+    public static let componentSkeletonBg = UIColor(red: 0.867, green: 0.851, blue: 0.812, alpha: 1) /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     public static let componentSkeletonDuration = TimeInterval(1.6)
     public static let componentSliderFill = UIColor(red: 0.227, green: 0.435, blue: 0.690, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)

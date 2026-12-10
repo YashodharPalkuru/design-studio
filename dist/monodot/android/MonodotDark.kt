@@ -149,11 +149,15 @@ object MonodotDark {
   val componentSegmentedBg = Color(0xff1e1e1e)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xff111111)
+  val componentSelectionBarColor = Color(0xffffffff)
+  val componentSelectionBarWidth = 2.dp
+  val componentSelectionFontWeight = FontWeight(500)
   val componentSheetHandle = Color(0xff6b6b6b)
   val componentSheetMaxWidth = 640.dp
   val componentSidebarActiveIcon = Color(0xffffffff)
   val componentSidebarWidth = 248.dp
   val componentSidebarWidthCollapsed = 80.dp
+  val componentSkeletonBg = Color(0xff262626)
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xffffffff)
   val componentSliderThumb = 20.dp

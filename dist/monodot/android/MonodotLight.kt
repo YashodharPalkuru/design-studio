@@ -149,11 +149,15 @@ object MonodotLight {
   val componentSegmentedBg = Color(0xffe8e8e8)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xffffffff)
+  val componentSelectionBarColor = Color(0xff000000)
+  val componentSelectionBarWidth = 2.dp
+  val componentSelectionFontWeight = FontWeight(500)
   val componentSheetHandle = Color(0xff8c8c8c)
   val componentSheetMaxWidth = 640.dp
   val componentSidebarActiveIcon = Color(0xff000000)
   val componentSidebarWidth = 248.dp
   val componentSidebarWidthCollapsed = 80.dp
+  val componentSkeletonBg = Color(0xffdedede)
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xff000000)
   val componentSliderThumb = 20.dp

@@ -122,9 +122,15 @@ export const ComponentErrorSummaryBorderWidth: string;
 export const ComponentPageTransitionDuration: string;
 export const ComponentPageTransitionDistance: string;
 export const ComponentPageTransitionEasing: [number, number, number, number];
+/** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+export const ComponentSelectionBarWidth: string;
+export const ComponentSelectionBarColor: string;
+export const ComponentSelectionFontWeight: number;
+/** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+export const ComponentSkeletonBg: string;
+export const ComponentSkeletonDuration: string;
 export const ComponentSpinnerDuration: string;
 export const ComponentSpinnerStagger: string;
-export const ComponentSkeletonDuration: string;
 /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
 export const ComponentHitMin: string;
 export const BreakpointSm: string;
