@@ -1,10 +1,19 @@
 {
   "name": "@studio/monodot-react",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "src/monodot.js",
   "types": "src/monodot.d.ts",
+  "files": [
+    "src",
+    "fonts",
+    "tokens.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/monodot.d.ts",
@@ -19,17 +28,19 @@
     "./chart": {
       "types": "./src/chart.d.ts",
       "default": "./src/chart.js"
-    }
+    },
+    "./tokens.css": "./tokens.css"
   },
   "peerDependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "scripts": {
-    "test": "node test/render.test.mjs && node test/icon.test.mjs && node test/india.test.mjs && node --test test/india-extra.test.mjs && TZ=America/New_York node --test test/india-extra.test.mjs"
+    "test": "node test/render.test.mjs && node test/icon.test.mjs && node test/india.test.mjs && node --test test/theme.test.mjs && node --test test/india-extra.test.mjs && TZ=America/New_York node --test test/india-extra.test.mjs",
+    "prepack": "node scripts/copy-tokens.mjs"
   }
 }

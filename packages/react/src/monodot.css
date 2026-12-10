@@ -1,5 +1,6 @@
-/* Monodot components. Requires tokens.css (from the tokens package). Prefix: md- */
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* Monodot components. Requires tokens: @import '@studio/monodot-react/tokens.css'. Prefix: md-
+ * Page base (background, text colour, font) is opt-in: add class="md-root" to <body> or your app root. */
+.md-root { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .md-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .md-icon { width: 24px; height: 24px; flex: none; display: block; }
 .md-icon-sm { width: 20px; height: 20px; }
