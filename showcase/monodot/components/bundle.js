@@ -764,7 +764,7 @@ function Popover({ label, icon, trigger, children, align = 'start', className })
 }
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No matches', disabled, className, id: idProp }) {
+function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No results', disabled, className, id: idProp }) {
   const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);
@@ -1764,7 +1764,7 @@ function DataTable(props) {
   const span = nCols;
   let body;
   if (loading) body = Array.from({ length: Math.min(pageSize, props.loadingRows || 5) }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, Array.from({ length: span }, (_, j) => h('td', { key: j }, h(Skeleton, { height: 14, width: j === 0 && selectable ? 20 : '70%' })))));
-  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
+  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
   else if (!res.rows.length) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg' },
     h('strong', null, filtering ? noResultsTitle : emptyTitle), !filtering && emptyBody ? h('span', null, emptyBody) : null,
     filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); } }, 'Clear filters') : null)));
@@ -1804,7 +1804,7 @@ function DataTable(props) {
       h('span', { className: 'md-dt-count' }, `${from}–${to} of ${res.total}`),
       pageSizes.length > 1 ? h('label', { className: 'md-dt-size' }, h('span', null, 'Rows per page'), h('span', { className: 'md-select' }, h('select', { className: 'md-input', value: pageSize, onChange: (e) => { setPageSize(Number(e.target.value)); setPage(1); } }, pageSizes.map((n) => h('option', { key: n, value: n }, n))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null,
       res.pageCount > 1 ? h(Pagination, { page: res.page, pageCount: res.pageCount, onChange: setPage, label: `${caption || 'Table'} pages` }) : null) : null,
-    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? 'Loading' : status));
+    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? 'Loading rows' : status));
 }
 
 return { compareValues, processRows, DataTable };

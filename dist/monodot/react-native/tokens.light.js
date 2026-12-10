@@ -62,7 +62,7 @@ export const tokens = {
       "border": "#8c8c8c"
     },
     "slider": {
-      "track": "#e8e8e8",
+      "track": "#8c8c8c",
       "fill": "#000000",
       "thumb": 20
     },
@@ -127,14 +127,14 @@ export const tokens = {
     },
     "progress": {
       "height": 4,
-      "track": "#e8e8e8",
+      "track": "#8c8c8c",
       "fill": "#000000",
       "indeterminate-duration": 1400,
       "dot-size": 8
     },
     "data-table": {
       "row-height": 48,
-      "header-bg": "#f2f2f2",
+      "header-bg": "#ffffff",
       "selected-bg": "#e8e8e8",
       "card-gap": 12
     },

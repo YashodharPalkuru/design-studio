@@ -43,7 +43,7 @@
   --component-checkbox-bg-checked: #ffffff;
   --component-checkbox-mark: #000000;
   --component-checkbox-border: #6b6b6b;
-  --component-slider-track: #1e1e1e;
+  --component-slider-track: #6b6b6b; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-slider-fill: #ffffff;
   --component-slider-thumb: 20px;
   --component-segmented-bg: #1e1e1e;
@@ -82,12 +82,12 @@
   --component-sidebar-width-collapsed: 80px;
   --component-sidebar-active-icon: #ffffff;
   --component-progress-height: 4px;
-  --component-progress-track: #1e1e1e;
+  --component-progress-track: #6b6b6b; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-progress-fill: #ffffff;
   --component-progress-indeterminate-duration: 1400ms;
   --component-progress-dot-size: 8px;
   --component-data-table-row-height: 48px;
-  --component-data-table-header-bg: #000000; /** Sticky header background; matches the page. */
+  --component-data-table-header-bg: #111111; /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
   --component-data-table-selected-bg: #1e1e1e;
   --component-data-table-card-gap: 12px;
   --component-calendar-cell-size: 44px; /** Day button. Meets the 44px hit area on touch. */
@@ -204,7 +204,7 @@
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
   --component-checkbox-border: #8c8c8c;
-  --component-slider-track: #e8e8e8;
+  --component-slider-track: #8c8c8c; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-slider-fill: #000000;
   --component-segmented-bg: #e8e8e8;
   --component-segmented-selected-bg: #ffffff;
@@ -220,9 +220,9 @@
   --component-tooltip-bg: #000000;
   --component-tooltip-fg: #ffffff;
   --component-sidebar-active-icon: #000000;
-  --component-progress-track: #e8e8e8;
+  --component-progress-track: #8c8c8c; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-progress-fill: #000000;
-  --component-data-table-header-bg: #f2f2f2; /** Sticky header background; matches the page. */
+  --component-data-table-header-bg: #ffffff; /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
   --component-data-table-selected-bg: #e8e8e8;
   --component-calendar-selected-bg: #000000; /** Selected day and range ends. Ink, not accent (red budget). */
   --component-calendar-selected-fg: #ffffff;

@@ -136,7 +136,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/checkbox/bg-checked | color/ink | #FFFFFF | #000000 |
 | component/checkbox/mark | color/on-inverse | #000000 | #FFFFFF |
 | component/checkbox/border | color/line-strong | #6B6B6B | #8C8C8C |
-| component/slider/track | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/slider/track | color/line-strong | #6B6B6B | #8C8C8C |
 | component/slider/fill | color/ink | #FFFFFF | #000000 |
 | component/slider/thumb | — | 20px | 20px |
 | component/segmented/bg | color/surface-2 | #1E1E1E | #E8E8E8 |
@@ -175,12 +175,12 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/sidebar/width-collapsed | — | 80px | 80px |
 | component/sidebar/active-icon | color/ink | #FFFFFF | #000000 |
 | component/progress/height | — | 4px | 4px |
-| component/progress/track | color/surface-2 | #1E1E1E | #E8E8E8 |
+| component/progress/track | color/line-strong | #6B6B6B | #8C8C8C |
 | component/progress/fill | color/ink | #FFFFFF | #000000 |
 | component/progress/indeterminate-duration | — | 1400ms | 1400ms |
 | component/progress/dot-size | — | 8px | 8px |
 | component/data-table/row-height | — | 48px | 48px |
-| component/data-table/header-bg | color/bg | #000000 | #F2F2F2 |
+| component/data-table/header-bg | color/surface | #111111 | #FFFFFF |
 | component/data-table/selected-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
 | component/data-table/card-gap | space/3 | 12px | 12px |
 | component/calendar/cell-size | — | 44px | 44px |

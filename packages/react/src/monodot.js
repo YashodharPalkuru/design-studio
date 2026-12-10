@@ -453,7 +453,7 @@ export function Popover({ label, icon, trigger, children, align = 'start', class
 }
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No matches', disabled, className, id: idProp }) {
+export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No results', disabled, className, id: idProp }) {
   const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);

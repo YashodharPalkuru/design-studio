@@ -45,7 +45,7 @@
   --component-checkbox-bg-checked: #ffffff;
   --component-checkbox-mark: #000000;
   --component-checkbox-border: #6b6b6b;
-  --component-slider-track: #1e1e1e;
+  --component-slider-track: #6b6b6b; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-slider-fill: #ffffff;
   --component-slider-thumb: 20px;
   --component-segmented-bg: #1e1e1e;
@@ -84,12 +84,12 @@
   --component-sidebar-width-collapsed: 80px;
   --component-sidebar-active-icon: #ffffff;
   --component-progress-height: 4px;
-  --component-progress-track: #1e1e1e;
+  --component-progress-track: #6b6b6b; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-progress-fill: #ffffff;
   --component-progress-indeterminate-duration: 1400ms;
   --component-progress-dot-size: 8px;
   --component-data-table-row-height: 48px;
-  --component-data-table-header-bg: #000000; /** Sticky header background; matches the page. */
+  --component-data-table-header-bg: #111111; /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
   --component-data-table-selected-bg: #1e1e1e;
   --component-data-table-card-gap: 12px;
   --component-calendar-cell-size: 44px; /** Day button. Meets the 44px hit area on touch. */

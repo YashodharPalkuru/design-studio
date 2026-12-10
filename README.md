@@ -8,7 +8,7 @@ Reusable design systems for all my projects. One source of design decisions, man
 | `dist/<brand>/` | Generated tokens for web, React Native, iOS, Android, Flutter |
 | `packages/react/` | `@studio/monodot-react`: 45 accessible React components, 5 charts (`/charts`), responsive layout (AppShell, Grid, Stack). Setup: `packages/react/README.md` |
 | `docs/` | Component specs (all platforms), accessibility, platform rules, Indian scripts. Figma import: `docs/figma/` |
-| `packages/react/fonts/` | Self-hosted fonts: Space Grotesk, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 193 KB total; a Latin-only page loads ~86 KB. OFL licences alongside. |
+| `packages/react/fonts/` | Self-hosted fonts: Space Grotesk, Inter, Space Mono. woff2, Latin + Latin Extended (incl. ₹), used weights only, 225 KB total. A Latin-only page loads about 103 KB; text with ₹ also loads the Latin Ext file of each face that draws it (Inter 35 KB per weight, Space Grotesk 19 KB). Space Grotesk's ₹ is widened by 0.07em (`tools/fonts/patch-rupee.py`). OFL licences alongside. |
 | `e2e/` | Playwright browser tests: interactions, axe, touch (iPhone/Android emulation), zoom and text spacing, visual baselines. Policy: `docs/testing/README.md` |
 | `vendor/lucide-static-1.89.0/` | Pinned Lucide icon SVGs (ISC). `npm run icons` regenerates the built-in set. |
 | `showcase/monodot/` | Source of the Monodot design-system page (previews, cover) |

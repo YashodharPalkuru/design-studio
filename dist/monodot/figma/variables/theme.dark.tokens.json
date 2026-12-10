@@ -1114,7 +1114,8 @@
     "slider": {
       "track": {
         "$type": "color",
-        "$value": "{color.surface-2}"
+        "$value": "{color.line-strong}",
+        "$description": "Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range."
       },
       "fill": {
         "$type": "color",
@@ -1497,7 +1498,8 @@
       },
       "track": {
         "$type": "color",
-        "$value": "{color.surface-2}"
+        "$value": "{color.line-strong}",
+        "$description": "Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range."
       },
       "fill": {
         "$type": "color",
@@ -1541,8 +1543,8 @@
       },
       "header-bg": {
         "$type": "color",
-        "$value": "{color.bg}",
-        "$description": "Sticky header background; matches the page."
+        "$value": "{color.surface}",
+        "$description": "Sticky header background; matches the table body (surface) so header and rows read as one block."
       },
       "selected-bg": {
         "$type": "color",

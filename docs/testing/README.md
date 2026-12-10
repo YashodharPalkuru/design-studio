@@ -37,8 +37,7 @@ Emulation is not a real device: it does not run iOS Safari's own engine build, t
 
 | Test | Problem | Owner | Since |
 |---|---|---|---|
-| `zoom.spec` 400% reflow, `KNOWN['NavBar@320']` | NavBar (5 items) needs about 328px; at 320px the page scrolls sideways by 8px | packages/react | 2026-12-10 |
-| `zoom.spec` "Default font size 200%" (`test.fail`) | Type tokens are px. Users who raise the browser's default font size, or Android/iOS system text size, get no bigger text. Page zoom works, so WCAG 1.4.4 still passes | tokens (`brands/*/primitives.json`) | 2026-12-10 |
+| None open | Fixed 2026-12-10: NavBar at 320px, type tokens now rem | | |
 
 When one is fixed, its test fails with "known failure now passes". Remove its line here and in the test.
 
