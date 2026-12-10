@@ -18,7 +18,6 @@ No phone number, email or address is on the page; `npm test` fails if one is add
 
 | Item | Why |
 |---|---|
-| Team size 8 vs 6 | Resume says 8 (5–6 devs + 2 QA); brand brief says 6 |
 | Magnit title dates | LinkedIn: Senior SE until Aug 2024, Lead from Sep 2024; resume: Lead from Nov 2022 |
 | HealthcareNow title | LinkedIn "Project Leader" to Dec 2022; resume "Lead Software Engineer" to Nov 2022 |
 | Pulse architecture detail, "600+ clients / 124 countries" | Employer social-media / confidentiality policy unchecked (count left out) |

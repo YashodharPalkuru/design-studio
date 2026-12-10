@@ -20,7 +20,7 @@ export const links = [
 
 export const stats = [
   { value: '11+', label: 'Years shipping enterprise SaaS' },
-  { value: '8', label: 'Engineers and QA led today', review: 'Resume says 8 (5–6 devs + 2 QA); brief says 6. Resume used.' },
+  { value: '8', label: 'Engineers and QA led today' },
   { value: '3', label: 'Domains: workforce, HCM, healthcare' },
   { value: '#1', label: 'ADP India Hackathon' },
 ];
