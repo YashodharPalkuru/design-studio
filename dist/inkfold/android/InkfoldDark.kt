@@ -108,6 +108,7 @@ object InkfoldDark {
   val componentCommandActiveBg = Color(0xff2a251f)
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
+  val componentContainerMaxWidth = 1200.dp
   val componentDataTableCardGap = 12.dp
   val componentDataTableHeaderBg = Color(0xff17140f)
   val componentDataTableRowHeight = 48.dp

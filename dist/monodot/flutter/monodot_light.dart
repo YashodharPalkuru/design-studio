@@ -16,7 +16,7 @@ class MonodotLight {
     static const colorAccentSoft = Color(0xFFFDEFEC);
     static const colorAccentText = Color(0xFFD02A06);
     static const colorBg = Color(0xFFF2F2F2);
-    static const colorChartAxis = Color(0xFF8C8C8C); /** Baseline and axis line. */
+    static const colorChartAxis = Color(0xFF7A7A7A); /** Baseline and axis line. */
     static const colorChartCat1 = Color(0xFF337BD0); /** Categorical slot 1 (blue). Assign in order, never cycle. */
     static const colorChartCat2 = Color(0xFFC38406); /** Categorical slot 2 (amber). Assign in order, never cycle. */
     static const colorChartCat3 = Color(0xFF803385); /** Categorical slot 3 (pink). Assign in order, never cycle. */
@@ -52,7 +52,7 @@ class MonodotLight {
     static const colorInk3 = Color(0xFF8A8A8A);
     static const colorInverse = Color(0xFF000000);
     static const colorLine = Color(0xFFDEDEDE);
-    static const colorLineStrong = Color(0xFF8C8C8C);
+    static const colorLineStrong = Color(0xFF7A7A7A); /** Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74). */
     static const colorNeutral0 = Color(0xFFFFFFFF);
     static const colorNeutral100 = Color(0xFFE8E8E8);
     static const colorNeutral1000 = Color(0xFF000000);
@@ -61,6 +61,7 @@ class MonodotLight {
     static const colorNeutral450 = Color(0xFF8C8C8C);
     static const colorNeutral50 = Color(0xFFF2F2F2);
     static const colorNeutral500 = Color(0xFF8A8A8A);
+    static const colorNeutral550 = Color(0xFF7A7A7A);
     static const colorNeutral600 = Color(0xFF6E6E6E);
     static const colorNeutral650 = Color(0xFF6B6B6B);
     static const colorNeutral700 = Color(0xFF555555);
@@ -83,7 +84,7 @@ class MonodotLight {
     static const componentBadgeHeight = 24.0;
     static const componentBadgeRadius = 999.0;
     static const componentButtonBgPrimary = Color(0xFFD02A06);
-    static const componentButtonBorderSecondary = Color(0xFF8C8C8C);
+    static const componentButtonBorderSecondary = Color(0xFF7A7A7A);
     static const componentButtonFgPrimary = Color(0xFFFFFFFF);
     static const componentButtonHeightMd = 48.0;
     static const componentButtonHeightSm = 36.0;
@@ -102,13 +103,14 @@ class MonodotLight {
     static const componentCardValueTabular = 1; /** 1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump. */
     static const componentCardValueTracking = -0.02; /** Letter-spacing of the card value, in em (multiply by the font size). */
     static const componentCheckboxBgChecked = Color(0xFF000000);
-    static const componentCheckboxBorder = Color(0xFF8C8C8C);
+    static const componentCheckboxBorder = Color(0xFF7A7A7A);
     static const componentCheckboxMark = Color(0xFFFFFFFF);
     static const componentCheckboxRadius = 6.0;
     static const componentCheckboxSize = 20.0;
     static const componentCommandActiveBg = Color(0xFFE8E8E8);
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
+    static const componentContainerMaxWidth = 1200.0; /** Widest page content box (Container, SiteHeader bar), margins included. */
     static const componentDataTableCardGap = 12.0;
     static const componentDataTableHeaderBg = Color(0xFFFFFFFF); /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     static const componentDataTableRowHeight = 48.0;
@@ -127,7 +129,7 @@ class MonodotLight {
     static const componentIconButtonSize = 48.0;
     static const componentIconButtonSizeSm = 36.0;
     static const componentInputBg = Color(0xFFFFFFFF);
-    static const componentInputBorder = Color(0xFF8C8C8C);
+    static const componentInputBorder = Color(0xFF7A7A7A);
     static const componentInputBorderError = Color(0xFFD02A06);
     static const componentInputHeight = 48.0;
     static const componentInputPaddingX = 16.0;
@@ -146,14 +148,14 @@ class MonodotLight {
     static const componentProgressFill = Color(0xFF000000);
     static const componentProgressHeight = 4.0;
     static const componentProgressIndeterminateDuration = Duration(milliseconds: 1400);
-    static const componentProgressTrack = Color(0xFF8C8C8C); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+    static const componentProgressTrack = Color(0xFF7A7A7A); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     static const componentSegmentedBg = Color(0xFFE8E8E8);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFFFFFFFF);
     static const componentSelectionBarColor = Color(0xFF000000);
     static const componentSelectionBarWidth = 2.0; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
     static const componentSelectionFontWeight = FontWeight.w500;
-    static const componentSheetHandle = Color(0xFF8C8C8C);
+    static const componentSheetHandle = Color(0xFF7A7A7A);
     static const componentSheetMaxWidth = 640.0;
     static const componentSidebarActiveIcon = Color(0xFF000000);
     static const componentSidebarWidth = 248.0;
@@ -162,7 +164,7 @@ class MonodotLight {
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFF000000);
     static const componentSliderThumb = 20.0;
-    static const componentSliderTrack = Color(0xFF8C8C8C); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+    static const componentSliderTrack = Color(0xFF7A7A7A); /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     static const componentSnackbarActionMinDuration = Duration(milliseconds: 10000); /** Messages with an action stay at least this long (Material 3). */
     static const componentSnackbarDuration = Duration(milliseconds: 6000);
     static const componentSpinnerDuration = Duration(milliseconds: 900);

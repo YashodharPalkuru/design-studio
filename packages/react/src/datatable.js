@@ -3,7 +3,7 @@
 // State model: TanStack Table (controlled or internal state, `manual` for server-side data). Keyboard: WAI-ARIA APG Data Grid
 // (one tab stop, arrows move between cells, Home/End, Ctrl+Home/End, PageUp/PageDown). Sort semantics: aria-sort on the header.
 import * as React from 'react';
-import { Icon, Button, Pagination, Skeleton, Popover, logicalKey } from './monodot.js';
+import { Icon, Button, Pagination, Skeleton, Popover, logicalKey, useStrings } from './monodot.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -39,8 +39,9 @@ function useControlled(prop, initial, onChange) {
 }
 
 export function DataTable(props) {
-  const { columns, rows = [], rowKey = 'id', caption, loading, error, onRetry, emptyTitle = 'No data yet', emptyBody, noResultsTitle = 'No matching rows',
-    selectable, bulkActions, searchable = true, searchLabel = 'Filter rows', pageSizes = [10, 25, 50], maxHeight, layout = 'auto', cardBreakpoint = 600,
+  const S = useStrings();
+  const { columns, rows = [], rowKey = 'id', caption, loading, error, onRetry, emptyTitle = S.noData, emptyBody, noResultsTitle = S.noMatchingRows,
+    selectable, bulkActions, searchable = true, searchLabel = S.filterRows, pageSizes = [10, 25, 50], maxHeight, layout = 'auto', cardBreakpoint = 600,
     manual, totalRows, keyboardNavigation = true, toolbar, className } = props;
   const [sort, setSort] = useControlled(props.sort, props.defaultSort || null, props.onSortChange);
   const [query, setQuery] = useControlled(props.query, '', props.onQueryChange);
@@ -66,9 +67,9 @@ export function DataTable(props) {
   const [status, setStatus] = React.useState('');
   const dirText = (c, d) => (c.numeric ? (d === 'asc' ? 'low to high' : 'high to low') : d === 'asc' ? 'A to Z' : 'Z to A');
   const applySort = (next) => { setSort(next); setPage(1); const c = next && columns.find((x) => x.key === next.key);
-    setStatus(c ? `Sorted by ${c.label}, ${next.dir === 'asc' ? 'ascending' : 'descending'}` : 'Sort removed'); };
+    setStatus(c ? S.sortedBy(c.label, next.dir === 'asc') : S.sortRemoved); };
   const cycleSort = (c) => applySort(!sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null);
-  React.useEffect(() => { if (!loading && !error) setStatus(filtering ? `${res.total} row${res.total === 1 ? '' : 's'} found` : ''); }, [res.total, filtering, loading, error]);
+  React.useEffect(() => { if (!loading && !error) setStatus(filtering ? S.rowsFound(res.total) : ''); }, [res.total, filtering, loading, error]);
 
   // Keyboard grid: active cell { r, c }, r = 0 is the header row.
   const [active, setActive] = React.useState({ r: 0, c: 0 }); const wantFocus = React.useRef(false);
@@ -109,20 +110,20 @@ export function DataTable(props) {
   const from = res.total ? (res.page - 1) * pageSize + 1 : 0; const to = Math.min(res.page * pageSize, res.total);
   const paged = !loading && !error && res.rows.length > 0 && res.rows.length < res.total; // APG: rows not all in the DOM
   const head = h('thead', null, h('tr', { 'aria-rowindex': paged ? 1 : undefined },
-    selectable ? selectCol(0, null, 'Select all rows') : null,
+    selectable ? selectCol(0, null, S.selectAllRows) : null,
     cols.map((c, ci) => h('th', { key: c.key, scope: 'col', 'aria-sort': ariaSort(c), className: cx(c.numeric && 'is-num'), style: c.width ? { width: c.width } : undefined, ...cellProps(0, ci + (selectable ? 1 : 0)) },
       c.sortable ? h('button', { type: 'button', className: 'md-dt-sort', onClick: () => cycleSort(c) }, c.label,
         h(Icon, { name: sort && sort.key === c.key ? (sort.dir === 'asc' ? 'arrow-up' : 'arrow-down') : 'arrow-up-down', size: 'sm', className: cx('md-dt-sort-icon', !(sort && sort.key === c.key) && 'is-idle') })) : c.label))));
   const span = nCols;
   let body;
   if (loading) body = Array.from({ length: Math.min(pageSize, props.loadingRows || 5) }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, Array.from({ length: span }, (_, j) => h('td', { key: j }, h(Skeleton, { height: 14, width: j === 0 && selectable ? 20 : '70%' })))));
-  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' || React.isValidElement(error) ? error : 'Could not load the data. Check your connection and try again.'), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, 'Try again') : null)));
+  else if (error) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg', role: 'alert' }, h(Icon, { name: 'alert' }), h('span', null, typeof error === 'string' || React.isValidElement(error) ? error : S.loadError), onRetry ? h(Button, { size: 'sm', onClick: onRetry, icon: 'refresh-cw' }, S.tryAgain) : null)));
   else if (!res.rows.length) body = h('tr', null, h('td', { colSpan: span, className: 'md-dt-state' }, h('div', { className: 'md-dt-msg' },
     h('strong', null, filtering ? noResultsTitle : emptyTitle), !filtering && emptyBody ? h('span', null, emptyBody) : null,
-    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); refocus.current = '.md-dt-search input, .md-dt-filter select'; } }, 'Clear filters') : null)));
+    filtering ? h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setQuery(''); setFilters({}); setPage(1); refocus.current = '.md-dt-search input, .md-dt-filter select'; } }, S.clearFilters) : null)));
   else body = res.rows.map((row, ri) => { const k = keyOf(row); const r = ri + 1;
     return h('tr', { key: k, 'aria-rowindex': paged ? from + ri + 1 : undefined, 'aria-selected': selectable ? selSet.has(k) : undefined, className: cx(selSet.has(k) && 'is-sel') },
-      selectable ? selectCol(r, k, `Select row ${props.rowLabel ? props.rowLabel(row) : r}`) : null,
+      selectable ? selectCol(r, k, S.selectRow(props.rowLabel ? props.rowLabel(row) : r)) : null,
       cols.map((c, ci) => h(ci === 0 && props.rowHeader !== false ? 'th' : 'td', { key: c.key, scope: ci === 0 && props.rowHeader !== false ? 'row' : undefined, className: cx(c.numeric && 'is-num', ci === 0 && 'md-dt-rowhead'), ...cellProps(r, ci + (selectable ? 1 : 0)) }, c.render ? c.render(row) : valueOf(c, row)))); });
 
   const cardList = () => loading ? h('ul', { id: id + '-t', className: 'md-dt-cards', 'aria-busy': true }, Array.from({ length: 3 }, (_, i) => h('li', { key: i, className: 'md-dt-card', 'aria-hidden': true }, h(Skeleton, { height: 16, width: '60%' }), h(Skeleton, { height: 14, width: '80%' }))))
@@ -148,21 +149,21 @@ export function DataTable(props) {
   return h('div', { ref: wrap, className: cx('md-dt', cards && 'is-cards', className) },
     h('div', { className: 'md-dt-toolbar' },
       searchable ? h('div', { className: 'md-dt-search' }, h(Icon, { name: 'search', size: 'sm' }), h('input', { type: 'search', className: 'md-input', 'aria-label': searchLabel, placeholder: searchLabel, 'aria-controls': id + '-t', value: query, onChange: (e) => { setQuery(e.target.value); setPage(1); } })) : null,
-      filterCols.map((c) => h('div', { key: c.key, className: 'md-select md-dt-filter' }, h('select', { className: 'md-input', 'aria-label': `Filter by ${c.label}`, value: filters[c.key] ?? '', onChange: (e) => { setFilters({ ...filters, [c.key]: e.target.value }); setPage(1); } },
-        h('option', { value: '' }, `${c.label}: all`), optionsFor(c).map((o) => h('option', { key: o.value, value: o.value }, o.label))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))),
+      filterCols.map((c) => h('div', { key: c.key, className: 'md-select md-dt-filter' }, h('select', { className: 'md-input', 'aria-label': S.filterBy(c.label), value: filters[c.key] ?? '', onChange: (e) => { setFilters({ ...filters, [c.key]: e.target.value }); setPage(1); } },
+        h('option', { value: '' }, S.allValues(c.label)), optionsFor(c).map((o) => h('option', { key: o.value, value: o.value }, o.label))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))),
       h('div', { className: 'md-dt-tools' }, toolbar || null,
-        columns.some((c) => c.hideable !== false) ? h(Popover, { label: 'Columns', icon: 'columns-3', align: 'end' }, h('fieldset', { className: 'md-fieldset md-dt-cols' }, h('legend', { className: 'md-field-label' }, 'Show columns'),
+        columns.some((c) => c.hideable !== false) ? h(Popover, { label: S.columns, icon: 'columns-3', align: 'end' }, h('fieldset', { className: 'md-fieldset md-dt-cols' }, h('legend', { className: 'md-field-label' }, S.showColumns),
           columns.filter((c) => c.hideable !== false).map((c) => h('label', { key: c.key, className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box', checked: !hidden.includes(c.key), disabled: !hidden.includes(c.key) && cols.length === 1,
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
-    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': 'Selection' }, h('span', null, `${selected.length} selected`), bulkActions ? bulkActions(rows.filter((r) => selSet.has(keyOf(r)))) : null,
+    selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': S.selection }, h('span', null, S.selected(selected.length)), bulkActions ? bulkActions(rows.filter((r) => selSet.has(keyOf(r)))) : null,
       h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setSelected([]); refocus.current = '.md-dt-selall, .md-dt-table thead input, .md-dt-cards input, [data-cell][tabindex="0"]'; } }, 'Clear selection')) : null,
     cardBar, cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
        role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
       h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-rowcount': paged ? res.total + 1 : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
         className: 'md-table md-dt-table', onKeyDown: onGridKey }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null, head, h('tbody', null, body))),
     !loading && !error && res.total > 0 ? h('div', { className: 'md-dt-foot' },
-      h('span', { className: 'md-dt-count' }, `${from}–${to} of ${res.total}`),
-      pageSizes.length > 1 ? h('label', { className: 'md-dt-size' }, h('span', null, 'Rows per page'), h('span', { className: 'md-select' }, h('select', { className: 'md-input', value: pageSize, onChange: (e) => { setPageSize(Number(e.target.value)); setPage(1); } }, pageSizes.map((n) => h('option', { key: n, value: n }, n))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null,
-      res.pageCount > 1 ? h(Pagination, { page: res.page, pageCount: res.pageCount, onChange: setPage, label: `${caption || 'Table'} pages` }) : null) : null,
-    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? 'Loading rows' : status));
+      h('span', { className: 'md-dt-count' }, S.range(from, to, res.total)),
+      pageSizes.length > 1 ? h('label', { className: 'md-dt-size' }, h('span', null, S.rowsPerPage), h('span', { className: 'md-select' }, h('select', { className: 'md-input', value: pageSize, onChange: (e) => { setPageSize(Number(e.target.value)); setPage(1); } }, pageSizes.map((n) => h('option', { key: n, value: n }, n))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null,
+      res.pageCount > 1 ? h(Pagination, { page: res.page, pageCount: res.pageCount, onChange: setPage, label: S.pages(caption || S.table) }) : null) : null,
+    h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? S.loadingRows : status));
 }

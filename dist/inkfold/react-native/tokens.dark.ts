@@ -19,6 +19,9 @@ export const tokens = {
       "border": "#8a7e70",
       "border-error": "#8fd0a8"
     },
+    "container": {
+      "max-width": 1200
+    },
     "card": {
       "radius": 28,
       "padding": 24,

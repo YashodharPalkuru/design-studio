@@ -3,7 +3,7 @@
 // series also differ by dash and marker shape (lines) or fill pattern (bars), and are labelled directly or in a legend.
 // Every chart (except Sparkline) can switch to a data table. Rules: docs/charts.md.
 import * as React from 'react';
-import { Table } from './monodot.js';
+import { Table, useStrings } from './monodot.js';
 import { seriesStyle, monoStyle, sequential, highlight as HIGHLIGHT, other as OTHER, chrome } from './chart.js';
 import { niceTicks, linear, extent, linePath, areaPath, arcPath, donutSlices, spreadLabels, labelStride, summarize, pickStyles } from './chart-geom.js';
 import { formatNumberIN, formatCompactINR } from './india.js';
@@ -59,13 +59,13 @@ const barFill = (uid, st, i) => (PATTERNS[i % PATTERNS.length] ? `url(#${uid}-p$
 
 /* Figure: caption, optional description, chart/table switch, legend. */
 function ChartFrame({ title, description, kind, tableColumns, tableRows, tableKey, showToggle = true, legend, className, children }) {
-  const [table, setTable] = React.useState(false);
+  const [table, setTable] = React.useState(false); const S = useStrings();
   return h('figure', { className: cx('md-chart', className) },
     h('div', { className: 'md-chart-head' },
       h('figcaption', { className: 'md-chart-title' }, title, description ? h('span', { className: 'md-chart-desc' }, description) : null),
       // Toggle button: the name stays "Table view of …" and aria-pressed carries the state (APG: a toggle's label must not change).
       showToggle && tableColumns ? h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm md-chart-toggle', 'aria-pressed': table, onClick: () => setTable((t) => !t) },
-        'Table', h('span', { className: 'md-visually-hidden' }, ' view of ' + kind)) : null),
+        S.tableView, h('span', { className: 'md-visually-hidden' }, S.viewOf(kind))) : null),
     table ? h(Table, { caption: typeof title === 'string' ? title : kind, columns: tableColumns, rows: tableRows, rowKey: tableKey, className: 'md-chart-table' }) : children,
     !table && legend ? legend : null);
 }
@@ -164,7 +164,8 @@ export function BarChart({ title, description, data, x, xLabel, series, height, 
 /* ---------- DonutChart ---------- */
 // Default: one grey ramp, largest slice strongest (part-to-whole needs no hue identity); `highlight` is the only red.
 // palette="categorical" only when slice identity must match another chart on the page.
-export function DonutChart({ title, description, data, format = defaultFormat, highlight, palette = 'mono', centerLabel = 'Total', centerValue, size = 200, max = 6, otherLabel = 'Other', table = true, className }) {
+export function DonutChart({ title, description, data, format = defaultFormat, highlight, palette = 'mono', centerLabel, centerValue, size = 200, max = 6, otherLabel, table = true, className }) {
+  const S = useStrings(); centerLabel = centerLabel ?? S.total; otherLabel = otherLabel ?? S.other;
   const uid = React.useId().replace(/:/g, '');
   const { total, slices } = donutSlices(data, { max, otherLabel });
   const hl = (s) => highlight != null && s.label === highlight; const cat = palette === 'categorical' && highlight == null;
@@ -182,7 +183,7 @@ export function DonutChart({ title, description, data, format = defaultFormat, h
   const legend = h('ul', { className: 'md-donut-legend' }, slices.map((s, i) => h('li', { key: i, className: hl(s) ? 'is-highlight' : undefined },
     h('svg', { width: 12, height: 12, 'aria-hidden': true, className: 'md-chart-swatch' }, h('rect', { width: 12, height: 12, rx: 3, fill: colors[i] })),
     h('span', { className: 'md-donut-name' }, s.label), h('span', { className: 'md-donut-num' }, format(s.value)), h('span', { className: 'md-donut-pct' }, pct(s)))));
-  const cols = [{ key: 'label', label: 'Item' }, { key: 'value', label: 'Value', numeric: true, render: (r) => format(r.value) }, { key: 'share', label: 'Share', numeric: true, render: pct }];
+  const cols = [{ key: 'label', label: S.item }, { key: 'value', label: S.value, numeric: true, render: (r) => format(r.value) }, { key: 'share', label: S.share, numeric: true, render: pct }];
   return h(ChartFrame, { title, description, kind: 'donut chart', tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
     h('div', { className: 'md-donut' }, svg, legend));
 }

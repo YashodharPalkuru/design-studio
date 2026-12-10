@@ -18,6 +18,8 @@ export const ComponentInputPaddingX: string;
 export const ComponentInputBg: string;
 export const ComponentInputBorder: string;
 export const ComponentInputBorderError: string;
+/** Widest page content box (Container, SiteHeader bar), margins included. */
+export const ComponentContainerMaxWidth: string;
 export const ComponentCardRadius: string;
 export const ComponentCardPadding: string;
 export const ComponentCardBg: string;
@@ -176,6 +178,7 @@ export const ColorNeutral150: string;
 export const ColorNeutral400: string;
 export const ColorNeutral450: string;
 export const ColorNeutral500: string;
+export const ColorNeutral550: string;
 export const ColorNeutral600: string;
 export const ColorNeutral650: string;
 export const ColorNeutral700: string;
@@ -194,6 +197,7 @@ export const ColorInk: string;
 export const ColorInk2: string;
 export const ColorInk3: string;
 export const ColorLine: string;
+/** Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74). */
 export const ColorLineStrong: string;
 export const ColorAccent: string;
 export const ColorOnAccent: string;

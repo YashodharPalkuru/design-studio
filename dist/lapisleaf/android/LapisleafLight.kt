@@ -117,6 +117,7 @@ object LapisleafLight {
   val componentCommandActiveBg = Color(0xffece9e1)
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
+  val componentContainerMaxWidth = 1200.dp
   val componentDataTableCardGap = 12.dp
   val componentDataTableHeaderBg = Color(0xfff6f4ee)
   val componentDataTableRowHeight = 48.dp

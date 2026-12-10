@@ -182,6 +182,10 @@
           "value": "#8A8A8A",
           "type": "color"
         },
+        "550": {
+          "value": "#7A7A7A",
+          "type": "color"
+        },
         "600": {
           "value": "#6E6E6E",
           "type": "color"
@@ -870,9 +874,9 @@
           }
         },
         "other": {
-          "value": "{color.neutral.650}",
+          "value": "{color.neutral.450}",
           "type": "color",
-          "description": "Folded \"Other\" series, after the last cat slot."
+          "description": "Folded \"Other\" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface."
         },
         "seq": {
           "1": {
@@ -1042,8 +1046,9 @@
         "type": "color"
       },
       "line-strong": {
-        "value": "{color.neutral.450}",
-        "type": "color"
+        "value": "{color.neutral.550}",
+        "type": "color",
+        "description": "Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74)."
       },
       "accent": {
         "value": "{color.red.500}",
@@ -1131,9 +1136,9 @@
           }
         },
         "other": {
-          "value": "{color.neutral.450}",
+          "value": "{color.neutral.600}",
           "type": "color",
-          "description": "Folded \"Other\" series, after the last cat slot."
+          "description": "Folded \"Other\" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface."
         },
         "seq": {
           "1": {
@@ -1334,6 +1339,13 @@
         "border-error": {
           "value": "{color.accent-text}",
           "type": "color"
+        }
+      },
+      "container": {
+        "max-width": {
+          "value": "1200px",
+          "type": "sizing",
+          "description": "Widest page content box (Container, SiteHeader bar), margins included."
         }
       },
       "card": {
@@ -1775,6 +1787,32 @@
           "type": "other"
         }
       },
+      "selection": {
+        "bar-width": {
+          "value": "2px",
+          "type": "sizing",
+          "description": "Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1."
+        },
+        "bar-color": {
+          "value": "{color.ink}",
+          "type": "color"
+        },
+        "font-weight": {
+          "value": "Medium",
+          "type": "fontWeights"
+        }
+      },
+      "skeleton": {
+        "bg": {
+          "value": "{color.line}",
+          "type": "color",
+          "description": "Line, not surface-2: surface-2 is 1.09:1 on the light page."
+        },
+        "duration": {
+          "value": "1600ms",
+          "type": "other"
+        }
+      },
       "spinner": {
         "duration": {
           "value": "900ms",
@@ -1782,12 +1820,6 @@
         },
         "stagger": {
           "value": "150ms",
-          "type": "other"
-        }
-      },
-      "skeleton": {
-        "duration": {
-          "value": "1600ms",
           "type": "other"
         }
       },

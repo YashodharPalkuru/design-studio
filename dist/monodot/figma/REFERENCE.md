@@ -50,7 +50,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/ink-2 | color/neutral/400 → #A6A6A6 | color/neutral/700 → #555555 |
 | color/ink-3 | color/neutral/600 → #6E6E6E | color/neutral/500 → #8A8A8A |
 | color/line | color/neutral/850 → #262626 | color/neutral/150 → #DEDEDE |
-| color/line-strong | color/neutral/650 → #6B6B6B | color/neutral/450 → #8C8C8C |
+| color/line-strong | color/neutral/650 → #6B6B6B | color/neutral/550 → #7A7A7A |
 | color/accent | color/red/500 → #D02A06 | color/red/500 → #D02A06 |
 | color/on-accent | color/neutral/0 → #FFFFFF | color/neutral/0 → #FFFFFF |
 | color/accent-text | color/red/400 → #FF5438 | color/red/500 → #D02A06 |
@@ -69,7 +69,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/chart/cat/4 | #1B9247 | #026A2E |
 | color/chart/cat/5 | #8264C8 | #6040A1 |
 | color/chart/cat/6 | #018D87 | #018D87 |
-| color/chart/other | color/neutral/650 → #6B6B6B | color/neutral/450 → #8C8C8C |
+| color/chart/other | color/neutral/450 → #8C8C8C | color/neutral/600 → #6E6E6E |
 | color/chart/seq/1 | #2E2E2E | #E8E8E8 |
 | color/chart/seq/2 | #4A4A4A | #C4C4C4 |
 | color/chart/seq/3 | #696969 | #A1A1A1 |
@@ -87,7 +87,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/chart/div/pos-2 | #3772BB | #5D94DA |
 | color/chart/div/pos-3 | #4C99F8 | #0961BB |
 | color/chart/grid | color/line → #262626 | color/line → #DEDEDE |
-| color/chart/axis | color/line-strong → #6B6B6B | color/line-strong → #8C8C8C |
+| color/chart/axis | color/line-strong → #6B6B6B | color/line-strong → #7A7A7A |
 | color/chart/label | color/ink-2 → #A6A6A6 | color/ink-2 → #555555 |
 
 ## Component tokens
@@ -100,14 +100,15 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/button/padding-x | space/5 | 24px | 24px |
 | component/button/bg-primary | color/accent | #D02A06 | #D02A06 |
 | component/button/fg-primary | color/on-accent | #FFFFFF | #FFFFFF |
-| component/button/border-secondary | color/line-strong | #6B6B6B | #8C8C8C |
+| component/button/border-secondary | color/line-strong | #6B6B6B | #7A7A7A |
 | component/button/radius-primary | radius/pill | 999px | 999px |
 | component/input/height | size/touch-min | 48px | 48px |
 | component/input/radius | radius/sm | 8px | 8px |
 | component/input/padding-x | space/4 | 16px | 16px |
 | component/input/bg | color/surface | #111111 | #FFFFFF |
-| component/input/border | color/line-strong | #6B6B6B | #8C8C8C |
+| component/input/border | color/line-strong | #6B6B6B | #7A7A7A |
 | component/input/border-error | color/accent-text | #FF5438 | #D02A06 |
+| component/container/max-width | — | 1200px | 1200px |
 | component/card/radius | radius/lg | 28px | 28px |
 | component/card/padding | space/5 | 24px | 24px |
 | component/card/bg | color/surface | #111111 | #FFFFFF |
@@ -135,8 +136,8 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/checkbox/radius | — | 6px | 6px |
 | component/checkbox/bg-checked | color/ink | #FFFFFF | #000000 |
 | component/checkbox/mark | color/on-inverse | #000000 | #FFFFFF |
-| component/checkbox/border | color/line-strong | #6B6B6B | #8C8C8C |
-| component/slider/track | color/line-strong | #6B6B6B | #8C8C8C |
+| component/checkbox/border | color/line-strong | #6B6B6B | #7A7A7A |
+| component/slider/track | color/line-strong | #6B6B6B | #7A7A7A |
 | component/slider/fill | color/ink | #FFFFFF | #000000 |
 | component/slider/thumb | — | 20px | 20px |
 | component/segmented/bg | color/surface-2 | #1E1E1E | #E8E8E8 |
@@ -158,7 +159,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/dialog/bg | color/surface | #111111 | #FFFFFF |
 | component/dialog/scrim | color/scrim | #000000A3 | #00000066 |
 | component/sheet/max-width | — | 640px | 640px |
-| component/sheet/handle | color/line-strong | #6B6B6B | #8C8C8C |
+| component/sheet/handle | color/line-strong | #6B6B6B | #7A7A7A |
 | component/toast/bg | color/inverse | #FFFFFF | #000000 |
 | component/toast/fg | color/on-inverse | #000000 | #FFFFFF |
 | component/toast/radius | radius/md | 16px | 16px |
@@ -175,7 +176,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/sidebar/width-collapsed | — | 80px | 80px |
 | component/sidebar/active-icon | color/ink | #FFFFFF | #000000 |
 | component/progress/height | — | 4px | 4px |
-| component/progress/track | color/line-strong | #6B6B6B | #8C8C8C |
+| component/progress/track | color/line-strong | #6B6B6B | #7A7A7A |
 | component/progress/fill | color/ink | #FFFFFF | #000000 |
 | component/progress/indeterminate-duration | — | 1400ms | 1400ms |
 | component/progress/dot-size | — | 8px | 8px |
@@ -201,9 +202,13 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/page-transition/duration | duration/base | 240ms | 240ms |
 | component/page-transition/distance | motion/distance/md | 8px | 8px |
 | component/page-transition/easing | ease/enter | 0, 0, 0, 1 | 0, 0, 0, 1 |
+| component/selection/bar-width | — | 2px | 2px |
+| component/selection/bar-color | color/ink | #FFFFFF | #000000 |
+| component/selection/font-weight | — | 500 | 500 |
+| component/skeleton/bg | color/line | #262626 | #DEDEDE |
+| component/skeleton/duration | — | 1600ms | 1600ms |
 | component/spinner/duration | — | 900ms | 900ms |
 | component/spinner/stagger | — | 150ms | 150ms |
-| component/skeleton/duration | — | 1600ms | 1600ms |
 | component/hit/min | — | 44px | 44px |
 
 ## Not exported as variables

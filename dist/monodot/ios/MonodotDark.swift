@@ -58,6 +58,7 @@ public class MonodotDark {
     public static let colorNeutral450 = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
     public static let colorNeutral50 = UIColor(red: 0.949, green: 0.949, blue: 0.949, alpha: 1)
     public static let colorNeutral500 = UIColor(red: 0.541, green: 0.541, blue: 0.541, alpha: 1)
+    public static let colorNeutral550 = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let colorNeutral600 = UIColor(red: 0.431, green: 0.431, blue: 0.431, alpha: 1)
     public static let colorNeutral650 = UIColor(red: 0.420, green: 0.420, blue: 0.420, alpha: 1)
     public static let colorNeutral700 = UIColor(red: 0.333, green: 0.333, blue: 0.333, alpha: 1)
@@ -106,6 +107,7 @@ public class MonodotDark {
     public static let componentCommandActiveBg = UIColor(red: 0.118, green: 0.118, blue: 0.118, alpha: 1)
     public static let componentCommandListMaxHeight = CGFloat(400)
     public static let componentCommandWidth = CGFloat(640)
+    public static let componentContainerMaxWidth = CGFloat(1200) /** Widest page content box (Container, SiteHeader bar), margins included. */
     public static let componentDataTableCardGap = CGFloat(12)
     public static let componentDataTableHeaderBg = UIColor(red: 0.067, green: 0.067, blue: 0.067, alpha: 1) /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     public static let componentDataTableRowHeight = CGFloat(48)

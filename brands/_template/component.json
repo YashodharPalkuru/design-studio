@@ -62,6 +62,13 @@
         "$value": "{color.accent-text}"
       }
     },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "1200px",
+        "$description": "Widest page content box (Container, SiteHeader bar), margins included."
+      }
+    },
     "card": {
       "radius": {
         "$type": "dimension",

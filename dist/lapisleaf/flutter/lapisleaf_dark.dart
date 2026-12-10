@@ -118,6 +118,7 @@ class LapisleafDark {
     static const componentCommandActiveBg = Color(0xFF23262E);
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
+    static const componentContainerMaxWidth = 1200.0; /** Widest page content box (Container, SiteHeader bar), margins included. */
     static const componentDataTableCardGap = 12.0;
     static const componentDataTableHeaderBg = Color(0xFF121419); /** Sticky header background; matches the page. */
     static const componentDataTableRowHeight = 48.0;

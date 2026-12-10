@@ -16,6 +16,7 @@ export const ComponentInputPaddingX = "16px";
 export const ComponentInputBg = "#fffefb";
 export const ComponentInputBorder = "#84817a";
 export const ComponentInputBorderError = "#a93a26";
+export const ComponentContainerMaxWidth = "1200px"; // Widest page content box (Container, SiteHeader bar), margins included.
 export const ComponentCardRadius = "20px";
 export const ComponentCardPadding = "24px";
 export const ComponentCardBg = "#fffefb";

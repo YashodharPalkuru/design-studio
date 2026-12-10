@@ -1,7 +1,7 @@
 // Monodot CommandPalette: Cmd+K (Mac) / Ctrl+K search for actions and pages.
 // Behaviour: cmdk (filter + groups), WAI-ARIA APG Combobox with listbox popup inside a modal Dialog. Native <dialog> top layer.
 import * as React from 'react';
-import { Icon } from './monodot.js';
+import { Icon, useStrings } from './monodot.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -33,7 +33,8 @@ export function scoreCommand(cmd, query) {
   return i === q.length ? 20 - (l.length - q.length) / 100 : 0;
 }
 
-export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+k', placeholder = 'Type a command or search', emptyText = 'No results', label = 'Command palette', className }) {
+export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+k', placeholder, emptyText, label, className }) {
+  const S = useStrings(); placeholder = placeholder ?? S.commandPlaceholder; emptyText = emptyText ?? S.noResults; label = label ?? S.commandPalette;
   const [inner, setInner] = React.useState(false); const open = openProp !== undefined ? openProp : inner;
   const setOpen = (v) => { if (openProp === undefined) setInner(v); onOpenChange && onOpenChange(v); };
   const [q, setQ] = React.useState(''); const [active, setActive] = React.useState(0);
@@ -86,12 +87,13 @@ export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey 
               c.icon ? h(Icon, { icon: c.icon, size: 'sm' }) : null, h('span', { className: 'md-cmd-label' }, c.label),
               c.shortcut ? h('kbd', { className: 'md-kbd', 'aria-label': formatShortcut(c.shortcut).replace(/\+/g, ' ') }, formatShortcut(c.shortcut)) : null); })))
           : h('div', { className: 'md-cmd-empty' }, emptyText)),
-      h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, q ? (flat.length ? `${flat.length} result${flat.length === 1 ? '' : 's'}` : emptyText) : ''),
-      h('div', { className: 'md-cmd-foot', 'aria-hidden': true }, h('span', null, h('kbd', { className: 'md-kbd' }, '↑'), h('kbd', { className: 'md-kbd' }, '↓'), ' to move'), h('span', null, h('kbd', { className: 'md-kbd' }, '↵'), ' to run'))) : null);
+      h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, q ? (flat.length ? S.results(flat.length) : emptyText) : ''),
+      h('div', { className: 'md-cmd-foot', 'aria-hidden': true }, h('span', null, h('kbd', { className: 'md-kbd' }, '↑'), h('kbd', { className: 'md-kbd' }, '↓'), S.toMove), h('span', null, h('kbd', { className: 'md-kbd' }, '↵'), S.toRun))) : null);
 }
 
 /** Button that shows the shortcut and opens the palette (for touch users and discoverability). */
-export function CommandButton({ onClick, label = 'Search', shortcut = 'mod+k', className }) {
+export function CommandButton({ onClick, label, shortcut = 'mod+k', className }) {
+  const S = useStrings();
   return h('button', { type: 'button', className: cx('md-cmd-btn', className), onClick, 'aria-keyshortcuts': shortcut.replace('mod', isMac() ? 'Meta' : 'Control').replace(/\b\w/g, (c) => c.toUpperCase()) },
-    h(Icon, { name: 'search', size: 'sm' }), h('span', null, label), h('kbd', { className: 'md-kbd', 'aria-hidden': true }, formatShortcut(shortcut)));
+    h(Icon, { name: 'search', size: 'sm' }), h('span', null, label ?? S.search), h('kbd', { className: 'md-kbd', 'aria-hidden': true }, formatShortcut(shortcut)));
 }

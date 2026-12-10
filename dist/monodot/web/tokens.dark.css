@@ -17,6 +17,7 @@
   --component-input-bg: #111111;
   --component-input-border: #6b6b6b;
   --component-input-border-error: #ff5438;
+  --component-container-max-width: 1200px; /** Widest page content box (Container, SiteHeader bar), margins included. */
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
@@ -157,6 +158,7 @@
   --neutral-400: #a6a6a6;
   --neutral-450: #8c8c8c;
   --neutral-500: #8a8a8a;
+  --neutral-550: #7a7a7a;
   --neutral-600: #6e6e6e;
   --neutral-650: #6b6b6b;
   --neutral-700: #555555;

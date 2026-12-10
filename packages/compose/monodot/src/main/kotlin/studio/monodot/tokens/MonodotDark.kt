@@ -60,6 +60,7 @@ object MonodotDark {
   val colorNeutral450 = Color(0xff8c8c8c)
   val colorNeutral50 = Color(0xfff2f2f2)
   val colorNeutral500 = Color(0xff8a8a8a)
+  val colorNeutral550 = Color(0xff7a7a7a)
   val colorNeutral600 = Color(0xff6e6e6e)
   val colorNeutral650 = Color(0xff6b6b6b)
   val colorNeutral700 = Color(0xff555555)
@@ -108,6 +109,7 @@ object MonodotDark {
   val componentCommandActiveBg = Color(0xff1e1e1e)
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
+  val componentContainerMaxWidth = 1200.dp
   val componentDataTableCardGap = 12.dp
   val componentDataTableHeaderBg = Color(0xff111111)
   val componentDataTableRowHeight = 48.dp

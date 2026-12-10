@@ -115,6 +115,7 @@ public class LapisleafDark {
     public static let componentCommandActiveBg = UIColor(red: 0.137, green: 0.149, blue: 0.180, alpha: 1)
     public static let componentCommandListMaxHeight = CGFloat(400)
     public static let componentCommandWidth = CGFloat(640)
+    public static let componentContainerMaxWidth = CGFloat(1200) /** Widest page content box (Container, SiteHeader bar), margins included. */
     public static let componentDataTableCardGap = CGFloat(12)
     public static let componentDataTableHeaderBg = UIColor(red: 0.071, green: 0.078, blue: 0.098, alpha: 1) /** Sticky header background; matches the page. */
     public static let componentDataTableRowHeight = CGFloat(48)

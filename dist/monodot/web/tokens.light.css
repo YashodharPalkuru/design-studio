@@ -5,9 +5,9 @@
 [data-theme="light"] {
   --component-button-bg-primary: #d02a06;
   --component-button-fg-primary: #ffffff;
-  --component-button-border-secondary: #8c8c8c;
+  --component-button-border-secondary: #7a7a7a;
   --component-input-bg: #ffffff;
-  --component-input-border: #8c8c8c;
+  --component-input-border: #7a7a7a;
   --component-input-border-error: #d02a06;
   --component-card-bg: #ffffff;
   --component-list-divider: #dedede;
@@ -19,8 +19,8 @@
   --component-focus-ring-color: #d02a06;
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
-  --component-checkbox-border: #8c8c8c;
-  --component-slider-track: #8c8c8c; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+  --component-checkbox-border: #7a7a7a;
+  --component-slider-track: #7a7a7a; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-slider-fill: #000000;
   --component-segmented-bg: #e8e8e8;
   --component-segmented-selected-bg: #ffffff;
@@ -30,13 +30,13 @@
   --component-table-divider: #dedede;
   --component-dialog-bg: #ffffff;
   --component-dialog-scrim: rgba(0, 0, 0, 0.4);
-  --component-sheet-handle: #8c8c8c;
+  --component-sheet-handle: #7a7a7a;
   --component-toast-bg: #000000;
   --component-toast-fg: #ffffff;
   --component-tooltip-bg: #000000;
   --component-tooltip-fg: #ffffff;
   --component-sidebar-active-icon: #000000;
-  --component-progress-track: #8c8c8c; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+  --component-progress-track: #7a7a7a; /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
   --component-progress-fill: #000000;
   --component-data-table-header-bg: #ffffff; /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
   --component-data-table-selected-bg: #e8e8e8;
@@ -56,7 +56,7 @@
   --ink-2: #555555;
   --ink-3: #8a8a8a;
   --line: #dedede;
-  --line-strong: #8c8c8c;
+  --line-strong: #7a7a7a; /** Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74). */
   --accent: #d02a06;
   --on-accent: #ffffff;
   --accent-text: #d02a06;
@@ -93,7 +93,7 @@
   --chart-div-pos-2: #5d94da;
   --chart-div-pos-3: #0961bb; /** Diverging: most positive / above target (blue arm). */
   --chart-grid: #dedede; /** Gridlines, hairline. */
-  --chart-axis: #8c8c8c; /** Baseline and axis line. */
+  --chart-axis: #7a7a7a; /** Baseline and axis line. */
   --chart-label: #555555; /** Axis ticks, legend, data labels. */
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2;

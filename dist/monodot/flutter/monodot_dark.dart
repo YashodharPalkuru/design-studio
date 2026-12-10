@@ -61,6 +61,7 @@ class MonodotDark {
     static const colorNeutral450 = Color(0xFF8C8C8C);
     static const colorNeutral50 = Color(0xFFF2F2F2);
     static const colorNeutral500 = Color(0xFF8A8A8A);
+    static const colorNeutral550 = Color(0xFF7A7A7A);
     static const colorNeutral600 = Color(0xFF6E6E6E);
     static const colorNeutral650 = Color(0xFF6B6B6B);
     static const colorNeutral700 = Color(0xFF555555);
@@ -109,6 +110,7 @@ class MonodotDark {
     static const componentCommandActiveBg = Color(0xFF1E1E1E);
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
+    static const componentContainerMaxWidth = 1200.0; /** Widest page content box (Container, SiteHeader bar), margins included. */
     static const componentDataTableCardGap = 12.0;
     static const componentDataTableHeaderBg = Color(0xFF111111); /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     static const componentDataTableRowHeight = 48.0;

@@ -18,6 +18,8 @@ export const ComponentInputPaddingX: string;
 export const ComponentInputBg: string;
 export const ComponentInputBorder: string;
 export const ComponentInputBorderError: string;
+/** Widest page content box (Container, SiteHeader bar), margins included. */
+export const ComponentContainerMaxWidth: string;
 export const ComponentCardRadius: string;
 export const ComponentCardPadding: string;
 export const ComponentCardBg: string;
