@@ -80,6 +80,35 @@ One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeS
 
 Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look bit] [--reel]` → `out/bit/sheets/*.png`, `out/bit/avatar-reel-<mode>.mp4` (12 s, every pose, talking 2–9 s).
 
+## Icons (`src/bit/icons/library.ts`)
+
+209 original line-art objects in 8 categories: electronics 36, computing 30, mechanical 35, civil 19, energy 17, transport 17, science 23, data 32. One style: 48 grid (live area 4–44), stroke 3, round caps and joins, no fills except dots, at most one red part. Drawn as code (a small part syntax in `library.ts`); gears and saw blades are generated.
+
+| Use | How |
+|---|---|
+| In a scene | `{"component": "Icon", "props": {"name": "gear", "x": 960, "y": 540, "size": 200}}`: strokes draw in, dots fade in. `tone` ink/muted/accent/inverse, `accent: false` drops the red. |
+| Inside parts | Diagram nodes (`icon`), Circuit/Pipes parts, Cutaway, Split, ZoomIn take icon names. The schema rejects unknown names. |
+| Outside video | `node scripts/bit-icons.mjs` → `out/bit/icons/<category>/<name>.svg` + `sprite.svg` (ink = currentColor). |
+| Review | Still `BitIcons` (props `page` 0–3, `mode`). |
+
+## Diagram parts (`src/bit/diagrams/parts.tsx`)
+
+Frame coordinates in 1080-reference px. Each part draws in, then keeps moving.
+
+| Part | Key props | Motion |
+|---|---|---|
+| Diagram (flowchart) | nodes add `shape: "diamond"` (decision) and `icon` | as before; edges meet the diamond's edges |
+| Layers | layers [{label, sub, highlight}], x, y, w, depth, thick, explode | isometric slabs drop in bottom-up; gaps open at `explode` |
+| SignalWave | kind sine/square/triangle/saw/pulse/noise/am/fm, compare, amp, cycles, speed, label | draws left → right, then scrolls |
+| Circuit | paths [{points}], parts [{icon, x, y, label}], flow, speed | wires draw, red current dots travel |
+| Pipes | same as Circuit | pipes draw, red fluid dashes travel |
+| CrossSection | rings [{label, highlight}] outer → inner, shape circle/square | rings grow in, leaders draw to labels |
+| Cutaway | title, parts [{icon, label, highlight}], open | hatched panel wipes away along a red cut line |
+| Split | left/right {title, icon, value, text} | divider draws, before then after rise in |
+| ZoomIn | icon, focus {dx, dy, r}, zoomIcon, to {x, y, r}, label | focus ring, dashed tangents, inset springs open |
+
+Review reel: composition `BitParts` (9 × 4 s).
+
 ## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
 
 Per scene: `id`, `narration {en, hi, te}`, `text {en, hi, te}` (becomes the component's main text), `component`, `props` (typed per component), `layers` (extra components), `motion {enter, exit, camera}`, `duration` (minimum seconds), `captions`. Any prop string may be `{en, hi, te}`; the `lang` prop picks one. Validation fails if hi/te cue markers differ from en.
