@@ -63,6 +63,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -278,6 +293,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -356,6 +387,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -571,6 +617,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -649,6 +711,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -864,6 +941,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -942,6 +1035,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -1157,6 +1265,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -1235,6 +1359,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -1450,6 +1589,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -1528,6 +1683,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -1743,6 +1913,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -1821,6 +2007,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -2036,6 +2237,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -2114,6 +2331,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -2329,6 +2561,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -2407,6 +2655,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -2622,6 +2885,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -2700,6 +2979,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -2915,6 +3209,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -2993,6 +3303,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -3208,6 +3533,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -3286,6 +3627,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -3501,6 +3857,22 @@
             },
             "props": {
              "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
             }
            },
            "required": [
@@ -3579,6 +3951,21 @@
         "type": "string",
         "pattern": "^[a-z0-9-]+$"
        },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
        "narration": {
         "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
         "$ref": "#/$defs/L"
@@ -3800,6 +4187,22 @@
             "component",
             "props"
            ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
           }
          ]
         }
@@ -3856,6 +4259,330 @@
        },
        "props": {
         "$ref": "#/$defs/CaptionProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Sources"
+       },
+       "props": {
+        "$ref": "#/$defs/SourcesProps"
        }
       },
       "required": [
@@ -4530,6 +5257,49 @@
      "$ref": "#/$defs/Box"
     }
    }
+  },
+  "SourcesProps": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "note": {
+     "$ref": "#/$defs/Text"
+    },
+    "items": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "publisher": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "publisher",
+       "title"
+      ]
+     },
+     "description": "From the claims sheet: npm run bit:facts -- sources <story>"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "items"
+   ]
   }
  }
 }

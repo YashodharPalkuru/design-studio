@@ -141,3 +141,42 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 | `tsc` strict over `src/bit` | ElevenLabs/Google/Azure/Sarvam responses against the live APIs |
 | Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
 | Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |
+
+## Script and fact tooling
+
+Every number a viewer hears or reads must trace to a source a person has checked. Code: `packages/video/src/bit/factcheck/` (claims schema, number extractor, checker) and `scripts/bit-facts.mjs`. Templates: `packages/video/src/bit/script/` (topic checklist, research notes, script template, quality checklist incl. YouTube policy). Example: `src/bit/stories/demo.claims.json` for the demo storyboard.
+
+```bash
+cd packages/video
+npm run bit:facts -- init   src/bit/stories/<id>.json     # stub claim per unsourced number ([VERIFY], confidence low)
+npm run bit:check --        src/bit/stories/<id>.json     # stage draft: unverified = warning; exit 1 on errors
+npm run bit:check --        src/bit/stories/<id>.json --stage voice --target 5-8   # before voicing: verified + 6 sign-offs
+npm run bit:facts -- sources src/bit/stories/<id>.json --write   # add/refresh the Sources end-card scene
+npm run bit:facts -- description src/bit/stories/<id>.json      # sources block for the YouTube description
+npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud script with timestamps (gate 3)
+```
+
+**Claims sheet** (`stories/<id>.claims.json`, schema `schema/claims.schema.json`): per claim `id`, `text`, `kind`, `values` (numbers it covers), `phrases` (wording it covers when there's no digit, e.g. "billions of switches"), `scenes`, `sources [{url, title, publisher, type primary|secondary|tertiary, quote}]`, `checked` (date read), `confidence`, `verified` + `verifiedBy` (**a person, never an agent**). Sheet-level `names` (model numbers like "Intel 4004" that aren't claims), `exempt` (numbers that aren't claims, with a reason) and `signoff` (gate → `{by, date}`).
+
+**What `bit:check` checks**
+
+| Area | Rule | Level |
+|---|---|---|
+| Sourcing | Every number in narration, on-screen text and props (incl. "billions", "twelve thousand", "1.2 M") matches a claim for that scene; BigNumber value, BarChart values and Timeline years too | error |
+| Claims | ≥ 1 https source; checked date not in the future; > 365 days old warns; no primary source = info | error / warn |
+| Verification | `verified` false or `confidence: low` | warn at draft, **error at voice/upload** |
+| Placeholders | `[VERIFY]`, `TODO`, `TBD` in any language | warn at draft, error after |
+| en/hi/te | hi has Devanagari, te has Telugu, not a copy of en; same numbers in all three (lakh/crore/अरब/కోట్ల converted); hi/te ≤ 1.4× en length | error / warn |
+| Reading speed | Scene narration ≤ 15 s; main on-screen text ≤ 6 words; on-screen words ≤ 3 per second of scene; voice ≤ 175 wpm when timing exists | warn |
+| Script | Banned words (skill rule 10) error; parentheses and ALL-CAPS in narration warn; short-sentence share reported; with `--target`: length 775-1,250 words and sections present | error / warn |
+| Structure | Optional scene `section` (cold_open … close, sources); cold open ≤ 45 s | warn |
+| End card | Sources scene lists every source of a used claim | warn |
+| Gates | Sign-offs for the stage: voice = topic, research, script, storyboard, translation-hi, translation-te; upload = all 11 | error |
+
+**Sources end card.** `Sources` component: numbered rows, publisher + title (domain in one-column mode), two columns above 5 items, red dot = the one accent, note "Links in the description". Source titles are citations, so the checker doesn't treat their years as claims.
+
+**Demo result (10 Dec 2026).** 10 claims, 10 sources, 0 errors at draft. All `verified: false` on purpose: an agent found and read the pages, a person still has to. Open points recorded in the sheet: the A17 Pro "19 billion" is from press (Apple's newsroom page doesn't state it); the switch diagram has no device-physics source yet; "flipping billions of times a second" is a clock-rate simplification. Warnings left: timeline and bar chart carry more on-screen words than the estimated scene time allows (hold longer once voiced), the Breath line is 8 words.
+
+**Skill alignment.** The `bit-explorer-script` skill's skeleton, sentence rules, banned words, 155 wpm and 12-point checklist are reused as is (quality checklist part A maps each to a checker code). Two differences: the skill names Doto for big numbers (the kit uses Space Grotesk since 10 Dec) and doesn't yet emit `stories/<id>.claims.json`; the skill should be updated to write this format and run `bit:check`.
+
+**YouTube policy (read 10 Dec 2026).** [Monetization policies](https://support.google.com/youtube/answer/1311392): inauthentic content = "looks like it's made with a template" or "AI-generated content made with generic or unoriginal templates giving the impression of mass production"; reused content allowed only with a "meaningful difference"; AI personas can't monetize on sensitive topics. [GenAI disclosure](https://support.google.com/youtube/answer/14328491): only realistic content needs the "AI use" flag; animated/non-realistic content and cloning your own voice don't. A stock AI narrator voice isn't named either way (unsure, ~60% it needs no flag); decide at the `disclosure` gate.

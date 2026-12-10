@@ -1,0 +1,229 @@
+{
+ "title": "Bit Explorer claims sheet",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "story": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$",
+   "description": "Storyboard id this sheet belongs to"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Claim"
+   }
+  },
+  "names": {
+   "description": "Proper names that contain digits (Intel 4004, Pentium 4). Their digits are not treated as claims",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "exempt": {
+   "description": "Numbers that are not factual claims (e.g. \"step 3\"). Give a reason",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "scene": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "value": {
+      "type": "number"
+     },
+     "phrase": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "reason"
+    ]
+   }
+  },
+  "signoff": {
+   "description": "Who approved each pipeline gate, and when",
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "enum": [
+     "topic",
+     "research",
+     "script",
+     "storyboard",
+     "translation-hi",
+     "translation-te",
+     "voice",
+     "stills",
+     "final",
+     "thumbnail",
+     "disclosure"
+    ]
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "by": {
+      "type": "string",
+      "minLength": 1
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "by",
+     "date"
+    ]
+   }
+  }
+ },
+ "required": [
+  "story",
+  "claims"
+ ],
+ "$defs": {
+  "Claim": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+$"
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "description": "The claim as one plain sentence"
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "number",
+      "date",
+      "name",
+      "fact",
+      "quote"
+     ]
+    },
+    "values": {
+     "description": "Numbers this claim covers (years, counts). The checker matches on-screen and spoken numbers against these",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "phrases": {
+     "description": "English phrases this claim covers when there is no digit, e.g. \"billions of tiny switches\"",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "scenes": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "description": "Storyboard scene ids where the claim is said or shown"
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClaimSource"
+     },
+     "description": "At least one; primary first"
+    },
+    "checked": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "description": "Date the sources were last opened and read"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "verified": {
+     "type": "boolean",
+     "description": "true only after a PERSON has opened the sources and confirmed the claim"
+    },
+    "verifiedBy": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "text",
+    "kind",
+    "scenes",
+    "sources",
+    "checked",
+    "confidence",
+    "verified"
+   ]
+  },
+  "ClaimSource": {
+   "type": "object",
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri",
+     "description": "https link to the exact page, not a homepage"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "publisher": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Shown on the end card and in the description, e.g. \"Intel\""
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "primary",
+      "secondary",
+      "tertiary"
+     ],
+     "description": "primary = the organisation, paper, filing or dataset itself; secondary = reporting on it; tertiary = encyclopedia/aggregator"
+    },
+    "published": {
+     "description": "Publication date or year, as the page gives it",
+     "type": "string"
+    },
+    "quote": {
+     "description": "The sentence on the page that supports the claim (short)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "url",
+    "title",
+    "publisher",
+    "type"
+   ]
+  }
+ }
+}

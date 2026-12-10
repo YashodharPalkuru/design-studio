@@ -39,6 +39,11 @@ const PropsRaw = {
   Rows: z.object({ rows: z.array(z.object({ label: Text, value: Text.optional(), highlight: z.boolean().optional(), cue: z.string().optional() })).min(1), title: Text.optional(), at: At, box: Box }),
   Breath: z.object({ text: Text.optional(), at: At, box: Box }),
   Caption: z.object({ text: Text.optional(), box: Box }),
+  Sources: z.object({
+    title: Text.optional(), note: Text.optional(),
+    items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),
+    at: At, box: Box,
+  }),
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
@@ -48,6 +53,9 @@ export const COMPONENTS = Object.keys(Props) as ComponentName[];
 const layer = <K extends ComponentName>(k: K) => z.object({ component: z.literal(k), props: Props[k] });
 export const Layer = z.discriminatedUnion('component', COMPONENTS.map(layer) as unknown as [ReturnType<typeof layer>, ...ReturnType<typeof layer>[]]);
 
+/** Script skeleton beats, in order (see src/bit/script/script-template.md). */
+export const SECTIONS = ['cold_open', 'primer', 'problem', 'mechanism', 'history', 'twist', 'big_picture', 'close', 'sources'] as const;
+
 export const Motion = z.object({
   enter: z.enum(['fade', 'rise', 'cut']).default('fade'),
   exit: z.enum(['fade', 'cut']).default('fade'),
@@ -56,6 +64,7 @@ export const Motion = z.object({
 
 const SceneBase = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'kebab-case id'),
+  section: z.enum(SECTIONS).optional().describe('Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks'),
   narration: L.describe('Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.'),
   text: L.optional().describe("Main on-screen text; becomes the component's text prop (label for BigNumber)"),
   layers: z.array(Layer).default([]).describe('Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)'),
