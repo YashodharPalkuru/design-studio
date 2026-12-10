@@ -1,0 +1,404 @@
+{
+  "component": {
+    "button": {
+      "height-md": {
+        "$type": "dimension",
+        "$value": "{size.touch-min}"
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.pill}",
+        "$description": "Secondary, inverse, ghost and all small buttons."
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "bg-primary": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "fg-primary": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border-secondary": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "radius-primary": {
+        "$type": "dimension",
+        "$value": "{radius.pill}",
+        "$description": "Primary button at default (48px) size only."
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.touch-min}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      },
+      "border-error": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "card": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "value-min-size": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling)."
+      }
+    },
+    "list": {
+      "row-min-height": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      }
+    },
+    "toggle": {
+      "width": {
+        "$type": "dimension",
+        "$value": "52px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "track-on": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "track-off": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "thumb-on": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "thumb-off": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      }
+    },
+    "nav": {
+      "item-size": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus}"
+      }
+    },
+    "icon-button": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.touch-min}"
+      },
+      "size-sm": {
+        "$type": "dimension",
+        "$value": "36px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      }
+    },
+    "checkbox": {
+      "size": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "bg-checked": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.on-accent}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "slider": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "thumb": {
+        "$type": "dimension",
+        "$value": "20px"
+      }
+    },
+    "segmented": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      }
+    },
+    "tabs": {
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      }
+    },
+    "badge": {
+      "height": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.accent-soft}"
+      }
+    },
+    "avatar": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "64px"
+      }
+    },
+    "table": {
+      "header": {
+        "$type": "color",
+        "$value": "{color.ink-2}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.line}"
+      },
+      "cell-padding-x": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      }
+    },
+    "dialog": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "440px"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      }
+    },
+    "sheet": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "640px"
+      },
+      "handle": {
+        "$type": "color",
+        "$value": "{color.line-strong}"
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "4000ms"
+      }
+    },
+    "tooltip": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.on-inverse}"
+      },
+      "delay": {
+        "$type": "duration",
+        "$value": "400ms"
+      }
+    },
+    "menu": {
+      "min-width": {
+        "$type": "dimension",
+        "$value": "200px"
+      },
+      "item-height": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}"
+      }
+    },
+    "topbar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "64px"
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "dimension",
+        "$value": "248px"
+      },
+      "width-collapsed": {
+        "$type": "dimension",
+        "$value": "80px"
+      },
+      "active-icon": {
+        "$type": "color",
+        "$value": "{color.accent-text}"
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.surface-2}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "indeterminate-duration": {
+        "$type": "duration",
+        "$value": "1400ms"
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    },
+    "spinner": {
+      "duration": {
+        "$type": "duration",
+        "$value": "900ms"
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": "150ms"
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": "1600ms"
+      }
+    },
+    "hit": {
+      "min": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size."
+      }
+    }
+  }
+}

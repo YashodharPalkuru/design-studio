@@ -1,0 +1,262 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, [data-theme="light"] {
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 905px;
+  --breakpoint-lg: 1240px;
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 440ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1); /** Gentle ease-out. */
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+  --opacity-disabled: 0.4;
+  --opacity-pressed: 0.12;
+  --size-touch-min: 48px; /** Min touch target (Android 48dp, iOS 44pt). */
+  --size-icon: 24px;
+  --size-icon-sm: 20px;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --z-nav: 800;
+  --z-tooltip: 900;
+  --z-menu: 950;
+  --z-toast: 1000;
+  --neutral-0: #fffdf8;
+  --neutral-50: #f7f2e9;
+  --neutral-100: #efe7da;
+  --neutral-150: #e3d8c7;
+  --neutral-400: #bcb0a1;
+  --neutral-450: #8c7f6e;
+  --neutral-500: #8a7e70;
+  --neutral-700: #5a4f44;
+  --neutral-800: #38312a;
+  --neutral-850: #2a251f;
+  --neutral-900: #201c17;
+  --neutral-950: #17140f;
+  --neutral-1000: #1e1a16;
+  --paper: #f4eee4; /** Warm off-white used as ink on dark. */
+  --moss-50: #e4efe6;
+  --moss-300: #8fd0a8;
+  --moss-400: #5fae7f;
+  --moss-500: #2f6a4a;
+  --moss-900: #122419;
+  --moss-950: #1d2e23;
+  --bg: #f7f2e9;
+  --surface: #fffdf8;
+  --surface-2: #efe7da;
+  --ink: #1e1a16;
+  --ink-2: #5a4f44;
+  --ink-3: #8a7e70;
+  --line: #e3d8c7;
+  --line-strong: #8c7f6e;
+  --accent: #2f6a4a;
+  --on-accent: #fffdf8;
+  --accent-text: #2f6a4a;
+  --accent-soft: #e4efe6;
+  --inverse: #1e1a16;
+  --on-inverse: #fffdf8;
+  --focus: #2f6a4a;
+  --scrim: rgba(30, 26, 22, 0.32);
+  --chart-mono-1: #1e1a16; /** Monochrome series 1 (default). Max 3 mono series. */
+  --chart-mono-2: #4a4038;
+  --chart-mono-3: #8c7f6e;
+  --chart-highlight: #2f6a4a; /** The one signal: moss green. Never with cat.*. */
+  --chart-cat-1: #3a6fb0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
+  --chart-cat-2: #c0562f; /** Categorical slot 2 (clay). Assign in order, never cycle. */
+  --chart-cat-3: #8a3f7a; /** Categorical slot 3 (plum). Assign in order, never cycle. */
+  --chart-cat-4: #a87a10; /** Categorical slot 4 (ochre). Assign in order, never cycle. */
+  --chart-cat-5: #6150a8; /** Categorical slot 5 (violet). Assign in order, never cycle. */
+  --chart-cat-6: #c2456e; /** Categorical slot 6 (rose). Assign in order, never cycle. */
+  --chart-other: #8c7f6e;
+  --chart-seq-1: #e8efe6;
+  --chart-seq-2: #c5dccb;
+  --chart-seq-3: #9cc3a8;
+  --chart-seq-4: #71a784;
+  --chart-seq-5: #4c8b64;
+  --chart-seq-6: #2f6a4a;
+  --chart-seq-7: #1b4a31;
+  --chart-div-neg-3: #a8462a;
+  --chart-div-neg-2: #cc7a55;
+  --chart-div-neg-1: #e6b093;
+  --chart-div-mid: #e3ded6;
+  --chart-div-neg: #a8462a;
+  --chart-div-pos: #2f5e9c;
+  --chart-div-pos-1: #a9c3e4;
+  --chart-div-pos-2: #6f97cc;
+  --chart-div-pos-3: #2f5e9c;
+  --chart-grid: #e3d8c7;
+  --chart-axis: #8c7f6e;
+  --chart-label: #5a4f44;
+  --radius-0: 0px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --font-dot: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif; /** Display serif. Token name 'dot' kept for component compatibility: it is the display face, not a dot-matrix face, in Inkfold. */
+  --font-sans: Figtree, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif; /** Text. Noto fallbacks cover Indian scripts. */
+  --font-mono: 'DM Mono', 'JetBrains Mono', monospace; /** Labels and figures. */
+  --type-display-xl-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-xl-font-size: 64px;
+  --type-display-xl-line-height: 68px;
+  --type-display-xl-font-weight: 600;
+  --type-display-xl-letter-spacing: -1.28px;
+  --type-display-xl-font-size-compact: 44px; /** Use below 600px / on phones. */
+  --type-display-xl-line-height-compact: 48px;
+  --type-headline-l-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-l-font-size: 56px;
+  --type-headline-l-line-height: 60px;
+  --type-headline-l-font-weight: 500;
+  --type-headline-l-letter-spacing: -1.12px;
+  --type-headline-l-font-size-compact: 36px; /** Use below 600px / on phones. */
+  --type-headline-l-line-height-compact: 40px;
+  --type-headline-m-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-m-font-size: 40px;
+  --type-headline-m-line-height: 44px;
+  --type-headline-m-font-weight: 500;
+  --type-headline-m-letter-spacing: -0.6px;
+  --type-headline-m-font-size-compact: 30px; /** Use below 600px / on phones. */
+  --type-headline-m-line-height-compact: 36px;
+  --type-display-l-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-l-font-size: 44px;
+  --type-display-l-line-height: 50px;
+  --type-display-l-font-weight: 600;
+  --type-display-l-letter-spacing: -0.66px;
+  --type-display-l-font-size-compact: 34px; /** Use below 600px / on phones. */
+  --type-display-l-line-height-compact: 40px;
+  --type-display-m-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-display-m-font-size: 32px;
+  --type-display-m-line-height: 38px;
+  --type-display-m-font-weight: 600;
+  --type-display-m-letter-spacing: -0.32px;
+  --type-title-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-title-font-size: 28px;
+  --type-title-line-height: 34px;
+  --type-title-font-weight: 500;
+  --type-title-letter-spacing: -0.28px;
+  --type-title-font-size-compact: 24px; /** Use below 600px / on phones. */
+  --type-title-line-height-compact: 30px;
+  --type-heading-font-family: Figtree, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-heading-font-size: 20px;
+  --type-heading-line-height: 28px;
+  --type-heading-font-weight: 600;
+  --type-heading-letter-spacing: -0.1px;
+  --type-body-font-family: Figtree, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-body-font-size: 17px;
+  --type-body-line-height: 26px;
+  --type-body-font-weight: 400;
+  --type-body-letter-spacing: 0px;
+  --type-body-s-font-family: Figtree, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Helvetica Neue', Arial, sans-serif;
+  --type-body-s-font-size: 15px;
+  --type-body-s-line-height: 22px;
+  --type-body-s-font-weight: 400;
+  --type-body-s-letter-spacing: 0px;
+  --type-label-font-family: 'DM Mono', 'JetBrains Mono', monospace;
+  --type-label-font-size: 12px;
+  --type-label-line-height: 16px;
+  --type-label-font-weight: 500;
+  --type-label-letter-spacing: 0.36px;
+  --type-caption-font-family: 'DM Mono', 'JetBrains Mono', monospace;
+  --type-caption-font-size: 12px;
+  --type-caption-line-height: 16px;
+  --type-caption-font-weight: 400;
+  --type-caption-letter-spacing: 0.24px;
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(60,40,20,0.06), 0 2px 10px rgba(60,40,20,0.06);
+  --shadow-2: 0 12px 36px rgba(60,40,20,0.16);
+  --component-button-height-md: 48px;
+  --component-button-height-sm: 38px;
+  --component-button-radius: 999px; /** Secondary, inverse, ghost and all small buttons. */
+  --component-button-padding-x: 24px;
+  --component-button-bg-primary: #2f6a4a;
+  --component-button-fg-primary: #fffdf8;
+  --component-button-border-secondary: #8c7f6e;
+  --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
+  --component-input-height: 48px;
+  --component-input-radius: 12px;
+  --component-input-padding-x: 16px;
+  --component-input-bg: #fffdf8;
+  --component-input-border: #8c7f6e;
+  --component-input-border-error: #2f6a4a;
+  --component-card-radius: 28px;
+  --component-card-padding: 24px;
+  --component-card-bg: #fffdf8;
+  --component-card-value-min-size: 24px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
+  --component-list-row-min-height: 56px;
+  --component-list-radius: 28px;
+  --component-list-divider: #e3d8c7;
+  --component-toggle-width: 52px;
+  --component-toggle-height: 32px;
+  --component-toggle-track-on: #2f6a4a;
+  --component-toggle-track-off: #efe7da;
+  --component-toggle-thumb-on: #fffdf8;
+  --component-toggle-thumb-off: #5a4f44;
+  --component-nav-item-size: 56px;
+  --component-nav-indicator: #2f6a4a;
+  --component-focus-ring-width: 3px;
+  --component-focus-ring-offset: 2px;
+  --component-focus-ring-color: #2f6a4a;
+  --component-icon-button-size: 48px;
+  --component-icon-button-size-sm: 36px;
+  --component-icon-button-radius: 999px;
+  --component-checkbox-size: 20px;
+  --component-checkbox-radius: 7px;
+  --component-checkbox-bg-checked: #2f6a4a;
+  --component-checkbox-mark: #fffdf8;
+  --component-checkbox-border: #8c7f6e;
+  --component-slider-track: #efe7da;
+  --component-slider-fill: #2f6a4a;
+  --component-slider-thumb: 20px;
+  --component-segmented-bg: #efe7da;
+  --component-segmented-selected-bg: #fffdf8;
+  --component-segmented-radius: 999px;
+  --component-tabs-indicator: #2f6a4a;
+  --component-tabs-gap: 24px;
+  --component-badge-height: 24px;
+  --component-badge-radius: 999px;
+  --component-badge-bg: #e4efe6;
+  --component-avatar-sm: 32px;
+  --component-avatar-md: 40px;
+  --component-avatar-lg: 64px;
+  --component-table-header: #5a4f44;
+  --component-table-divider: #e3d8c7;
+  --component-table-cell-padding-x: 16px;
+  --component-dialog-radius: 28px;
+  --component-dialog-max-width: 440px;
+  --component-dialog-bg: #fffdf8;
+  --component-dialog-scrim: rgba(30, 26, 22, 0.32);
+  --component-sheet-max-width: 640px;
+  --component-sheet-handle: #8c7f6e;
+  --component-toast-bg: #1e1a16;
+  --component-toast-fg: #fffdf8;
+  --component-toast-radius: 28px;
+  --component-toast-duration: 4000ms;
+  --component-tooltip-bg: #1e1a16;
+  --component-tooltip-fg: #fffdf8;
+  --component-tooltip-delay: 400ms;
+  --component-menu-min-width: 200px;
+  --component-menu-item-height: 44px;
+  --component-menu-radius: 18px;
+  --component-topbar-height: 64px;
+  --component-sidebar-width: 248px;
+  --component-sidebar-width-collapsed: 80px;
+  --component-sidebar-active-icon: #2f6a4a;
+  --component-progress-height: 6px;
+  --component-progress-track: #efe7da;
+  --component-progress-fill: #2f6a4a;
+  --component-progress-indeterminate-duration: 1400ms;
+  --component-progress-dot-size: 8px;
+  --component-spinner-duration: 900ms;
+  --component-spinner-stagger: 150ms;
+  --component-skeleton-duration: 1600ms;
+  --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
+}

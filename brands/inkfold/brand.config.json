@@ -1,0 +1,9 @@
+{
+  "name": "Inkfold",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "defaultMode": "light",
+  "description": "Warm editorial paper, serif display, soft rounded shapes, one moss-green accent. Light first."
+}
