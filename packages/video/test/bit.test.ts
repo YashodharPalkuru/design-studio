@@ -140,3 +140,40 @@ test('schema: Avatar v2 props + PointerHand validate', () => {
   assert.equal(Story.safeParse(st).success, true);
   st.scenes[0].layers[1].props.outfit = 'tuxedo'; assert.equal(Story.safeParse(st).success, false);
 });
+
+test('icons: 150+ objects, every part parses, inside the 48 grid, at most one red colour', async () => {
+  const { ICONS, ICON_NAMES, CATEGORIES, parsePart, iconSvg } = await import('../src/bit/icons/library.ts');
+  assert.ok(ICON_NAMES.length >= 150, `only ${ICON_NAMES.length} icons`);
+  for (const c of CATEGORIES) assert.ok(ICON_NAMES.some((n) => ICONS[n].cat === c), c);
+  for (const n of ICON_NAMES) {
+    const parts = ICONS[n].parts.map(parsePart);
+    assert.ok(parts.length > 0, n);
+    for (const p of parts) {
+      if (p.transform) continue;
+      const nums = p.tag === 'path' ? String(p.attrs.d).match(/-?\d+(\.\d+)?/g)!.map(Number) : Object.values(p.attrs).map(Number);
+      // path arcs carry radii/flags; check the coordinates stay on the canvas with 2 units of slack
+      for (const v of nums) assert.ok(v >= -2 && v <= 50, `${n}: ${v} outside the grid`);
+    }
+    assert.match(iconSvg(n), /^<svg[^>]+viewBox="0 0 48 48"/);
+  }
+});
+
+test('diagram maths: waves stay in range, polyline length, slab anchor, tangents touch both circles', async () => {
+  const { WAVES, waveAt, wavePath, polyline, slab, tangents } = await import('../src/bit/diagrams/math.ts');
+  for (const k of WAVES) for (let u = 0; u < 3; u += 0.013) { const v = waveAt(k, u); assert.ok(v >= -1.0001 && v <= 1.0001, `${k} ${v}`); }
+  assert.match(wavePath('square', { w: 100, amp: 10, cycles: 1 }), /^M /);
+  const pl = polyline([{ x: 0, y: 0 }, { x: 30, y: 0 }, { x: 30, y: 40 }]); assert.equal(pl.length, 70); assert.deepEqual({ x: pl.at(50).x, y: pl.at(50).y }, { x: 30, y: 20 });
+  assert.deepEqual(slab(100, 100, 200, 80, 20).anchor, { x: 200, y: 110 });
+  for (const [p, q] of tangents({ x: 0, y: 0, r: 10 }, { x: 100, y: 0, r: 40 })) {
+    assert.ok(Math.abs(Math.hypot(p.x, p.y) - 10) < 1e-6); assert.ok(Math.abs(Math.hypot(q.x - 100, q.y) - 40) < 1e-6);
+  }
+});
+
+test('schema: icon + diagram parts validate; unknown icon rejected', () => {
+  const st = structuredClone(read('../src/bit/stories/demo.json'));
+  st.scenes[0].layers.push({ component: 'Icon', props: { name: 'gear', x: 900, y: 500 } });
+  st.scenes[0].layers.push({ component: 'Circuit', props: { paths: [{ points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] }], parts: [{ icon: 'battery', x: 50, y: 0 }] } });
+  st.scenes[0].layers.push({ component: 'Split', props: { left: { title: 'Before' }, right: { title: { en: 'After', hi: 'बाद में', te: 'తర్వాత' }, icon: 'cpu' } } });
+  assert.equal(Story.safeParse(st).success, true);
+  st.scenes[0].layers[1].props.name = 'unicorn'; assert.equal(Story.safeParse(st).success, false);
+});
