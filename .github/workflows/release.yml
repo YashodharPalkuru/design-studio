@@ -55,10 +55,12 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             packages/react/package-lock.json
+            packages/react-native/package-lock.json
       - name: Install
         run: |
           npm ci
           npm ci --prefix packages/react
+          npm ci --prefix packages/react-native
       - name: Build tokens
         run: npm run build
       - name: Unit tests (release tooling, props reader)
@@ -66,11 +68,10 @@ jobs:
       - name: Validate changesets
         run: npm run release:version -- --dry
       - name: Pack and check
-        # PRs check the React package only. The React Native package fails the "no tests shipped"
-        # check until packages/react-native/package.json gets a "files" list.
+        # PRs check both packages; a manual run checks the one being released.
         env:
-          PKG: ${{ github.event_name == 'workflow_dispatch' && inputs.package || '@studio/monodot-react' }}
-        run: npm run release:check -- "$PKG"
+          PKG: ${{ github.event_name == 'workflow_dispatch' && inputs.package || '' }}
+        run: npm run release:check -- $PKG
       - name: Read result
         id: meta
         run: |
