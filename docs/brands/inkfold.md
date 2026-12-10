@@ -1,6 +1,6 @@
 # Inkfold (brand #2): multi-brand stress test
 
-Inkfold is a second brand built on the **unchanged** `@studio/monodot-react` components, re-skinned only through tokens. Its job is to show where the library resists a different personality. Library issues are listed, not fixed.
+Inkfold is a second brand built on the **unchanged** `@studio/monodot-react` components, re-skinned only through tokens. Its job is to show where the library resists a different personality. Library issues are listed, not fixed. Checked against Monodot 0.5.0 (main a147f8c), including the charts entry.
 
 Preview: `npm run build && npm run artifact`, then `node e2e/server.mjs` and open `http://localhost:4173/showcase/inkfold/compare.html` (`?theme=dark` for dark). Screenshots: `docs/brands/img/compare-light.png`, `compare-dark.png`.
 
@@ -59,20 +59,21 @@ Severity: **H** = wrong meaning or broken look, **M** = brand cannot express its
 
 | # | Sev | Where | What resisted | Effect in Inkfold | Proposed fix |
 |---|---|---|---|---|---|
-| 1 | H | `monodot.css` 36, 248, 364-365 | Error hint, error Alert and danger menu item use `accent-text` / `accent-soft` | Errors render **green** (see screenshots) | Add semantic `danger`, `danger-text`, `danger-soft`; Monodot aliases them to its red |
-| 2 | M | `monodot.css`, 14 rules | `text-transform: uppercase` + `font-mono` hardcoded on buttons, labels, tabs, table headers | Inkfold cannot have sentence-case labels or sans buttons | Tokens `type.label.text-transform`, `component.button.font-family` |
+| 1 | H | `monodot.css` 36, 250, 373-374 | Error hint, error Alert and danger menu item use `accent-text` / `accent-soft` | Errors render **green** (see screenshots) | Add semantic `danger`, `danger-text`, `danger-soft`; Monodot aliases them to its red |
+| 2 | M | `monodot.css`, 16 rules | `text-transform: uppercase` + `font-mono` hardcoded on buttons, labels, tabs, table headers | Inkfold cannot have sentence-case labels or sans buttons | Tokens `type.label.text-transform`, `component.button.font-family` |
 | 3 | M | `.md-tab::after` 143, `.md-nav-dot` 79, radio 118 | Selected tab and nav item = 4 px dot (Monodot motif) | Indicator is a tiny dot, not an underline or pill | `component.tabs.indicator-shape` (dot / underline) + width/height tokens |
 | 4 | M | `font.dot` name; `.md-card-value` 45, `.md-slider-val` 122, `.md-empty-glyph` 209 | Token named for dot-matrix; glyph and slider use weight `700` literal; card value `line-height: 1.08`, `letter-spacing: .02em` | Works, but semantics wrong and weights not brandable | Rename to `font.display` (keep `dot` alias); use `type.display-*` weight/spacing tokens |
-| 5 | M | `monodot.js` 14-24, `.md-icon` 5 | Lucide at 1.5 stroke and 24 px fixed in code | Cannot use a softer 2 px stroke or rounded icon set | `--icon-stroke`, `--icon-size` tokens; `Icon` reads stroke from CSS |
-| 6 | M | `monodot.js` 427-436 | Theme helper: key `monodot-theme`, fallback `dark` | A light-first brand flashes or starts dark with `useTheme` | `createTheme({ key, default })` or read default from tokens |
+| 5 | M | `monodot.js` 24-26, `.md-icon` 5 | Lucide at 1.5 stroke and 24 px fixed in code | Cannot use a softer 2 px stroke or rounded icon set | `--icon-stroke`, `--icon-size` tokens; `Icon` reads stroke from CSS |
+| 6 | L | `theme.js` 3, 8-17 | Storage key fixed to `monodot-theme`; default `dark` unless every call passes `fallback` (0.5.0 added the option) | Two brands on one origin share a preference; easy to forget `fallback: 'light'` | `createTheme({ key, fallback })` once, or default from `brand.config.json` |
 | 7 | M | `tokens/core/motion.json` | Motion is core-only; Inkfold overrides by path collision (Style Dictionary warnings are off) | Works by accident; a collision warning would flag it | Move `duration`/`ease` into brand tier, defaults in `_template` |
-| 8 | L | `.md-li` 52, `.md-live` 47, `.md-badge-dot` 172, `.md-pager-gap` 394 | px literals: list divider inset 56, live dot 8, badge dot 6, hit sizes | Insets don't follow Inkfold's larger padding | Component tokens or `calc()` from icon size + space |
-| 9 | L | `.md-btn-primary:hover` 18, `.md-toggle:active` 264 | `filter: brightness()` for hover/press | Fine on dark-green; weak on light accents | `accent-hover`, `accent-pressed` semantic tokens |
-| 10 | L | `.md-input:focus` 32, `.md-check:active` 266, `.md-drop` 410 | Focus/active border = `var(--ink)` directly | Ignores brand focus colour | `component.input.border-focus` |
+| 8 | L | `.md-li` 52, `.md-live` 47, `.md-badge-dot` 172, `.md-pager-gap` 403 | px literals: list divider inset 56, live dot 8, badge dot 6, hit sizes | Insets don't follow Inkfold's larger padding | Component tokens or `calc()` from icon size + space |
+| 9 | L | `.md-btn-primary:hover` 18, `.md-toggle:active` 266 | `filter: brightness()` for hover/press | Fine on dark-green; weak on light accents | `accent-hover`, `accent-pressed` semantic tokens |
+| 10 | L | `.md-input:focus` 32, `.md-check:active` 268, `.md-drop` 419 | Focus/active border = `var(--ink)` directly | Ignores brand focus colour | `component.input.border-focus` |
 | 11 | L | `build.mjs` css filter | Non-default mode drops only primitives named `neutral` and `red` | Inkfold's `moss`, `paper` primitives leak into `tokens.dark.css` | Filter on `attributes.tier` or source file, not names |
 | 12 | L | `brands/_template/component.json` | Template is behind Monodot (no `card.value-min-size`, `progress.*`, `spinner`, `skeleton`, `hit`) | `new-brand` output misses tokens the CSS uses; copied Monodot's file instead | Regenerate template from Monodot; CI test that template keys ⊇ CSS vars |
 | 13 | L | `build-artifact.mjs`, `build-docs.mjs`, `sync-native.mjs`, `check-native.mjs`, `packages/*` | Hardcoded `monodot` paths, `Monodot` namespace, `md-` prefix, package fonts | Native libs and docs site cannot be built per brand | Brand argument on each script; package ships tokens per brand (`/tokens/<brand>.css`) |
 | 14 | L | `packages/react` exports | Package ships only Monodot fonts and tokens | Inkfold fonts live in `brands/inkfold/fonts`, consumer wires them manually | Per-brand font CSS in `dist/<brand>/web/fonts/` |
+| 15 | L | `charts.d.ts`, `docs/charts.md` | Highlight documented as "the one red"; code uses `--chart-highlight`, so it renders moss correctly | Docs only | Say "accent highlight" |
 
 Re-skinned cleanly with tokens alone: colours, radii, shadows, type sizes and families, button/input/card/list/dialog radii, toggle/checkbox/slider/progress/tabs colours, chart palette, Figma export.
 
@@ -80,4 +81,5 @@ Re-skinned cleanly with tokens alone: colours, radii, shadows, type sizes and fa
 
 - Body 17/26 chosen for editorial reading; no clipping in the ~600 px preview panes. Not tested on phones.
 - Inkfold uses Monodot's component tier with 20 overrides (see `brands/inkfold/component.json`).
+- Inkfold adds `headline-l/m` in Fraunces (Monodot uses sans for headlines).
 - Chromium only. Dialog, Sheet, Toast, Tooltip, Menu not shown in the preview (portals/overlays).

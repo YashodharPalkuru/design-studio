@@ -16,6 +16,8 @@ Figma native import cannot create text styles. Create these by hand and bind eac
 | Style | Family | Weight | Size / line | Tracking | Compact size / line |
 |---|---|---|---|---|---|
 | display-xl | Fraunces | 600 (SemiBold) | 64px / 68px | -1.28px | 44px / 48px |
+| headline-l | Fraunces | 500 (Medium) | 56px / 60px | -1.12px | 36px / 40px |
+| headline-m | Fraunces | 500 (Medium) | 40px / 44px | -0.6px | 30px / 36px |
 | display-l | Fraunces | 600 (SemiBold) | 44px / 50px | -0.66px | 34px / 40px |
 | display-m | Fraunces | 600 (SemiBold) | 32px / 38px | -0.32px | — |
 | title | Fraunces | 500 (Medium) | 28px / 34px | -0.28px | 24px / 30px |

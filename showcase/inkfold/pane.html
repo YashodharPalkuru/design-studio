@@ -43,7 +43,9 @@
   var sw = function (names) { return h('div', { className: 'pv-sw' }, names.map(function (n) { return h('span', { key: n, title: n, style: { background: cssVar(n) } }); })); };
   function Gallery() {
     return h('div', { className: 'pv' },
+      h(M.SiteHeader, { brand: 'Ledger', links: [{ label: 'Work', href: '#', current: true }, { label: 'Notes', href: '#' }], actions: h(M.Button, { size: 'sm' }, 'Contact') }),
       sec('Type',
+        h(M.Text, { variant: 'headline-m' }, 'Books that balance themselves'),
         h(M.Text, { variant: 'display-l' }, '₹4.2 L'),
         h(M.Text, { variant: 'title' }, 'Quarterly review'),
         h(M.Text, { variant: 'body' }, 'Spending is 12% under plan. Three invoices are waiting for approval.'),
@@ -95,6 +97,13 @@
         h(M.Breadcrumb, { items: [{ label: 'Home', href: '#' }, { label: 'Invoices', href: '#' }, { label: 'INV-204' }] }),
         h(M.Pagination, { pageCount: 8, defaultPage: 3 }),
         h(M.NavBar, { label: 'Main', defaultValue: 'home', items: [{ id: 'home', icon: 'house', label: 'Home' }, { id: 'search', icon: 'search', label: 'Search' }, { id: 'me', icon: 'user', label: 'Me', badge: '2' }] })),
+      sec('Timeline',
+        h(M.Timeline, { items: [{ title: 'Invoice sent', meta: '8 Dec' }, { title: 'Payment received', meta: '10 Dec', current: true }] })),
+      sec('Charts (charts entry)',
+        h(M.BarChart, { title: 'Revenue by quarter', data: [{ q: 'Q1', v: 12 }, { q: 'Q2', v: 15 }, { q: 'Q3', v: 11 }, { q: 'Q4', v: 18 }], x: 'q', series: [{ key: 'v', label: 'Revenue (₹ Cr)' }], highlight: 'Q4', height: 200 }),
+        h(M.LineChart, { title: 'Orders by city', data: [{ m: 'Jul', a: 30, b: 22, c: 15, d: 9 }, { m: 'Aug', a: 34, b: 25, c: 18, d: 12 }, { m: 'Sep', a: 31, b: 29, c: 21, d: 14 }, { m: 'Oct', a: 38, b: 27, c: 25, d: 19 }], x: 'm',
+          series: [{ key: 'a', label: 'Hyderabad' }, { key: 'b', label: 'Pune' }, { key: 'c', label: 'Chennai' }, { key: 'd', label: 'Kochi' }], height: 200 }),
+        h(M.DonutChart, { title: 'Spend mix', data: [{ label: 'Rent', value: 40 }, { label: 'Payroll', value: 35 }, { label: 'Tools', value: 15 }, { label: 'Travel', value: 10 }], highlight: 'Payroll', size: 160 })),
       sec('Empty state',
         h(M.EmptyState, { glyph: '0', title: 'No invoices yet', body: 'Create one to get started.', action: h(M.Button, { size: 'sm' }, 'New invoice') })),
       sec('Chart colours: mono + highlight, categorical, sequential, diverging',

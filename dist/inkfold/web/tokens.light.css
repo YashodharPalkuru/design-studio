@@ -112,6 +112,20 @@
   --type-display-xl-letter-spacing: -1.28px;
   --type-display-xl-font-size-compact: 44px; /** Use below 600px / on phones. */
   --type-display-xl-line-height-compact: 48px;
+  --type-headline-l-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-l-font-size: 56px;
+  --type-headline-l-line-height: 60px;
+  --type-headline-l-font-weight: 500;
+  --type-headline-l-letter-spacing: -1.12px;
+  --type-headline-l-font-size-compact: 36px; /** Use below 600px / on phones. */
+  --type-headline-l-line-height-compact: 40px;
+  --type-headline-m-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
+  --type-headline-m-font-size: 40px;
+  --type-headline-m-line-height: 44px;
+  --type-headline-m-font-weight: 500;
+  --type-headline-m-letter-spacing: -0.6px;
+  --type-headline-m-font-size-compact: 30px; /** Use below 600px / on phones. */
+  --type-headline-m-line-height-compact: 36px;
   --type-display-l-font-family: Fraunces, 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Telugu', Georgia, serif;
   --type-display-l-font-size: 44px;
   --type-display-l-line-height: 50px;

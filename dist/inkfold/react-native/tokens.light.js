@@ -131,6 +131,24 @@ export const tokens = {
       "font-size-compact": 44,
       "line-height-compact": 48
     },
+    "headline-l": {
+      "font-family": "Fraunces",
+      "font-size": 56,
+      "line-height": 60,
+      "font-weight": 500,
+      "letter-spacing": -1.12,
+      "font-size-compact": 36,
+      "line-height-compact": 40
+    },
+    "headline-m": {
+      "font-family": "Fraunces",
+      "font-size": 40,
+      "line-height": 44,
+      "font-weight": 500,
+      "letter-spacing": -0.6,
+      "font-size-compact": 30,
+      "line-height-compact": 36
+    },
     "display-l": {
       "font-family": "Fraunces",
       "font-size": 44,

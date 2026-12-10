@@ -133,6 +133,34 @@ export const TypeDisplayXlFontWeight = 600;
 export const TypeDisplayXlLetterSpacing = "-1.28px";
 export const TypeDisplayXlFontSizeCompact = "44px"; // Use below 600px / on phones.
 export const TypeDisplayXlLineHeightCompact = "48px";
+export const TypeHeadlineLFontFamily = [
+  "Fraunces",
+  "Noto Serif",
+  "Noto Serif Devanagari",
+  "Noto Serif Telugu",
+  "Georgia",
+  "serif",
+];
+export const TypeHeadlineLFontSize = "56px";
+export const TypeHeadlineLLineHeight = "60px";
+export const TypeHeadlineLFontWeight = 500;
+export const TypeHeadlineLLetterSpacing = "-1.12px";
+export const TypeHeadlineLFontSizeCompact = "36px"; // Use below 600px / on phones.
+export const TypeHeadlineLLineHeightCompact = "40px";
+export const TypeHeadlineMFontFamily = [
+  "Fraunces",
+  "Noto Serif",
+  "Noto Serif Devanagari",
+  "Noto Serif Telugu",
+  "Georgia",
+  "serif",
+];
+export const TypeHeadlineMFontSize = "40px";
+export const TypeHeadlineMLineHeight = "44px";
+export const TypeHeadlineMFontWeight = 500;
+export const TypeHeadlineMLetterSpacing = "-0.6px";
+export const TypeHeadlineMFontSizeCompact = "30px"; // Use below 600px / on phones.
+export const TypeHeadlineMLineHeightCompact = "36px";
 export const TypeDisplayLFontFamily = [
   "Fraunces",
   "Noto Serif",
