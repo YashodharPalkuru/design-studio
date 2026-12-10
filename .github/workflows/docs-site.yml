@@ -1,0 +1,52 @@
+name: Docs site
+
+# Builds the static docs site and keeps it as a downloadable artifact (docs-site.zip in the run).
+# Deploys nowhere. To host it, see docs/hosting.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'packages/react/src/**'
+      - 'showcase/**'
+      - 'brands/**'
+      - 'tools/docs-site/**'
+      - 'scripts/build-docs.mjs'
+      - 'scripts/lib/dts-props.mjs'
+      - 'tools/figma/build-library.mjs'
+      - 'CHANGELOG.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/react/package-lock.json
+            tools/figma/package-lock.json
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix packages/react
+      - name: Figma library checklist is current
+        run: npm run figma:library -- --check
+      - name: Build
+        run: |
+          npm run build
+          npm run artifact
+          npm run docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: docs-site/
+          retention-days: 30

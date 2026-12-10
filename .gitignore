@@ -4,3 +4,4 @@ test-results/
 playwright-report/
 docs-site/
 sites/*/dist/
+.release/

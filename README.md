@@ -46,7 +46,11 @@ Rules:
 | `npm run check` | Contrast gate: 15 text/control pairs × every mode. Run in CI. |
 | `npm run sync:native` | Copy generated tokens into the RN, Flutter, SwiftUI, Compose packages. |
 | `npm run check:native` | Static check: every token the native libraries use exists; brackets balance. Not a compiler. |
-| `npm run docs` | Build the static docs site into `docs-site/`. |
+| `npm run docs` | Build the docs site into `docs-site/`: search, live playground per component, tokens browser, guides. Static, host anywhere: `docs/hosting.md`. |
+| `npm run changeset -- react minor "Added: …"` | Record a change for the next release. Rules: `docs/releasing.md`. |
+| `npm run release:version` | Apply changesets: bump versions, write CHANGELOG. |
+| `npm run release:check` | Release dry run: pack, check and smoke-test the tarballs in `.release/`. Publishes nothing. |
+| `npm run figma:library` | Regenerate the Figma library checklist `docs/figma/library-components.md` from the React types. |
 | `npm run artifact` | Rebuild the showcase page bundle from `packages/react`. |
 | `cd packages/react && npm test` | Render + a11y smoke test of all components. |
 | `npm test` | Everything CI runs: build, contrast, unit, bundle, browser tests. |
@@ -89,9 +93,12 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 
 ## Not built yet
 - A compiled, device-tested pass of the Flutter, SwiftUI and Compose libraries. See `docs/native-libraries.md`.
-- Real Figma library (token export exists; never imported into Figma).
+- Real Figma library. Build spec and checklist exist (`docs/figma/library.md`); never built in Figma.
+- Published packages. Release workflow exists (`.github/workflows/release.yml`, manual publish to GitHub Packages); nothing published yet.
 
 ## CI
+`.github/workflows/release.yml`: release dry run on PRs that touch packages; publish only by hand (`docs/releasing.md`). `.github/workflows/docs-site.yml`: builds the docs site on main, kept as a downloadable artifact.
+
 `.github/workflows/ci.yml` runs on every push to main and every PR: build, contrast gate, unit tests, generated files in sync, Playwright (interaction + axe + visual). Failure uploads the Playwright report. Visual baselines are rendered on the CI runner (ubuntu-24.04, Chromium from Playwright 1.63), so visual tests run in CI only. After an intended visual change: Actions → CI → Run workflow → tick **update_snapshots**; it commits new baselines. Review the PNG diff in that commit.
 
 ## Fonts

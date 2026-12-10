@@ -14,7 +14,11 @@
     "figma": "node tools/figma/build-figma.mjs",
     "figma:check": "node tools/figma/validate.mjs",
     "sync:native": "node scripts/sync-native.mjs",
-    "check:native": "node scripts/check-native.mjs"
+    "check:native": "node scripts/check-native.mjs",
+    "changeset": "node tools/release/changeset.mjs",
+    "release:version": "node tools/release/version.mjs",
+    "release:check": "node tools/release/pack.mjs",
+    "figma:library": "node tools/figma/build-library.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
