@@ -34,12 +34,14 @@ jobs:
             package-lock.json
             packages/react/package-lock.json
             tools/figma/package-lock.json
+            sites/portfolio/package-lock.json
       - name: Install
         run: |
           npm ci
           npm ci --prefix packages/react
           npm ci --prefix tools/figma
           npm install --prefix packages/react-native --no-audit --no-fund
+          npm ci --prefix sites/portfolio
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
@@ -57,6 +59,10 @@ jobs:
         run: npm --prefix packages/react test
       - name: Unit tests (React Native, stubbed)
         run: npm --prefix packages/react-native test
+      - name: Portfolio site (build + privacy smoke test)
+        run: |
+          npm --prefix sites/portfolio run build
+          npm --prefix sites/portfolio test
       - name: Build icons and page bundle
         run: |
           npm run icons

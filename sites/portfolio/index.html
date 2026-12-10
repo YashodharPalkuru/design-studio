@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yashodhar Palkuru · Lead Software Engineer</title>
+    <meta name="claude:search" content="A one-page personal portfolio for a lead software engineer: hero, about, selected work, experience timeline, skills, writing topics and contact links. Minimal black-and-white dot-matrix style with one red accent, dark and light themes. Also called a personal branding site or resume website." />
+    <meta name="description" content="Lead Software Engineer in Hyderabad. Enterprise workforce platforms, integrations and AI on AWS. Java, Spring Boot, MCP." />
+    <meta property="og:title" content="Yashodhar Palkuru · Lead Software Engineer" />
+    <meta property="og:description" content="Enterprise workforce platforms, integrations and AI on AWS." />
+    <meta property="og:type" content="profile" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Pre-paint theme: Monodot defaults to dark and ships no theme helper. -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          var t = s || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
