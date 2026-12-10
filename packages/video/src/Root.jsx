@@ -4,6 +4,8 @@ import { videoTokens } from './generated/video-tokens.js';
 import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
 import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
 import demo from './bit/stories/demo.json';
+import { MotionReel, REEL_FRAMES } from './bit/motion/Reel.tsx';
+import { CaptionPreview, calculateCaptionPreview } from './bit/captions/Preview.tsx';
 import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
 import { Banner, EndScreen, PlaylistCover, Profile, ShortsCover } from './bit/branding/Branding.tsx';
@@ -46,6 +48,10 @@ export function Root() {
       <Composition id="BitEndScreen" component={EndScreen} width={END_SCREEN.width} height={END_SCREEN.height} fps={30} durationInFrames={END_SCREEN.seconds * 30} defaultProps={{ mode: 'light', guides: false }} />
       <Still id="BitPlaylistCover" component={PlaylistCover} width={PLAYLIST.width} height={PLAYLIST.height} defaultProps={{ mode: 'light' }} />
       <Still id="BitShortsCover" component={ShortsCover} width={SHORTS.width} height={SHORTS.height} defaultProps={{ mode: 'light', guides: false }} />
+      {/* Bit Explorer motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
+      <Composition id="BitMotionReel" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
+      <Composition id="BitCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
+      <Composition id="BitCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />
     </>
   );
 }

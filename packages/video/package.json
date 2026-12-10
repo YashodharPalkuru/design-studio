@@ -18,6 +18,7 @@
     "bit:audio": "node scripts/bit-audio.mjs",
     "bit:loudnorm": "node scripts/bit-loudnorm.mjs",
     "bit:branding": "node scripts/bit-branding.mjs",
+    "bit:motion": "node scripts/bit-motion-render.mjs",
     "bit:thumbs": "node scripts/bit-thumbs.mjs"
   },
   "dependencies": {

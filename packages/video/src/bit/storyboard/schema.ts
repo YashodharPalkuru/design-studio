@@ -2,6 +2,8 @@
 // Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
 import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
+import { TRANSITIONS } from '../motion/transitions.ts';
+import { CAPTION_STYLES } from '../captions/style.ts';
 import { ICON_NAMES } from '../icons/library.ts';
 import { WAVES } from '../diagrams/math.ts';
 import { numberMapProps } from '../data-viz/schema.ts';
@@ -90,6 +92,7 @@ export const Motion = z.object({
   enter: z.enum(['fade', 'rise', 'cut']).default('fade'),
   exit: z.enum(['fade', 'cut']).default('fade'),
   camera: z.enum(['push', 'static']).default('push').describe('slow push-in over the scene'),
+  transition: z.enum(TRANSITIONS).optional().describe('Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion'),
 }).default({ enter: 'fade', exit: 'fade', camera: 'push' });
 
 // Sound (optional; old storyboards stay valid). Built-in ids come from src/bit/audio (npm run bit:audio); other values are files in public/.
@@ -110,7 +113,7 @@ const SceneBase = z.object({
   layers: z.array(Layer).default([]).describe('Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)'),
   motion: Motion,
   duration: z.number().positive().optional().describe('Seconds. Minimum length; with voice the scene is at least as long as its narration'),
-  captions: z.boolean().default(false).describe('Burn narration in as a caption (Shorts). Long videos upload .srt instead'),
+  captions: z.union([z.boolean(), z.enum(CAPTION_STYLES)]).default(false).describe('Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead'),
   sfx: z.array(Sfx).optional().describe('Sound effects; at = voice cue id or ms from scene start'),
   music: z.enum(['on', 'open', 'off']).optional().describe("Music bed in this scene: on (ducks under voice, default), open (no duck), off"),
 });

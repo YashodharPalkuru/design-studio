@@ -14,6 +14,8 @@ import { Story, localize, type ComponentName, type LangT, type SceneT, type Stor
 import { estimate, type VoiceTiming } from './storyboard/voice.ts';
 import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
 import { Soundtrack } from './audio/Soundtrack.tsx';
+import { SceneTransition, type TransitionName } from './motion/index.ts';
+import { Captions, defaultStyle } from './captions/index.ts';
 
 export type StoryProps = { story: unknown; lang: LangT; mode?: 'light' | 'dark'; voice?: 'auto' | 'estimate'; plan?: Plan };
 
@@ -58,7 +60,7 @@ export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) 
         return (
           <Sequence key={sc.id} from={p.from} durationInFrames={p.duration} name={`${i + 1}. ${sc.id} (${sc.component})`}>
             <BitProvider mode={m} lang={lang} cues={p.cues} words={p.words}>
-              <SceneView scene={sc} plan={p} lang={lang} />
+              <SceneView scene={sc} plan={p} lang={lang} prev={story.scenes[i - 1]?.motion.transition} format={story.format} />
             </BitProvider>
           </Sequence>
         );
@@ -68,23 +70,27 @@ export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) 
   );
 }
 
-function SceneView({ scene, plan, lang }: { scene: SceneT; plan: ScenePlan; lang: LangT }) {
+function SceneView({ scene, plan, lang, prev, format }: { scene: SceneT; plan: ScenePlan; lang: LangT; prev?: TransitionName; format: StoryT['format'] }) {
   const t = useBit(); const frame = useCurrentFrame();
   const Comp = REGISTRY[scene.component];
   const tp = TEXT_PROP[scene.component];
   const props = localize({ ...(scene.props as object), ...(scene.text && tp ? { [tp]: scene.text } : {}) }, lang);
-  const fadeF = t.ms(tokens.motion.duration.base);
-  const inO = scene.motion.enter === 'cut' ? 1 : interpolate(frame, [0, fadeF], [0, 1], { extrapolateRight: 'clamp' });
-  const outO = scene.motion.exit === 'cut' ? 1 : interpolate(frame, [plan.duration - fadeF, plan.duration], [1, 0], { extrapolateLeft: 'clamp' });
-  const rise = scene.motion.enter === 'rise' ? (1 - inO) * t.px(tokens.motion.rise) : 0;
+  // Transitions (motion/transitions.ts): the previous scene's `transition` sets this scene's entry; ours sets the exit.
+  const enter: TransitionName = prev ?? (scene.motion.enter === 'cut' ? 'cut' : 'fade');
+  const exit: TransitionName = scene.motion.transition ?? (scene.motion.exit === 'cut' ? 'cut' : 'fade');
+  const riseP = scene.motion.enter === 'rise' && !prev ? interpolate(frame, [0, t.ms(tokens.motion.duration.base)], [0, 1], { extrapolateRight: 'clamp' }) : 1;
+  const rise = (1 - t.ease.enter(riseP)) * t.px(tokens.motion.rise);
   const push = scene.motion.camera === 'push' ? 1 + tokens.motion.push * t.ease.standard(frame / plan.duration) : 1;
+  const capStyle = scene.captions === true ? defaultStyle(format) : scene.captions || null;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ opacity: inO * outO, transform: `translateY(${rise}px) scale(${push})`, transformOrigin: '50% 50%' }}>
-        <Comp {...props} />
-        {scene.layers.map((l, i) => { const L = REGISTRY[l.component]; return <L key={i} {...localize(l.props as object, lang)} />; })}
-      </AbsoluteFill>
-      {scene.captions && <K.Caption text="" words={plan.words.map((w) => ({ ...w }))} />}
+      <SceneTransition enter={enter} exit={exit} duration={plan.duration}>
+        <AbsoluteFill style={{ transform: `translateY(${rise}px) scale(${push})`, transformOrigin: '50% 50%' }}>
+          <Comp {...props} />
+          {scene.layers.map((l, i) => { const L = REGISTRY[l.component]; return <L key={i} {...localize(l.props as object, lang)} />; })}
+        </AbsoluteFill>
+      </SceneTransition>
+      {capStyle && <Captions words={plan.words} style={capStyle} />}
       {plan.audio && (
         <Sequence from={plan.lead} layout="none">
           <Audio src={staticFile(plan.audio.src)} trimBefore={plan.audio.startFrom} durationInFrames={Math.max(1, plan.audio.endAt - plan.audio.startFrom)} />
