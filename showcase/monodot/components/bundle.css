@@ -308,9 +308,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .md-toggle:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 
 /* Nav */
+/* NavBar items are 56px and shrink with the bar (44px at 5 items on a 320px screen; never past their 24px icon). */
 .md-nav { display: inline-flex; box-sizing: border-box; max-width: 100%; gap: var(--space-1); padding: var(--space-1); background: var(--surface); border-radius: var(--radius-pill); box-shadow: var(--shadow-1); }
 .md-nav-item { all: unset; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  flex: 0 1 var(--component-nav-item-size); min-width: var(--component-hit-min); height: var(--component-nav-item-size); padding: 0 var(--space-2); border-radius: var(--radius-pill); color: var(--ink-2); cursor: pointer;
+  flex: 0 1 auto; width: var(--component-nav-item-size); min-width: var(--size-icon); height: var(--component-nav-item-size); padding: 0; border-radius: var(--radius-pill); color: var(--ink-2); cursor: pointer;
   transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
 @media (hover: hover) { .md-nav-item:hover { color: var(--ink); } }
 .md-nav-item[aria-current="page"] { color: var(--ink); background: var(--surface-2); }

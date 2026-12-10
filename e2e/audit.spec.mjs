@@ -20,3 +20,12 @@ test('Display face: ₹ does not touch the next digit at display sizes', async (
   }));
   for (const g of gaps) expect(g.gap, `gap at ${g.size}px, in em`).toBeGreaterThanOrEqual(0.03);
 });
+
+// NavBar with 5 items on a 320px phone: fits the screen and keeps 44px targets (items shrink from 56px).
+test('NavBar: 5 items fit a 320px screen with 44px targets', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await mount(page, `return h('div', { style: { padding: 16 } }, h(M.NavBar, { items: ['home', 'search', 'bell', 'sliders', 'user'].map((i) => ({ id: i, icon: i, label: i })) }))`);
+  const widths = await page.locator('.md-nav-item').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+  for (const w of widths) expect(w).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
