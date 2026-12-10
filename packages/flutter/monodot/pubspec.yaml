@@ -1,0 +1,19 @@
+name: monodot
+description: Monodot design system components for Flutter. Not yet compiled or run.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  fonts:
+    # Add the font files to this package (static instances) under these families.
+    - family: Doto
+      fonts: [{ asset: fonts/Doto-Bold.ttf, weight: 700 }]
+    - family: Inter
+      fonts: [{ asset: fonts/Inter-Regular.ttf, weight: 400 }, { asset: fonts/Inter-Medium.ttf, weight: 500 }]
+    - family: Space Mono
+      fonts: [{ asset: fonts/SpaceMono-Regular.ttf, weight: 400 }]

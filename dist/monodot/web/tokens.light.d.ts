@@ -99,6 +99,10 @@ export const ColorChartDivNeg2: string;
 export const ColorChartDivNeg1: string;
 /** Diverging midpoint: zero / on target. */
 export const ColorChartDivMid: string;
+/** Alias: strongest negative (diverging(v) helper). */
+export const ColorChartDivNeg: string;
+/** Alias: strongest positive. */
+export const ColorChartDivPos: string;
 export const ColorChartDivPos1: string;
 export const ColorChartDivPos2: string;
 /** Diverging: most positive / above target (blue arm). */

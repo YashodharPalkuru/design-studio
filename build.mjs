@@ -57,6 +57,13 @@ StyleDictionary.registerFormat({
     return `// Generated. Do not edit. ${options.brand} / ${options.mode}\nexport const tokens = ${JSON.stringify(out, null, 2)} as const;\nexport default tokens;\n`;
   },
 });
+StyleDictionary.registerFormat({
+  name: 'studio/react-native-js', format: ({ dictionary, options }) => {
+    const out = {};
+    for (const t of dictionary.allTokens) { let o = out; const p = t.path; p.slice(0, -1).forEach((k) => (o = o[k] ??= {})); o[p[p.length - 1]] = t.$value ?? t.value; }
+    return `// Generated. Do not edit. ${options.brand} / ${options.mode}\nexport const tokens = ${JSON.stringify(out, null, 2)};\nexport default tokens;\n`;
+  },
+});
 // Tailwind preset: points at CSS variables so light/dark switch with data-theme
 StyleDictionary.registerFormat({
   name: 'studio/tailwind', format: ({ dictionary }) => {
@@ -87,7 +94,7 @@ for (const brand of brands) {
         css: { transformGroup: 'studio/css', buildPath: out + 'web/', files: [{ destination: `tokens.${mode}.css`, format: 'css/variables', filter: isDefault ? undefined : (t) => ['color', 'shadow'].includes(t.$type ?? t.type) && !['neutral','red'].includes(t.path[1]),
           options: { selector: isDefault ? `:root, [data-theme="${mode}"]` : `[data-theme="${mode}"]`, outputReferences: false } }] },
         js: { transformGroup: 'js', buildPath: out + 'web/', files: [{ destination: `tokens.${mode}.js`, format: 'javascript/es6' }, { destination: `tokens.${mode}.d.ts`, format: 'typescript/es6-declarations' }] },
-        rn: { transformGroup: 'studio/rn', buildPath: out + 'react-native/', files: [{ destination: `tokens.${mode}.ts`, format: 'studio/react-native', filter: native, options: { brand, mode } }] },
+        rn: { transformGroup: 'studio/rn', buildPath: out + 'react-native/', files: [{ destination: `tokens.${mode}.ts`, format: 'studio/react-native', filter: native, options: { brand, mode } }, { destination: `tokens.${mode}.js`, format: 'studio/react-native-js', filter: native, options: { brand, mode } }] },
         ios: { transformGroup: 'studio/ios', buildPath: out + 'ios/', files: [{ destination: `${cls}.swift`, format: 'ios-swift/class.swift', filter: native, options: { className: cls, import: ['UIKit'] } }] },
         android: { transformGroup: 'studio/android', buildPath: out + 'android/', files: [{ destination: `${cls}.kt`, format: 'compose/object', filter: native, options: { className: cls, packageName: `studio.tokens.${brand}`, import: ['androidx.compose.ui.graphics.Color', 'androidx.compose.ui.unit.*', 'androidx.compose.ui.text.font.FontWeight'] } }] },
         flutter: { transformGroup: 'studio/flutter', buildPath: out + 'flutter/', files: [{ destination: `${brand}_${mode}.dart`, format: 'flutter/class.dart', filter: native, options: { className: cls } }] },

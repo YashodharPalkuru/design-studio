@@ -88,6 +88,14 @@
           "$value": "#E8E8E8",
           "$description": "Diverging midpoint: zero / on target."
         },
+        "neg": {
+          "$value": "{color.chart.div.neg-3}",
+          "$description": "Alias: strongest negative (diverging(v) helper)."
+        },
+        "pos": {
+          "$value": "{color.chart.div.pos-3}",
+          "$description": "Alias: strongest positive."
+        },
         "pos-1": {
           "$value": "#AAC7EB"
         },

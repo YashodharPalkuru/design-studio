@@ -21,9 +21,11 @@ public class MonodotDark {
     public static let colorChartCat5 = UIColor(red: 0.510, green: 0.392, blue: 0.784, alpha: 1) /** Categorical slot 5 (violet). Assign in order, never cycle. */
     public static let colorChartCat6 = UIColor(red: 0.004, green: 0.553, blue: 0.529, alpha: 1) /** Categorical slot 6 (teal). Assign in order, never cycle. */
     public static let colorChartDivMid = UIColor(red: 0.208, green: 0.208, blue: 0.208, alpha: 1) /** Diverging midpoint: zero / on target. */
+    public static let colorChartDivNeg = UIColor(red: 0.969, green: 0.365, blue: 0.349, alpha: 1) /** Alias: strongest negative (diverging(v) helper). */
     public static let colorChartDivNeg1 = UIColor(red: 0.478, green: 0.227, blue: 0.212, alpha: 1)
     public static let colorChartDivNeg2 = UIColor(red: 0.710, green: 0.290, blue: 0.275, alpha: 1)
     public static let colorChartDivNeg3 = UIColor(red: 0.969, green: 0.365, blue: 0.349, alpha: 1) /** Diverging: most negative / below target (red arm). */
+    public static let colorChartDivPos = UIColor(red: 0.298, green: 0.600, blue: 0.973, alpha: 1) /** Alias: strongest positive. */
     public static let colorChartDivPos1 = UIColor(red: 0.169, green: 0.318, blue: 0.502, alpha: 1)
     public static let colorChartDivPos2 = UIColor(red: 0.216, green: 0.447, blue: 0.733, alpha: 1)
     public static let colorChartDivPos3 = UIColor(red: 0.298, green: 0.600, blue: 0.973, alpha: 1) /** Diverging: most positive / above target (blue arm). */

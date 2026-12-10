@@ -27,7 +27,7 @@ export declare function List(p: { label?: string; className?: string; children?:
 export declare function ListItem(p: { icon?: IconSource; title: React.ReactNode; subtitle?: React.ReactNode; meta?: React.ReactNode; trailing?: React.ReactNode; onClick?: () => void }): React.ReactElement;
 export declare function Badge(p: { variant?: 'neutral' | 'outline' | 'accent' | 'inverse'; dot?: boolean; className?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function Avatar(p: { name?: string; src?: string; size?: 'sm' | 'md' | 'lg'; className?: string }): React.ReactElement;
-export declare function Table<R extends Record<string, any>>(p: { caption: string; columns: { key: string; label: string; numeric?: boolean; render?: (r: R) => React.ReactNode }[]; rows: R[]; rowKey?: string; className?: string }): React.ReactElement;
+export declare function Table<R extends Record<string, any>>(p: { caption: string; columns: { key: string; label: string; numeric?: boolean; render?: (r: R) => React.ReactNode }[]; rows: R[]; rowKey?: string; loading?: boolean; loadingRows?: number; empty?: React.ReactNode; className?: string }): React.ReactElement;
 export declare function Progress(p: { value?: number; max?: number; label: string; variant?: 'bar' | 'dots'; segments?: number; className?: string }): React.ReactElement;
 export declare function Skeleton(p: { width?: number | string; height?: number | string; radius?: string; className?: string }): React.ReactElement;
 export declare function EmptyState(p: { glyph?: string; title: React.ReactNode; body?: React.ReactNode; action?: React.ReactNode; className?: string }): React.ReactElement;

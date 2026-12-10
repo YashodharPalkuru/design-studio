@@ -11,7 +11,15 @@
       "default": "./src/monodot.js"
     },
     "./monodot.css": "./src/monodot.css",
-    "./fonts/*": "./fonts/*"
+    "./fonts/*": "./fonts/*",
+    "./india": {
+      "types": "./src/india.d.ts",
+      "default": "./src/india.js"
+    },
+    "./chart": {
+      "types": "./src/chart.d.ts",
+      "default": "./src/chart.js"
+    }
   },
   "peerDependencies": {
     "react": "^18.2.0",
@@ -22,6 +30,6 @@
     "react-dom": "18.3.1"
   },
   "scripts": {
-    "test": "node test/render.test.mjs && node test/icon.test.mjs"
+    "test": "node test/render.test.mjs && node test/icon.test.mjs && node test/india.test.mjs && node --test test/india-extra.test.mjs && TZ=America/New_York node --test test/india-extra.test.mjs"
   }
 }

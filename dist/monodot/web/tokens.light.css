@@ -41,6 +41,8 @@
   --chart-div-neg-2: #d67069;
   --chart-div-neg-1: #eeb3ad;
   --chart-div-mid: #e8e8e8; /** Diverging midpoint: zero / on target. */
+  --chart-div-neg: #be222a; /** Alias: strongest negative (diverging(v) helper). */
+  --chart-div-pos: #0961bb; /** Alias: strongest positive. */
   --chart-div-pos-1: #aac7eb;
   --chart-div-pos-2: #5d94da;
   --chart-div-pos-3: #0961bb; /** Diverging: most positive / above target (blue arm). */

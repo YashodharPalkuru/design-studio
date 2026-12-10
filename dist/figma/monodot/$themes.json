@@ -1,0 +1,20 @@
+[
+  {
+    "id": "monodot-dark",
+    "name": "Dark",
+    "selectedTokenSets": {
+      "core": "source",
+      "semantic-dark": "enabled",
+      "component": "enabled"
+    }
+  },
+  {
+    "id": "monodot-light",
+    "name": "Light",
+    "selectedTokenSets": {
+      "core": "source",
+      "semantic-light": "enabled",
+      "component": "enabled"
+    }
+  }
+]

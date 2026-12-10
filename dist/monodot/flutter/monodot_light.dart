@@ -24,9 +24,11 @@ class MonodotLight {
     static const colorChartCat5 = Color(0xFF6040A1); /** Categorical slot 5 (violet). Assign in order, never cycle. */
     static const colorChartCat6 = Color(0xFF018D87); /** Categorical slot 6 (teal). Assign in order, never cycle. */
     static const colorChartDivMid = Color(0xFFE8E8E8); /** Diverging midpoint: zero / on target. */
+    static const colorChartDivNeg = Color(0xFFBE222A); /** Alias: strongest negative (diverging(v) helper). */
     static const colorChartDivNeg1 = Color(0xFFEEB3AD);
     static const colorChartDivNeg2 = Color(0xFFD67069);
     static const colorChartDivNeg3 = Color(0xFFBE222A); /** Diverging: most negative / below target (red arm). */
+    static const colorChartDivPos = Color(0xFF0961BB); /** Alias: strongest positive. */
     static const colorChartDivPos1 = Color(0xFFAAC7EB);
     static const colorChartDivPos2 = Color(0xFF5D94DA);
     static const colorChartDivPos3 = Color(0xFF0961BB); /** Diverging: most positive / above target (blue arm). */

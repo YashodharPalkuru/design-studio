@@ -96,6 +96,8 @@ export const tokens = {
         "neg-2": "#d67069",
         "neg-1": "#eeb3ad",
         "mid": "#e8e8e8",
+        "neg": "#be222a",
+        "pos": "#0961bb",
         "pos-1": "#aac7eb",
         "pos-2": "#5d94da",
         "pos-3": "#0961bb"

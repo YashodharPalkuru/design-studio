@@ -1,54 +1,25 @@
-# Charts (Monodot)
+# Chart colours
 
-Tokens: `brands/monodot/chart.{dark,light}.json` → `--chart-*` (CSS), `chart.*` (JS/RN), `colorChart*` (Swift/Kotlin/Dart).
-Gate: `npm run check` runs `scripts/check-chart.mjs` (fails CI on any rule below).
-Preview: `showcase/monodot/charts/preview.html` (open after `npm run build`).
+Tokens: `--chart-cat-1…6`, `--chart-seq-1…5`, `--chart-div-neg/pos/mid` (dark and light). Helpers: `@studio/monodot-react/chart` (`seriesStyle(i)`, `sequential(k)`, `diverging(v)`).
 
-## Pick a palette
-
-| Data job | Palette | Tokens | Max |
-|---|---|---|---|
-| 1–3 series, one matters most | **Mono + highlight** (default) | `mono-1..3`, `highlight` | 3 grey + 1 red |
-| 1–3 series, equal weight | Mono | `mono-1..3` | 3 |
-| 4–6 series, identity matters | Categorical | `cat-1..6`, then `other` | 6 (+ Other) |
-| Scatter, map, small multiples | Categorical | `cat-1..3` only | 3 |
-| Magnitude (heatmap, choropleth) | Sequential, neutral | `seq-1..7` | 7 steps |
-| Above / below a baseline or target | Diverging | `div-neg-3..mid..div-pos-3` | 7 steps |
-| Ordered stages (funnel, tiers) | Sequential, skip `seq-1` | `seq-2..7` | 6 |
-| Gridlines / axis / text | Chrome | `grid`, `axis`, `label` | — |
-
-## Rules
-
-| # | Rule | Why |
+| Job | Tokens | Rule |
 |---|---|---|
-| 1 | Red is one signal. `highlight` marks one series or one point. Never with `cat-*`. | Brand: one red. |
-| 2 | Assign `cat-1, cat-2…` in order. Never cycle. 7+ series → fold into `other`, or facet. | Order is what makes it CVD-safe. |
-| 3 | Colour follows the entity, not its rank. A filter must not repaint survivors. | Stable meaning. |
-| 4 | ≥ 2 series → legend. ≤ 4 series → also direct labels. Never colour alone. | CVD, print. |
-| 5 | Text uses `label` / ink tokens, never a series colour. | Contrast. |
-| 6 | Light mode `cat-2` (amber) is 3.2:1 on `surface`, 2.8:1 on `bg`: chart on `surface`, and label amber marks or offer a table. | Relief rule. |
-| 7 | Diverging: red arm = below target / loss, blue arm = above / gain. Midpoint grey = zero. Do not use `highlight` in a diverging chart. | Red already means "attention". |
-| 8 | No green/yellow "good/warning" status colours. Status = `highlight` + icon + label for bad; nothing for normal. | Brand decision. |
-| 9 | One y-axis. Two measures → two charts. | Dual axes mislead. |
-| 10 | Marks: 2px lines, ≥ 8px points, 2px `surface` gap between adjacent fills. | Separation without borders. |
+| Categorical (which series) | `chart-cat-1…6` | Fixed order, never cycled. A 7th series is not a new colour: fold into "Other" or use small multiples. `seriesStyle(i)` also returns a dash pattern and marker shape, so colour is never the only channel. |
+| Sequential (how much) | `chart-seq-1…5` | One ink ramp. Light mode: darker is more. Dark mode flips: lighter is more. |
+| Diverging (which side of zero) | `chart-div-neg`, `chart-div-pos`, `chart-div-mid` | Negative red, positive ink, neutral midpoint. Red here means "below baseline", so use it only on charts where that is the message. |
+| Status | none | Monodot has no green/yellow status colours. Use icon + label. |
 
-## What the check enforces
+Chart text uses `ink` and `ink-2`, never the series colour. Grid lines `line`, axes `ink-2`. Direct labels for up to 4 series; a legend for 2 or more.
 
-| Check | Threshold | Applies to |
+## Validation (run with the dataviz validator)
+
+| Check | Dark (surface #111111) | Light (surface #FFFFFF and #F2F2F2) |
 |---|---|---|
-| Mark contrast vs `surface` and `bg` | ≥ 3:1 (WCAG 1.4.11) | mono, highlight, other, seq top, div ends. `cat` = warn (relief rule) |
-| CVD separation, protan + deutan (Machado 2009) | ΔE ≥ 8 (OKLab ×100) | cat adjacent pairs, cat 1–3 all pairs, highlight vs mono, div mirror pairs |
-| Normal-vision separation | ΔE ≥ 15 | cat adjacent, cat 1–3 all pairs, mono neighbours, cat vs highlight |
-| Lightness band, chroma | L 0.48–0.72 dark, 0.43–0.78 light; C ≥ 0.10 | cat |
-| Ramp steps | ΔL ≥ 0.06, moving away from surface | seq, each div arm |
-| Diverging midpoint | chroma < 0.02 (grey) | div-mid |
-| Same hue in both modes | drift ≤ 15° | cat |
+| Lightness band, chroma floor | pass | pass |
+| Colour-blind separation, adjacent pairs | pass, worst ΔE 10.1 | pass, worst ΔE 11.8 (protan), tritan 5.6 |
+| Normal-vision separation | pass, worst ΔE 21.1 | pass, worst ΔE 20.5 |
+| Contrast ≥ 3:1 vs surface | pass | **warn** for orange, aqua, yellow, magenta (2.0 to 2.9:1) |
 
-Current results: 0 fail, 1 warn (rule 6). Worst cat adjacent CVD ΔE: 11.3 dark, 13.3 light.
+The light-mode warning means: **always show direct value labels or a table view** on light charts. The tritan figure on light is below the 6 floor for one pair, so keep the dash/marker encoding. Colours come from the validated default data-viz palette (first six slots, red removed to protect the red budget); not hand-picked.
 
-## Assumptions
-
-- Charts sit on `surface` (cards). `bg` is also checked.
-- Categorical hues (blue, amber, pink, green, violet, teal) chosen by search over OKLCH lightness and order, maximising the worst CVD pair. No red or orange in `cat`, so they never read as the signal.
-- Sequential is neutral (one hue = grey) to stay monochrome. A coloured sequential ramp is not provided.
-- Tritan (blue-yellow) deficiency is not gated (rare, about 0.01%).
+The categorical colours are the only chroma in Monodot, and they belong to data, not chrome. Sequential and diverging ramps are monochrome. Charts are not built as components yet: the tokens and helpers are ready for any chart library.
