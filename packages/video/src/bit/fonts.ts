@@ -14,7 +14,7 @@ const faces: Array<[family: string, pkg: string, slug: string, weights: number[]
   ['Inter', 'inter', 'inter', [400, 500, 600, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Space Mono', 'space-mono', 'space-mono', [400, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Doto', 'doto', 'doto', [700, 900], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
-  ['Space Grotesk', 'space-grotesk', 'space-grotesk', [500, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
+  ['Space Grotesk', 'space-grotesk', 'space-grotesk', [500, 600, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Noto Sans Telugu', 'noto-sans-telugu', 'noto-sans-telugu', [400, 500, 600, 700], [['telugu', TELUGU]]],
   ['Noto Sans Devanagari', 'noto-sans-devanagari', 'noto-sans-devanagari', [400, 500, 600, 700], [['devanagari', DEVANAGARI]]],
 ];

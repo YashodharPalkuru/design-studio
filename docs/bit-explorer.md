@@ -34,13 +34,13 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 |---|---|
 | Colour | Monodot primitives only (test fails on drift). Light: bg `#F2F2F2`, ink `#000`, greys `#555/#8A8A8A`, accent `#D02A06`. Dark (video-softened): bg `#111`, ink `#E8E8E8`, accent text `#FF5438`. |
 | Type (px @1080) | number 260 / 160, h1 112, h2 80, h3 60, body 56, caption 54, label 40, labelS 32. Floor 32. |
-| Fonts | Inter (text), Space Mono (labels), **Doto (big numbers)**, Noto Sans Devanagari/Telugu. `numberFace: 'grotesk'` swaps Doto for Space Grotesk. |
+| Fonts | Inter (text), Space Mono (labels), **Space Grotesk 600 (big numbers, same as Monodot display)**, Noto Sans Devanagari/Telugu. `numberFace: 'doto'` brings back the dot-matrix Doto (still bundled). |
 | Script | en 1.0×, lh 1.12 · hi 0.94×, lh 1.45–1.55 · te 0.90×, lh 1.5–1.6 |
 | Space / radius / stroke | 0–192 (8-step) · 8/16/28/pill · 2/4/6/10 |
 | Motion | durations 100–1400 ms, eases standard/enter/exit/draw, springs snappy/pop/gentle, stagger 90 ms, rise 40 px, camera push 3.5%, scene pad 150/300 ms |
 | Grid | 12 col, 128 px margin, dot grid 36 px / r 2.4 |
 
-**Font decision (please choose).** Your brief says Doto for big numbers. Monodot's UI display face moved to Space Grotesk (PR 15). I read the brief as the channel look, so `BigNumber` uses Doto (bundled, OFL) and nothing else does. One line in `tokens.ts` switches it.
+**Font decision (Yash, 10 Dec 2026).** BigNumber uses Space Grotesk 600, tracking −0.03em, matching Monodot's display face (PR 15). Doto stays bundled as an option. Known issue carried from Monodot: Space Grotesk's ₹ touches a following 1 (₹1…); avoid ₹ prefixes on BigNumber or add a thin space.
 
 ## Components
 
@@ -48,7 +48,7 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 |---|---|---|
 | Ground | variant dots/plain, drift | slow grid pan |
 | Title | kicker, text, accent word(s), size | words rise through a mask, staggered |
-| BigNumber | value, from, decimals, prefix/suffix, label | count-up (en-US grouping; hi/te Indian 1,00,000) |
+| BigNumber | value, from, decimals, prefix/suffix, label | count-up, Space Grotesk (en-US grouping; hi/te Indian 1,00,000) |
 | LowerThird | label, text | red bar wipes, text slides |
 | Chip | text, tone neutral/accent/inverse | spring pop |
 | Arrow | from, to, bend, tone, weight | path draws, head rides the tip |

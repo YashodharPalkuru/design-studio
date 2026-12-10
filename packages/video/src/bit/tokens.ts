@@ -45,12 +45,12 @@ export type ColorSet = { [K in keyof typeof color.light]: string };
 export const family = {
   sans: 'Inter',
   mono: 'Space Mono',
-  /** Big numbers. Channel look per brief = Doto. Monodot UI moved to Space Grotesk; set numberFace to 'grotesk' to match it. */
+  /** Big numbers. Space Grotesk matches Monodot's display face (Yash, 10 Dec 2026). 'doto' = the brief's dot-matrix option. */
   number: { doto: 'Doto', grotesk: 'Space Grotesk' },
   script: { hi: 'Noto Sans Devanagari', te: 'Noto Sans Telugu' },
 } as const;
 
-export const numberFace: keyof typeof family.number = 'doto';
+export const numberFace: keyof typeof family.number = 'grotesk';
 
 /** Per-script tuning. Indic scripts need taller lines (matras, conjuncts) and no caps/tracking. */
 export const script = {
@@ -61,8 +61,9 @@ export const script = {
 
 /** Type scale. role picks the family; weight + tracking in em. */
 export const type = {
-  number: { size: 260, weight: 700, tracking: 0, lineHeight: 1, role: 'number' },
-  numberS: { size: 160, weight: 700, tracking: 0, lineHeight: 1, role: 'number' },
+  // Space Grotesk 600 with tight tracking, as Monodot display-xl. With numberFace 'doto' use weight 700, tracking 0.
+  number: { size: 260, weight: 600, tracking: -0.03, lineHeight: 1, role: 'number' },
+  numberS: { size: 160, weight: 600, tracking: -0.025, lineHeight: 1, role: 'number' },
   h1: { size: 112, weight: 700, tracking: -0.03, lineHeight: 1.05, role: 'sans' },
   h2: { size: 80, weight: 700, tracking: -0.02, lineHeight: 1.1, role: 'sans' },
   h3: { size: 60, weight: 600, tracking: -0.01, lineHeight: 1.15, role: 'sans' },
