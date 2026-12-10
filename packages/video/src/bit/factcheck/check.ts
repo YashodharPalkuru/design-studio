@@ -2,7 +2,7 @@
 import { LANGS, speakable, type LangT, type SceneT, type StoryT } from '../storyboard/schema.ts';
 import { READ_CPS, type VoiceTiming } from '../storyboard/voice.ts';
 import tokens from '../tokens.ts';
-import { STAGES, type ClaimsSheetT, type ClaimT, type Stage } from './claims.ts';
+import { STAGES, type ClaimsSheetT, type ClaimT, type SourceT, type Stage } from './claims.ts';
 import { dataNumbers, inMagnitude, numbers, sameValue, screenSpots, spots, type NumToken } from './extract.ts';
 
 export type Level = 'error' | 'warn' | 'info';
@@ -199,9 +199,10 @@ function valueSet(sp: ReturnType<typeof spots>, lang: LangT, names: string[]) {
 export function sourceList(story: StoryT, sheet: ClaimsSheetT) {
   const order = new Map(story.scenes.map((s, i) => [s.id, i]));
   const ranked = [...sheet.claims].sort((a, b) => Math.min(...a.scenes.map((s) => order.get(s) ?? 1e9)) - Math.min(...b.scenes.map((s) => order.get(s) ?? 1e9)));
-  const seen = new Map<string, { publisher: string; title: string; url: string; type: string; claims: string[] }>();
+  const seen = new Map<string, { publisher: string; title: string; url: string; type: SourceT['type']; quote?: string; claims: string[] }>();
   for (const c of ranked) for (const s of c.sources) {
-    const e = seen.get(s.url); if (e) e.claims.push(c.id); else seen.set(s.url, { publisher: s.publisher, title: s.title, url: s.url, type: s.type, claims: [c.id] });
+    const e = seen.get(s.url);
+    if (e) { e.claims.push(c.id); e.quote ??= s.quote; } else seen.set(s.url, { publisher: s.publisher, title: s.title, url: s.url, type: s.type, ...(s.quote ? { quote: s.quote } : {}), claims: [c.id] });
   }
   return [...seen.values()];
 }
@@ -211,7 +212,9 @@ export function sourcesCard(story: StoryT, sheet: ClaimsSheetT) {
   return {
     title: { en: 'Sources', hi: 'स्रोत', te: 'మూలాలు' },
     note: { en: 'Links in the description', hi: 'लिंक विवरण में हैं', te: 'లింక్‌లు వివరణలో ఉన్నాయి' },
-    items: sourceList(story, sheet).map((s) => ({ publisher: s.publisher, title: s.title, url: s.url })),
+    more: { en: 'more sources', hi: 'और स्रोत', te: 'మరిన్ని మూలాలు' },
+    variant: 'evidence' as const,
+    items: sourceList(story, sheet).map((s) => ({ publisher: s.publisher, title: s.title, url: s.url, type: s.type, ...(s.quote ? { quote: s.quote } : {}) })),
   };
 }
 

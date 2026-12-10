@@ -18,10 +18,10 @@ const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   Title: K.Title, BigNumber: K.BigNumber, LowerThird: K.LowerThird, Chip: K.Chip, Arrow: K.Arrow, Timeline: K.Timeline,
   BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, PointerHand: K.PointerHand, Icon,
   Layers: D.Layers, SignalWave: D.SignalWave, Circuit: D.Circuit, Pipes: D.Pipes, CrossSection: D.CrossSection, Cutaway: D.Cutaway, Split: D.Split, ZoomIn: D.ZoomIn, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
-  Sources: K.Sources,
+  Sources: K.Sources, Cite: K.Cite,
 };
 /** Which prop receives the scene's on-screen `text`. */
-const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title', Sources: 'title' };
+const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title', Sources: 'title', Cite: 'text' };
 
 export const calculateStoryMetadata: CalculateMetadataFunction<StoryProps> = async ({ props, abortSignal }) => {
   const story = Story.parse(props.story);

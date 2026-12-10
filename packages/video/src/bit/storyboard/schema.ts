@@ -69,9 +69,12 @@ const PropsRaw = {
   ZoomIn: z.object({ icon: IconName, zoomIcon: IconName, x: z.number().optional(), y: z.number().optional(), size: z.number().optional(), focus: z.object({ dx: z.number(), dy: z.number(), r: z.number() }).optional(), to: z.object({ x: z.number(), y: z.number(), r: z.number() }).optional(), label: Text.optional(), at: At }),
   Sources: z.object({
     title: Text.optional(), note: Text.optional(),
-    items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),
+    more: Text.optional().describe('Footer word after the count of sources not shown (evidence variant)'),
+    variant: z.enum(['evidence', 'index', 'list']).optional().describe('evidence (default): up to 3 documents with the quote highlighted; index: count + publishers; list: numbered list'),
+    items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional(), quote: z.string().optional(), type: z.enum(['primary', 'secondary', 'tertiary']).optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),
     at: At, box: Box,
   }),
+  Cite: z.object({ text: Text.describe('Claim onScreenCite, e.g. "Source: Intel"'), at: At, box: Box }),
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
