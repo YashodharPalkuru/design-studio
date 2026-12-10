@@ -95,6 +95,17 @@ export const Motion = z.object({
   transition: z.enum(TRANSITIONS).optional().describe('Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion'),
 }).default({ enter: 'fade', exit: 'fade', camera: 'push' });
 
+// Sound (optional; old storyboards stay valid). Built-in ids come from src/bit/audio (npm run bit:audio); other values are files in public/.
+const SoundRef = z.string().min(1).describe('built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)');
+export const Sfx = z.object({ sound: SoundRef, at: At, gain: z.number().max(0).optional().describe('dB; default per sound in audio/mix.ts') }).meta({ id: 'Sfx' });
+export const Music = z.object({
+  bed: SoundRef,
+  under: z.number().max(0).optional().describe('dB while voice is audible (default -18)'),
+  open: z.number().max(0).optional().describe('dB with no voice (default -8)'),
+  duck: z.boolean().optional().describe('duck under voice (default true)'),
+  fadeIn: z.number().min(0).optional().describe('ms'), fadeOut: z.number().min(0).optional().describe('ms'),
+}).meta({ id: 'Music' });
+
 const SceneBase = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'kebab-case id'),
   narration: L.describe('Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.'),
@@ -103,12 +114,16 @@ const SceneBase = z.object({
   motion: Motion,
   duration: z.number().positive().optional().describe('Seconds. Minimum length; with voice the scene is at least as long as its narration'),
   captions: z.union([z.boolean(), z.enum(CAPTION_STYLES)]).default(false).describe('Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead'),
+  sfx: z.array(Sfx).optional().describe('Sound effects; at = voice cue id or ms from scene start'),
+  music: z.enum(['on', 'open', 'off']).optional().describe("Music bed in this scene: on (ducks under voice, default), open (no duck), off"),
 });
 const sceneOf = <K extends ComponentName>(k: K) => SceneBase.extend({ component: z.literal(k), props: Props[k] });
 const cueList = (txt: string) => [...txt.matchAll(/\{\{([a-z0-9-]+)\}\}/g)].map((m) => m[1]).sort().join(',');
 export const Scene = z.discriminatedUnion('component', COMPONENTS.map(sceneOf) as unknown as [ReturnType<typeof sceneOf>, ...ReturnType<typeof sceneOf>[]])
   .superRefine((s, ctx) => {
     for (const lang of ['hi', 'te'] as const) if (cueList(s.narration[lang]) !== cueList(s.narration.en)) ctx.addIssue({ code: 'custom', path: ['narration', lang], message: `cue markers differ from en (${cueList(s.narration.en) || 'none'})` });
+    const cues = new Set(cueList(s.narration.en).split(','));
+    (s.sfx ?? []).forEach((x, i) => { if (typeof x.at === 'string' && !cues.has(x.at)) ctx.addIssue({ code: 'custom', path: ['sfx', i, 'at'], message: `cue "${x.at}" is not in the narration` }); });
   });
 
 export const Story = z.object({
@@ -119,6 +134,7 @@ export const Story = z.object({
   format: z.enum(['landscape', 'vertical']).default('landscape'),
   mode: z.enum(['light', 'dark']).default('light'),
   voice: z.object({ en: z.string().optional(), hi: z.string().optional(), te: z.string().optional() }).default({}).describe('Timing JSON per language, path in public/ (see voice.ts)'),
+  music: Music.optional().describe('Music bed under the whole video (loops), ducked under voice'),
   scenes: z.array(Scene).min(1),
 }).superRefine((s, ctx) => {
   const seen = new Set<string>();
