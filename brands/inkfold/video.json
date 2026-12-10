@@ -1,0 +1,7 @@
+{
+  "$description": "Video settings for Inkfold. Read only by packages/video (not by the token build).",
+  "defaultMode": "light",
+  "motif": "rule",
+  "dark": {},
+  "light": {}
+}

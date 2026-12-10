@@ -1,0 +1,86 @@
+{
+  "$description": "Video tokens for every Design Studio brand. Brand-neutral: colours and fonts come from each brand's built tokens (dist/<brand>/react-native) plus brands/<brand>/video.json. Pixel values are at the 1080p reference (1920x1080, or 1080 wide for vertical/square) and scale with the frame.",
+  "format": {
+    "$description": "Canvas sizes. reference = the axis the px tokens are measured against.",
+    "landscape-1080": { "width": 1920, "height": 1080, "reference": "height", "use": "Main YouTube video. Render here by default." },
+    "landscape-4k": { "width": 3840, "height": 2160, "reference": "height", "use": "Same layout, scale 2. Better YouTube bitrate (VP9/AV1) even for 1080p viewers." },
+    "vertical": { "width": 1080, "height": 1920, "reference": "width", "use": "Shorts (up to 3 minutes)." },
+    "square": { "width": 1080, "height": 1080, "reference": "width", "use": "Community posts, LinkedIn, X." },
+    "thumbnail": { "width": 1280, "height": 720, "reference": "height", "use": "Design size. Export at scale 3 (3840x2160), YouTube's current recommendation; min 640 wide, up to 50 MB." }
+  },
+  "safe": {
+    "$description": "Insets as a fraction of the frame. Keep text inside title-safe, motion inside action-safe.",
+    "action": { "x": 0.035, "y": 0.035, "$description": "93% area (SMPTE ST 2046-1 safe action)." },
+    "title": { "x": 0.05, "y": 0.05, "$description": "90% area (SMPTE ST 2046-1 safe title). All text lives here." },
+    "vertical-ui": { "top": 0.15, "bottom": 0.33, "left": 0.09, "right": 0.18, "$description": "Shorts: YouTube overlays the title, channel and music at the bottom and the action buttons at the right. Conservative margins from secondary sources; YouTube's official overlay could not be fetched. Check one real upload before relying on the edge." },
+    "thumbnail-timestamp": { "width": 0.2, "height": 0.16, "$description": "Bottom-right corner covered by the duration badge and the progress bar. Keep text and faces out." },
+    "end-screen": { "$description": "Last 5 to 20 s of a video of 25 s or more. Up to 4 elements on 16:9. Leave these 16:9 slots clear (fractions of the frame).", "video-1": [0.06, 0.3, 0.37, 0.37], "video-2": [0.57, 0.3, 0.37, 0.37], "subscribe": [0.44, 0.74, 0.12, 0.21] }
+  },
+  "type": {
+    "$description": "px at the 1080p reference. Phone check: a 1920-wide frame in the YouTube portrait player is about 360 CSS px wide (x0.19); full screen landscape about 800 (x0.42). body 56 -> 10.5 / 23.5 px.",
+    "display-xl": { "size": 176, "lineHeight": 1.0, "weight": "display", "tracking": -0.02, "role": "display" },
+    "display-l": { "size": 128, "lineHeight": 1.02, "weight": "display", "tracking": -0.02, "role": "display" },
+    "stat": { "size": 220, "lineHeight": 1.0, "weight": "display", "tracking": -0.03, "role": "display", "tabular": true },
+    "title": { "size": 96, "lineHeight": 1.08, "weight": 500, "tracking": -0.02, "role": "sans" },
+    "heading": { "size": 72, "lineHeight": 1.12, "weight": 500, "tracking": -0.015, "role": "sans" },
+    "body": { "size": 56, "lineHeight": 1.3, "weight": 400, "tracking": 0, "role": "sans" },
+    "label": { "size": 40, "lineHeight": 1.2, "weight": 400, "tracking": 0.08, "role": "mono", "uppercase": true },
+    "code": { "size": 44, "lineHeight": 1.45, "weight": 400, "tracking": 0, "role": "mono" },
+    "caption": { "size": 56, "lineHeight": 1.3, "weight": 500, "tracking": 0, "role": "sans" },
+    "thumb-xl": { "size": 252, "lineHeight": 0.95, "weight": "display", "tracking": -0.03, "role": "display", "$description": "168 px on the 1280x720 design." },
+    "thumb-label": { "size": 66, "lineHeight": 1.1, "weight": 500, "tracking": 0.06, "role": "mono", "uppercase": true }
+  },
+  "type-min": {
+    "$description": "Floors at the 1080p reference. Tests fail if a type token goes below these.",
+    "any": 40,
+    "reading": 56,
+    "code": 44,
+    "dot-matrix": 120,
+    "$note": "thumbnail 144 = 96 px on the 1280x720 design.",
+    "thumbnail": 144,
+    "devanagari-line-height": 1.6
+  },
+  "contrast": {
+    "$description": "Minimum WCAG contrast. Video is compressed and watched small, so body text gets AAA.",
+    "text": 7,
+    "large": 4.5,
+    "syntax": 4.5,
+    "caption": 7,
+    "thumbnail": 7
+  },
+  "motion": {
+    "$description": "Milliseconds; convert with frames(ms, fps), which rounds to whole frames (min 1). Check at 24, 30 and 60 fps.",
+    "fps": [24, 30, 60],
+    "duration": { "quick": 200, "base": 400, "slow": 700, "stagger": 60 },
+    "hold": { "min": 1500, "per-word": 300, "$description": "On-screen text stays at least min + per-word x words." },
+    "distance": { "rise": 24, "slide": 64 },
+    "ease": {
+      "enter": [0.16, 1, 0.3, 1],
+      "exit": [0.7, 0, 0.84, 0],
+      "move": [0.65, 0, 0.35, 1],
+      "count": [0.22, 1, 0.36, 1]
+    },
+    "pattern": {
+      "intro": { "total": 2400, "in": 700, "hold": 1200, "out": 500 },
+      "lower-third": { "in": 400, "hold": 4000, "out": 300 },
+      "chapter": { "in": 500, "hold": 2500, "out": 400 },
+      "transition-dip": { "out": 250, "in": 250 },
+      "transition-wipe": { "total": 600 },
+      "stat": { "count": 1200, "hold": 2000 },
+      "chart": { "bar": 700, "stagger": 120 },
+      "type-on": { "chars-per-second": 40 },
+      "end-screen": { "min": 5000, "max": 20000, "in": 400 }
+    }
+  },
+  "caption": {
+    "max-lines": 2,
+    "max-chars-per-line": 42,
+    "chars-per-second": { "en": 17, "hi": 15 },
+    "min-cue": 1000,
+    "box-opacity": 0.8,
+    "box-padding": [10, 20],
+    "box-radius": 8,
+    "bottom": 0.1
+  },
+  "dot-matrix-families": ["Doto"]
+}

@@ -46,6 +46,10 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
+      - name: Video kit (tokens, contrast, safe zones, motion, captions; no render)
+        run: |
+          node packages/video/scripts/sync-brands.mjs
+          node --test packages/video/test/kit.test.mjs
       - name: Figma export (build + validate)
         run: |
           npm run figma
