@@ -10,18 +10,18 @@
     <meta property="og:description" content="Enterprise workforce platforms, integrations and AI on AWS." />
     <meta property="og:type" content="profile" />
     <meta name="color-scheme" content="dark light" />
-    <!-- Pre-paint theme: Monodot defaults to dark and ships no theme helper. -->
+    <!-- Pre-paint theme, same key and values as Monodot's useTheme ('monodot-theme': light | dark | system).
+         Monodot's own themeScript defaults to dark when nothing is saved; this site follows the OS instead.
+         Inlined because importing themeScript pulls in React (not usable from vite.config). -->
     <script>
-      (function () {
-        try {
-          var s = localStorage.getItem('theme');
-          var t = s || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-          document.documentElement.setAttribute('data-theme', t);
-        } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-      })();
+      try {
+        var t = localStorage.getItem('monodot-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
     </script>
   </head>
-  <body>
+  <body class="md-root">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

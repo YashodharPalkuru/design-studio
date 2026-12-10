@@ -4,9 +4,9 @@ One-page personal branding site for Yashodhar Palkuru, built with `@studio/monod
 Not deployed anywhere. Review build shows "Verify" badges on claims that need confirmation.
 
 ```bash
-npm ci            # .npmrc sets legacy-peer-deps (Monodot peers on React 18, site uses React 19)
+npm ci            # links ../../packages/react (Monodot 0.4.0)
 npm run dev       # http://localhost:5173
-npm run build     # review build (Verify badges on)
+npm run build     # copies tokens.css into the package (its prepack script), then review build
 VITE_REVIEW=0 npm run build   # clean build, no badges
 npm test          # privacy + build smoke test (run after build)
 ```
@@ -28,19 +28,24 @@ No phone number, email or address is on the page; `npm test` fails if one is add
 
 ## Monodot friction log
 
-| # | Friction | Severity | Workaround here | Fix in library |
+Status after Monodot 0.4.0 (PR 3). The tarball route (`npm pack` + install the .tgz) was also checked: installs on React 19 with no workaround and builds.
+
+| # | Friction | Severity | Status | Workaround still here |
 |---|---|---|---|---|
-| 1 | Peer deps allow React 18 only | High | `.npmrc` legacy-peer-deps | Allow `^18 \|\| ^19` (in progress) |
-| 2 | `tokens.css` not shipped in the React package | High | Import `../../../dist/monodot/web/tokens.css`; Vite `server.fs.allow` | Export `./tokens.css` (in progress) |
-| 3 | `file:` link pulls a second React from `packages/react/node_modules` | High | Vite `resolve.dedupe: ['react','react-dom']` | Document; or move react to peer-only dev setup |
-| 4 | No theme helper; dark is default, light needs `data-theme` before paint | Medium | Inline pre-paint script + `useTheme` hook in `App.jsx` | Ship `themeScript` string + `useTheme()` (in progress) |
-| 5 | `Button` can't render a link (`href`/`as`) | Medium | Raw `<a class="md-btn md-btn-primary">` + `a.md-btn { text-decoration:none }` | Add `href` → `<a>` or `as` prop |
-| 6 | `Text` display variants are Doto only; no big sans heading for names | Medium | Custom `.pf-h1` from type tokens | Add `display-sans` variant or `font` prop |
-| 7 | Hidden `Tooltip` bubble widens the page near the right edge | Medium (bug) | `html, body { overflow-x: clip }` | Hide with `display:none`/`visibility` + position check |
-| 8 | No brand icons (LinkedIn, GitHub, X); Lucide dropped them | Low | `external-link` icon | Optional small brand-icon set with licences |
-| 9 | No website header / site nav (TopBar is app-style with back button) | Low | Custom `.pf-header` | Add `SiteHeader` (logo, anchor nav, actions) |
-| 10 | No Timeline / experience list pattern | Low | Custom `.pf-timeline` | Consider `Timeline` |
-| 11 | `Tooltip` child must be focusable; `Badge` isn't | Low | Wrapped Badge in `<span tabIndex=0>` | Make Tooltip add tabindex or warn |
-| 12 | Types use global `JSX` namespace (breaks on React 19 TS) | Low here (JS site) | None needed | Use `React.JSX` (in progress) |
+| 1 | Peer deps allowed React 18 only | High | Fixed in 0.4.0 | None (`.npmrc` removed) |
+| 2 | `tokens.css` not shipped in the package | High | Fixed in 0.4.0 (`@studio/monodot-react/tokens.css`) | Directory link has no tokens.css until `prepack` runs, so `prebuild` runs `copy-tokens.mjs` |
+| 3 | `file:` directory link loads a second React from `packages/react/node_modules` | High | Open | Vite `resolve.dedupe` (not needed with the .tgz) |
+| 4 | No theme helper | Medium | Fixed in 0.4.0 (`useTheme`, `themeScript`) | See 4a, 4b |
+| 4a | `themeScript` is only exported from the main module, which imports React, so a build config can't use it | Low | Open | Pre-paint script inlined in `index.html` (same key) |
+| 4b | No "follow OS when nothing saved" default; preference defaults to dark | Low | Open | `setTheme('system', { persist: false })` before render |
+| 5 | `Button` can't render a link (`href`/`as`) | Medium | Open | Raw `<a class="md-btn md-btn-primary">` |
+| 6 | `Text` display variants are Doto only; no big sans heading | Medium | Open | Custom `.pf-h1` from type tokens |
+| 7 | Hidden `Tooltip` bubble widens the page near the right edge | Medium (bug) | Open | `html, body { overflow-x: clip }` |
+| 8 | No brand icons (LinkedIn, GitHub, X) | Low | Open | `external-link` icon |
+| 9 | No website header / site nav | Low | Open | Custom `.pf-header` |
+| 10 | No Timeline pattern | Low | Open | Custom `.pf-timeline` |
+| 11 | `Tooltip` child must be focusable; `Badge` isn't | Low | Open | `<span tabIndex=0>` wrapper |
+| 12 | Types used global `JSX` namespace | Low | Fixed in 0.4.0 | None |
+| 13 | Body base styles became opt-in (`md-root`) in 0.4.0 | Low (breaking) | By design | `<body class="md-root">` |
 
 What worked without friction: Container/Grid/Col layout, Stack, Card with Doto value, Chip, Badge, Alert, Link (auto external icon + SR text), IconButton, self-hosted fonts via `fonts/*` export, light/dark tokens. axe WCAG 2.2 AA: 0 violations on phone and desktop, both themes (Chromium).
