@@ -12,6 +12,8 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Video, Bit Explorer avatar v2: 12 poses, 6 expressions (blink, lip flap synced to voice words), 5 hand shapes, 5 topic outfits, swappable looks (face + hair parts) for a photo-based likeness, `PointerHand`, review sheets + motion reel (`npm run bit:avatars`).
 - Video, Bit Explorer icons: 209 original line-art engineering objects in 8 categories (one 48-grid style, one red part), `Icon` component with draw-in, SVG + sprite export (`scripts/bit-icons.mjs`).
 - Video, Bit Explorer diagram parts: Layers, SignalWave, Circuit, Pipes, CrossSection, Cutaway, Split, ZoomIn; Diagram gains diamond (decision) and icon nodes. All in the storyboard schema.
+- Video, Bit Explorer scene templates: ColdOpen, Hook, Steps (how it works), MythFact, Compare, Recap, Outro (end-screen slots kept clear), plus Timeline; storyboard-driven in en/hi/te, sample `stories/templates.json`. `bit-render.mjs --no-avatars`, story-id file prefix.
+- Video, Bit Explorer thumbnail kit: 5 layouts (number, question, object, versus, split), slots, callouts (circle, arrow, badge), A/B variants (paper vs ink, mirrored), 3840 x 2160 export (`npm run bit:thumbs`), `schema/thumbs.schema.json`.
 - `formatINR` / `formatCompactINR` option `hairSpace`: puts U+200A after ₹ for text drawn with an unpatched Space Grotesk (React Native, native apps, video). Not needed on the web with Monodot's fonts.
 - Toast `variant: 'error'`, same as `'alert'` (the word Alert uses).
 - Tests: `e2e/audit.spec.mjs` (₹ spacing in all three browsers), "controls grow with their text" at a 200% default font size, contrast gate for slider/progress tracks (Monodot).

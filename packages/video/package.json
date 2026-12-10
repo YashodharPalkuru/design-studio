@@ -14,7 +14,8 @@
     "bit:schema": "node scripts/bit-schema.mjs",
     "bit:voice": "node scripts/bit-voice.mjs",
     "bit:render": "node scripts/bit-render.mjs",
-    "bit:avatars": "node scripts/bit-avatars.mjs"
+    "bit:avatars": "node scripts/bit-avatars.mjs",
+    "bit:thumbs": "node scripts/bit-thumbs.mjs"
   },
   "dependencies": {
     "@fontsource/doto": "5.3.1",
