@@ -74,6 +74,7 @@ jobs:
           git diff --exit-code -- dist packages/react/src/icons.js packages/react-native/tokens packages/react-native/src/icons.js packages/react-native/src/chart-geom.js packages/flutter/monodot/lib/src/tokens packages/swiftui/Sources/Monodot/Tokens packages/compose/monodot/src/main/kotlin/studio/monodot/tokens
           cmp dist/artifact/bundle.js showcase/monodot/components/bundle.js
           cmp dist/artifact/bundle.css showcase/monodot/components/bundle.css
+          cmp dist/artifact/index.d.ts showcase/monodot/components/index.d.ts
       # Desktop Chromium/Firefox/WebKit, iPhone (WebKit) and Android (Chromium) emulation. See docs/testing/README.md.
       - name: Browser tests (interaction, axe, zoom, mobile emulation, visual)
         id: e2e
