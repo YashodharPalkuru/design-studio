@@ -577,6 +577,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -1177,6 +1257,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -1801,6 +1961,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -2401,6 +2641,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -3025,6 +3345,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -3625,6 +4025,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -4249,6 +4729,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -4849,6 +5409,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -5473,6 +6113,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -6073,6 +6793,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -6697,6 +7497,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -7297,6 +8177,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -7921,6 +8881,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -8521,6 +9561,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -9145,6 +10265,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -9745,6 +10945,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -10369,6 +11649,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -10969,6 +12329,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -11593,6 +13033,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -12193,6 +13713,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -12817,6 +14417,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -13417,6 +15097,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -14041,6 +15801,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -14641,6 +16481,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -15265,6 +17185,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -15865,6 +17865,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -16489,6 +18569,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -17089,6 +19249,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -17713,6 +19953,86 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -18313,6 +20633,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -18937,6 +21337,3546 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Counter"
+       },
+       "props": {
+        "$ref": "#/$defs/CounterProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "BigReveal"
+       },
+       "props": {
+        "$ref": "#/$defs/BigRevealProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "UnitConvert"
+       },
+       "props": {
+        "$ref": "#/$defs/UnitConvertProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "ScaleLadder"
+       },
+       "props": {
+        "$ref": "#/$defs/ScaleLadderProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as a caption (Shorts). Long videos upload .srt instead",
+        "type": "boolean"
+       },
+       "component": {
+        "type": "string",
+        "const": "Map"
+       },
+       "props": {
+        "$ref": "#/$defs/MapProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Avatar"
+            },
+            "props": {
+             "$ref": "#/$defs/AvatarProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "PointerHand"
+            },
+            "props": {
+             "$ref": "#/$defs/PointerHandProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Sources"
             },
             "props": {
@@ -19537,6 +25477,86 @@
             },
             "props": {
              "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
             }
            },
            "required": [
@@ -21497,6 +27517,741 @@
      "$ref": "#/$defs/At"
     }
    }
+  },
+  "CounterProps": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "from": {
+     "type": "number"
+    },
+    "currency": {
+     "type": "string",
+     "enum": [
+      "INR",
+      "USD"
+     ],
+     "description": "₹ (Indian grouping) or $ (western grouping)"
+    },
+    "compact": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "string",
+       "enum": [
+        "short",
+        "long"
+       ]
+      }
+     ],
+     "description": "12.5 L / 4.2B (short, en default) or 12.5 lakh / 12.5 లక్షలు (long, hi/te default)"
+    },
+    "system": {
+     "type": "string",
+     "enum": [
+      "indian",
+      "western"
+     ],
+     "description": "Digit grouping. Default: INR → indian, USD → western, else en → western, hi/te → indian"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "kicker": {
+     "$ref": "#/$defs/Text"
+    },
+    "accent": {
+     "type": "boolean"
+    },
+    "size": {
+     "type": "string",
+     "enum": [
+      "number",
+      "numberS"
+     ]
+    },
+    "align": {
+     "type": "string",
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "ms": {
+     "description": "count duration",
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "value"
+   ]
+  },
+  "BigRevealProps": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "currency": {
+     "type": "string",
+     "enum": [
+      "INR",
+      "USD"
+     ],
+     "description": "₹ (Indian grouping) or $ (western grouping)"
+    },
+    "compact": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "string",
+       "enum": [
+        "short",
+        "long"
+       ]
+      }
+     ],
+     "description": "12.5 L / 4.2B (short, en default) or 12.5 lakh / 12.5 లక్షలు (long, hi/te default)"
+    },
+    "system": {
+     "type": "string",
+     "enum": [
+      "indian",
+      "western"
+     ],
+     "description": "Digit grouping. Default: INR → indian, USD → western, else en → western, hi/te → indian"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "kicker": {
+     "$ref": "#/$defs/Text"
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "compare": {
+     "description": "\"That is 3× India's GDP\" — rises after the number lands",
+     "$ref": "#/$defs/Text"
+    },
+    "style": {
+     "type": "string",
+     "enum": [
+      "roll",
+      "stamp"
+     ]
+    },
+    "size": {
+     "type": "string",
+     "enum": [
+      "number",
+      "numberS"
+     ]
+    },
+    "align": {
+     "type": "string",
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "value"
+   ]
+  },
+  "UnitConvertProps": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number"
+    },
+    "from": {
+     "type": "string",
+     "enum": [
+      "INR",
+      "USD",
+      "mm",
+      "cm",
+      "m",
+      "km",
+      "in",
+      "ft",
+      "yd",
+      "mi",
+      "nmi",
+      "um",
+      "nm",
+      "au",
+      "ly",
+      "m2",
+      "km2",
+      "ha",
+      "acre",
+      "ft2",
+      "mi2",
+      "ml",
+      "l",
+      "m3",
+      "gal",
+      "floz",
+      "mg",
+      "g",
+      "kg",
+      "t",
+      "oz",
+      "lb",
+      "ton",
+      "m/s",
+      "km/h",
+      "mph",
+      "kn",
+      "c",
+      "ns",
+      "us",
+      "ms",
+      "s",
+      "min",
+      "h",
+      "day",
+      "week",
+      "year",
+      "J",
+      "kJ",
+      "cal",
+      "kcal",
+      "Wh",
+      "kWh",
+      "MWh",
+      "GWh",
+      "W",
+      "kW",
+      "MW",
+      "GW",
+      "hp",
+      "bit",
+      "B",
+      "KB",
+      "MB",
+      "GB",
+      "TB",
+      "PB",
+      "KiB",
+      "MiB",
+      "GiB",
+      "TiB",
+      "C",
+      "F",
+      "K"
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "string",
+       "enum": [
+        "INR",
+        "USD",
+        "mm",
+        "cm",
+        "m",
+        "km",
+        "in",
+        "ft",
+        "yd",
+        "mi",
+        "nmi",
+        "um",
+        "nm",
+        "au",
+        "ly",
+        "m2",
+        "km2",
+        "ha",
+        "acre",
+        "ft2",
+        "mi2",
+        "ml",
+        "l",
+        "m3",
+        "gal",
+        "floz",
+        "mg",
+        "g",
+        "kg",
+        "t",
+        "oz",
+        "lb",
+        "ton",
+        "m/s",
+        "km/h",
+        "mph",
+        "kn",
+        "c",
+        "ns",
+        "us",
+        "ms",
+        "s",
+        "min",
+        "h",
+        "day",
+        "week",
+        "year",
+        "J",
+        "kJ",
+        "cal",
+        "kcal",
+        "Wh",
+        "kWh",
+        "MWh",
+        "GWh",
+        "W",
+        "kW",
+        "MW",
+        "GW",
+        "hp",
+        "bit",
+        "B",
+        "KB",
+        "MB",
+        "GB",
+        "TB",
+        "PB",
+        "KiB",
+        "MiB",
+        "GiB",
+        "TiB",
+        "C",
+        "F",
+        "K"
+       ]
+      },
+      {
+       "minItems": 1,
+       "maxItems": 4,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "INR",
+         "USD",
+         "mm",
+         "cm",
+         "m",
+         "km",
+         "in",
+         "ft",
+         "yd",
+         "mi",
+         "nmi",
+         "um",
+         "nm",
+         "au",
+         "ly",
+         "m2",
+         "km2",
+         "ha",
+         "acre",
+         "ft2",
+         "mi2",
+         "ml",
+         "l",
+         "m3",
+         "gal",
+         "floz",
+         "mg",
+         "g",
+         "kg",
+         "t",
+         "oz",
+         "lb",
+         "ton",
+         "m/s",
+         "km/h",
+         "mph",
+         "kn",
+         "c",
+         "ns",
+         "us",
+         "ms",
+         "s",
+         "min",
+         "h",
+         "day",
+         "week",
+         "year",
+         "J",
+         "kJ",
+         "cal",
+         "kcal",
+         "Wh",
+         "kWh",
+         "MWh",
+         "GWh",
+         "W",
+         "kW",
+         "MW",
+         "GW",
+         "hp",
+         "bit",
+         "B",
+         "KB",
+         "MB",
+         "GB",
+         "TB",
+         "PB",
+         "KiB",
+         "MiB",
+         "GiB",
+         "TiB",
+         "C",
+         "F",
+         "K"
+        ]
+       }
+      }
+     ]
+    },
+    "rate": {
+     "description": "Required for INR ↔ USD",
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "₹ per $1"
+      },
+      "asOf": {
+       "type": "string",
+       "minLength": 1,
+       "description": "date of the rate, e.g. 10 Dec 2026"
+      },
+      "source": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "value",
+      "asOf"
+     ]
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "compact": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "string",
+       "enum": [
+        "short",
+        "long"
+       ]
+      }
+     ],
+     "description": "12.5 L / 4.2B (short, en default) or 12.5 lakh / 12.5 లక్షలు (long, hi/te default)"
+    },
+    "showRate": {
+     "type": "boolean"
+    },
+    "label": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "value",
+    "from",
+    "to"
+   ]
+  },
+  "ScaleLadderProps": {
+   "type": "object",
+   "properties": {
+    "steps": {
+     "minItems": 2,
+     "maxItems": 8,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "value": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "display": {
+        "description": "override the formatted value",
+        "$ref": "#/$defs/Text"
+       },
+       "sub": {
+        "$ref": "#/$defs/Text"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ]
+     }
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "size",
+      "time",
+      "cost"
+     ]
+    },
+    "layout": {
+     "description": "default: size → squares (area-true), else stairs (log height)",
+     "type": "string",
+     "enum": [
+      "stairs",
+      "squares"
+     ]
+    },
+    "unit": {
+     "$ref": "#/$defs/Text"
+    },
+    "currency": {
+     "type": "string",
+     "enum": [
+      "INR",
+      "USD"
+     ],
+     "description": "₹ (Indian grouping) or $ (western grouping)"
+    },
+    "ratios": {
+     "description": "×1,000 jump labels between steps",
+     "type": "boolean"
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "stepMs": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "steps"
+   ]
+  },
+  "MapProps": {
+   "type": "object",
+   "properties": {
+    "map": {
+     "type": "string",
+     "enum": [
+      "india",
+      "us"
+     ]
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "IN-TG, TG, or \"Telangana\""
+       },
+       "tone": {
+        "type": "string",
+        "enum": [
+         "accent",
+         "ink",
+         "soft"
+        ]
+       },
+       "label": {
+        "type": "boolean"
+       },
+       "value": {
+        "$ref": "#/$defs/Text"
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id"
+      ]
+     }
+    },
+    "values": {
+     "description": "choropleth: region → number",
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "legend": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "$ref": "#/$defs/Text"
+      },
+      "currency": {
+       "type": "string",
+       "enum": [
+        "INR",
+        "USD"
+       ],
+       "description": "₹ (Indian grouping) or $ (western grouping)"
+      },
+      "compact": {
+       "type": "boolean"
+      }
+     }
+    },
+    "zoom": {
+     "description": "camera steps, in order",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "anyOf": [
+         {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "type": "string",
+          "const": "all"
+         }
+        ]
+       },
+       "at": {
+        "$ref": "#/$defs/At"
+       },
+       "pad": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2
+       }
+      },
+      "required": [
+       "to"
+      ]
+     }
+    },
+    "markers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "lon": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+       },
+       "lat": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+       },
+       "label": {
+        "$ref": "#/$defs/Text"
+       },
+       "value": {
+        "description": "sizes the dot (area ∝ value)",
+        "type": "number",
+        "minimum": 0
+       },
+       "display": {
+        "$ref": "#/$defs/Text"
+       },
+       "tone": {
+        "type": "string",
+        "enum": [
+         "accent",
+         "ink"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "lon",
+       "lat"
+      ]
+     }
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "context": {
+     "description": "neighbouring countries in grey (India map)",
+     "type": "boolean"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "box": {
+     "$ref": "#/$defs/Box"
+    }
+   },
+   "required": [
+    "map"
+   ]
   },
   "SourcesProps": {
    "type": "object",
