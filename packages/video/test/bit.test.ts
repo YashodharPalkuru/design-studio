@@ -47,7 +47,7 @@ test('theme scales with frame and picks script fonts', () => {
 
 test('fonts: every listed file exists in Fontsource and includes Telugu + Devanagari', async () => {
   const { existsSync } = await import('node:fs');
-  for (const f of fontFiles) assert.ok(existsSync(new URL(`../node_modules/@fontsource/${f.pkg}/files/${f.file}`, import.meta.url)), f.file);
+  for (const f of fontFiles) assert.ok(existsSync(new URL(f.from ? `../${f.from}` : `../node_modules/@fontsource/${f.pkg}/files/${f.file}`, import.meta.url)), f.file);
   for (const fam of ['Inter', 'Space Mono', 'Doto', 'Noto Sans Telugu', 'Noto Sans Devanagari']) assert.ok(fontFiles.some((f) => f.family === fam), fam);
 });
 
@@ -176,4 +176,28 @@ test('schema: icon + diagram parts validate; unknown icon rejected', () => {
   st.scenes[0].layers.push({ component: 'Split', props: { left: { title: 'Before' }, right: { title: { en: 'After', hi: 'बाद में', te: 'తర్వాత' }, icon: 'cpu' } } });
   assert.equal(Story.safeParse(st).success, true);
   st.scenes[0].layers[1].props.name = 'unicorn'; assert.equal(Story.safeParse(st).success, false);
+});
+
+test('scene templates: story has all 8 templates, plans in en/hi/te, UI words in every language', async () => {
+  const { WORDS } = await import('../src/bit/templates/words.ts');
+  const st = Story.parse(read('../src/bit/stories/templates.json'));
+  const comps = new Set(st.scenes.map((s) => s.component));
+  for (const c of ['ColdOpen', 'Hook', 'Steps', 'MythFact', 'Timeline', 'Compare', 'Recap', 'Outro']) assert.ok(comps.has(c as never), c);
+  for (const lang of ['en', 'hi', 'te'] as const) {
+    const plan = buildPlan(st, lang, estimate(st, lang));
+    assert.equal(plan.scenes.length, st.scenes.length);
+    // every cue used by a template prop exists in that scene's narration
+    st.scenes.forEach((sc, i) => { for (const m of JSON.stringify(sc.props).matchAll(/"(?:cue|reveal)":"([a-z0-9-]+)"/g)) assert.ok(m[1] in plan.scenes[i].cues, `${lang} ${sc.id} ${m[1]}`); });
+  }
+  for (const [k, v] of Object.entries(WORDS)) for (const l of ['en', 'hi', 'te'] as const) assert.ok(v[l]?.length, `${k}.${l}`);
+});
+
+test('thumbnails: file validates, all 5 layouts, English text 4 words or fewer, callout limits', async () => {
+  const { Thumbs, LAYOUTS } = await import('../src/bit/thumbs/schema.ts');
+  const f = Thumbs.parse(read('../src/bit/stories/thumbs.json'));
+  assert.deepEqual([...new Set(f.thumbs.map((t) => t.layout))].sort(), [...LAYOUTS].sort());
+  for (const t of f.thumbs) assert.ok(t.text.en.split(/\s+/).length <= 4, t.id);
+  const bad = structuredClone(read('../src/bit/stories/thumbs.json'));
+  bad.thumbs[0].callouts = Array(4).fill({ kind: 'circle', x: 0, y: 0 }); assert.equal(Thumbs.safeParse(bad).success, false);
+  bad.thumbs[0].callouts = []; bad.thumbs[0].icon = 'unicorn'; assert.equal(Thumbs.safeParse(bad).success, false);
 });

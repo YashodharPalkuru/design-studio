@@ -8,8 +8,8 @@
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && node scripts/bit-audio.mjs && remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/bit.test.ts test/bit-audio.test.ts",
-    "test:bit": "node --test test/bit.test.ts test/bit-audio.test.ts",
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/bit*.test.ts",
+    "test:bit": "node --test test/bit*.test.ts",
     "typecheck": "tsc -p .",
     "bit:schema": "node scripts/bit-schema.mjs",
     "bit:voice": "node scripts/bit-voice.mjs",
@@ -17,7 +17,8 @@
     "bit:avatars": "node scripts/bit-avatars.mjs",
     "bit:audio": "node scripts/bit-audio.mjs",
     "bit:loudnorm": "node scripts/bit-loudnorm.mjs",
-    "bit:branding": "node scripts/bit-branding.mjs"
+    "bit:branding": "node scripts/bit-branding.mjs",
+    "bit:thumbs": "node scripts/bit-thumbs.mjs"
   },
   "dependencies": {
     "@fontsource/doto": "5.3.1",

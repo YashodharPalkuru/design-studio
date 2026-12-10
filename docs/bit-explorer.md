@@ -40,7 +40,7 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 | Motion | durations 100–1400 ms, eases standard/enter/exit/draw, springs snappy/pop/gentle, stagger 90 ms, rise 40 px, camera push 3.5%, scene pad 150/300 ms |
 | Grid | 12 col, 128 px margin, dot grid 36 px / r 2.4 |
 
-**Font decision (Yash, 10 Dec 2026).** BigNumber uses Space Grotesk 600, tracking −0.03em, matching Monodot's display face (PR 15). Doto stays bundled as an option. Known issue carried from Monodot: Space Grotesk's ₹ touches a following 1 (₹1…); avoid ₹ prefixes on BigNumber or add a thin space.
+**Font decision (Yash, 10 Dec 2026).** BigNumber uses Space Grotesk 600, tracking −0.03em, matching Monodot's display face (PR 15). Doto stays bundled as an option. Known issue carried from Monodot: Space Grotesk's ₹ touches a following 1 (₹1…); avoid ₹ prefixes on BigNumber or add a thin space. *Update: fixed. Bit now loads Monodot's patched Space Grotesk latin-ext file (see Numbers and maps below).*
 
 ## Components
 
@@ -108,6 +108,37 @@ Frame coordinates in 1080-reference px. Each part draws in, then keeps moving.
 | ZoomIn | icon, focus {dx, dy, r}, zoomIcon, to {x, y, r}, label | focus ring, dashed tangents, inset springs open |
 
 Review reel: composition `BitParts` (9 × 4 s).
+
+## Scene templates (`src/bit/templates/scenes.tsx`)
+
+Whole-scene layouts. Use them as a scene's `component`; the scene `text` goes to the prop in brackets. Sample: `src/bit/stories/templates.json` (solar panels, en/hi/te), render stills with `node scripts/bit-render.mjs --story src/bit/stories/templates.json --stills-only --no-avatars`.
+
+| Template | Component | Main props | Notes |
+|---|---|---|---|
+| Cold open | `ColdOpen` (text) | kicker, accent, icon, inverse | Ink panel wipes in, line rises word by word, red dot pulses |
+| Hook | `Hook` (question) | promises[1-3] {text, cue}, icon, label | "In this video" list, items tick in on cues |
+| How it works | `Steps` (title) | steps[2-4] {icon, label, sub, cue} | Arrows draw between cards; newest step is red |
+| Myth vs fact | `MythFact` | myth, fact, icon, reveal (cue) | Myth struck through on `reveal`, fact slides in |
+| Timeline | `Timeline` (title) | events | Existing component |
+| Comparison | `Compare` | a, b {title, icon}, rows[1-5] {label, a, b, win} | Winner cell red with dot |
+| Recap | `Recap` (title) | points[1-5] {text, icon, cue} | Ticks draw in |
+| Outro | `Outro` (text) | next, handle, guides | Right half kept clear for YouTube end-screen elements (video + subscribe). End screen: last 5-20 s, video at least 25 s, max 4 elements |
+
+Built-in words (Myth, Fact, Step, Recap, Up next, Subscribe, In this video) live in `templates/words.ts`; hi/te are drafts for native review. Every one can be overridden by a prop.
+
+## Thumbnail kit (`src/bit/thumbs/`)
+
+`stories/thumbs.json` lists thumbnails; `npm run bit:thumbs` renders each x variant A/B x language at 3840 x 2160 into `out/bit/thumbs/` (`--only id`, `--lang`, `--variant`, `--guides` draws a fake duration badge, `--scale 1` for quick previews).
+
+| Layout | Slots |
+|---|---|
+| `number` | number, text, kicker, avatar or icon |
+| `question` | text, avatar (default pose wow, surprised) or icon; big red "?" |
+| `object` | icon (huge), text, kicker; pair with a circle callout |
+| `versus` | icon, icon2, labels, red VS disc |
+| `split` | icon (before, muted on grey), icon2 (after), labels, red arrow |
+
+Callouts (max 3): `circle` {x, y, r}, `arrow` {x, y} (target point), `badge` {x, y, text}. Variant A = paper ground; B = ink ground and mirrored layout (split is never mirrored: it would reverse before/after). Rules: 4 words or fewer, keep the bottom-right 300 x 120 clear (duration badge), check at 320 px wide before upload.
 
 ## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
 
@@ -189,6 +220,51 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 | `tsc` strict over `src/bit` | ElevenLabs/Google/Azure/Sarvam responses against the live APIs |
 | Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
 | Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |
+
+## Numbers and maps
+
+Five storyboard components for money, counts, units, scale and geography. Code: `src/bit/data-viz/` (format, units, components, schema entries) and `src/bit/maps/` (data, projection, `Map` component). Preview story: `src/bit/stories/numbers-maps.json`. Stills: `node scripts/bit-numbers-preview.mjs --lang en,te --mode light,dark` → `out/bit/numbers/`.
+
+![Number and map pieces, English, light](images/bit-numbers/stills-en-light.png)
+![Number and map pieces, Telugu, dark](images/bit-numbers/stills-te-dark.png)
+
+| Component | Key props | Motion |
+|---|---|---|
+| Counter | value, from, currency INR/USD, compact, system, decimals, kicker, label | count-up; unit locked to the final value (no K → M flip); width never jumps |
+| BigReveal | value, currency, compact, kicker, label, compare, style roll/stamp | digits spin and land left → right, red underline draws, comparison line rises |
+| UnitConvert | value, from, to (1–4 units), rate {value, asOf, source} for ₹ ↔ $ | source shows first; on `at` the arrow draws and targets count up; rate line with date |
+| ScaleLadder | steps {label, value, display, sub, highlight, cue}, kind size/time/cost, layout stairs/squares, ratios | stairs: log-height columns with ×1,000 jumps; squares: area-true squares, view zooms out per step |
+| Map | map india/us, highlight {id, tone, value, cue}, values (choropleth) + legend, zoom [{to, at}], markers {lon, lat, label, value, cue} | regions fill in turn, camera eases to the zoom target, markers pop with a ring; dot area ∝ value |
+
+Region ids: ISO 3166-2 (`IN-TG`), the short code (`TG`, vehicle code `TS`) or the English name. The schema rejects unknown regions, length → mass conversions, and ₹ ↔ $ without a dated rate.
+
+**Number formatting** (`format.ts`, pure, no Intl). Grouping defaults: ₹ → Indian (12,34,567), $ → western, otherwise en → western and hi/te → Indian. Digits stay Latin in all three languages. Compact: en `₹12.5 L`, `₹1.25 Cr`, `$4.2B`; hi `₹12.5 लाख`, `2.5 करोड़`; te `₹12.5 లక్షలు`, `1 కోటి` / `2 కోట్లు` (Telugu singular for exactly 1). Under 1 lakh (Indian) or 10,000 (western) numbers stay in full. English ₹ output matches Monodot's `formatINR` / `formatCompactINR` (a test checks). `sayNumber()` gives the long form for narration and claims sheets.
+
+**₹ glyph.** Fontsource's Space Grotesk ₹ touches the next digit. `fonts.ts` now loads Monodot's patched latin-ext file (`packages/react/fonts`, PR 17) for Space Grotesk, so `₹1…` is spaced correctly in every Bit component, BigNumber included. `hairSpace` remains for unpatched fonts.
+
+**Units** (`units.ts`). Exact SI factors (mi = 1609.344 m, lb = 0.45359237 kg, gal = 3.785411784 L, hp = 745.7 W), °C/°F/K with offsets, decimal (GB) and binary (GiB) data units, Julian year. Currency is never hard-coded: a rate goes in the storyboard with its date and source.
+
+### Map source and the India boundary
+
+| | Choice | Why |
+|---|---|---|
+| Data | Natural Earth 1:10m, tag v5.1.2, `ne_10m_admin_1_states_provinces` + `ne_10m_admin_0_countries_ind` | Public domain, no attribution required, commercial use allowed ([licence](https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md)). Has all 28 states + 8 UTs (Ladakh, DNH & DD merged) and 50 US states + DC. |
+| India outline | Natural Earth's India point-of-view polygon (`_ind`) | Natural Earth v5 ships per-country worldviews; the India one follows India's official claim ([policy](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)). |
+| Disputed areas | Pakistan-administered "Azad Kashmir" → Jammu and Kashmir; Gilgit-Baltistan, Shaksgam and Aksai Chin → Ladakh | Admin-1 follows the de facto line; the build script assigns the rest the way Survey of India's 2019 political map does. |
+| US | lower 48 + Alaska and Hawaii insets (d3 AlbersUsa layout) | Standard US layout viewers expect. |
+| Not used | GADM; community India maps (datameet etc.); US Census TIGER | GADM's licence bars commercial use without permission. Community maps were not reviewed in depth (licence and boundary accuracy vary). TIGER is public domain but US-only, and its host is blocked from this sandbox. |
+
+Why India's own outline: publishing a map of India whose external boundary differs from Survey of India's maps can be punished in India with up to six months' imprisonment and/or a fine ([Nyaaya summary](https://nyaaya.org/nyaaya-weekly/know-your-map-regulating-the-official-boundary-of-india/)). Our hi/te videos target Indian viewers and the channel owner is in India, so the India map always uses India's outline. Not legal advice; I am unsure how strictly this is applied to online video (confidence low). Natural Earth is a small-scale dataset: fine for explainers, not a substitute for Survey of India data where precision matters.
+
+Rebuild the map data (only when changing source or simplification): `pip install -r scripts/bit-maps/requirements.txt && python3 scripts/bit-maps/build.py`. It downloads the two files from the Natural Earth GitHub mirror, simplifies with mapshaper (topology kept, ~5%), projects (conic equal-area for India, AlbersUsa for the US) and writes `src/bit/maps/data/{india,us}.ts` (~50 KB each). Names (en/hi/te) come from `scripts/bit-maps/names.json`, not Natural Earth (its Hindi names had errors, it has no Telugu). Runtime projection for markers (`projection.ts`) is the same maths; a test compares it with the build script's own points.
+
+### What was tested (numbers and maps)
+
+| Tested | Not tested |
+|---|---|
+| 11 new unit tests: grouping + parity with Monodot `india.js`, compact words en/hi/te, signs and locking, unit factors, schema accept/reject, both maps complete with 3-language names, Aksai Chin and Gilgit inside Ladakh, projection = build script, markers inside their state, ₹ font wiring | Native review of Hindi/Telugu unit words and state names (drafted by me) |
+| `tsc` strict; existing demo story still validates; JSON Schema regenerated | Hindi render (schema-checked only); real phones and YouTube player |
+| Stills en + te × light + dark for all nine preview scenes; preview video en + te (estimated timing, no voice) | Legal review of the India map; Survey of India data itself |
 
 ## Sound pack (`src/bit/audio/`)
 

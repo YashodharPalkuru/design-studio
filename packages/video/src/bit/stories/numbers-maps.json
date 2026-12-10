@@ -1,0 +1,464 @@
+{
+ "$schema": "../../../schema/storyboard.schema.json",
+ "id": "numbers-maps-preview",
+ "title": {
+  "en": "Number and map pieces",
+  "hi": "संख्या और नक्शे",
+  "te": "సంఖ్యలు, మ్యాప్‌లు"
+ },
+ "fps": 30,
+ "format": "landscape",
+ "mode": "light",
+ "scenes": [
+  {
+   "id": "counter-inr",
+   "component": "Counter",
+   "narration": {
+    "en": "A mid-range car in India costs around {{price}}twelve and a half lakh rupees.",
+    "hi": "भारत में एक मिड-रेंज कार लगभग {{price}}साढ़े बारह लाख रुपये की होती है।",
+    "te": "భారతదేశంలో ఒక మధ్యస్థ కారు ధర సుమారు {{price}}పన్నెండున్నర లక్షల రూపాయలు."
+   },
+   "text": {
+    "en": "Sample: a mid-range car",
+    "hi": "नमूना: एक मिड-रेंज कार",
+    "te": "నమూనా: ఒక మధ్యస్థ కారు"
+   },
+   "props": {
+    "value": 1250000,
+    "currency": "INR",
+    "compact": true,
+    "kicker": {
+     "en": "Counter · ₹",
+     "hi": "काउंटर · ₹",
+     "te": "కౌంటర్ · ₹"
+    },
+    "at": "price",
+    "box": {
+     "x": 128,
+     "y": 200,
+     "w": 1664,
+     "h": 680
+    }
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "counter-usd",
+   "component": "Counter",
+   "narration": {
+    "en": "Now count in dollars: {{usd}}four point two billion.",
+    "hi": "अब डॉलर में गिनिए: {{usd}}चार दशमलव दो बिलियन।",
+    "te": "ఇప్పుడు డాలర్లలో లెక్కిద్దాం: {{usd}}నాలుగు పాయింట్ రెండు బిలియన్లు."
+   },
+   "text": {
+    "en": "Sample: a chip factory budget",
+    "hi": "नमूना: एक चिप फ़ैक्टरी का बजट",
+    "te": "నమూనా: ఒక చిప్ ఫ్యాక్టరీ బడ్జెట్"
+   },
+   "props": {
+    "value": 4200000000,
+    "currency": "USD",
+    "compact": true,
+    "accent": false,
+    "align": "center",
+    "kicker": {
+     "en": "Counter · $",
+     "hi": "काउंटर · $",
+     "te": "కౌంటర్ · $"
+    },
+    "at": "usd"
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "reveal",
+   "component": "BigReveal",
+   "narration": {
+    "en": "How many seconds are in a year? {{n}}Thirty-one million, five hundred fifty-seven thousand, six hundred.",
+    "hi": "एक साल में कितने सेकंड होते हैं? {{n}}तीन करोड़ पंद्रह लाख सत्तावन हज़ार छह सौ।",
+    "te": "ఒక సంవత్సరంలో ఎన్ని సెకన్లు? {{n}}మూడు కోట్ల పదిహేను లక్షల యాభై ఏడు వేల ఆరు వందలు."
+   },
+   "text": {
+    "en": "seconds in a year (365.25 days)",
+    "hi": "एक साल में सेकंड (365.25 दिन)",
+    "te": "ఒక సంవత్సరంలో సెకన్లు (365.25 రోజులు)"
+   },
+   "props": {
+    "value": 31557600,
+    "kicker": {
+     "en": "Big number",
+     "hi": "बड़ी संख्या",
+     "te": "పెద్ద సంఖ్య"
+    },
+    "compare": {
+     "en": "Same number, grouped the way each audience reads it.",
+     "hi": "वही संख्या, हर दर्शक के पढ़ने के तरीके से।",
+     "te": "అదే సంఖ్య, ప్రతి ప్రేక్షకుడు చదివే విధంగా."
+    },
+    "at": "n"
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "convert-miles",
+   "component": "UnitConvert",
+   "narration": {
+    "en": "How far is a five mile run? {{km}}Just over eight kilometres, or eight thousand metres.",
+    "hi": "पाँच मील की दौड़ कितनी लंबी है? {{km}}आठ किलोमीटर से थोड़ी ज़्यादा, यानी आठ हज़ार मीटर।",
+    "te": "ఐదు మైళ్ల పరుగు ఎంత దూరం? {{km}}ఎనిమిది కిలోమీటర్ల కంటే కొంచెం ఎక్కువ, అంటే ఎనిమిది వేల మీటర్లు."
+   },
+   "text": {
+    "en": "Unit converter",
+    "hi": "यूनिट कनवर्टर",
+    "te": "యూనిట్ కన్వర్టర్"
+   },
+   "props": {
+    "value": 5,
+    "from": "mi",
+    "to": [
+     "km",
+     "m"
+    ],
+    "at": "km"
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "convert-money",
+   "component": "UnitConvert",
+   "narration": {
+    "en": "What is one thousand dollars in rupees? {{inr}}About ninety-two thousand, at today's rate.",
+    "hi": "एक हज़ार डॉलर कितने रुपये हैं? {{inr}}आज की दर पर लगभग बानवे हज़ार।",
+    "te": "వెయ్యి డాలర్లు ఎన్ని రూపాయలు? {{inr}}ఈ రోజు రేటు ప్రకారం సుమారు తొంభై రెండు వేలు."
+   },
+   "text": {
+    "en": "Currency, with the rate's date",
+    "hi": "मुद्रा, दर की तारीख़ के साथ",
+    "te": "కరెన్సీ, రేటు తేదీతో"
+   },
+   "props": {
+    "value": 1000,
+    "from": "USD",
+    "to": "INR",
+    "rate": {
+     "value": 92.74,
+     "asOf": "10 Dec 2026",
+     "source": "Wise mid-market"
+    },
+    "at": "inr"
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "ladder-time",
+   "component": "ScaleLadder",
+   "narration": {
+    "en": "Each step is {{s1}}a thousand times longer: nanosecond, microsecond, {{s3}}millisecond, second.",
+    "hi": "हर कदम {{s1}}हज़ार गुना लंबा है: नैनोसेकंड, माइक्रोसेकंड, {{s3}}मिलीसेकंड, सेकंड।",
+    "te": "ప్రతి మెట్టు {{s1}}వెయ్యి రెట్లు పెద్దది: నానోసెకను, మైక్రోసెకను, {{s3}}మిల్లీసెకను, సెకను."
+   },
+   "text": {
+    "en": "Time ladder",
+    "hi": "समय की सीढ़ी",
+    "te": "కాలపు నిచ్చెన"
+   },
+   "props": {
+    "kind": "time",
+    "steps": [
+     {
+      "label": {
+       "en": "nanosecond",
+       "hi": "नैनोसेकंड",
+       "te": "నానోసెకను"
+      },
+      "value": 1e-09,
+      "display": "1 ns"
+     },
+     {
+      "label": {
+       "en": "microsecond",
+       "hi": "माइक्रोसेकंड",
+       "te": "మైక్రోసెకను"
+      },
+      "value": 1e-06,
+      "display": "1 µs",
+      "cue": "s1"
+     },
+     {
+      "label": {
+       "en": "millisecond",
+       "hi": "मिलीसेकंड",
+       "te": "మిల్లీసెకను"
+      },
+      "value": 0.001,
+      "display": "1 ms",
+      "cue": "s3"
+     },
+     {
+      "label": {
+       "en": "second",
+       "hi": "सेकंड",
+       "te": "సెకను"
+      },
+      "value": 1,
+      "display": "1 s",
+      "highlight": true
+     }
+    ]
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "ladder-size",
+   "component": "ScaleLadder",
+   "narration": {
+    "en": "A sheet of paper, {{pitch}}a cricket pitch, {{field}}a football field, {{km}}a square kilometre.",
+    "hi": "एक काग़ज़, {{pitch}}क्रिकेट पिच, {{field}}फ़ुटबॉल मैदान, {{km}}एक वर्ग किलोमीटर।",
+    "te": "ఒక కాగితం, {{pitch}}క్రికెట్ పిచ్, {{field}}ఫుట్‌బాల్ మైదానం, {{km}}ఒక చదరపు కిలోమీటరు."
+   },
+   "text": {
+    "en": "Size ladder · area-true squares",
+    "hi": "आकार की सीढ़ी · क्षेत्रफल के अनुपात में",
+    "te": "పరిమాణపు నిచ్చెన · వైశాల్యానికి సరిపడా"
+   },
+   "props": {
+    "kind": "size",
+    "unit": "m²",
+    "steps": [
+     {
+      "label": {
+       "en": "A4 sheet",
+       "hi": "A4 काग़ज़",
+       "te": "A4 కాగితం"
+      },
+      "value": 0.06237,
+      "display": "0.062 m²",
+      "sub": {
+       "en": "210 × 297 mm",
+       "hi": "210 × 297 mm",
+       "te": "210 × 297 mm"
+      }
+     },
+     {
+      "label": {
+       "en": "Cricket pitch",
+       "hi": "क्रिकेट पिच",
+       "te": "క్రికెట్ పిచ్"
+      },
+      "value": 61.37,
+      "display": "61 m²",
+      "sub": {
+       "en": "22 yd × 10 ft",
+       "hi": "22 गज × 10 फ़ुट",
+       "te": "22 గజాలు × 10 అడుగులు"
+      },
+      "cue": "pitch"
+     },
+     {
+      "label": {
+       "en": "Football pitch",
+       "hi": "फ़ुटबॉल मैदान",
+       "te": "ఫుట్‌బాల్ మైదానం"
+      },
+      "value": 7140,
+      "display": "7,140 m²",
+      "sub": {
+       "en": "105 × 68 m",
+       "hi": "105 × 68 m",
+       "te": "105 × 68 m"
+      },
+      "cue": "field"
+     },
+     {
+      "label": {
+       "en": "1 km²",
+       "hi": "1 km²",
+       "te": "1 km²"
+      },
+      "value": 1000000,
+      "display": "1 km²",
+      "sub": {
+       "en": "140 football pitches",
+       "hi": "140 फ़ुटबॉल मैदान",
+       "te": "140 ఫుట్‌బాల్ మైదానాలు"
+      },
+      "cue": "km",
+      "highlight": true
+     }
+    ]
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "map-india",
+   "component": "Map",
+   "narration": {
+    "en": "Telangana and Andhra Pradesh {{zoom}}split in 2014. {{cities}}Here are three of their biggest cities.",
+    "hi": "तेलंगाना और आंध्र प्रदेश {{zoom}}2014 में अलग हुए। {{cities}}ये हैं इनके तीन बड़े शहर।",
+    "te": "తెలంగాణ, ఆంధ్రప్రదేశ్ {{zoom}}2014లో విడిపోయాయి. {{cities}}ఇవి వాటిలోని మూడు పెద్ద నగరాలు."
+   },
+   "text": {
+    "en": "India · states",
+    "hi": "भारत · राज्य",
+    "te": "భారతదేశం · రాష్ట్రాలు"
+   },
+   "props": {
+    "map": "india",
+    "highlight": [
+     {
+      "id": "TG"
+     },
+     {
+      "id": "AP",
+      "tone": "soft"
+     }
+    ],
+    "zoom": [
+     {
+      "to": [
+       "TG",
+       "AP"
+      ],
+      "at": "zoom"
+     }
+    ],
+    "markers": [
+     {
+      "lon": 78.4867,
+      "lat": 17.385,
+      "label": {
+       "en": "Hyderabad",
+       "hi": "हैदराबाद",
+       "te": "హైదరాబాద్"
+      },
+      "cue": "cities"
+     },
+     {
+      "lon": 83.2185,
+      "lat": 17.6868,
+      "label": {
+       "en": "Visakhapatnam",
+       "hi": "विशाखापत्तनम",
+       "te": "విశాఖపట్నం"
+      },
+      "tone": "ink"
+     },
+     {
+      "lon": 80.648,
+      "lat": 16.5062,
+      "label": {
+       "en": "Vijayawada",
+       "hi": "विजयवाड़ा",
+       "te": "విజయవాడ"
+      },
+      "tone": "ink"
+     }
+    ]
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  },
+  {
+   "id": "map-us",
+   "component": "Map",
+   "narration": {
+    "en": "A US map can carry data too. {{tx}}Texas stands out. These values are only a sample.",
+    "hi": "अमेरिका का नक्शा भी डेटा दिखा सकता है। {{tx}}टेक्सस सबसे अलग है। ये मान सिर्फ़ नमूना हैं।",
+    "te": "అమెరికా మ్యాప్ కూడా డేటా చూపగలదు. {{tx}}టెక్సాస్ ప్రత్యేకంగా ఉంది. ఈ విలువలు నమూనా మాత్రమే."
+   },
+   "text": {
+    "en": "Sample data, not real",
+    "hi": "नमूना डेटा, असली नहीं",
+    "te": "నమూనా డేటా, నిజం కాదు"
+   },
+   "props": {
+    "map": "us",
+    "values": {
+     "TX": 95,
+     "CA": 80,
+     "NY": 60,
+     "FL": 55,
+     "WA": 45,
+     "IL": 40,
+     "GA": 30,
+     "NC": 28,
+     "AZ": 25,
+     "CO": 22,
+     "OH": 20,
+     "MI": 18,
+     "PA": 35,
+     "VA": 26,
+     "MA": 24,
+     "NJ": 21,
+     "OR": 15,
+     "MN": 14,
+     "UT": 12,
+     "NV": 10
+    },
+    "legend": {
+     "title": {
+      "en": "Sample index",
+      "hi": "नमूना सूचकांक",
+      "te": "నమూనా సూచిక"
+     }
+    },
+    "highlight": [
+     {
+      "id": "TX",
+      "tone": "ink",
+      "value": "95",
+      "cue": "tx"
+     }
+    ],
+    "markers": [
+     {
+      "lon": -97.7431,
+      "lat": 30.2672,
+      "label": {
+       "en": "Austin",
+       "hi": "ऑस्टिन",
+       "te": "ఆస్టిన్"
+      },
+      "cue": "tx"
+     }
+    ]
+   },
+   "motion": {
+    "enter": "fade",
+    "exit": "fade",
+    "camera": "static"
+   }
+  }
+ ]
+}

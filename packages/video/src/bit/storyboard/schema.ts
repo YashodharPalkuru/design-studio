@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
 import { ICON_NAMES } from '../icons/library.ts';
 import { WAVES } from '../diagrams/math.ts';
+import { numberMapProps } from '../data-viz/schema.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -67,6 +68,15 @@ const PropsRaw = {
   Cutaway: z.object({ title: Text.optional(), parts: z.array(z.object({ icon: IconName, label: Text.optional(), highlight: z.boolean().optional() })).min(1), x: z.number().optional(), y: z.number().optional(), w: z.number().optional(), h: z.number().optional(), open: At, at: At }),
   Split: z.object({ left: SplitSide, right: SplitSide, y: z.number().optional(), h: z.number().optional(), at: At }),
   ZoomIn: z.object({ icon: IconName, zoomIcon: IconName, x: z.number().optional(), y: z.number().optional(), size: z.number().optional(), focus: z.object({ dx: z.number(), dy: z.number(), r: z.number() }).optional(), to: z.object({ x: z.number(), y: z.number(), r: z.number() }).optional(), label: Text.optional(), at: At }),
+  // Scene templates (templates/scenes.tsx). Timeline template = Timeline above.
+  ColdOpen: z.object({ text: Text.optional(), accent: Text.optional(), kicker: Text.optional(), icon: IconName.optional(), inverse: z.boolean().optional(), at: At }),
+  Hook: z.object({ question: Text.optional(), accent: Text.optional(), promises: z.array(z.union([Text, z.object({ text: Text, cue: z.string().optional() })])).min(1).max(3), label: Text.optional(), icon: IconName.optional(), at: At }),
+  Steps: z.object({ title: Text.optional(), steps: z.array(z.object({ icon: IconName, label: Text, sub: Text.optional(), cue: z.string().optional() })).min(2).max(4), stepLabel: Text.optional(), at: At }),
+  MythFact: z.object({ myth: Text, fact: Text, icon: IconName.optional(), reveal: At, mythLabel: Text.optional(), factLabel: Text.optional(), at: At }),
+  Compare: z.object({ a: z.object({ title: Text, icon: IconName.optional() }), b: z.object({ title: Text, icon: IconName.optional() }), rows: z.array(z.object({ label: Text, a: Text, b: Text, win: z.enum(['a', 'b']).optional(), cue: z.string().optional() })).min(1).max(5), vsLabel: Text.optional(), at: At }),
+  Recap: z.object({ title: Text.optional(), points: z.array(z.union([Text, z.object({ text: Text, icon: IconName.optional(), cue: z.string().optional() })])).min(1).max(5), at: At }),
+  Outro: z.object({ text: Text.optional(), accent: Text.optional(), next: Text.optional(), handle: z.string().optional(), subscribeLabel: Text.optional(), nextLabel: Text.optional(), guides: z.boolean().optional().describe('dashed end-screen slots (preview only)'), at: At }),
+  ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;

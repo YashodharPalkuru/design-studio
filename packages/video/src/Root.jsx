@@ -8,6 +8,9 @@ import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
 import { Banner, EndScreen, PlaylistCover, Profile, ShortsCover } from './bit/branding/Branding.tsx';
 import { BANNER, END_SCREEN, PLAYLIST, PROFILE, SHORTS, WATERMARK } from './bit/branding/specs.ts';
+import { ThumbnailStill as BitThumbnail } from './bit/thumbs/Thumbnail.tsx';
+import thumbs from './bit/stories/thumbs.json';
+import templates from './bit/stories/templates.json';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -32,6 +35,9 @@ export function Root() {
       <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light', sheet: 'poses', look: 'bit' }} />
       <Still id="BitIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ mode: 'light', page: 0 }} />
       <Composition id="BitParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{ mode: 'light' }} />
+      <Composition id="BitTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
+      {/* Thumbnails: a short composition so entry springs settle; render the last frame at scale 2 (3840 x 2160). */}
+      <Composition id="BitThumb" component={BitThumbnail} width={1920} height={1080} fps={30} durationInFrames={60} defaultProps={{ thumb: thumbs.thumbs[0], lang: 'en', variant: 'A', guides: false }} />
       <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
       {/* @BitExplorer channel art (src/bit/branding). Render all: npm run bit:branding */}
       <Still id="BitBanner" component={Banner} width={BANNER.width} height={BANNER.height} defaultProps={{ mode: 'light', guides: false }} />
