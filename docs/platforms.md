@@ -19,7 +19,7 @@ One look, native behaviour. Tokens are shared; interaction follows each platform
 
 ## Grid
 
-Use `Container`, `Grid` + `Col`, `Stack` from `@studio/monodot-react`. Display type steps down below 600px (`type.*.font-size-compact` tokens for native).
+Use `Container`, `Grid` + `Col`, `Stack` from `@studio/monodot-react`. Inside `AppShell` (and inside a `Col`) the column count follows the content width, so the sidebar can't push a 12-column layout into 650px; standalone pages follow the window. Display type steps down below 600px (`type.*.font-size-compact` tokens for native).
 
 | Width | Columns | Margin | Gutter |
 |---|---|---|---|

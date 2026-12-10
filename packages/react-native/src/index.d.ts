@@ -7,11 +7,11 @@ export declare function useReducedMotion(): boolean;
 export declare const tokenSets: { dark: any; light: any };
 export declare const defaultFonts: Record<string, string>;
 export declare const alpha: (hex: string, a: number) => string;
-type Variant = 'display-xl' | 'display-l' | 'display-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption';
+type Variant = 'display-xl' | 'display-l' | 'display-m' | 'headline-l' | 'headline-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption';
 export declare function Text(p: React.ComponentProps<typeof import('react-native').Text> & { variant?: Variant; tone?: 'secondary'; style?: StyleProp<TextStyle> }): React.ReactElement;
 export declare function Icon(p: { name: string; size?: number; color?: string; label?: string }): React.ReactElement;
-export declare function Button(p: { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: string; loading?: boolean; disabled?: boolean; onPress?: () => void; accessibilityLabel?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function IconButton(p: { icon: string; label: string; variant?: 'ghost' | 'primary' | 'secondary'; size?: 'md' | 'sm'; disabled?: boolean; onPress?: () => void }): React.ReactElement;
+export declare function Button(p: { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: string; loading?: boolean; disabled?: boolean; onPress?: () => void; accessibilityLabel?: string; /** Opens with Linking; announced as a link. */ href?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function IconButton(p: { icon: string; label: string; variant?: 'ghost' | 'primary' | 'secondary'; size?: 'md' | 'sm'; disabled?: boolean; onPress?: () => void; href?: string }): React.ReactElement;
 export declare function Input(p: React.ComponentProps<typeof import('react-native').TextInput> & { label?: string; hint?: string; error?: string; disabled?: boolean }): React.ReactElement;
 export declare function Toggle(p: { label: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
 export declare function Checkbox(p: { label: string; description?: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
@@ -31,3 +31,13 @@ export declare function EmptyState(p: { glyph?: string; title: string; body?: st
 export declare function Dialog(p: { open: boolean; onClose?: () => void; title: string; children?: React.ReactNode; actions?: React.ReactNode }): React.ReactElement;
 export declare function Tabs(p: { tabs: { id: string; label: string; content: React.ReactNode }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; label?: string }): React.ReactElement;
 export declare function Link(p: { href?: string; onPress?: () => void; children?: React.ReactNode }): React.ReactElement;
+
+export declare function Timeline(p: { items: { id?: string; title: React.ReactNode; meta?: React.ReactNode; subtitle?: React.ReactNode; content?: React.ReactNode; current?: boolean }[]; label?: string }): React.ReactElement;
+/* Charts (react-native-svg). One accessible image per chart; no table view on native. */
+type Series = { key: string; label: string };
+type XY<R> = { title?: string; data: R[]; x: keyof R & string; series: Series[]; width?: number; height?: number; format?: (v: number) => string; xFormat?: (v: any) => string; palette?: 'auto' | 'mono' | 'categorical' };
+export declare function LineChart<R extends Record<string, any>>(p: XY<R> & { area?: boolean; zero?: boolean; highlight?: string }): React.ReactElement;
+export declare function AreaChart<R extends Record<string, any>>(p: XY<R> & { zero?: boolean; highlight?: string }): React.ReactElement;
+export declare function BarChart<R extends Record<string, any>>(p: XY<R> & { highlight?: any; valueLabels?: 'auto' | boolean }): React.ReactElement;
+export declare function DonutChart(p: { title?: string; data: { label: string; value: number }[]; format?: (v: number) => string; highlight?: string; centerLabel?: string; centerValue?: string; size?: number; max?: number; otherLabel?: string }): React.ReactElement;
+export declare function Sparkline(p: { data: number[]; label: string; width?: number; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean }): React.ReactElement;

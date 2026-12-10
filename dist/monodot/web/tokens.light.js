@@ -129,6 +129,36 @@ export const TypeDisplayMFontSize = "32px";
 export const TypeDisplayMLineHeight = "36px";
 export const TypeDisplayMFontWeight = 700;
 export const TypeDisplayMLetterSpacing = "0.64px";
+export const TypeHeadlineLFontFamily = [
+  "Inter",
+  "Noto Sans",
+  "Noto Sans Devanagari",
+  "Noto Sans Telugu",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+];
+export const TypeHeadlineLFontSize = "56px"; // Large sans headline for words (hero, page title). Display styles are for numbers and short codes.
+export const TypeHeadlineLLineHeight = "60px";
+export const TypeHeadlineLFontWeight = 500;
+export const TypeHeadlineLLetterSpacing = "-1.68px";
+export const TypeHeadlineLFontSizeCompact = "36px"; // Use below 600px / on phones.
+export const TypeHeadlineLLineHeightCompact = "40px";
+export const TypeHeadlineMFontFamily = [
+  "Inter",
+  "Noto Sans",
+  "Noto Sans Devanagari",
+  "Noto Sans Telugu",
+  "Helvetica Neue",
+  "Arial",
+  "sans-serif",
+];
+export const TypeHeadlineMFontSize = "40px"; // Sans section headline.
+export const TypeHeadlineMLineHeight = "44px";
+export const TypeHeadlineMFontWeight = 500;
+export const TypeHeadlineMLetterSpacing = "-1px";
+export const TypeHeadlineMFontSizeCompact = "30px"; // Use below 600px / on phones.
+export const TypeHeadlineMLineHeightCompact = "36px";
 export const TypeTitleFontFamily = [
   "Inter",
   "Noto Sans",

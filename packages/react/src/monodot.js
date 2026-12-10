@@ -3,6 +3,8 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ICONS, ALIASES } from './icons.js';
+import { themeScript, createThemeScript, getThemePreference, setTheme, subscribeTheme, themeSnapshot } from './theme.js';
+export { themeScript, createThemeScript, getThemePreference, setTheme };
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -26,16 +28,33 @@ export function Icon({ name, icon, size, label, className }) {
 }
 
 /* ---------- Actions ---------- */
+// http(s) link to another origin. Used by Link, Button and IconButton with href.
+const isExternal = (href) => /^https?:\/\//.test(href || '') && !(typeof window !== 'undefined' && String(href).startsWith(window.location.origin));
+const NEW_TAB = ' (opens in a new tab)';
+// With href, Button and IconButton render <a> (navigation) with the same look. Disabled links lose href and get aria-disabled.
+function linkProps(p, omitKeys) {
+  const ext = p.external ?? isExternal(p.href);
+  return { ...omit(p, [...omitKeys, 'external', 'disabled', 'type', 'href']), href: p.disabled ? undefined : p.href, 'aria-disabled': p.disabled || undefined,
+    role: p.disabled ? 'link' : undefined, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ext };
+}
 export function Button(p) {
   const v = p.variant || 'secondary';
-  return h('button', { type: 'button', ...omit(p, ['variant', 'size', 'icon', 'loading', 'className', 'children']),
-    disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined,
-    className: cx('md-btn', 'md-btn-' + v, p.size === 'sm' && 'md-btn-sm', p.className) },
-  p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { icon: p.icon, size: 'sm' }) : null, p.children);
+  const className = cx('md-btn', 'md-btn-' + v, p.size === 'sm' && 'md-btn-sm', p.className);
+  const lead = p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { icon: p.icon, size: 'sm' }) : null;
+  if (p.href != null) {
+    const { ext, ...a } = linkProps(p, ['variant', 'size', 'icon', 'loading', 'className', 'children']);
+    return h('a', { ...a, className }, lead, p.children, ext ? h('span', { className: 'md-visually-hidden' }, NEW_TAB) : null);
+  }
+  return h('button', { type: 'button', ...omit(p, ['variant', 'size', 'icon', 'loading', 'className', 'children', 'external']),
+    disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined, className }, lead, p.children);
 }
 export function IconButton(p) {
-  return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className']), 'aria-label': p.label, title: p.label,
-    className: cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className) }, h(Icon, { icon: p.icon }));
+  const className = cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className);
+  if (p.href != null) {
+    const { ext, ...a } = linkProps(p, ['icon', 'label', 'variant', 'size', 'className']);
+    return h('a', { ...a, 'aria-label': p.label + (ext ? NEW_TAB : ''), title: p.label, className }, h(Icon, { icon: p.icon }));
+  }
+  return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className', 'external']), 'aria-label': p.label, title: p.label, className }, h(Icon, { icon: p.icon }));
 }
 
 /* ---------- Forms ---------- */
@@ -126,9 +145,9 @@ export function NavBar({ items, value, defaultValue, onChange, label, className 
     items.map((it) => h('button', { key: it.id, className: 'md-nav-item', 'aria-current': it.id === cur ? 'page' : undefined, 'aria-label': it.label, title: it.label,
       onClick: () => { set(it.id); onChange && onChange(it.id); } }, h(Icon, { icon: it.icon }), h('span', { className: 'md-nav-dot' }))));
 }
-export function TopBar({ title, onBack, actions, className }) {
+export function TopBar({ title, onBack, leading, actions, className }) {
   return h('header', { className: cx('md-topbar', className) },
-    onBack ? h(IconButton, { icon: 'chevron-left', label: 'Back', variant: 'ghost', onClick: onBack }) : null,
+    onBack ? h(IconButton, { icon: 'chevron-left', label: 'Back', variant: 'ghost', onClick: onBack }) : leading ? h('div', { className: 'md-topbar-leading' }, leading) : null,
     h('h1', { className: 'md-topbar-title' }, title), h('div', { className: 'md-topbar-actions' }, actions));
 }
 export function Sidebar({ items, value, defaultValue, onChange, collapsed, header, footer, label, className }) {
@@ -228,12 +247,16 @@ export function ToastProvider({ children, duration = 4000 }) {
   return h(ToastCtx.Provider, { value: toast }, children, typeof document !== 'undefined' ? createPortal(region, document.body) : null);
 }
 export const useToast = () => { const t = React.useContext(ToastCtx); if (!t) throw new Error('useToast needs <ToastProvider>'); return t; };
+// A tooltip must be reachable by keyboard: a non-interactive child (Badge, Icon, text) is wrapped in a focusable span.
+const FOCUSABLE = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', Button, IconButton, Link]);
+const focusable = (el) => FOCUSABLE.has(el.type) || el.props.tabIndex != null;
 export function Tooltip({ content, children, placement = 'top' }) {
+  const child = React.Children.only(children);
   const id = React.useId(); const [open, setOpen] = React.useState(false); const timer = React.useRef();
   const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 400); };
   const hide = () => { clearTimeout(timer.current); setOpen(false); };
   return h('span', { className: 'md-tip-wrap', onMouseEnter: show, onMouseLeave: hide, onFocus: () => setOpen(true), onBlur: hide, onKeyDown: (e) => e.key === 'Escape' && hide() },
-    React.cloneElement(React.Children.only(children), { 'aria-describedby': id }),
+    focusable(child) ? React.cloneElement(child, { 'aria-describedby': id }) : h('span', { className: 'md-tip-target', tabIndex: 0, 'aria-describedby': id }, child),
     h('span', { role: 'tooltip', id, className: cx('md-tip', 'md-tip-' + placement, open && 'is-open') }, content));
 }
 export function Menu({ label, icon = 'more', items, align = 'end' }) {
@@ -272,18 +295,18 @@ export function AppShell({ items, value, defaultValue, onChange, title, onBack, 
   return h('div', { className: cx('md-shell', className) },
     h('div', { className: 'md-shell-inner' },
       h('div', { className: 'md-shell-side' }, h(Sidebar, { items, value: cur, onChange: pick, header: brand })),
-      h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions }), h('main', { className: 'md-shell-content' }, children)),
+      h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions, leading: brand ? h('div', { className: 'md-shell-brand' }, brand) : null }), h('main', { className: 'md-shell-content' }, children)),
       h('div', { className: 'md-shell-bottom' }, h(NavBar, { items, value: cur, onChange: pick }))));
 }
 
 /* ---------- Text, Link, Divider ---------- */
-const TEXT_TAGS = { 'display-xl': 'div', 'display-l': 'div', 'display-m': 'div', title: 'h1', heading: 'h2', body: 'p', 'body-s': 'p', label: 'span', caption: 'span' };
+const TEXT_TAGS = { 'display-xl': 'div', 'display-l': 'div', 'display-m': 'div', 'headline-l': 'h1', 'headline-m': 'h2', title: 'h1', heading: 'h2', body: 'p', 'body-s': 'p', label: 'span', caption: 'span' };
 // variant = a type style from the tokens. tone 'secondary' uses ink-2. Pick `as` for the right heading level; the style does not depend on the tag.
 export function Text({ variant = 'body', as, tone, className, children, ...rest }) {
   return h(as || TEXT_TAGS[variant] || 'p', { ...rest, className: cx('md-text', 'md-text-' + variant, tone === 'secondary' && 'is-secondary', className) }, children);
 }
 export function Link({ href, external, className, children, ...rest }) {
-  const ext = external ?? (/^https?:\/\//.test(href || '') && typeof window !== 'undefined' && !String(href).startsWith(window.location.origin));
+  const ext = external ?? (typeof window !== 'undefined' && isExternal(href));
   return h('a', { href, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...rest, className: cx('md-link', className) },
     children, ext ? h(Icon, { name: 'external-link', size: 'sm', className: 'md-link-ext' }) : null, ext ? h('span', { className: 'md-visually-hidden' }, ' (opens in a new tab)') : null);
 }
@@ -422,37 +445,43 @@ export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, c
       h(IconButton, { icon: 'x', label: `Remove ${f.name}`, variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
 }
 
+/* ---------- SiteHeader: website header with nav ---------- */
+// Brand left, links inline at 905px+ of its own width, a menu button with a disclosure panel below that.
+// links: [{ label, href, current }]. current sets aria-current="page". Escape or picking a link closes the panel.
+export function SiteHeader({ brand, links = [], actions, label = 'Main', sticky = true, className }) {
+  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef();
+  React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
+    document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [open]);
+  const list = (cls) => h('ul', { className: cls }, links.map((l) => h('li', { key: l.href + l.label },
+    h('a', { href: l.href, className: 'md-site-link', 'aria-current': l.current ? 'page' : undefined, onClick: () => setOpen(false) }, l.label))));
+  return h('header', { className: cx('md-site', sticky && 'is-sticky', open && 'is-open', className) },
+    h('div', { className: 'md-site-bar' },
+      brand ? h('div', { className: 'md-site-brand' }, brand) : null,
+      links.length ? h('nav', { className: 'md-site-nav', 'aria-label': label }, list('md-site-list')) : null,
+      h('div', { className: 'md-site-actions' }, actions,
+        links.length ? h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost md-site-menu', 'aria-expanded': open, 'aria-controls': id,
+          'aria-label': 'Menu', onClick: () => setOpen((o) => !o) }, h(Icon, { icon: open ? 'x' : 'menu' })) : null)),
+    links.length ? h('nav', { id, className: 'md-site-panel', 'aria-label': label, hidden: !open }, list('md-site-panel-list')) : null);
+}
+
+/* ---------- Timeline ---------- */
+// Ordered events (work history, releases). Newest first is the caller's choice. Dots are decoration; dates are text.
+export function Timeline({ items, label, headingLevel = 3, className }) {
+  return h('ol', { className: cx('md-timeline', className), 'aria-label': label },
+    items.map((it, i) => h('li', { key: it.id ?? i, className: cx('md-tl-item', it.current && 'is-current') },
+      h('span', { className: 'md-tl-dot', 'aria-hidden': true }),
+      h('div', { className: 'md-tl-body' },
+        it.meta ? h('p', { className: 'md-tl-meta' }, it.meta) : null,
+        h('h' + headingLevel, { className: 'md-tl-title' }, it.title),
+        it.subtitle ? h('p', { className: 'md-tl-sub' }, it.subtitle) : null,
+        it.content ? h('div', { className: 'md-tl-content' }, it.content) : null))));
+}
+
 /* ---------- Theme ---------- */
-// Sets <html data-theme>. Dark is the default. 'system' follows prefers-color-scheme and updates live.
-const THEME_KEY = 'monodot-theme';
-const themeSubs = new Set();
-const prefersLight = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches;
-const resolveTheme = (p) => (p === 'system' ? (prefersLight() ? 'light' : 'dark') : p === 'light' ? 'light' : 'dark');
-export const themeScript = "try{var t=localStorage.getItem('monodot-theme');if(t==='system')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}";
-let themePref = null;
-export function getThemePreference() {
-  if (themePref) return themePref;
-  try { const v = localStorage.getItem(THEME_KEY); if (v === 'light' || v === 'dark' || v === 'system') return v; } catch (e) { /* no storage */ }
-  return 'dark';
-}
-export function setTheme(preference, { persist = true } = {}) {
-  themePref = preference;
-  if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', resolveTheme(preference));
-  if (persist) { try { localStorage.setItem(THEME_KEY, preference); } catch (e) { /* no storage */ } }
-  themeSubs.forEach((f) => f());
-}
-const subscribeTheme = (f) => {
-  themeSubs.add(f);
-  // Without themeScript the page starts dark; apply a saved preference once React mounts.
-  if (typeof document !== 'undefined') { const want = resolveTheme(getThemePreference()); if (document.documentElement.getAttribute('data-theme') !== want) document.documentElement.setAttribute('data-theme', want); }
-  const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
-  const onSys = () => { if (getThemePreference() === 'system') setTheme('system', { persist: false }); };
-  mq && mq.addEventListener && mq.addEventListener('change', onSys);
-  return () => { themeSubs.delete(f); mq && mq.removeEventListener && mq.removeEventListener('change', onSys); };
-};
-const themeSnapshot = () => getThemePreference() + ':' + resolveTheme(getThemePreference());
-export function useTheme() {
-  const snap = React.useSyncExternalStore(subscribeTheme, themeSnapshot, () => 'dark:dark');
+// React binding for ./theme.js. fallback: preference used when nothing is saved (default 'dark').
+export function useTheme({ fallback = 'dark' } = {}) {
+  const sub = React.useCallback((f) => subscribeTheme(f, fallback), [fallback]);
+  const snap = React.useSyncExternalStore(sub, () => themeSnapshot(fallback), () => fallback === 'light' ? 'light:light' : fallback + ':dark');
   const [preference, theme] = snap.split(':');
   return { preference, theme, setTheme: React.useCallback((p) => setTheme(p), []) };
 }
