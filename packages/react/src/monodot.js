@@ -166,11 +166,16 @@ export function Avatar({ name = '', src, size = 'md', className }) {
   return h('span', { className: cx('md-avatar', 'md-avatar-' + size, className), role: 'img', 'aria-label': name || 'Avatar' },
     src ? h('img', { src, alt: '' }) : h('span', { 'aria-hidden': true }, initials || '·'));
 }
-export function Table({ columns, rows, caption, rowKey = 'id', className }) {
-  return h('div', { className: cx('md-table-wrap', className), tabIndex: 0, role: 'region', 'aria-label': caption },
+// loading: shows skeleton rows. rows empty + `empty`: shows a message row instead of an empty body.
+export function Table({ columns, rows, caption, rowKey = 'id', loading, loadingRows = 4, empty, className }) {
+  const cols = columns.length;
+  const body = loading ? Array.from({ length: loadingRows }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, columns.map((c) => h('td', { key: c.key }, h(Skeleton, { height: 14, width: c.numeric ? '40%' : '70%' })))))
+    : rows.length === 0 ? h('tr', { key: 'empty' }, h('td', { colSpan: cols, className: 'md-table-empty' }, empty || 'No data'))
+    : rows.map((r, i) => h('tr', { key: r[rowKey] ?? i }, columns.map((c) => h('td', { key: c.key, className: c.numeric ? 'is-num' : undefined }, c.render ? c.render(r) : r[c.key]))));
+  return h('div', { className: cx('md-table-wrap', className), tabIndex: 0, role: 'region', 'aria-label': caption, 'aria-busy': loading || undefined },
     h('table', { className: 'md-table' }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null,
       h('thead', null, h('tr', null, columns.map((c) => h('th', { key: c.key, scope: 'col', className: c.numeric ? 'is-num' : undefined }, c.label)))),
-      h('tbody', null, rows.map((r, i) => h('tr', { key: r[rowKey] ?? i }, columns.map((c) => h('td', { key: c.key, className: c.numeric ? 'is-num' : undefined }, c.render ? c.render(r) : r[c.key])))))));
+      h('tbody', null, body)));
 }
 
 /* ---------- Feedback ---------- */

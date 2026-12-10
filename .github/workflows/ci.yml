@@ -48,6 +48,8 @@ jobs:
         run: |
           npm run icons
           npm run artifact
+          npm run figma
+          npm run docs
       - name: Generated files are committed
         run: |
           git diff --exit-code -- dist packages/react/src/icons.js

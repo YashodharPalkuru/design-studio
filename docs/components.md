@@ -2,7 +2,7 @@
 
 Web components live in `packages/react`. Native teams build from this table plus `component.*` tokens. Native implementations are **not built yet**; mapping shows the closest platform control to wrap.
 
-## Inventory (29)
+## Inventory (43)
 
 | Component | Purpose | States | Key tokens | React Native | Flutter | SwiftUI | Compose |
 |---|---|---|---|---|---|---|---|
@@ -34,6 +34,17 @@ Web components live in `packages/react`. Native teams build from this table plus
 | Toast | Brief result, optional undo | neutral, alert | `component.toast.*` | custom / burnt | SnackBar | custom overlay | Snackbar |
 | Tooltip | Name of an icon control | hidden, shown | `component.tooltip.*` | — (use labels) | Tooltip | .help() (macOS) | PlainTooltip |
 | Menu | Overflow actions | open, item focus, danger | `component.menu.*` | ActionSheet / context menu | PopupMenuButton | Menu | DropdownMenu |
+| Text | Type styles from tokens, correct heading level | – | `type.*` | Text + style | Text + TextStyle | Text + font | Text + TextStyle |
+| Link | Navigation text link; external opens new tab | hover, pressed, focus | `ink` | Text onPress / Linking | InkWell + Text | Link | ClickableText |
+| Divider | Separator, optional label | horizontal, vertical, labelled | `line` | View | Divider | Divider | HorizontalDivider |
+| Chip | Filter or tag; toggle or removable | default, selected, pressed, focus, disabled | `inverse` | Pressable | FilterChip | custom capsule | FilterChip |
+| Alert | Inline message; error is assertive | info, error | `accent-soft`, `accent-text` | View + accessibilityRole alert | Container + Semantics | custom | Card + semantics |
+| Accordion | Expand/collapse sections | collapsed, expanded, focus | `surface`, `line` | custom + LayoutAnimation | ExpansionTile | DisclosureGroup | AnimatedVisibility |
+| Breadcrumb | Location trail; last item current | – | `ink-2` | custom Text row | custom Row | custom | custom Row |
+| Pagination | Page numbers, prev/next | current, disabled ends | `inverse` | custom | custom | custom | custom |
+| Popover | Non-modal panel by a button | closed, open | `surface`, `shadow-2` | Modal (transparent) | MenuAnchor / OverlayPortal | .popover | Popup |
+| Combobox | Type to filter, pick one | closed, open, active option, empty, error | `component.input.*` | custom (TextInput + list) | Autocomplete / DropdownMenu editable | custom | ExposedDropdownMenu editable |
+| FileUpload | Drop zone + file list, type/size checks | idle, drag, error | `line-strong`, `surface` | document-picker | file_picker | fileImporter | ActivityResultContracts |
 | Icon | Lucide, 24px, 1.5 stroke, round caps | sm 20, md 24 | `size.icon*` | lucide-react-native@1.89.0 (`strokeWidth={1.5}`) | vendored SVGs via flutter_svg | vendored SVGs (asset catalog) | vendored SVGs → Vector Drawables |
 
 ## Writing rules

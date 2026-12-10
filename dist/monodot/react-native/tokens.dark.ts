@@ -65,7 +65,23 @@ export const tokens = {
     "inverse": "#ffffff",
     "on-inverse": "#000000",
     "focus": "#ff4d52",
-    "scrim": "#000000a3"
+    "scrim": "#000000a3",
+    "chart": {
+      "cat-1": "#338ced",
+      "cat-2": "#e76624",
+      "cat-3": "#00a888",
+      "cat-4": "#d28e05",
+      "cat-5": "#e24d8b",
+      "cat-6": "#0aac23",
+      "seq-1": "#555555",
+      "seq-2": "#6e6e6e",
+      "seq-3": "#8a8a8a",
+      "seq-4": "#b8b8b8",
+      "seq-5": "#ffffff",
+      "div-neg": "#ff4d52",
+      "div-pos": "#b8b8b8",
+      "div-mid": "#2a2a2a"
+    }
   },
   "radius": {
     "0": 0,

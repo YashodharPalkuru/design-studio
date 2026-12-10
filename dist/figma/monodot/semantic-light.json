@@ -1,0 +1,111 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.50}"
+    },
+    "surface": {
+      "$value": "{color.neutral.0}"
+    },
+    "surface-2": {
+      "$value": "{color.neutral.100}"
+    },
+    "ink": {
+      "$value": "{color.neutral.1000}"
+    },
+    "ink-2": {
+      "$value": "{color.neutral.700}"
+    },
+    "ink-3": {
+      "$value": "{color.neutral.500}"
+    },
+    "line": {
+      "$value": "{color.neutral.150}"
+    },
+    "line-strong": {
+      "$value": "{color.neutral.450}"
+    },
+    "accent": {
+      "$value": "{color.red.500}"
+    },
+    "on-accent": {
+      "$value": "{color.neutral.0}"
+    },
+    "accent-text": {
+      "$value": "{color.red.500}"
+    },
+    "accent-soft": {
+      "$value": "{color.red.50}"
+    },
+    "inverse": {
+      "$value": "{color.neutral.1000}"
+    },
+    "on-inverse": {
+      "$value": "{color.neutral.0}"
+    },
+    "focus": {
+      "$value": "{color.red.500}"
+    },
+    "scrim": {
+      "$value": "#00000066"
+    },
+    "chart": {
+      "$description": "Chart colours. cat-1..6: categorical, fixed order, never cycled (validated: see docs/charts.md). seq-1..5: one-hue magnitude ramp in ink. div-*: polarity pair around a neutral mid.",
+      "cat-1": {
+        "$value": "#257de0"
+      },
+      "cat-2": {
+        "$value": "#f47230"
+      },
+      "cat-3": {
+        "$value": "#00b894"
+      },
+      "cat-4": {
+        "$value": "#f2a600"
+      },
+      "cat-5": {
+        "$value": "#ee7fac"
+      },
+      "cat-6": {
+        "$value": "#008a17"
+      },
+      "seq-1": {
+        "$value": "#a6a6a6"
+      },
+      "seq-2": {
+        "$value": "#8a8a8a"
+      },
+      "seq-3": {
+        "$value": "#6e6e6e"
+      },
+      "seq-4": {
+        "$value": "#4a4a4a"
+      },
+      "seq-5": {
+        "$value": "#111111"
+      },
+      "div-neg": {
+        "$value": "#d71921"
+      },
+      "div-pos": {
+        "$value": "#4a4a4a"
+      },
+      "div-mid": {
+        "$value": "#efefef"
+      }
+    }
+  },
+  "shadow": {
+    "0": {
+      "$value": "none"
+    },
+    "1": {
+      "$value": "0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2"
+    },
+    "2": {
+      "$value": "0 8px 32px rgba(0,0,0,0.12)"
+    },
+    "$type": "shadow",
+    "$description": "Web only; native platforms use surface contrast + 1px border."
+  }
+}
