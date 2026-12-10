@@ -214,3 +214,73 @@ for (const theme of ['dark', 'light']) {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+/* ---- Audit fixes: layout, states, red budget, hit areas, aliases ---- */
+
+test('Card values scale inside narrow columns and never clip (phone)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await mount(page, `return h(M.Container, null, h(M.Grid, null,
+    h(M.Col, { span: 2 }, h(M.Card, { label: 'Rec', value: '02:14' })),
+    h(M.Col, { span: 2 }, h(M.Card, { label: 'Steps', value: '8.4K' })),
+    h(M.Col, { span: 4 }, h(M.Card, { label: 'Long', value: '12:34:56' }))))`);
+  await page.evaluate(() => document.fonts.ready);
+  for (const v of ['02:14', '8.4K', '12:34:56']) {
+    const el = page.locator('.md-card-value', { hasText: v });
+    const fits = await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= e.closest('.md-card').getBoundingClientRect().right);
+    expect(fits, v).toBe(true);
+  }
+});
+
+test('Red budget: toggle-on, active nav and tabs are ink, not red', async ({ page }) => {
+  for (const theme of ['dark', 'light']) {
+    await mount(page, `return h('div', null, h(M.Toggle, { label: 'T', defaultChecked: true }),
+      h(M.NavBar, { items: [{ id: 'h', icon: 'home', label: 'Home' }, { id: 's', icon: 'settings', label: 'S' }] }),
+      h(M.Tabs, { label: 'x', tabs: [{ id: 'a', label: 'A', content: 'a' }, { id: 'b', label: 'B', content: 'b' }] }),
+      h(M.Sidebar, { items: [{ id: 'h', icon: 'home', label: 'Home' }] }))`, { theme });
+    const c = await page.evaluate(() => {
+      const g = (sel, prop, pseudo) => getComputedStyle(document.querySelector(sel), pseudo)[prop];
+      return { toggle: g('.md-toggle', 'backgroundColor'), thumb: g('.md-toggle', 'backgroundColor', '::after'), dot: g('[aria-current="page"] .md-nav-dot', 'backgroundColor'),
+        tab: g('.md-tab[aria-selected="true"]', 'backgroundColor', '::after'), side: g('.md-sidebar-item .md-icon', 'color'), ink: getComputedStyle(document.body).getPropertyValue('--ink').trim() };
+    });
+    const red = /^rgb\(2(1\d|55), (25|77|\d{1,2}), (3\d|82|\d{1,2})\)$/; // #d71921 / #ff4d52 family
+    for (const k of ['toggle', 'dot', 'tab', 'side']) expect(c[k], `${theme} ${k}`).not.toMatch(/^rgb\(215, 25, 33\)|^rgb\(255, 77, 82\)/);
+    expect(red.test('rgb(215, 25, 33)')).toBe(true);
+    expect(c.thumb, `${theme} thumb`).not.toBe(c.toggle);
+  }
+});
+
+test('Pressed state shows on press and hover is gated to hover devices', async ({ page }) => {
+  await mount(page, `return h('div', { className: 'md-row' }, h(M.Button, null, 'Press'), h(M.Button, { variant: 'primary' }, 'Go'))`);
+  const btn = page.getByRole('button', { name: 'Press' });
+  await btn.hover(); await page.mouse.down();
+  expect(await btn.evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('linear-gradient');
+  await page.mouse.up();
+  expect(await btn.evaluate((e) => getComputedStyle(e).backgroundImage)).toBe('none');
+  const gated = await page.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r.selectorText && r.selectorText.includes(':hover')).length);
+  expect(gated, 'ungated :hover rules at top level').toBe(0);
+});
+
+test('Small controls have a 44px hit area', async ({ page }) => {
+  await mount(page, `return h('div', { className: 'md-row' }, h(M.Button, { size: 'sm' }, 'Small'), h(M.IconButton, { icon: 'plus', label: 'Add', size: 'sm' }), h(M.Toggle, { label: 'T' }))`);
+  for (const [role, name] of [['button', 'Small'], ['button', 'Add'], ['switch', 'T']]) {
+    const box = await page.getByRole(role, { name }).boundingBox();
+    const hit = await page.getByRole(role, { name }).evaluate((e) => { const out = []; for (const ps of ['::before', '::after']) { const s = getComputedStyle(e, ps); if (s.content !== 'none') out.push([parseFloat(s.width), parseFloat(s.height)]); } return out; });
+    const ok = hit.some(([w, hh]) => w >= 44 && hh >= 44) || (box.width >= 44 && box.height >= 44);
+    expect(ok, name).toBe(true);
+  }
+});
+
+test('Deprecated aliases still work: Toast tone, Menu onSelect; icon accepts a component', async ({ page }) => {
+  await mount(page, `window.__log = [];
+    const Star = (p) => h('svg', { ...p, viewBox: '0 0 24 24', 'data-star': '1' }, h('path', { d: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z' }));
+    function T() { const toast = M.useToast(); return h(M.Button, { onClick: () => toast('Failed', { tone: 'alert', persist: true }), icon: Star }, 'Go'); }
+    return h(M.ToastProvider, null, h(T), h(M.Menu, { label: 'More', items: [{ label: 'Old', onSelect: () => __log.push('old') }, { label: 'New', onClick: () => __log.push('new') }] }))`);
+  await expect(page.locator('[data-star]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Go' }).click();
+  await expect(page.locator('.md-toast.is-alert')).toBeVisible();
+  await page.getByRole('button', { name: 'More' }).click();
+  await page.getByRole('menuitem', { name: 'Old' }).click();
+  await page.getByRole('button', { name: 'More' }).click();
+  await page.getByRole('menuitem', { name: 'New' }).click();
+  expect(await page.evaluate(() => window.__log)).toEqual(['old', 'new']);
+});

@@ -28,6 +28,10 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
+  --z-nav: 800;
+  --z-tooltip: 900;
+  --z-menu: 950;
+  --z-toast: 1000;
   --neutral-0: #ffffff;
   --neutral-50: #f2f2f2;
   --neutral-100: #e8e8e8;
@@ -141,17 +145,18 @@
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
+  --component-card-value-min-size: 20px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
   --component-list-row-min-height: 56px;
   --component-list-radius: 16px;
   --component-list-divider: #262626;
   --component-toggle-width: 48px;
   --component-toggle-height: 28px;
-  --component-toggle-track-on: #d71921;
+  --component-toggle-track-on: #ffffff;
   --component-toggle-track-off: #1e1e1e;
-  --component-toggle-thumb-on: #ffffff;
+  --component-toggle-thumb-on: #000000;
   --component-toggle-thumb-off: #a6a6a6;
   --component-nav-item-size: 56px;
-  --component-nav-indicator: #d71921;
+  --component-nav-indicator: #ffffff;
   --component-focus-ring-width: 2px;
   --component-focus-ring-offset: 2px;
   --component-focus-ring-color: #ff4d52;
@@ -169,7 +174,7 @@
   --component-segmented-bg: #1e1e1e;
   --component-segmented-selected-bg: #111111;
   --component-segmented-radius: 999px;
-  --component-tabs-indicator: #d71921;
+  --component-tabs-indicator: #ffffff;
   --component-tabs-gap: 24px;
   --component-badge-height: 24px;
   --component-badge-radius: 999px;
@@ -199,10 +204,16 @@
   --component-topbar-height: 64px;
   --component-sidebar-width: 248px;
   --component-sidebar-width-collapsed: 80px;
-  --component-sidebar-active-icon: #ff4d52;
+  --component-sidebar-active-icon: #ffffff;
   --component-progress-height: 4px;
   --component-progress-track: #1e1e1e;
   --component-progress-fill: #ffffff;
+  --component-progress-indeterminate-duration: 1400ms;
+  --component-progress-dot-size: 8px;
+  --component-spinner-duration: 900ms;
+  --component-spinner-stagger: 150ms;
+  --component-skeleton-duration: 1600ms;
+  --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
 }
 
 /**
@@ -237,11 +248,11 @@
   --component-input-border-error: #d71921;
   --component-card-bg: #ffffff;
   --component-list-divider: #dedede;
-  --component-toggle-track-on: #d71921;
+  --component-toggle-track-on: #000000;
   --component-toggle-track-off: #e8e8e8;
   --component-toggle-thumb-on: #ffffff;
   --component-toggle-thumb-off: #555555;
-  --component-nav-indicator: #d71921;
+  --component-nav-indicator: #000000;
   --component-focus-ring-color: #d71921;
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
@@ -250,7 +261,7 @@
   --component-slider-fill: #000000;
   --component-segmented-bg: #e8e8e8;
   --component-segmented-selected-bg: #ffffff;
-  --component-tabs-indicator: #d71921;
+  --component-tabs-indicator: #000000;
   --component-badge-bg: #e8e8e8;
   --component-table-header: #555555;
   --component-table-divider: #dedede;
@@ -261,7 +272,7 @@
   --component-toast-fg: #ffffff;
   --component-tooltip-bg: #000000;
   --component-tooltip-fg: #ffffff;
-  --component-sidebar-active-icon: #d71921;
+  --component-sidebar-active-icon: #000000;
   --component-progress-track: #e8e8e8;
   --component-progress-fill: #000000;
 }

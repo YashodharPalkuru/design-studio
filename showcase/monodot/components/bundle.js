@@ -11,12 +11,17 @@ const ALIASES = {"home":"house","sliders":"sliders-horizontal","battery":"batter
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
+// Deprecated prop aliases: still work, warn once in development. Removal planned for 1.0 (see CHANGELOG).
+const warned = {};
+const deprecated = (what, use) => { if (warned[what] || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warned[what] = 1; if (typeof console !== 'undefined') console.warn(`[monodot] ${what} is deprecated, use ${use}`); };
 const omit = (o, keys) => { const r = {}; for (const k in o) if (!keys.includes(k)) r[k] = o[k]; return r; };
 
 /* ---------- Icon: Lucide (pinned, vendored) at 1.5 stroke ---------- */
 const iconNames = Object.keys(ICONS);
-// name: a built-in icon (see icons.js) or an alias. icon: any Lucide React component (lucide-react), drawn at Monodot's stroke.
+// icon: a built-in icon name (see icons.js) or any Lucide React component (lucide-react), drawn at Monodot's stroke.
+// Every component that takes `icon` accepts both. `name` is kept on Icon as an alias for the string form.
 function Icon({ name, icon, size, label, className }) {
+  const src = icon ?? name; if (typeof src === 'string') { name = src; icon = undefined; } else icon = src;
   const cls = cx('md-icon', size === 'sm' && 'md-icon-sm', className);
   const a11y = { 'aria-hidden': label ? undefined : true, 'aria-label': label, role: label ? 'img' : undefined };
   if (icon) return h(icon, { className: cls, strokeWidth: 1.5, absoluteStrokeWidth: false, ...a11y });
@@ -31,11 +36,11 @@ function Button(p) {
   return h('button', { type: 'button', ...omit(p, ['variant', 'size', 'icon', 'loading', 'className', 'children']),
     disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined,
     className: cx('md-btn', 'md-btn-' + v, p.size === 'sm' && 'md-btn-sm', p.className) },
-  p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { name: p.icon, size: 'sm' }) : null, p.children);
+  p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { icon: p.icon, size: 'sm' }) : null, p.children);
 }
 function IconButton(p) {
   return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className']), 'aria-label': p.label, title: p.label,
-    className: cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className) }, h(Icon, { name: p.icon }));
+    className: cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className) }, h(Icon, { icon: p.icon }));
 }
 
 /* ---------- Forms ---------- */
@@ -124,7 +129,7 @@ function NavBar({ items, value, defaultValue, onChange, label, className }) {
   const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
   return h('nav', { className: cx('md-nav', className), 'aria-label': label || 'Main' },
     items.map((it) => h('button', { key: it.id, className: 'md-nav-item', 'aria-current': it.id === cur ? 'page' : undefined, 'aria-label': it.label, title: it.label,
-      onClick: () => { set(it.id); onChange && onChange(it.id); } }, h(Icon, { name: it.icon }), h('span', { className: 'md-nav-dot' }))));
+      onClick: () => { set(it.id); onChange && onChange(it.id); } }, h(Icon, { icon: it.icon }), h('span', { className: 'md-nav-dot' }))));
 }
 function TopBar({ title, onBack, actions, className }) {
   return h('header', { className: cx('md-topbar', className) },
@@ -138,7 +143,7 @@ function Sidebar({ items, value, defaultValue, onChange, collapsed, header, foot
     h('ul', { className: 'md-sidebar-list' }, items.map((it) => h('li', { key: it.id },
       h('button', { className: 'md-sidebar-item', 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
         onClick: () => { set(it.id); onChange && onChange(it.id); } },
-      h(Icon, { name: it.icon }), h('span', { className: 'md-sidebar-label' }, it.label), it.badge ? h('span', { className: 'md-sidebar-badge' }, it.badge) : null)))),
+      h(Icon, { icon: it.icon }), h('span', { className: 'md-sidebar-label' }, it.label), it.badge ? h('span', { className: 'md-sidebar-badge' }, it.badge) : null)))),
     footer ? h('div', { className: 'md-sidebar-foot' }, footer) : null);
 }
 
@@ -151,7 +156,7 @@ function Card(p) {
 function List({ label, className, children }) { return h('ul', { className: cx('md-list', className), 'aria-label': label }, children); }
 function ListItem(p) {
   const inner = [
-    p.icon ? h(Icon, { key: 'i', name: p.icon }) : null,
+    p.icon ? h(Icon, { key: 'i', icon: p.icon }) : null,
     h('span', { key: 't', className: 'md-li-text' }, h('span', { className: 'md-li-title' }, p.title), p.subtitle ? h('span', { className: 'md-li-sub' }, p.subtitle) : null),
     p.meta ? h('span', { key: 'm', className: 'md-li-meta' }, p.meta) : null,
     p.trailing || null,
@@ -213,11 +218,11 @@ const ToastCtx = React.createContext(null);
 function ToastProvider({ children, duration = 4000 }) {
   const [items, setItems] = React.useState([]);
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
-  const toast = React.useCallback((msg, opts = {}) => { const id = Math.random().toString(36).slice(2);
+  const toast = React.useCallback((msg, opts = {}) => { if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; } const id = Math.random().toString(36).slice(2);
     setItems((xs) => [...xs.slice(-2), { id, msg, ...opts }]); if (!opts.persist) setTimeout(() => dismiss(id), opts.duration || duration); return id; }, [duration, dismiss]);
   const region = h('div', { className: 'md-toasts', role: 'status', 'aria-live': 'polite' },
-    items.map((t) => h('div', { key: t.id, className: cx('md-toast', t.tone === 'alert' && 'is-alert') },
-      t.tone === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null, h('span', { className: 'md-toast-msg' }, t.msg),
+    items.map((t) => h('div', { key: t.id, className: cx('md-toast', t.variant === 'alert' && 'is-alert') },
+      t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null, h('span', { className: 'md-toast-msg' }, t.msg),
       t.action ? h('button', { className: 'md-toast-action', onClick: () => { t.action.onClick(); dismiss(t.id); } }, t.action.label) : null,
       h('button', { className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => dismiss(t.id) }, h(Icon, { name: 'x', size: 'sm' })))));
   return h(ToastCtx.Provider, { value: toast }, children, typeof document !== 'undefined' ? createPortal(region, document.body) : null);
@@ -242,11 +247,11 @@ function Menu({ label, icon = 'more', items, align = 'end' }) {
     if (e.key === 'ArrowUp') { e.preventDefault(); els[(i - 1 + els.length) % els.length].focus(); }
     if (e.key === 'Escape' || e.key === 'Tab') close(); };
   return h('span', { className: 'md-menu-wrap' },
-    h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': id, onClick: () => setOpen(!open) }, h(Icon, { name: icon })),
+    h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': id, onClick: () => setOpen(!open) }, h(Icon, { icon })),
     open ? h('div', { ref: list, id, role: 'menu', 'aria-label': label, className: cx('md-menu', 'md-menu-' + align), onKeyDown: onKey },
       items.map((it, i) => it.separator ? h('div', { key: i, role: 'separator', className: 'md-menu-sep' }) :
         h('button', { key: i, role: 'menuitem', type: 'button', tabIndex: -1, disabled: it.disabled, className: cx('md-menu-item', it.danger && 'is-danger'),
-          onClick: () => { it.onSelect && it.onSelect(); close(); } }, it.icon ? h(Icon, { name: it.icon, size: 'sm' }) : null, it.label))) : null);
+          onClick: () => { const fn = it.onClick || (it.onSelect && (deprecated('Menu item onSelect', 'onClick'), it.onSelect)); fn && fn(); close(); } }, it.icon ? h(Icon, { icon: it.icon, size: 'sm' }) : null, it.label))) : null);
 }
 
 /* ---------- Layout ---------- */

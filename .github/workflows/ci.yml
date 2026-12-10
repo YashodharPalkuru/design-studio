@@ -37,7 +37,7 @@ jobs:
         run: |
           npm ci
           npm ci --prefix packages/react
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
       - name: Contrast check (WCAG pairs)

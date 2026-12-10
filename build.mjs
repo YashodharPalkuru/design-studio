@@ -68,7 +68,7 @@ StyleDictionary.registerFormat({
   },
 });
 
-const isWebOnly = (t) => ['shadow', 'cubicBezier'].includes(t.$type ?? t.type) || t.path[0] === 'breakpoint';
+const isWebOnly = (t) => ['shadow', 'cubicBezier'].includes(t.$type ?? t.type) || ['breakpoint', 'z'].includes(t.path[0]);
 const native = (t) => !isWebOnly(t);
 
 const only = process.argv[2];

@@ -20,5 +20,10 @@ const helpers = `body { margin: 0; background: var(--bg); color: var(--ink); fon
 .md-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 `;
 const css = readFileSync('packages/react/src/monodot.css', 'utf8').replace(/^body \{[^\n]*\n/m, '');
-writeFileSync('dist/artifact/bundle.css', fonts + helpers + css);
+// The page host supplies colour/space/radius tokens; component, type, z-index and state tokens come from the token build.
+const tokenCss = readFileSync('dist/monodot/web/tokens.css', 'utf8');
+const keep = /^\s*--(component-|type-|z-|opacity-pressed|opacity-disabled)/;
+const pickBlock = (selector) => { const i = tokenCss.indexOf(selector + ' {'); const body = tokenCss.slice(tokenCss.indexOf('{', i) + 1, tokenCss.indexOf('\n}', i)); return body.split('\n').filter((l) => keep.test(l)).join('\n'); };
+const tokenBlock = `/* Generated from dist/monodot/web/tokens.css */\n:root, [data-theme="dark"] {\n${pickBlock(':root, [data-theme="dark"]')}\n}\n[data-theme="light"] {\n${pickBlock('[data-theme="light"]')}\n}\n`;
+writeFileSync('dist/artifact/bundle.css', fonts + tokenBlock + helpers + css);
 console.log('artifact bundle:', comps.length, 'components');

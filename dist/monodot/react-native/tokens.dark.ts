@@ -172,7 +172,8 @@ export const tokens = {
     "card": {
       "radius": 28,
       "padding": 24,
-      "bg": "#111111"
+      "bg": "#111111",
+      "value-min-size": 20
     },
     "list": {
       "row-min-height": 56,
@@ -182,14 +183,14 @@ export const tokens = {
     "toggle": {
       "width": 48,
       "height": 28,
-      "track-on": "#d71921",
+      "track-on": "#ffffff",
       "track-off": "#1e1e1e",
-      "thumb-on": "#ffffff",
+      "thumb-on": "#000000",
       "thumb-off": "#a6a6a6"
     },
     "nav": {
       "item-size": 56,
-      "indicator": "#d71921"
+      "indicator": "#ffffff"
     },
     "focus-ring": {
       "width": 2,
@@ -219,7 +220,7 @@ export const tokens = {
       "radius": 999
     },
     "tabs": {
-      "indicator": "#d71921",
+      "indicator": "#ffffff",
       "gap": 24
     },
     "badge": {
@@ -269,12 +270,24 @@ export const tokens = {
     "sidebar": {
       "width": 248,
       "width-collapsed": 80,
-      "active-icon": "#ff4d52"
+      "active-icon": "#ffffff"
     },
     "progress": {
       "height": 4,
       "track": "#1e1e1e",
-      "fill": "#ffffff"
+      "fill": "#ffffff",
+      "indeterminate-duration": 1400,
+      "dot-size": 8
+    },
+    "spinner": {
+      "duration": 900,
+      "stagger": 150
+    },
+    "skeleton": {
+      "duration": 1600
+    },
+    "hit": {
+      "min": 44
     }
   }
 } as const;

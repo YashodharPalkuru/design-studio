@@ -74,6 +74,11 @@
       "bg": {
         "$type": "color",
         "$value": "{color.surface}"
+      },
+      "value-min-size": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Smallest dot-matrix value size when a card is narrow (container-query scaling)."
       }
     },
     "list": {
@@ -101,7 +106,7 @@
       },
       "track-on": {
         "$type": "color",
-        "$value": "{color.accent}"
+        "$value": "{color.inverse}"
       },
       "track-off": {
         "$type": "color",
@@ -109,7 +114,7 @@
       },
       "thumb-on": {
         "$type": "color",
-        "$value": "{color.on-accent}"
+        "$value": "{color.on-inverse}"
       },
       "thumb-off": {
         "$type": "color",
@@ -123,7 +128,7 @@
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.accent}"
+        "$value": "{color.ink}"
       }
     },
     "focus-ring": {
@@ -207,7 +212,7 @@
     "tabs": {
       "indicator": {
         "$type": "color",
-        "$value": "{color.accent}"
+        "$value": "{color.ink}"
       },
       "gap": {
         "$type": "dimension",
@@ -347,7 +352,7 @@
       },
       "active-icon": {
         "$type": "color",
-        "$value": "{color.accent-text}"
+        "$value": "{color.ink}"
       }
     },
     "progress": {
@@ -362,6 +367,37 @@
       "fill": {
         "$type": "color",
         "$value": "{color.ink}"
+      },
+      "indeterminate-duration": {
+        "$type": "duration",
+        "$value": "1400ms"
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "8px"
+      }
+    },
+    "spinner": {
+      "duration": {
+        "$type": "duration",
+        "$value": "900ms"
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": "150ms"
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": "1600ms"
+      }
+    },
+    "hit": {
+      "min": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$description": "Minimum pointer hit area. Visually small controls extend their hit area to this size."
       }
     }
   }

@@ -1,0 +1,18 @@
+{
+  "z": {
+    "$type": "number",
+    "$description": "Stacking order. Web only.",
+    "nav": {
+      "$value": 800
+    },
+    "tooltip": {
+      "$value": 900
+    },
+    "menu": {
+      "$value": 950
+    },
+    "toast": {
+      "$value": 1000
+    }
+  }
+}
