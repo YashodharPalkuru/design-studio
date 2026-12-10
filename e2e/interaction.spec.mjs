@@ -242,9 +242,9 @@ test('Red budget: toggle-on, active nav and tabs are ink, not red', async ({ pag
       return { toggle: g('.md-toggle', 'backgroundColor'), thumb: g('.md-toggle', 'backgroundColor', '::after'), dot: g('[aria-current="page"] .md-nav-dot', 'backgroundColor'),
         tab: g('.md-tab[aria-selected="true"]', 'backgroundColor', '::after'), side: g('.md-sidebar-item .md-icon', 'color'), ink: getComputedStyle(document.body).getPropertyValue('--ink').trim() };
     });
-    const red = /^rgb\((194, 15, 60|255, 79, 112)\)$/; // #c20f3c / #ff4f70
-    for (const k of ["toggle", "dot", "tab", "side"]) expect(c[k], `${theme} ${k}`).not.toMatch(/^rgb\((194, 15, 60|255, 79, 112)\)/);
-    expect(red.test('rgb(194, 15, 60)')).toBe(true);
+    const red = /^rgb\((204, 53, 3|255, 96, 56)\)$/; // #cc3503 / #ff6038
+    for (const k of ["toggle", "dot", "tab", "side"]) expect(c[k], `${theme} ${k}`).not.toMatch(/^rgb\((204, 53, 3|255, 96, 56)\)/);
+    expect(red.test('rgb(204, 53, 3)')).toBe(true);
     expect(c.thumb, `${theme} thumb`).not.toBe(c.toggle);
   }
 });

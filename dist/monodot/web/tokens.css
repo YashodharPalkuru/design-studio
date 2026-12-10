@@ -46,10 +46,10 @@
   --neutral-900: #1e1e1e;
   --neutral-950: #111111;
   --neutral-1000: #000000;
-  --red-50: #fdeef1;
-  --red-400: #ff4f70;
-  --red-500: #c20f3c;
-  --red-950: #2a0b12;
+  --red-50: #fdf0ea;
+  --red-400: #ff6038;
+  --red-500: #cc3503;
+  --red-950: #2a110a;
   --bg: #000000;
   --surface: #111111;
   --surface-2: #1e1e1e;
@@ -58,18 +58,18 @@
   --ink-3: #6e6e6e;
   --line: #262626;
   --line-strong: #6b6b6b;
-  --accent: #c20f3c;
+  --accent: #cc3503;
   --on-accent: #ffffff;
-  --accent-text: #ff4f70;
-  --accent-soft: #2a0b12;
+  --accent-text: #ff6038;
+  --accent-soft: #2a110a;
   --inverse: #ffffff;
   --on-inverse: #000000;
-  --focus: #ff4f70;
+  --focus: #ff6038;
   --scrim: rgba(0, 0, 0, 0.64);
   --chart-mono-1: #ffffff; /** Monochrome series 1 (default). Max 3 mono series. */
   --chart-mono-2: #a6a6a6;
-  --chart-mono-3: #777777;
-  --chart-highlight: #c20f3c; /** The one signal: a single series or point the reader must see. Never with cat.*. */
+  --chart-mono-3: #6e6e6e;
+  --chart-highlight: #cc3503; /** The one signal: a single series or point the reader must see. Never with cat.*. */
   --chart-cat-1: #59a0f9; /** Categorical slot 1 (blue). Assign in order, never cycle. */
   --chart-cat-2: #ca8907; /** Categorical slot 2 (amber). Assign in order, never cycle. */
   --chart-cat-3: #a557aa; /** Categorical slot 3 (pink). Assign in order, never cycle. */
@@ -162,7 +162,7 @@
   --component-button-height-sm: 36px;
   --component-button-radius: 8px; /** Secondary, inverse, ghost and all small buttons. */
   --component-button-padding-x: 24px;
-  --component-button-bg-primary: #c20f3c;
+  --component-button-bg-primary: #cc3503;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #6b6b6b;
   --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
@@ -171,7 +171,7 @@
   --component-input-padding-x: 16px;
   --component-input-bg: #111111;
   --component-input-border: #6b6b6b;
-  --component-input-border-error: #ff4f70;
+  --component-input-border-error: #ff6038;
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
@@ -189,7 +189,7 @@
   --component-nav-indicator: #ffffff;
   --component-focus-ring-width: 2px;
   --component-focus-ring-offset: 2px;
-  --component-focus-ring-color: #ff4f70;
+  --component-focus-ring-color: #ff6038;
   --component-icon-button-size: 48px;
   --component-icon-button-size-sm: 36px;
   --component-icon-button-radius: 999px;
@@ -259,18 +259,18 @@
   --ink-3: #8a8a8a;
   --line: #dedede;
   --line-strong: #8c8c8c;
-  --accent: #c20f3c;
+  --accent: #cc3503;
   --on-accent: #ffffff;
-  --accent-text: #c20f3c;
-  --accent-soft: #fdeef1;
+  --accent-text: #cc3503;
+  --accent-soft: #fdf0ea;
   --inverse: #000000;
   --on-inverse: #ffffff;
-  --focus: #c20f3c;
+  --focus: #cc3503;
   --scrim: rgba(0, 0, 0, 0.4);
   --chart-mono-1: #000000; /** Monochrome series 1 (default). Max 3 mono series. */
-  --chart-mono-2: #2a2a2a;
+  --chart-mono-2: #404040;
   --chart-mono-3: #8c8c8c;
-  --chart-highlight: #c20f3c; /** The one signal: a single series or point the reader must see. Never with cat.*. */
+  --chart-highlight: #cc3503; /** The one signal: a single series or point the reader must see. Never with cat.*. */
   --chart-cat-1: #337bd0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
   --chart-cat-2: #c38406; /** Categorical slot 2 (amber). Assign in order, never cycle. */
   --chart-cat-3: #803385; /** Categorical slot 3 (pink). Assign in order, never cycle. */
@@ -300,12 +300,12 @@
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px #E2E2E2;
   --shadow-2: 0 8px 32px rgba(0,0,0,0.12);
-  --component-button-bg-primary: #c20f3c;
+  --component-button-bg-primary: #cc3503;
   --component-button-fg-primary: #ffffff;
   --component-button-border-secondary: #8c8c8c;
   --component-input-bg: #ffffff;
   --component-input-border: #8c8c8c;
-  --component-input-border-error: #c20f3c;
+  --component-input-border-error: #cc3503;
   --component-card-bg: #ffffff;
   --component-list-divider: #dedede;
   --component-toggle-track-on: #000000;
@@ -313,7 +313,7 @@
   --component-toggle-thumb-on: #ffffff;
   --component-toggle-thumb-off: #555555;
   --component-nav-indicator: #000000;
-  --component-focus-ring-color: #c20f3c;
+  --component-focus-ring-color: #cc3503;
   --component-checkbox-bg-checked: #000000;
   --component-checkbox-mark: #ffffff;
   --component-checkbox-border: #8c8c8c;

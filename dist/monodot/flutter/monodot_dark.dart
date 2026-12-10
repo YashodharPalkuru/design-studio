@@ -12,9 +12,9 @@ import 'dart:ui';
 class MonodotDark {
     MonodotDark._();
 
-    static const colorAccent = Color(0xFFC20F3C);
-    static const colorAccentSoft = Color(0xFF2A0B12);
-    static const colorAccentText = Color(0xFFFF4F70);
+    static const colorAccent = Color(0xFFCC3503);
+    static const colorAccentSoft = Color(0xFF2A110A);
+    static const colorAccentText = Color(0xFFFF6038);
     static const colorBg = Color(0xFF000000);
     static const colorChartAxis = Color(0xFF6B6B6B); /** Baseline and axis line. */
     static const colorChartCat1 = Color(0xFF59A0F9); /** Categorical slot 1 (blue). Assign in order, never cycle. */
@@ -33,11 +33,11 @@ class MonodotDark {
     static const colorChartDivPos2 = Color(0xFF3772BB);
     static const colorChartDivPos3 = Color(0xFF4C99F8); /** Diverging: most positive / above target (blue arm). */
     static const colorChartGrid = Color(0xFF262626); /** Gridlines, hairline. */
-    static const colorChartHighlight = Color(0xFFC20F3C); /** The one signal: a single series or point the reader must see. Never with cat.*. */
+    static const colorChartHighlight = Color(0xFFCC3503); /** The one signal: a single series or point the reader must see. Never with cat.*. */
     static const colorChartLabel = Color(0xFFA6A6A6); /** Axis ticks, legend, data labels. */
     static const colorChartMono1 = Color(0xFFFFFFFF); /** Monochrome series 1 (default). Max 3 mono series. */
     static const colorChartMono2 = Color(0xFFA6A6A6);
-    static const colorChartMono3 = Color(0xFF777777);
+    static const colorChartMono3 = Color(0xFF6E6E6E);
     static const colorChartOther = Color(0xFF6B6B6B); /** Folded "Other" series, after the last cat slot. */
     static const colorChartSeq1 = Color(0xFF2E2E2E); /** Sequential (magnitude), 1 = least. Neutral, one hue. */
     static const colorChartSeq2 = Color(0xFF4A4A4A);
@@ -46,7 +46,7 @@ class MonodotDark {
     static const colorChartSeq5 = Color(0xFFABABAB);
     static const colorChartSeq6 = Color(0xFFD1D1D1);
     static const colorChartSeq7 = Color(0xFFFFFFFF);
-    static const colorFocus = Color(0xFFFF4F70);
+    static const colorFocus = Color(0xFFFF6038);
     static const colorInk = Color(0xFFFFFFFF);
     static const colorInk2 = Color(0xFFA6A6A6);
     static const colorInk3 = Color(0xFF6E6E6E);
@@ -69,10 +69,10 @@ class MonodotDark {
     static const colorNeutral950 = Color(0xFF111111);
     static const colorOnAccent = Color(0xFFFFFFFF);
     static const colorOnInverse = Color(0xFF000000);
-    static const colorRed400 = Color(0xFFFF4F70);
-    static const colorRed50 = Color(0xFFFDEEF1);
-    static const colorRed500 = Color(0xFFC20F3C);
-    static const colorRed950 = Color(0xFF2A0B12);
+    static const colorRed400 = Color(0xFFFF6038);
+    static const colorRed50 = Color(0xFFFDF0EA);
+    static const colorRed500 = Color(0xFFCC3503);
+    static const colorRed950 = Color(0xFF2A110A);
     static const colorScrim = Color(0xA3000000);
     static const colorSurface = Color(0xFF111111);
     static const colorSurface2 = Color(0xFF1E1E1E);
@@ -82,7 +82,7 @@ class MonodotDark {
     static const componentBadgeBg = Color(0xFF1E1E1E);
     static const componentBadgeHeight = 24.0;
     static const componentBadgeRadius = 999.0;
-    static const componentButtonBgPrimary = Color(0xFFC20F3C);
+    static const componentButtonBgPrimary = Color(0xFFCC3503);
     static const componentButtonBorderSecondary = Color(0xFF6B6B6B);
     static const componentButtonFgPrimary = Color(0xFFFFFFFF);
     static const componentButtonHeightMd = 48.0;
@@ -103,7 +103,7 @@ class MonodotDark {
     static const componentDialogMaxWidth = 440.0;
     static const componentDialogRadius = 28.0;
     static const componentDialogScrim = Color(0xA3000000);
-    static const componentFocusRingColor = Color(0xFFFF4F70);
+    static const componentFocusRingColor = Color(0xFFFF6038);
     static const componentFocusRingOffset = 2.0;
     static const componentFocusRingWidth = 2.0;
     static const componentHitMin = 44.0; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
@@ -112,7 +112,7 @@ class MonodotDark {
     static const componentIconButtonSizeSm = 36.0;
     static const componentInputBg = Color(0xFF111111);
     static const componentInputBorder = Color(0xFF6B6B6B);
-    static const componentInputBorderError = Color(0xFFFF4F70);
+    static const componentInputBorderError = Color(0xFFFF6038);
     static const componentInputHeight = 48.0;
     static const componentInputPaddingX = 16.0;
     static const componentInputRadius = 8.0;

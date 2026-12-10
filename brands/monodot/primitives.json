@@ -47,16 +47,16 @@
     },
     "red": {
       "50": {
-        "$value": "#FDEEF1"
+        "$value": "#FDF0EA"
       },
       "400": {
-        "$value": "#FF4F70"
+        "$value": "#FF6038"
       },
       "500": {
-        "$value": "#C20F3C"
+        "$value": "#CC3503"
       },
       "950": {
-        "$value": "#2A0B12"
+        "$value": "#2A110A"
       }
     }
   }
