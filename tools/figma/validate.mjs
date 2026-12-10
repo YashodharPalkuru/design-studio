@@ -25,7 +25,7 @@ const NAME_OK = (k) => !k.startsWith('$') && !/[{}.]/.test(k); // DTCG 2025.10 Â
 
 // Expected values: Style Dictionary resolving the original sources for one mode.
 async function expected(brand, mode) {
-  const sd = new StyleDictionary({ log: { verbosity: 'silent', warnings: 'disabled' },
+  const sd = new StyleDictionary({ log: { verbosity: 'silent', warnings: 'disabled' }, include: brand === '_template' ? [] : ['brands/_template/component.json'],
     source: ['tokens/core/*.json', `brands/${brand}/primitives.json`, `brands/${brand}/brand.json`, `brands/${brand}/semantic.${mode}.json`, `brands/${brand}/chart.${mode}.json`, `brands/${brand}/component.json`],
     platforms: { x: { transforms: [] } } });
   return flatMap(await sd.exportPlatform('x'));

@@ -233,20 +233,80 @@ export function Sheet({ open, onClose, title, children, className }) {
     h('div', { className: 'md-dialog-body' }, h('span', { className: 'md-sheet-handle', 'aria-hidden': true }),
       h('div', { className: 'md-sheet-head' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), h(IconButton, { icon: 'x', label: 'Close', variant: 'ghost', size: 'sm', onClick: onClose })), children));
 }
+/* ---------- Toast queue + Snackbar ---------- */
+// Toasts: up to `max` visible, newest nearest the edge, the rest wait in a queue (never dropped). Snackbar: one at a time, with an action.
+// Timers pause while the pointer or focus is in the region or the tab is hidden (WCAG 2.2.1). F8 moves focus to the region,
+// Escape dismisses the focused item. Polite live region for neutral, assertive for alert. Pattern: Radix Toast, Material 3 Snackbar.
 const ToastCtx = React.createContext(null);
-export function ToastProvider({ children, duration = 4000 }) {
+const uid = () => Math.random().toString(36).slice(2);
+export function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max = 3, label = 'Notifications', hotkey = 'F8' }) {
   const [items, setItems] = React.useState([]);
+  const [paused, setPaused] = React.useState(false);
+  const region = React.useRef(null); const back = React.useRef(null);
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
-  const toast = React.useCallback((msg, opts = {}) => { if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; } const id = Math.random().toString(36).slice(2);
-    setItems((xs) => [...xs.slice(-2), { id, msg, ...opts }]); if (!opts.persist) setTimeout(() => dismiss(id), opts.duration || duration); return id; }, [duration, dismiss]);
-  const region = h('div', { className: 'md-toasts', role: 'status', 'aria-live': 'polite' },
-    items.map((t) => h('div', { key: t.id, className: cx('md-toast', t.variant === 'alert' && 'is-alert') },
-      t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null, h('span', { className: 'md-toast-msg' }, t.msg),
-      t.action ? h('button', { className: 'md-toast-action', onClick: () => { t.action.onClick(); dismiss(t.id); } }, t.action.label) : null,
-      h('button', { className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => dismiss(t.id) }, h(Icon, { name: 'x', size: 'sm' })))));
-  return h(ToastCtx.Provider, { value: toast }, children, typeof document !== 'undefined' ? createPortal(region, document.body) : null);
+  const add = React.useCallback((kind, msg, opts = {}) => {
+    if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
+    const id = opts.id || uid();
+    const base = kind === 'snackbar' ? snackbarDuration : duration;
+    // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
+    const ms = opts.duration || (opts.action ? Math.max(base, 10000) : base);
+    setItems((xs) => { const t = { kind, msg, ...opts, id, ms, left: ms }; const i = xs.findIndex((x) => x.id === id); if (i < 0) return [...xs, t]; const c = xs.slice(); c[i] = { ...xs[i], ...t }; return c; });
+    return id;
+  }, [duration, snackbarDuration]);
+  // Visible: last `max` toasts, first snackbar. Only visible items count down.
+  const toasts = items.filter((x) => x.kind === 'toast'); const visT = toasts.slice(0, max);
+  const snack = items.find((x) => x.kind === 'snackbar');
+  const visible = snack ? [...visT, snack] : visT;
+  const visKey = visible.map((x) => x.id + (x.persist ? 'p' : '')).join('|');
+  React.useEffect(() => {
+    if (paused) return;
+    const live = visible.filter((x) => !x.persist); if (!live.length) return;
+    const start = Date.now(); let fired = false;
+    const next = Math.min(...live.map((x) => x.left));
+    const t = setTimeout(() => { fired = true; const spent = Date.now() - start;
+      setItems((xs) => xs.map((x) => (live.some((l) => l.id === x.id) ? { ...x, left: x.left - spent } : x)).filter((x) => x.persist || x.left > 0 || !live.some((l) => l.id === x.id))); }, next);
+    return () => { clearTimeout(t); if (fired) return; const spent = Date.now() - start; if (spent > 0) setItems((xs) => xs.map((x) => (live.some((l) => l.id === x.id) ? { ...x, left: Math.max(1, x.left - spent) } : x))); };
+  }, [paused, visKey]);
+  React.useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const vis = () => setPaused(document.hidden);
+    const key = (e) => { if (e.key === hotkey && region.current) { const first = region.current.querySelector('.md-toast'); if (first) { e.preventDefault(); back.current = document.activeElement; first.focus(); } } };
+    document.addEventListener('visibilitychange', vis); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', key); };
+  }, [hotkey]);
+  const api = React.useMemo(() => {
+    const toast = (msg, opts) => add('toast', msg, opts);
+    toast.snackbar = (msg, opts) => add('snackbar', msg, opts);
+    toast.dismiss = dismiss;
+    toast.update = (id, patch) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch, left: patch.duration || x.left } : x)));
+    toast.clear = () => setItems([]);
+    // Shows `loading` until the promise settles, then success or error (alert). Returns the promise.
+    toast.promise = (p, { loading, success, error }) => { const id = add('toast', loading, { persist: true });
+      p.then((v) => add('toast', typeof success === 'function' ? success(v) : success, { id, persist: false }), (e) => add('toast', typeof error === 'function' ? error(e) : error, { id, persist: false, variant: 'alert' })); return p; };
+    return toast;
+  }, [add, dismiss]);
+  const restore = () => { const el = back.current; back.current = null; if (el && el.focus && document.contains(el)) el.focus(); };
+  const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) restore(); };
+  const item = (t) => h('li', { key: t.id, className: cx(t.kind === 'snackbar' ? 'md-toast md-snackbar' : 'md-toast', t.variant === 'alert' && 'is-alert'), tabIndex: -1, 'aria-atomic': true,
+    onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(t); } } },
+    t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null,
+    h('span', { className: 'md-toast-msg' }, t.msg),
+    t.action ? h('button', { type: 'button', className: 'md-toast-action', onClick: () => { t.action.onClick && t.action.onClick(); close(t); } }, t.action.label) : null,
+    h('button', { type: 'button', className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
+  const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
+  const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
+    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
+    h('ol', { className: 'md-toast-list', role: 'status', 'aria-live': 'polite' }, polite.map(item)),
+    h('ol', { className: 'md-toast-list', role: 'alert', 'aria-live': 'assertive' }, loud.map(item)),
+    toasts.length > max ? h('p', { className: 'md-toast-more' }, `+${toasts.length - max} more`) : null);
+  return h(ToastCtx.Provider, { value: api }, children, mounted && typeof document !== 'undefined' ? createPortal(regionEl, document.body) : null);
 }
 export const useToast = () => { const t = React.useContext(ToastCtx); if (!t) throw new Error('useToast needs <ToastProvider>'); return t; };
+/** Snackbar: one message at a time with an optional action, e.g. snackbar('Archived', { action: { label: 'Undo', onClick } }). */
+export const useSnackbar = () => useToast().snackbar;
 // A tooltip must be reachable by keyboard: a non-interactive child (Badge, Icon, text) is wrapped in a focusable span.
 const FOCUSABLE = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', Button, IconButton, Link]);
 const focusable = (el) => FOCUSABLE.has(el.type) || el.props.tabIndex != null;

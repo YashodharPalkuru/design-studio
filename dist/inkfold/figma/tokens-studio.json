@@ -35,11 +35,34 @@
     "ease": {
       "standard": {
         "value": "cubic-bezier(0.2, 0, 0, 1)",
-        "type": "other"
+        "type": "other",
+        "description": "Moving or changing in place."
       },
       "exit": {
         "value": "cubic-bezier(0.4, 0, 1, 1)",
-        "type": "other"
+        "type": "other",
+        "description": "Accelerate: things leaving."
+      },
+      "enter": {
+        "value": "cubic-bezier(0, 0, 0, 1)",
+        "type": "other",
+        "description": "Decelerate: things arriving on screen."
+      }
+    },
+    "motion": {
+      "distance": {
+        "sm": {
+          "value": "4px",
+          "type": "sizing"
+        },
+        "md": {
+          "value": "8px",
+          "type": "sizing"
+        },
+        "lg": {
+          "value": "16px",
+          "type": "sizing"
+        }
       }
     },
     "opacity": {
@@ -1554,6 +1577,11 @@
         "duration": {
           "value": "4000ms",
           "type": "other"
+        },
+        "max-visible": {
+          "value": 3,
+          "type": "number",
+          "description": "Toasts shown at once; more wait in a queue."
         }
       },
       "tooltip": {
@@ -1624,6 +1652,113 @@
         "dot-size": {
           "value": "8px",
           "type": "sizing"
+        }
+      },
+      "data-table": {
+        "row-height": {
+          "value": "48px",
+          "type": "sizing"
+        },
+        "header-bg": {
+          "value": "{color.bg}",
+          "type": "color",
+          "description": "Sticky header background; matches the page."
+        },
+        "selected-bg": {
+          "value": "{color.surface-2}",
+          "type": "color"
+        },
+        "card-gap": {
+          "value": "{space.3}",
+          "type": "spacing"
+        }
+      },
+      "calendar": {
+        "cell-size": {
+          "value": "44px",
+          "type": "sizing",
+          "description": "Day button. Meets the 44px hit area on touch."
+        },
+        "selected-bg": {
+          "value": "{color.inverse}",
+          "type": "color",
+          "description": "Selected day and range ends. Ink, not accent (red budget)."
+        },
+        "selected-fg": {
+          "value": "{color.on-inverse}",
+          "type": "color"
+        },
+        "range-bg": {
+          "value": "{color.surface-2}",
+          "type": "color"
+        },
+        "today-mark": {
+          "value": "{color.ink}",
+          "type": "color"
+        }
+      },
+      "tree": {
+        "indent": {
+          "value": "20px",
+          "type": "sizing"
+        },
+        "row-height": {
+          "value": "40px",
+          "type": "sizing"
+        },
+        "selected-bg": {
+          "value": "{color.surface-2}",
+          "type": "color"
+        }
+      },
+      "command": {
+        "width": {
+          "value": "640px",
+          "type": "sizing"
+        },
+        "list-max-height": {
+          "value": "400px",
+          "type": "sizing"
+        },
+        "active-bg": {
+          "value": "{color.surface-2}",
+          "type": "color"
+        }
+      },
+      "snackbar": {
+        "duration": {
+          "value": "6000ms",
+          "type": "other"
+        },
+        "action-min-duration": {
+          "value": "10000ms",
+          "type": "other",
+          "description": "Messages with an action stay at least this long (Material 3)."
+        }
+      },
+      "error-summary": {
+        "border": {
+          "value": "{color.accent-text}",
+          "type": "color",
+          "description": "Errors may use red (red budget)."
+        },
+        "border-width": {
+          "value": "4px",
+          "type": "sizing"
+        }
+      },
+      "page-transition": {
+        "duration": {
+          "value": "{duration.base}",
+          "type": "other"
+        },
+        "distance": {
+          "value": "{motion.distance.md}",
+          "type": "sizing"
+        },
+        "easing": {
+          "value": "{ease.enter}",
+          "type": "other"
         }
       },
       "spinner": {

@@ -4,6 +4,115 @@
  */
 
 :root, [data-theme="light"] {
+  --component-button-height-md: 48px;
+  --component-button-height-sm: 38px;
+  --component-button-radius: 999px; /** Secondary, inverse, ghost and all small buttons. */
+  --component-button-padding-x: 24px;
+  --component-button-bg-primary: #2f6a4a;
+  --component-button-fg-primary: #fffdf8;
+  --component-button-border-secondary: #8c7f6e;
+  --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
+  --component-input-height: 48px;
+  --component-input-radius: 12px;
+  --component-input-padding-x: 16px;
+  --component-input-bg: #fffdf8;
+  --component-input-border: #8c7f6e;
+  --component-input-border-error: #2f6a4a;
+  --component-card-radius: 28px;
+  --component-card-padding: 24px;
+  --component-card-bg: #fffdf8;
+  --component-card-value-min-size: 24px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
+  --component-list-row-min-height: 56px;
+  --component-list-radius: 28px;
+  --component-list-divider: #e3d8c7;
+  --component-toggle-width: 52px;
+  --component-toggle-height: 32px;
+  --component-toggle-track-on: #2f6a4a;
+  --component-toggle-track-off: #efe7da;
+  --component-toggle-thumb-on: #fffdf8;
+  --component-toggle-thumb-off: #5a4f44;
+  --component-nav-item-size: 56px;
+  --component-nav-indicator: #2f6a4a;
+  --component-focus-ring-width: 3px;
+  --component-focus-ring-offset: 2px;
+  --component-focus-ring-color: #2f6a4a;
+  --component-icon-button-size: 48px;
+  --component-icon-button-size-sm: 36px;
+  --component-icon-button-radius: 999px;
+  --component-checkbox-size: 20px;
+  --component-checkbox-radius: 7px;
+  --component-checkbox-bg-checked: #2f6a4a;
+  --component-checkbox-mark: #fffdf8;
+  --component-checkbox-border: #8c7f6e;
+  --component-slider-track: #efe7da;
+  --component-slider-fill: #2f6a4a;
+  --component-slider-thumb: 20px;
+  --component-segmented-bg: #efe7da;
+  --component-segmented-selected-bg: #fffdf8;
+  --component-segmented-radius: 999px;
+  --component-tabs-indicator: #2f6a4a;
+  --component-tabs-gap: 24px;
+  --component-badge-height: 24px;
+  --component-badge-radius: 999px;
+  --component-badge-bg: #e4efe6;
+  --component-avatar-sm: 32px;
+  --component-avatar-md: 40px;
+  --component-avatar-lg: 64px;
+  --component-table-header: #5a4f44;
+  --component-table-divider: #e3d8c7;
+  --component-table-cell-padding-x: 16px;
+  --component-dialog-radius: 28px;
+  --component-dialog-max-width: 440px;
+  --component-dialog-bg: #fffdf8;
+  --component-dialog-scrim: rgba(30, 26, 22, 0.32);
+  --component-sheet-max-width: 640px;
+  --component-sheet-handle: #8c7f6e;
+  --component-toast-bg: #1e1a16;
+  --component-toast-fg: #fffdf8;
+  --component-toast-radius: 28px;
+  --component-toast-duration: 4000ms;
+  --component-toast-max-visible: 3; /** Toasts shown at once; more wait in a queue. */
+  --component-tooltip-bg: #1e1a16;
+  --component-tooltip-fg: #fffdf8;
+  --component-tooltip-delay: 400ms;
+  --component-menu-min-width: 200px;
+  --component-menu-item-height: 44px;
+  --component-menu-radius: 18px;
+  --component-topbar-height: 64px;
+  --component-sidebar-width: 248px;
+  --component-sidebar-width-collapsed: 80px;
+  --component-sidebar-active-icon: #2f6a4a;
+  --component-progress-height: 6px;
+  --component-progress-track: #efe7da;
+  --component-progress-fill: #2f6a4a;
+  --component-progress-indeterminate-duration: 1400ms;
+  --component-progress-dot-size: 8px;
+  --component-data-table-row-height: 48px;
+  --component-data-table-header-bg: #f7f2e9; /** Sticky header background; matches the page. */
+  --component-data-table-selected-bg: #efe7da;
+  --component-data-table-card-gap: 12px;
+  --component-calendar-cell-size: 44px; /** Day button. Meets the 44px hit area on touch. */
+  --component-calendar-selected-bg: #1e1a16; /** Selected day and range ends. Ink, not accent (red budget). */
+  --component-calendar-selected-fg: #fffdf8;
+  --component-calendar-range-bg: #efe7da;
+  --component-calendar-today-mark: #1e1a16;
+  --component-tree-indent: 20px;
+  --component-tree-row-height: 40px;
+  --component-tree-selected-bg: #efe7da;
+  --component-command-width: 640px;
+  --component-command-list-max-height: 400px;
+  --component-command-active-bg: #efe7da;
+  --component-snackbar-duration: 6000ms;
+  --component-snackbar-action-min-duration: 10000ms; /** Messages with an action stay at least this long (Material 3). */
+  --component-error-summary-border: #2f6a4a; /** Errors may use red (red budget). */
+  --component-error-summary-border-width: 4px;
+  --component-page-transition-duration: 280ms;
+  --component-page-transition-distance: 8px;
+  --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-spinner-duration: 900ms;
+  --component-spinner-stagger: 150ms;
+  --component-skeleton-duration: 1600ms;
+  --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
   --breakpoint-sm: 600px;
   --breakpoint-md: 905px;
   --breakpoint-lg: 1240px;
@@ -12,7 +121,11 @@
   --duration-base: 280ms;
   --duration-slow: 440ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1); /** Gentle ease-out. */
-  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45); /** Accelerate: things leaving. */
+  --ease-enter: cubic-bezier(0, 0, 0, 1); /** Decelerate: things arriving on screen. */
+  --motion-distance-sm: 4px;
+  --motion-distance-md: 8px;
+  --motion-distance-lg: 16px;
   --opacity-disabled: 0.4;
   --opacity-pressed: 0.12;
   --size-touch-min: 48px; /** Min touch target (Android 48dp, iOS 44pt). */
@@ -174,92 +287,6 @@
   --shadow-0: none;
   --shadow-1: 0 1px 2px rgba(60,40,20,0.06), 0 2px 10px rgba(60,40,20,0.06);
   --shadow-2: 0 12px 36px rgba(60,40,20,0.16);
-  --component-button-height-md: 48px;
-  --component-button-height-sm: 38px;
-  --component-button-radius: 999px; /** Secondary, inverse, ghost and all small buttons. */
-  --component-button-padding-x: 24px;
-  --component-button-bg-primary: #2f6a4a;
-  --component-button-fg-primary: #fffdf8;
-  --component-button-border-secondary: #8c7f6e;
-  --component-button-radius-primary: 999px; /** Primary button at default (48px) size only. */
-  --component-input-height: 48px;
-  --component-input-radius: 12px;
-  --component-input-padding-x: 16px;
-  --component-input-bg: #fffdf8;
-  --component-input-border: #8c7f6e;
-  --component-input-border-error: #2f6a4a;
-  --component-card-radius: 28px;
-  --component-card-padding: 24px;
-  --component-card-bg: #fffdf8;
-  --component-card-value-min-size: 24px; /** Smallest dot-matrix value size when a card is narrow (container-query scaling). */
-  --component-list-row-min-height: 56px;
-  --component-list-radius: 28px;
-  --component-list-divider: #e3d8c7;
-  --component-toggle-width: 52px;
-  --component-toggle-height: 32px;
-  --component-toggle-track-on: #2f6a4a;
-  --component-toggle-track-off: #efe7da;
-  --component-toggle-thumb-on: #fffdf8;
-  --component-toggle-thumb-off: #5a4f44;
-  --component-nav-item-size: 56px;
-  --component-nav-indicator: #2f6a4a;
-  --component-focus-ring-width: 3px;
-  --component-focus-ring-offset: 2px;
-  --component-focus-ring-color: #2f6a4a;
-  --component-icon-button-size: 48px;
-  --component-icon-button-size-sm: 36px;
-  --component-icon-button-radius: 999px;
-  --component-checkbox-size: 20px;
-  --component-checkbox-radius: 7px;
-  --component-checkbox-bg-checked: #2f6a4a;
-  --component-checkbox-mark: #fffdf8;
-  --component-checkbox-border: #8c7f6e;
-  --component-slider-track: #efe7da;
-  --component-slider-fill: #2f6a4a;
-  --component-slider-thumb: 20px;
-  --component-segmented-bg: #efe7da;
-  --component-segmented-selected-bg: #fffdf8;
-  --component-segmented-radius: 999px;
-  --component-tabs-indicator: #2f6a4a;
-  --component-tabs-gap: 24px;
-  --component-badge-height: 24px;
-  --component-badge-radius: 999px;
-  --component-badge-bg: #e4efe6;
-  --component-avatar-sm: 32px;
-  --component-avatar-md: 40px;
-  --component-avatar-lg: 64px;
-  --component-table-header: #5a4f44;
-  --component-table-divider: #e3d8c7;
-  --component-table-cell-padding-x: 16px;
-  --component-dialog-radius: 28px;
-  --component-dialog-max-width: 440px;
-  --component-dialog-bg: #fffdf8;
-  --component-dialog-scrim: rgba(30, 26, 22, 0.32);
-  --component-sheet-max-width: 640px;
-  --component-sheet-handle: #8c7f6e;
-  --component-toast-bg: #1e1a16;
-  --component-toast-fg: #fffdf8;
-  --component-toast-radius: 28px;
-  --component-toast-duration: 4000ms;
-  --component-tooltip-bg: #1e1a16;
-  --component-tooltip-fg: #fffdf8;
-  --component-tooltip-delay: 400ms;
-  --component-menu-min-width: 200px;
-  --component-menu-item-height: 44px;
-  --component-menu-radius: 18px;
-  --component-topbar-height: 64px;
-  --component-sidebar-width: 248px;
-  --component-sidebar-width-collapsed: 80px;
-  --component-sidebar-active-icon: #2f6a4a;
-  --component-progress-height: 6px;
-  --component-progress-track: #efe7da;
-  --component-progress-fill: #2f6a4a;
-  --component-progress-indeterminate-duration: 1400ms;
-  --component-progress-dot-size: 8px;
-  --component-spinner-duration: 900ms;
-  --component-spinner-stagger: 150ms;
-  --component-skeleton-duration: 1600ms;
-  --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
 }
 
 /**
@@ -267,6 +294,50 @@
  */
 
 [data-theme="dark"] {
+  --component-button-bg-primary: #5fae7f;
+  --component-button-fg-primary: #122419;
+  --component-button-border-secondary: #8a7e70;
+  --component-input-bg: #201c17;
+  --component-input-border: #8a7e70;
+  --component-input-border-error: #8fd0a8;
+  --component-card-bg: #201c17;
+  --component-list-divider: #38312a;
+  --component-toggle-track-on: #5fae7f;
+  --component-toggle-track-off: #2a251f;
+  --component-toggle-thumb-on: #122419;
+  --component-toggle-thumb-off: #bcb0a1;
+  --component-nav-indicator: #8fd0a8;
+  --component-focus-ring-color: #8fd0a8;
+  --component-checkbox-bg-checked: #5fae7f;
+  --component-checkbox-mark: #122419;
+  --component-checkbox-border: #8a7e70;
+  --component-slider-track: #2a251f;
+  --component-slider-fill: #5fae7f;
+  --component-segmented-bg: #2a251f;
+  --component-segmented-selected-bg: #201c17;
+  --component-tabs-indicator: #5fae7f;
+  --component-badge-bg: #1d2e23;
+  --component-table-header: #bcb0a1;
+  --component-table-divider: #38312a;
+  --component-dialog-bg: #201c17;
+  --component-dialog-scrim: rgba(0, 0, 0, 0.64);
+  --component-sheet-handle: #8a7e70;
+  --component-toast-bg: #f4eee4;
+  --component-toast-fg: #1e1a16;
+  --component-tooltip-bg: #f4eee4;
+  --component-tooltip-fg: #1e1a16;
+  --component-sidebar-active-icon: #8fd0a8;
+  --component-progress-track: #2a251f;
+  --component-progress-fill: #5fae7f;
+  --component-data-table-header-bg: #17140f; /** Sticky header background; matches the page. */
+  --component-data-table-selected-bg: #2a251f;
+  --component-calendar-selected-bg: #f4eee4; /** Selected day and range ends. Ink, not accent (red budget). */
+  --component-calendar-selected-fg: #1e1a16;
+  --component-calendar-range-bg: #2a251f;
+  --component-calendar-today-mark: #f4eee4;
+  --component-tree-selected-bg: #2a251f;
+  --component-command-active-bg: #2a251f;
+  --component-error-summary-border: #8fd0a8; /** Errors may use red (red budget). */
   --paper: #f4eee4; /** Warm off-white used as ink on dark. */
   --moss-50: #e4efe6;
   --moss-300: #8fd0a8;
@@ -323,39 +394,4 @@
   --shadow-0: none;
   --shadow-1: 0 0 0 1px #38312A;
   --shadow-2: 0 0 0 1px #38312A, 0 16px 44px rgba(0,0,0,0.55);
-  --component-button-bg-primary: #5fae7f;
-  --component-button-fg-primary: #122419;
-  --component-button-border-secondary: #8a7e70;
-  --component-input-bg: #201c17;
-  --component-input-border: #8a7e70;
-  --component-input-border-error: #8fd0a8;
-  --component-card-bg: #201c17;
-  --component-list-divider: #38312a;
-  --component-toggle-track-on: #5fae7f;
-  --component-toggle-track-off: #2a251f;
-  --component-toggle-thumb-on: #122419;
-  --component-toggle-thumb-off: #bcb0a1;
-  --component-nav-indicator: #8fd0a8;
-  --component-focus-ring-color: #8fd0a8;
-  --component-checkbox-bg-checked: #5fae7f;
-  --component-checkbox-mark: #122419;
-  --component-checkbox-border: #8a7e70;
-  --component-slider-track: #2a251f;
-  --component-slider-fill: #5fae7f;
-  --component-segmented-bg: #2a251f;
-  --component-segmented-selected-bg: #201c17;
-  --component-tabs-indicator: #5fae7f;
-  --component-badge-bg: #1d2e23;
-  --component-table-header: #bcb0a1;
-  --component-table-divider: #38312a;
-  --component-dialog-bg: #201c17;
-  --component-dialog-scrim: rgba(0, 0, 0, 0.64);
-  --component-sheet-handle: #8a7e70;
-  --component-toast-bg: #f4eee4;
-  --component-toast-fg: #1e1a16;
-  --component-tooltip-bg: #f4eee4;
-  --component-tooltip-fg: #1e1a16;
-  --component-sidebar-active-icon: #8fd0a8;
-  --component-progress-track: #2a251f;
-  --component-progress-fill: #5fae7f;
 }

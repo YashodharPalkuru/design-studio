@@ -2,7 +2,7 @@
 
 Web components live in `packages/react`. Native teams build from this table plus `component.*` tokens. Native implementations are **not built yet**; mapping shows the closest platform control to wrap.
 
-## Inventory (45 + 5 charts)
+## Inventory (45 + 5 charts + 0.6.0 advanced)
 
 | Component | Purpose | States | Key tokens | React Native | Flutter | SwiftUI | Compose |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +31,15 @@ Web components live in `packages/react`. Native teams build from this table plus
 | EmptyState | Nothing to show + 1 action | — | `font.dot`, `ink-3` | View | Column | ContentUnavailableView | Column |
 | Dialog | Blocking decision, ≤ 2 actions | open | `component.dialog.*` | Modal | AlertDialog | .alert / .sheet | AlertDialog |
 | Sheet | Contextual panel from bottom | open | `component.sheet.*` | @gorhom/bottom-sheet | showModalBottomSheet | .sheet(detents) | ModalBottomSheet |
-| Toast | Brief result, optional undo | neutral, alert | `component.toast.*` | custom / burnt | SnackBar | custom overlay | Snackbar |
+| Toast | Brief result; queue of 3, `toast.promise` | neutral, alert, queued | `component.toast.*` | built (0.3.0) | SnackBar | custom overlay | Snackbar |
+| Snackbar | One message with an action (Undo) | neutral, alert | `component.snackbar.*`, `component.toast.*` | built (0.3.0) | SnackBar(action) | custom overlay | Snackbar(actionLabel) |
+| DataTable | Sort, filter, columns, pages, selection; cards on phones | loading, empty, no results, error, selected | `component.data-table.*`, `component.table.*` | — (web) | DataTable / PaginatedDataTable | Table | LazyColumn + custom |
+| Calendar / DatePicker / DateRangePicker | Dates, IST today, DD/MM/YYYY, FY presets, Hindi | today, selected, range, disabled, error | `component.calendar.*` | built (0.3.0, range in a sheet) | showDateRangePicker | DatePicker(.graphical) | DateRangePicker |
+| CommandPalette | ⌘K / Ctrl+K actions and search | open, filtered, empty, disabled item | `component.command.*` | — (web) | — | — | — |
+| TreeView | Nested items (files, categories) | expanded, selected, disabled, focus | `component.tree.*` | — (web) | ExpansionTile / TreeView pkg | OutlineGroup / List(children:) | LazyColumn + custom |
+| Field / Form / ErrorSummary | Label, hint, error wiring; summary on submit | error, optional | `component.error-summary.*`, `component.input.*` | AmountInput, PhoneInput, ErrorSummary (0.3.0) | Form + TextFormField | Form | OutlinedTextField |
+| AmountInput / PhoneInput | ₹ with lakh grouping; +91 mobile | default, focus, error | `component.input.*` | built (0.3.0) | TextField + formatter | TextField + formatter | VisualTransformation |
+| PageTransition / LoadingRegion | Route change, delayed skeletons | entering, loading | `component.page-transition.*`, `motion.distance.*` | — (use navigator transitions) | PageRouteBuilder | .transition | AnimatedContent |
 | Tooltip | Name of an icon control | hidden, shown | `component.tooltip.*` | — (use labels) | Tooltip | .help() (macOS) | PlainTooltip |
 | Menu | Overflow actions | open, item focus, danger | `component.menu.*` | ActionSheet / context menu | PopupMenuButton | Menu | DropdownMenu |
 | Text | Type styles from tokens, correct heading level | – | `type.*` | Text + style | Text + TextStyle | Text + font | Text + TextStyle |
@@ -61,7 +69,11 @@ Web components live in `packages/react`. Native teams build from this table plus
 - `AppShell` shows `brand` in the top bar below 905px. `TopBar` takes `leading`.
 - `Grid` inside `AppShell` (or a `Col`) uses the content width for its 4/8/12 columns; elsewhere the window width.
 
+## 0.6.0 notes
+See [advanced-components.md](advanced-components.md) (references, keyboard, limits), [motion.md](motion.md) and [content-writing.md](content-writing.md).
+
 ## Writing rules
+Full guide with Hindi: [content-writing.md](content-writing.md).
 - Labels: verb first, sentence case in code; CSS uppercases mono labels (Latin only).
 - Errors: say how to fix ("Use 8 characters or more"), not "Invalid".
 - Numbers: real values, units in `caption` style ("72%", "9 H LEFT").

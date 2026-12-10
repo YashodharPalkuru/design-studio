@@ -91,6 +91,11 @@ object InkfoldDark {
   val componentButtonPaddingX = 24.dp
   val componentButtonRadius = 999.dp
   val componentButtonRadiusPrimary = 999.dp
+  val componentCalendarCellSize = 44.dp
+  val componentCalendarRangeBg = Color(0xff2a251f)
+  val componentCalendarSelectedBg = Color(0xfff4eee4)
+  val componentCalendarSelectedFg = Color(0xff1e1a16)
+  val componentCalendarTodayMark = Color(0xfff4eee4)
   val componentCardBg = Color(0xff201c17)
   val componentCardPadding = 24.dp
   val componentCardRadius = 28.dp
@@ -100,10 +105,19 @@ object InkfoldDark {
   val componentCheckboxMark = Color(0xff122419)
   val componentCheckboxRadius = 7.dp
   val componentCheckboxSize = 20.dp
+  val componentCommandActiveBg = Color(0xff2a251f)
+  val componentCommandListMaxHeight = 400.dp
+  val componentCommandWidth = 640.dp
+  val componentDataTableCardGap = 12.dp
+  val componentDataTableHeaderBg = Color(0xff17140f)
+  val componentDataTableRowHeight = 48.dp
+  val componentDataTableSelectedBg = Color(0xff2a251f)
   val componentDialogBg = Color(0xff201c17)
   val componentDialogMaxWidth = 440.dp
   val componentDialogRadius = 28.dp
   val componentDialogScrim = Color(0xa3000000)
+  val componentErrorSummaryBorder = Color(0xff8fd0a8)
+  val componentErrorSummaryBorderWidth = 4.dp
   val componentFocusRingColor = Color(0xff8fd0a8)
   val componentFocusRingOffset = 2.dp
   val componentFocusRingWidth = 3.dp
@@ -125,6 +139,8 @@ object InkfoldDark {
   val componentMenuRadius = 18.dp
   val componentNavIndicator = Color(0xff8fd0a8)
   val componentNavItemSize = 56.dp
+  val componentPageTransitionDistance = 8.dp
+  val componentPageTransitionDuration = 280
   val componentProgressDotSize = 8.dp
   val componentProgressFill = Color(0xff5fae7f)
   val componentProgressHeight = 6.dp
@@ -142,6 +158,8 @@ object InkfoldDark {
   val componentSliderFill = Color(0xff5fae7f)
   val componentSliderThumb = 20.dp
   val componentSliderTrack = Color(0xff2a251f)
+  val componentSnackbarActionMinDuration = 10000
+  val componentSnackbarDuration = 6000
   val componentSpinnerDuration = 900
   val componentSpinnerStagger = 150
   val componentTableCellPaddingX = 16.dp
@@ -152,6 +170,7 @@ object InkfoldDark {
   val componentToastBg = Color(0xfff4eee4)
   val componentToastDuration = 4000
   val componentToastFg = Color(0xff1e1a16)
+  val componentToastMaxVisible = 3f
   val componentToastRadius = 28.dp
   val componentToggleHeight = 32.dp
   val componentToggleThumbOff = Color(0xffbcb0a1)
@@ -163,6 +182,9 @@ object InkfoldDark {
   val componentTooltipDelay = 400
   val componentTooltipFg = Color(0xff1e1a16)
   val componentTopbarHeight = 64.dp
+  val componentTreeIndent = 20.dp
+  val componentTreeRowHeight = 40.dp
+  val componentTreeSelectedBg = Color(0xff2a251f)
   val durationBase = 280
   val durationFast = 180
   val durationInstant = 100
@@ -170,6 +192,9 @@ object InkfoldDark {
   val fontDot = "Fraunces"
   val fontMono = "DM Mono"
   val fontSans = "Figtree"
+  val motionDistanceLg = 16.dp
+  val motionDistanceMd = 8.dp
+  val motionDistanceSm = 4.dp
   val opacityDisabled = 0.4f
   val opacityPressed = 0.12f
   val radius0 = 0.dp

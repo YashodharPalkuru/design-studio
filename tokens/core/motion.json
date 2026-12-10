@@ -22,7 +22,8 @@
         0,
         0,
         1
-      ]
+      ],
+      "$description": "Moving or changing in place."
     },
     "exit": {
       "$value": [
@@ -30,7 +31,32 @@
         0,
         1,
         1
-      ]
+      ],
+      "$description": "Accelerate: things leaving."
+    },
+    "enter": {
+      "$value": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "$description": "Decelerate: things arriving on screen."
+    }
+  },
+  "motion": {
+    "distance": {
+      "$type": "dimension",
+      "$description": "How far things travel. Keep motion short: small distances read as calm.",
+      "sm": {
+        "$value": "4px"
+      },
+      "md": {
+        "$value": "8px"
+      },
+      "lg": {
+        "$value": "16px"
+      }
     }
   }
 }

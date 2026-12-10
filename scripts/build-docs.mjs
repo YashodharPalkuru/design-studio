@@ -36,7 +36,7 @@ function md(src) {
 const comps = readdirSync('showcase/monodot/components').filter((c) => existsSync(`showcase/monodot/components/${c}/preview.html`) && c !== 'Cover');
 const groupOf = (n) => (readFileSync(`showcase/monodot/components/${n}/preview.html`, 'utf8').match(/group="([^"]+)"/) || [, 'Other'])[1];
 const groups = {}; comps.forEach((c) => (groups[groupOf(c)] ??= []).push(c));
-const guides = [['accessibility', 'Accessibility'], ['platforms', 'Platform rules'], ['typography-indian-scripts', 'Indian scripts'], ['states', 'States and edge cases'], ['components', 'Component specs'], ['india-formatting', 'Indian formatting'], ['charts', 'Chart colours'], ['figma', 'Figma tokens'], ['native-libraries', 'Native libraries']].filter(([f]) => existsSync(`docs/${f}.md`));
+const guides = [['accessibility', 'Accessibility'], ['platforms', 'Platform rules'], ['typography-indian-scripts', 'Indian scripts'], ['states', 'States and edge cases'], ['components', 'Component specs'], ['india-formatting', 'Indian formatting'], ['charts', 'Chart colours'], ['figma', 'Figma tokens'], ['native-libraries', 'Native libraries'], ['advanced-components', 'Advanced components'], ['motion', 'Motion'], ['content-writing', 'Writing (EN/HI)']].filter(([f]) => existsSync(`docs/${f}.md`));
 
 const head = '<link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/bundle.css">';
 const pageCss = `

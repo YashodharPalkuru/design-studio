@@ -7,5 +7,6 @@ export const Modal = ({ visible, children, ...p }) => (visible ? React.createEle
 class Value { constructor(v) { this.v = v; } interpolate(o) { return o.outputRange[0]; } }
 export const Animated = { Value, View: host('Animated.View'), timing: () => ({ start() {} }), sequence: () => ({}), loop: () => ({ start() {}, stop() {} }) };
 export const StyleSheet = { hairlineWidth: 1, flatten: (s) => Object.assign({}, ...[].concat(s).flat(9).filter(Boolean)) };
-export const AccessibilityInfo = { isReduceMotionEnabled: () => Promise.resolve(false), addEventListener: () => ({ remove() {} }) };
+export const announced = [];
+export const AccessibilityInfo = { isReduceMotionEnabled: () => Promise.resolve(false), addEventListener: () => ({ remove() {} }), announceForAccessibility: (s) => { announced.push(s); } };
 export const Linking = { openURL: () => Promise.resolve() };

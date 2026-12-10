@@ -41,3 +41,27 @@ export declare function AreaChart<R extends Record<string, any>>(p: XY<R> & { ze
 export declare function BarChart<R extends Record<string, any>>(p: XY<R> & { highlight?: any; valueLabels?: 'auto' | boolean }): React.ReactElement;
 export declare function DonutChart(p: { title?: string; data: { label: string; value: number }[]; format?: (v: number) => string; highlight?: string; centerLabel?: string; centerValue?: string; size?: number; max?: number; otherLabel?: string }): React.ReactElement;
 export declare function Sparkline(p: { data: number[]; label: string; width?: number; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean }): React.ReactElement;
+
+/* 0.3.0: forms, toasts, dates. Logic shared with web (mask.js, date-core.js). */
+type Masked = Omit<React.ComponentProps<typeof import('react-native').TextInput>, 'value' | 'defaultValue' | 'onChange'> & { label: string; hint?: string; error?: string; optional?: boolean; value?: string; defaultValue?: string; onChange?: (digits: string) => void };
+export declare function AmountInput(p: Masked & { decimals?: 0 | 1 | 2 }): React.ReactElement;
+export declare function PhoneInput(p: Masked): React.ReactElement;
+export declare function ErrorSummary(p: { title?: string; errors: { id: string; message: string }[]; onPressError?: (id: string) => void }): React.ReactElement | null;
+export type ToastOptions = { id?: string; variant?: 'neutral' | 'alert'; action?: { label: string; onPress?: () => void; onClick?: () => void }; duration?: number; persist?: boolean };
+export interface ToastApi { (message: string, o?: ToastOptions): string; snackbar(message: string, o?: ToastOptions): string; dismiss(id: string): void; clear(): void }
+export declare function ToastProvider(p: { duration?: number; snackbarDuration?: number; children?: React.ReactNode }): React.ReactElement;
+export declare function useToast(): ToastApi;
+export declare function useSnackbar(): ToastApi['snackbar'];
+type DateRange = { start: string | null; end: string | null };
+export declare function Calendar(p: { range?: boolean; value?: string | DateRange | null; onChange?: (v: any) => void; min?: string; max?: string; isDateDisabled?: (d: string) => boolean; locale?: string; weekStart?: 0 | 1; today?: string }): React.ReactElement;
+export declare function DateRangePicker(p: { label: string; value?: DateRange; onChange?: (r: DateRange) => void; min?: string; max?: string; isDateDisabled?: (d: string) => boolean; locale?: string; presets?: boolean | { id: string; label: string; start: string; end: string }[]; hint?: string; error?: string; today?: string }): React.ReactElement;
+export declare function SkeletonText(p: { lines?: number }): React.ReactElement;
+export declare function maskAmountIN(input: string, o?: { decimals?: number; maxDigits?: number }): { display: string; value: string };
+export declare function maskPhoneIN(input: string): { display: string; value: string };
+export declare function isMobileIN(digits: string): boolean;
+export declare function todayIST(now?: number | Date): string;
+export declare function formatDate(d: string, o?: { style?: 'numeric' | 'medium' | 'long' | 'month'; locale?: string }): string;
+export declare function formatDateRange(s: string | null, e: string | null, o?: { style?: 'numeric' | 'medium' | 'long'; locale?: string }): string;
+export declare function parseDateInput(text: string): string | null;
+export declare function rangePresets(today?: string, locale?: string): { id: string; label: string; start: string; end: string }[];
+export declare function financialYear(d: string): { start: string; end: string; label: string };

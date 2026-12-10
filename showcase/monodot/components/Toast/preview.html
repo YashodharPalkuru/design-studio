@@ -7,7 +7,7 @@
 <script>
   var M = window.Monodot, h = React.createElement;
   function Demo() {
-    var t=M.useToast();return h("div",{className:"md-row"},h(M.Button,{onClick:function(){t("Saved");}},"Show toast"),h(M.Button,{onClick:function(){t("Recording deleted",{tone:"alert",action:{label:"Undo",onClick:function(){}}});}},"With undo"));
+    var t=M.useToast();return h("div",{className:"md-row"},h(M.Button,{onClick:function(){t("Saved");}},"Show toast"),h(M.Button,{onClick:function(){t.snackbar("Invoice archived",{action:{label:"Undo",onClick:function(){}}});}},"Snackbar"),h(M.Button,{onClick:function(){t("Recording deleted",{variant:"alert",action:{label:"Undo",onClick:function(){}}});}},"With undo"));
   }
   function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
   ReactDOM.createRoot(document.getElementById("root")).render(h(M.ToastProvider, null, h("div", { className: "md-modes" }, Pane("dark"), Pane("light"))));

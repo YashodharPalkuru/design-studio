@@ -52,7 +52,8 @@ export default { darkMode: ['selector', '[data-theme="dark"]'], theme: {
   },
   "transitionTimingFunction": {
     "standard": "var(--ease-standard)",
-    "exit": "var(--ease-exit)"
+    "exit": "var(--ease-exit)",
+    "enter": "var(--ease-enter)"
   },
   "opacity": {
     "disabled": "var(--opacity-disabled)",

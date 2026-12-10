@@ -1,6 +1,6 @@
 {
   "name": "@studio/monodot-react-native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Monodot components for React Native (iOS and Android). Not yet run on a device or simulator.",
   "type": "module",

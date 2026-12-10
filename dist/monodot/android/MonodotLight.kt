@@ -89,6 +89,11 @@ object MonodotLight {
   val componentButtonPaddingX = 24.dp
   val componentButtonRadius = 8.dp
   val componentButtonRadiusPrimary = 999.dp
+  val componentCalendarCellSize = 44.dp
+  val componentCalendarRangeBg = Color(0xffe8e8e8)
+  val componentCalendarSelectedBg = Color(0xff000000)
+  val componentCalendarSelectedFg = Color(0xffffffff)
+  val componentCalendarTodayMark = Color(0xff000000)
   val componentCardBg = Color(0xffffffff)
   val componentCardPadding = 24.dp
   val componentCardRadius = 28.dp
@@ -98,10 +103,19 @@ object MonodotLight {
   val componentCheckboxMark = Color(0xffffffff)
   val componentCheckboxRadius = 6.dp
   val componentCheckboxSize = 20.dp
+  val componentCommandActiveBg = Color(0xffe8e8e8)
+  val componentCommandListMaxHeight = 400.dp
+  val componentCommandWidth = 640.dp
+  val componentDataTableCardGap = 12.dp
+  val componentDataTableHeaderBg = Color(0xfff2f2f2)
+  val componentDataTableRowHeight = 48.dp
+  val componentDataTableSelectedBg = Color(0xffe8e8e8)
   val componentDialogBg = Color(0xffffffff)
   val componentDialogMaxWidth = 440.dp
   val componentDialogRadius = 28.dp
   val componentDialogScrim = Color(0x66000000)
+  val componentErrorSummaryBorder = Color(0xffd02a06)
+  val componentErrorSummaryBorderWidth = 4.dp
   val componentFocusRingColor = Color(0xffd02a06)
   val componentFocusRingOffset = 2.dp
   val componentFocusRingWidth = 2.dp
@@ -123,6 +137,8 @@ object MonodotLight {
   val componentMenuRadius = 16.dp
   val componentNavIndicator = Color(0xff000000)
   val componentNavItemSize = 56.dp
+  val componentPageTransitionDistance = 8.dp
+  val componentPageTransitionDuration = 240
   val componentProgressDotSize = 8.dp
   val componentProgressFill = Color(0xff000000)
   val componentProgressHeight = 4.dp
@@ -140,6 +156,8 @@ object MonodotLight {
   val componentSliderFill = Color(0xff000000)
   val componentSliderThumb = 20.dp
   val componentSliderTrack = Color(0xffe8e8e8)
+  val componentSnackbarActionMinDuration = 10000
+  val componentSnackbarDuration = 6000
   val componentSpinnerDuration = 900
   val componentSpinnerStagger = 150
   val componentTableCellPaddingX = 16.dp
@@ -150,6 +168,7 @@ object MonodotLight {
   val componentToastBg = Color(0xff000000)
   val componentToastDuration = 4000
   val componentToastFg = Color(0xffffffff)
+  val componentToastMaxVisible = 3f
   val componentToastRadius = 16.dp
   val componentToggleHeight = 28.dp
   val componentToggleThumbOff = Color(0xff555555)
@@ -161,6 +180,9 @@ object MonodotLight {
   val componentTooltipDelay = 400
   val componentTooltipFg = Color(0xffffffff)
   val componentTopbarHeight = 64.dp
+  val componentTreeIndent = 20.dp
+  val componentTreeRowHeight = 40.dp
+  val componentTreeSelectedBg = Color(0xffe8e8e8)
   val durationBase = 240
   val durationFast = 160
   val durationInstant = 80
@@ -168,6 +190,9 @@ object MonodotLight {
   val fontDot = "Doto"
   val fontMono = "Space Mono"
   val fontSans = "Inter"
+  val motionDistanceLg = 16.dp
+  val motionDistanceMd = 8.dp
+  val motionDistanceSm = 4.dp
   val opacityDisabled = 0.4f
   val opacityPressed = 0.12f
   val radius0 = 0.dp
