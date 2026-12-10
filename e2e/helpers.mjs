@@ -7,7 +7,9 @@ export const test = base.extend({
     await page.route(/^https?:\/\/(?!localhost:4173)/, (route) => { external.push(route.request().url()); route.abort(); });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    // Firefox's font sanitizer drops the variable font's STAT table with a console error. The font still loads and renders; not a product defect.
+    const benign = /downloadable font: (Table discarded|STAT: Invalid nameID)/;
+    page.on('console', (m) => { if (m.type() === 'error' && !benign.test(m.text())) errors.push(m.text()); });
     await use(page);
     expect(external, 'external requests').toEqual([]);
     expect(errors, 'console/page errors').toEqual([]);

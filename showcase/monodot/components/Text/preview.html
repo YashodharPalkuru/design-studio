@@ -1,0 +1,16 @@
+<!-- @dsCard group="Foundations" height=260 subtitle="Dark and light side by side" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Text — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var M = window.Monodot, h = React.createElement;
+  function Demo() {
+    return h("div",{style:{display:"flex",flexDirection:"column",gap:"var(--space-2)"}},h(M.Text,{variant:"display-m"},"72%"),h(M.Text,{variant:"title"},"Battery"),h(M.Text,{variant:"heading",as:"h2"},"Charging"),h(M.Text,{variant:"body"},"About 9 hours left at current use."),h(M.Text,{variant:"body-s",tone:"secondary"},"Updated just now"),h(M.Text,{variant:"label"},"Label"));
+  }
+  function Pane(t) { return h("div", { className: "md-pane", "data-theme": t }, h("span", { className: "md-pane-tag" }, t), h(Demo)); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "md-modes" }, Pane("dark"), Pane("light")));
+</script>
+</body>
+</html>

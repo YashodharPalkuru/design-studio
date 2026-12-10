@@ -284,3 +284,96 @@ test('Deprecated aliases still work: Toast tone, Menu onSelect; icon accepts a c
   await page.getByRole('menuitem', { name: 'New' }).click();
   expect(await page.evaluate(() => window.__log)).toEqual(['old', 'new']);
 });
+
+/* ---- Phase 2 components ---- */
+test('Chip toggles, removes, and has accessible names', async ({ page }) => {
+  await mount(page, `window.__log = []; function C() { const [on, set] = React.useState(false);
+    return h('div', { className: 'md-row' }, h(M.Chip, { label: 'Hyderabad', selected: on, onClick: () => set(!on) }), h(M.Chip, { label: 'Pune', onRemove: () => __log.push('rm') })); } return h(C)`);
+  const chip = page.getByRole('button', { name: 'Hyderabad' });
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  await chip.click(); await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Remove Pune' }).click();
+  expect(await page.evaluate(() => window.__log)).toEqual(['rm']);
+});
+
+test('Accordion: single-open, keyboard, aria-expanded', async ({ page }) => {
+  await mount(page, `return h(M.Accordion, { items: [{ id: 'a', title: 'Shipping', content: 'Ships in 2 days' }, { id: 'b', title: 'Returns', content: 'Return in 7 days' }] })`);
+  const a = page.getByRole('button', { name: 'Shipping' }), b = page.getByRole('button', { name: 'Returns' });
+  await a.click(); await expect(a).toHaveAttribute('aria-expanded', 'true'); await expect(page.getByRole('region', { name: 'Shipping' })).toBeVisible();
+  await page.keyboard.press('ArrowDown'); await expect(b).toBeFocused();
+  await page.keyboard.press('Enter'); await expect(b).toHaveAttribute('aria-expanded', 'true'); await expect(a).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Pagination: next, prev, ellipsis, disabled ends', async ({ page }) => {
+  await mount(page, `return h(M.Pagination, { pageCount: 20, defaultPage: 1 })`);
+  await expect(page.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Next page' }).click();
+  await expect(page.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Page 20' }).click();
+  await expect(page.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  await expect(page.locator('.md-pager-gap').first()).toBeVisible();
+});
+
+test('Popover opens, closes with Escape and returns focus', async ({ page }) => {
+  await mount(page, `return h(M.Popover, { label: 'Filters' }, h('p', null, 'Panel body'))`);
+  const b = page.getByRole('button', { name: 'Filters' });
+  await b.click(); await expect(page.getByRole('dialog', { name: 'Filters' })).toBeVisible(); await expect(b).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0); await expect(b).toBeFocused();
+});
+
+test('Combobox: filter, arrows, Enter, Escape, empty state', async ({ page }) => {
+  await mount(page, `window.__log = []; return h(M.Combobox, { label: 'City', options: [{ value: 'hyd', label: 'Hyderabad' }, { value: 'blr', label: 'Bengaluru' }, { value: 'bom', label: 'Mumbai' }], onChange: (v) => __log.push(v) })`);
+  const box = page.getByRole('combobox', { name: 'City' });
+  await box.click(); await box.fill('u');
+  await expect(page.getByRole('option')).toHaveCount(2);
+  await expect(box).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(box).toHaveAttribute('aria-activedescendant', /-o-1$/);
+  await page.keyboard.press('Enter');
+  await expect(box).toHaveValue('Mumbai'); await expect(page.getByRole('listbox')).toHaveCount(0);
+  expect(await page.evaluate(() => window.__log)).toEqual(['bom']);
+  await box.fill('zzz'); await expect(page.locator('.md-combo-empty')).toBeVisible();
+  await page.keyboard.press('Escape'); await expect(box).toHaveValue('Mumbai');
+  await box.click(); await page.getByRole('option', { name: 'Bengaluru' }).click();
+  await expect(box).toHaveValue('Bengaluru');
+});
+
+test('FileUpload: accepts valid, rejects wrong type and too large, removes', async ({ page }) => {
+  await mount(page, `window.__n = 0; return h(M.FileUpload, { label: 'Documents', accept: '.pdf', maxSize: 1024, multiple: true, hint: 'PDF up to 1 KB', onChange: (f) => { window.__n = f.length; } })`);
+  const input = page.locator('input[type=file]');
+  await input.setInputFiles([{ name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') }, { name: 'b.png', mimeType: 'image/png', buffer: Buffer.from('x') }, { name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(2048) }]);
+  await expect(page.getByRole('list', { name: 'Selected files' })).toContainText('a.pdf');
+  await expect(page.getByRole('alert')).toContainText('b.png is not an accepted file type');
+  await expect(page.getByRole('alert')).toContainText('big.pdf is larger than 1 KB');
+  await page.getByRole('button', { name: 'Remove a.pdf' }).click();
+  await expect(page.getByRole('list', { name: 'Selected files' })).toHaveCount(0);
+});
+
+test('Link opens external in new tab safely; Breadcrumb marks current page', async ({ page }) => {
+  await mount(page, `return h('div', null, h(M.Link, { href: 'https://example.com/docs', external: true }, 'Docs'), h(M.Breadcrumb, { items: [{ label: 'Home', href: '/' }, { label: 'Settings', href: '/s' }, { label: 'Profile' }] }))`);
+  const l = page.getByRole('link', { name: /Docs/ });
+  await expect(l).toHaveAttribute('target', '_blank'); await expect(l).toHaveAttribute('rel', /noopener/);
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('Profile')).toHaveAttribute('aria-current', 'page');
+});
+
+test('Alert roles: error is assertive, info is polite; Divider labelled', async ({ page }) => {
+  await mount(page, `return h('div', null, h(M.Alert, { variant: 'error', title: 'Payment failed' }, 'Card declined'), h(M.Alert, { title: 'Saved' }), h(M.Divider, { label: 'or' }))`);
+  await expect(page.getByRole('alert')).toContainText('Payment failed');
+  await expect(page.getByRole('status')).toContainText('Saved');
+  await expect(page.getByRole('separator')).toBeVisible();
+});
+
+for (const theme of ['dark', 'light']) {
+  test(`axe: Phase 2 components (${theme})`, async ({ page }) => {
+    await mount(page, `return h('main', null, h('h1', null, 'More'),
+      h(M.Text, { variant: 'heading', as: 'h2' }, 'Heading'), h(M.Link, { href: '/x' }, 'A link'), h(M.Divider, { label: 'or' }),
+      h('div', { className: 'md-row' }, h(M.Chip, { label: 'Hyderabad', selected: true, onClick: () => {} }), h(M.Chip, { label: 'Pune', onRemove: () => {} })),
+      h(M.Alert, { variant: 'error', title: 'Payment failed' }, 'Card declined'), h(M.Alert, { title: 'Saved' }, 'All changes saved'),
+      h(M.Accordion, { items: [{ id: 'a', title: 'Shipping', content: 'Ships in 2 days' }], defaultOpen: 'a' }),
+      h(M.Breadcrumb, { items: [{ label: 'Home', href: '/' }, { label: 'Profile' }] }), h(M.Pagination, { pageCount: 20, defaultPage: 10 }),
+      h(M.Combobox, { label: 'City', options: [{ value: 'h', label: 'Hyderabad' }] }), h(M.FileUpload, { label: 'Documents', accept: '.pdf', hint: 'PDF up to 5 MB' }))`, { theme });
+    await page.evaluate(() => document.fonts.ready);
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0].target}`)).toEqual([]);
+  });
+}

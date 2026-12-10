@@ -270,3 +270,149 @@ export function AppShell({ items, value, defaultValue, onChange, title, onBack, 
       h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions }), h('main', { className: 'md-shell-content' }, children)),
       h('div', { className: 'md-shell-bottom' }, h(NavBar, { items, value: cur, onChange: pick }))));
 }
+
+/* ---------- Text, Link, Divider ---------- */
+const TEXT_TAGS = { 'display-xl': 'div', 'display-l': 'div', 'display-m': 'div', title: 'h1', heading: 'h2', body: 'p', 'body-s': 'p', label: 'span', caption: 'span' };
+// variant = a type style from the tokens. tone 'secondary' uses ink-2. Pick `as` for the right heading level; the style does not depend on the tag.
+export function Text({ variant = 'body', as, tone, className, children, ...rest }) {
+  return h(as || TEXT_TAGS[variant] || 'p', { ...rest, className: cx('md-text', 'md-text-' + variant, tone === 'secondary' && 'is-secondary', className) }, children);
+}
+export function Link({ href, external, className, children, ...rest }) {
+  const ext = external ?? (/^https?:\/\//.test(href || '') && typeof window !== 'undefined' && !String(href).startsWith(window.location.origin));
+  return h('a', { href, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...rest, className: cx('md-link', className) },
+    children, ext ? h(Icon, { name: 'external-link', size: 'sm', className: 'md-link-ext' }) : null, ext ? h('span', { className: 'md-visually-hidden' }, ' (opens in a new tab)') : null);
+}
+export function Divider({ orientation = 'horizontal', label, className }) {
+  if (orientation === 'vertical') return h('span', { role: 'separator', 'aria-orientation': 'vertical', className: cx('md-divider-v', className) });
+  return label ? h('div', { role: 'separator', className: cx('md-divider md-divider-label', className) }, h('span', null, label)) : h('hr', { className: cx('md-divider', className) });
+}
+
+/* ---------- Chip ---------- */
+// Filter chip: onClick toggles (aria-pressed). onRemove adds a remove button. Static chip when neither is given.
+export function Chip({ label, selected, onClick, onRemove, icon, disabled, className }) {
+  const body = [icon ? h(Icon, { key: 'i', icon, size: 'sm' }) : null, h('span', { key: 'l' }, label)];
+  return h('span', { className: cx('md-chip', selected && 'is-on', disabled && 'is-disabled', className) },
+    onClick ? h('button', { type: 'button', className: 'md-chip-main', 'aria-pressed': !!selected, disabled, onClick }, body) : h('span', { className: 'md-chip-main' }, body),
+    onRemove ? h('button', { type: 'button', className: 'md-chip-x', 'aria-label': `Remove ${label}`, disabled, onClick: onRemove }, h(Icon, { name: 'x', size: 'sm' })) : null);
+}
+
+/* ---------- Alert (inline message) ---------- */
+export function Alert({ variant = 'info', title, children, onDismiss, className }) {
+  const err = variant === 'error';
+  return h('div', { role: err ? 'alert' : 'status', className: cx('md-alert', err && 'is-error', className) },
+    h(Icon, { name: err ? 'triangle-alert' : 'info', className: 'md-alert-icon' }),
+    h('div', { className: 'md-alert-text' }, title ? h('div', { className: 'md-alert-title' }, title) : null, children ? h('div', { className: 'md-alert-body' }, children) : null),
+    onDismiss ? h(IconButton, { icon: 'x', label: 'Dismiss', variant: 'ghost', size: 'sm', onClick: onDismiss }) : null);
+}
+
+/* ---------- Accordion ---------- */
+export function Accordion({ items, multiple, defaultOpen, className }) {
+  const base = React.useId(); const [open, setOpen] = React.useState(() => new Set(defaultOpen ? [].concat(defaultOpen) : []));
+  const refs = React.useRef({});
+  const toggle = (id) => setOpen((s) => { const n = new Set(multiple ? s : []); if (s.has(id)) n.delete(id); else n.add(id); return n; });
+  const onKey = (e, i) => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; const n = items.length; let t = null;
+    if (k) t = (i + k + n) % n; if (e.key === 'Home') t = 0; if (e.key === 'End') t = n - 1;
+    if (t !== null) { e.preventDefault(); refs.current[items[t].id]?.focus(); } };
+  return h('div', { className: cx('md-accordion', className) }, items.map((it, i) => {
+    const on = open.has(it.id);
+    return h('div', { key: it.id, className: 'md-acc-item' },
+      h('h3', { className: 'md-acc-head' }, h('button', { type: 'button', ref: (el) => (refs.current[it.id] = el), id: `${base}-b-${it.id}`, className: 'md-acc-btn', 'aria-expanded': on, 'aria-controls': `${base}-p-${it.id}`,
+        onClick: () => toggle(it.id), onKeyDown: (e) => onKey(e, i) }, h('span', null, it.title), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-acc-chev' }))),
+      h('div', { role: 'region', id: `${base}-p-${it.id}`, 'aria-labelledby': `${base}-b-${it.id}`, hidden: !on, className: 'md-acc-panel' }, it.content));
+  }));
+}
+
+/* ---------- Breadcrumb ---------- */
+export function Breadcrumb({ items, label = 'Breadcrumb', className }) {
+  return h('nav', { 'aria-label': label, className: cx('md-crumbs', className) }, h('ol', { className: 'md-crumbs-list' }, items.map((it, i) => {
+    const last = i === items.length - 1;
+    return h('li', { key: i, className: 'md-crumb' }, last || !it.href ? h('span', { 'aria-current': last ? 'page' : undefined, className: 'md-crumb-cur' }, it.label) : h('a', { href: it.href, className: 'md-link md-crumb-link' }, it.label),
+      last ? null : h(Icon, { name: 'chevron-right', size: 'sm', className: 'md-crumb-sep' }));
+  })));
+}
+
+/* ---------- Pagination ---------- */
+function pageRange(page, count, sib) {
+  const total = sib * 2 + 5; if (count <= total) return Array.from({ length: count }, (_, i) => i + 1);
+  const l = Math.max(page - sib, 1), r = Math.min(page + sib, count); const showL = l > 2, showR = r < count - 1; const out = [];
+  if (!showL) { for (let i = 1; i <= 3 + sib * 2; i++) out.push(i); out.push('…r', count); return out; }
+  if (!showR) { out.push(1, '…l'); for (let i = count - (2 + sib * 2); i <= count; i++) out.push(i); return out; }
+  out.push(1, '…l'); for (let i = l; i <= r; i++) out.push(i); out.push('…r', count); return out;
+}
+export function Pagination({ page, defaultPage = 1, pageCount, onChange, siblings = 1, label = 'Pagination', className }) {
+  const [s, set] = React.useState(defaultPage); const cur = page ?? s;
+  const go = (n) => { if (n < 1 || n > pageCount || n === cur) return; set(n); onChange && onChange(n); };
+  return h('nav', { 'aria-label': label, className: cx('md-pager', className) },
+    h(IconButton, { icon: 'chevron-left', label: 'Previous page', size: 'sm', disabled: cur <= 1, onClick: () => go(cur - 1) }),
+    pageRange(cur, pageCount, siblings).map((p) => typeof p === 'string' ? h('span', { key: p, className: 'md-pager-gap', 'aria-hidden': true }, '…') :
+      h('button', { key: p, type: 'button', className: 'md-pager-btn', 'aria-current': p === cur ? 'page' : undefined, 'aria-label': `Page ${p}`, onClick: () => go(p) }, p)),
+    h(IconButton, { icon: 'chevron-right', label: 'Next page', size: 'sm', disabled: cur >= pageCount, onClick: () => go(cur + 1) }));
+}
+
+/* ---------- Popover (non-modal panel anchored to a button) ---------- */
+export function Popover({ label, icon, trigger, children, align = 'start', className }) {
+  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const panel = React.useRef();
+  const close = () => { setOpen(false); btn.current?.focus(); };
+  React.useEffect(() => { if (!open) return; const away = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    document.addEventListener('mousedown', away); document.addEventListener('keydown', esc); return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); }; }, [open]);
+  const props = { ref: btn, type: 'button', 'aria-expanded': open, 'aria-controls': open ? id : undefined, 'aria-haspopup': 'dialog', onClick: () => setOpen(!open) };
+  return h('span', { className: cx('md-pop-wrap', className) },
+    icon ? h('button', { ...props, className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label }, h(Icon, { icon })) : h('button', { ...props, className: 'md-btn' }, trigger || label),
+    open ? h('div', { ref: panel, id, role: 'dialog', 'aria-label': label, className: cx('md-pop', 'md-pop-' + align)}, children) : null);
+}
+
+/* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
+export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No matches', disabled, className, id: idProp }) {
+  const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
+  const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
+  const chosen = options.find((o) => o.value === cur);
+  const [text, setText] = React.useState(chosen ? chosen.label : ''); const [typed, setTyped] = React.useState(false);
+  const [open, setOpen] = React.useState(false); const [active, setActive] = React.useState(-1);
+  React.useEffect(() => { setText(chosen ? chosen.label : ''); setTyped(false); }, [cur]);
+  const list = typed && text.trim() ? options.filter((o) => o.label.toLowerCase().includes(text.trim().toLowerCase())) : options;
+  const reset = () => { setOpen(false); setActive(-1); setTyped(false); setText(chosen ? chosen.label : ''); };
+  const choose = (o) => { if (!o || o.disabled) return; setSel(o.value); onChange && onChange(o.value); setText(o.label); setTyped(false); setOpen(false); setActive(-1); };
+  const onKey = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) { setOpen(true); setActive(0); } else setActive((a) => Math.min(a + 1, list.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (!open) { setOpen(true); setActive(list.length - 1); } else setActive((a) => Math.max(a - 1, 0)); }
+    else if (e.key === 'Enter' && open && active >= 0) { e.preventDefault(); choose(list[active]); }
+    else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); reset(); }
+  };
+  return h(Field, { id, label, hint, error, className }, (desc) => h('div', { className: 'md-combo' },
+    h('input', { id, type: 'text', role: 'combobox', autoComplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': open, 'aria-controls': lid, 'aria-activedescendant': open && active >= 0 ? `${id}-o-${active}` : undefined,
+      'aria-invalid': error ? 'true' : undefined, 'aria-describedby': desc, className: 'md-input', placeholder, disabled, value: text,
+      onChange: (e) => { setText(e.target.value); setTyped(true); setOpen(true); setActive(0); }, onKeyDown: onKey, onBlur: reset, onClick: () => setOpen(true), onFocus: (e) => e.target.select() }),
+    h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }),
+    open ? h('ul', { id: lid, role: 'listbox', 'aria-label': label, className: 'md-combo-list', onMouseDown: (e) => e.preventDefault() },
+      list.length ? list.map((o, i) => h('li', { key: o.value, id: `${id}-o-${i}`, role: 'option', 'aria-selected': o.value === cur, 'aria-disabled': o.disabled || undefined,
+        className: cx('md-combo-opt', i === active && 'is-active', o.value === cur && 'is-on'), onMouseEnter: () => setActive(i), onClick: () => choose(o) }, o.label, o.value === cur ? h(Icon, { name: 'check', size: 'sm' }) : null))
+        : h('li', { role: 'presentation', className: 'md-combo-empty' }, emptyText)) : null,
+    h('span', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, open ? (list.length ? `${list.length} option${list.length === 1 ? '' : 's'} available` : emptyText) : '')));
+}
+
+/* ---------- FileUpload ---------- */
+const fmtSize = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`);
+export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, className }) {
+  const auto = React.useId(); const id = auto; const inp = React.useRef(); const [files, setFiles] = React.useState([]); const [errs, setErrs] = React.useState([]); const [drag, setDrag] = React.useState(false);
+  const ok = (f) => { if (maxSize && f.size > maxSize) return `${f.name} is larger than ${fmtSize(maxSize)}`;
+    if (accept) { const rules = accept.split(',').map((x) => x.trim().toLowerCase()); const n = f.name.toLowerCase(); const t = (f.type || '').toLowerCase();
+      if (!rules.some((r) => (r.startsWith('.') ? n.endsWith(r) : r.endsWith('/*') ? t.startsWith(r.slice(0, -1)) : t === r))) return `${f.name} is not an accepted file type`; }
+    return null; };
+  const take = (list) => { const incoming = [...list]; const bad = []; const good = [];
+    incoming.forEach((f) => { const e = ok(f); if (e) bad.push(e); else good.push(f); });
+    const next = multiple ? [...files, ...good] : good.slice(0, 1).concat(good.length ? [] : files); setErrs(bad); setFiles(next); onChange && onChange(next); };
+  const remove = (i) => { const next = files.filter((_, j) => j !== i); setFiles(next); onChange && onChange(next); };
+  return h('div', { className: cx('md-field', className) },
+    label ? h('span', { className: 'md-field-label', id: id + '-l' }, label) : null,
+    h('div', { className: cx('md-drop', drag && 'is-drag'), role: 'group', 'aria-labelledby': label ? id + '-l' : undefined,
+      onDragOver: (e) => { e.preventDefault(); setDrag(true); }, onDragLeave: () => setDrag(false), onDrop: (e) => { e.preventDefault(); setDrag(false); take(e.dataTransfer.files); } },
+      h(Icon, { name: 'upload', className: 'md-drop-icon' }),
+      h('div', { className: 'md-drop-text' }, 'Drop files here or ', h('button', { type: 'button', className: 'md-link md-drop-pick', onClick: () => inp.current.click() }, 'browse')),
+      h('input', { ref: inp, id, type: 'file', accept, multiple, className: 'md-visually-hidden', tabIndex: -1, 'aria-label': label || 'Choose files', 'aria-describedby': hint ? id + '-h' : undefined, onChange: (e) => { take(e.target.files); e.target.value = ''; } })),
+    hint ? h('div', { id: id + '-h', className: 'md-field-hint' }, hint) : null,
+    errs.length ? h('ul', { className: 'md-drop-errs', role: 'alert' }, errs.map((e) => h('li', { key: e, className: 'md-field-hint is-error' }, e))) : null,
+    files.length ? h('ul', { className: 'md-drop-files', 'aria-label': 'Selected files' }, files.map((f, i) => h('li', { key: f.name + i, className: 'md-drop-file' },
+      h(Icon, { name: 'file', size: 'sm' }), h('span', { className: 'md-drop-name' }, f.name), h('span', { className: 'md-field-count' }, fmtSize(f.size)),
+      h(IconButton, { icon: 'x', label: `Remove ${f.name}`, variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
+}

@@ -34,8 +34,19 @@ const cases = {
   Layout: h(M.Container, null, h(M.Grid, null, h(M.Col, { span: 4, lg: 6 }, 'a'), h(M.Col, { span: 2 }, h(M.Stack, { direction: 'row', gap: 2 }, 'b')))),
   AppShell: h(M.AppShell, { title: 'Home', items: [{ id: 'h', icon: 'home', label: 'Home' }, { id: 's', icon: 'sliders', label: 'Settings' }] }, 'content'),
   ToastProvider: h(M.ToastProvider, null, h('span', null, 'app')),
+  Text: h(M.Text, { variant: 'title' }, 'Hi'),
+  Link: h(M.Link, { href: 'https://example.com/x', external: true }, 'Docs'),
+  Divider: h(M.Divider, { label: 'or' }),
+  Chip: h(M.Chip, { label: 'Hyderabad', selected: true, onClick: () => {}, onRemove: () => {} }),
+  Alert: h(M.Alert, { variant: 'error', title: 'Payment failed' }, 'Try again'),
+  Accordion: h(M.Accordion, { items: [{ id: 'a', title: 'One', content: 'x' }], defaultOpen: 'a' }),
+  Breadcrumb: h(M.Breadcrumb, { items: [{ label: 'Home', href: '/' }, { label: 'Page' }] }),
+  Pagination: h(M.Pagination, { pageCount: 20, defaultPage: 10 }),
+  Popover: h(M.Popover, { label: 'Info', children: 'x' }),
+  Combobox: h(M.Combobox, { label: 'City', options: [{ value: 'h', label: 'Hyderabad' }], defaultValue: 'h' }),
+  FileUpload: h(M.FileUpload, { label: 'Documents', accept: '.pdf', maxSize: 1048576, hint: 'PDF up to 1 MB' }),
 };
-const checks = { Toggle: 'role="switch"', Tabs: 'role="tablist"', Input: 'aria-invalid="true"', Progress: 'role="progressbar"', Menu: 'aria-haspopup="menu"', Avatar: 'aria-label="Yash P"', IconButton: 'aria-label="Add"', Tooltip: 'role="tooltip"', Layout: '--s-lg:6', AppShell: 'md-shell' };
+const checks = { Toggle: 'role="switch"', Tabs: 'role="tablist"', Input: 'aria-invalid="true"', Progress: 'role="progressbar"', Menu: 'aria-haspopup="menu"', Avatar: 'aria-label="Yash P"', IconButton: 'aria-label="Add"', Tooltip: 'role="tooltip"', Layout: '--s-lg:6', AppShell: 'md-shell', Alert: 'role="alert"', Breadcrumb: 'aria-current="page"', Pagination: 'aria-current="page"', Combobox: 'role="combobox"', Link: 'noopener', Accordion: 'aria-expanded="true"' };
 let fail = 0;
 for (const [name, el] of Object.entries(cases)) {
   try { const html = renderToStaticMarkup(el); if (checks[name] && !html.includes(checks[name])) throw new Error('missing ' + checks[name]); console.log('ok  ', name); }
