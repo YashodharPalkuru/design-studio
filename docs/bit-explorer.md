@@ -109,6 +109,37 @@ Frame coordinates in 1080-reference px. Each part draws in, then keeps moving.
 
 Review reel: composition `BitParts` (9 × 4 s).
 
+## Scene templates (`src/bit/templates/scenes.tsx`)
+
+Whole-scene layouts. Use them as a scene's `component`; the scene `text` goes to the prop in brackets. Sample: `src/bit/stories/templates.json` (solar panels, en/hi/te), render stills with `node scripts/bit-render.mjs --story src/bit/stories/templates.json --stills-only --no-avatars`.
+
+| Template | Component | Main props | Notes |
+|---|---|---|---|
+| Cold open | `ColdOpen` (text) | kicker, accent, icon, inverse | Ink panel wipes in, line rises word by word, red dot pulses |
+| Hook | `Hook` (question) | promises[1-3] {text, cue}, icon, label | "In this video" list, items tick in on cues |
+| How it works | `Steps` (title) | steps[2-4] {icon, label, sub, cue} | Arrows draw between cards; newest step is red |
+| Myth vs fact | `MythFact` | myth, fact, icon, reveal (cue) | Myth struck through on `reveal`, fact slides in |
+| Timeline | `Timeline` (title) | events | Existing component |
+| Comparison | `Compare` | a, b {title, icon}, rows[1-5] {label, a, b, win} | Winner cell red with dot |
+| Recap | `Recap` (title) | points[1-5] {text, icon, cue} | Ticks draw in |
+| Outro | `Outro` (text) | next, handle, guides | Right half kept clear for YouTube end-screen elements (video + subscribe). End screen: last 5-20 s, video at least 25 s, max 4 elements |
+
+Built-in words (Myth, Fact, Step, Recap, Up next, Subscribe, In this video) live in `templates/words.ts`; hi/te are drafts for native review. Every one can be overridden by a prop.
+
+## Thumbnail kit (`src/bit/thumbs/`)
+
+`stories/thumbs.json` lists thumbnails; `npm run bit:thumbs` renders each x variant A/B x language at 3840 x 2160 into `out/bit/thumbs/` (`--only id`, `--lang`, `--variant`, `--guides` draws a fake duration badge, `--scale 1` for quick previews).
+
+| Layout | Slots |
+|---|---|
+| `number` | number, text, kicker, avatar or icon |
+| `question` | text, avatar (default pose wow, surprised) or icon; big red "?" |
+| `object` | icon (huge), text, kicker; pair with a circle callout |
+| `versus` | icon, icon2, labels, red VS disc |
+| `split` | icon (before, muted on grey), icon2 (after), labels, red arrow |
+
+Callouts (max 3): `circle` {x, y, r}, `arrow` {x, y} (target point), `badge` {x, y, text}. Variant A = paper ground; B = ink ground and mirrored layout (split is never mirrored: it would reverse before/after). Rules: 4 words or fewer, keep the bottom-right 300 x 120 clear (duration badge), check at 320 px wide before upload.
+
 ## Storyboard (`src/bit/storyboard/schema.ts`, zod 4 → JSON Schema)
 
 Per scene: `id`, `narration {en, hi, te}`, `text {en, hi, te}` (becomes the component's main text), `component`, `props` (typed per component), `layers` (extra components), `motion {enter, exit, camera}`, `duration` (minimum seconds), `captions`. Any prop string may be `{en, hi, te}`; the `lang` prop picks one. Validation fails if hi/te cue markers differ from en.
