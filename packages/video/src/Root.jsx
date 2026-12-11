@@ -9,6 +9,7 @@ import { CaptionPreview, calculateCaptionPreview } from './bit/captions/Preview.
 import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
 import { Banner, EndScreen, PlaylistCover, Profile, ShortsCover } from './bit/branding/Branding.tsx';
+import { ProfileConcept } from './bit/branding/ProfileConcepts.tsx';
 import { BANNER, END_SCREEN, PLAYLIST, PROFILE, SHORTS, WATERMARK } from './bit/branding/specs.ts';
 import { ThumbnailStill as BitThumbnail } from './bit/thumbs/Thumbnail.tsx';
 import thumbs from './bit/stories/thumbs.json';
@@ -44,6 +45,7 @@ export function Root() {
       {/* @BitExplorer channel art (src/bit/branding). Render all: npm run bit:branding */}
       <Still id="BitBanner" component={Banner} width={BANNER.width} height={BANNER.height} defaultProps={{ mode: 'light', guides: false }} />
       <Still id="BitProfile" component={Profile} width={PROFILE.width} height={PROFILE.height} defaultProps={{ variant: 'light', circle: false }} />
+      <Still id="BitProfileConcept" component={ProfileConcept} width={PROFILE.width} height={PROFILE.height} defaultProps={{ concept: 'classic' }} />
       <Still id="BitWatermark" component={Profile} width={WATERMARK.width} height={WATERMARK.height} defaultProps={{ variant: 'light', circle: true }} />
       <Composition id="BitEndScreen" component={EndScreen} width={END_SCREEN.width} height={END_SCREEN.height} fps={30} durationInFrames={END_SCREEN.seconds * 30} defaultProps={{ mode: 'light', guides: false }} />
       <Still id="BitPlaylistCover" component={PlaylistCover} width={PLAYLIST.width} height={PLAYLIST.height} defaultProps={{ mode: 'light' }} />

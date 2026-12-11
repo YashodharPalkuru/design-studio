@@ -385,6 +385,8 @@ Remotion stills from Monodot tokens and the kit's own Avatar. `npm run bit:brand
 | Playlist / series cover | 1280×720 | thumbnail spec | `BitPlaylistCover` (3 sample series) |
 | Shorts cover | 1080×1920 | custom Shorts thumbnails rolled out to YPP creators Jul 2026 ([Tubefilter](https://www.tubefilter.com/2026/07/24/youtube-shorts-custom-thumbnails-neal-mohan-feature-update/)) | `BitShortsCover` |
 
+Profile concepts (review set, `BitProfileConcept`, `--props='{"concept":"lens"}'`; `npm run bit:branding -- --concepts`): classic, signal, closeup, dots, glyph, lens, wow, space, orbit, scope, idea, split, wordmark. List and notes in `PROFILE_CONCEPTS` (`branding/specs.ts`). The chosen one becomes `Profile`'s default.
+
 Notes: phones show only the banner safe box, so the presenter is cropped inside it and the topic "orbit" is TV-only decoration. Custom playlist cover upload is **unsure** (≈ 60% not available; a 2024 report said playlists use a video's thumbnail): use the covers as the first video's thumbnail or a series title card. The presenter here is the v1 avatar on `main`; if the avatar v2 PR keeps `<Avatar>`'s props, branding picks it up with no change.
 
 ### Sound + branding: what was tested

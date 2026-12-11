@@ -10,7 +10,7 @@ import { BED_IDS, SFX_IDS, STEM, makeBed, makeSfx, soundFile } from '../src/bit/
 import { LEVELS, buildAudioPlan, mergeSpans, musicCurve } from '../src/bit/audio/mix.ts';
 import { encodeWav, decodeWav } from '../src/bit/audio/wav.ts';
 import { gainToDb, peak } from '../src/bit/audio/dsp.ts';
-import { BANNER, END_SCREEN, PROFILE, SHORTS, inside, overlaps } from '../src/bit/branding/specs.ts';
+import { BANNER, END_SCREEN, PROFILE, PROFILE_CONCEPTS, SHORTS, inside, overlaps } from '../src/bit/branding/specs.ts';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const demoRaw = read('../src/bit/stories/demo.json');
@@ -117,4 +117,11 @@ test('branding: end-screen slots fit the frame, do not overlap, <= 4 elements', 
   for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) assert.ok(!overlaps(slots[i], slots[j]));
   for (const k of ['video1', 'video2'] as const) assert.ok(Math.abs(END_SCREEN.slots[k].w / END_SCREEN.slots[k].h - 16 / 9) < 0.01);
   assert.ok(inside(SHORTS.safe, { x: 0, y: 0, w: SHORTS.width, h: SHORTS.height }));
+});
+
+test('branding: profile concepts have unique ids and a note', () => {
+  const ids = PROFILE_CONCEPTS.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.length >= 12 && ids[0] === 'classic');
+  for (const c of PROFILE_CONCEPTS) assert.ok(c.note.length > 5 && (c.mode === 'light' || c.mode === 'dark'));
 });

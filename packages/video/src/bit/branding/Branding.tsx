@@ -7,7 +7,7 @@ import { BitProvider, useBit } from '../context.tsx';
 import { loadBitFonts } from '../fonts.ts';
 import { fontStacks } from '../theme.ts';
 import { Avatar, Ground } from '../components/index.ts';
-import type { PoseName } from '../avatar-poses.ts';
+import type { PoseName, Expression, Outfit } from '../avatar/rig.ts';
 import tokens from '../tokens.ts';
 import { BANNER, CHANNEL, END_SCREEN, SHORTS, type Rect } from './specs.ts';
 export { SERIES } from './specs.ts';
@@ -20,7 +20,7 @@ function useFonts() {
 }
 
 /** Wrap a still: fonts, theme, ground. */
-function Frame({ mode, children, ground = 'dots' }: { mode: Mode; children: React.ReactNode; ground?: 'dots' | 'plain' }) {
+export function Frame({ mode, children, ground = 'dots' }: { mode: Mode; children: React.ReactNode; ground?: 'dots' | 'plain' }) {
   useFonts();
   return (
     <BitProvider mode={mode} lang="en">
@@ -52,12 +52,12 @@ function Label({ children, x, y, size = 32, color, style }: { children: React.Re
  * The presenter cropped to head and shoulders, filling an S x S box centred on (cx, cy) in canvas px.
  * Avatar works in 1080-reference units, so convert through the theme scale.
  */
-function Bust({ cx, cy, size, pose = 'idle', y0 = 128, y1 = 470, clip }: { cx: number; cy: number; size: number; pose?: PoseName; y0?: number; y1?: number; clip?: Rect }) {
+export function Bust({ cx, cy, size, pose = 'idle', y0 = 128, y1 = 470, clip, expression, outfit, facing, badge = true }: { cx: number; cy: number; size: number; pose?: PoseName; y0?: number; y1?: number; clip?: Rect; expression?: Expression; outfit?: Outfit; facing?: 'left' | 'right'; badge?: boolean }) {
   const t = useBit();
   const k = size / (y1 - y0); // px per avatar unit (viewBox is 400 x 820)
   const H = 820 * k, top = cy - size / 2 - y0 * k;
   const ox = clip?.x ?? 0, oy = clip?.y ?? 0;
-  const fig = <Avatar pose={pose} x={(cx - ox) / t.s} y={(top + H - oy) / t.s} height={H / t.s} at={-5000} badge />;
+  const fig = <Avatar pose={pose} expression={expression} outfit={outfit} facing={facing} x={(cx - ox) / t.s} y={(top + H - oy) / t.s} height={H / t.s} at={-5000} badge={badge} />;
   // clip: crop the figure to a box (e.g. the banner safe area) so nothing hangs outside it.
   return clip ? <div style={{ position: 'absolute', left: clip.x, top: clip.y, width: clip.w, height: clip.h, overflow: 'hidden', borderRadius: 28 }}>{fig}</div> : fig;
 }
