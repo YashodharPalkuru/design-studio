@@ -353,7 +353,7 @@ test('Calendar: month buttons at min/max keep focus (aria-disabled), Escape stil
   await next.focus(); await page.keyboard.press('Enter'); // to January (max month)
   await expect(next).toHaveAttribute('aria-disabled', 'true'); await expect(next).toBeFocused(); // was: focus fell to <body>
   await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]'))).toBe(true); // trap holds
-  await page.locator('.md-date-pop').click({ position: { x: 4, y: 4 } }); // panel padding
+  await page.locator('.md-date-pop').click({ position: { x: 6, y: 48 } }); // left padding, clear of the rounded corner (Firefox hit-tests the radius)
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden(); await expect(btn).toBeFocused();
   await mount(page, `return h('div', { dir: 'rtl' }, h(M.Calendar, { today: '2026-12-10', defaultValue: '2026-12-10', label: 'Day' }))`);

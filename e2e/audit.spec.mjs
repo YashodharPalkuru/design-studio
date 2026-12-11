@@ -77,7 +77,8 @@ test('A6: a sticky SiteHeader never covers the focused link (scroll-padding-top)
   await mount(page, `return h('div', null, h(M.SiteHeader, { brand: 'Brand', links: [{ label: 'Home', href: '#' }] }),
     Array.from({ length: 40 }, (_, i) => h('p', { key: i }, h('a', { href: '#', id: 'l' + i }, 'Link ' + i))))`);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await page.locator('#l3').focus();
+  // WebKit does not scroll on programmatic focus(); scrollIntoView uses the same snap rules (scroll-padding) as focus navigation.
+  await page.locator('#l3').focus(); await page.evaluate(() => document.getElementById('l3').scrollIntoView({ block: 'start' }));
   const r = await page.evaluate(() => ({ link: document.getElementById('l3').getBoundingClientRect().top, bar: document.querySelector('.md-site').getBoundingClientRect().bottom }));
   expect(r.link).toBeGreaterThanOrEqual(r.bar);
 });
