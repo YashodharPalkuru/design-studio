@@ -5,7 +5,9 @@ import { useCurrentFrame } from 'remotion';
 import { useBit, useStart, type At } from '../context.tsx';
 import { ticks } from '../geometry.ts';
 import { smooth, span, thereAndBack } from './rate.ts';
-import { toneColor, type MathTone } from './colors.ts';
+import { MATH, toneColor, type MathTone } from './colors.ts';
+import tokens from '../tokens.ts';
+const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 import { axesMap, plotPath } from './plot.ts';
 import { fillReadout } from './expr.ts';
@@ -23,11 +25,11 @@ export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, chi
   const X0 = map.sx(Math.max(x[0], Math.min(0, x[1]))), Y0 = map.sy(Math.max(y[0], Math.min(0, y[1])));
   const tx = ticks(x[0], x[1], 8).values, ty = ticks(y[0], y[1], 6).values;
   const L = t.px(box.w), H = t.px(box.h);
-  const sw = t.px(4);
+  const sw = t.px(SW('axis'));
   return (
     <AxesCtx.Provider value={map}>
       <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-        {grid && <g stroke={t.c.line} strokeWidth={t.px(2)} opacity={smooth((p - 0.3) / 0.7)}>
+        {grid && <g stroke={t.c.line} strokeWidth={t.px(SW('grid'))} opacity={smooth((p - 0.3) / 0.7)}>
           {tx.map((v) => <line key={`gx${v}`} x1={map.sx(v)} x2={map.sx(v)} y1={map.sy(y[0])} y2={map.sy(y[1])} />)}
           {ty.map((v) => <line key={`gy${v}`} y1={map.sy(v)} y2={map.sy(v)} x1={map.sx(x[0])} x2={map.sx(x[1])} />)}
         </g>}
@@ -41,8 +43,8 @@ export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, chi
         </g>
       </svg>
       {labels && p > 0.5 && <>
-        {tx.filter((v) => v !== 0).map((v) => <Tex key={`lx${v}`} tex={String(v)} x={ux(v)} y={uy(Math.max(y[0], Math.min(0, y[1]))) + 44} size={40} color="ink2" opacity={smooth((p - 0.5) / 0.5)} />)}
-        {ty.filter((v) => v !== 0).map((v) => <Tex key={`ly${v}`} tex={String(v)} x={ux(Math.max(x[0], Math.min(0, x[1]))) - 24} y={uy(v)} size={40} color="ink2" anchor="right" opacity={smooth((p - 0.5) / 0.5)} />)}
+        {tx.filter((v) => v !== 0).map((v) => <Tex key={`lx${v}`} tex={String(v)} x={ux(v)} y={uy(Math.max(y[0], Math.min(0, y[1]))) + 48} size={MATH.size.tick} color="ink2" opacity={smooth((p - 0.5) / 0.5)} />)}
+        {ty.filter((v) => v !== 0).map((v) => <Tex key={`ly${v}`} tex={String(v)} x={ux(Math.max(x[0], Math.min(0, x[1]))) - 26} y={uy(v)} size={MATH.size.tick} color="ink2" anchor="right" opacity={smooth((p - 0.5) / 0.5)} />)}
       </>}
       {children}
     </AxesCtx.Provider>
@@ -50,7 +52,7 @@ export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, chi
 }
 
 /** A function graph that draws on from left to right. */
-export function Plot({ f, domain, tone = 'v2', at, ms = 1400, width = 7 }: { f: (x: number) => number; domain?: [number, number]; tone?: MathTone; at?: At; ms?: number; width?: number }) {
+export function Plot({ f, domain, tone = 'v2', at, ms = 1400, width = SW('plot') }: { f: (x: number) => number; domain?: [number, number]; tone?: MathTone; at?: At; ms?: number; width?: number }) {
   const t = useBit(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
   const p = span(frame, start, t.ms(ms));
   if (p <= 0) return null;
@@ -64,7 +66,7 @@ export function Plot({ f, domain, tone = 'v2', at, ms = 1400, width = 7 }: { f: 
 }
 
 /** Straight segment in data space, drawn on; dashed for guides. */
-export function Segment({ from, to, tone = 'ink2', at, ms = 900, dashed = false, width = 4 }: { from: [number, number]; to: [number, number]; tone?: MathTone; at?: At; ms?: number; dashed?: boolean; width?: number }) {
+export function Segment({ from, to, tone = 'ink2', at, ms = 900, dashed = false, width = SW('guide') }: { from: [number, number]; to: [number, number]; tone?: MathTone; at?: At; ms?: number; dashed?: boolean; width?: number }) {
   const t = useBit(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
   const p = span(frame, start, t.ms(ms)); if (p <= 0) return null;
   const x1 = a.sx(from[0]), y1 = a.sy(from[1]); const x2 = x1 + (a.sx(to[0]) - x1) * p, y2 = y1 + (a.sy(to[1]) - y1) * p;
@@ -94,9 +96,9 @@ export function TrackerDot({ f, from, to, at, ms = 1800, tone = 'v1', landTone, 
   const txt = readout == null ? null : typeof readout === 'string' ? fillReadout(readout, { x: xv, y: yv }, decimals) : readout(Number(xv.toFixed(decimals)), yv);
   return (<>
     <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-      {ps > 0 && <circle cx={cx} cy={cy} r={r * 2.2} fill="none" stroke={col} strokeWidth={t.px(3)} opacity={1 - ps} />}
+      {ps > 0 && <circle cx={cx} cy={cy} r={r * 2.2} fill="none" stroke={col} strokeWidth={t.px(SW('mark'))} opacity={1 - ps} />}
       <circle cx={cx} cy={cy} r={r} fill={col} />
     </svg>
-    {txt && <Tex tex={txt} x={a.ux(xv) - 30} y={a.uy(yv) - 56} size={52} anchor="right" color={landed ? landTone! : tone} opacity={appear} />}
+    {txt && <Tex tex={txt} x={a.ux(xv) - 30} y={a.uy(yv) - 64} size={MATH.size.label} anchor="right" color={landed ? landTone! : tone} opacity={appear} />}
   </>);
 }

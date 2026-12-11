@@ -8,6 +8,8 @@ import { RegisterHTMLHandler } from '@mathjax/src/mjs/handlers/html.js';
 import '@mathjax/src/mjs/input/tex/base/BaseConfiguration.js';
 import '@mathjax/src/mjs/input/tex/ams/AmsConfiguration.js';
 import { MathJaxNewcmFont } from '@mathjax/mathjax-newcm-font/mjs/svg.js';
+import { MathJaxFiraFont } from '@mathjax/mathjax-fira-font/mjs/svg.js';
+import { MATH } from './colors.ts';
 
 /** 2D affine matrix [a b c d e f] as in SVG matrix(). */
 export type M = [number, number, number, number, number, number];
@@ -29,7 +31,7 @@ let doc: any = null; let adaptor: any = null;
 function jax() {
   if (doc) return doc;
   adaptor = liteAdaptor(); RegisterHTMLHandler(adaptor);
-  doc = mathjax.document('', { InputJax: new TeX({ packages: ['base', 'ams'] }), OutputJax: new SVG({ fontCache: 'none', fontData: MathJaxNewcmFont }) });
+  doc = mathjax.document('', { InputJax: new TeX({ packages: ['base', 'ams'] }), OutputJax: new SVG({ fontCache: 'none', fontData: MATH.font === 'fira' ? MathJaxFiraFont : MathJaxNewcmFont }) });
   return doc;
 }
 

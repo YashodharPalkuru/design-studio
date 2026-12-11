@@ -14,3 +14,18 @@ export function toneColor(tone: MathTone, mode: Mode, c: { ink: string; ink2: st
   if (tone === 'ink') return c.ink; if (tone === 'ink2') return c.ink2; if (tone === 'accent') return c.accentText;
   return VAR_COLORS[mode][tone];
 }
+
+/** Maths type sizes (px at 1080) and stroke roles (keys of tokens.stroke). Labels stay >= 56 px so single letters read on a phone. */
+export const MATH = {
+  size: { equation: 120, formula: 72, label: 64, small: 56, tick: 44 },
+  stroke: { grid: 'hair', axis: 'thin', guide: 'thin', mark: 'thin', plot: 'base', vector: 'base', outline: 'base' },
+  /** Glyph font: 'fira' (sans, matches Monodot, default) or 'newcm' (classic serif TeX look). Both MathJax 4, Apache-2.0. */
+  font: 'fira' as 'fira' | 'newcm',
+} as const;
+
+/** Mix two #rrggbb colours (t = 0..1). */
+export function mixHex(a: string, b: string, t: number) {
+  if (a === b || t <= 0) return a; if (t >= 1) return b;
+  const h = (s: string) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16));
+  const [x, y] = [h(a), h(b)]; return `rgb(${x.map((v, k) => Math.round(v + (y[k] - v) * t)).join(',')})`;
+}

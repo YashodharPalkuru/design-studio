@@ -461,6 +461,8 @@ Formulas (`tex`, `fn`) are plain strings: maths reads the same in every language
 - Equation steps: glyphs that appear in both steps glide, the rest fade. Keep one change per step. `hints: {"2B": "2212"}` turns + into − instead of fading.
 - Give a scene room after its last cue: an answer box lands about 1.7 s after its step starts. Set `duration` if the last cue sits at the end of the narration.
 - Use `camera: "static"` on maths scenes; the slow push fights the Graph camera.
+- Sizes and strokes come from `MATH` in `colors.ts`: equation 120, formula 72, labels 64, small 56, ticks 44 (px at 1080); strokes map to `tokens.stroke` roles. Single-letter labels below 56 px don't read on a phone.
+- Glyph font: `MATH.font` = `fira` (sans, default, matches Monodot) or `newcm` (classic serif TeX).
 
 ### Pieces
 

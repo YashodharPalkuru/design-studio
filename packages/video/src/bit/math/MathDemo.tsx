@@ -48,9 +48,9 @@ export function MathDemo({ mode = 'dark' }: { mode?: 'light' | 'dark' }) {
         <Kicker text="Same answer, as a picture" x={2880} y={60} at={10200} />
         <Axes x={GX} y={GY} box={GBOX} at={10400}>
           <Plot f={line} tone="v2" at={11500} />
-          <Tex tex="y = 2x + 3" x={g.ux(1.4) + 40} y={g.uy(line(1.4)) + 70} size={56} color="v2" anchor="left" at={12300} />
+          <Tex tex="y = 2x + 3" x={g.ux(1.4) + 40} y={g.uy(line(1.4)) + 70} color="v2" anchor="left" at={12300} />
           <Segment from={[GX[0], 11]} to={[GX[1], 11]} tone="ink2" dashed at={12800} ms={1000} />
-          <Tex tex="y = 11" x={g.ux(0.25)} y={g.uy(11) - 44} size={56} color="ink2" anchor="left" at={13500} />
+          <Tex tex="y = 11" x={g.ux(5.0)} y={g.uy(11) + 56} color="ink2" anchor="left" at={13500} />
           <TrackerDot f={line} from={0} to={4} at={14100} ms={1700} tone="v1" landTone="accent" pulseAt={15800}
             readout={(v) => `x = ${Number.isInteger(v) ? v : v.toFixed(2)}`} />
           <Segment from={[4, 11]} to={[4, 0]} tone="accent" dashed at={16200} ms={800} />
@@ -74,7 +74,7 @@ function AnswerBox({ at }: { at: number }) {
   const b = stepBox(STEPS[STEPS.length - 1].tex, { ...EQ, px: t.px }); const pad = t.px(36);
   return (
     <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-      <rect x={b.x - pad} y={b.y - pad} width={b.w + 2 * pad} height={b.h + 2 * pad} rx={t.px(tokens.radius.md)} fill="none" stroke={t.c.accentText} strokeWidth={t.px(6)} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - smooth(p)} />
+      <rect x={b.x - pad} y={b.y - pad} width={b.w + 2 * pad} height={b.h + 2 * pad} rx={t.px(tokens.radius.md)} fill="none" stroke={t.c.accentText} strokeWidth={t.px(tokens.stroke.base)} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - smooth(p)} />
     </svg>
   );
 }

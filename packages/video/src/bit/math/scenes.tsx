@@ -11,14 +11,14 @@ import { VectorPlane, type PlaneProps } from './VectorPlane.tsx';
 import { AngleMark, Brace, Dimension } from './Marks.tsx';
 import { fnOf } from './expr.ts';
 import { smooth, span } from './rate.ts';
-import { toneColor, type MathTone } from './colors.ts';
+import { MATH, toneColor, type MathTone } from './colors.ts';
 
 /** Small mono kicker above a maths scene. */
 export function Kicker({ text, x = 960, y = 120, at }: { text?: string; x?: number; y?: number; at?: At }) {
   const t = useBit(); const frame = useCurrentFrame(); const s = useStart(at);
   if (!text) return null;
   const p = span(frame, s, t.ms(tokens.motion.duration.slow));
-  return <div style={{ position: 'absolute', left: t.px(x), top: t.px(y), transform: `translate(-50%, ${(1 - p) * t.px(20)}px)`, opacity: p, ...t.text('label'), color: t.c.ink2, whiteSpace: 'nowrap' }}>{text}</div>;
+  return <div style={{ position: 'absolute', left: t.px(x), top: t.px(y), transform: `translate(-50%, ${(1 - p) * t.px(20)}px)`, opacity: p, ...t.text('label'), color: t.c.ink2, whiteSpace: 'nowrap', background: t.c.bg, padding: `${t.px(8)}px ${t.px(16)}px`, borderRadius: t.px(tokens.radius.sm) }}>{text}</div>;
 }
 
 /** Box drawn round one step of an equation: the "answer" mark. */
@@ -28,13 +28,13 @@ export function StepBox({ tex, x, y, size, align, at, tone = 'accent', delay = 9
   const b = stepBox(tex, { x, y, size, align, px: t.px }); const pad = t.px(36);
   return (
     <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-      <rect x={b.x - pad} y={b.y - pad} width={b.w + 2 * pad} height={b.h + 2 * pad} rx={t.px(tokens.radius.md)} fill="none" stroke={toneColor(tone, t.mode, t.c)} strokeWidth={t.px(6)} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - smooth(p)} />
+      <rect x={b.x - pad} y={b.y - pad} width={b.w + 2 * pad} height={b.h + 2 * pad} rx={t.px(tokens.radius.md)} fill="none" stroke={toneColor(tone, t.mode, t.c)} strokeWidth={t.px(tokens.stroke[MATH.stroke.outline])} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - smooth(p)} />
     </svg>
   );
 }
 
 export type EquationSceneProps = { steps: Step[]; x?: number; y?: number; size?: number; align?: '=' | 'center'; colors?: Record<string, MathTone>; answer?: { at: At; tone?: MathTone }; title?: string; at?: At };
-export function EquationScene({ steps, x = 960, y = 560, size = 120, align = '=', colors, answer, title, at }: EquationSceneProps) {
+export function EquationScene({ steps, x = 960, y = 560, size = MATH.size.equation, align = '=', colors, answer, title, at }: EquationSceneProps) {
   return (<>
     <Kicker text={title} y={330} at={at ?? 0} />
     <Equation steps={steps} x={x} y={y} size={size} align={align} colors={colors} />
@@ -57,10 +57,10 @@ export function GraphScene({ x, y, box = { x: 300, y: 170, w: 1320, h: 800 }, at
     <Axes x={x} y={y} box={box} at={at} grid={grid}>
       {plots.map((p, i) => <React.Fragment key={`p${i}`}>
         <Plot f={fnOf(p.fn)} tone={p.tone} at={p.at} ms={p.ms} domain={p.domain} />
-        {p.label && <Tex tex={p.label.tex} x={g.ux(p.label.at) + (p.label.dx ?? 30)} y={g.uy(fnOf(p.fn)(p.label.at)) + (p.label.dy ?? -40)} size={56} color={p.tone ?? 'v2'} anchor="left" at={p.at} />}
+        {p.label && <Tex tex={p.label.tex} x={g.ux(p.label.at) + (p.label.dx ?? 30)} y={g.uy(fnOf(p.fn)(p.label.at)) + (p.label.dy ?? -40)} size={MATH.size.label} color={p.tone ?? 'v2'} anchor="left" at={p.at} />}
       </React.Fragment>)}
       {lines.map((l, i) => <Segment key={`l${i}`} from={l.from} to={l.to} tone={l.tone} dashed={l.dashed} at={l.at} ms={l.ms} />)}
-      {labels.map((l, i) => <Tex key={`t${i}`} tex={l.tex} x={g.ux(l.x)} y={g.uy(l.y)} size={56} color={l.tone ?? 'ink2'} anchor={l.anchor ?? 'left'} at={l.at} />)}
+      {labels.map((l, i) => <Tex key={`t${i}`} tex={l.tex} x={g.ux(l.x)} y={g.uy(l.y)} size={MATH.size.label} color={l.tone ?? 'ink2'} anchor={l.anchor ?? 'left'} at={l.at} />)}
       {dots.map((d, i) => <TrackerDot key={`d${i}`} f={fnOf(d.fn)} from={d.from} to={d.to} at={d.at} ms={d.ms} tone={d.tone} landTone={d.landTone} readout={d.readout} decimals={d.decimals} pulseAt={d.pulseAt} />)}
     </Axes>
   );
@@ -85,7 +85,7 @@ export function PlaneScene(p: PlaneProps & { title?: string; matrixLabel?: boole
     <Kicker text={p.title} y={70} at={p.at ?? 0} />
     {p.matrixLabel !== false && m && <div key={cur} style={{ position: 'absolute', left: t.px(120), top: t.px(130), padding: t.px(20), background: t.c.bg, borderRadius: t.px(tokens.radius.md), opacity: smooth(span(frame, starts[cur], t.ms(500))) }}>
       <div style={{ width: t.px(300), height: t.px(170) }} />
-      <Tex tex={`\\begin{bmatrix} ${fmt(m[0])} & ${fmt(m[1])} \\\\ ${fmt(m[2])} & ${fmt(m[3])} \\end{bmatrix}`} x={170} y={105} size={64} />
+      <Tex tex={`\\begin{bmatrix} ${fmt(m[0])} & ${fmt(m[1])} \\\\ ${fmt(m[2])} & ${fmt(m[3])} \\end{bmatrix}`} x={170} y={105} size={MATH.size.label} />
     </div>}
   </>);
 }

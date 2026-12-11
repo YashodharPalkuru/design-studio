@@ -6,7 +6,7 @@ import { useBit, useStart, type At } from '../context.tsx';
 import { texToFormula, placeCss, type Formula } from './tex.ts';
 import { matchGlyphs } from './match.ts';
 import { lerp, smooth, span } from './rate.ts';
-import { toneColor, type MathTone } from './colors.ts';
+import { MATH, mixHex, toneColor, type MathTone } from './colors.ts';
 
 export type Step = { tex: string; at: At; ms?: number; hints?: Record<string, string> };
 export type EquationProps = {
@@ -30,19 +30,12 @@ function place(f: Formula, k: number, x: number, y: number, align: '=' | 'center
   return { f, k, dx: x - cx * k, dy: y - (f.box.y + f.box.h / 2) * k };
 }
 
-function mix(a: string, b: string, t: number) {
-  if (a === b || t <= 0) return a; if (t >= 1) return b;
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], t))).join(',')})`;
-}
-
 export function useTone(colors: Record<string, MathTone> = {}) {
   const t = useBit();
   return (tex: string) => toneColor(colors[tex] ?? 'ink', t.mode, t.c);
 }
 
-export function Equation({ steps, x, y, size = 96, align = '=', colors, writeMs = 1400, lagMs }: EquationProps) {
+export function Equation({ steps, x, y, size = MATH.size.equation, align = '=', colors, writeMs = 1400, lagMs }: EquationProps) {
   const t = useBit(); const frame = useCurrentFrame(); const tone = useTone(colors);
   const k = t.px(size) / 1000; const X = t.px(x), Y = t.px(y);
   const placed = useMemo(() => steps.map((s) => place(texToFormula(s.tex), k, X, Y, align)), [steps, k, X, Y, align]);
@@ -86,7 +79,7 @@ export function Equation({ steps, x, y, size = 96, align = '=', colors, writeMs 
       const mb = [gb.m[0] * k, gb.m[1] * k, gb.m[2] * k, gb.m[3] * k, gb.m[4] * k + to.dx, gb.m[5] * k + to.dy];
       const mm = ma.map((v, z) => lerp(v, mb[z], tr));
       const dist = Math.abs(mb[4] - ma[4]); mm[5] -= Math.sin(Math.PI * tr) * Math.min(dist * 0.25, t.px(90));
-      return <path key={`p${a}`} d={ga.d} transform={`matrix(${mm.join(',')})`} fill={mix(tone(ga.tex), tone(gb.tex), tr)} />;
+      return <path key={`p${a}`} d={ga.d} transform={`matrix(${mm.join(',')})`} fill={mixHex(tone(ga.tex), tone(gb.tex), tr)} />;
     })}
   </>);
 }
@@ -98,7 +91,7 @@ export function stepBox(tex: string, opts: { x: number; y: number; size?: number
 }
 
 /** A static (or written-in) formula, e.g. a graph label. */
-export function Tex({ tex, x, y, size = 64, color = 'ink', anchor = 'center', at, writeMs = 900, opacity = 1 }: { tex: string; x: number; y: number; size?: number; color?: MathTone; anchor?: 'center' | 'left' | 'right'; at?: At; writeMs?: number; opacity?: number }) {
+export function Tex({ tex, x, y, size = MATH.size.label, color = 'ink', anchor = 'center', at, writeMs = 900, opacity = 1 }: { tex: string; x: number; y: number; size?: number; color?: MathTone; anchor?: 'center' | 'left' | 'right'; at?: At; writeMs?: number; opacity?: number }) {
   const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at);
   const f = texToFormula(tex); const k = t.px(size) / 1000;
   const ax = anchor === 'left' ? f.box.x : anchor === 'right' ? f.box.x + f.box.w : f.box.x + f.box.w / 2;
