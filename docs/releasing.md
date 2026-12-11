@@ -6,6 +6,9 @@ Private packages on **GitHub Packages** (npm registry). Nothing is published unt
 |---|---|---|
 | `@studio/monodot-react` | `@yashodharpalkuru/monodot-react` | `https://npm.pkg.github.com` |
 | `@studio/monodot-react-native` | `@yashodharpalkuru/monodot-react-native` | same |
+| `@studio/monodot-video` | `@yashodharpalkuru/monodot-video` | same |
+
+`@studio/monodot-video` is the Remotion video kit (`packages/video/src/bit/`, built to `lib/` by `scripts/build-lib.mjs` on prepack). It ships tokens, theme, fonts, provider, components, motion, icons and diagram parts; peers `remotion` + `@remotion/fonts` 4.0.549. Fonts: call `copyFonts('public')` from `@studio/monodot-video/node` before bundling, then `loadBitFonts()` in the composition. Changesets: `npm run changeset -- video minor "Added: ..."`.
 
 Why the name changes: GitHub Packages only accepts a scope equal to the repo owner. The source keeps `@studio/…`, so apps install with an npm alias and their imports stay `@studio/monodot-react` (see [Consume the package](#consume-the-package)).
 

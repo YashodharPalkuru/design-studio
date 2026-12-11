@@ -1,16 +1,16 @@
 process.on('uncaughtException', (e) => { console.error('Error: ' + e.message); process.exit(1); });
 // Add a changeset: one file per change, merged with the PR that makes the change.
-// Usage: npm run changeset -- <package|react|rn> <patch|minor|major> "Added: Sparkline gets a `max` prop"
+// Usage: npm run changeset -- <package|react|rn|video> <patch|minor|major> "Added: Sparkline gets a `max` prop"
 // Several packages: npm run changeset -- react,rn minor "Fixed: ..."
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { PACKAGES } from './lib.mjs';
 
-const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native' };
+const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native', video: '@studio/monodot-video' };
 const [pkgArg, kind, ...words] = process.argv.slice(2);
 const summary = words.join(' ').trim();
 if (!pkgArg || !/^(patch|minor|major)$/.test(kind || '') || !summary) {
-  console.error('Usage: npm run changeset -- <react|rn|@studio/name>[,more] <patch|minor|major> "Section: summary"\n'
+  console.error('Usage: npm run changeset -- <react|rn|video|@studio/name>[,more] <patch|minor|major> "Section: summary"\n'
     + 'Sections: Breaking, Added, Changed, Deprecated, Removed, Fixed, Security (default Changed).\n'
     + 'Before 1.0: breaking changes are "minor". See docs/releasing.md.');
   process.exit(1);

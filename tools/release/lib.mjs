@@ -24,6 +24,16 @@ export const PACKAGES = {
     maxKB: 600,
     changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
   },
+  '@studio/monodot-video': {
+    dir: 'packages/video',
+    prepack: true, // scripts/build-lib.mjs: src/bit → lib/ (JS + .d.ts), fonts → assets/fonts/bit/
+    required: ['package.json', 'README.md', 'lib/bit/index.js', 'lib/bit/index.d.ts', 'lib/node.mjs', 'assets/fonts/bit/inter-latin-400-normal.woff2'],
+    smoke: true,
+    maxKB: 1600,
+    // The repo package lists the whole studio toolchain (renderer, MathJax...); the published kit needs only its peers.
+    dependencies: {},
+    changelog: (v) => new RegExp(`@studio/monodot-video\x60? ${esc(v)}\\b`),
+  },
 };
 export const FORBIDDEN = [/^test\//, /(^|\/)node_modules\//, /(^|\/)\.env/, /\.DS_Store$/, /\.tgz$/, /^scripts\//, /(^|\/)\.npmrc$/];
 
