@@ -1,6 +1,6 @@
 // Number formatting in en / hi / te. Pure (no React, no Intl): same output in Node, Chrome and the render.
 // Grouping: 'indian' = 12,34,567 (lakh/crore), 'western' = 1,234,567. Digits stay Latin in every language (as BigNumber).
-// Indian grouping mirrors packages/react/src/india.js (groupIndian, formatCompactINR); test/bit-numbers.test.ts checks parity.
+// Indian grouping mirrors packages/react/src/india.js (groupIndian, formatCompactINR); test/numbers-maps.test.ts checks parity.
 import type { Lang } from '../tokens.ts';
 
 export type NumSystem = 'indian' | 'western';

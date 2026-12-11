@@ -1,4 +1,4 @@
-// Pure helpers for the diagram parts (tested in test/bit.test.ts).
+// Pure helpers for the diagram parts (tested in test/showcase.test.ts).
 export type Pt = { x: number; y: number };
 export const WAVES = ['sine', 'square', 'triangle', 'saw', 'pulse', 'noise', 'am', 'fm'] as const;
 export type WaveKind = (typeof WAVES)[number];

@@ -85,7 +85,7 @@ const onCore = (dir, name, description, deps, peers = {}) => {
 const rewrites = onCore('video-math', '@studio/video-math', 'Maths animation for @studio/video-core: equations (MathJax), graphs, morphs, vectors, geometry marks.',
   ['@mathjax/src', '@mathjax/mathjax-fira-font', '@mathjax/mathjax-newcm-font', '@remotion/paths', 'mathjs']);
 // three, @react-three/fiber and @remotion/three must be single instances in the channel's bundle: peers, not deps.
-const geoRewrites = onCore('video-geo', '@studio/video-geo', 'Devices, maps (MapLibre, OpenStreetMap) and space scenes (three.js globe, satellites, constellation) for @studio/video-core.',
+const geoRewrites = onCore('video-geo', '@studio/video-geo', 'Devices, maps (MapLibre, OpenStreetMap) and space building blocks (three.js globe) for @studio/video-core.',
   [], Object.fromEntries(['three', '@react-three/fiber', '@remotion/three', 'maplibre-gl'].map((d) => [d, dep(d)])));
 
 console.log(`video kit: dist/video-core (${fontFiles.length} fonts, ${licences.size} licence sources), dist/video-math (${rewrites} core imports), dist/video-geo (${geoRewrites} core imports) → @studio/video-core`);

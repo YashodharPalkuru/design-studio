@@ -7,7 +7,7 @@ Separate from the core because three.js and MapLibre are large and need GPU-frie
 - Peers (one copy in the channel's bundle): `three`, `@react-three/fiber`, `@remotion/three`, `maplibre-gl`, plus the core's peers.
 - MapLibre's worker must be served from the channel's `public/vendor/maplibre/` (video-platform's `vp` copies it).
 - Renders: `chromiumOptions.gl = 'angle'` on macOS (GPU), `swangle` on Linux/CI; allow a longer frame timeout for map and 3D scenes.
-- Map data: "© OpenStreetMap contributors" (`OSM_ATTRIBUTION`) on screen and in the description. Earth texture credit: `EARTH_CREDIT`.
+- Map data: "© OpenStreetMap contributors" (`OSM_ATTRIBUTION`) on screen and in the description. Earth texture credit: `EARTH_CREDIT`. The texture itself is not in the package: put a NASA Blue Marble image (public domain) in the channel's `public/` and pass its path as `earthTexture` (default `assets/earth/blue-marble-mono-4096.jpg`).
 
 ```bash
 npm i @studio/video-core@npm:@<owner>/video-core @studio/video-geo@npm:@<owner>/video-geo

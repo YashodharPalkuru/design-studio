@@ -3,8 +3,7 @@
 // A transition is split into two halves with no overlap between scenes: the outgoing scene plays the `out`
 // half over its last frames, the incoming scene plays the `in` half over its first frames. Cover-style moves
 // (dotWipe, iris, lineWipe) fully hide the frame at the cut, so the swap is never visible.
-// Timing and curves come from tokens.ts (motion.duration / motion.ease). Reference: Kind of Burgundy's
-// motion grammar (calm, flat, graphic). Nothing is copied from it.
+// Timing and curves come from tokens.ts (motion.duration / motion.ease). Style: calm, flat, graphic.
 import tokens, { type EaseName } from '../tokens.ts';
 
 export const TRANSITIONS = ['fade', 'cut', 'dotWipe', 'iris', 'lineWipe', 'pan', 'zoomThrough'] as const;

@@ -94,7 +94,7 @@ export type GlobeProps = {
   at?: At;
   /** Scene length in frames for the slow camera (default: the composition's). */
   dur?: number;
-  /** Earth texture under public/. */
+  /** Earth texture under the channel's public/ (not shipped in this package). Default path: assets/earth/blue-marble-mono-4096.jpg. */
   earthTexture?: string;
 };
 

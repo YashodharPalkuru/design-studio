@@ -29,7 +29,7 @@ export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weig
   weights.flatMap((weight) => subsets.map(([sub, unicodeRange]) => ({ family, weight, pkg, file: `${slug}-${sub}-${weight}-normal.woff2`, unicodeRange })))), ...PATCHED];
 
 /** Default folder under public/ that holds the font files (what `copyFonts()` from '@studio/video-core/node' writes).
- * The name is historical; 0.3 moves the default to 'fonts/video-core'. Pass `dir` to loadFonts to use another folder. */
+ * Pass `dir` to loadFonts to use another folder. */
 export const FONT_DIR = 'fonts/video-core';
 
 let loading: Promise<unknown> | null = null;
