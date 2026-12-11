@@ -126,10 +126,9 @@ html, body { overflow-x: clip; }
 .pf-grow-step { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface); position: relative; }
 .pf-grow-step.is-signal { background: var(--inverse); color: var(--on-inverse); }
 .pf-grow-step.is-signal .md-text-label, .pf-grow-step.is-signal .md-text-body-s { color: var(--on-inverse); opacity: .8; }
-@media (min-width: 905px) {
-  .pf-grow { grid-template-columns: 1fr 1fr 1.4fr; align-items: stretch; }
-  .pf-grow-step.is-signal { padding: var(--space-6); }
-}
+.pf-grow-step.is-next { background: transparent; border: 1px dashed var(--line-strong); }
+@media (min-width: 600px) { .pf-grow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 905px) { .pf-grow { grid-template-columns: 1fr 1.4fr 1fr 1fr; align-items: stretch; } }
 .pf-chips-after { margin-top: var(--space-5); }
 
 /* Impact: 3-day case */

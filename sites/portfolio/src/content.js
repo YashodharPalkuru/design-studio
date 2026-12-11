@@ -1,5 +1,5 @@
 // Site content, v3 (2026-12-11): impact first, agentic engineering throughout.
-// Sources: Yash's own statements in the Personal Branding project (API platform for 10+ products,
+// Sources: Yash's own statements in the Personal Branding project (vendor-agnostic API platform across VMSs; 10+ products is future work, keep low-key,
 // 6 engineers (team of 8 incl. Yash and his manager) moved to agentic workflows, an API in 3 days, hackathon), LinkedIn for titles and dates,
 // Employer products and features stay unnamed (Yash, 2026-12-12): only the employer name in Experience.
 // resume for earlier bullets, and the design-studio / video-platform repos (private, not linked).
@@ -11,7 +11,7 @@ export const person = {
   eyebrow: 'Agentic engineering · Hyderabad, India',
   location: 'Hyderabad, India',
   headline: 'I make engineering teams agentic.',
-  intro: '11+ years building enterprise platforms. I lead an API platform for 10+ products, ship features from spec to production in days with AI agents, and teach teams to work the same way.',
+  intro: '11+ years building enterprise platforms. I built a vendor-agnostic API platform that works across enterprise systems, ship features from spec to production in days with AI agents, and teach teams to work the same way.',
 };
 
 export const links = [
@@ -31,7 +31,7 @@ export const runLog = [
 ];
 
 export const stats = [
-  { value: '10+', label: 'Products on the API platform I lead' },
+  { value: '1 API', label: 'For every vendor system a client runs: a vendor-agnostic platform I built' },
   { value: '3 days', label: 'From spec to delivery: an enterprise integration API, built with agents' },
   { value: '6', label: 'Engineers I moved from standard development to agentic workflows' },
   { value: '#1', label: 'ADP India Hackathon, top 10 worldwide' },
@@ -39,14 +39,15 @@ export const stats = [
 
 export const platform = {
   tag: 'Day job · AWS',
-  title: 'One API platform, from one product to 10+',
-  lede: 'I built the API platform for one product. It worked, so now I lead it as the shared API platform for the company’s 10+ products.',
+  title: 'One API, whichever vendor system a client runs',
+  lede: 'Clients run different vendor management systems. I built an API platform for our workforce product that works across them, so the product integrates once and serves them all.',
   steps: [
-    { k: 'Built', t: 'One product’s API', d: 'Serverless on API Gateway, Lambda and DynamoDB, with per-client keys and usage plans.' },
-    { k: 'Proved', t: 'Enterprise integrations', d: 'Approval workflows from a third-party enterprise system, handled inside a chat app.' },
-    { k: 'Now', t: 'A platform for 10+ products', d: 'One platform, the same patterns, for every product. I lead it.', signal: true },
+    { k: 'Built', t: 'The product’s API', d: 'Serverless on API Gateway, Lambda and DynamoDB, with per-client keys and usage plans.' },
+    { k: 'Vendor-agnostic', t: 'One API, many systems', d: 'Different vendor management systems behind one contract. Adding a vendor does not change the product.', signal: true },
+    { k: 'Integrated', t: 'Enterprise workflows', d: 'Approvals from third-party enterprise systems, handled inside a chat app.' },
+    { k: 'Next', t: 'More products', d: 'Extending the same platform to more of the company’s products. Early days.', next: true },
   ],
-  stack: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Java', 'API design'],
+  stack: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Java', 'API design', 'Vendor-agnostic integration'],
 };
 
 export const sow = {
@@ -116,7 +117,7 @@ export const experience = [
     company: 'Magnit Global India Pvt. Ltd.',
     role: 'Lead Software Engineer',
     period: 'Nov 2022 – Present',
-    note: 'Lead since Sep 2024. Leading the company-wide API platform for 10+ products. Earlier: enterprise integrations, GDPR and labour-law compliance, and an Oracle to PostgreSQL migration with zero data loss.',
+    note: 'Lead since Sep 2024. Built a vendor-agnostic API platform for a workforce product, now being extended to more products. Earlier: enterprise integrations, GDPR and labour-law compliance, and an Oracle to PostgreSQL migration with zero data loss.',
   },
   {
     company: 'HealthcareNow',

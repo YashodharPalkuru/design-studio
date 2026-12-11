@@ -200,7 +200,7 @@ export default function App({ posts = [] }) {
         <Section id="impact" label={platform.tag} title={platform.title} intro={platform.lede}>
           <ol className="pf-grow">
             {platform.steps.map((s) => (
-              <li key={s.t} className={`pf-grow-step${s.signal ? ' is-signal' : ''}`}>
+              <li key={s.t} className={`pf-grow-step${s.signal ? ' is-signal' : ''}${s.next ? ' is-next' : ''}`}>
                 <Text variant="label" tone="secondary">{s.k}</Text>
                 <Text variant="heading" as="h3">{s.t}</Text>
                 <Text variant="body-s" tone="secondary">{s.d}</Text>
