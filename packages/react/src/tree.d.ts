@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import type { IconSource } from './monodot';
+import type { IconSource } from './monodot.js';
 export type TreeNode = { id: string | number; label: React.ReactNode; children?: TreeNode[]; /** null hides the icon. Default folder/file. */ icon?: IconSource | null; meta?: React.ReactNode; disabled?: boolean };
 type Id = string | number;
 export declare function TreeView(p: { items: TreeNode[]; label: string; expanded?: Id[]; defaultExpanded?: Id[]; onExpandedChange?: (ids: Id[]) => void;

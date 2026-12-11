@@ -62,6 +62,13 @@
         "$value": "{color.accent-text}"
       }
     },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "1200px",
+        "$description": "Widest page content box (Container, SiteHeader bar), margins included."
+      }
+    },
     "card": {
       "radius": {
         "$type": "dimension",
@@ -408,6 +415,11 @@
       "duration": {
         "$type": "duration",
         "$value": "1600ms"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.line}",
+        "$description": "Line, not surface-2: surface-2 is 1.09:1 on the light page."
       }
     },
     "hit": {
@@ -522,6 +534,21 @@
       "easing": {
         "$type": "cubicBezier",
         "$value": "{ease.enter}"
+      }
+    },
+    "selection": {
+      "bar-width": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1."
+      },
+      "bar-color": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
       }
     }
   }

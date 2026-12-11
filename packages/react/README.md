@@ -32,6 +32,20 @@ import '@studio/monodot-react/monodot.css';
 
 `monodot.css` does not style `body`. Add `md-root` to `<body>` or your app root for the Monodot page base.
 
+iOS Dynamic Type (opt-in): add `class="md-dynamic-type"` to `<html>` and Safari on iPhone and iPad follows the system text size. All type tokens are rem, so everything scales. At the default setting body text is 17px, not 16px. macOS Safari is not affected.
+
+## Strings
+
+Every built-in word ("Dismiss", "Next page", "No results", ...) is in `defaultStrings`. Wrap the app, or a part of it, to translate or reword:
+
+```jsx
+import { StringsProvider, defaultStrings, useStrings } from '@studio/monodot-react';
+
+<StringsProvider strings={{ dismiss: 'बंद करें', results: (n) => `${n} नतीजे` }}><App /></StringsProvider>
+```
+
+Nested providers change only the keys they name. Component props (`emptyText`, `label`, ...) still win. Not routed yet: the DataTable card layout's own words and the chart summary sentences. See `docs/content-writing.md`.
+
 ## Use
 
 ```jsx
@@ -42,7 +56,7 @@ import { monoStyle, highlight } from '@studio/monodot-react/chart';
 
 | Entry | Contents | Docs |
 |---|---|---|
-| `@studio/monodot-react` | Components, layout (`Container`, `Grid`, `Col`, `Stack`, `AppShell`), theme | `docs/components.md`, `docs/platforms.md` |
+| `@studio/monodot-react` | Components, layout (`Container`, `Grid`, `Col`, `Stack`, `AppShell`), theme, `Field`, `StringsProvider` / `useStrings` / `defaultStrings`, `logicalKey` | `docs/components.md`, `docs/platforms.md` |
 | `/tokens.css` | Design tokens, dark (default) + light | root `README.md` |
 | `/monodot.css` | Component styles (`md-` prefix) | |
 | `/fonts/fonts.css` | Self-hosted fonts | |
@@ -54,7 +68,7 @@ import { monoStyle, highlight } from '@studio/monodot-react/chart';
 | `/dates` | `Calendar`, `DatePicker`, `DateRangePicker` (IST today, DD/MM/YYYY, FY presets, Hindi) | `docs/advanced-components.md` |
 | `/command` | `CommandPalette` (⌘K / Ctrl+K), `CommandButton` | `docs/advanced-components.md` |
 | `/tree` | `TreeView` | `docs/advanced-components.md` |
-| `/forms` | `Field`, `useForm`, `Form`, `ErrorSummary`, `AmountInput` (₹), `PhoneInput` (+91) | `docs/advanced-components.md`, `docs/content-writing.md` |
+| `/forms` | `Field` (same as the root export), `useForm`, `Form`, `ErrorSummary`, `AmountInput` (₹), `PhoneInput` (+91) | `docs/advanced-components.md`, `docs/content-writing.md` |
 | `/motion` | `PageTransition`, `LoadingRegion`, `SkeletonText`, `SkeletonCard`, `usePrefersReducedMotion` | `docs/motion.md` |
 
 ## Theme

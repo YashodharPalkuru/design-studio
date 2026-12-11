@@ -33,7 +33,7 @@ export function PageTransition({ transitionKey, as = 'main', focusOnChange = tru
 
 /**
  * Shows `fallback` (skeletons) only if loading lasts longer than `delay` ms, then keeps it at least `minDuration` ms,
- * so fast loads do not flash. Sets aria-busy and announces "Loading <label>" once.
+ * so fast loads do not flash. Sets aria-busy, announces "Loading <label>" once and "<label> loaded" when it ends.
  */
 export function useDelayedFlag(on, { delay = 300, minDuration = 500 } = {}) {
   const [show, setShow] = React.useState(false); const since = React.useRef(0);
@@ -44,10 +44,13 @@ export function useDelayedFlag(on, { delay = 300, minDuration = 500 } = {}) {
   }, [on]);
   return show;
 }
-export function LoadingRegion({ loading, label = 'content', fallback, delay = 300, minDuration = 500, className, children }) {
+export function LoadingRegion({ loading, label = 'content', loadingText = `Loading ${label}`, loadedText = `${label.charAt(0).toUpperCase() + label.slice(1)} loaded`, fallback, delay = 300, minDuration = 500, className, children }) {
   const show = useDelayedFlag(loading, { delay, minDuration });
+  // Polite status both ways (APG: aria-busy + live region): silence after "Loading" leaves screen reader users waiting. Focus stays where it is.
+  const [done, setDone] = React.useState(false); const was = React.useRef(loading);
+  React.useEffect(() => { if (was.current && !loading) setDone(true); else if (loading) setDone(false); was.current = loading; }, [loading]);
   return h('div', { className: cx('md-loading-region', className), 'aria-busy': loading || show || undefined },
-    h('span', { className: 'md-visually-hidden', role: 'status' }, loading ? `Loading ${label}` : ''),
+    h('span', { className: 'md-visually-hidden', role: 'status' }, loading ? loadingText : done ? loadedText : ''),
     show ? fallback || h(SkeletonText, null) : loading ? null : children);
 }
 

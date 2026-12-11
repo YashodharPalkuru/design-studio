@@ -151,3 +151,56 @@ test('Motion: page transition and loading region render; reduced-motion hook is 
   assert.match(r(h(MO.LoadingRegion, { loading: false }, 'Done')), /Done/);
   assert.equal((r(h(MO.SkeletonText, { lines: 3 })).match(/md-skeleton/g) || []).length, 3);
 });
+
+/* ---- Audit round 1 (core components) ---- */
+import { readFileSync } from 'node:fs';
+const css = readFileSync(new URL('../src/monodot.css', import.meta.url), 'utf8');
+
+test('S5/D10: one Field: forms re-exports the core Field; core Input renders label, hint, error, control', () => {
+  assert.equal(F.Field, M.Field);
+  const s = r(h(M.Input, { id: 'n', label: 'Name', hint: 'As on PAN', error: 'Enter your name' }));
+  assert.match(s, /md-field-label[^]*id="n-hint"[^]*id="n-error" class="md-field-error"[^]*Error: [^]*<input[^>]*aria-describedby="n-error n-hint"/);
+  assert.match(s, /As on PAN/); // the hint stays while the error shows
+  assert.doesNotMatch(s, /is-error/);
+});
+
+test('D11: StringsProvider overrides built-in strings; defaults are English', () => {
+  assert.equal(M.defaultStrings.dismiss, 'Dismiss');
+  const s = r(h(M.StringsProvider, { strings: { back: 'वापस', live: 'लाइव', remove: (l) => l + ' हटाएं', inRupees: (l) => l + ', रुपये में' } },
+    h(M.TopBar, { title: 'T', onBack() {} }), h(M.Card, { label: 'L', value: '1', live: true }), h(M.Chip, { label: 'Pune', onRemove() {} }), h(F.AmountInput, { label: 'Amount' })));
+  assert.match(s, /aria-label="वापस"/); assert.match(s, /aria-label="लाइव"/); assert.match(s, /aria-label="Pune हटाएं"/); assert.match(s, /aria-label="Amount, रुपये में"/);
+  // nested providers change only the keys they name
+  const n = r(h(M.StringsProvider, { strings: { back: 'A' } }, h(M.StringsProvider, { strings: { live: 'B' } }, h(M.TopBar, { title: 'T', onBack() {} }), h(M.Card, { live: true }))));
+  assert.match(n, /aria-label="A"/); assert.match(n, /aria-label="B"/);
+});
+
+test('D32/D33/A23/A24: Table empty copy and no region until it scrolls; Avatar without a name is hidden; heading levels', () => {
+  const t = r(h(M.Table, { caption: 'P', columns: [{ key: 'a', label: 'A' }], rows: [] }));
+  assert.match(t, /No data yet/); assert.doesNotMatch(t, /role="region"/); assert.doesNotMatch(t, /tabindex/i);
+  assert.match(r(h(M.Avatar, {})), /aria-hidden="true"/); assert.doesNotMatch(r(h(M.Avatar, {})), /role="img"/);
+  assert.match(r(h(M.Accordion, { headingLevel: 2, items: [{ id: 'a', title: 'T', content: 'c' }] })), /<h2 class="md-acc-head"/);
+  assert.match(r(h(M.EmptyState, { title: 'x' })), /<h2/); assert.match(r(h(M.EmptyState, { title: 'x', headingLevel: 4 })), /<h4/);
+});
+
+test('A3/A20/A33: Pagination ends are aria-disabled; Slider aria-valuetext; Menu has no dangling aria-controls', () => {
+  const p = r(h(M.Pagination, { pageCount: 5, defaultPage: 1 }));
+  assert.match(p, /aria-disabled="true"[^>]*aria-label="Previous page"|aria-label="Previous page"[^>]*aria-disabled="true"/); assert.doesNotMatch(p, / disabled=""/);
+  assert.match(r(h(M.Slider, { label: 'B', defaultValue: 5, format: (v) => v + ' km' })), /aria-valuetext="5 km"/);
+  assert.doesNotMatch(r(h(M.Menu, { label: 'More', items: [{ label: 'A' }] })), /aria-controls/);
+});
+
+test('D30: AmountInput and PhoneInput render on the server without the useLayoutEffect warning', () => {
+  const errs = []; const orig = console.error; console.error = (...a) => errs.push(a.join(' '));
+  try { r(h(F.AmountInput, { label: 'A', value: '100' })); r(h(F.PhoneInput, { label: 'P' })); r(h(M.Card, { value: '1' })); } finally { console.error = orig; }
+  assert.deepEqual(errs.filter((e) => /useLayoutEffect/.test(e)), []);
+});
+
+test('iOS Dynamic Type opt-in rule exists inside the iOS-only @supports block', () => {
+  assert.match(css, /@supports \(font: -apple-system-body\) and \(-webkit-touch-callout: none\) \{\s*html\.md-dynamic-type \{ font: -apple-system-body; font-family: var\(--font-sans\); line-height: var\(--type-body-line-height\); \}/);
+});
+
+test('S20/S10: no undefined --danger-* tokens; card value fallbacks match the tokens; skeleton uses its token', () => {
+  assert.doesNotMatch(css, /--danger-(text|soft)/);
+  assert.match(css, /--component-card-value-tracking, -0\.02\)/); assert.match(css, /--component-card-value-tabular, 1\)/);
+  assert.match(css, /\.md-skeleton \{[^}]*var\(--component-skeleton-bg\)/);
+});

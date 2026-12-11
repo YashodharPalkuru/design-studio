@@ -11,7 +11,54 @@ const cx = (...a) => a.filter(Boolean).join(' ');
 // Deprecated prop aliases: still work, warn once in development. Removal planned for 1.0 (see CHANGELOG).
 const warned = {};
 const deprecated = (what, use) => { if (warned[what] || (typeof process !== 'undefined' && process.env && process.env.NODE_ENV === 'production')) return; warned[what] = 1; if (typeof console !== 'undefined') console.warn(`[monodot] ${what} is deprecated, use ${use}`); };
+// Arrow keys in right-to-left text: ArrowLeft/ArrowRight swap so "next" always moves visually forward (APG, RTL).
+export function logicalKey(e) {
+  const k = e.key;
+  if (k !== 'ArrowLeft' && k !== 'ArrowRight') return k;
+  const el = e.currentTarget && e.currentTarget.nodeType === 1 ? e.currentTarget : e.target;
+  const rtl = el && typeof getComputedStyle === 'function' && getComputedStyle(el).direction === 'rtl';
+  return rtl ? (k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft') : k;
+}
 const omit = (o, keys) => { const r = {}; for (const k in o) if (!keys.includes(k)) r[k] = o[k]; return r; };
+// Number from a CSS custom property (a token: '4000ms' -> 4000), so timing defaults follow tokens.css. Falls back on the server.
+const cssNum = (name, fb) => { if (typeof document === 'undefined') return fb; const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return Number.isFinite(v) ? v : fb; };
+// React 18 warns about useLayoutEffect during server rendering.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+
+/* ---------- Strings: every built-in word, in one table. <StringsProvider strings={{ ... }}> replaces any of them (e.g. Hindi). ---------- */
+// Functions take the values they interpolate. Component props (label, emptyText, ...) still win over these.
+const listOr = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : xs[0] || '');
+const article = (w) => ((/^[A-Z0-9]{2,}/.test(w) ? /^[AEFHILMNORSX8]/ : /^[aeiou]/i).test(w) ? 'an' : 'a');
+export const defaultStrings = {
+  back: 'Back', close: 'Close', dismiss: 'Dismiss', menu: 'Menu', live: 'Live', main: 'Main', sidebar: 'Sidebar', breadcrumb: 'Breadcrumb',
+  error: 'Error: ', optional: '(optional)', newTab: ' (opens in a new tab)', remove: (label) => `Remove ${label}`,
+  notifications: 'Notifications', moreToasts: (n) => `+${n} more`,
+  pagination: 'Pagination', previousPage: 'Previous page', nextPage: 'Next page', page: (n) => `Page ${n}`, pagesSkipped: (from, to) => `Pages ${from} to ${to} skipped`,
+  noResults: 'No results', results: (n) => `${n} result${n === 1 ? '' : 's'}`, noData: 'No data yet', table: 'Table',
+  dropHere: 'Drop here or', chooseFile: 'Choose file', chooseFiles: 'Choose files', selectedFiles: 'Selected files',
+  fileTooLarge: (name, max, size) => `Choose a file smaller than ${max} (${name} is ${size})`,
+  fileWrongType: (name, types) => `Choose ${article(types)} ${types} file (${name} is not)`,
+  inRupees: (label) => `${label}, in rupees`, errorSummary: 'There is a problem',
+  // DataTable
+  filterRows: 'Filter rows', noMatchingRows: 'No matching rows', loadError: 'Could not load the data. Check your connection and try again.', tryAgain: 'Try again', clearFilters: 'Clear filters',
+  columns: 'Columns', showColumns: 'Show columns', selectAllRows: 'Select all rows', selectRow: (row) => `Select row ${row}`, filterBy: (col) => `Filter by ${col}`, allValues: (col) => `${col}: all`,
+  rowsPerPage: 'Rows per page', selection: 'Selection', selected: (n) => `${n} selected`, loadingRows: 'Loading rows', rowsFound: (n) => `${n} row${n === 1 ? '' : 's'} found`,
+  range: (from, to, total) => `${from}–${to} of ${total}`, pages: (caption) => `${caption} pages`, sortedBy: (col, asc) => `Sorted by ${col}, ${asc ? 'ascending' : 'descending'}`, sortRemoved: 'Sort removed',
+  selectAll: (n) => `Select all (${n})`, sortBy: 'Sort by', originalOrder: 'Original order', clearSelection: 'Clear selection',
+  sortDirection: (numeric, asc) => (numeric ? (asc ? 'low to high' : 'high to low') : asc ? 'A to Z' : 'Z to A'),
+  // CommandPalette, charts
+  commandPalette: 'Command palette', commandPlaceholder: 'Type a command or search', search: 'Search', toMove: ' to move', toRun: ' to run',
+  tableView: 'Table', viewOf: (kind) => ` view of ${kind}`, lineChart: 'line chart', areaChart: 'area chart', barChart: 'bar chart', donutChart: 'donut chart',
+  chartKind: (kind) => `${kind.charAt(0).toUpperCase()}${kind.slice(1)}.`, highlighted: (label) => ` Highlighted: ${label}.`, item: 'Item', value: 'Value', share: 'Share', total: 'Total', other: 'Other',
+};
+const StringsCtx = React.createContext(defaultStrings);
+/** Override built-in strings for everything inside. Nests: an inner provider changes only the keys it names. */
+export function StringsProvider({ strings, children }) {
+  const parent = React.useContext(StringsCtx);
+  const value = React.useMemo(() => ({ ...parent, ...strings }), [parent, strings]);
+  return h(StringsCtx.Provider, { value }, children);
+}
+export const useStrings = () => React.useContext(StringsCtx);
 
 /* ---------- Icon: Lucide (pinned, vendored) at 1.5 stroke ---------- */
 export const iconNames = Object.keys(ICONS);
@@ -30,7 +77,6 @@ export function Icon({ name, icon, size, label, className }) {
 /* ---------- Actions ---------- */
 // http(s) link to another origin. Used by Link, Button and IconButton with href.
 const isExternal = (href) => /^https?:\/\//.test(href || '') && !(typeof window !== 'undefined' && String(href).startsWith(window.location.origin));
-const NEW_TAB = ' (opens in a new tab)';
 // With href, Button and IconButton render <a> (navigation) with the same look. Disabled links lose href and get aria-disabled.
 function linkProps(p, omitKeys) {
   const ext = p.external ?? isExternal(p.href);
@@ -38,58 +84,64 @@ function linkProps(p, omitKeys) {
     role: p.disabled ? 'link' : undefined, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ext };
 }
 export function Button(p) {
-  const v = p.variant || 'secondary';
+  const v = p.variant || 'secondary'; const S = useStrings();
   const className = cx('md-btn', 'md-btn-' + v, p.size === 'sm' && 'md-btn-sm', p.className);
   const lead = p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { icon: p.icon, size: 'sm' }) : null;
   if (p.href != null) {
     const { ext, ...a } = linkProps(p, ['variant', 'size', 'icon', 'loading', 'className', 'children']);
-    return h('a', { ...a, className }, lead, p.children, ext ? h('span', { className: 'md-visually-hidden' }, NEW_TAB) : null);
+    return h('a', { ...a, className }, lead, p.children, ext ? h('span', { className: 'md-visually-hidden' }, S.newTab) : null);
   }
   return h('button', { type: 'button', ...omit(p, ['variant', 'size', 'icon', 'loading', 'className', 'children', 'external']),
     disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined, className }, lead, p.children);
 }
 export function IconButton(p) {
-  const className = cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className);
+  const S = useStrings(); const className = cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className);
   if (p.href != null) {
     const { ext, ...a } = linkProps(p, ['icon', 'label', 'variant', 'size', 'className']);
-    return h('a', { ...a, 'aria-label': p.label + (ext ? NEW_TAB : ''), title: p.label, className }, h(Icon, { icon: p.icon }));
+    return h('a', { ...a, 'aria-label': p.label + (ext ? S.newTab : ''), title: p.label, className }, h(Icon, { icon: p.icon }));
   }
   return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className', 'external']), 'aria-label': p.label, title: p.label, className }, h(Icon, { icon: p.icon }));
 }
 
 /* ---------- Forms ---------- */
-function Field({ id, label, hint, error, children, count, className }) {
-  const hintId = id + '-hint';
-  return h('div', { className: cx('md-field', className) },
-    label ? h('label', { className: 'md-field-label', htmlFor: id }, label) : null,
-    children(hint || error ? hintId : undefined),
-    hint || error || count ? h('div', { className: 'md-field-foot' },
-      hint || error ? h('div', { id: hintId, className: cx('md-field-hint', error && 'is-error') }, error || hint) : h('span'),
-      count ? h('span', { className: 'md-field-count' }, count) : null) : null);
+// Field: label, hint, error, then the control (GOV.UK order). The hint stays while the error shows; the error starts with a
+// hidden "Error: " and an alert icon (colour is not the only cue). One implementation for Input, Select, Textarea, Combobox,
+// AmountInput, PhoneInput and the date pickers. The child gets id, aria-describedby (error, then hint), aria-invalid and
+// aria-required; a function child receives those props instead. count: text under the control (Textarea's 12/70).
+export function Field({ label, hint, error, optional, required, optionalText, count, id: idProp, className, children }) {
+  const S = useStrings(); const auto = React.useId(); const id = idProp || auto;
+  const hintId = hint ? id + '-hint' : undefined; const errId = error ? id + '-error' : undefined;
+  const control = { id, 'aria-describedby': [errId, hintId].filter(Boolean).join(' ') || undefined, 'aria-invalid': error ? 'true' : undefined, 'aria-required': required || undefined };
+  const kid = typeof children === 'function' ? children(control) : React.isValidElement(children) ? React.cloneElement(children, { ...control, ...withoutUndef(children.props, ['id']) }) : children;
+  return h('div', { className: cx('md-field', error && 'has-error', className) },
+    label ? h('label', { className: 'md-field-label', htmlFor: id }, label, optional ? h('span', { className: 'md-field-optional' }, ' ', optionalText ?? S.optional) : null) : null,
+    hint ? h('div', { id: hintId, className: 'md-field-hint' }, hint) : null,
+    error ? h('div', { id: errId, className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, S.error), error)) : null,
+    kid,
+    count ? h('div', { className: 'md-field-foot' }, h('span'), h('span', { className: 'md-field-count' }, count)) : null);
 }
+const withoutUndef = (p, keys) => { const r = {}; keys.forEach((k) => { if (p[k] !== undefined) r[k] = p[k]; }); return r; };
+const FIELD_KEYS = ['label', 'hint', 'error', 'optional', 'className'];
+const fieldOf = (p, id, extra) => ({ id, label: p.label, hint: p.hint, error: p.error, optional: p.optional, className: p.className, ...extra });
 export function Input(p) {
-  const auto = React.useId(); const id = p.id || auto;
-  return h(Field, { id, label: p.label, hint: p.hint, error: p.error, className: p.className }, (desc) =>
-    h('input', { ...omit(p, ['label', 'hint', 'error', 'className']), id, className: 'md-input', 'aria-invalid': p.error ? 'true' : undefined, 'aria-describedby': desc }));
+  return h(Field, fieldOf(p, p.id), (c) => h('input', { ...omit(p, FIELD_KEYS), ...c, className: 'md-input' }));
 }
 export function Textarea(p) {
-  const auto = React.useId(); const id = p.id || auto;
   const [len, setLen] = React.useState(String(p.value ?? p.defaultValue ?? '').length);
-  return h(Field, { id, label: p.label, hint: p.hint, error: p.error, className: p.className, count: p.maxLength ? `${len}/${p.maxLength}` : null }, (desc) =>
-    h('textarea', { rows: 4, ...omit(p, ['label', 'hint', 'error', 'className']), id, className: 'md-input md-textarea', 'aria-invalid': p.error ? 'true' : undefined, 'aria-describedby': desc,
-      onChange: (e) => { setLen(e.target.value.length); p.onChange && p.onChange(e); } }));
+  return h(Field, fieldOf(p, p.id, { count: p.maxLength ? `${len}/${p.maxLength}` : null }), (c) =>
+    h('textarea', { rows: 4, ...omit(p, FIELD_KEYS), ...c, className: 'md-input md-textarea', onChange: (e) => { setLen(e.target.value.length); p.onChange && p.onChange(e); } }));
 }
 export function Select(p) {
-  const auto = React.useId(); const id = p.id || auto;
-  return h(Field, { id, label: p.label, hint: p.hint, error: p.error, className: p.className }, (desc) =>
+  return h(Field, fieldOf(p, p.id), (c) =>
     h('div', { className: 'md-select' },
-      h('select', { ...omit(p, ['label', 'hint', 'error', 'className', 'options', 'placeholder']), id, className: 'md-input', 'aria-invalid': p.error ? 'true' : undefined, 'aria-describedby': desc,
+      h('select', { ...omit(p, [...FIELD_KEYS, 'options', 'placeholder']), ...c, className: 'md-input',
         defaultValue: p.value === undefined && p.defaultValue === undefined && p.placeholder ? '' : p.defaultValue },
         p.placeholder ? h('option', { value: '', disabled: true }, p.placeholder) : null,
         (p.options || []).map((o) => h('option', { key: o.value, value: o.value, disabled: o.disabled }, o.label))),
       h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' })));
 }
-export function DateField(p) { return h(Input, { type: 'date', ...p }); }
+/** @deprecated Native date input (browser format and icon). Use DatePicker from '@studio/monodot-react/dates'. */
+export function DateField(p) { deprecated('DateField', 'DatePicker from @studio/monodot-react/dates'); return h(Input, { type: 'date', ...p }); }
 export function Checkbox(p) {
   return h('label', { className: cx('md-check', p.disabled && 'is-disabled', p.className) },
     h('input', { type: 'checkbox', ...omit(p, ['label', 'description', 'className']), className: 'md-check-box' }),
@@ -116,13 +168,16 @@ export function Slider(p) {
   return h('div', { className: cx('md-field', p.className) },
     h('div', { className: 'md-field-head' }, h('label', { className: 'md-field-label', htmlFor: id }, p.label), h('output', { className: 'md-slider-val', htmlFor: id }, (p.format || String)(cur))),
     h('input', { type: 'range', ...omit(p, ['label', 'format', 'className', 'value', 'defaultValue', 'onChange']), id, min, max, value: cur, className: 'md-slider', style: { '--pct': pct + '%' },
+      'aria-valuetext': p.format ? p.format(cur) : undefined, // screen readers say "₹25,000", as shown, not "25000"
       onChange: (e) => { const n = Number(e.target.value); setV(n); p.onChange && p.onChange(n); } }));
 }
-export function SegmentedControl({ label, options, value, defaultValue, onChange, className }) {
+// fill: segments share the full width (a phone toolbar). Otherwise the track is as wide as its options.
+export function SegmentedControl({ label, options, value, defaultValue, onChange, fill, disabled, className }) {
   const nm = React.useId(); const [s, set] = React.useState(defaultValue ?? options[0]?.value); const cur = value ?? s;
-  return h('div', { role: 'radiogroup', 'aria-label': label, className: cx('md-seg', className) },
-    options.map((o) => h('label', { key: o.value, className: cx('md-seg-item', cur === o.value && 'is-on') },
-      h('input', { type: 'radio', name: nm, value: o.value, checked: cur === o.value, className: 'md-visually-hidden', onChange: () => { set(o.value); onChange && onChange(o.value); } }), o.label)));
+  return h('div', { role: 'radiogroup', 'aria-label': label, 'aria-disabled': disabled || undefined, className: cx('md-seg', fill && 'md-seg-fill', className) },
+    options.map((o) => { const off = disabled || o.disabled;
+      return h('label', { key: o.value, className: cx('md-seg-item', cur === o.value && 'is-on', off && 'is-disabled') },
+        h('input', { type: 'radio', name: nm, value: o.value, checked: cur === o.value, disabled: off, className: 'md-visually-hidden', onChange: () => { set(o.value); onChange && onChange(o.value); } }), o.label); }));
 }
 
 /* ---------- Navigation ---------- */
@@ -130,42 +185,53 @@ export function Tabs({ tabs, value, defaultValue, onChange, label, className }) 
   const base = React.useId(); const [s, set] = React.useState(defaultValue ?? tabs[0]?.id); const cur = value ?? s;
   const refs = React.useRef({});
   const go = (id) => { set(id); onChange && onChange(id); refs.current[id]?.focus(); };
-  const onKey = (e) => { const i = tabs.findIndex((t) => t.id === cur); const n = tabs.length;
-    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); go(tabs[(i + k + n) % n].id); }
-    if (e.key === 'Home') { e.preventDefault(); go(tabs[0].id); } if (e.key === 'End') { e.preventDefault(); go(tabs[n - 1].id); } };
+  // Arrows follow the visual direction (logicalKey: RTL swaps them) and skip disabled tabs.
+  const onKey = (e) => { const on = tabs.filter((t) => !t.disabled); const i = on.findIndex((t) => t.id === cur); const n = on.length; if (!n) return;
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[logicalKey(e)]; let t = null;
+    if (k) t = on[(i + k + n) % n]; if (e.key === 'Home') t = on[0]; if (e.key === 'End') t = on[n - 1];
+    if (t) { e.preventDefault(); go(t.id); } };
   return h('div', { className: cx('md-tabs', className) },
     h('div', { role: 'tablist', 'aria-label': label, className: 'md-tablist', onKeyDown: onKey },
       tabs.map((t) => h('button', { key: t.id, ref: (el) => (refs.current[t.id] = el), role: 'tab', id: `${base}-t-${t.id}`, 'aria-controls': `${base}-p-${t.id}`,
-        'aria-selected': cur === t.id, tabIndex: cur === t.id ? 0 : -1, className: 'md-tab', onClick: () => go(t.id) }, t.label))),
+        'aria-selected': cur === t.id, tabIndex: cur === t.id ? 0 : -1, disabled: t.disabled, className: 'md-tab', onClick: () => go(t.id) }, t.label))),
     tabs.map((t) => h('div', { key: t.id, role: 'tabpanel', id: `${base}-p-${t.id}`, 'aria-labelledby': `${base}-t-${t.id}`, hidden: cur !== t.id, tabIndex: 0, className: 'md-tabpanel' }, t.content)));
 }
 export function NavBar({ items, value, defaultValue, onChange, label, className }) {
-  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
-  return h('nav', { className: cx('md-nav', className), 'aria-label': label || 'Main' },
+  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s; const S = useStrings();
+  return h('nav', { className: cx('md-nav', className), 'aria-label': label || S.main },
     items.map((it) => h('button', { key: it.id, className: 'md-nav-item', 'aria-current': it.id === cur ? 'page' : undefined, 'aria-label': it.label, title: it.label,
       onClick: () => { set(it.id); onChange && onChange(it.id); } }, h(Icon, { icon: it.icon }), h('span', { className: 'md-nav-dot' }))));
 }
 export function TopBar({ title, onBack, leading, actions, className }) {
+  const S = useStrings();
   return h('header', { className: cx('md-topbar', className) },
-    onBack ? h(IconButton, { icon: 'chevron-left', label: 'Back', variant: 'ghost', onClick: onBack }) : leading ? h('div', { className: 'md-topbar-leading' }, leading) : null,
+    onBack ? h(IconButton, { icon: 'chevron-left', label: S.back, variant: 'ghost', className: 'md-dir-icon', onClick: onBack }) : leading ? h('div', { className: 'md-topbar-leading' }, leading) : null,
     h('h1', { className: 'md-topbar-title' }, title), h('div', { className: 'md-topbar-actions' }, actions));
 }
 export function Sidebar({ items, value, defaultValue, onChange, collapsed, header, footer, label, className }) {
-  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
-  return h('nav', { className: cx('md-sidebar', collapsed && 'is-collapsed', className), 'aria-label': label || 'Sidebar' },
+  const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s; const S = useStrings();
+  return h('nav', { className: cx('md-sidebar', collapsed && 'is-collapsed', className), 'aria-label': label || S.sidebar },
     header ? h('div', { className: 'md-sidebar-head' }, header) : null,
     h('ul', { className: 'md-sidebar-list' }, items.map((it) => h('li', { key: it.id },
-      h('button', { className: 'md-sidebar-item', 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
+      h('button', { className: cx('md-sidebar-item', it.id === cur && 'md-is-selected'), 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
         onClick: () => { set(it.id); onChange && onChange(it.id); } },
       h(Icon, { icon: it.icon }), h('span', { className: 'md-sidebar-label' }, it.label), it.badge ? h('span', { className: 'md-sidebar-badge' }, it.badge) : null)))),
     footer ? h('div', { className: 'md-sidebar-foot' }, footer) : null);
 }
 
 /* ---------- Data display ---------- */
+// A display value never wraps ("02:14" stays on one line): it scales with its column (CSS cqi) and, if still too wide, shrinks to fit (--md-fit).
 export function Card(p) {
+  const S = useStrings(); const val = React.useRef(null);
+  useIsoLayoutEffect(() => { const el = val.current; if (!el) return; let raf = 0;
+    const fit = () => { el.style.removeProperty('--md-fit'); const r = el.clientWidth / el.scrollWidth; if (r < 1) el.style.setProperty('--md-fit', String(Math.floor(r * 100) / 100)); };
+    fit(); if (document.fonts) document.fonts.ready.then(() => el.isConnected && fit()); // web font widths differ from the fallback's
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }); ro.observe(el.parentNode);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); }; }, [p.value]);
   return h('section', { className: cx('md-card', p.raised && 'md-card-raised', p.className) },
-    p.label || p.live ? h('div', { className: 'md-card-head' }, h('span', { className: 'md-card-label' }, p.label), p.live ? h('span', { className: 'md-live', role: 'img', 'aria-label': 'Live' }) : null) : null,
-    p.value != null ? h('div', { className: 'md-card-value' }, p.value) : null, p.children);
+    p.label || p.live ? h('div', { className: 'md-card-head' }, h('span', { className: 'md-card-label' }, p.label), p.live ? h('span', { className: 'md-live', role: 'img', 'aria-label': S.live }) : null) : null,
+    p.value != null ? h('div', { ref: val, className: 'md-card-value' }, p.value) : null, p.children);
 }
 export function List({ label, className, children }) { return h('ul', { className: cx('md-list', className), 'aria-label': label }, children); }
 export function ListItem(p) {
@@ -182,16 +248,20 @@ export function Badge({ variant = 'neutral', dot, children, className }) {
 }
 export function Avatar({ name = '', src, size = 'md', className }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-  return h('span', { className: cx('md-avatar', 'md-avatar-' + size, className), role: 'img', 'aria-label': name || 'Avatar' },
+  // No name: decoration only (an image called "Avatar" tells nobody anything).
+  return h('span', { className: cx('md-avatar', 'md-avatar-' + size, className), role: name ? 'img' : undefined, 'aria-label': name || undefined, 'aria-hidden': name ? undefined : true },
     src ? h('img', { src, alt: '' }) : h('span', { 'aria-hidden': true }, initials || '·'));
 }
 // loading: shows skeleton rows. rows empty + `empty`: shows a message row instead of an empty body.
+// The wrapper is a focusable, named region only while it scrolls sideways (keyboard users can then scroll it).
 export function Table({ columns, rows, caption, rowKey = 'id', loading, loadingRows = 4, empty, className }) {
-  const cols = columns.length;
+  const cols = columns.length; const S = useStrings(); const wrap = React.useRef(null); const [scrolls, setScrolls] = React.useState(false);
+  React.useEffect(() => { const el = wrap.current; if (!el || typeof ResizeObserver === 'undefined') return; const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    const ro = new ResizeObserver(check); ro.observe(el); if (el.firstChild) ro.observe(el.firstChild); check(); return () => ro.disconnect(); }, []);
   const body = loading ? Array.from({ length: loadingRows }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, columns.map((c) => h('td', { key: c.key }, h(Skeleton, { height: 14, width: c.numeric ? '40%' : '70%' })))))
-    : rows.length === 0 ? h('tr', { key: 'empty' }, h('td', { colSpan: cols, className: 'md-table-empty' }, empty || 'No data'))
+    : rows.length === 0 ? h('tr', { key: 'empty' }, h('td', { colSpan: cols, className: 'md-table-empty' }, empty || S.noData))
     : rows.map((r, i) => h('tr', { key: r[rowKey] ?? i }, columns.map((c) => h('td', { key: c.key, className: c.numeric ? 'is-num' : undefined }, c.render ? c.render(r) : r[c.key]))));
-  return h('div', { className: cx('md-table-wrap', className), tabIndex: 0, role: 'region', 'aria-label': caption, 'aria-busy': loading || undefined },
+  return h('div', { ref: wrap, className: cx('md-table-wrap', className), tabIndex: scrolls ? 0 : undefined, role: scrolls ? 'region' : undefined, 'aria-label': scrolls ? caption || S.table : undefined, 'aria-busy': loading || undefined },
     h('table', { className: 'md-table' }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null,
       h('thead', null, h('tr', null, columns.map((c) => h('th', { key: c.key, scope: 'col', className: c.numeric ? 'is-num' : undefined }, c.label)))),
       h('tbody', null, body)));
@@ -210,9 +280,9 @@ export function Progress({ value, max = 100, label, variant = 'bar', segments = 
 export function Skeleton({ width = '100%', height = 16, radius = 'var(--radius-sm)', className }) {
   return h('span', { className: cx('md-skeleton', className), 'aria-hidden': true, style: { width, height, borderRadius: radius } });
 }
-export function EmptyState({ glyph = '0', title, body, action, className }) {
+export function EmptyState({ glyph = '0', title, body, action, headingLevel = 2, className }) {
   return h('div', { className: cx('md-empty', className) }, h('div', { className: 'md-empty-glyph', 'aria-hidden': true }, glyph),
-    h('h2', { className: 'md-empty-title' }, title), body ? h('p', { className: 'md-empty-body' }, body) : null, action || null);
+    h('h' + headingLevel, { className: 'md-empty-title' }, title), body ? h('p', { className: 'md-empty-body' }, body) : null, action || null);
 }
 
 /* ---------- Overlays ---------- */
@@ -228,10 +298,10 @@ export function Dialog({ open, onClose, title, children, actions, className }) {
       actions ? h('div', { className: 'md-dialog-actions' }, actions) : null));
 }
 export function Sheet({ open, onClose, title, children, className }) {
-  const d = useDialog(open, onClose); const tid = React.useId();
+  const d = useDialog(open, onClose); const tid = React.useId(); const S = useStrings();
   return h('dialog', { ...d, className: cx('md-dialog md-sheet', className), 'aria-labelledby': tid },
     h('div', { className: 'md-dialog-body' }, h('span', { className: 'md-sheet-handle', 'aria-hidden': true }),
-      h('div', { className: 'md-sheet-head' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), h(IconButton, { icon: 'x', label: 'Close', variant: 'ghost', size: 'sm', onClick: onClose })), children));
+      h('div', { className: 'md-sheet-head' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), h(IconButton, { icon: 'x', label: S.close, variant: 'ghost', size: 'sm', onClick: onClose })), children));
 }
 /* ---------- Toast queue + Snackbar ---------- */
 // Toasts: up to `max` visible, newest nearest the edge, the rest wait in a queue (never dropped). Snackbar: one at a time, with an action.
@@ -239,21 +309,55 @@ export function Sheet({ open, onClose, title, children, className }) {
 // Escape dismisses the focused item. Polite live region for neutral, assertive for alert. Pattern: Radix Toast, Material 3 Snackbar.
 const ToastCtx = React.createContext(null);
 const uid = () => Math.random().toString(36).slice(2);
-export function ToastProvider({ children, duration = 4000, snackbarDuration = 6000, max = 3, label = 'Notifications', hotkey = 'F8' }) {
+// Where the region lives: inside the newest modal <dialog> while one is open (outside it, everything is inert and under the
+// backdrop), otherwise <body>. The region is also a manual popover, shown after the dialog, so it is on top of the top layer.
+// The region is portalled into one stable box element that is moved (appendChild) between hosts, so the live regions are the
+// same DOM nodes for the provider's whole life: screen readers keep tracking them. New messages are rendered one commit after
+// they are added, after the box has moved, so "Save → toast + close dialog" inserts the text into the region where it now lives.
+const isModal = (d) => { try { return d.matches(':modal'); } catch (e) { return true; } };
+const modalHost = () => { const ds = [...document.querySelectorAll('dialog[open]')].filter(isModal); return ds[ds.length - 1] || document.body; };
+const canPopover = () => typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
+// Defaults (duration, snackbarDuration, max) come from the tokens: --component-toast-duration, --component-snackbar-duration,
+// --component-snackbar-action-min-duration, --component-toast-max-visible.
+export function ToastProvider({ children, duration, snackbarDuration, max: maxProp, label, hotkey = 'F8' }) {
+  const S = useStrings();
   const [items, setItems] = React.useState([]);
-  const [paused, setPaused] = React.useState(false);
+  // Three independent reasons to pause: pointer over a toast, focus inside the region, tab hidden. One flag for all three let
+  // a mouse leave resume timers while a toast still had focus, and a removed focused button (no blur in Firefox) pause forever.
+  const [pause, setPause] = React.useState({ hover: false, focus: false, hidden: false });
+  const setP = React.useCallback((k, v) => setPause((p) => (p[k] === v ? p : { ...p, [k]: v })), []);
+  const paused = pause.hover || pause.focus || pause.hidden;
   const region = React.useRef(null); const back = React.useRef(null);
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  const [host, setHost] = React.useState(null);
+  const box = React.useRef(null);
+  const [maxTok, setMaxTok] = React.useState(3); const max = maxProp ?? maxTok;
+  // Move the box (not a copy) into the current host, and re-show the popover (moving a node hides it) so it is above the dialog.
+  const rehost = React.useCallback(() => {
+    const b = box.current; if (!b || typeof document === 'undefined') return;
+    const hst = modalHost(); if (b.parentNode !== hst) hst.appendChild(b);
+    const r = region.current; if (r && canPopover() && !r.matches(':popover-open')) try { r.showPopover(); } catch (e) { /* not connected */ }
+    setHost(hst);
+  }, []);
+  React.useEffect(() => {
+    setMaxTok(cssNum('--component-toast-max-visible', 3));
+    const b = document.createElement('div'); b.className = 'md-toasts-host'; b.style.display = 'contents'; box.current = b;
+    rehost();
+    let mo = null;
+    if (typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver((ms) => { if (ms.some((m) => m.type === 'attributes') || !b.isConnected) rehost(); });
+      mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+    }
+    return () => { mo && mo.disconnect(); b.remove(); box.current = null; };
+  }, [rehost]);
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   const add = React.useCallback((kind, msg, opts = {}) => {
     if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
     if (opts.variant === 'error') opts = { ...opts, variant: 'alert' }; // same word as Alert's variant
     const id = opts.id || uid();
-    const base = kind === 'snackbar' ? snackbarDuration : duration;
+    const base = kind === 'snackbar' ? snackbarDuration ?? cssNum('--component-snackbar-duration', 6000) : duration ?? cssNum('--component-toast-duration', 4000);
     // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
-    const ms = opts.duration || (opts.action ? Math.max(base, 10000) : base);
-    setItems((xs) => { const t = { kind, msg, ...opts, id, ms, left: ms }; const i = xs.findIndex((x) => x.id === id); if (i < 0) return [...xs, t]; const c = xs.slice(); c[i] = { ...xs[i], ...t }; return c; });
+    const ms = opts.duration || (opts.action ? Math.max(base, cssNum('--component-snackbar-action-min-duration', 10000)) : base);
+    setItems((xs) => { const t = { kind, msg, ...opts, id, ms, left: ms }; const i = xs.findIndex((x) => x.id === id); if (i < 0) return [...xs, { ...t, fresh: true }]; const c = xs.slice(); c[i] = { ...xs[i], ...t }; return c; });
     return id;
   }, [duration, snackbarDuration]);
   // Visible: last `max` toasts, first snackbar. Only visible items count down.
@@ -261,6 +365,9 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
   const snack = items.find((x) => x.kind === 'snackbar');
   const visible = snack ? [...visT, snack] : visT;
   const visKey = visible.map((x) => x.id + (x.persist ? 'p' : '')).join('|');
+  // Reveal new messages after this commit's effects (a child Dialog's close() runs first) and after the box has moved.
+  const hasFresh = items.some((x) => x.fresh);
+  React.useEffect(() => { if (!hasFresh) return; rehost(); setItems((xs) => xs.map((x) => (x.fresh ? { ...x, fresh: false } : x))); }, [hasFresh, rehost]);
   React.useEffect(() => {
     if (paused) return;
     const live = visible.filter((x) => !x.persist); if (!live.length) return;
@@ -272,39 +379,63 @@ export function ToastProvider({ children, duration = 4000, snackbarDuration = 60
   }, [paused, visKey]);
   React.useEffect(() => {
     if (typeof document === 'undefined') return;
-    const vis = () => setPaused(document.hidden);
+    const vis = () => setP('hidden', document.hidden);
     const key = (e) => { if (e.key === hotkey && region.current) { const first = region.current.querySelector('.md-toast'); if (first) { e.preventDefault(); back.current = document.activeElement; first.focus(); } } };
     document.addEventListener('visibilitychange', vis); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', key); };
   }, [hotkey]);
+  // Hover pause with native listeners on the region (it moves between body and dialogs): over a toast pauses, leaving every toast resumes.
+  const shownAny = visible.length > 0;
+  React.useEffect(() => {
+    const r = region.current; if (!r) return;
+    const onToast = (n) => !!(n && n.nodeType === 1 && r.contains(n) && n.closest('.md-toast'));
+    const over = (e) => { if (onToast(e.target)) setP('hover', true); };
+    const out = (e) => { if (!onToast(e.relatedTarget)) setP('hover', false); };
+    r.addEventListener('mouseover', over); r.addEventListener('mouseout', out);
+    return () => { r.removeEventListener('mouseover', over); r.removeEventListener('mouseout', out); };
+  }, [shownAny, setP]);
+  // A toast that leaves while hovered fires no mouseout: clear hover when the list empties.
+  React.useEffect(() => { if (!shownAny) setP('hover', false); }, [shownAny, setP]);
+  // Show the popover after (so above) a newly opened modal dialog (also covers the first mount).
+  useIsoLayoutEffect(() => { const r = region.current; if (r && canPopover() && !r.matches(':popover-open')) try { r.showPopover(); } catch (e) { /* not connected */ } }, [host]);
+  // Focused controls must not hide under the stack (WCAG 2.4.11): --md-toast-stack feeds scroll-padding-bottom on <html>.
+  const shown = visible.length > 0;
+  React.useEffect(() => {
+    const r = region.current; const root = typeof document !== 'undefined' && document.documentElement; if (!r || !root) return;
+    const set = () => root.style.setProperty('--md-toast-stack', r.offsetHeight + 'px'); set();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(set) : null; ro && ro.observe(r);
+    return () => { ro && ro.disconnect(); root.style.removeProperty('--md-toast-stack'); };
+  }, [shown, host]);
   const api = React.useMemo(() => {
     const toast = (msg, opts) => add('toast', msg, opts);
     toast.snackbar = (msg, opts) => add('snackbar', msg, opts);
     toast.dismiss = dismiss;
-    toast.update = (id, patch) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch, left: patch.duration || x.left } : x)));
+    toast.update = (id, patch) => { if (patch.variant === 'error') patch = { ...patch, variant: 'alert' }; setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch, left: patch.duration || x.left } : x))); };
     toast.clear = () => setItems([]);
     // Shows `loading` until the promise settles, then success or error (alert). Returns the promise.
     toast.promise = (p, { loading, success, error }) => { const id = add('toast', loading, { persist: true });
       p.then((v) => add('toast', typeof success === 'function' ? success(v) : success, { id, persist: false }), (e) => add('toast', typeof error === 'function' ? error(e) : error, { id, persist: false, variant: 'alert' })); return p; };
     return toast;
   }, [add, dismiss]);
+  // Focus goes back where it came from: the F8 origin, or the control focused before the user Tabbed or clicked into the region.
   const restore = () => { const el = back.current; back.current = null; if (el && el.focus && document.contains(el)) el.focus(); };
-  const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) restore(); };
+  const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) { restore(); setP('focus', false); } };
   // Hover handlers sit on each toast: the region itself has pointer-events: none (clicks pass through to the page).
   const item = (t) => h('li', { key: t.id, className: cx(t.kind === 'snackbar' ? 'md-toast md-snackbar' : 'md-toast', t.variant === 'alert' && 'is-alert'), tabIndex: -1, 'aria-atomic': true,
-    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
-    onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(t); } } },
+    onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(t); } } }, // preventDefault: inside a dialog, Escape closes the toast, not the dialog
     t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null,
     h('span', { className: 'md-toast-msg' }, t.msg),
     t.action ? h('button', { type: 'button', className: 'md-toast-action', onClick: () => { t.action.onClick && t.action.onClick(); close(t); } }, t.action.label) : null,
-    h('button', { type: 'button', className: 'md-toast-close', 'aria-label': 'Dismiss', onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
-  const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
-  const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label} (${hotkey})`, tabIndex: -1,
-    onFocus: () => setPaused(true), onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); } },
+    h('button', { type: 'button', className: 'md-toast-close', 'aria-label': S.dismiss, onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
+  const ready = visible.filter((t) => !t.fresh);
+  const polite = ready.filter((t) => t.variant !== 'alert'); const loud = ready.filter((t) => t.variant === 'alert');
+  const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label ?? S.notifications} (${hotkey})`, tabIndex: -1, popover: canPopover() ? 'manual' : undefined,
+    onFocus: (e) => { setP('focus', true); if (!e.currentTarget.contains(e.relatedTarget) && !back.current && e.relatedTarget) back.current = e.relatedTarget; },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setP('focus', false); if (e.relatedTarget) back.current = null; } } },
     h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
     h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
-    toasts.length > max ? h('p', { className: 'md-toast-more' }, `+${toasts.length - max} more`) : null);
-  return h(ToastCtx.Provider, { value: api }, children, mounted && typeof document !== 'undefined' ? createPortal(regionEl, document.body) : null);
+    toasts.length > max ? h('p', { className: 'md-toast-more' }, S.moreToasts(toasts.length - max)) : null);
+  return h(ToastCtx.Provider, { value: api }, children, host && box.current ? createPortal(regionEl, box.current) : null);
 }
 export const useToast = () => { const t = React.useContext(ToastCtx); if (!t) throw new Error('useToast needs <ToastProvider>'); return t; };
 /** Snackbar: one message at a time with an optional action, e.g. snackbar('Archived', { action: { label: 'Undo', onClick } }). */
@@ -315,24 +446,35 @@ const focusable = (el) => FOCUSABLE.has(el.type) || el.props.tabIndex != null;
 export function Tooltip({ content, children, placement = 'top' }) {
   const child = React.Children.only(children);
   const id = React.useId(); const [open, setOpen] = React.useState(false); const timer = React.useRef();
-  const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 400); };
+  const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), cssNum('--component-tooltip-delay', 400)); };
   const hide = () => { clearTimeout(timer.current); setOpen(false); };
+  // Escape hides it wherever focus is, also when the pointer opened it (WCAG 1.4.13 dismissible).
+  // While open, the first Escape closes only the tooltip: preventDefault stops an enclosing <dialog> from also closing (capture phase, so it runs first).
+  React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(); } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true); }, [open]);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
   return h('span', { className: 'md-tip-wrap', onMouseEnter: show, onMouseLeave: hide, onFocus: () => setOpen(true), onBlur: hide, onKeyDown: (e) => e.key === 'Escape' && hide() },
     focusable(child) ? React.cloneElement(child, { 'aria-describedby': id }) : h('span', { className: 'md-tip-target', tabIndex: 0, 'aria-describedby': id }, child),
     h('span', { role: 'tooltip', id, className: cx('md-tip', 'md-tip-' + placement, open && 'is-open') }, content));
 }
+// APG Menu Button: Enter/Space/ArrowDown open on the first item, ArrowUp on the last. In the menu: arrows, Home/End, type a letter.
 export function Menu({ label, icon = 'more', items, align = 'end' }) {
-  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const list = React.useRef();
-  React.useEffect(() => { if (!open) return; const first = list.current?.querySelector('[role=menuitem]:not([disabled])'); first && first.focus();
+  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const list = React.useRef(); const startAt = React.useRef('first');
+  const els = () => [...(list.current ? list.current.querySelectorAll('[role=menuitem]:not([disabled])') : [])];
+  React.useEffect(() => { if (!open) return; const all = els(); const first = startAt.current === 'last' ? all[all.length - 1] : all[0]; first && first.focus(); startAt.current = 'first';
     const away = (e) => { if (!list.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
     document.addEventListener('mousedown', away); return () => document.removeEventListener('mousedown', away); }, [open]);
   const close = () => { setOpen(false); btn.current?.focus(); };
-  const onKey = (e) => { const els = [...list.current.querySelectorAll('[role=menuitem]:not([disabled])')]; const i = els.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown') { e.preventDefault(); els[(i + 1) % els.length].focus(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); els[(i - 1 + els.length) % els.length].focus(); }
+  const onBtnKey = (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); startAt.current = e.key === 'ArrowUp' ? 'last' : 'first'; setOpen(true); } };
+  const onKey = (e) => { const all = els(); const n = all.length; const i = all.indexOf(document.activeElement); let t = null;
+    if (e.key === 'ArrowDown') t = all[(i + 1) % n]; else if (e.key === 'ArrowUp') t = all[(i - 1 + n) % n];
+    else if (e.key === 'Home') t = all[0]; else if (e.key === 'End') t = all[n - 1];
+    else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { const c = e.key.toLowerCase(); // type-ahead: next item starting with the letter
+      for (let j = 1; j <= n && !t; j++) { const el = all[(i + j) % n]; if (el.textContent.trim().toLowerCase().startsWith(c)) t = el; } }
+    if (t) { e.preventDefault(); t.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } // inside a <dialog>, Escape closes the menu, not the dialog
     if (e.key === 'Escape' || e.key === 'Tab') close(); };
   return h('span', { className: 'md-menu-wrap' },
-    h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': id, onClick: () => setOpen(!open) }, h(Icon, { icon })),
+    h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? id : undefined, onClick: () => setOpen(!open), onKeyDown: onBtnKey }, h(Icon, { icon })),
     open ? h('div', { ref: list, id, role: 'menu', 'aria-label': label, className: cx('md-menu', 'md-menu-' + align), onKeyDown: onKey },
       items.map((it, i) => it.separator ? h('div', { key: i, role: 'separator', className: 'md-menu-sep' }) :
         h('button', { key: i, role: 'menuitem', type: 'button', tabIndex: -1, disabled: it.disabled, className: cx('md-menu-item', it.danger && 'is-danger'),
@@ -368,9 +510,9 @@ export function Text({ variant = 'body', as, tone, className, children, ...rest 
   return h(as || TEXT_TAGS[variant] || 'p', { ...rest, className: cx('md-text', 'md-text-' + variant, tone === 'secondary' && 'is-secondary', className) }, children);
 }
 export function Link({ href, external, className, children, ...rest }) {
-  const ext = external ?? (typeof window !== 'undefined' && isExternal(href));
+  const S = useStrings(); const ext = external ?? (typeof window !== 'undefined' && isExternal(href));
   return h('a', { href, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...rest, className: cx('md-link', className) },
-    children, ext ? h(Icon, { name: 'external-link', size: 'sm', className: 'md-link-ext' }) : null, ext ? h('span', { className: 'md-visually-hidden' }, ' (opens in a new tab)') : null);
+    children, ext ? h(Icon, { name: 'external-link', size: 'sm', className: 'md-link-ext' }) : null, ext ? h('span', { className: 'md-visually-hidden' }, S.newTab) : null);
 }
 export function Divider({ orientation = 'horizontal', label, className }) {
   if (orientation === 'vertical') return h('span', { role: 'separator', 'aria-orientation': 'vertical', className: cx('md-divider-v', className) });
@@ -380,23 +522,23 @@ export function Divider({ orientation = 'horizontal', label, className }) {
 /* ---------- Chip ---------- */
 // Filter chip: onClick toggles (aria-pressed). onRemove adds a remove button. Static chip when neither is given.
 export function Chip({ label, selected, onClick, onRemove, icon, disabled, className }) {
-  const body = [icon ? h(Icon, { key: 'i', icon, size: 'sm' }) : null, h('span', { key: 'l' }, label)];
+  const S = useStrings(); const body = [icon ? h(Icon, { key: 'i', icon, size: 'sm' }) : null, h('span', { key: 'l' }, label)];
   return h('span', { className: cx('md-chip', selected && 'is-on', disabled && 'is-disabled', className) },
     onClick ? h('button', { type: 'button', className: 'md-chip-main', 'aria-pressed': !!selected, disabled, onClick }, body) : h('span', { className: 'md-chip-main' }, body),
-    onRemove ? h('button', { type: 'button', className: 'md-chip-x', 'aria-label': `Remove ${label}`, disabled, onClick: onRemove }, h(Icon, { name: 'x', size: 'sm' })) : null);
+    onRemove ? h('button', { type: 'button', className: 'md-chip-x', 'aria-label': S.remove(label), disabled, onClick: onRemove }, h(Icon, { name: 'x', size: 'sm' })) : null);
 }
 
 /* ---------- Alert (inline message) ---------- */
 export function Alert({ variant = 'info', title, children, onDismiss, className }) {
-  const err = variant === 'error';
+  const err = variant === 'error'; const S = useStrings();
   return h('div', { role: err ? 'alert' : 'status', className: cx('md-alert', err && 'is-error', className) },
     h(Icon, { name: err ? 'triangle-alert' : 'info', className: 'md-alert-icon' }),
     h('div', { className: 'md-alert-text' }, title ? h('div', { className: 'md-alert-title' }, title) : null, children ? h('div', { className: 'md-alert-body' }, children) : null),
-    onDismiss ? h(IconButton, { icon: 'x', label: 'Dismiss', variant: 'ghost', size: 'sm', onClick: onDismiss }) : null);
+    onDismiss ? h(IconButton, { icon: 'x', label: S.dismiss, variant: 'ghost', size: 'sm', onClick: onDismiss }) : null);
 }
 
 /* ---------- Accordion ---------- */
-export function Accordion({ items, multiple, defaultOpen, className }) {
+export function Accordion({ items, multiple, defaultOpen, headingLevel = 3, className }) {
   const base = React.useId(); const [open, setOpen] = React.useState(() => new Set(defaultOpen ? [].concat(defaultOpen) : []));
   const refs = React.useRef({});
   const toggle = (id) => setOpen((s) => { const n = new Set(multiple ? s : []); if (s.has(id)) n.delete(id); else n.add(id); return n; });
@@ -406,15 +548,16 @@ export function Accordion({ items, multiple, defaultOpen, className }) {
   return h('div', { className: cx('md-accordion', className) }, items.map((it, i) => {
     const on = open.has(it.id);
     return h('div', { key: it.id, className: 'md-acc-item' },
-      h('h3', { className: 'md-acc-head' }, h('button', { type: 'button', ref: (el) => (refs.current[it.id] = el), id: `${base}-b-${it.id}`, className: 'md-acc-btn', 'aria-expanded': on, 'aria-controls': `${base}-p-${it.id}`,
+      h('h' + headingLevel, { className: 'md-acc-head' }, h('button', { type: 'button', ref: (el) => (refs.current[it.id] = el), id: `${base}-b-${it.id}`, className: 'md-acc-btn', 'aria-expanded': on, 'aria-controls': `${base}-p-${it.id}`,
         onClick: () => toggle(it.id), onKeyDown: (e) => onKey(e, i) }, h('span', null, it.title), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-acc-chev' }))),
       h('div', { role: 'region', id: `${base}-p-${it.id}`, 'aria-labelledby': `${base}-b-${it.id}`, hidden: !on, className: 'md-acc-panel' }, it.content));
   }));
 }
 
 /* ---------- Breadcrumb ---------- */
-export function Breadcrumb({ items, label = 'Breadcrumb', className }) {
-  return h('nav', { 'aria-label': label, className: cx('md-crumbs', className) }, h('ol', { className: 'md-crumbs-list' }, items.map((it, i) => {
+export function Breadcrumb({ items, label, className }) {
+  const S = useStrings();
+  return h('nav', { 'aria-label': label ?? S.breadcrumb, className: cx('md-crumbs', className) }, h('ol', { className: 'md-crumbs-list' }, items.map((it, i) => {
     const last = i === items.length - 1;
     return h('li', { key: i, className: 'md-crumb' }, last || !it.href ? h('span', { 'aria-current': last ? 'page' : undefined, className: 'md-crumb-cur' }, it.label) : h('a', { href: it.href, className: 'md-link md-crumb-link' }, it.label),
       last ? null : h(Icon, { name: 'chevron-right', size: 'sm', className: 'md-crumb-sep' }));
@@ -429,14 +572,16 @@ function pageRange(page, count, sib) {
   if (!showR) { out.push(1, '…l'); for (let i = count - (2 + sib * 2); i <= count; i++) out.push(i); return out; }
   out.push(1, '…l'); for (let i = l; i <= r; i++) out.push(i); out.push('…r', count); return out;
 }
-export function Pagination({ page, defaultPage = 1, pageCount, onChange, siblings = 1, label = 'Pagination', className }) {
-  const [s, set] = React.useState(defaultPage); const cur = page ?? s;
+// Previous/Next at the ends are aria-disabled, not disabled: a disabled button drops the focus the user just put there to <body>.
+export function Pagination({ page, defaultPage = 1, pageCount, onChange, siblings = 1, label, className }) {
+  const [s, set] = React.useState(defaultPage); const cur = page ?? s; const S = useStrings();
   const go = (n) => { if (n < 1 || n > pageCount || n === cur) return; set(n); onChange && onChange(n); };
-  return h('nav', { 'aria-label': label, className: cx('md-pager', className) },
-    h(IconButton, { icon: 'chevron-left', label: 'Previous page', size: 'sm', disabled: cur <= 1, onClick: () => go(cur - 1) }),
-    pageRange(cur, pageCount, siblings).map((p) => typeof p === 'string' ? h('span', { key: p, className: 'md-pager-gap', 'aria-hidden': true }, '…') :
-      h('button', { key: p, type: 'button', className: 'md-pager-btn', 'aria-current': p === cur ? 'page' : undefined, 'aria-label': `Page ${p}`, onClick: () => go(p) }, p)),
-    h(IconButton, { icon: 'chevron-right', label: 'Next page', size: 'sm', disabled: cur >= pageCount, onClick: () => go(cur + 1) }));
+  const pages = pageRange(cur, pageCount, siblings);
+  return h('nav', { 'aria-label': label ?? S.pagination, className: cx('md-pager', className) },
+    h(IconButton, { icon: 'chevron-left', label: S.previousPage, size: 'sm', className: 'md-dir-icon', 'aria-disabled': cur <= 1 || undefined, onClick: () => go(cur - 1) }),
+    pages.map((p, i) => typeof p === 'string' ? h('span', { key: p, className: 'md-pager-gap' }, h('span', { 'aria-hidden': true }, '…'), h('span', { className: 'md-visually-hidden' }, S.pagesSkipped(pages[i - 1] + 1, pages[i + 1] - 1))) :
+      h('button', { key: p, type: 'button', className: 'md-pager-btn', 'aria-current': p === cur ? 'page' : undefined, 'aria-label': S.page(p), onClick: () => go(p) }, p)),
+    h(IconButton, { icon: 'chevron-right', label: S.nextPage, size: 'sm', className: 'md-dir-icon', 'aria-disabled': cur >= pageCount || undefined, onClick: () => go(cur + 1) }));
 }
 
 /* ---------- Popover (non-modal panel anchored to a button) ---------- */
@@ -444,7 +589,7 @@ export function Popover({ label, icon, trigger, children, align = 'start', class
   const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const panel = React.useRef();
   const close = () => { setOpen(false); btn.current?.focus(); };
   React.useEffect(() => { if (!open) return; const away = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
-    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }; // preventDefault: an enclosing <dialog> stays open
     document.addEventListener('mousedown', away); document.addEventListener('keydown', esc); return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); }; }, [open]);
   const props = { ref: btn, type: 'button', 'aria-expanded': open, 'aria-controls': open ? id : undefined, 'aria-haspopup': 'dialog', onClick: () => setOpen(!open) };
   return h('span', { className: cx('md-pop-wrap', className) },
@@ -453,65 +598,74 @@ export function Popover({ label, icon, trigger, children, align = 'start', class
 }
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText = 'No results', disabled, className, id: idProp }) {
-  const auto = React.useId(); const id = idProp || auto; const lid = id + '-list';
+export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText, disabled, className, id: idProp }) {
+  const auto = React.useId(); const id = idProp || auto; const lid = id + '-list'; const S = useStrings(); const empty = emptyText ?? S.noResults;
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);
   const [text, setText] = React.useState(chosen ? chosen.label : ''); const [typed, setTyped] = React.useState(false);
   const [open, setOpen] = React.useState(false); const [active, setActive] = React.useState(-1);
   React.useEffect(() => { setText(chosen ? chosen.label : ''); setTyped(false); }, [cur]);
-  const list = typed && text.trim() ? options.filter((o) => o.label.toLowerCase().includes(text.trim().toLowerCase())) : options;
+  const match = (t) => (t.trim() ? options.filter((o) => o.label.toLowerCase().includes(t.trim().toLowerCase())) : options);
+  const list = typed ? match(text) : options;
+  // Arrows skip disabled options (APG listbox): the next enabled index from `from` in direction d, else `from`.
+  const step = (xs, from, d) => { for (let i = from + d; i >= 0 && i < xs.length; i += d) if (!xs[i].disabled) return i; return from; };
   const reset = () => { setOpen(false); setActive(-1); setTyped(false); setText(chosen ? chosen.label : ''); };
   const choose = (o) => { if (!o || o.disabled) return; setSel(o.value); onChange && onChange(o.value); setText(o.label); setTyped(false); setOpen(false); setActive(-1); };
   const onKey = (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) { setOpen(true); setActive(0); } else setActive((a) => Math.min(a + 1, list.length - 1)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); if (!open) { setOpen(true); setActive(list.length - 1); } else setActive((a) => Math.max(a - 1, 0)); }
-    else if (e.key === 'Enter' && open && active >= 0) { e.preventDefault(); choose(list[active]); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) { setOpen(true); setActive(step(list, -1, 1)); } else setActive((a) => step(list, a, 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (!open) { setOpen(true); setActive(step(list, list.length, -1)); } else setActive((a) => step(list, a, -1)); }
+    else if (e.key === 'Enter' && open && active >= 0 && !(e.nativeEvent && e.nativeEvent.isComposing) && e.keyCode !== 229) { e.preventDefault(); choose(list[active]); } // IME: the Enter that ends a composition does not pick
     else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); reset(); }
   };
-  return h(Field, { id, label, hint, error, className }, (desc) => h('div', { className: 'md-combo' },
+  return h(Field, { id, label, hint, error, className }, (c) => h('div', { className: 'md-combo' },
     h('input', { id, type: 'text', role: 'combobox', autoComplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': open, 'aria-controls': lid, 'aria-activedescendant': open && active >= 0 ? `${id}-o-${active}` : undefined,
-      'aria-invalid': error ? 'true' : undefined, 'aria-describedby': desc, className: 'md-input', placeholder, disabled, value: text,
-      onChange: (e) => { setText(e.target.value); setTyped(true); setOpen(true); setActive(0); }, onKeyDown: onKey, onBlur: reset, onClick: () => setOpen(true), onFocus: (e) => e.target.select() }),
+      'aria-invalid': c['aria-invalid'], 'aria-describedby': c['aria-describedby'], className: 'md-input', placeholder, disabled, value: text,
+      onChange: (e) => { setText(e.target.value); setTyped(true); setOpen(true); setActive(step(match(e.target.value), -1, 1)); }, onKeyDown: onKey, onBlur: reset, onClick: () => setOpen(true), onFocus: (e) => e.target.select() }),
     h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }),
     open ? h('ul', { id: lid, role: 'listbox', 'aria-label': label, className: 'md-combo-list', onMouseDown: (e) => e.preventDefault() },
       list.length ? list.map((o, i) => h('li', { key: o.value, id: `${id}-o-${i}`, role: 'option', 'aria-selected': o.value === cur, 'aria-disabled': o.disabled || undefined,
-        className: cx('md-combo-opt', i === active && 'is-active', o.value === cur && 'is-on'), onMouseEnter: () => setActive(i), onClick: () => choose(o) }, o.label, o.value === cur ? h(Icon, { name: 'check', size: 'sm' }) : null))
-        : h('li', { role: 'presentation', className: 'md-combo-empty' }, emptyText)) : null,
-    h('span', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, open ? (list.length ? `${list.length} option${list.length === 1 ? '' : 's'} available` : emptyText) : '')));
+        className: cx('md-combo-opt', i === active && 'is-active md-is-active-desc', o.value === cur && 'is-on'), onMouseEnter: () => setActive(i), onClick: () => choose(o) }, o.label, o.value === cur ? h(Icon, { name: 'check', size: 'sm' }) : null))
+        : h('li', { role: 'presentation', className: 'md-combo-empty' }, empty)) : null,
+    h('span', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, open ? (list.length ? S.results(list.length) : empty) : '')));
 }
 
 /* ---------- FileUpload ---------- */
 const fmtSize = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`);
+// After Remove, focus moves to the next file's Remove, else the previous one, else "Choose file" (the removed button is gone).
+const typesOf = (accept) => listOr(accept.split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('.') ? x.slice(1).toUpperCase() : x.endsWith('/*') ? x.slice(0, -2) : x.split('/').pop().toUpperCase())));
 export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, className }) {
-  const auto = React.useId(); const id = auto; const inp = React.useRef(); const [files, setFiles] = React.useState([]); const [errs, setErrs] = React.useState([]); const [drag, setDrag] = React.useState(false);
-  const ok = (f) => { if (maxSize && f.size > maxSize) return `${f.name} is larger than ${fmtSize(maxSize)}`;
+  const S = useStrings(); const auto = React.useId(); const id = auto; const inp = React.useRef(); const root = React.useRef(); const pick = React.useRef(); const refocus = React.useRef(null);
+  const [files, setFiles] = React.useState([]); const [errs, setErrs] = React.useState([]); const [drag, setDrag] = React.useState(false);
+  const ok = (f) => { if (maxSize && f.size > maxSize) return S.fileTooLarge(f.name, fmtSize(maxSize), fmtSize(f.size));
     if (accept) { const rules = accept.split(',').map((x) => x.trim().toLowerCase()); const n = f.name.toLowerCase(); const t = (f.type || '').toLowerCase();
-      if (!rules.some((r) => (r.startsWith('.') ? n.endsWith(r) : r.endsWith('/*') ? t.startsWith(r.slice(0, -1)) : t === r))) return `${f.name} is not an accepted file type`; }
+      if (!rules.some((r) => (r.startsWith('.') ? n.endsWith(r) : r.endsWith('/*') ? t.startsWith(r.slice(0, -1)) : t === r))) return S.fileWrongType(f.name, typesOf(accept)); }
     return null; };
   const take = (list) => { const incoming = [...list]; const bad = []; const good = [];
     incoming.forEach((f) => { const e = ok(f); if (e) bad.push(e); else good.push(f); });
     const next = multiple ? [...files, ...good] : good.slice(0, 1).concat(good.length ? [] : files); setErrs(bad); setFiles(next); onChange && onChange(next); };
-  const remove = (i) => { const next = files.filter((_, j) => j !== i); setFiles(next); onChange && onChange(next); };
-  return h('div', { className: cx('md-field', className) },
+  const remove = (i) => { const next = files.filter((_, j) => j !== i); refocus.current = i; setFiles(next); onChange && onChange(next); };
+  React.useEffect(() => { const i = refocus.current; if (i == null) return; refocus.current = null;
+    const btns = root.current ? root.current.querySelectorAll('.md-drop-file .md-iconbtn') : []; const b = btns[Math.min(i, btns.length - 1)]; (b || pick.current)?.focus(); }, [files]);
+  const choose = multiple ? S.chooseFiles : S.chooseFile;
+  return h('div', { ref: root, className: cx('md-field', className) },
     label ? h('span', { className: 'md-field-label', id: id + '-l' }, label) : null,
     h('div', { className: cx('md-drop', drag && 'is-drag'), role: 'group', 'aria-labelledby': label ? id + '-l' : undefined,
       onDragOver: (e) => { e.preventDefault(); setDrag(true); }, onDragLeave: () => setDrag(false), onDrop: (e) => { e.preventDefault(); setDrag(false); take(e.dataTransfer.files); } },
       h(Icon, { name: 'upload', className: 'md-drop-icon' }),
-      h('div', { className: 'md-drop-text' }, 'Drop files here or ', h('button', { type: 'button', className: 'md-link md-drop-pick', onClick: () => inp.current.click() }, 'browse')),
-      h('input', { ref: inp, id, type: 'file', accept, multiple, className: 'md-visually-hidden', tabIndex: -1, 'aria-label': label || 'Choose files', 'aria-describedby': hint ? id + '-h' : undefined, onChange: (e) => { take(e.target.files); e.target.value = ''; } })),
+      h('div', { className: 'md-drop-text' }, S.dropHere, ' ', h('button', { ref: pick, type: 'button', className: 'md-link md-drop-pick', onClick: () => inp.current.click() }, choose)),
+      h('input', { ref: inp, id, type: 'file', accept, multiple, className: 'md-visually-hidden', tabIndex: -1, 'aria-label': label || choose, 'aria-describedby': hint ? id + '-h' : undefined, onChange: (e) => { take(e.target.files); e.target.value = ''; } })),
     hint ? h('div', { id: id + '-h', className: 'md-field-hint' }, hint) : null,
-    errs.length ? h('ul', { className: 'md-drop-errs', role: 'alert' }, errs.map((e) => h('li', { key: e, className: 'md-field-hint is-error' }, e))) : null,
-    files.length ? h('ul', { className: 'md-drop-files', 'aria-label': 'Selected files' }, files.map((f, i) => h('li', { key: f.name + i, className: 'md-drop-file' },
+    errs.length ? h('ul', { className: 'md-drop-errs', role: 'alert' }, errs.map((e) => h('li', { key: e, className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, S.error), e)))) : null,
+    files.length ? h('ul', { className: 'md-drop-files', 'aria-label': S.selectedFiles }, files.map((f, i) => h('li', { key: f.name + i, className: 'md-drop-file' },
       h(Icon, { name: 'file', size: 'sm' }), h('span', { className: 'md-drop-name' }, f.name), h('span', { className: 'md-field-count' }, fmtSize(f.size)),
-      h(IconButton, { icon: 'x', label: `Remove ${f.name}`, variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
+      h(IconButton, { icon: 'x', label: S.remove(f.name), variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
 }
 
 /* ---------- SiteHeader: website header with nav ---------- */
 // Brand left, links inline at 905px+ of its own width, a menu button with a disclosure panel below that.
 // links: [{ label, href, current }]. current sets aria-current="page". Escape or picking a link closes the panel.
-export function SiteHeader({ brand, links = [], actions, label = 'Main', sticky = true, className }) {
-  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef();
+export function SiteHeader({ brand, links = [], actions, label, sticky = true, className }) {
+  const S = useStrings(); label = label ?? S.main; const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef();
   React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [open]);
   const list = (cls) => h('ul', { className: cls }, links.map((l) => h('li', { key: l.href + l.label },
@@ -522,7 +676,7 @@ export function SiteHeader({ brand, links = [], actions, label = 'Main', sticky 
       links.length ? h('nav', { className: 'md-site-nav', 'aria-label': label }, list('md-site-list')) : null,
       h('div', { className: 'md-site-actions' }, actions,
         links.length ? h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost md-site-menu', 'aria-expanded': open, 'aria-controls': id,
-          'aria-label': 'Menu', onClick: () => setOpen((o) => !o) }, h(Icon, { icon: open ? 'x' : 'menu' })) : null)),
+          'aria-label': S.menu, onClick: () => setOpen((o) => !o) }, h(Icon, { icon: open ? 'x' : 'menu' })) : null)),
     links.length ? h('nav', { id, className: 'md-site-panel', 'aria-label': label, hidden: !open }, list('md-site-panel-list')) : null);
 }
 

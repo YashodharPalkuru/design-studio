@@ -108,6 +108,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/input/bg | color/surface | #FFFDF8 | #201C17 |
 | component/input/border | color/line-strong | #8C7F6E | #8A7E70 |
 | component/input/border-error | color/accent-text | #2F6A4A | #8FD0A8 |
+| component/container/max-width | — | 1200px | 1200px |
 | component/card/radius | radius/lg | 28px | 28px |
 | component/card/padding | space/5 | 24px | 24px |
 | component/card/bg | color/surface | #FFFDF8 | #201C17 |
@@ -199,9 +200,13 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/page-transition/duration | duration/base | 280ms | 280ms |
 | component/page-transition/distance | motion/distance/md | 8px | 8px |
 | component/page-transition/easing | ease/enter | 0, 0, 0, 1 | 0, 0, 0, 1 |
+| component/selection/bar-width | — | 2px | 2px |
+| component/selection/bar-color | color/ink | #1E1A16 | #F4EEE4 |
+| component/selection/font-weight | — | 500 | 500 |
+| component/skeleton/bg | color/line | #E3D8C7 | #38312A |
+| component/skeleton/duration | — | 1600ms | 1600ms |
 | component/spinner/duration | — | 900ms | 900ms |
 | component/spinner/stagger | — | 150ms | 150ms |
-| component/skeleton/duration | — | 1600ms | 1600ms |
 | component/hit/min | — | 44px | 44px |
 
 ## Not exported as variables

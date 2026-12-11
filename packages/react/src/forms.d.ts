@@ -1,8 +1,6 @@
 import type * as React from 'react';
-export type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: 'true'; 'aria-required'?: boolean };
-/** Label, hint, error and "(optional)" for any one control. The child gets id and ARIA wiring. */
-export declare function Field(p: { label?: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode; optional?: boolean; required?: boolean; optionalText?: string; id?: string; className?: string;
-  children: React.ReactElement | ((control: ControlProps) => React.ReactNode) }): React.ReactElement;
+/** Label, hint, error and "(optional)" for any one control. Same component as the root export (Input, Select... use it). */
+export { Field, ControlProps } from './monodot.js';
 export declare function ErrorSummary(p: { title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }): React.ReactElement | null;
 export type Errors<V> = Partial<Record<keyof V & string, string | false | null | undefined>>;
 export interface FormApi<V extends Record<string, any>> {

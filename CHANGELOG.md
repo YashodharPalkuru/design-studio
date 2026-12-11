@@ -16,9 +16,24 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Video, Bit Explorer thumbnail kit: 5 layouts (number, question, object, versus, split), slots, callouts (circle, arrow, badge), A/B variants (paper vs ink, mirrored), 3840 x 2160 export (`npm run bit:thumbs`), `schema/thumbs.schema.json`.
 - Video: Bit Explorer number + map pieces: `Counter` (₹/$), `BigReveal`, `UnitConvert`, `ScaleLadder`, `Map` (India + US states, highlight, zoom, choropleth, markers; Natural Earth public domain, India's official outline). en/hi/te number formatting with lakh/crore. Bit's Space Grotesk ₹ now uses Monodot's patched font. See `docs/bit-explorer.md` (Numbers and maps).
 - Video: Bit Explorer sound pack (`src/bit/audio/`: 4 synthesised SFX + 3 loopable beds, optional storyboard `music` / `sfx` fields, ducking under voice, `bit:loudnorm` mastering to −14 LUFS / −1 dBTP) and @BitExplorer channel art (`src/bit/branding/`: banner, profile, watermark, end screen, playlist and Shorts covers). See `docs/bit-explorer.md`.
+- Video: Bit Explorer script and fact tooling. Claims sheet (zod + `schema/claims.schema.json`), `bit:check` validator (every number sourced, verification + sign-off gates, en/hi/te completeness, reading speed), `Sources` end-card component, script/topic/research/quality templates in `src/bit/script/`, example `demo.claims.json`. Optional scene `section`.
 - `formatINR` / `formatCompactINR` option `hairSpace`: puts U+200A after ₹ for text drawn with an unpatched Space Grotesk (React Native, native apps, video). Not needed on the web with Monodot's fonts.
 - Toast `variant: 'error'`, same as `'alert'` (the word Alert uses).
 - Tests: `e2e/audit.spec.mjs` (₹ spacing in all three browsers), "controls grow with their text" at a 200% default font size, contrast gate for slider/progress tracks (Monodot).
+- Strings: `StringsProvider`, `useStrings`, `defaultStrings` (root export). Every built-in word can be translated or reworded; component props still win.
+- Field: exported from the root (same component as `/forms`); `count` prop for text under the control.
+- SegmentedControl: `fill` (segments share the full width) and `disabled` (group or per option).
+- Tabs: `disabled` per tab; arrows skip it.
+- Accordion, EmptyState: `headingLevel` (defaults 3 and 2).
+- Input, Select, Textarea: `optional` adds "(optional)".
+- DonutChart: `palette="categorical"` (opt-in hues).
+- LoadingRegion: `loadingText`, `loadedText`; says "… loaded" when loading ends.
+- Slider: `id`, `name`; `aria-valuetext` from `format`.
+- `logicalKey(e)`: ArrowLeft/ArrowRight as the user means them in `dir="rtl"`.
+- `md-dynamic-type` class on `<html>`: follow the iOS text-size setting in Safari (opt-in, iOS only, 17px body at the default size).
+- Tokens: `component.selection.bar-width`, `.bar-color`, `.font-weight`; `component.skeleton.bg`; `component.container.max-width` (1200, margins included); `color.neutral.550` (#7A7A7A).
+- CSS recipes: `md-is-selected` (ink bar + medium weight) and `md-is-active-desc` (inset focus ring on the `aria-activedescendant` option).
+- Tests: audit checks in `e2e/v06.spec.mjs`, `e2e/interaction.spec.mjs`, `packages/react/test/india-extra.test.mjs` and `v06.test.mjs` (test names start with the audit id, e.g. "A6: …"). Findings log: `docs/audit/2026-12-monodot-audit.md`.
 
 ### Docs site
 - Props tables and playgrounds for the 0.6.0 entry points (DataTable, Calendar + DatePicker, DateRangePicker, CommandPalette, TreeView, Form fields, Loading); keyboard tables for them and Toast; defaults for components written as `(p)` (e.g. Button `variant`, Slider `min`/`max`, Textarea `rows`); Checkbox lists checkbox attributes.
@@ -39,15 +54,77 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Toast lists use `aria-live` without `role` (`role="status"`/`"alert"` are not allowed on `<ol>`). Same announcements.
 - Default copy: DataTable error "Could not load the data. Check your connection and try again."; DataTable loading status "Loading rows"; Combobox empty text "No results" (same as CommandPalette).
 - Reduced-motion override applies to Monodot elements only (was every element on the page).
-- Showcase: Cover title, slider value and empty-state glyph use the display weight (600) instead of Doto's 700; DataTable preview stacks dark above light.
+- Slider value and EmptyState glyph use the display weight (600) instead of Doto's 700.
+- SiteHeader brand link has a 44px hit area.
+- Toast lists announce additions and text changes (`aria-relevant="additions text"`).
+- Showcase: Cover title uses the display weight (600); DataTable preview stacks dark above light.
+- Field: one error pattern for every input (Input, Textarea, Select, Combobox, AmountInput, PhoneInput, date pickers): label, hint, error with alert icon and hidden "Error: ", then the control. The hint stays next to the error.
+- Light `line-strong` (control borders, tracks) #8C8C8C → #7A7A7A (3.8:1 on the page).
+- Skeleton uses `component.skeleton.bg` (was `surface-2`, nearly invisible on the light page).
+- DonutChart: grey sequential ramp by default, largest slice first; the smallest fold into a hatched Other. `chart.other` differs from `mono-3`.
+- Charts: label margins follow the rendered font size; the donut centre text is sized from the hole; axis ticks share one unit with `formatCompactINR`; the table toggle keeps the name "Table view of …" and uses `aria-pressed`.
+- DataTable: cards keep "Select all (n)" and a "Sort by" select; sort changes are announced; `aria-rowcount`/`aria-rowindex` when paged; header labels share one baseline; the select column shrinks to its checkbox; rows without ids are keyed by their index in `rows`; `rows` is optional.
+- Table: a focusable, named region only while it scrolls; empty text "No data yet".
+- Pagination: Previous/Next use `aria-disabled` at the ends (focus stays); the gap uses `ink-2` and says "Pages 5 to 18 skipped".
+- Calendar, DatePicker, DateRangePicker: month buttons use `aria-disabled` at `min`/`max`; day cells follow the container width; range inputs stack on narrow screens; phone sheet has a scrim and handle; range band has `line-strong` edges.
+- TreeView: selected row shows an ink bar and medium weight; hover uses `surface-2`; long labels wrap.
+- Combobox, CommandPalette: the active option gets an inset focus ring; Combobox announces "N results".
+- SegmentedControl: as wide as its options (`fit-content`); selected segment has a `line-strong` ring.
+- Toast: 48px minimum height (was 64px, content-box); chip 32px. Defaults for count and timing come from the tokens.
+- FileUpload: "Drop here or" + "Choose file(s)"; errors say how to fix them and use the same alert icon and hidden "Error: ".
+- Avatar without `name` is hidden from screen readers.
+- Menu: APG keys (ArrowDown/ArrowUp on the button, Home/End, type-ahead); `aria-controls` only while open.
+- Hover added to toast buttons, chips, segments and tabs; disabled styles for tabs, segments and pager buttons.
+- RTL: direction icons mirror; Select/Combobox chevron, DataTable search icon and list dividers use logical properties.
 
 ### Fixed (Monodot)
 - DataTable on phones (card layout): the search box's `aria-controls` pointed at a table that is not rendered; the card list now has that id (axe `aria-valid-attr-value`).
 - React Native types: `MonodotProvider` `fonts` accepts `display` (it only listed the deprecated `dot`).
+- Toasts: hover, focus and hidden tab pause timers independently; a dismissed toast no longer leaves timers paused in Firefox (no blur on removal); hover pause works after the region moves into a dialog.
 - **₹ touched the next digit** in the display face (Space Grotesk's own ₹ has a thin right side bearing). The self-hosted Space Grotesk Latin Ext file has ₹ 0.07em wider (`tools/fonts/patch-rupee.py`, OFL Modified Version; outline unchanged).
 - NavBar no longer overflows at 320px (items shrink from 56px to the 44px minimum).
 - Calendar weekday headers had no accessible text (only an `abbr`); they now include the full day name.
 - Pressed (`:active`) state was missing on Calendar days, command items and button, combobox options, DataTable sort, range presets, toast action and tree rows.
+- India formatting: `formatINR`, `formatNumberIN`, `formatPercent` round half-up like Intl en-IN (4.265 → ₹4.27); `formatCompactINR` rounds before picking the unit (99,99,999 → ₹1 Cr) and groups every unit; no exponent form at 1e21+; impossible ISO days ('2026-02-29') give '–'.
+- Phone: `maskPhoneIN` strips only a whole +91/0091/0 prefix, so typing never changes earlier digits; `parsePhoneIN` accepts `(+91) 98765 43210`.
+- Focus loss: Pagination ends, FileUpload Remove, DataTable Clear selection / Clear filters, calendar month buttons at `min`/`max`, and toasts reached by Tab no longer drop focus to `<body>`.
+- Focus not obscured: a sticky SiteHeader sets `scroll-padding-top`; visible toasts set `scroll-padding-bottom`; the DataTable sticky header never covers the focused cell.
+- Toasts fired while a modal Dialog is open render inside it (top layer) and stay clickable.
+- Tooltip opened by hover closes on Escape wherever focus is.
+- Arrow keys follow the visual direction in `dir="rtl"` (Tabs, Calendar, DataTable, TreeView).
+- Reduced motion stops the indeterminate Progress and the Button spinner.
+- TreeView `selectionMode="none"`: Enter on a parent opens or closes it.
+- Combobox arrows skip disabled options. CommandPalette ignores the Enter that ends an IME composition.
+- DatePicker, DateRangePicker: a JSX `label` names the dialog (was "[object Object]").
+- DataTable keeps a custom `error` element. `toast.update(id, { variant: 'error' })` becomes an alert.
+- AmountInput, PhoneInput: no `useLayoutEffect` warning on the server.
+- AppShell desktop title lines up with the content column. CommandPalette footer keys fit. A Dialog with no control shows no UA focus ring.
+- `--danger-*` fallbacks and card value fallbacks match the tokens.
+- Escape in an open Menu, Popover or Tooltip inside a modal Dialog closes only that popup; the Dialog stays open and focus returns to the trigger (was: both closed, focus fell to `<body>`).
+- DataTable row and select-all checkboxes draw their check and minus marks again (`display: block` had pushed the mark out of the box).
+- Toasts: the live region is one DOM node for the provider's life. It is moved (not re-created) into and out of a modal Dialog, and a new message is inserted after the move, so "Save → toast + close dialog" is announced.
+- Calendar: in a narrow box (170px) the month title wraps between the month buttons instead of running under Next.
+- DateRangePicker: the presets divider uses logical properties (correct side in RTL); the error and hint are described once per input (not also on the fieldset); label, hint, error and inputs use the 8px Field rhythm.
+- StringsProvider now reaches the DataTable card bar (`selectAll`, `sortBy`, `originalOrder`, `clearSelection`, `sortDirection`), the date pickers' hidden "Error:" prefix (an `error` override wins over the locale table) and chart names (`chartKind`, `lineChart`, `areaChart`, `barChart`, `donutChart`, `highlighted`).
+- DonutChart: grey steps under 3:1 on the page (the light end in light mode, the dark end in dark) get a 1px `line-strong` outline on the slice and its legend swatch; `highlight` no longer changes which grey the other slices get.
+- Selected state is no longer a fill only on the current Sidebar item and the chosen range preset (`md-is-selected` ink bar + weight).
+- Toast stack: a spacer the height of the stack lets the last controls on a page scroll clear of it (scroll-padding alone could not scroll past the end).
+- DataTable sort buttons show hover. Combobox ignores the Enter that ends an IME composition.
+- Light `chart.cat.2` (amber) `#C38406` → `#BA7E05`: 3.09:1 on the page (was 2.83), CVD and highlight gates still pass.
+- Select and Combobox chevron padding uses `--component-hit-min` instead of a literal 44px.
+
+### Deprecated
+- `DateField` (native date input: browser format and icon). Use `DatePicker` from `@studio/monodot-react/dates`.
+
+### Visible changes for apps
+Check these screens after upgrading:
+- Input, Textarea, Select errors now sit **above** the control (with the hint, which no longer disappears).
+- Pagination Previous/Next at the ends are `aria-disabled`, not `disabled`: they stay focusable. Tests that look for `:disabled` need `[aria-disabled="true"]`.
+- Core `Table` is a region with `tabindex="0"` only while it scrolls.
+- Light theme `line-strong` is darker (#7A7A7A): control borders and tracks look a little heavier.
+- DonutChart is grey by default. Pass `palette="categorical"` to keep hues.
+- Toasts are 48px tall (were 64px).
+- SegmentedControl no longer stretches to its container. Pass `fill` for full width.
 
 ## 0.6.0 (2026-12-10)
 

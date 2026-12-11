@@ -76,7 +76,7 @@ test('Select and Input: value, error wiring', async ({ page }) => {
   await expect(page.getByLabel('City')).toHaveValue('blr');
   const input = page.getByLabel('Name');
   await expect(input).toHaveAttribute('aria-invalid', 'true');
-  await expect(input).toHaveAccessibleDescription('Required');
+  await expect(input).toHaveAccessibleDescription('Error: Required'); // one Field pattern: hidden "Error: " prefix
   await input.fill('Yash');
   await expect(input).toHaveValue('Yash');
 });
@@ -352,8 +352,8 @@ test('FileUpload: accepts valid, rejects wrong type and too large, removes', asy
   const input = page.locator('input[type=file]');
   await input.setInputFiles([{ name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') }, { name: 'b.png', mimeType: 'image/png', buffer: Buffer.from('x') }, { name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(2048) }]);
   await expect(page.getByRole('list', { name: 'Selected files' })).toContainText('a.pdf');
-  await expect(page.getByRole('alert')).toContainText('b.png is not an accepted file type');
-  await expect(page.getByRole('alert')).toContainText('big.pdf is larger than 1 KB');
+  await expect(page.getByRole('alert')).toContainText('Choose a PDF file (b.png is not)'); // errors say how to fix it
+  await expect(page.getByRole('alert')).toContainText('Choose a file smaller than 1 KB (big.pdf is 2 KB)');
   await page.getByRole('button', { name: 'Remove a.pdf' }).click();
   await expect(page.getByRole('list', { name: 'Selected files' })).toHaveCount(0);
 });

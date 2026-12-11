@@ -17,6 +17,7 @@
   --component-input-bg: #fffefb;
   --component-input-border: #84817a;
   --component-input-border-error: #a93a26;
+  --component-container-max-width: 1200px; /** Widest page content box (Container, SiteHeader bar), margins included. */
   --component-card-radius: 20px;
   --component-card-padding: 24px;
   --component-card-bg: #fffefb;
@@ -108,9 +109,13 @@
   --component-page-transition-duration: 240ms;
   --component-page-transition-distance: 8px;
   --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-selection-bar-width: 2px; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+  --component-selection-bar-color: #171a21;
+  --component-selection-font-weight: 500;
+  --component-skeleton-bg: #ddd9cf; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+  --component-skeleton-duration: 1600ms;
   --component-spinner-duration: 900ms;
   --component-spinner-stagger: 150ms;
-  --component-skeleton-duration: 1600ms;
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
   --breakpoint-sm: 600px;
   --breakpoint-md: 905px;

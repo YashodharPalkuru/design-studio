@@ -24,10 +24,11 @@ const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, PointerHand: K.PointerHand, Icon,
   Layers: D.Layers, SignalWave: D.SignalWave, Circuit: D.Circuit, Pipes: D.Pipes, CrossSection: D.CrossSection, Cutaway: D.Cutaway, Split: D.Split, ZoomIn: D.ZoomIn, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
   ColdOpen: T.ColdOpen, Hook: T.Hook, Steps: T.Steps, MythFact: T.MythFact, Compare: T.Compare, Recap: T.Recap, Outro: T.Outro,
+  Sources: K.Sources, Cite: K.Cite,
   ...NUMBER_MAP_COMPONENTS,
 };
 /** Which prop receives the scene's on-screen `text`. */
-const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title', ColdOpen: 'text', Hook: 'question', Steps: 'title', Recap: 'title', Outro: 'text', ...NUMBER_MAP_TEXT_PROP };
+const TEXT_PROP: Partial<Record<ComponentName, string>> = { Title: 'text', BigNumber: 'label', LowerThird: 'text', Breath: 'text', Caption: 'text', Chip: 'text', Timeline: 'title', BarChart: 'title', Rows: 'title', ColdOpen: 'text', Hook: 'question', Steps: 'title', Recap: 'title', Outro: 'text', Sources: 'title', Cite: 'text', ...NUMBER_MAP_TEXT_PROP };
 
 export const calculateStoryMetadata: CalculateMetadataFunction<StoryProps> = async ({ props, abortSignal }) => {
   const story = Story.parse(props.story);

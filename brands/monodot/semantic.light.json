@@ -23,7 +23,8 @@
       "$value": "{color.neutral.150}"
     },
     "line-strong": {
-      "$value": "{color.neutral.450}"
+      "$value": "{color.neutral.550}",
+      "$description": "Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74)."
     },
     "accent": {
       "$value": "{color.red.500}"

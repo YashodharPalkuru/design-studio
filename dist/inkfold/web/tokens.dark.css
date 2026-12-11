@@ -47,6 +47,8 @@
   --component-tree-selected-bg: #2a251f;
   --component-command-active-bg: #2a251f;
   --component-error-summary-border: #8fd0a8; /** Errors may use red (red budget). */
+  --component-selection-bar-color: #f4eee4;
+  --component-skeleton-bg: #38312a; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
   --paper: #f4eee4; /** Warm off-white used as ink on dark. */
   --moss-50: #e4efe6;
   --moss-300: #8fd0a8;
