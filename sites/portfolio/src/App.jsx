@@ -237,6 +237,7 @@ export default function App({ posts = [] }) {
                       </li>
                     ))}
                   </ol>
+                  {sow.note && <Text variant="caption" tone="secondary" as="p" className="pf-case-note">{sow.note}</Text>}
                 </Col>
               </Grid>
             </div>

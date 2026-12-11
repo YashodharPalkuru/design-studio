@@ -1,6 +1,6 @@
 ---
-title: An enterprise API in 3 days, with Claude Code
-description: How one feature went from spec to delivery in three days, and what the team changed to make it repeatable.
+title: About 30 integration APIs in 3 days, with Claude Code
+description: Research, mapping, build and tests for an external integration in three days, and what the team changed to make it repeatable.
 date: 2026-12-11
 tags: [agentic engineering, Claude Code]
 draft: true

@@ -1,6 +1,6 @@
 // Site content, v3 (2026-12-11): impact first, agentic engineering throughout.
 // Sources: Yash's own statements in the Personal Branding project (vendor-agnostic API platform across VMSs; 10+ products is future work, keep low-key,
-// 6 engineers (team of 8 incl. Yash and his manager) moved to agentic workflows, an API in 3 days, hackathon), LinkedIn for titles and dates,
+// 6 engineers (team of 8 incl. Yash and his manager) moved to agentic workflows, ~30 integration APIs researched, mapped, built and tested in 3 days (not yet in production), hackathon), LinkedIn for titles and dates,
 // Employer products and features stay unnamed (Yash, 2026-12-12): only the employer name in Experience.
 // resume for earlier bullets, and the design-studio / video-platform repos (private, not linked).
 // `review` marks a claim Yash must confirm. Shown as a badge in review builds.
@@ -11,7 +11,7 @@ export const person = {
   eyebrow: 'Agentic engineering · Hyderabad, India',
   location: 'Hyderabad, India',
   headline: 'I make engineering teams agentic.',
-  intro: '11+ years building enterprise platforms. I built a vendor-agnostic API platform that works across enterprise systems, ship features from spec to production in days with AI agents, and teach teams to work the same way.',
+  intro: '11+ years building enterprise platforms. I built a vendor-agnostic API platform that works across enterprise systems, take features from spec to tested code in days with AI agents, and teach teams to work the same way.',
 };
 
 export const links = [
@@ -32,7 +32,7 @@ export const runLog = [
 
 export const stats = [
   { value: '1 API', label: 'For every vendor system a client runs: a vendor-agnostic platform I built' },
-  { value: '3 days', label: 'From spec to delivery: an enterprise integration API, built with agents' },
+  { value: '3 days', label: '~30 integration APIs researched, mapped, built and tested with agents' },
   { value: '6', label: 'Engineers I moved from standard development to agentic workflows' },
   { value: '#1', label: 'ADP India Hackathon, top 10 worldwide' },
 ];
@@ -52,13 +52,15 @@ export const platform = {
 
 export const sow = {
   tag: 'Case study · Claude Code',
-  title: 'An enterprise integration API, spec to delivery',
-  lede: 'A production API that creates records in a third-party enterprise system, including a data integration with a second system. One feature, end to end, with Claude Code.',
+  title: '~30 integration APIs, from research to tested code',
+  lede: 'An external platform exposes its own APIs and data model. Our platform speaks one vendor-agnostic model. The work: read their platform, map every field to ours, and build and test the APIs in between.',
   phases: [
-    { t: 'Spec', b: 'Contracts, edge cases and acceptance criteria first.' },
-    { t: 'Build', b: 'Claude Code builds the endpoints and the data integration against the spec.' },
-    { t: 'Review and ship', b: 'I review every change, then it ships.' },
+    { t: 'Research', b: 'Agents read the external platform’s APIs and docs; I check what they find.' },
+    { t: 'Mapping', b: 'Their data model to our vendor-agnostic one, field by field.' },
+    { t: 'Build', b: 'About 30 APIs, generated against the mapping and the spec.' },
+    { t: 'Test', b: 'Tests for every API; I review every change.' },
   ],
+  note: 'Built and tested in 3 days. Not yet in production.',
 };
 
 export const shift = {

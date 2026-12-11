@@ -199,3 +199,4 @@ html, body { overflow-x: clip; }
 .pf-yt-link { align-self: flex-start; font-size: var(--type-body-s-font-size); color: var(--ink-2); }
 .pf-blog-head .pf-section-head { max-width: 44em; }
 .pf-blog-head .md-text-headline-l { max-width: 18ch; }
+.pf-case-note { margin: var(--space-3) 0 0; }
