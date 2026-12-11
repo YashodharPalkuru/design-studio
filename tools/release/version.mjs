@@ -3,7 +3,7 @@
 //        npm run release:version -- --dry   (prints the plan only)
 //        add --graduate to allow 0.x → 1.0.0 on a "major" changeset
 import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
-import { PACKAGES, readChangesets, readJSON, maxBump, bump, sectionOf, SECTIONS } from './lib.mjs';
+import { PACKAGES, readChangesets, readJSON, maxBump, bump, sectionOf, SECTIONS, insertEntry } from './lib.mjs';
 process.on('uncaughtException', (e) => { console.error('Error: ' + e.message); process.exit(1); });
 
 const dry = process.argv.includes('--dry');
@@ -13,12 +13,14 @@ if (!sets.length) { console.log('No changesets in .changeset/. Nothing to releas
 
 const plan = {};
 for (const s of sets) for (const [p, k] of Object.entries(s.bumps)) plan[p] = maxBump(plan[p], k);
+const pending = /^## Unreleased[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(readFileSync('CHANGELOG.md', 'utf8'))?.[1].trim();
 const rows = Object.entries(plan).map(([p, k]) => {
   const file = `${PACKAGES[p].dir}/package.json`; const j = readJSON(file);
   return { p, k, file, from: j.version, to: bump(j.version, k, { graduate }) };
 });
 console.log('Package | Bump | From | To');
 for (const r of rows) console.log(`${r.p} | ${r.k} | ${r.from} | ${r.to}`);
+if (pending) console.log(`\nCHANGELOG "Unreleased" notes (${pending.split('\n').filter((l) => l.startsWith('- ')).length} lines) will move into this entry.`);
 if (dry) process.exit(0);
 
 // CHANGELOG: one dated entry headed by the React package version (the primary package), or by
@@ -32,13 +34,12 @@ for (const s of sets) {
   const tag = Object.keys(s.bumps).length === Object.keys(PACKAGES).length || (Object.keys(s.bumps).length === 1 && s.bumps[lead.p]) ? '' : `(${Object.keys(s.bumps).map((p) => p.split('/')[1]).join(', ')}) `;
   (bySection[sec] ??= []).push(`- ${tag}${text.replace(/\n+/g, ' ')}`);
 }
-let entry = `## ${lead.to} (${today})\n\n`;
-if (lead.p !== '@studio/monodot-react') entry += `${lead.p} ${lead.to}.\n\n`;
-if (others.length) entry += `Also released: ${others.join(', ')}.\n\n`;
-for (const sec of SECTIONS) if (bySection[sec]) entry += `### ${sec === 'Breaking' ? 'Changed (breaking)' : sec}\n${bySection[sec].join('\n')}\n\n`;
-const log = readFileSync('CHANGELOG.md', 'utf8');
-const at = log.search(/^## /m);
-writeFileSync('CHANGELOG.md', at < 0 ? log + '\n' + entry : log.slice(0, at) + entry + log.slice(at));
+let body = '';
+if (lead.p !== '@studio/monodot-react') body += `${lead.p} ${lead.to}.\n\n`;
+if (others.length) body += `Also released: ${others.join(', ')}.\n\n`;
+for (const sec of SECTIONS) if (bySection[sec]) body += `### ${sec === 'Breaking' ? 'Changed (breaking)' : sec}\n${bySection[sec].join('\n')}\n\n`;
+// Notes written by hand under "## Unreleased" become part of this entry (see insertEntry).
+writeFileSync('CHANGELOG.md', insertEntry(readFileSync('CHANGELOG.md', 'utf8'), `## ${lead.to} (${today})`, body));
 
 for (const r of rows) {
   const src = readFileSync(r.file, 'utf8');

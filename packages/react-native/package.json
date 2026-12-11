@@ -6,6 +6,11 @@
   "type": "module",
   "main": "src/index.js",
   "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "tokens",
+    "README.md"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.d.ts",

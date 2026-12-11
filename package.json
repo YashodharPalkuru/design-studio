@@ -11,6 +11,7 @@
     "test": "npm run build && npm run sync:native && npm run check && npm run check:native && npm run figma && npm run figma:check && npm --prefix packages/react test && npm --prefix packages/react-native test && npm run artifact && playwright test",
     "test:e2e": "playwright test",
     "docs": "node scripts/build-docs.mjs",
+    "docs:check": "node tools/docs-site/check.mjs",
     "figma": "node tools/figma/build-figma.mjs",
     "figma:check": "node tools/figma/validate.mjs",
     "sync:native": "node scripts/sync-native.mjs",

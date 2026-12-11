@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, symlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { PACKAGES, FORBIDDEN, REGISTRY, readJSON, sh, owner, repoSlug, publishedName } from './lib.mjs';
 
 const OUT = '.release';
@@ -70,7 +71,8 @@ for (const name of names) {
     const entries = Object.entries(pub.exports || {}).filter(([k, v]) => !k.includes('*') && /\.js$/.test(typeof v === 'string' ? v : v.default)).map(([k]) => (k === '.' ? pub.name : `${pub.name}/${k.slice(2)}`));
     const code = `const r = []; for (const e of ${JSON.stringify(entries)}) { const m = await import(e); r.push(e + ':' + Object.keys(m).length); } console.log(r.join(' '));`;
     writeFileSync(join(app, 'smoke.mjs'), code);
-    try { const out = sh('node smoke.mjs', { cwd: app }); ok(`Imports work from the tarball (${entries.length} entries)`, true, out); }
+    const pre = cfg.smokeImport ? `--import ${JSON.stringify(pathToFileURL(resolve(cfg.smokeImport)).href)} ` : '';
+    try { const out = sh(`node ${pre}smoke.mjs`, { cwd: app }); ok(`Imports work from the tarball (${entries.length} entries)`, true, out); }
     catch (e) { ok('Imports work from the tarball', false, String(e.stderr || e.message).split('\n').slice(0, 3).join(' ')); }
   }
 

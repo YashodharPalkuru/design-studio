@@ -13,6 +13,11 @@ const HTML_ATTRS = {
   HTMLAttributes: [],
 };
 
+// Components whose native attributes differ from the generic list above (a checkbox has no placeholder).
+const NATIVE_FOR = {
+  Checkbox: [['checked', 'boolean'], ['defaultChecked', 'boolean'], ['disabled', 'boolean'], ['onChange', '(e: React.ChangeEvent<HTMLInputElement>) => void']],
+};
+
 /** Scan from `start` (an opening bracket) to its match; returns the index after it. */
 function matchBracket(s, start) {
   const open = s[start], close = { '(': ')', '{': '}', '<': '>', '[': ']' }[open];
@@ -77,6 +82,18 @@ function resolve(expr, al, omit = []) {
   for (const part of splitTop(expr, '&')) {
     let m;
     if (part.startsWith('{')) out.push(...members(part));
+    else if (part.startsWith('(') && part.endsWith(')') && matchBracket(part, 0) === part.length) {
+      // Union of object types, e.g. Calendar's single vs range props: list each name once. Same name in
+      // several branches → types joined with " | ", optional unless required in every branch.
+      const branches = splitTop(part.slice(1, -1), '|').map((b) => resolve(b, al));
+      const byName = new Map();
+      for (const b of branches) for (const p of b) {
+        const q = byName.get(p.name);
+        if (!q) byName.set(p.name, { ...p, n: 1 });
+        else { q.n++; if (!q.type.split(' | ').includes(p.type)) q.type += ' | ' + p.type; q.optional ||= p.optional; q.doc ||= p.doc; }
+      }
+      for (const q of byName.values()) { const { n, ...p } = q; if (/^(true \| false|false \| true)$/.test(p.type)) p.type = 'boolean'; out.push({ ...p, optional: p.optional || n < branches.length }); }
+    }
     else if ((m = part.match(/^Omit<([\s\S]+)>$/))) {
       const [inner, keys] = splitTop(m[1], ',');
       out.push(...resolve(inner, al, [...omit, ...[...keys.matchAll(/'(\w+)'/g)].map((k) => k[1])]));
@@ -111,6 +128,7 @@ export function readComponentProps(files = ['packages/react/src/monodot.d.ts', '
       const start = m.index + m[0].length - 1;
       const params = src.slice(start + 1, matchBracket(src, start) - 1).replace(/^p:\s*/, '');
       result[m[1]] = resolve(params, al);
+      if (NATIVE_FOR[m[1]]) result[m[1]] = [...result[m[1]].filter((p) => !p.inherited), ...NATIVE_FOR[m[1]].map(([name, type]) => ({ name, optional: true, type, inherited: true }))];
     }
   }
   return result;
