@@ -138,17 +138,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.54902,
-          0.54902,
-          0.54902
+          0.478431,
+          0.478431,
+          0.478431
         ],
         "alpha": 1,
-        "hex": "#8C8C8C"
+        "hex": "#7A7A7A"
       },
+      "$description": "Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74).",
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableSetName": "Monodot Primitives",
-          "targetVariableName": "color/neutral/450"
+          "targetVariableName": "color/neutral/550"
         }
       }
     },
@@ -378,12 +379,12 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.764706,
-              0.517647,
-              0.023529
+              0.729412,
+              0.494118,
+              0.019608
             ],
             "alpha": 1,
-            "hex": "#C38406"
+            "hex": "#BA7E05"
           },
           "$description": "Categorical slot 2 (amber). Assign in order, never cycle."
         },
@@ -449,18 +450,18 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.54902,
-            0.54902,
-            0.54902
+            0.431373,
+            0.431373,
+            0.431373
           ],
           "alpha": 1,
-          "hex": "#8C8C8C"
+          "hex": "#6E6E6E"
         },
-        "$description": "Folded \"Other\" series, after the last cat slot.",
+        "$description": "Folded \"Other\" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface.",
         "$extensions": {
           "com.figma.aliasData": {
             "targetVariableSetName": "Monodot Primitives",
-            "targetVariableName": "color/neutral/450"
+            "targetVariableName": "color/neutral/600"
           }
         }
       },
@@ -834,6 +835,21 @@
       "border-error": {
         "$type": "color",
         "$value": "{color.accent-text}"
+      }
+    },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        },
+        "$description": "Widest page content box (Container, SiteHeader bar), margins included.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
       }
     },
     "card": {
@@ -1727,6 +1743,51 @@
         }
       }
     },
+    "selection": {
+      "bar-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "bar-color": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": 500,
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        }
+      }
+    },
+    "skeleton": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.line}",
+        "$description": "Line, not surface-2: surface-2 is 1.09:1 on the light page."
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
     "spinner": {
       "duration": {
         "$type": "duration",
@@ -1742,18 +1803,6 @@
         "$type": "duration",
         "$value": {
           "value": 0.15,
-          "unit": "s"
-        },
-        "$extensions": {
-          "com.figma.scopes": []
-        }
-      }
-    },
-    "skeleton": {
-      "duration": {
-        "$type": "duration",
-        "$value": {
-          "value": 1.6,
           "unit": "s"
         },
         "$extensions": {

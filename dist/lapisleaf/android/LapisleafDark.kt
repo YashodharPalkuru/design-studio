@@ -117,6 +117,7 @@ object LapisleafDark {
   val componentCommandActiveBg = Color(0xff23262e)
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
+  val componentContainerMaxWidth = 1200.dp
   val componentDataTableCardGap = 12.dp
   val componentDataTableHeaderBg = Color(0xff121419)
   val componentDataTableRowHeight = 48.dp
@@ -158,11 +159,15 @@ object LapisleafDark {
   val componentSegmentedBg = Color(0xff23262e)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xff1a1d24)
+  val componentSelectionBarColor = Color(0xffeef0f4)
+  val componentSelectionBarWidth = 2.dp
+  val componentSelectionFontWeight = FontWeight(500)
   val componentSheetHandle = Color(0xff7d828e)
   val componentSheetMaxWidth = 640.dp
   val componentSidebarActiveIcon = Color(0xffa9c6ee)
   val componentSidebarWidth = 248.dp
   val componentSidebarWidthCollapsed = 80.dp
+  val componentSkeletonBg = Color(0xff333743)
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xff7fa8de)
   val componentSliderThumb = 20.dp

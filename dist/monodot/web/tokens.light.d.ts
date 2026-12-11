@@ -18,6 +18,8 @@ export const ComponentInputPaddingX: string;
 export const ComponentInputBg: string;
 export const ComponentInputBorder: string;
 export const ComponentInputBorderError: string;
+/** Widest page content box (Container, SiteHeader bar), margins included. */
+export const ComponentContainerMaxWidth: string;
 export const ComponentCardRadius: string;
 export const ComponentCardPadding: string;
 export const ComponentCardBg: string;
@@ -122,9 +124,15 @@ export const ComponentErrorSummaryBorderWidth: string;
 export const ComponentPageTransitionDuration: string;
 export const ComponentPageTransitionDistance: string;
 export const ComponentPageTransitionEasing: [number, number, number, number];
+/** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+export const ComponentSelectionBarWidth: string;
+export const ComponentSelectionBarColor: string;
+export const ComponentSelectionFontWeight: number;
+/** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+export const ComponentSkeletonBg: string;
+export const ComponentSkeletonDuration: string;
 export const ComponentSpinnerDuration: string;
 export const ComponentSpinnerStagger: string;
-export const ComponentSkeletonDuration: string;
 /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
 export const ComponentHitMin: string;
 export const BreakpointSm: string;
@@ -170,6 +178,7 @@ export const ColorNeutral150: string;
 export const ColorNeutral400: string;
 export const ColorNeutral450: string;
 export const ColorNeutral500: string;
+export const ColorNeutral550: string;
 export const ColorNeutral600: string;
 export const ColorNeutral650: string;
 export const ColorNeutral700: string;
@@ -188,6 +197,7 @@ export const ColorInk: string;
 export const ColorInk2: string;
 export const ColorInk3: string;
 export const ColorLine: string;
+/** Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74). */
 export const ColorLineStrong: string;
 export const ColorAccent: string;
 export const ColorOnAccent: string;
@@ -215,7 +225,7 @@ export const ColorChartCat4: string;
 export const ColorChartCat5: string;
 /** Categorical slot 6 (teal). Assign in order, never cycle. */
 export const ColorChartCat6: string;
-/** Folded "Other" series, after the last cat slot. */
+/** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
 export const ColorChartOther: string;
 /** Sequential (magnitude), 1 = least. Neutral, one hue. */
 export const ColorChartSeq1: string;

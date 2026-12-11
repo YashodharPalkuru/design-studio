@@ -30,6 +30,8 @@ Short, plain, specific. Say what happened and what to do next. References: GOV.U
 
 Pattern: **what to do** + the rule. Show it next to the field and in the error summary (same words).
 
+Every Monodot input shows errors the same way: label, hint, error, then the control. The error gets an alert icon and a hidden "Error: " prefix (`defaultStrings.error`). The hint stays while the error shows, so a format hint like DD/MM/YYYY is still there when the user gets the format wrong. Do not repeat the hint inside the error.
+
 | Situation | Don't | English | हिंदी |
 |---|---|---|---|
 | Empty | Field is required | Enter your name | अपना नाम लिखें |
@@ -51,10 +53,26 @@ Pattern: **title** (what is empty) + **body** (why, or what appears here) + **on
 | Error | Could not load invoices / इनवॉइस लोड नहीं हो सके | Check your connection / इंटरनेट देखें | Try again / फिर कोशिश करें |
 | All done | You're all caught up / सब देख लिया | — | — |
 
+Built-in words: `Table` and `DataTable` say "No data yet" when there are no rows. Combobox, CommandPalette and charts say "No results". Combobox and CommandPalette announce "1 result" / "N results" as you type.
+
+## File upload
+
+The drop area says "Drop here or" and the button says "Choose file" ("Choose files" with `multiple`). Errors say how to fix it: "Choose a file smaller than 5 MB (scan.pdf is 7.2 MB)" and "Choose a PDF or JPG file (photo.png is not)".
+
 ## Toasts and snackbars
 
 Past tense, 1 line, the object first: "Invoice archived" / "इनवॉइस आर्काइव हुआ". Action is one verb: "Undo" / "वापस लें". Errors that need action go in an `Alert` or the form, not a toast that disappears.
 
 ## Component defaults
 
-Monodot ships English strings with props to replace them (`emptyText`, `summaryTitle`, `searchLabel`, ...). Date components have built-in Hindi (`locale="hi"`). Set `lang="hi"` on the page or region so screen readers use a Hindi voice.
+Every built-in word is in one table, `defaultStrings` (exported from `@studio/monodot-react`). Wrap the app, or one part of it, in `<StringsProvider strings={{ ... }}>` to translate or reword any of them. Nested providers change only the keys they name. Component props (`label`, `emptyText`, `summaryTitle`, `searchLabel`, ...) still win over the provider.
+
+```jsx
+import { StringsProvider } from '@studio/monodot-react';
+
+<StringsProvider strings={{ noResults: 'कोई नतीजा नहीं', results: (n) => `${n} नतीजे`, dismiss: 'बंद करें' }}>
+  <App />
+</StringsProvider>
+```
+
+Not routed yet: the DataTable card layout's own words ("Select all (N)", "Sort by", "Original order" and the sort directions) and the chart summary sentences (for example "Line chart.", "Donut chart."). These stay English. `LoadingRegion` takes `loadingText` and `loadedText` instead. Date components have built-in Hindi (`locale="hi"`); the Hindi preset labels still need review by a native speaker. Set `lang="hi"` on the page or region so screen readers use a Hindi voice.

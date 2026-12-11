@@ -19,6 +19,9 @@ export const tokens = {
       "border": "#6b6b6b",
       "border-error": "#ff5438"
     },
+    "container": {
+      "max-width": 1200
+    },
     "card": {
       "radius": 28,
       "padding": 24,
@@ -167,12 +170,18 @@ export const tokens = {
       "duration": 240,
       "distance": 8
     },
+    "selection": {
+      "bar-width": 2,
+      "bar-color": "#ffffff",
+      "font-weight": 500
+    },
+    "skeleton": {
+      "bg": "#262626",
+      "duration": 1600
+    },
     "spinner": {
       "duration": 900,
       "stagger": 150
-    },
-    "skeleton": {
-      "duration": 1600
     },
     "hit": {
       "min": 44
@@ -221,6 +230,7 @@ export const tokens = {
       "400": "#a6a6a6",
       "450": "#8c8c8c",
       "500": "#8a8a8a",
+      "550": "#7a7a7a",
       "600": "#6e6e6e",
       "650": "#6b6b6b",
       "700": "#555555",
@@ -266,7 +276,7 @@ export const tokens = {
         "5": "#8264c8",
         "6": "#018d87"
       },
-      "other": "#6b6b6b",
+      "other": "#8c8c8c",
       "seq": {
         "1": "#2e2e2e",
         "2": "#4a4a4a",

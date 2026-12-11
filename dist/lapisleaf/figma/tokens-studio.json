@@ -1390,6 +1390,13 @@
           "type": "color"
         }
       },
+      "container": {
+        "max-width": {
+          "value": "1200px",
+          "type": "sizing",
+          "description": "Widest page content box (Container, SiteHeader bar), margins included."
+        }
+      },
       "card": {
         "radius": {
           "value": "{radius.lg}",
@@ -1817,6 +1824,32 @@
           "type": "other"
         }
       },
+      "selection": {
+        "bar-width": {
+          "value": "2px",
+          "type": "sizing",
+          "description": "Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1."
+        },
+        "bar-color": {
+          "value": "{color.ink}",
+          "type": "color"
+        },
+        "font-weight": {
+          "value": "Medium",
+          "type": "fontWeights"
+        }
+      },
+      "skeleton": {
+        "bg": {
+          "value": "{color.line}",
+          "type": "color",
+          "description": "Line, not surface-2: surface-2 is 1.09:1 on the light page."
+        },
+        "duration": {
+          "value": "1600ms",
+          "type": "other"
+        }
+      },
       "spinner": {
         "duration": {
           "value": "900ms",
@@ -1824,12 +1857,6 @@
         },
         "stagger": {
           "value": "150ms",
-          "type": "other"
-        }
-      },
-      "skeleton": {
-        "duration": {
-          "value": "1600ms",
           "type": "other"
         }
       },

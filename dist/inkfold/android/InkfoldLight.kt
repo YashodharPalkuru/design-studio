@@ -108,6 +108,7 @@ object InkfoldLight {
   val componentCommandActiveBg = Color(0xffefe7da)
   val componentCommandListMaxHeight = 400.dp
   val componentCommandWidth = 640.dp
+  val componentContainerMaxWidth = 1200.dp
   val componentDataTableCardGap = 12.dp
   val componentDataTableHeaderBg = Color(0xfff7f2e9)
   val componentDataTableRowHeight = 48.dp
@@ -149,11 +150,15 @@ object InkfoldLight {
   val componentSegmentedBg = Color(0xffefe7da)
   val componentSegmentedRadius = 999.dp
   val componentSegmentedSelectedBg = Color(0xfffffdf8)
+  val componentSelectionBarColor = Color(0xff1e1a16)
+  val componentSelectionBarWidth = 2.dp
+  val componentSelectionFontWeight = FontWeight(500)
   val componentSheetHandle = Color(0xff8c7f6e)
   val componentSheetMaxWidth = 640.dp
   val componentSidebarActiveIcon = Color(0xff2f6a4a)
   val componentSidebarWidth = 248.dp
   val componentSidebarWidthCollapsed = 80.dp
+  val componentSkeletonBg = Color(0xffe3d8c7)
   val componentSkeletonDuration = 1600
   val componentSliderFill = Color(0xff2f6a4a)
   val componentSliderThumb = 20.dp

@@ -8,7 +8,9 @@ export const test = base.extend({
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     // Firefox's font sanitizer drops the variable font's STAT table with a console error. The font still loads and renders; not a product defect.
-    const benign = /downloadable font: (Table discarded|STAT: Invalid nameID)/;
+    // A font request that a navigation cancels (status NS_BINDING_ABORTED, 2152398850) is also logged as an error: the next mount()
+    // reloads the page while a lazily used weight is still downloading. A missing file logs a different status.
+    const benign = /downloadable font: (Table discarded|STAT: Invalid nameID|download failed .*status=2152398850 )/;
     page.on('console', (m) => { if (m.type() === 'error' && !benign.test(m.text())) errors.push(m.text()); });
     await use(page);
     expect(external, 'external requests').toEqual([]);

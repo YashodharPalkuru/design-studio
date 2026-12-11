@@ -46,8 +46,8 @@
         }
       },
       "other": {
-        "$value": "{color.neutral.650}",
-        "$description": "Folded \"Other\" series, after the last cat slot."
+        "$value": "{color.neutral.450}",
+        "$description": "Folded \"Other\" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface."
       },
       "seq": {
         "1": {

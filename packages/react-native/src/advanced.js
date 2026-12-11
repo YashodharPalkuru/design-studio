@@ -49,7 +49,8 @@ export function ToastProvider({ children, duration, snackbarDuration }) {
   const base = { toast: duration ?? t.component.toast.duration, snackbar: snackbarDuration ?? t.component.snackbar.duration };
   const [items, setItems] = React.useState([]);
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
-  const add = React.useCallback((kind, msg, o = {}) => { const id = o.id || uid(); const ms = o.duration || (o.action ? Math.max(base[kind], t.component.snackbar['action-min-duration']) : base[kind]);
+  const add = React.useCallback((kind, msg, o = {}) => { if (o.variant === 'error') o = { ...o, variant: 'alert' }; // same word as Alert's variant
+    const id = o.id || uid(); const ms = o.duration || (o.action ? Math.max(base[kind], t.component.snackbar['action-min-duration']) : base[kind]);
     setItems((xs) => [...xs.filter((x) => x.id !== id), { kind, msg, ...o, id, ms }]); AccessibilityInfo.announceForAccessibility?.(typeof msg === 'string' ? msg + (o.action ? `. ${o.action.label} available` : '') : ''); return id; }, [base.toast, base.snackbar]);
   const visible = [...items.filter((x) => x.kind === 'toast').slice(0, max), ...items.filter((x) => x.kind === 'snackbar').slice(0, 1)];
   React.useEffect(() => { const ts = visible.filter((x) => !x.persist).map((x) => setTimeout(() => dismiss(x.id), x.ms)); return () => ts.forEach(clearTimeout); }, [visible.map((x) => x.id).join('|')]);
