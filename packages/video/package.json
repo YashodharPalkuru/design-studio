@@ -6,6 +6,7 @@
   "description": "YouTube video kit for Design Studio brands (Remotion).",
   "exports": {
     "./bit/tokens": "./src/bit/tokens.ts",
+    "./bit/standard": "./src/bit/standard.ts",
     "./bit/theme": "./src/bit/theme.ts",
     "./bit/context": "./src/bit/context.tsx",
     "./bit/fonts": "./src/bit/fonts.ts",

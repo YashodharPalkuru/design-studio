@@ -5,6 +5,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 ## Unreleased
 
 ### Added
+- `bit/standard` (Bit Explorer visual standard v1.0): pace, framing, size, type and thumbnail numbers as typed constants plus `checkScores()`. Tokens now default to it: new `type.keyword` (92 px), `type.label` 44 px (was 40), `stroke.thin` 6 / `stroke.base` 8 (were 4 / 6), `grid.safe` 5% / 7% (was 5% / 5%). Tests in `test/bit-standard.test.ts`.
 - `bit/gps`: `EarthZoom`, one continuous 3D shot from just above a receiver (red dot linked to its 4 nearest satellites) back to the whole Earth and constellation; `zoomDist` helper.
 - Video, Bit Explorer GPS/device/space scenes (`src/bit/gps/`): `Phone` (generic realistic phone), `MapPhone` (real OpenStreetMap street map in Monodot greys with location dot, accuracy ring, drift, incoming/outgoing signals), `Globe` (3D Earth, NASA Blue Marble), `Constellation` (6 planes, 30 GPS III satellites, signal + four-satellite fix), `GpsSatellite`/`SatMarker`. Moved from bit-explorer-studio. Tests in `test/bit-gps.test.ts`.
 - Video: `@studio/video` has an `exports` map (`bit/tokens`, `bit/theme`, `bit/context`, `bit/fonts`, `bit/components`, `bit/motion`, `bit/data-viz`, `bit/diagrams`, `bit/maps`, `bit/math`, `bit/gps`) and a `files` list, so other projects can use it from a local link before it is released. See `docs/bit-explorer.md` (Using the kit from another project).
