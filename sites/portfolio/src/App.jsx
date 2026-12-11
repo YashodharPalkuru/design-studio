@@ -48,7 +48,7 @@ function RunLog() {
   }, [shown]);
   const done = shown >= runLog.length;
   return (
-    <figure className="pf-run" aria-label="Agent session: Fieldglass SOW API, spec to delivery in 3 days">
+    <figure className="pf-run" aria-label="Agent session: the video platform making a video">
       <div className="pf-run-bar" aria-hidden="true">
         <span className="pf-run-dot" />
         <Text variant="caption" tone="secondary" as="span">agent session</Text>
@@ -212,7 +212,7 @@ export default function App({ posts = [] }) {
           </div>
         </Section>
 
-        {/* Impact: SOW case */}
+        {/* Impact: 3-day case */}
         <section className="pf-section" aria-labelledby="sow-h">
           <Container>
             <div className="pf-case">

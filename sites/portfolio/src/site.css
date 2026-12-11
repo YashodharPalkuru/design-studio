@@ -132,7 +132,7 @@ html, body { overflow-x: clip; }
 }
 .pf-chips-after { margin-top: var(--space-5); }
 
-/* Impact: SOW case */
+/* Impact: 3-day case */
 .pf-case { border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: var(--space-6); }
 .pf-case .md-grid { row-gap: var(--space-6); align-items: center; }
 .pf-case-big { font-family: var(--font-display); font-weight: var(--type-display-xl-font-weight); font-size: var(--type-display-xl-font-size);

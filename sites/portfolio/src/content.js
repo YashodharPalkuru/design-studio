@@ -1,6 +1,7 @@
 // Site content, v3 (2026-12-11): impact first, agentic engineering throughout.
 // Sources: Yash's own statements in the Personal Branding project (API platform for 10+ products,
-// team of 8 moved to agentic workflows, SOW API in 3 days, hackathon), LinkedIn for titles and dates,
+// team of 8 moved to agentic workflows, an API in 3 days, hackathon), LinkedIn for titles and dates,
+// Employer products and features stay unnamed (Yash, 2026-12-12): only the employer name in Experience.
 // resume for earlier bullets, and the design-studio / video-platform repos (private, not linked).
 // `review` marks a claim Yash must confirm. Shown as a badge in review builds.
 
@@ -19,42 +20,42 @@ export const links = [
   { id: 'x', label: 'X', href: 'https://x.com/IYashodhar', handle: '@IYashodhar' },
 ];
 
-// Hero session log: the Fieldglass SOW feature, told as an agent session.
+// Hero session log: the video platform (personal project), told as an agent session.
 export const runLog = [
-  { k: 'cmd', t: 'claude · magnit-pulse' },
-  { k: 'in', t: 'spec: SOW creation API for SAP Fieldglass' },
-  { k: 'in', t: 'build: endpoints · freelancer data integration · tests' },
-  { k: 'in', t: 'review: every diff, every contract' },
-  { k: 'ok', t: 'shipped end to end with Claude Code' },
-  { k: 'ok', t: 'spec to delivery: 3 days' },
+  { k: 'cmd', t: 'vp make how-gps-works' },
+  { k: 'in', t: 'validate: storyboard against the schema' },
+  { k: 'in', t: 'check: every number has a sourced claim' },
+  { k: 'in', t: 'voice: en · hi · te, word timings' },
+  { k: 'ok', t: 'render: pace and framing meet the standard' },
+  { k: 'ok', t: 'built with Claude Code agents, reviewed by me' },
 ];
 
 export const stats = [
   { value: '10+', label: 'Products on the API platform I lead' },
-  { value: '3 days', label: 'From spec to delivery: a Fieldglass SOW API, built with agents' },
+  { value: '3 days', label: 'From spec to delivery: an enterprise integration API, built with agents' },
   { value: '8', label: 'Engineers I moved to agentic workflows' },
   { value: '#1', label: 'ADP India Hackathon, top 10 worldwide' },
 ];
 
 export const platform = {
-  tag: 'Magnit · AWS',
+  tag: 'Day job · AWS',
   title: 'One API platform, from one product to 10+',
-  lede: 'I built the API platform for Magnit Pulse. It worked, so now I lead it as the API platform for all of Magnit’s 10+ products.',
+  lede: 'I built the API platform for one product. It worked, so now I lead it as the shared API platform for the company’s 10+ products.',
   steps: [
-    { k: 'Built', t: 'Magnit Pulse API', d: 'Client API on API Gateway, Lambda and DynamoDB, with per-client keys and usage plans.' },
-    { k: 'Proved', t: 'SAP Fieldglass in Teams', d: '8 approval workflow types approved inside Microsoft Teams.' },
-    { k: 'Now', t: 'Magnit API platform', d: 'One platform, the same patterns, for 10+ products. I lead it.', signal: true },
+    { k: 'Built', t: 'One product’s API', d: 'Serverless on API Gateway, Lambda and DynamoDB, with per-client keys and usage plans.' },
+    { k: 'Proved', t: 'Enterprise integrations', d: 'Approval workflows from a third-party enterprise system, handled inside a chat app.' },
+    { k: 'Now', t: 'A platform for 10+ products', d: 'One platform, the same patterns, for every product. I lead it.', signal: true },
   ],
-  stack: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Java', 'Teams SDK', 'SAP Fieldglass'],
+  stack: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Java', 'API design'],
 };
 
 export const sow = {
   tag: 'Case study · Claude Code',
-  title: 'A Fieldglass SOW API, spec to delivery',
-  lede: 'Statement-of-work creation for SAP Fieldglass in Magnit Pulse, including the freelancer data integration. One feature, end to end, with Claude Code.',
+  title: 'An enterprise integration API, spec to delivery',
+  lede: 'A production API that creates records in a third-party enterprise system, including a data integration with a second system. One feature, end to end, with Claude Code.',
   phases: [
     { t: 'Spec', b: 'Contracts, edge cases and acceptance criteria first.' },
-    { t: 'Build', b: 'Claude Code builds the endpoints and the freelancer data integration against the spec.' },
+    { t: 'Build', b: 'Claude Code builds the endpoints and the data integration against the spec.' },
     { t: 'Review and ship', b: 'I review every change, then it ships.' },
   ],
 };
@@ -106,7 +107,7 @@ export const side = [
 export const skills = [
   { group: 'Agentic engineering', lead: true, items: ['Claude Code', 'Multi-agent workflows', 'Claude skills and plugins', 'MCP', 'Spec-driven development', 'Quality gates and evals', 'Team enablement'] },
   { group: 'Platform and cloud', items: ['API platforms', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'GCP', 'Docker'] },
-  { group: 'Enterprise integration', items: ['SAP Fieldglass', 'Microsoft Teams', 'PeopleSoft', 'DocuSign', 'Kafka', 'Airflow'] },
+  { group: 'Enterprise integration', items: ['REST APIs', 'Microsoft Teams', 'PeopleSoft', 'DocuSign', 'Kafka', 'Airflow'] },
   { group: 'Product engineering', items: ['Java', 'Spring Boot', 'TypeScript', 'React', 'Python', 'PostgreSQL'] },
 ];
 
@@ -115,7 +116,7 @@ export const experience = [
     company: 'Magnit Global India Pvt. Ltd.',
     role: 'Lead Software Engineer',
     period: 'Nov 2022 – Present',
-    note: 'Lead since Sep 2024. Magnit Pulse API platform, now the Magnit API platform for 10+ products. Earlier on WAND: PeopleSoft and DocuSign integrations, GDPR and Swedish labour-law compliance, Oracle to PostgreSQL with zero data loss.',
+    note: 'Lead since Sep 2024. Leading the company-wide API platform for 10+ products. Earlier: enterprise integrations, GDPR and labour-law compliance, and an Oracle to PostgreSQL migration with zero data loss.',
   },
   {
     company: 'HealthcareNow',

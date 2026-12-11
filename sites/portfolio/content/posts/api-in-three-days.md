@@ -1,8 +1,8 @@
 ---
-title: A Fieldglass SOW API in 3 days, with Claude Code
+title: An enterprise API in 3 days, with Claude Code
 description: How one feature went from spec to delivery in three days, and what the team changed to make it repeatable.
 date: 2026-12-11
-tags: [agentic engineering, Claude Code, SAP Fieldglass]
+tags: [agentic engineering, Claude Code]
 draft: true
 # youtube: VIDEO_ID          # optional: shows the video at the top of the post
 # canonical: https://...     # only if the post was first published somewhere else
