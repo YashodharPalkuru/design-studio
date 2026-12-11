@@ -26,7 +26,7 @@ Use `Container`, `Grid` + `Col`, `Stack` from `@studio/monodot-react`. Inside `A
 | < 600 | 4 | 16 | 16 |
 | 600–904 | 8 | 32 | 24 |
 | 905–1239 | 12 | 32 | 24 |
-| ≥ 1240 | 12 | auto (max 1200 content) | 24 |
+| ≥ 1240 | 12 | auto (`component.container.max-width` 1200 includes the 32px margins: 1136 content) | 24 |
 
 ## Recommended stacks
 | Target | Stack | Tokens file |

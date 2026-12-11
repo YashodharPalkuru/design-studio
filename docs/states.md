@@ -39,7 +39,7 @@
 | Dialog, Sheet, Popover | – | – | ✓ | – | ✗ | – | – | – |
 | Tooltip | – | – | ✓ on focus; Escape closes it wherever focus is | – | – | – | – | – |
 
-**Field pattern (all inputs):** label, hint, error, then the control. The error has an alert icon and a hidden "Error: " prefix, so colour is not the only cue. The hint stays while the error shows. The control's `aria-describedby` is the error, then the hint. Input, Textarea, Select, Combobox, AmountInput, PhoneInput, FileUpload errors and the date pickers all use it.
+**Field pattern (all inputs):** label, hint, error, then the control. The error has an alert icon and a hidden "Error: " prefix, so colour is not the only cue. The hint stays while the error shows. The control's `aria-describedby` is the error, then the hint. Input, Textarea, Select, Combobox, AmountInput, PhoneInput and the date pickers use it. FileUpload lists its per-file errors under the drop area with the same icon and prefix.
 
 **Selected (one recipe):** a fill alone is under 3:1, so a selected row also gets a 2px ink bar on its inline-start edge and medium weight. Class `md-is-selected`; tokens `component.selection.bar-width`, `bar-color`, `font-weight`. Used by TreeView. SegmentedControl uses a `line-strong` ring instead.
 

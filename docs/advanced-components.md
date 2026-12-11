@@ -10,7 +10,7 @@ Built by reference: each component follows a WAI-ARIA Authoring Practices (APG) 
 | CommandPalette | `@studio/monodot-react/command` | [Combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) inside [modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | [cmdk](https://github.com/pacocoursey/cmdk), [Ariakit Combobox](https://ariakit.org/components/combobox), Linear/Raycast | Groups + ranked filter (prefix > word > substring > keyword > fuzzy, cmdk); focus stays in the input, `aria-activedescendant` (APG); ⌘K / Ctrl+K, ignores IME composition |
 | CommandButton | `@studio/monodot-react/command` | Button with `aria-keyshortcuts` | Linear, GitHub search button | Opens the palette; shows the platform shortcut (⌘K or Ctrl+K) as a `kbd` hidden from screen readers |
 | TreeView | `@studio/monodot-react/tree` | [Tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | [React Aria Tree](https://react-spectrum.adobe.com/react-aria/Tree.html), Ariakit, VS Code explorer | Roving tabindex, Right/Left open/close/parent, type-ahead, `*` expands siblings (APG); single/multiple/none selection (React Aria) |
-| Field, Form, ErrorSummary | `@studio/monodot-react/forms` | Form labels and errors (WCAG 3.3.1, 3.3.3) | [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/) and [error message](https://design-system.service.gov.uk/components/error-message/), React Hook Form | Summary on submit, takes focus, links jump to fields; error text above the input and in `aria-describedby`; validate on submit, then live (GOV.UK) |
+| Field, Form, ErrorSummary | `@studio/monodot-react/forms` | Form labels and errors (WCAG 3.3.1, 3.3.3) | [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/) and [error message](https://design-system.service.gov.uk/components/error-message/), React Hook Form | Summary on submit, takes focus, links jump to fields; label, hint, error, then the control, for every Monodot input; validate on submit, then live (GOV.UK). `Field` is also exported from the root |
 | AmountInput, PhoneInput | `@studio/monodot-react/forms` | — | Razorpay/UPI app inputs, GOV.UK "don't break paste" | ₹ lakh/crore grouping while typing with a stable caret; +91 prefix; paste "+91 98765-43210" works; you store plain digits |
 | PageTransition, LoadingRegion, Skeleton* | `@studio/monodot-react/motion` | WCAG 2.3.3, 2.2.2 | Material 3 motion, IBM Carbon motion | Tokens for duration, easing, distance; no movement under reduced motion; skeleton only after 300ms (see [motion.md](motion.md)) |
 
@@ -69,7 +69,9 @@ toast.snackbar('Invoice archived', { action: { label: 'Undo', onClick: undo } })
 toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Could not save' });
 ```
 
-Up to 3 toasts at once (`component.toast.max-visible`); more wait in a queue. Timers pause while the pointer or focus is inside, and while the tab is hidden. F8 moves focus to the newest; Escape dismisses it and returns focus.
+Up to 3 toasts at once; more wait in a queue with a "+N more" count. The limit is the `ToastProvider` `max` prop; without it, the provider reads `--component-toast-max-visible` (3) from the page once, on mount. Durations work the same way (`duration`, `snackbarDuration`, else `--component-toast-duration` 4000 and `--component-snackbar-duration` 6000; a message with an action stays at least 10000). Timers pause while the pointer or focus is inside, and while the tab is hidden. F8 moves focus to the first (oldest) visible message; Escape dismisses the focused message. Focus then returns to where it was before F8, Tab or a click into the region.
+
+While a modal `Dialog` or `Sheet` is open, the toast region moves inside it and is shown as a manual popover, so toasts stay above the backdrop and clickable. Escape on a focused toast closes the toast, not the dialog. A toast is at least 48px tall.
 
 ## Known limits
 
