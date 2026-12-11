@@ -24,3 +24,7 @@ npm run bit:voice -- espeak --lang en,te && npm run bit:render -- --lang en,te  
 Chromium: Remotion downloads its own headless shell on first render. Set `REMOTION_BROWSER=/path/to/chrome-headless-shell` to use one you have.
 
 Licence: Remotion is free for individuals and companies of up to 3 people; larger companies need a company licence. See docs/video.md.
+
+## Use from another project
+
+Entry points and the local-link setup (no release needed yet): see [docs/bit-explorer.md → Using the kit from another project](../../docs/bit-explorer.md#using-the-kit-from-another-project). GPS, device and space scenes: `@studio/video/bit/gps`.

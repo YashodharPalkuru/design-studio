@@ -4,6 +4,25 @@
   "private": true,
   "type": "module",
   "description": "YouTube video kit for Design Studio brands (Remotion).",
+  "exports": {
+    "./bit/tokens": "./src/bit/tokens.ts",
+    "./bit/theme": "./src/bit/theme.ts",
+    "./bit/context": "./src/bit/context.tsx",
+    "./bit/fonts": "./src/bit/fonts.ts",
+    "./bit/components": "./src/bit/components/index.ts",
+    "./bit/motion": "./src/bit/motion/index.ts",
+    "./bit/data-viz": "./src/bit/data-viz/index.ts",
+    "./bit/diagrams": "./src/bit/diagrams/parts.tsx",
+    "./bit/maps": "./src/bit/maps/index.ts",
+    "./bit/math": "./src/bit/math/index.ts",
+    "./bit/gps": "./src/bit/gps/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/bit",
+    "src/core",
+    "README.md"
+  ],
   "scripts": {
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && node scripts/bit-audio.mjs && remotion studio src/index.jsx",
@@ -33,6 +52,7 @@
     "@fontsource/space-mono": "5.3.1",
     "@mathjax/mathjax-fira-font": "4.1.3",
     "@mathjax/src": "4.1.3",
+    "@react-three/fiber": "8.18.0",
     "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",
     "@remotion/fonts": "4.0.549",
@@ -40,16 +60,20 @@
     "@remotion/media-utils": "4.0.549",
     "@remotion/paths": "4.0.549",
     "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
     "@remotion/zod-types": "4.0.549",
+    "maplibre-gl": "6.22.0",
     "mathjs": "15.3.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.549",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
     "@types/react": "18.3.12",
+    "@types/three": "0.187.0",
     "typescript": "6.0.3"
   }
 }

@@ -477,3 +477,46 @@ Formulas (`tex`, `fn`) are plain strings: maths reads the same in every language
 | `colors.ts` | `v1`–`v4`, ≥ 4.5:1 on both grounds |
 
 Not done: 3D, physics, number line component, equation-to-shape morphs.
+
+## GPS, device and space scenes (`src/bit/gps/`)
+
+Built first in bit-explorer-studio for the "How GPS works" video, moved here so every Bit Explorer video can use them. 16:9 only; laid out on a 1920×1080 reference stage scaled to the frame. Every `*At` prop takes a voice cue id or milliseconds, like the rest of the kit; `dur` is the scene length in frames (default: the composition's).
+
+| Component | What it shows | Key props |
+|---|---|---|
+| `Phone` | Realistic generic phone (graphite frame, black glass bezel, punch-hole, status bar); children render on the clipped display | x, y, w, h, time |
+| `MapPhone` | Phone with a real street map (MapLibre + OpenStreetMap via OpenFreeMap, Monodot greys, no labels), red location dot with pulse | center, zoomFrom/To, accuracy (m, to scale), drift {at, dx, dy, label}, listenAt (signals arrive), sendAt/crossAt (outgoing signal crossed out), big/sub copy |
+| `Globe` | Big 3D Earth (NASA Blue Marble, mono), slow push-in, optional red point | focus {lat, lng}, dotAt, distFrom/To, earthTexture |
+| `Constellation` | Earth + 6 orbital planes at 55° + 30 GPS III satellites; one signal, then four links (the fix) | planesAt, satsAt, signalAt, fourAt, receiver |
+| `GpsSatellite` / `SatMarker` | Procedural GPS III-style satellite (own work) for any three.js scene; camera-facing red ring marker | position, scale, target |
+
+Pure maths in `gps/geo.ts` (phone geometry, metres per pixel, map style, orbit positions, visible satellites) is covered by `test/bit-gps.test.ts`.
+
+Assets the consuming project serves from `public/`: the MapLibre worker (`vendor/maplibre/maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs`, copied from `node_modules/maplibre-gl/dist`) and the Earth texture (`assets/earth/blue-marble-mono-4096.jpg`, or pass `earthTexture`). Map data © OpenStreetMap contributors (ODbL): the attribution is drawn on screen and goes in the video description.
+
+## Using the kit from another project
+
+`@studio/video` is private and not released yet. Other projects link a sibling clone:
+
+```bash
+git clone https://github.com/YashodharPalkuru/design-studio.git   # next to the other repo
+cd design-studio/packages/video && npm ci
+# in the other project
+npm install "@studio/video@file:../design-studio/packages/video"   # path relative to that package.json
+```
+
+```ts
+import tokens from '@studio/video/bit/tokens';
+import { fontFiles, loadBitFonts } from '@studio/video/bit/fonts';
+import { BitProvider } from '@studio/video/bit/context';
+import { MapPhone, Globe, Constellation } from '@studio/video/bit/gps';
+```
+
+Entry points (`exports` in package.json): `bit/tokens`, `bit/theme`, `bit/context`, `bit/fonts`, `bit/components`, `bit/motion`, `bit/data-viz`, `bit/diagrams`, `bit/maps`, `bit/math`, `bit/gps`. They point at TypeScript sources with `.ts` import extensions, so the consumer needs a bundler that compiles TS from the linked folder (Remotion's webpack does) and `allowImportingTsExtensions` + `allowJs` in its tsconfig.
+
+Two things the consumer must do:
+
+1. **One copy of React and Remotion.** The linked folder has its own `node_modules`. Alias `react`, `react-dom`, `remotion`, `@remotion/*`, `three`, `@react-three/fiber`, `maplibre-gl` to the consumer's copies in its webpack override (Remotion `Config.overrideWebpackConfig` and `bundle({ webpackOverride })`), and map the types the same way with tsconfig `paths`.
+2. **Fonts.** Copy every file in `fontFiles` to `public/fonts/bit/`. Files come from `node_modules/@fontsource/<pkg>/files/`, or from `f.from` relative to `packages/video`. Then call `loadBitFonts()`.
+
+Later: add `@studio/video` to `tools/release/lib.mjs` and release it to GitHub Packages like monodot-react. Consumers then pin a version instead of the `file:` link.
