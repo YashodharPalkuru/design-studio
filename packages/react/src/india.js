@@ -1,17 +1,32 @@
 // Indian number, currency, date and phone formatting. No dependencies, no ICU: output is identical in every browser and in Node.
 const trim = (s) => s.replace(/\.?0+$/, '');
-const fix = (n, d) => { const f = 10 ** d; return Math.round((Math.abs(n) + Number.EPSILON) * f) / f; };
+// Rounds |n| / 10^shift to d decimals, half-up on its shortest decimal form (what String(n) and Intl en-IN use, so 4.265 -> 4.27),
+// by moving the decimal point in the digit string: no float maths, no exponent form. Returns [intDigits, fracDigits].
+// Digits are exact up to Number.MAX_SAFE_INTEGER; above that they are the shortest decimal of the double (as Intl shows it).
+const roundDec = (n, d, shift = 0) => {
+  const [m, e = '0'] = String(Math.abs(n)).split('e'), [i, f = ''] = m.split('.');
+  let s = i + f, pt = i.length + Number(e) - shift;
+  if (pt < 0) { s = '0'.repeat(-pt) + s; pt = 0; }
+  s = s.padEnd(pt + d + 1, '0');
+  let q = s.slice(0, pt + d) || '0';
+  if (s[pt + d] >= '5') { let k = q.length - 1; while (k >= 0 && q[k] === '9') k--; q = k < 0 ? '1' + '0'.repeat(q.length) : q.slice(0, k) + (+q[k] + 1) + '0'.repeat(q.length - k - 1); }
+  q = q.padStart(d + 1, '0');
+  return [q.slice(0, q.length - d).replace(/^0+(?=\d)/, ''), q.slice(q.length - d)];
+};
+const plain = (n, d, shift) => roundDec(n, d, shift).join('.').replace(/\.$/, ''); // '1234.57', no grouping
 
-/** Indian digit grouping of an integer string: "1234567" -> "12,34,567". */
-export function groupIndian(int) { const t = String(int); return t.length > 3 ? t.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + t.slice(-3) : t; }
+/** Indian digit grouping of an integer string or number: "1234567" -> "12,34,567". Numbers of 1e21 and above are written out in full. */
+export function groupIndian(int) { const t = typeof int === 'number' && Math.abs(int) >= 1e21 ? (int < 0 ? '-' : '') + plain(int, 0) : String(int); return t.length > 3 ? t.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + t.slice(-3) : t; }
 /** 1234567.5 -> "12,34,567.5" (lakh grouping). decimals: max fraction digits (default 2, trailing zeros trimmed unless fixed). */
 export function formatNumberIN(n, { decimals = 2, fixed = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const v = fix(n, decimals); const [int, frac = ''] = v.toFixed(decimals).split('.');
-  const g = groupIndian(int);
-  const f = fixed ? frac : trim('0.' + frac).slice(2);
-  return (n < 0 && v !== 0 ? '-' : '') + g + (f ? '.' + f : '');
+  return numIN(n, decimals, fixed, 0);
 }
+const numIN = (n, decimals, fixed, shift) => {
+  const [int, frac] = roundDec(n, decimals, shift);
+  const f = fixed ? frac : frac.replace(/0+$/, '');
+  return (n < 0 && /[1-9]/.test(int + frac) ? '-' : '') + groupIndian(int) + (f ? '.' + f : '');
+};
 // U+200A hair space after ₹, for display text drawn with an unpatched Space Grotesk (React Native, native apps, video, a
 // Google Fonts copy) where ₹ touches the next digit. Not needed with Monodot's self-hosted web fonts. Screen readers ignore it
 // and parseINR accepts it.
@@ -30,15 +45,17 @@ export function formatINR(n, { fractionDigits = 2, symbol = true, paise = false,
   } else s = formatNumberIN(n, { decimals: fractionDigits, fixed: true });
   return s.startsWith('-') ? '-' + pre + s.slice(1) : pre + s;
 }
-/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. Always at most 7 characters before the unit. hairSpace: as formatINR. */
+/** Compact for display values and charts: ₹45,000 · ₹12.5 L · ₹1.25 Cr · ₹3.5 L Cr. The value is rounded before the unit is
+ *  chosen, so 99,99,999 is ₹1 Cr, not ₹100 L. 1,000 or more of a unit is shown whole and grouped (₹1,250 Cr, ₹1,000 L Cr).
+ *  At most 7 characters before the unit (₹ included, minus sign not) below ₹1,000 L Cr (1e15). hairSpace: as formatINR. */
 export function formatCompactINR(n, { symbol = true, hairSpace = false } = {}) {
   if (!Number.isFinite(n)) return '–';
-  const a = Math.abs(n), sign = n < 0 ? '-' : '', cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '';
-  const unit = (v, u) => `${sign}${cur}${trim(fix(v, 2).toFixed(2))} ${u}`;
-  if (a >= 1e12) return unit(a / 1e12, 'L Cr');
-  if (a >= 1e7) return a >= 1e10 ? `${sign}${cur}${formatNumberIN(a / 1e7, { decimals: 0 })} Cr` : unit(a / 1e7, 'Cr');
-  if (a >= 1e5) return unit(a / 1e5, 'L');
-  return `${sign}${cur}${formatNumberIN(a, { decimals: 0 })}`;
+  const a = Math.abs(n), cur = symbol ? (hairSpace ? '₹' + RUPEE_GAP : '₹') : '', whole = plain(a, 0), sign = n < 0 && whole !== '0' ? '-' : '';
+  const unit = (shift, u) => { const v = plain(a, 2, shift); return `${sign}${cur}${Number(v) >= 1000 ? groupIndian(plain(a, 0, shift)) : trim(v)} ${u}`; };
+  if (Number(whole) < 1e5) return `${sign}${cur}${groupIndian(whole)}`;
+  if (Number(plain(a, 2, 5)) < 100) return unit(5, 'L');
+  if (Number(plain(a, 0, 7)) < 1e5) return unit(7, 'Cr');
+  return unit(12, 'L Cr');
 }
 /** parseINR("₹ 12,34,567.50") -> 1234567.5. Returns NaN when it is not a number. */
 export function parseINR(s) {
@@ -52,9 +69,15 @@ const ist = (d) => new Date(new Date(d).getTime() + IST);
 const p2 = (n) => String(n).padStart(2, '0');
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-/** Calendar fields of an instant as seen in IST, or null for an invalid date. */
+// Engines roll an impossible ISO date over ('2026-02-29' -> 1 Mar) instead of rejecting it, so check the day of the month.
+const badISODay = (d) => {
+  const m = typeof d === 'string' && /^\s*([+-]\d{6}|\d{4})-(\d\d)-(\d\d)/.exec(d); if (!m) return false;
+  const y = +m[1], mo = +m[2], leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+  return +m[3] > [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+};
+/** Calendar fields of an instant as seen in IST, or null for an invalid date (including impossible ISO days like '2026-02-30'). */
 export function istParts(d) {
-  const t = ist(d); if (Number.isNaN(t.getTime())) return null;
+  const t = ist(d); if (Number.isNaN(t.getTime()) || badISODay(d)) return null;
   return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), minute: t.getUTCMinutes(), second: t.getUTCSeconds(), weekday: t.getUTCDay() };
 }
 /** "10 Dec 2026" in IST. style: 'medium' (default) | 'long' "10 December 2026" | 'numeric' "10/12/2026" | 'iso' "2026-12-10" | 'weekday' "Thu, 10 Dec 2026". */
@@ -90,7 +113,7 @@ export function financialYearIST(d, { short = false } = {}) {
 /** formatPercent(0.1234) -> "12.3%"; sign: true -> "+12.3%" for gains. */
 export function formatPercent(ratio, { digits = 1, sign = false } = {}) {
   if (!Number.isFinite(ratio)) return '–';
-  const s = formatNumberIN(ratio * 100, { decimals: digits, fixed: true });
+  const s = numIN(ratio, digits, true, -2); // ×100 by moving the decimal point, so 0.04265 is 4.265 exactly
   return (sign && Number(s.replace(/,/g, '')) > 0 ? '+' : '') + s + '%';
 }
 
@@ -99,9 +122,9 @@ export function formatPercent(ratio, { digits = 1, sign = false } = {}) {
 export function parsePhoneIN(s) {
   if (s == null) return null;
   const raw = String(s).trim();
-  if (!/^[+\d][\d\s().-]*$/.test(raw)) return null;
+  if (!/^\(?\+?[\d\s().-]+$/.test(raw)) return null; // at most one +, first or just after an opening bracket: (+91) 98765 43210
   let d = raw.replace(/\D/g, '');
-  if (raw.startsWith('+')) { if (!d.startsWith('91')) return null; d = d.slice(2); }
+  if (/^\(?\+/.test(raw)) { if (!d.startsWith('91')) return null; d = d.slice(2); }
   else if (d.length === 14 && d.startsWith('0091')) d = d.slice(4);
   else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
   else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);

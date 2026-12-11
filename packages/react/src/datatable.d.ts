@@ -5,7 +5,7 @@ export type Column<R> = { key: string; label: string; numeric?: boolean; sortabl
 export type Sort = { key: string; dir: 'asc' | 'desc' } | null;
 type Key = string | number;
 export declare function DataTable<R extends Record<string, any>>(p: {
-  columns: Column<R>[]; rows: R[]; caption: string; rowKey?: string | ((r: R) => Key); rowLabel?: (r: R) => string; rowHeader?: boolean;
+  columns: Column<R>[]; rows?: R[]; caption: string; /** Default 'id'. Rows without a key fall back to their index in `rows` (dev warning). */ rowKey?: string | ((r: R) => Key); rowLabel?: (r: R) => string; rowHeader?: boolean;
   loading?: boolean; loadingRows?: number; error?: React.ReactNode | boolean; onRetry?: () => void; emptyTitle?: React.ReactNode; emptyBody?: React.ReactNode; noResultsTitle?: React.ReactNode;
   selectable?: boolean; selected?: Key[]; onSelectedChange?: (keys: Key[]) => void; bulkActions?: (rows: R[]) => React.ReactNode;
   sort?: Sort; defaultSort?: Sort; onSortChange?: (s: Sort) => void;

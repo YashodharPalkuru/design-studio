@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as F from '../src/india.js';
 import * as C from '../src/chart.js';
+import * as K from '../src/mask.js';
 
 test('groupIndian', () => {
   for (const [i, o] of [['0', '0'], ['999', '999'], ['1000', '1,000'], ['100000', '1,00,000'], ['123456789', '12,34,56,789'], ['1000000000000', '10,00,00,00,00,000']]) assert.equal(F.groupIndian(i), o);
@@ -97,4 +98,73 @@ test('hairSpace option puts U+200A after ₹ and round-trips through parseINR', 
   assert.equal(F.formatINR(1234.5, { hairSpace: true, code: true }), 'INR 1,234.50');
   assert.equal(F.parseINR(F.formatINR(1234567.5, { hairSpace: true })), 1234567.5);
   assert.equal(F.formatCompactINR(45000), '₹45,000'); // default unchanged
+});
+
+test('D1: half-up on the decimal value, matching Intl en-IN (random 3-decimal values)', (t) => {
+  for (const [n, o] of [[4.265, '₹4.27'], [8.415, '₹8.42'], [1.005, '₹1.01'], [9999999.995, '₹1,00,00,000.00'], [645807.695, '₹6,45,807.70'], [-4.265, '-₹4.27'], [-0.004, '₹0.00']]) assert.equal(F.formatINR(n), o, String(n));
+  assert.equal(F.formatNumberIN(4.265), '4.27');
+  assert.equal(F.formatPercent(0.04265, { digits: 2 }), '4.27%');
+  assert.equal(F.formatPercent(0.0465), '4.7%');
+  const cf = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
+  if (cf.format(1234567) !== '₹12,34,567.00') return t.skip('runtime lacks en-IN data');
+  const nf = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+  let seed = 11; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  for (let i = 0; i < 20000; i++) {
+    const n = Math.floor(rnd() * 10 ** (1 + Math.floor(rnd() * 12))) / 1000;
+    assert.equal(F.formatINR(n), cf.format(n), String(n));
+    assert.equal(F.formatNumberIN(n), nf.format(n), String(n));
+  }
+});
+
+test('D2/D3: formatCompactINR rounds before picking the unit and groups every unit', () => {
+  for (const [n, o] of [[99999, '₹99,999'], [99999.4, '₹99,999'], [99999.5, '₹1 L'], [9999999, '₹1 Cr'], [9994999, '₹99.95 L'], [9999999999, '₹1,000 Cr'], [1e10, '₹1,000 Cr'],
+    [1.25e10, '₹1,250 Cr'], [999999999999, '₹1 L Cr'], [3.5e12, '₹3.5 L Cr'], [1e15, '₹1,000 L Cr'], [1e21, '₹1,00,00,00,000 L Cr'], [-9999999, '-₹1 Cr'], [-0.4, '₹0']])
+    assert.equal(F.formatCompactINR(n), o, String(n));
+  let seed = 3; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  for (let i = 0; i < 5000; i++) { const n = rnd() * 10 ** (rnd() * 15); assert.ok(F.formatCompactINR(n).split(' ')[0].length <= 7, `${n} ${F.formatCompactINR(n)}`); }
+});
+
+test('D4: no exponent form at 1e21 and above', () => {
+  assert.equal(F.formatINR(1e21, { fractionDigits: 0 }), '₹1,00,00,00,00,00,00,00,00,00,000');
+  assert.equal(F.formatINR(1e21), '₹1,00,00,00,00,00,00,00,00,00,000.00');
+  assert.equal(F.groupIndian(1e21), '1,00,00,00,00,00,00,00,00,00,000');
+  assert.equal(F.formatNumberIN(Number.MAX_SAFE_INTEGER), '9,00,71,99,25,47,40,991');
+  assert.equal(F.formatNumberIN(1.5e-7), '0');
+});
+
+test('D5: maskPhoneIN strips only a whole prefix, and typing never changes earlier digits', () => {
+  assert.deepEqual(K.maskPhoneIN('0091 98765 43210'), { display: '98765 43210', value: '9876543210' });
+  assert.deepEqual(K.maskPhoneIN('91234567890'), { display: '91 23456 7890', value: '91234567890' });
+  assert.deepEqual(K.maskPhoneIN('(+91) 98765 43210'), { display: '98765 43210', value: '9876543210' });
+  assert.deepEqual(K.maskPhoneIN('9123456789'), { display: '91234 56789', value: '9123456789' });
+  for (const typed of ['9123456789', '919876543210', '00919876543210', '09876543210', '98765432109']) {
+    let display = '';
+    for (const ch of typed) {
+      const before = display.replace(/\D/g, ''); const m = K.maskPhoneIN(display + ch); const after = m.display.replace(/\D/g, '');
+      // the new digit is appended, ignored at the limit, or a completed prefix is dropped: never anything else
+      assert.ok(after === before + ch || after === before || (K.isMobileIN(after) && (before + ch).endsWith(after)), `${typed}: ${display} + ${ch} -> ${m.display}`);
+      display = m.display;
+    }
+    assert.equal(K.maskPhoneIN(display).value, F.parsePhoneIN(typed)?.national ?? K.maskPhoneIN(display).value, typed);
+  }
+  let seed = 5; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+  for (let i = 0; i < 20000; i++) { // the mask and parsePhoneIN agree on what is a valid mobile
+    let s = ['', '0', '91', '0091', '+91 '][i % 5]; const len = Math.floor(rnd() * 11); for (let j = 0; j < len; j++) s += Math.floor(rnd() * 10);
+    const m = K.maskPhoneIN(s), p = F.parsePhoneIN(s);
+    assert.equal(K.isMobileIN(m.value), !!p && p.national === m.value, s);
+  }
+});
+
+test('D6: parsePhoneIN accepts (+91) and still allows only one + at the start', () => {
+  for (const i of ['(+91) 98765 43210', '(+91)9876543210', '(98765) 43210']) assert.deepEqual(F.parsePhoneIN(i), { national: '9876543210', e164: '+919876543210' }, i);
+  for (const i of ['++91 9876543210', '(+91)+9876543210', '9+876543210', '+(+91) 9876543210']) assert.equal(F.parsePhoneIN(i), null, i);
+});
+
+test('impossible ISO calendar days are invalid, not rolled over', () => {
+  for (const d of ['2026-02-29', '2026-04-31', '2100-02-29', '2026-02-30T10:00:00+05:30']) {
+    assert.equal(F.formatDateIST(d), '–', d); assert.equal(F.istParts(d), null, d); assert.equal(F.toISTISOString(d), '', d); assert.equal(F.formatDateTimeIST(d), '–', d);
+  }
+  assert.equal(F.formatDateIST('2024-02-29'), '29 Feb 2024');
+  assert.equal(F.formatDateIST('2000-02-29'), '29 Feb 2000');
+  assert.equal(F.formatDateIST('2026-02-28T20:00:00Z'), '1 Mar 2026'); // a real instant that is 1 Mar in IST
 });

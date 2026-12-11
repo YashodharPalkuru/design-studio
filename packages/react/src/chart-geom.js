@@ -46,9 +46,10 @@ export function arcPath(cx, cy, r, ir, a0, a1) {
   return `M${r2(x0)} ${r2(y0)}A${r} ${r} 0 ${large} 1 ${r2(x1)} ${r2(y1)}L${r2(x2)} ${r2(y2)}A${ir} ${ir} 0 ${large} 0 ${r2(x3)} ${r2(y3)}Z`;
 }
 
-/** Slices for a donut: at most `max` (default 6) entries, the rest folded into "Other". Negative values count as 0. */
+/** Slices for a donut, largest first (stable for ties), clockwise from 12 o'clock: at most `max` (default 6) entries,
+ * the smallest folded into "Other". Negative values count as 0. */
 export function donutSlices(data, { max = 6, otherLabel = 'Other' } = {}) {
-  const rows = data.map((d) => ({ label: d.label, value: Math.max(0, Number(d.value) || 0) }));
+  const rows = data.map((d, i) => [{ label: d.label, value: Math.max(0, Number(d.value) || 0) }, i]).sort((a, b) => b[0].value - a[0].value || a[1] - b[1]).map((x) => x[0]);
   let list = rows;
   if (rows.length > max) { const keep = rows.slice(0, max - 1); const rest = rows.slice(max - 1).reduce((s, d) => s + d.value, 0); list = [...keep, { label: otherLabel, value: rest, other: true }]; }
   const total = list.reduce((s, d) => s + d.value, 0);

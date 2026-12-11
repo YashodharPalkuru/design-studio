@@ -118,6 +118,7 @@ class LapisleafLight {
     static const componentCommandActiveBg = Color(0xFFECE9E1);
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
+    static const componentContainerMaxWidth = 1200.0; /** Widest page content box (Container, SiteHeader bar), margins included. */
     static const componentDataTableCardGap = 12.0;
     static const componentDataTableHeaderBg = Color(0xFFF6F4EE); /** Sticky header background; matches the page. */
     static const componentDataTableRowHeight = 48.0;
@@ -159,11 +160,15 @@ class LapisleafLight {
     static const componentSegmentedBg = Color(0xFFECE9E1);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFFFFFEFB);
+    static const componentSelectionBarColor = Color(0xFF171A21);
+    static const componentSelectionBarWidth = 2.0; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    static const componentSelectionFontWeight = FontWeight.w500;
     static const componentSheetHandle = Color(0xFF84817A);
     static const componentSheetMaxWidth = 640.0;
     static const componentSidebarActiveIcon = Color(0xFF2F62A3);
     static const componentSidebarWidth = 248.0;
     static const componentSidebarWidthCollapsed = 80.0;
+    static const componentSkeletonBg = Color(0xFFDDD9CF); /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFF3A6FB0);
     static const componentSliderThumb = 20.0;

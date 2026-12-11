@@ -38,7 +38,7 @@ class MonodotDark {
     static const colorChartMono1 = Color(0xFFFFFFFF); /** Monochrome series 1 (default). Max 3 mono series. */
     static const colorChartMono2 = Color(0xFFA6A6A6);
     static const colorChartMono3 = Color(0xFF6E6E6E);
-    static const colorChartOther = Color(0xFF6B6B6B); /** Folded "Other" series, after the last cat slot. */
+    static const colorChartOther = Color(0xFF8C8C8C); /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
     static const colorChartSeq1 = Color(0xFF2E2E2E); /** Sequential (magnitude), 1 = least. Neutral, one hue. */
     static const colorChartSeq2 = Color(0xFF4A4A4A);
     static const colorChartSeq3 = Color(0xFF696969);
@@ -61,6 +61,7 @@ class MonodotDark {
     static const colorNeutral450 = Color(0xFF8C8C8C);
     static const colorNeutral50 = Color(0xFFF2F2F2);
     static const colorNeutral500 = Color(0xFF8A8A8A);
+    static const colorNeutral550 = Color(0xFF7A7A7A);
     static const colorNeutral600 = Color(0xFF6E6E6E);
     static const colorNeutral650 = Color(0xFF6B6B6B);
     static const colorNeutral700 = Color(0xFF555555);
@@ -109,6 +110,7 @@ class MonodotDark {
     static const componentCommandActiveBg = Color(0xFF1E1E1E);
     static const componentCommandListMaxHeight = 400.0;
     static const componentCommandWidth = 640.0;
+    static const componentContainerMaxWidth = 1200.0; /** Widest page content box (Container, SiteHeader bar), margins included. */
     static const componentDataTableCardGap = 12.0;
     static const componentDataTableHeaderBg = Color(0xFF111111); /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     static const componentDataTableRowHeight = 48.0;
@@ -150,11 +152,15 @@ class MonodotDark {
     static const componentSegmentedBg = Color(0xFF1E1E1E);
     static const componentSegmentedRadius = 999.0;
     static const componentSegmentedSelectedBg = Color(0xFF111111);
+    static const componentSelectionBarColor = Color(0xFFFFFFFF);
+    static const componentSelectionBarWidth = 2.0; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    static const componentSelectionFontWeight = FontWeight.w500;
     static const componentSheetHandle = Color(0xFF6B6B6B);
     static const componentSheetMaxWidth = 640.0;
     static const componentSidebarActiveIcon = Color(0xFFFFFFFF);
     static const componentSidebarWidth = 248.0;
     static const componentSidebarWidthCollapsed = 80.0;
+    static const componentSkeletonBg = Color(0xFF262626); /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     static const componentSkeletonDuration = Duration(milliseconds: 1600);
     static const componentSliderFill = Color(0xFFFFFFFF);
     static const componentSliderThumb = 20.0;

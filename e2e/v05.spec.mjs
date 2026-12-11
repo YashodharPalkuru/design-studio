@@ -73,7 +73,7 @@ test('Charts fill their container, resize, and switch to a table', async ({ page
   const table = page.getByRole('table');
   await expect(table.getByRole('row')).toHaveCount(5);
   await expect(table.getByRole('cell', { name: '₹1.85 L' }).first()).toBeVisible();
-  await page.getByRole('button', { name: /Chart/ }).click();
+  await page.getByRole('button', { name: /Table/ }).click(); // same toggle; aria-pressed back to false
   await expect(page.getByRole('img', { name: /^Line chart/ })).toBeVisible();
 });
 
@@ -95,10 +95,62 @@ for (const theme of ['dark', 'light']) {
     await page.evaluate(() => document.fonts.ready);
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0].target}`)).toEqual([]);
-    const toTable = page.getByRole('button', { name: /^Table/ });
+    const toTable = page.getByRole('button', { name: /^Table/, pressed: false });
     while (await toTable.count()) await toTable.first().click();
     await expect(page.getByRole('table')).toHaveCount(5);
     const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+// Audit round 1 fixes (charts).
+test('Chart toggle keeps its name; aria-pressed carries the state', async ({ page }) => {
+  await mount(page, `return h(M.BarChart, { title: 'Spend', data: ${data}, x: 'm', series: [{ key: 'spend', label: 'Spend' }] })`);
+  const btn = page.getByRole('button', { name: 'Table view of bar chart' });
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  await btn.click();
+  await expect(page.getByRole('button', { name: 'Table view of bar chart' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('table')).toBeVisible();
+});
+
+test('Donut: grey ramp by default, largest first, smallest fold into a hatched Other; categorical is opt-in', async ({ page }) => {
+  const d = `[{ label: 'FD', value: 5 }, { label: 'Gold', value: 2 }, { label: 'MF', value: 40 }, { label: 'EPF', value: 30 }, { label: 'Cash', value: 1 }, { label: 'Stocks', value: 20 }, { label: 'Bonds', value: 3 }]`;
+  await mount(page, `return h('div', null, h(M.DonutChart, { title: 'Assets', data: ${d} }), h(M.DonutChart, { title: 'Cat', palette: 'categorical', data: ${d}.slice(0, 3) }))`);
+  const first = page.locator('.md-chart').first();
+  await expect(first.locator('.md-donut-name')).toHaveText(['MF', 'EPF', 'Stocks', 'FD', 'Bonds', 'Other']);
+  const fills = await first.locator('.md-donut-svg > path').evaluateAll((ps) => ps.map((p) => p.getAttribute('fill')));
+  expect(fills.slice(0, 5)).toEqual([7, 6, 5, 4, 3].map((k) => `var(--chart-seq-${k})`));
+  expect(fills[5]).toMatch(/^url\(#/);
+  expect(fills.join()).not.toMatch(/chart-cat/);
+  expect(await first.locator('.md-donut-svg > path').first().getAttribute('stroke')).toBe('var(--surface)');
+  expect(await page.locator('.md-chart').nth(1).locator('.md-donut-svg > path').first().getAttribute('fill')).toBe('var(--chart-cat-1)');
+  const [other, mono3] = await page.evaluate(() => ['--chart-other', '--chart-mono-3'].map((v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim().toLowerCase()));
+  expect(other).not.toBe(mono3);
+});
+
+test('Axis ticks use one unit (₹0.5 L … ₹2 L) with formatCompactINR', async ({ page }) => {
+  await mount(page, `return h(M.LineChart, { title: 'Cash flow', data: ${data}, x: 'm', series: [{ key: 'income', label: 'Income' }], format: M.india.formatCompactINR, zero: true })`);
+  const ticks = await page.locator('.md-chart-svg text[dy="0.32em"][text-anchor="end"]').allTextContents();
+  expect(ticks).toEqual(['₹0', '₹0.5 L', '₹1 L', '₹1.5 L', '₹2 L']);
+});
+
+test('Charts at 200% text size: labels stay inside the figure, donut centre does not overlap', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 1200 });
+  await page.goto('/harness');
+  await page.addStyleTag({ content: 'html { font-size: 32px !important }' });
+  await page.evaluate(([d]) => {
+    const M = window.Monodot, h = React.createElement; const data = new Function('return ' + d)();
+    ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { width: 720 } },
+      h(M.LineChart, { title: 'Region', data: data.map((r) => ({ ...r, other: r.spend / 2 })), x: 'm', series: [{ key: 'income', label: 'North region' }, { key: 'spend', label: 'South' }], format: (v) => M.india.formatINR(v, { fractionDigits: 0 }) }),
+      h(M.BarChart, { title: 'Cities', data: [{ c: 'Pune', v: 4 }, { c: 'Delhi', v: 7 }], x: 'c', series: [{ key: 'v', label: 'V' }], orientation: 'horizontal' }),
+      h(M.DonutChart, { title: 'Assets', data: [{ label: 'A', value: 3 }, { label: 'B', value: 1 }], format: M.india.formatCompactINR })));
+  }, [data]);
+  await page.waitForSelector('.md-donut-svg');
+  await page.evaluate(() => document.fonts.ready);
+  const out = await page.evaluate(() => [...document.querySelectorAll('.md-chart-svg:not(.md-donut-svg)')].flatMap((svg) => { const b = svg.getBoundingClientRect();
+    return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1; }).map((t) => t.textContent); }));
+  expect(out).toEqual([]);
+  // Glyph extents from baseline and font size: label descenders (0.25em) stay above the value's cap height (0.75em).
+  const [l, v] = await page.locator('.md-donut-svg text').evaluateAll((ts) => ts.map((t) => ({ y: Number(t.getAttribute('y')), f: parseFloat(getComputedStyle(t).fontSize) })));
+  expect(l.y + 0.25 * l.f).toBeLessThanOrEqual(v.y - 0.75 * v.f);
+});

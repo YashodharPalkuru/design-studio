@@ -13,9 +13,9 @@ public class MonodotLight {
     public static let colorAccentSoft = UIColor(red: 0.992, green: 0.937, blue: 0.925, alpha: 1)
     public static let colorAccentText = UIColor(red: 0.816, green: 0.165, blue: 0.024, alpha: 1)
     public static let colorBg = UIColor(red: 0.949, green: 0.949, blue: 0.949, alpha: 1)
-    public static let colorChartAxis = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Baseline and axis line. */
+    public static let colorChartAxis = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1) /** Baseline and axis line. */
     public static let colorChartCat1 = UIColor(red: 0.200, green: 0.482, blue: 0.816, alpha: 1) /** Categorical slot 1 (blue). Assign in order, never cycle. */
-    public static let colorChartCat2 = UIColor(red: 0.765, green: 0.518, blue: 0.024, alpha: 1) /** Categorical slot 2 (amber). Assign in order, never cycle. */
+    public static let colorChartCat2 = UIColor(red: 0.729, green: 0.494, blue: 0.020, alpha: 1) /** Categorical slot 2 (amber). Assign in order, never cycle. */
     public static let colorChartCat3 = UIColor(red: 0.502, green: 0.200, blue: 0.522, alpha: 1) /** Categorical slot 3 (pink). Assign in order, never cycle. */
     public static let colorChartCat4 = UIColor(red: 0.008, green: 0.416, blue: 0.180, alpha: 1) /** Categorical slot 4 (green). Assign in order, never cycle. */
     public static let colorChartCat5 = UIColor(red: 0.376, green: 0.251, blue: 0.631, alpha: 1) /** Categorical slot 5 (violet). Assign in order, never cycle. */
@@ -35,7 +35,7 @@ public class MonodotLight {
     public static let colorChartMono1 = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1) /** Monochrome series 1 (default). Max 3 mono series. */
     public static let colorChartMono2 = UIColor(red: 0.251, green: 0.251, blue: 0.251, alpha: 1)
     public static let colorChartMono3 = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
-    public static let colorChartOther = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Folded "Other" series, after the last cat slot. */
+    public static let colorChartOther = UIColor(red: 0.431, green: 0.431, blue: 0.431, alpha: 1) /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
     public static let colorChartSeq1 = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1) /** Sequential (magnitude), 1 = least. Neutral, one hue. */
     public static let colorChartSeq2 = UIColor(red: 0.769, green: 0.769, blue: 0.769, alpha: 1)
     public static let colorChartSeq3 = UIColor(red: 0.631, green: 0.631, blue: 0.631, alpha: 1)
@@ -49,7 +49,7 @@ public class MonodotLight {
     public static let colorInk3 = UIColor(red: 0.541, green: 0.541, blue: 0.541, alpha: 1)
     public static let colorInverse = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let colorLine = UIColor(red: 0.871, green: 0.871, blue: 0.871, alpha: 1)
-    public static let colorLineStrong = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
+    public static let colorLineStrong = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1) /** Control borders and range tracks. 3.8:1 on bg, 3.5:1 on surface-2 (WCAG 1.4.11 with margin; #8c8c8c was 3.00 and 2.74). */
     public static let colorNeutral0 = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let colorNeutral100 = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1)
     public static let colorNeutral1000 = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
@@ -58,6 +58,7 @@ public class MonodotLight {
     public static let colorNeutral450 = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
     public static let colorNeutral50 = UIColor(red: 0.949, green: 0.949, blue: 0.949, alpha: 1)
     public static let colorNeutral500 = UIColor(red: 0.541, green: 0.541, blue: 0.541, alpha: 1)
+    public static let colorNeutral550 = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let colorNeutral600 = UIColor(red: 0.431, green: 0.431, blue: 0.431, alpha: 1)
     public static let colorNeutral650 = UIColor(red: 0.420, green: 0.420, blue: 0.420, alpha: 1)
     public static let colorNeutral700 = UIColor(red: 0.333, green: 0.333, blue: 0.333, alpha: 1)
@@ -80,7 +81,7 @@ public class MonodotLight {
     public static let componentBadgeHeight = CGFloat(24)
     public static let componentBadgeRadius = CGFloat(999)
     public static let componentButtonBgPrimary = UIColor(red: 0.816, green: 0.165, blue: 0.024, alpha: 1)
-    public static let componentButtonBorderSecondary = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
+    public static let componentButtonBorderSecondary = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let componentButtonFgPrimary = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentButtonHeightMd = CGFloat(48)
     public static let componentButtonHeightSm = CGFloat(36)
@@ -99,13 +100,14 @@ public class MonodotLight {
     public static let componentCardValueTabular = CGFloat(1) /** 1 = tabular (fixed-width) figures for the card value, so digits line up and do not jump. */
     public static let componentCardValueTracking = CGFloat(-0.02) /** Letter-spacing of the card value, in em (multiply by the font size). */
     public static let componentCheckboxBgChecked = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
-    public static let componentCheckboxBorder = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
+    public static let componentCheckboxBorder = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let componentCheckboxMark = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let componentCheckboxRadius = CGFloat(6)
     public static let componentCheckboxSize = CGFloat(20)
     public static let componentCommandActiveBg = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1)
     public static let componentCommandListMaxHeight = CGFloat(400)
     public static let componentCommandWidth = CGFloat(640)
+    public static let componentContainerMaxWidth = CGFloat(1200) /** Widest page content box (Container, SiteHeader bar), margins included. */
     public static let componentDataTableCardGap = CGFloat(12)
     public static let componentDataTableHeaderBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1) /** Sticky header background; matches the table body (surface) so header and rows read as one block. */
     public static let componentDataTableRowHeight = CGFloat(48)
@@ -124,7 +126,7 @@ public class MonodotLight {
     public static let componentIconButtonSize = CGFloat(48)
     public static let componentIconButtonSizeSm = CGFloat(36)
     public static let componentInputBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
-    public static let componentInputBorder = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
+    public static let componentInputBorder = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let componentInputBorderError = UIColor(red: 0.816, green: 0.165, blue: 0.024, alpha: 1)
     public static let componentInputHeight = CGFloat(48)
     public static let componentInputPaddingX = CGFloat(16)
@@ -143,19 +145,23 @@ public class MonodotLight {
     public static let componentProgressFill = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let componentProgressHeight = CGFloat(4)
     public static let componentProgressIndeterminateDuration = TimeInterval(1.4)
-    public static let componentProgressTrack = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+    public static let componentProgressTrack = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     public static let componentSegmentedBg = UIColor(red: 0.910, green: 0.910, blue: 0.910, alpha: 1)
     public static let componentSegmentedRadius = CGFloat(999)
     public static let componentSegmentedSelectedBg = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
-    public static let componentSheetHandle = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1)
+    public static let componentSelectionBarColor = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
+    public static let componentSelectionBarWidth = CGFloat(2) /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    public static let componentSelectionFontWeight = CGFloat(500)
+    public static let componentSheetHandle = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1)
     public static let componentSheetMaxWidth = CGFloat(640)
     public static let componentSidebarActiveIcon = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let componentSidebarWidth = CGFloat(248)
     public static let componentSidebarWidthCollapsed = CGFloat(80)
+    public static let componentSkeletonBg = UIColor(red: 0.871, green: 0.871, blue: 0.871, alpha: 1) /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     public static let componentSkeletonDuration = TimeInterval(1.6)
     public static let componentSliderFill = UIColor(red: 0.000, green: 0.000, blue: 0.000, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)
-    public static let componentSliderTrack = UIColor(red: 0.549, green: 0.549, blue: 0.549, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
+    public static let componentSliderTrack = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1) /** Unfilled track. line-strong keeps 3:1 against the page (WCAG 1.4.11): the track shows the whole range. */
     public static let componentSnackbarActionMinDuration = TimeInterval(10) /** Messages with an action stay at least this long (Material 3). */
     public static let componentSnackbarDuration = TimeInterval(6)
     public static let componentSpinnerDuration = TimeInterval(0.9)

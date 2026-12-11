@@ -339,3 +339,175 @@ for (const theme of ['dark', 'light']) {
     expect(res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([]);
   });
 }
+
+// ---- Audit round 1: dates, tree, command palette, motion ----
+test('Calendar: month buttons at min/max keep focus (aria-disabled), Escape still closes; RTL arrows', async ({ page }) => {
+  await mount(page, `return h('div', null, h(M.DatePicker, { label: 'Due date', today: '2026-12-10', min: '2026-12-05', max: '2027-01-20' }))`);
+  const btn = page.getByRole('button', { name: 'Choose date' });
+  await btn.click();
+  const prev = page.getByRole('button', { name: 'Previous month' });
+  await expect(prev).toHaveAttribute('aria-disabled', 'true');
+  await prev.focus(); await page.keyboard.press('Enter');
+  await expect(prev).toBeFocused(); await expect(page.locator('.md-cal-title')).toHaveText('December 2026');
+  const next = page.getByRole('button', { name: 'Next month' });
+  await next.focus(); await page.keyboard.press('Enter'); // to January (max month)
+  await expect(next).toHaveAttribute('aria-disabled', 'true'); await expect(next).toBeFocused(); // was: focus fell to <body>
+  await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('[role=dialog]'))).toBe(true); // trap holds
+  await page.locator('.md-date-pop').click({ position: { x: 6, y: 48 } }); // left padding, clear of the rounded corner (Firefox hit-tests the radius)
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden(); await expect(btn).toBeFocused();
+  await mount(page, `return h('div', { dir: 'rtl' }, h(M.Calendar, { today: '2026-12-10', defaultValue: '2026-12-10', label: 'Day' }))`);
+  await page.getByRole('button', { name: /10 December 2026/ }).focus(); await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('button', { name: /11 December 2026/ })).toBeFocused(); // left = forward in RTL
+});
+
+test('DatePicker: JSX label names the dialog, format hint stays next to the error', async ({ page }) => {
+  await mount(page, `return h(M.DatePicker, { label: h('span', null, 'Due ', h('b', null, 'date')), today: '2026-12-10' })`);
+  await page.getByRole('button', { name: 'Choose date' }).click();
+  await expect(page.getByRole('dialog', { name: 'Choose date: Due date' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  const input = page.getByRole('textbox', { name: 'Due date' });
+  await input.fill('31/02/2026'); await input.press('Tab');
+  await expect(page.locator('.md-field-hint')).toHaveText('DD/MM/YYYY');
+  await expect(page.locator('.md-field-error')).toHaveText('Error: Enter a real date, like 31/03/2027');
+  await expect(page.locator('.md-field-error .md-icon')).toHaveCount(1);
+  const ids = (await input.getAttribute('aria-describedby')).split(' ');
+  expect(ids).toHaveLength(2);
+});
+
+test('DateRangePicker at 320px: dates are not clipped; phone sheet has scrim and handle; range band shows', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await mount(page, `return h('div', { style: { padding: 16 } }, h(M.DateRangePicker, { label: 'Statement period', today: '2026-12-10', defaultValue: { start: '2026-12-01', end: '2026-12-10' } }))`);
+  for (const el of await page.locator('.md-daterange input').all()) expect(await el.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  const btn = page.getByRole('button', { name: /Choose dates/ });
+  await btn.click();
+  await expect(page.locator('.md-date-scrim')).toBeVisible(); await expect(page.locator('.md-date-handle')).toBeVisible();
+  expect(await page.locator('td.is-range:not(.is-lo):not(.is-hi)').first().evaluate((e) => getComputedStyle(e).boxShadow)).not.toBe('none');
+  await page.mouse.click(160, 20); // scrim
+  await expect(page.getByRole('dialog')).toBeHidden(); await expect(btn).toBeFocused();
+});
+
+test('Calendar fits a narrow container (cells follow the container, not the viewport)', async ({ page }) => {
+  await mount(page, `return h('div', { style: { width: 240 } }, h(M.Calendar, { today: '2026-12-10', label: 'Day' }))`);
+  const r = await page.locator('.md-cal-grid').evaluate((e) => e.getBoundingClientRect().right - e.parentElement.closest('div[style]').getBoundingClientRect().right);
+  expect(r).toBeLessThanOrEqual(0.5);
+});
+
+test('TreeView: selected bar, Enter toggles parents when selectionMode none, RTL arrows, long labels wrap', async ({ page }) => {
+  await mount(page, `return h('div', null, h(M.TreeView, { label: 'Nav', selectionMode: 'none', items: [{ id: 'a', label: 'Accounts', children: [{ id: 'b', label: 'Bank' }] }] }),
+    h('div', { dir: 'rtl' }, h(M.TreeView, { label: 'RTL', items: [{ id: 'x', label: 'Folder', children: [{ id: 'y', label: 'File' }] }] })),
+    h('div', { style: { width: 200 } }, h(M.TreeView, { label: 'Sel', defaultSelected: ['l'], items: [{ id: 'l', label: 'A very long file name that will not fit on one line.pdf' }] })))`);
+  await page.locator('[data-id="a"]').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('[data-id="a"]')).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Enter'); await expect(page.locator('[data-id="a"]')).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('[data-id="x"]').focus(); await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('[data-id="x"]')).toHaveAttribute('aria-expanded', 'true');
+  const row = page.locator('[data-id="l"] > .md-tree-row');
+  await expect(row).toHaveClass(/md-is-selected/);
+  expect(await row.evaluate((e) => getComputedStyle(e, '::before').width)).not.toBe('auto');
+  expect(await page.locator('[data-id="l"] .md-tree-label').evaluate((e) => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().height > 24)).toBe(true);
+});
+
+test('CommandPalette: active option has a focus ring, IME Enter does not run, footer keys fit', async ({ page }) => {
+  await mount(page, CMD.replace('h(M.CommandPalette, { commands: cmds })', 'h(M.CommandPalette, { commands: cmds, open: true })'));
+  const opt = page.getByRole('option', { name: /Dashboard/ });
+  await expect(opt).toHaveClass(/md-is-active-desc/);
+  expect(await opt.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('solid');
+  await page.getByRole('combobox').dispatchEvent('keydown', { key: 'Enter', isComposing: true, keyCode: 229, bubbles: true });
+  await page.waitForTimeout(50);
+  expect(await page.evaluate(() => window.__ran)).toBe(null);
+  const foot = await page.locator('.md-cmd-foot').boundingBox();
+  for (const k of await page.locator('.md-cmd-foot .md-kbd').all()) { const b = await k.boundingBox(); expect(b.y).toBeGreaterThanOrEqual(foot.y); expect(b.y + b.height).toBeLessThanOrEqual(foot.y + foot.height); expect(b.x - foot.x).toBeGreaterThanOrEqual(20); }
+});
+
+test('Reduced motion stops indeterminate Progress and the Button spinner; LoadingRegion says when it is done', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mount(page, `return h('div', null, h(M.Progress, { label: 'Uploading' }), h(M.Button, { loading: true }, 'Save'))`);
+  expect(await page.locator('.md-progress > span').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  expect(await page.locator('.md-spinner i').first().evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await mount(page, `function Demo() { const [l, setL] = React.useState(false); window.__setL = setL; return h(M.LoadingRegion, { loading: l, label: 'invoices' }, h('p', null, 'Ready')); } return h(Demo)`);
+  const status = page.locator('.md-loading-region [role=status]');
+  await expect(status).toHaveText('');
+  await page.evaluate(() => window.__setL(true)); await expect(status).toHaveText('Loading invoices');
+  await page.evaluate(() => window.__setL(false)); await expect(status).toHaveText('Invoices loaded');
+});
+
+// Audit round 1 fixes (DataTable).
+test('DataTable cards: Sort by and Select all stay available; sort is announced', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await mount(page, TABLE + 'return h(Demo)');
+  await expect(page.locator('.md-dt-cards')).toHaveAttribute('id', /-t$/);
+  expect(await page.getByRole('searchbox', { name: 'Filter rows' }).getAttribute('aria-controls')).toBe(await page.locator('.md-dt-cards').getAttribute('id'));
+  await page.getByRole('combobox', { name: 'Sort by' }).selectOption({ label: 'Amount, high to low' });
+  await expect(page.getByRole('status')).toHaveText('Sorted by Amount, descending');
+  const amts = await page.locator('.md-dt-card').evaluateAll((els) => els.map((e) => Number(e.querySelector('dd.is-num').textContent.replace(/[^\d]/g, ''))));
+  expect(amts).toEqual([...amts].sort((a, b) => b - a));
+  const all = page.getByRole('checkbox', { name: 'Select all (23)' });
+  await all.check();
+  await expect(page.getByText('23 selected')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear selection' }).click();
+  await expect(all).toBeFocused(); // focus is not dropped to <body>
+  await expect(all).not.toBeChecked();
+});
+
+test('DataTable: focus after Clear selection / Clear filters; sort announced; aria-rowcount when paged', async ({ page }) => {
+  await mount(page, TABLE + 'return h(Demo)');
+  const grid = page.getByRole('grid', { name: 'Invoices' });
+  await expect(grid).toHaveAttribute('aria-rowcount', '24');
+  await expect(grid.locator('tbody tr').first()).toHaveAttribute('aria-rowindex', '2');
+  await page.getByRole('navigation', { name: 'Invoices pages' }).getByRole('button', { name: 'Page 2' }).click();
+  await expect(grid.locator('tbody tr').first()).toHaveAttribute('aria-rowindex', '12');
+  await page.getByRole('columnheader', { name: /Invoice/ }).getByRole('button').click();
+  await expect(page.getByRole('status')).toHaveText('Sorted by Invoice, ascending');
+  await page.getByRole('checkbox', { name: 'Select row Invoice 1', exact: true }).check();
+  await page.getByRole('button', { name: 'Clear selection' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Select all rows' })).toBeFocused();
+  await page.getByRole('searchbox', { name: 'Filter rows' }).fill('zzz');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.getByRole('searchbox', { name: 'Filter rows' })).toBeFocused();
+  await expect(page.getByRole('searchbox', { name: 'Filter rows' })).toHaveValue('');
+});
+
+test('DataTable: sticky header never covers the focused cell', async ({ page }) => {
+  await mount(page, TABLE + 'return h(Demo)');
+  await page.getByRole('combobox', { name: 'Rows per page' }).selectOption('25');
+  await page.getByRole('rowheader', { name: 'Invoice 1', exact: true }).focus();
+  for (let i = 0; i < 15; i++) await page.keyboard.press('ArrowDown');
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('ArrowUp');
+    const gap = await page.evaluate(() => { const a = document.activeElement.closest('[data-cell]').getBoundingClientRect(); const t = document.querySelector('.md-dt-table thead').getBoundingClientRect(); return a.top - t.bottom; });
+    expect(gap).toBeGreaterThanOrEqual(-0.5);
+  }
+});
+
+test('DataTable header: labels share one baseline; select column shrinks to its checkbox', async ({ page }) => {
+  await mount(page, TABLE + 'return h(Demo)');
+  const tops = await page.locator('.md-dt-table thead th').evaluateAll((ths) => ths.slice(1).map((th) => { const w = document.createTreeWalker(th, NodeFilter.SHOW_TEXT); const n = w.nextNode(); const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().top; }));
+  for (const t of tops) expect(Math.abs(t - tops[0])).toBeLessThanOrEqual(0.5);
+  const w = await page.locator('.md-dt-table thead th.md-dt-sel').evaluate((el) => el.getBoundingClientRect().width);
+  expect(w).toBeLessThanOrEqual(64); // 44px hit target + cell padding, not a stretched column
+});
+
+test('DataTable: RTL arrows follow the visual direction', async ({ page }) => {
+  await mount(page, TABLE + `return h('div', { dir: 'rtl' }, h(Demo))`);
+  await page.getByRole('rowheader', { name: 'Invoice 1', exact: true }).focus(); // cell 1-1
+  await page.keyboard.press('ArrowLeft'); // visually left = next column (City) in RTL
+  await expect(page.locator('[data-cell="1-2"]')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('rowheader', { name: 'Invoice 1', exact: true })).toBeFocused();
+});
+
+test('DataTable without row ids: keys are stable across pages and bulk actions; custom error node is kept', async ({ page }) => {
+  await mount(page, `const rows = Array.from({ length: 12 }, (_, i) => ({ name: 'Item ' + (i + 1) }));
+    function Demo() { const [sel, setSel] = React.useState([]); window.__sel = sel;
+      return h(M.DataTable, { caption: 'Items', columns: [{ key: 'name', label: 'Name' }], rows, selectable: true, selected: sel, onSelectedChange: setSel, rowLabel: (r) => r.name, pageSizes: [5],
+        bulkActions: (rs) => h('span', { id: 'bulk' }, rs.map((r) => r.name).join(',')) }); } return h(Demo)`);
+  await page.getByRole('navigation', { name: 'Items pages' }).getByRole('button', { name: 'Page 2' }).click();
+  await page.getByRole('checkbox', { name: 'Select row Item 6', exact: true }).check();
+  await expect(page.locator('#bulk')).toHaveText('Item 6');
+  await page.getByRole('navigation', { name: 'Items pages' }).getByRole('button', { name: 'Page 1' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Select row Item 1', exact: true })).not.toBeChecked();
+  await mount(page, `return h(M.DataTable, { caption: 'X', columns: [{ key: 'a', label: 'A' }], error: h('span', { id: 'err' }, 'Bank feed is down.') })`);
+  await expect(page.locator('#err')).toHaveText('Bank feed is down.');
+});

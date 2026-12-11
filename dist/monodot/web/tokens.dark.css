@@ -17,6 +17,7 @@
   --component-input-bg: #111111;
   --component-input-border: #6b6b6b;
   --component-input-border-error: #ff5438;
+  --component-container-max-width: 1200px; /** Widest page content box (Container, SiteHeader bar), margins included. */
   --component-card-radius: 28px;
   --component-card-padding: 24px;
   --component-card-bg: #111111;
@@ -110,9 +111,13 @@
   --component-page-transition-duration: 240ms;
   --component-page-transition-distance: 8px;
   --component-page-transition-easing: cubic-bezier(0, 0, 0, 1);
+  --component-selection-bar-width: 2px; /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+  --component-selection-bar-color: #ffffff;
+  --component-selection-font-weight: 500;
+  --component-skeleton-bg: #262626; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+  --component-skeleton-duration: 1600ms;
   --component-spinner-duration: 900ms;
   --component-spinner-stagger: 150ms;
-  --component-skeleton-duration: 1600ms;
   --component-hit-min: 44px; /** Minimum pointer hit area. Visually small controls extend their hit area to this size. */
   --breakpoint-sm: 600px;
   --breakpoint-md: 905px;
@@ -153,6 +158,7 @@
   --neutral-400: #a6a6a6;
   --neutral-450: #8c8c8c;
   --neutral-500: #8a8a8a;
+  --neutral-550: #7a7a7a;
   --neutral-600: #6e6e6e;
   --neutral-650: #6b6b6b;
   --neutral-700: #555555;
@@ -190,7 +196,7 @@
   --chart-cat-4: #1b9247; /** Categorical slot 4 (green). Assign in order, never cycle. */
   --chart-cat-5: #8264c8; /** Categorical slot 5 (violet). Assign in order, never cycle. */
   --chart-cat-6: #018d87; /** Categorical slot 6 (teal). Assign in order, never cycle. */
-  --chart-other: #6b6b6b; /** Folded "Other" series, after the last cat slot. */
+  --chart-other: #8c8c8c; /** Folded "Other" slice (donut, with a hatch). Distinct from mono-3 and the seq ramp ends; 3:1 on surface. */
   --chart-seq-1: #2e2e2e; /** Sequential (magnitude), 1 = least. Neutral, one hue. */
   --chart-seq-2: #4a4a4a;
   --chart-seq-3: #696969;

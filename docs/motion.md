@@ -31,14 +31,15 @@ CSS: `var(--duration-base)`, `var(--ease-enter)`, `var(--motion-distance-md)`. R
 
 ## Reduced motion
 
-`tokens.css` has a global `prefers-reduced-motion: reduce` rule that cuts every animation and transition to 1ms. Components also turn their own keyframes off (`animation: none`), so nothing moves at all:
+`monodot.css` has a `prefers-reduced-motion: reduce` rule that cuts every Monodot animation and transition to 1ms. It matches Monodot elements only (classes starting `md-`, plus the class-less parts of Progress and the Button spinner); your own elements are not touched. Components also turn their own keyframes off (`animation: none`), so nothing moves at all:
 
 | Pattern | Normal | Reduced motion |
 |---|---|---|
 | Page transition | fade + 8px rise, 240ms | appears at once |
 | Dialog, sheet, date picker, toast | fade + short rise | appears at once |
 | Skeleton | opacity pulse | static grey |
-| Spinner (Button `loading`) | three dots blink | static; `aria-busy` still set |
+| Spinner (Button `loading`) | three dots blink | three solid dots; `aria-busy` still set |
+| Progress, indeterminate | segment slides along the track | still segment in the middle of the track (not at the start, so it does not read as "30% done") |
 | Tree chevron | rotates 160ms | snaps |
 
 In code: `usePrefersReducedMotion()` (web) and `useReducedMotion()` (React Native) return `true` when the OS setting is on.
@@ -63,4 +64,4 @@ import { PageTransition } from '@studio/monodot-react/motion';
 | > 2s or unknown | Skeleton + progress text, or `Progress` when you know the percentage | `Progress` |
 | Background save | Toast when done (`toast.promise`) | `useToast` |
 
-`LoadingRegion` shows the fallback only after `delay` (300ms), keeps it at least `minDuration` (500ms) so it does not flicker, sets `aria-busy`, and announces "Loading <label>" once. Skeletons are `aria-hidden`.
+`LoadingRegion` shows the fallback only after `delay` (300ms), keeps it at least `minDuration` (500ms) so it does not flicker, sets `aria-busy`, and announces "Loading <label>" once and "<Label> loaded" when it ends (polite status; focus does not move). `loadingText` and `loadedText` replace both messages, for example in Hindi. Skeletons are `aria-hidden`.

@@ -871,6 +871,21 @@
         "$value": "{color.danger-text}"
       }
     },
+    "container": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        },
+        "$description": "Widest page content box (Container, SiteHeader bar), margins included.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
     "card": {
       "radius": {
         "$type": "dimension",
@@ -1750,6 +1765,51 @@
         }
       }
     },
+    "selection": {
+      "bar-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      },
+      "bar-color": {
+        "$type": "color",
+        "$value": "{color.ink}"
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": 500,
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        }
+      }
+    },
+    "skeleton": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.line}",
+        "$description": "Line, not surface-2: surface-2 is 1.09:1 on the light page."
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1.6,
+          "unit": "s"
+        },
+        "$extensions": {
+          "com.figma.scopes": []
+        }
+      }
+    },
     "spinner": {
       "duration": {
         "$type": "duration",
@@ -1765,18 +1825,6 @@
         "$type": "duration",
         "$value": {
           "value": 0.15,
-          "unit": "s"
-        },
-        "$extensions": {
-          "com.figma.scopes": []
-        }
-      }
-    },
-    "skeleton": {
-      "duration": {
-        "$type": "duration",
-        "$value": {
-          "value": 1.6,
           "unit": "s"
         },
         "$extensions": {

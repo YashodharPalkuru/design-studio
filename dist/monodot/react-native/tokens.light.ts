@@ -8,7 +8,7 @@ export const tokens = {
       "padding-x": 24,
       "bg-primary": "#d02a06",
       "fg-primary": "#ffffff",
-      "border-secondary": "#8c8c8c",
+      "border-secondary": "#7a7a7a",
       "radius-primary": 999
     },
     "input": {
@@ -16,8 +16,11 @@ export const tokens = {
       "radius": 8,
       "padding-x": 16,
       "bg": "#ffffff",
-      "border": "#8c8c8c",
+      "border": "#7a7a7a",
       "border-error": "#d02a06"
+    },
+    "container": {
+      "max-width": 1200
     },
     "card": {
       "radius": 28,
@@ -59,10 +62,10 @@ export const tokens = {
       "radius": 6,
       "bg-checked": "#000000",
       "mark": "#ffffff",
-      "border": "#8c8c8c"
+      "border": "#7a7a7a"
     },
     "slider": {
-      "track": "#8c8c8c",
+      "track": "#7a7a7a",
       "fill": "#000000",
       "thumb": 20
     },
@@ -98,7 +101,7 @@ export const tokens = {
     },
     "sheet": {
       "max-width": 640,
-      "handle": "#8c8c8c"
+      "handle": "#7a7a7a"
     },
     "toast": {
       "bg": "#000000",
@@ -127,7 +130,7 @@ export const tokens = {
     },
     "progress": {
       "height": 4,
-      "track": "#8c8c8c",
+      "track": "#7a7a7a",
       "fill": "#000000",
       "indeterminate-duration": 1400,
       "dot-size": 8
@@ -167,12 +170,18 @@ export const tokens = {
       "duration": 240,
       "distance": 8
     },
+    "selection": {
+      "bar-width": 2,
+      "bar-color": "#000000",
+      "font-weight": 500
+    },
+    "skeleton": {
+      "bg": "#dedede",
+      "duration": 1600
+    },
     "spinner": {
       "duration": 900,
       "stagger": 150
-    },
-    "skeleton": {
-      "duration": 1600
     },
     "hit": {
       "min": 44
@@ -221,6 +230,7 @@ export const tokens = {
       "400": "#a6a6a6",
       "450": "#8c8c8c",
       "500": "#8a8a8a",
+      "550": "#7a7a7a",
       "600": "#6e6e6e",
       "650": "#6b6b6b",
       "700": "#555555",
@@ -242,7 +252,7 @@ export const tokens = {
     "ink-2": "#555555",
     "ink-3": "#8a8a8a",
     "line": "#dedede",
-    "line-strong": "#8c8c8c",
+    "line-strong": "#7a7a7a",
     "accent": "#d02a06",
     "on-accent": "#ffffff",
     "accent-text": "#d02a06",
@@ -260,13 +270,13 @@ export const tokens = {
       "highlight": "#d02a06",
       "cat": {
         "1": "#337bd0",
-        "2": "#c38406",
+        "2": "#ba7e05",
         "3": "#803385",
         "4": "#026a2e",
         "5": "#6040a1",
         "6": "#018d87"
       },
-      "other": "#8c8c8c",
+      "other": "#6e6e6e",
       "seq": {
         "1": "#e8e8e8",
         "2": "#c4c4c4",
@@ -288,7 +298,7 @@ export const tokens = {
         "pos-3": "#0961bb"
       },
       "grid": "#dedede",
-      "axis": "#8c8c8c",
+      "axis": "#7a7a7a",
       "label": "#555555"
     }
   },

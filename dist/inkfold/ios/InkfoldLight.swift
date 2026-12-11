@@ -106,6 +106,7 @@ public class InkfoldLight {
     public static let componentCommandActiveBg = UIColor(red: 0.937, green: 0.906, blue: 0.855, alpha: 1)
     public static let componentCommandListMaxHeight = CGFloat(400)
     public static let componentCommandWidth = CGFloat(640)
+    public static let componentContainerMaxWidth = CGFloat(1200) /** Widest page content box (Container, SiteHeader bar), margins included. */
     public static let componentDataTableCardGap = CGFloat(12)
     public static let componentDataTableHeaderBg = UIColor(red: 0.969, green: 0.949, blue: 0.914, alpha: 1) /** Sticky header background; matches the page. */
     public static let componentDataTableRowHeight = CGFloat(48)
@@ -147,11 +148,15 @@ public class InkfoldLight {
     public static let componentSegmentedBg = UIColor(red: 0.937, green: 0.906, blue: 0.855, alpha: 1)
     public static let componentSegmentedRadius = CGFloat(999)
     public static let componentSegmentedSelectedBg = UIColor(red: 1.000, green: 0.992, blue: 0.973, alpha: 1)
+    public static let componentSelectionBarColor = UIColor(red: 0.118, green: 0.102, blue: 0.086, alpha: 1)
+    public static let componentSelectionBarWidth = CGFloat(2) /** Selected item marker (tree, command palette, presets): an ink bar on the inline-start edge. A fill alone is under 3:1. */
+    public static let componentSelectionFontWeight = CGFloat(500)
     public static let componentSheetHandle = UIColor(red: 0.549, green: 0.498, blue: 0.431, alpha: 1)
     public static let componentSheetMaxWidth = CGFloat(640)
     public static let componentSidebarActiveIcon = UIColor(red: 0.184, green: 0.416, blue: 0.290, alpha: 1)
     public static let componentSidebarWidth = CGFloat(248)
     public static let componentSidebarWidthCollapsed = CGFloat(80)
+    public static let componentSkeletonBg = UIColor(red: 0.890, green: 0.847, blue: 0.780, alpha: 1) /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
     public static let componentSkeletonDuration = TimeInterval(1.6)
     public static let componentSliderFill = UIColor(red: 0.184, green: 0.416, blue: 0.290, alpha: 1)
     public static let componentSliderThumb = CGFloat(20)

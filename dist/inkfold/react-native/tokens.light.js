@@ -19,6 +19,9 @@ export const tokens = {
       "border": "#8c7f6e",
       "border-error": "#2f6a4a"
     },
+    "container": {
+      "max-width": 1200
+    },
     "card": {
       "radius": 28,
       "padding": 24,
@@ -165,12 +168,18 @@ export const tokens = {
       "duration": 280,
       "distance": 8
     },
+    "selection": {
+      "bar-width": 2,
+      "bar-color": "#1e1a16",
+      "font-weight": 500
+    },
+    "skeleton": {
+      "bg": "#e3d8c7",
+      "duration": 1600
+    },
     "spinner": {
       "duration": 900,
       "stagger": 150
-    },
-    "skeleton": {
-      "duration": 1600
     },
     "hit": {
       "min": 44
