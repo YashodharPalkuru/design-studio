@@ -74,7 +74,10 @@ export const type = {
   h3: { size: 60, weight: 600, tracking: -0.01, lineHeight: 1.15, role: 'sans' },
   body: { size: 56, weight: 500, tracking: -0.005, lineHeight: 1.3, role: 'sans' },
   caption: { size: 54, weight: 600, tracking: 0, lineHeight: 1.3, role: 'sans' },
-  label: { size: 40, weight: 400, tracking: 0.08, lineHeight: 1.2, role: 'mono' },
+  /** On-screen key word (caption rail, keyword pill). 92 px: larger covers the picture (Bit visual standard v1.0). */
+  keyword: { size: 92, weight: 600, tracking: -0.035, lineHeight: 1.08, role: 'sans' },
+  /** Labels 40-45 px (44). labelS is for small credits only. */
+  label: { size: 44, weight: 400, tracking: 0.08, lineHeight: 1.2, role: 'mono' },
   labelS: { size: 32, weight: 400, tracking: 0.08, lineHeight: 1.2, role: 'mono' },
 } as const;
 export type TypeName = keyof typeof type;
@@ -83,7 +86,8 @@ export type TypeName = keyof typeof type;
 export const space = { 0: 0, 1: 8, 2: 16, 3: 24, 4: 32, 5: 48, 6: 64, 7: 96, 8: 128, 9: 192 } as const;
 export const radius = { none: 0, sm: 8, md: 16, lg: 28, pill: 999 } as const;
 /** Strokes for lines, axes, arrows, avatar outlines. */
-export const stroke = { hair: 2, thin: 4, base: 6, bold: 10 } as const;
+/** Lines >= 6 px; lines that carry meaning 8-12 px; hair is for axes and decoration only. */
+export const stroke = { hair: 2, thin: 6, base: 8, bold: 10 } as const;
 
 /** Flat system: shadows are a 1-step lift only, never glow. Dark mode uses a border instead. */
 export const shadow = {
@@ -129,7 +133,7 @@ export const grid = {
   margin: 128, // ~6.7% of 1920: inside YouTube title-safe
   gutter: 32,
   dot: { spacing: 36, radius: 2.4 },
-  safe: { x: 0.05, y: 0.05 },
+  safe: { x: 0.05, y: 0.07 }, // 5% sides, 7% top/bottom (96 / 75 px at 1080p)
 } as const;
 
 export const tokens = { color, avatar, family, numberFace, script, type, space, radius, stroke, shadow, motion, grid } as const;
