@@ -11,7 +11,7 @@ export const person = {
   eyebrow: 'Agentic engineering · Hyderabad, India',
   location: 'Hyderabad, India',
   headline: 'I make engineering teams agentic.',
-  intro: '11+ years building enterprise platforms. I built a vendor-agnostic API platform that works across enterprise systems, take features from spec to tested code in days with AI agents, and teach teams to work the same way.',
+  intro: '11+ years building enterprise platforms. I built a vendor-agnostic API platform that works across enterprise systems, take features from spec to tested code in days with AI agents, and mentor teams to work the same way.',
 };
 
 export const links = [
@@ -64,12 +64,12 @@ export const sow = {
 };
 
 export const shift = {
-  title: 'I learn it first. Then I teach it.',
-  lede: 'Tools change every month. The 6 engineers on my team now build with AI agents because I tried each practice on real features first, kept what worked and taught it.',
+  title: 'I go first, then I mentor the team through it.',
+  lede: 'AI tools change every week. The 6 engineers on my team moved from standard development to agentic workflows because I tested each practice on real features first, kept what worked, and mentored them through it.',
   steps: [
-    { t: 'Learn', b: 'Try the tool on real production work, not demos.' },
-    { t: 'Codify', b: 'Write down what works: specs, prompts, review checklists, gates.' },
-    { t: 'Teach', b: 'Pair, review and coach until the team runs the workflow on its own.' },
+    { t: 'Learn', b: 'Try each new tool on real work, not demos, and keep only what holds up.' },
+    { t: 'Codify', b: 'Turn what works into shared practice: specs, prompts, review checklists, gates.' },
+    { t: 'Mentor', b: 'Pair, review and guide each engineer until the workflow is their own.' },
   ],
 };
 
