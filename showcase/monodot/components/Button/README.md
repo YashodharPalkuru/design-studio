@@ -10,6 +10,7 @@ Shape (decided 2026-12-10, "Mix"): primary at 48px is a **pill**; secondary, inv
 | `secondary` (default) | Everything else. | `line-strong` border, `ink` |
 | `inverse` | Strong emphasis when red would mean danger/record. | `inverse`, `on-inverse` |
 | `ghost` | Low-stakes: Skip, Later. | `ink`, no border |
+| `danger` | Destructive actions: Delete, Remove. Outlined, never filled like primary. | `accent` border, `accent-text` |
 
 - Sizes: `md` 48px (default, touch), `sm` 36px (dense desktop).
 - Label: verb, 1 to 2 words, UPPERCASE via CSS. Write it in sentence case in code.
