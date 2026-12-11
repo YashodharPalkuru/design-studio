@@ -2,15 +2,15 @@
 // Review composition (BitMathDemo), not channel content. Original Monodot look.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from 'remotion';
-import tokens from '../tokens.ts';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { Ground } from '../components/basics.tsx';
-import { Camera } from './Camera.tsx';
-import { Equation, Tex, stepBox } from './Equation.tsx';
-import { Axes, Plot, Segment, TrackerDot, axesMap } from './Graph.tsx';
-import { smooth, span } from './rate.ts';
-import type { MathTone } from './colors.ts';
+import tokens from '../../video-core/tokens.ts';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { Ground } from '../../video-core/components/basics.tsx';
+import { Camera } from '../../video-math/Camera.tsx';
+import { Equation, Tex, stepBox } from '../../video-math/Equation.tsx';
+import { Axes, Plot, Segment, TrackerDot, axesMap } from '../../video-math/Graph.tsx';
+import { smooth, span } from '../../video-math/rate.ts';
+import type { MathTone } from '../../video-math/colors.ts';
 
 export const MATH_DEMO_FRAMES = 600; // 20 s at 30 fps
 const STEPS = [

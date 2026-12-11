@@ -2,15 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import tokens from '../src/bit/tokens.ts';
-import { buildBitTheme, fontStacks } from '../src/bit/theme.ts';
+import tokens from '../src/video-core/tokens.ts';
+import { buildBitTheme, fontStacks } from '../src/video-core/theme.ts';
 import { Story, localize, speakable, toJsonSchema } from '../src/bit/storyboard/schema.ts';
 import { estimate, fromCharAlignment, fromMarks, scriptText, segments, toSsml } from '../src/bit/storyboard/voice.ts';
 import { buildPlan } from '../src/bit/storyboard/plan.ts';
-import { curve, exitPoint, ticks } from '../src/bit/geometry.ts';
+import { curve, exitPoint, ticks } from '../src/video-core/geometry.ts';
 import { POSES, armPoints } from '../src/bit/avatar-poses.ts';
 import { EXPRESSIONS, FACES, LOOKS, OUTFITS, OUTFIT_TOPICS, POSE_FACE, POSE_NAMES, isBlinking, legPoints, mixPose, mouthOpen } from '../src/bit/avatar/rig.ts';
-import { fontFiles } from '../src/bit/fonts.ts';
+import { fontFiles } from '../src/video-core/fonts.ts';
 import { contrast } from '../src/core/color.js';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -142,7 +142,7 @@ test('schema: Avatar v2 props + PointerHand validate', () => {
 });
 
 test('icons: 150+ objects, every part parses, inside the 48 grid, at most one red colour', async () => {
-  const { ICONS, ICON_NAMES, CATEGORIES, parsePart, iconSvg } = await import('../src/bit/icons/library.ts');
+  const { ICONS, ICON_NAMES, CATEGORIES, parsePart, iconSvg } = await import('../src/video-core/icons/library.ts');
   assert.ok(ICON_NAMES.length >= 150, `only ${ICON_NAMES.length} icons`);
   for (const c of CATEGORIES) assert.ok(ICON_NAMES.some((n) => ICONS[n].cat === c), c);
   for (const n of ICON_NAMES) {
@@ -159,7 +159,7 @@ test('icons: 150+ objects, every part parses, inside the 48 grid, at most one re
 });
 
 test('diagram maths: waves stay in range, polyline length, slab anchor, tangents touch both circles', async () => {
-  const { WAVES, waveAt, wavePath, polyline, slab, tangents } = await import('../src/bit/diagrams/math.ts');
+  const { WAVES, waveAt, wavePath, polyline, slab, tangents } = await import('../src/video-core/diagrams/math.ts');
   for (const k of WAVES) for (let u = 0; u < 3; u += 0.013) { const v = waveAt(k, u); assert.ok(v >= -1.0001 && v <= 1.0001, `${k} ${v}`); }
   assert.match(wavePath('square', { w: 100, amp: 10, cycles: 1 }), /^M /);
   const pl = polyline([{ x: 0, y: 0 }, { x: 30, y: 0 }, { x: 30, y: 40 }]); assert.equal(pl.length, 70); assert.deepEqual({ x: pl.at(50).x, y: pl.at(50).y }, { x: 30, y: 20 });

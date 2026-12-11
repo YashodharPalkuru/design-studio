@@ -1,10 +1,10 @@
 // Geometry marks in screen px (1080 reference): curly brace, angle arc / right angle, dimension line. All draw on.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
 import { smooth, span } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../tokens.ts';
+import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 

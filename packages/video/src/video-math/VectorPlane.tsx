@@ -2,11 +2,11 @@
 // Coordinates: centre (x, y) px, `unit` px per 1; y up in maths space.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
 import { applyMat, det, matAt, type Mat } from './linear.ts';
 import { smooth, span } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../tokens.ts';
+import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 

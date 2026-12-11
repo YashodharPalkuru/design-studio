@@ -2,27 +2,28 @@
 // so scene lengths (and the whole video) follow the narration.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, type CalculateMetadataFunction } from 'remotion';
-import tokens from './tokens.ts';
-import { BitProvider, useBit } from './context.tsx';
-import { loadBitFonts } from './fonts.ts';
-import * as K from './components/index.ts';
-import { Icon } from './icons/Icon.tsx';
-import * as D from './diagrams/parts.tsx';
+import tokens from '../video-core/tokens.ts';
+import { BitProvider, useBit } from '../video-core/context.tsx';
+import { loadBitFonts } from '../video-core/fonts.ts';
+import * as K from '../video-core/components/index.ts';
+import * as Av from './avatar/Avatar.tsx';
+import { Icon } from '../video-core/icons/Icon.tsx';
+import * as D from '../video-core/diagrams/parts.tsx';
 import * as T from './templates/scenes.tsx';
-import { NUMBER_MAP_COMPONENTS, NUMBER_MAP_TEXT_PROP } from './data-viz/index.ts';
-import { MATH_COMPONENTS, MATH_TEXT_PROP } from './math/scenes.tsx';
+import { NUMBER_MAP_COMPONENTS, NUMBER_MAP_TEXT_PROP } from '../video-core/data-viz/index.ts';
+import { MATH_COMPONENTS, MATH_TEXT_PROP } from './storyboard/math-scenes.tsx';
 import { Story, localize, type ComponentName, type LangT, type SceneT, type StoryT } from './storyboard/schema.ts';
 import { estimate, type VoiceTiming } from './storyboard/voice.ts';
 import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
 import { Soundtrack } from './audio/Soundtrack.tsx';
-import { SceneTransition, type TransitionName } from './motion/index.ts';
-import { Captions, defaultStyle } from './captions/index.ts';
+import { SceneTransition, type TransitionName } from '../video-core/motion/index.ts';
+import { Captions, defaultStyle } from '../video-core/captions/index.ts';
 
 export type StoryProps = { story: unknown; lang: LangT; mode?: 'light' | 'dark'; voice?: 'auto' | 'estimate'; plan?: Plan };
 
 const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   Title: K.Title, BigNumber: K.BigNumber, LowerThird: K.LowerThird, Chip: K.Chip, Arrow: K.Arrow, Timeline: K.Timeline,
-  BarChart: K.BarChart, Diagram: K.Diagram, Avatar: K.Avatar, PointerHand: K.PointerHand, Icon,
+  BarChart: K.BarChart, Diagram: K.Diagram, Avatar: Av.Avatar, PointerHand: Av.PointerHand, Icon,
   Layers: D.Layers, SignalWave: D.SignalWave, Circuit: D.Circuit, Pipes: D.Pipes, CrossSection: D.CrossSection, Cutaway: D.Cutaway, Split: D.Split, ZoomIn: D.ZoomIn, Lanes: K.Lanes, Rows: K.Rows, Breath: K.Breath, Caption: K.Caption,
   ColdOpen: T.ColdOpen, Hook: T.Hook, Steps: T.Steps, MythFact: T.MythFact, Compare: T.Compare, Recap: T.Recap, Outro: T.Outro,
   Sources: K.Sources, Cite: K.Cite,

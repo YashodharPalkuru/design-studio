@@ -1,5 +1,5 @@
 // Measures the average advance per grapheme (em) of the caption fonts in Chromium, on the demo narration.
-// Feeds ADVANCE in src/bit/captions/style.ts. Run: node scripts/bit-caption-measure.mjs  (needs Playwright's Chromium)
+// Feeds ADVANCE in src/video-core/captions/style.ts. Run: node scripts/bit-caption-measure.mjs  (needs Playwright's Chromium)
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const req = createRequire(import.meta.url);
 const { chromium } = (() => { try { return req('playwright'); } catch { return req(join(execSync('npm root -g').toString().trim(), 'playwright')); } })();
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/bit/fonts.ts')).href);
+const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/video-core/fonts.ts')).href);
 const { speakable } = await import(pathToFileURL(join(pkg, 'src/bit/storyboard/schema.ts')).href);
 const story = JSON.parse(readFileSync(join(pkg, 'src/bit/stories/demo.json'), 'utf8'));
 const faces = fontFiles.filter((f) => /Inter|Noto/.test(f.family)).map((f) => {

@@ -1,4 +1,4 @@
-import type { Lang } from '../tokens.ts';
+import type { Lang } from '../../video-core/tokens.ts';
 
 /** Built-in UI words. hi/te are drafts: native review before a real upload. Every one can be overridden by a prop. */
 export const WORDS: Record<string, Record<Lang, string>> = {

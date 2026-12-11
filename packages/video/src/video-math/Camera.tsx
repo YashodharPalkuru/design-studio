@@ -2,7 +2,7 @@
 // Each key starts at `at` and settles over `ms` with the smooth rate. Between keys the camera holds still.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
 import { cameraAt } from './camera-math.ts';
 export { cameraAt, type CamState } from './camera-math.ts';
 

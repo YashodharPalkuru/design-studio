@@ -1,11 +1,11 @@
 import React from 'react';
 import { Img, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import tokens from '../tokens.ts';
+import tokens from '../../video-core/tokens.ts';
 import {
   FACES, LOOKS, POSES, POSE_FACE, RIG, armPoints, isBlinking, legPoints, mixPose, mouthOpen, standLegs,
   type ArmPose, type Expression, type Hand, type Look, type Outfit, type Pose, type PoseName,
-} from '../avatar/rig.ts';
-import { useBit, useSpring, useStart, type At } from '../context.tsx';
+} from './rig.ts';
+import { useBit, useSpring, useStart, type At } from '../../video-core/context.tsx';
 
 export type PoseKey = { pose: PoseName; at?: At };
 export type ExprKey = { expression: Expression; at?: At };

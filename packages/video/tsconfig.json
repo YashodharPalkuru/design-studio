@@ -14,5 +14,5 @@
     "esModuleInterop": true,
     "types": ["node"]
   },
-  "include": ["src/bit/**/*", "test/bit*.test.ts"]
+  "include": ["src/bit/**/*", "src/video-core/**/*", "src/video-math/**/*", "test/bit*.test.ts"]
 }

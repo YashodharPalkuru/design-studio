@@ -2,7 +2,7 @@
 // new place, the rest fade out / in. Colours follow the quantity (colors: { x: 'v1' }), not the step.
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
 import { texToFormula, placeCss, type Formula } from './tex.ts';
 import { matchGlyphs } from './match.ts';
 import { lerp, smooth, span } from './rate.ts';

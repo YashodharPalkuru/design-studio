@@ -3,11 +3,11 @@
 // Positions are 1080-reference px on a 1920 x 1080 frame.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import tokens from '../tokens.ts';
-import { useBit, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
-import { words } from '../components/layout.tsx';
-import { DrawnArrow } from '../components/Arrow.tsx';
-import { Icon } from '../icons/Icon.tsx';
+import tokens from '../../video-core/tokens.ts';
+import { useBit, useEnter, useProgress, useSpring, useStart, type At } from '../../video-core/context.tsx';
+import { words } from '../../video-core/components/layout.tsx';
+import { DrawnArrow } from '../../video-core/components/Arrow.tsx';
+import { Icon } from '../../video-core/icons/Icon.tsx';
 
 import { WORDS } from './words.ts';
 export { WORDS };

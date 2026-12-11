@@ -1,17 +1,17 @@
 // Storyboard-facing maths components: plain props (strings for formulas), so a scene JSON can drive them.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import tokens from '../tokens.ts';
-import { useBit, useStart, type At } from '../context.tsx';
-import { Equation, Tex, stepBox, type Step } from './Equation.tsx';
-import { Axes, Plot, Segment, TrackerDot, axesMap } from './Graph.tsx';
-import { Camera } from './Camera.tsx';
-import { Morph, type MorphStep } from './Shapes.tsx';
-import { VectorPlane, type PlaneProps } from './VectorPlane.tsx';
-import { AngleMark, Brace, Dimension } from './Marks.tsx';
-import { fnOf } from './expr.ts';
-import { smooth, span } from './rate.ts';
-import { MATH, toneColor, type MathTone } from './colors.ts';
+import tokens from '../../video-core/tokens.ts';
+import { useBit, useStart, type At } from '../../video-core/context.tsx';
+import { Equation, Tex, stepBox, type Step } from '../../video-math/Equation.tsx';
+import { Axes, Plot, Segment, TrackerDot, axesMap } from '../../video-math/Graph.tsx';
+import { Camera } from '../../video-math/Camera.tsx';
+import { Morph, type MorphStep } from '../../video-math/Shapes.tsx';
+import { VectorPlane, type PlaneProps } from '../../video-math/VectorPlane.tsx';
+import { AngleMark, Brace, Dimension } from '../../video-math/Marks.tsx';
+import { fnOf } from '../../video-math/expr.ts';
+import { smooth, span } from '../../video-math/rate.ts';
+import { MATH, toneColor, type MathTone } from '../../video-math/colors.ts';
 
 /** Small mono kicker above a maths scene. */
 export function Kicker({ text, x = 960, y = 120, at }: { text?: string; x?: number; y?: number; at?: At }) {

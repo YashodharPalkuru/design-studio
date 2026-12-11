@@ -1,12 +1,12 @@
 // Review reel for the diagram parts: one 4 s segment each. Composition BitParts.
 import React, { useEffect, useState } from 'react';
 import { Sequence, continueRender, delayRender } from 'remotion';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { Ground } from '../components/basics.tsx';
-import { Diagram } from '../components/Diagram.tsx';
-import { PointerHand } from '../components/Avatar.tsx';
-import { CrossSection, Circuit, Cutaway, Layers, Pipes, SignalWave, Split, ZoomIn } from './parts.tsx';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { Ground } from '../../video-core/components/basics.tsx';
+import { Diagram } from '../../video-core/components/Diagram.tsx';
+import { PointerHand } from '../avatar/Avatar.tsx';
+import { CrossSection, Circuit, Cutaway, Layers, Pipes, SignalWave, Split, ZoomIn } from '../../video-core/diagrams/parts.tsx';
 
 export const PART_SEGMENTS = ['flowchart', 'layers', 'signal', 'circuit', 'pipes', 'crossSection', 'cutaway', 'split', 'zoomIn'] as const;
 export const SEG_FRAMES = 120;

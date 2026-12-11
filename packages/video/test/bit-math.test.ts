@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { texToFormula, parseTransform } from '../src/bit/math/tex.ts';
-import { matchGlyphs } from '../src/bit/math/match.ts';
-import { smooth, thereAndBack, rushInto, rushFrom } from '../src/bit/math/rate.ts';
-import { cameraAt } from '../src/bit/math/camera-math.ts';
-import { plotPath, axesMap } from '../src/bit/math/plot.ts';
-import { VAR_COLORS } from '../src/bit/math/colors.ts';
+import { texToFormula, parseTransform } from '../src/video-math/tex.ts';
+import { matchGlyphs } from '../src/video-math/match.ts';
+import { smooth, thereAndBack, rushInto, rushFrom } from '../src/video-math/rate.ts';
+import { cameraAt } from '../src/video-math/camera-math.ts';
+import { plotPath, axesMap } from '../src/video-math/plot.ts';
+import { VAR_COLORS } from '../src/video-math/colors.ts';
 
 test('TeX becomes one glyph per character, y down, with token tags', () => {
   const f = texToFormula('2x + 3 = 11');
@@ -62,10 +62,10 @@ test('variable colours pass 4.5:1 on both grounds', () => {
   for (const c of Object.values(VAR_COLORS.light)) assert.ok(cr(c, '#F2F2F2') >= 4.5 && cr(c, '#FFFFFF') >= 4.5, c);
 });
 
-import { align, morphPoints, resample, shapePath, SHAPES } from '../src/bit/math/morph.ts';
-import { applyMat, det, matAt } from '../src/bit/math/linear.ts';
-import { checkExpr, fillReadout, fnOf } from '../src/bit/math/expr.ts';
-import { bracePath } from '../src/bit/math/marks-math.ts';
+import { align, morphPoints, resample, shapePath, SHAPES } from '../src/video-math/morph.ts';
+import { applyMat, det, matAt } from '../src/video-math/linear.ts';
+import { checkExpr, fillReadout, fnOf } from '../src/video-math/expr.ts';
+import { bracePath } from '../src/video-math/marks-math.ts';
 import { Story } from '../src/bit/storyboard/schema.ts';
 import { readFileSync } from 'node:fs';
 

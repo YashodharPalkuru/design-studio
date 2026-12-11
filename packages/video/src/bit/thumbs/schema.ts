@@ -1,7 +1,7 @@
 // Thumbnail slots (zod). Pure: no React, so Node tests and the JSON Schema export can import it.
 import { z } from 'zod';
 import { EXPRESSIONS, POSE_NAMES } from '../avatar/rig.ts';
-import { ICON_NAMES } from '../icons/library.ts';
+import { ICON_NAMES } from '../../video-core/icons/library.ts';
 import { L, Text } from '../storyboard/schema.ts';
 
 export const LAYOUTS = ['number', 'versus', 'question', 'object', 'split'] as const;

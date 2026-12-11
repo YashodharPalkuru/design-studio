@@ -1,12 +1,13 @@
 // Review stills for the presenter: poses, expressions, outfits, looks (face parts), hands. Rendered by bit-render / avatar-sheets.
 import React, { useEffect, useState } from 'react';
 import { continueRender, delayRender, useCurrentFrame } from 'remotion';
-import { BitProvider, useBit } from './context.tsx';
-import { loadBitFonts } from './fonts.ts';
-import * as K from './components/index.ts';
+import { BitProvider, useBit } from '../video-core/context.tsx';
+import { loadBitFonts } from '../video-core/fonts.ts';
+import * as K from '../video-core/components/index.ts';
+import * as Av from './avatar/Avatar.tsx';
 import { EXPRESSIONS, LOOKS, OUTFITS, OUTFIT_TOPICS, POSE_NAMES, POSE_FACE, type Expression, type Hand, type PoseName } from './avatar/rig.ts';
-import { HandShape } from './components/Avatar.tsx';
-import tokens from './tokens.ts';
+import { HandShape } from './avatar/Avatar.tsx';
+import tokens from '../video-core/tokens.ts';
 
 export type SheetName = 'poses' | 'expressions' | 'outfits' | 'looks' | 'hands';
 
@@ -45,7 +46,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
           const col = i % 6, row = Math.floor(i / 6); const x = 190 + col * 308, y = 500 + row * 470;
           return (
             <React.Fragment key={p}>
-              <K.Avatar pose={p as PoseName} look={look} x={x} y={y} height={360} at={-5000} />
+              <Av.Avatar pose={p as PoseName} look={look} x={x} y={y} height={360} at={-5000} />
               <Label x={x} y={y + 6} text={p} accent={p === 'point'} />
             </React.Fragment>
           );
@@ -62,7 +63,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
           return (
             <React.Fragment key={e}>
               <div style={{ position: 'absolute', left: t.px(cx - 220), top: t.px(top), width: t.px(440), height: t.px(380), overflow: 'hidden' }}>
-                <K.Avatar pose="idle" expression={e as Expression} look={look} x={220} y={1240} height={1300} at={-5000} badge={false} />
+                <Av.Avatar pose="idle" expression={e as Expression} look={look} x={220} y={1240} height={1300} at={-5000} badge={false} />
               </div>
               <Label x={cx} y={top + 392} text={e} accent={e === 'grin'} />
             </React.Fragment>
@@ -80,7 +81,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
           const x = 220 + i * 370, y = 830;
           return (
             <React.Fragment key={o}>
-              <K.Avatar pose={poses[i]} outfit={o} look={look} x={x} y={y} height={640} at={-5000} />
+              <Av.Avatar pose={poses[i]} outfit={o} look={look} x={x} y={y} height={640} at={-5000} />
               <Label x={x} y={y + 18} text={o} />
               <Small x={x} y={y + 70} w={320} text={OUTFIT_TOPICS[o]} />
             </React.Fragment>
@@ -99,7 +100,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
           return (
             <React.Fragment key={id}>
               <div style={{ position: 'absolute', left: t.px(cx - 210), top: t.px(150), width: t.px(420), height: t.px(560), overflow: 'hidden' }}>
-                <K.Avatar pose="idle" expression="smile" look={id} x={210} y={1470} height={1500} at={-5000} badge={false} />
+                <Av.Avatar pose="idle" expression="smile" look={id} x={210} y={1470} height={1500} at={-5000} badge={false} />
               </div>
               <Label x={cx} y={740} text={id} accent={id === 'bit'} />
               <Small x={cx} y={790} w={420} text={`hair ${L.hair} · glasses ${L.glasses} · beard ${L.beard}${L.moustache ? ' + moustache' : ''} · jaw ${L.head.jaw ?? 0}`} />
@@ -126,7 +127,7 @@ function Body({ sheet, look }: { sheet: SheetName; look: string }) {
         ))}
       </svg>
       {hands.map((h, i) => <Label key={h} x={220 + i * 220} y={640} text={h} />)}
-      {[0, 45, 90, 180].map((ang, i) => <K.PointerHand key={ang} x={[1460, 1800, 1560, 1440][i]} y={[260, 330, 640, 860][i]} angle={ang} tap={false} at={-5000} />)}
+      {[0, 45, 90, 180].map((ang, i) => <Av.PointerHand key={ang} x={[1460, 1800, 1560, 1440][i]} y={[260, 330, 640, 860][i]} angle={ang} tap={false} at={-5000} />)}
       <Label x={1600} y={990} w={600} text="PointerHand · 0/45/90/180°" />
     </>
   );
@@ -139,7 +140,7 @@ export function AvatarReel({ mode = 'light', outfit = 'casual', look = 'bit' }: 
   return (
     <BitProvider mode={mode} lang="en" words={[{ start: 2, end: 9 }]}>
       <K.Ground />
-      <K.Avatar poses={poses} outfit={outfit} look={look} talk="voice" x={960} y={1010} height={820} at={0} />
+      <Av.Avatar poses={poses} outfit={outfit} look={look} talk="voice" x={960} y={1010} height={820} at={0} />
       <ReelLabel />
     </BitProvider>
   );

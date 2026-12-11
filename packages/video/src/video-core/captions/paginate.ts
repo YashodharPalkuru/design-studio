@@ -1,7 +1,7 @@
 // Word timestamps -> caption pages (what is on screen at once) -> lines. Pure.
 // Words come from the storyboard voice timing (plan.words: seconds from scene start, including the lead pad).
 import type { Lang } from '../tokens.ts';
-import type { Plan } from '../storyboard/plan.ts';
+import type { Plan } from '../../bit/storyboard/plan.ts';
 import { CAPTION_STYLE, charsPerLine, glyphs, type CaptionStyleName, type Format } from './style.ts';
 
 export type Word = { text: string; start: number; end: number };

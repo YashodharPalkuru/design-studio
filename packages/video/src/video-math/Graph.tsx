@@ -2,11 +2,11 @@
 // All sizes are px at 1080 reference, in the same space as <Camera> world.
 import React, { createContext, useContext } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
-import { ticks } from '../geometry.ts';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
+import { ticks } from '../video-core/geometry.ts';
 import { smooth, span, thereAndBack } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../tokens.ts';
+import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 import { axesMap, plotPath } from './plot.ts';

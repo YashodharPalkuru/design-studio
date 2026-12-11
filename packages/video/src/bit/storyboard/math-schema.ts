@@ -1,8 +1,8 @@
 // Storyboard schema entries for maths scenes. storyboard/schema.ts spreads mathProps(...) into its component list.
 // Formulas (tex, fn) are plain strings: maths reads the same in en / hi / te. Titles are localized Text.
 import { z } from 'zod';
-import { SHAPES } from './morph.ts';
-import { checkExpr } from './expr.ts';
+import { SHAPES } from '../../video-math/morph.ts';
+import { checkExpr } from '../../video-math/expr.ts';
 
 type Shared = { Text: z.ZodType; At: z.ZodType };
 

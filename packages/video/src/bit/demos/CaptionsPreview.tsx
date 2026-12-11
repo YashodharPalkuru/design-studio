@@ -2,14 +2,14 @@
 // timed by the same voice timing as the video (estimate when no voice file exists).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Sequence, continueRender, delayRender, type CalculateMetadataFunction } from 'remotion';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { Ground } from '../components/basics.tsx';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { Ground } from '../../video-core/components/basics.tsx';
 import { Story, type LangT } from '../storyboard/schema.ts';
 import { estimate, type VoiceTiming } from '../storyboard/voice.ts';
 import { buildPlan, type Plan } from '../storyboard/plan.ts';
-import { Captions } from './Captions.tsx';
-import { CAPTION_STYLE, SAFE, type CaptionStyleName } from './style.ts';
+import { Captions } from '../../video-core/captions/Captions.tsx';
+import { CAPTION_STYLE, SAFE, type CaptionStyleName } from '../../video-core/captions/style.ts';
 
 export type CaptionPreviewProps = { story: unknown; lang: LangT; style: CaptionStyleName; mode?: 'light' | 'dark'; scenes?: number; guides?: boolean; plan?: Plan };
 

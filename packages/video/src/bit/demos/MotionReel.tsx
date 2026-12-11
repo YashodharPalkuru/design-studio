@@ -1,13 +1,13 @@
 // Review reel: every signature move once, each scene handing over with a different transition. Not channel content.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Sequence, continueRender, delayRender } from 'remotion';
-import tokens from '../tokens.ts';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { Ground, Chip } from '../components/basics.tsx';
-import { SceneTransition } from './SceneTransition.tsx';
-import { DrawOn, Mark, PopIn, Reveal, Spotlight } from './moves.tsx';
-import type { TransitionName } from './transitions.ts';
+import tokens from '../../video-core/tokens.ts';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { Ground, Chip } from '../../video-core/components/basics.tsx';
+import { SceneTransition } from '../../video-core/motion/SceneTransition.tsx';
+import { DrawOn, Mark, PopIn, Reveal, Spotlight } from '../../video-core/motion/moves.tsx';
+import type { TransitionName } from '../../video-core/motion/transitions.ts';
 
 export const REEL_SCENE_F = 75; // 2.5 s at 30 fps
 const ORDER: Array<{ id: string; enter: TransitionName; exit: TransitionName }> = [

@@ -2,14 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TRANSITIONS, TRANSITION_SPEC, transitionFrame, dotCell, halfFrames } from '../src/bit/motion/transitions.ts';
-import { MOVES, maskRise, popScale, spotlightDim } from '../src/bit/motion/moves-math.ts';
-import { CAPTION_STYLES, CAPTION_STYLE, SAFE, captionBox, captionContrast, charsPerLine, glyphs, defaultStyle } from '../src/bit/captions/style.ts';
-import { paginate, fitLines, activeIndex, planCues, checkCaptionCues, pageOptions, type Word } from '../src/bit/captions/paginate.ts';
+import { TRANSITIONS, TRANSITION_SPEC, transitionFrame, dotCell, halfFrames } from '../src/video-core/motion/transitions.ts';
+import { MOVES, maskRise, popScale, spotlightDim } from '../src/video-core/motion/moves-math.ts';
+import { CAPTION_STYLES, CAPTION_STYLE, SAFE, captionBox, captionContrast, charsPerLine, glyphs, defaultStyle } from '../src/video-core/captions/style.ts';
+import { paginate, fitLines, activeIndex, planCues, checkCaptionCues, pageOptions, type Word } from '../src/video-core/captions/paginate.ts';
 import { Story } from '../src/bit/storyboard/schema.ts';
 import { estimate, spreadWords } from '../src/bit/storyboard/voice.ts';
 import { buildPlan } from '../src/bit/storyboard/plan.ts';
-import tokens from '../src/bit/tokens.ts';
+import tokens from '../src/video-core/tokens.ts';
 import { toSrt } from '../src/core/captions.js';
 
 const demo = Story.parse(JSON.parse(readFileSync(new URL('../src/bit/stories/demo.json', import.meta.url), 'utf8')));

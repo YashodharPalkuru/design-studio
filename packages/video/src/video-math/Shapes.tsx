@@ -1,11 +1,11 @@
 // Morph between shapes (circle -> square -> star ...) or any closed path. Each step starts at `at` and settles over ms.
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../context.tsx';
+import { useBit, useStart, type At } from '../video-core/context.tsx';
 import { align, morphPoints, pointsPath, resample, shapePath, type P, type ShapeName } from './morph.ts';
 import { smooth, span } from './rate.ts';
 import { MATH, mixHex, toneColor, type MathTone } from './colors.ts';
-import tokens from '../tokens.ts';
+import tokens from '../video-core/tokens.ts';
 import { Tex } from './Equation.tsx';
 
 export type MorphStep = { shape?: ShapeName; d?: string; at?: At; ms?: number; tone?: MathTone; label?: string };
