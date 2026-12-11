@@ -117,6 +117,7 @@ function Pipeline() {
 }
 
 function SideProject({ p, aside }) {
+  const href = useHref();
   return (
     <article className="pf-project" aria-labelledby={`p-${p.id}`}>
       <Grid>
@@ -126,6 +127,7 @@ function SideProject({ p, aside }) {
             <Text variant="headline-m" as="h3" id={`p-${p.id}`}>{p.title}</Text>
             <Text className="pf-lede-s">{p.lede}</Text>
             <ul className="pf-points">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {p.cta && <div><Button variant="inverse" href={href(p.cta.path)} icon="arrow-right" external={false}>{p.cta.label}</Button></div>}
           </Stack>
         </Col>
         <Col span={4} sm={8} md={5}>{aside}</Col>

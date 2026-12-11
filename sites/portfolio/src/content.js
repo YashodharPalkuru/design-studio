@@ -87,6 +87,7 @@ export const side = [
     tag: 'Design system',
     title: 'Monodot',
     lede: 'A complete design system, built with agents in my own time. This page runs on it.',
+    cta: { label: 'Browse the live docs', path: 'monodot/' },
     points: [
       'Accessible React components, charts and a responsive grid.',
       'One token source for web, React Native, iOS, Android and Flutter.',

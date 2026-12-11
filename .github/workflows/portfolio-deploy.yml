@@ -1,6 +1,6 @@
 name: Portfolio deploy
 
-# Builds sites/portfolio and deploys it to Cloudflare Pages.
+# Builds sites/portfolio (with the Monodot docs site at /monodot/) and deploys it to Cloudflare Pages.
 # Does nothing until these are set in the repo settings (Settings → Secrets and variables → Actions):
 #   secrets.CLOUDFLARE_API_TOKEN   (Cloudflare API token with "Cloudflare Pages: Edit")
 #   secrets.CLOUDFLARE_ACCOUNT_ID
@@ -13,6 +13,8 @@ on:
       - 'sites/portfolio/**'
       - 'packages/react/src/**'
       - 'brands/**'
+      - 'docs/**'
+      - 'showcase/**'
       - '.github/workflows/portfolio-deploy.yml'
   workflow_dispatch:
 
@@ -49,11 +51,14 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           VITE_REVIEW: '0'
+          REQUIRE_DOCS: '1'
         run: |
           npm ci
           npm ci --prefix packages/react
           npm ci --prefix sites/portfolio
           npm run build
+          npm run artifact
+          npm run docs
           npm --prefix sites/portfolio run build
           npm --prefix sites/portfolio test
       - name: Deploy to Cloudflare Pages
