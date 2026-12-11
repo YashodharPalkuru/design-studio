@@ -98,6 +98,8 @@ function resolve(expr, al, omit = []) {
       const [inner, keys] = splitTop(m[1], ',');
       out.push(...resolve(inner, al, [...omit, ...[...keys.matchAll(/'(\w+)'/g)].map((k) => k[1])]));
     } else if ((m = part.match(/^React\.(\w+)</))) out.push(...(HTML_ATTRS[m[1]] || []).map(([name, type]) => ({ name, optional: true, type, inherited: true })));
+    // Dom<Props, Element>: the component's own props plus ref and HTML attributes (not listed, like HTMLAttributes).
+    else if ((m = part.match(/^Dom<([\s\S]+)>$/))) out.push(...resolve(splitTop(m[1], ',')[0], al));
     else if ((m = part.match(/^(\w+)(<.*>)?$/)) && al[m[1]]) out.push(...resolve(al[m[1]], al));
   }
   const seen = new Set();

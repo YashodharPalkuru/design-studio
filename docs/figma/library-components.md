@@ -7,7 +7,7 @@ Property names match React prop names, so a designer's `variant=primary, size=sm
 | | Count |
 |---|---|
 | Component sets | 48 |
-| Variants in total (variant properties × state) | 315 |
+| Variants in total (variant properties × state) | 327 |
 | Sets over 60 variants (split or move states to interactive components) | none |
 
 Legend: **Variant** = Figma variant property (values). **state** = variant property built from the state matrix. **Bool** = boolean component property (shows/hides a layer). **Text** = text property. **Swap** = instance-swap property (preferred values: the Icon set). **Slot** = nested instance swap of any component. **List** = repeat a child component (`<Set>/Item`).
@@ -16,7 +16,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 48 |
+| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost / danger<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 60 |
 | [ ] | **IconButton** | `variant`: ghost / primary<br>`size`: md / sm | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 20 |
 | [ ] | **Link** | – | default | `external` | `label` | – | 1 |
 | [ ] | **Chip** | `selected`: false / true | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 10 |
@@ -70,7 +70,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Alert** | `variant`: info / error | default | – | `title` | Slot `children` | 2 |
+| [ ] | **Alert** | `variant`: neutral / error | default | – | `title` | Slot `children` | 2 |
 | [ ] | **Progress** | `variant`: bar / dots | default / loading | – | `label` | – | 4 |
 | [ ] | **Skeleton** | – | default | – | – | – | 1 |
 | [ ] | **Tooltip** | `placement`: top / bottom | default / focus | – | – | Slot `content` | 4 |

@@ -46,7 +46,7 @@
     Link: { props: { children: 'Read the guide', href: '#', external: false } },
     Divider: { props: { orientation: 'horizontal', label: 'or' } },
     Chip: { props: { label: 'Groceries', selected: false, icon: '', disabled: false }, data: { onClick: function () {} } },
-    Alert: { props: { variant: 'info', title: 'Statement ready', children: 'Your November statement is available.' } },
+    Alert: { props: { variant: 'neutral', title: 'Statement ready', children: 'Your November statement is available.' } },
     Accordion: { props: { multiple: false }, data: { items: [{ id: 'a', title: 'What is Monodot?', content: 'A minimal design system.' }, { id: 'b', title: 'Is it free?', content: 'Internal use only.' }] } },
     Breadcrumb: { props: { label: 'Breadcrumb' }, data: { items: [{ label: 'Home', href: '#' }, { label: 'Accounts', href: '#' }, { label: 'Savings' }] } },
     Pagination: { props: { pageCount: 12, defaultPage: 4, siblings: 1, label: 'Pagination' } },

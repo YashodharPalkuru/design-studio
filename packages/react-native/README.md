@@ -1,6 +1,6 @@
 # @studio/monodot-react-native
 
-Monodot for React Native (iOS + Android): 36 components with the same prop names as the web library.
+Monodot for React Native (iOS + Android): 48 components with the same prop names as the web library.
 
 ```js
 import { MonodotProvider, Button, Card, Toggle } from '@studio/monodot-react-native';
@@ -17,7 +17,9 @@ Forms, toasts and dates (0.3.0): `AmountInput` (₹), `PhoneInput` (+91), `Error
 
 Charts (0.2.0): LineChart, AreaChart, BarChart (vertical), DonutChart, Sparkline. Same props as the web charts; geometry shared (`src/chart-geom.js`, copied by `npm run sync:native`). Each chart is one accessible image whose label states the values; there is no table view on native.
 `Button`/`IconButton` take `href` (opens with `Linking`, announced as a link). `Text` has `headline-l`/`headline-m` (Inter Medium, phone sizes). Icons include `brand-linkedin`, `brand-github`, `brand-x`.
-Not built yet: Select/Combobox, DateField, Slider, Sheet, Tooltip, Menu, Table, Accordion, Breadcrumb, Pagination, Popover, FileUpload, NavBar/Sidebar/TopBar/AppShell (use your navigation library's chrome), Textarea (use `Input` with `multiline`).
+0.4.0: `Textarea` (counter), `Select` (bottom sheet of options), `Slider` (adjustable: screen readers swipe up/down), `Sheet`, `Menu` (action sheet), `Accordion`, `Pagination` (previous / page x of y / next), `Stack`, `TopBar`, `NavBar` (bottom tabs), `DatePicker` (Calendar in a sheet), `Table` (few columns). `Button variant="danger"`; `Toggle`/`Checkbox` also take the web names `checked`, `defaultChecked`, `onCheckedChange`; `Dialog`/`Sheet` take `onOpenChange`; `Alert` variant `neutral` (`info` still works).
+
+**Web only** (no phone equivalent, or the platform does it better): Sidebar, AppShell, SiteHeader (use your navigation library's chrome; NavBar and TopBar cover phones), Breadcrumb, Tooltip and Popover (no hover on touch; use a Sheet), Combobox (use Select; type-ahead search in a sheet is not built yet), FileUpload (use expo-document-picker), DataTable, TreeView, CommandPalette, PageTransition (use your navigator's transitions), DateField (deprecated on web too).
 
 Tokens in `tokens/` are generated (`npm run build && npm run sync:native` at the repo root). Do not edit.
 

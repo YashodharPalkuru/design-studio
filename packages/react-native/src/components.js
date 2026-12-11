@@ -41,9 +41,10 @@ function Press({ style, overlay, disabled, children, small, ...rest }) {
 // href: opens the URL (Linking) and is announced as a link.
 export function Button({ variant = 'secondary', size = 'md', icon, loading, disabled, onPress, href, children, accessibilityLabel }) {
   const { t, c } = useMonodot(); const b = t.component.button; const sm = size === 'sm';
+  // danger: destructive actions. Outlined in the error colour (accent), never filled like primary.
   const fill = variant === 'primary' ? b['bg-primary'] : variant === 'inverse' ? c.inverse : 'transparent';
-  const fg = variant === 'primary' ? b['fg-primary'] : variant === 'inverse' ? c['on-inverse'] : c.ink;
-  const border = variant === 'secondary' ? b['border-secondary'] : fill;
+  const fg = variant === 'primary' ? b['fg-primary'] : variant === 'inverse' ? c['on-inverse'] : variant === 'danger' ? c['accent-text'] : c.ink;
+  const border = variant === 'secondary' ? b['border-secondary'] : variant === 'danger' ? c.accent : fill;
   const radius = variant === 'primary' && !sm ? b['radius-primary'] : b.radius;
   return h(Press, { accessibilityRole: href ? 'link' : 'button', accessibilityLabel, accessibilityState: { disabled: !!(disabled || loading), busy: !!loading }, disabled: disabled || loading, onPress: onPress || (href ? () => Linking.openURL(href) : undefined), small: sm, overlay: fg,
     style: { height: sm ? b['height-sm'] : b['height-md'], paddingHorizontal: variant === 'ghost' ? t.space[3] : sm ? t.space[4] : b['padding-x'], borderRadius: radius, borderWidth: 1, borderColor: variant === 'ghost' ? 'transparent' : border, backgroundColor: fill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: t.space[2] } },
@@ -67,18 +68,19 @@ export function Input({ label, hint, error, disabled, style, ...rest }) {
 }
 
 /* ---------- Toggle, Checkbox, RadioGroup, SegmentedControl ---------- */
-export function Toggle({ label, value, defaultValue = false, onChange, disabled }) {
-  const { t, c } = useMonodot(); const tg = t.component.toggle; const [s, set] = React.useState(defaultValue); const on = value ?? s; const reduce = useReducedMotion();
+// checked / defaultChecked / onCheckedChange: the web names, accepted here too (value / defaultValue / onChange still work).
+export function Toggle({ label, value, checked, defaultValue, defaultChecked, onChange, onCheckedChange, disabled }) {
+  const { t, c } = useMonodot(); const tg = t.component.toggle; const [s, set] = React.useState(defaultChecked ?? defaultValue ?? false); const ctl = checked ?? value; const on = ctl ?? s; const reduce = useReducedMotion();
   const x = React.useRef(new Animated.Value(on ? 1 : 0)).current;
   React.useEffect(() => { Animated.timing(x, { toValue: on ? 1 : 0, duration: reduce ? 0 : t.duration.instant, useNativeDriver: true }).start(); }, [on, reduce]);
   const travel = tg.width - 16 - 10;
-  return h(Pressable, { accessibilityRole: 'switch', accessibilityLabel: label, accessibilityState: { checked: on, disabled: !!disabled }, disabled, hitSlop: slop(tg.height), onPress: () => { if (value === undefined) set(!on); onChange && onChange(!on); },
+  return h(Pressable, { accessibilityRole: 'switch', accessibilityLabel: label, accessibilityState: { checked: on, disabled: !!disabled }, disabled, hitSlop: slop(tg.height), onPress: () => { if (ctl === undefined) set(!on); onChange && onChange(!on); onCheckedChange && onCheckedChange(!on); },
     style: { width: tg.width, height: tg.height, borderRadius: 999, borderWidth: 1, borderColor: on ? tg['track-on'] : c['line-strong'], backgroundColor: on ? tg['track-on'] : tg['track-off'], justifyContent: 'center', opacity: disabled ? t.opacity.disabled : 1 } },
   h(Animated.View, { style: { position: 'absolute', left: 4, width: 16, height: 16, borderRadius: 8, backgroundColor: on ? tg['thumb-on'] : tg['thumb-off'], transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, travel] }) }] } }));
 }
-export function Checkbox({ label, description, value, defaultValue = false, onChange, disabled }) {
-  const { t, c } = useMonodot(); const k = t.component.checkbox; const [s, set] = React.useState(defaultValue); const on = value ?? s;
-  return h(Pressable, { accessibilityRole: 'checkbox', accessibilityLabel: label, accessibilityState: { checked: on, disabled: !!disabled }, disabled, onPress: () => { if (value === undefined) set(!on); onChange && onChange(!on); },
+export function Checkbox({ label, description, value, checked, defaultValue, defaultChecked, onChange, onCheckedChange, disabled }) {
+  const { t, c } = useMonodot(); const k = t.component.checkbox; const [s, set] = React.useState(defaultChecked ?? defaultValue ?? false); const ctl = checked ?? value; const on = ctl ?? s;
+  return h(Pressable, { accessibilityRole: 'checkbox', accessibilityLabel: label, accessibilityState: { checked: on, disabled: !!disabled }, disabled, onPress: () => { if (ctl === undefined) set(!on); onChange && onChange(!on); onCheckedChange && onCheckedChange(!on); },
     style: { flexDirection: 'row', gap: t.space[3], alignItems: 'flex-start', minHeight: HIT, opacity: disabled ? t.opacity.disabled : 1 } },
   h(View, { style: { width: k.size, height: k.size, marginTop: 2, borderRadius: k.radius, borderWidth: 1.5, borderColor: on ? k['bg-checked'] : k.border, backgroundColor: on ? k['bg-checked'] : c.surface, alignItems: 'center', justifyContent: 'center' } }, on ? h(Icon, { name: 'check', size: 14, color: k.mark }) : null),
   h(View, null, h(Text, null, label), description ? h(Text, { variant: 'body-s', tone: 'secondary' }, description) : null));
@@ -133,7 +135,8 @@ export function Divider({ label }) {
 }
 
 /* ---------- Feedback ---------- */
-export function Alert({ variant = 'info', title, children }) {
+// variant 'neutral' (default) or 'error', like web. 'info' is the old name for 'neutral'.
+export function Alert({ variant = 'neutral', title, children }) {
   const { t, c } = useMonodot(); const err = variant === 'error';
   return h(View, { accessibilityRole: 'alert', accessibilityLiveRegion: err ? 'assertive' : 'polite', style: { flexDirection: 'row', gap: t.space[3], padding: t.space[4], borderRadius: t.radius.md, backgroundColor: err ? c['accent-soft'] : c.surface } },
     h(Icon, { name: err ? 'triangle-alert' : 'info', color: err ? c['accent-text'] : c['ink-2'] }), h(View, { style: { flex: 1 } }, title ? h(Text, { style: { color: err ? c['accent-text'] : c.ink } }, title) : null, children ? h(Text, { variant: 'body-s', tone: err ? undefined : 'secondary' }, children) : null));
@@ -153,10 +156,10 @@ export function EmptyState({ glyph = '0', title, body, action }) {
 }
 
 /* ---------- Overlays, navigation ---------- */
-export function Dialog({ open, onClose, title, children, actions }) {
-  const { t, c } = useMonodot(); const d = t.component.dialog;
-  return h(Modal, { visible: !!open, transparent: true, animationType: 'fade', onRequestClose: onClose, accessibilityViewIsModal: true },
-    h(Pressable, { accessible: false, onPress: onClose, style: { flex: 1, backgroundColor: d.scrim, alignItems: 'center', justifyContent: 'center', padding: t.space[4] } },
+export function Dialog({ open, onClose, onOpenChange, title, children, actions }) {
+  const { t, c } = useMonodot(); const d = t.component.dialog; const ask = () => { onClose && onClose(); onOpenChange && onOpenChange(false); };
+  return h(Modal, { visible: !!open, transparent: true, animationType: 'fade', onRequestClose: ask, accessibilityViewIsModal: true },
+    h(Pressable, { accessible: false, onPress: ask, style: { flex: 1, backgroundColor: d.scrim, alignItems: 'center', justifyContent: 'center', padding: t.space[4] } },
       h(View, { accessibilityRole: 'alert', accessibilityLabel: title, style: { width: '100%', maxWidth: d['max-width'], backgroundColor: d.bg, borderRadius: d.radius, padding: t.space[5], gap: t.space[3] } },
         h(Text, { variant: 'heading' }, title), typeof children === 'string' ? h(Text, { tone: 'secondary' }, children) : children, actions ? h(View, { style: { flexDirection: 'row', justifyContent: 'flex-end', gap: t.space[2], flexWrap: 'wrap', marginTop: t.space[3] } }, actions) : null)));
 }

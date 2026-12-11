@@ -72,7 +72,7 @@
     "react-dom": "18.3.1"
   },
   "scripts": {
-    "test": "node test/render.test.mjs && node test/icon.test.mjs && node test/india.test.mjs && node --test test/theme.test.mjs && node --test test/v05.test.mjs && node --test test/india-extra.test.mjs && TZ=America/New_York node --test test/india-extra.test.mjs && node --test test/v06.test.mjs && TZ=America/Los_Angeles node --test test/v06.test.mjs",
+    "test": "node test/render.test.mjs && node test/icon.test.mjs && node test/india.test.mjs && node --test test/theme.test.mjs && node --test test/v05.test.mjs && node --test test/india-extra.test.mjs && TZ=America/New_York node --test test/india-extra.test.mjs && node --test test/v06.test.mjs && TZ=America/Los_Angeles node --test test/v06.test.mjs && node --test test/deep-review.test.mjs",
     "prepack": "node scripts/copy-tokens.mjs"
   }
 }

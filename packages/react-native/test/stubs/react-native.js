@@ -9,4 +9,6 @@ export const Animated = { Value, View: host('Animated.View'), timing: () => ({ s
 export const StyleSheet = { hairlineWidth: 1, flatten: (s) => Object.assign({}, ...[].concat(s).flat(9).filter(Boolean)) };
 export const announced = [];
 export const AccessibilityInfo = { isReduceMotionEnabled: () => Promise.resolve(false), addEventListener: () => ({ remove() {} }), announceForAccessibility: (s) => { announced.push(s); } };
+export const ScrollView = host('ScrollView');
+export const PanResponder = { create: (cfg) => ({ panHandlers: { onResponderGrant: (e) => cfg.onPanResponderGrant && cfg.onPanResponderGrant(e), onResponderMove: (e) => cfg.onPanResponderMove && cfg.onPanResponderMove(e) } }) };
 export const Linking = { openURL: () => Promise.resolve() };

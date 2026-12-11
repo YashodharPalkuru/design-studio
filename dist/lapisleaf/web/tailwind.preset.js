@@ -66,5 +66,10 @@ export default { darkMode: ['selector', '[data-theme="dark"]'], theme: {
     "dot": "var(--font-dot)",
     "sans": "var(--font-sans)",
     "mono": "var(--font-mono)"
+  },
+  "screens": {
+    "sm": "600px",
+    "md": "905px",
+    "lg": "1240px"
   }
 } };

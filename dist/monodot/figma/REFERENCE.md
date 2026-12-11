@@ -130,7 +130,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/focus-ring/offset | — | 2px | 2px |
 | component/focus-ring/color | color/focus | #FF5438 | #D02A06 |
 | component/icon-button/size | size/touch-min | 48px | 48px |
-| component/icon-button/size-sm | — | 36px | 36px |
+| component/icon-button/size-sm | component/button/height-sm | 36px | 36px |
 | component/icon-button/radius | radius/pill | 999px | 999px |
 | component/checkbox/size | — | 20px | 20px |
 | component/checkbox/radius | — | 6px | 6px |
@@ -169,7 +169,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/tooltip/fg | color/on-inverse | #000000 | #FFFFFF |
 | component/tooltip/delay | — | 400ms | 400ms |
 | component/menu/min-width | — | 200px | 200px |
-| component/menu/item-height | — | 44px | 44px |
+| component/menu/item-height | component/hit/min | 44px | 44px |
 | component/menu/radius | radius/md | 16px | 16px |
 | component/topbar/height | — | 64px | 64px |
 | component/sidebar/width | — | 248px | 248px |
@@ -184,7 +184,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | component/data-table/header-bg | color/surface | #111111 | #FFFFFF |
 | component/data-table/selected-bg | color/surface-2 | #1E1E1E | #E8E8E8 |
 | component/data-table/card-gap | space/3 | 12px | 12px |
-| component/calendar/cell-size | — | 44px | 44px |
+| component/calendar/cell-size | component/hit/min | 44px | 44px |
 | component/calendar/selected-bg | color/inverse | #FFFFFF | #000000 |
 | component/calendar/selected-fg | color/on-inverse | #000000 | #FFFFFF |
 | component/calendar/range-bg | color/surface-2 | #1E1E1E | #E8E8E8 |

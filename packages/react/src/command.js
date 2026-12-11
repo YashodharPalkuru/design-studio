@@ -2,6 +2,7 @@
 // Behaviour: cmdk (filter + groups), WAI-ARIA APG Combobox with listbox popup inside a modal Dialog. Native <dialog> top layer.
 import * as React from 'react';
 import { Icon, useStrings } from './monodot.js';
+import { fwd, useMergedRef } from './react-util.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -33,12 +34,13 @@ export function scoreCommand(cmd, query) {
   return i === q.length ? 20 - (l.length - q.length) / 100 : 0;
 }
 
-export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey = 'mod+k', placeholder, emptyText, label, className }) {
+export const CommandPalette = fwd(function CommandPalette({ commands, open: openProp, onOpenChange, onClose, hotkey = 'mod+k', placeholder, emptyText, label, className, ref: outer, ...rest }) {
   const S = useStrings(); placeholder = placeholder ?? S.commandPlaceholder; emptyText = emptyText ?? S.noResults; label = label ?? S.commandPalette;
   const [inner, setInner] = React.useState(false); const open = openProp !== undefined ? openProp : inner;
-  const setOpen = (v) => { if (openProp === undefined) setInner(v); onOpenChange && onOpenChange(v); };
+  // onClose: same as Dialog's (fires with onOpenChange(false)), so every overlay can be closed the same way.
+  const setOpen = (v) => { if (openProp === undefined) setInner(v); onOpenChange && onOpenChange(v); if (!v && onClose) onClose(); };
   const [q, setQ] = React.useState(''); const [active, setActive] = React.useState(0);
-  const dlg = React.useRef(null); const input = React.useRef(null); const back = React.useRef(null); const list = React.useRef(null);
+  const dlg = React.useRef(null); const dref = useMergedRef(dlg, outer); const input = React.useRef(null); const back = React.useRef(null); const list = React.useRef(null);
   const id = React.useId(); const lid = id + '-list';
   React.useEffect(() => {
     if (!hotkey || typeof document === 'undefined') return;
@@ -70,7 +72,7 @@ export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey 
     else if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); run(flat[act]); } // the Enter that ends an IME composition is not a command
   };
   let n = -1;
-  return h('dialog', { ref: dlg, className: cx('md-dialog md-cmd', className), 'aria-label': label,
+  return h('dialog', { ...rest, ref: dref, className: cx('md-dialog md-cmd', className), 'aria-label': label,
     onCancel: (e) => { e.preventDefault(); setOpen(false); }, onClick: (e) => { if (e.target === dlg.current) setOpen(false); } },
     open ? h('div', { className: 'md-cmd-body' },
       h('div', { className: 'md-cmd-search' }, h(Icon, { name: 'search', size: 'sm' }),
@@ -89,11 +91,11 @@ export function CommandPalette({ commands, open: openProp, onOpenChange, hotkey 
           : h('div', { className: 'md-cmd-empty' }, emptyText)),
       h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, q ? (flat.length ? S.results(flat.length) : emptyText) : ''),
       h('div', { className: 'md-cmd-foot', 'aria-hidden': true }, h('span', null, h('kbd', { className: 'md-kbd' }, '↑'), h('kbd', { className: 'md-kbd' }, '↓'), S.toMove), h('span', null, h('kbd', { className: 'md-kbd' }, '↵'), S.toRun))) : null);
-}
+});
 
 /** Button that shows the shortcut and opens the palette (for touch users and discoverability). */
-export function CommandButton({ onClick, label, shortcut = 'mod+k', className }) {
+export const CommandButton = fwd(function CommandButton({ onClick, label, shortcut = 'mod+k', className, ...rest }) {
   const S = useStrings();
-  return h('button', { type: 'button', className: cx('md-cmd-btn', className), onClick, 'aria-keyshortcuts': shortcut.replace('mod', isMac() ? 'Meta' : 'Control').replace(/\b\w/g, (c) => c.toUpperCase()) },
+  return h('button', { type: 'button', ...rest, className: cx('md-cmd-btn', className), onClick, 'aria-keyshortcuts': shortcut.replace('mod', isMac() ? 'Meta' : 'Control').replace(/\b\w/g, (c) => c.toUpperCase()) },
     h(Icon, { name: 'search', size: 'sm' }), h('span', null, label ?? S.search), h('kbd', { className: 'md-kbd', 'aria-hidden': true }, formatShortcut(shortcut)));
-}
+});

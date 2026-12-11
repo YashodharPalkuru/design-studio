@@ -3,6 +3,7 @@
  */
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --component-button-bg-primary: #5fae7f;
   --component-button-fg-primary: #122419;
   --component-button-border-secondary: #8a7e70;

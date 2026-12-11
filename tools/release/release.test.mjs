@@ -38,7 +38,7 @@ test('props are read from the .d.ts files', () => {
   const p = readComponentProps();
   const variant = p.Button.find((x) => x.name === 'variant');
   assert.equal(controlFor(variant).kind, 'select');
-  assert.deepEqual(controlFor(variant).options, ['primary', 'secondary', 'inverse', 'ghost']);
+  assert.deepEqual(controlFor(variant).options, ['primary', 'secondary', 'inverse', 'ghost', 'danger']);
   assert.ok(p.Input.some((x) => x.name === 'hint'), 'FieldProps alias resolved');
   assert.ok(!p.Button.some((x) => x.name === 'type' && x.type === 'string'), 'Omit<> respected');
   assert.ok(p.LineChart.some((x) => x.name === 'series' && !x.optional), 'charts .d.ts + generic alias');

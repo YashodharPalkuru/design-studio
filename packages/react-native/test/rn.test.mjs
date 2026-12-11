@@ -128,5 +128,54 @@ ok('DateRangePicker: preset picks a range', () => {
   act(() => r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.findAll((m) => m.props.children === 'Last 7 days').length > 0)[0].props.onPress());
   assert.deepEqual(v, { start: '2026-12-04', end: '2026-12-10' });
 });
+ok('0.4.0 components render in dark and light', () => {
+  const cases = {
+    Textarea: h(M.Textarea, { label: 'Note', maxLength: 70, value: 'hi' }), Sheet: h(M.Sheet, { open: true, title: 'Filters' }, h(M.Text, null, 'x')),
+    Select: h(M.Select, { label: 'City', options: [{ value: 'p', label: 'Pune' }, { value: 'h', label: 'Hyderabad' }], defaultValue: 'h' }),
+    Slider: h(M.Slider, { label: 'Budget', min: 0, max: 100, step: 5, defaultValue: 40, format: (v) => `₹${v}` }),
+    Menu: h(M.Menu, { label: 'More', items: [{ label: 'Edit', icon: 'pencil' }, { separator: true }, { label: 'Delete', danger: true }] }),
+    Accordion: h(M.Accordion, { items: [{ id: 'a', title: 'One', content: 'x' }], defaultOpen: 'a' }), Pagination: h(M.Pagination, { pageCount: 5 }),
+    Stack: h(M.Stack, { gap: 2 }, h(M.Text, null, 'a')), TopBar: h(M.TopBar, { title: 'Home', onBack() {} }),
+    NavBar: h(M.NavBar, { items: [{ id: 'h', icon: 'home', label: 'Home' }, { id: 's', icon: 'search', label: 'Search' }] }),
+    DatePicker: h(M.DatePicker, { label: 'Due', value: '2026-12-11', today: '2026-12-11' }),
+    Table: h(M.Table, { caption: 'Spend', columns: [{ key: 'k', label: 'Item' }, { key: 'v', label: 'Amount', numeric: true }], rows: [{ id: 1, k: 'Rent', v: '₹20,000' }] }),
+  };
+  for (const mode of ['dark', 'light']) for (const [k, el] of Object.entries(cases)) { try { render(el, mode); } catch (e) { throw new Error(`${k} (${mode}): ${e.message}`); } }
+});
+ok('Textarea counter follows a controlled reset', () => {
+  let r; act(() => { r = TestRenderer.create(h(M.MonodotProvider, null, h(M.Textarea, { label: 'Note', maxLength: 70, value: 'hello' }))); });
+  assert.ok(r.root.findAll((n) => n.props.children === '5/70').length >= 1);
+  act(() => { r.update(h(M.MonodotProvider, null, h(M.Textarea, { label: 'Note', maxLength: 70, value: '' }))); });
+  assert.ok(r.root.findAll((n) => n.props.children === '0/70').length >= 1);
+});
+ok('Select: sheet of radios, picks a value', () => {
+  let v; const r = render(h(M.Select, { label: 'City', options: [{ value: 'p', label: 'Pune' }, { value: 'h', label: 'Hyderabad' }], onChange: (x) => { v = x; } }));
+  act(() => one(r, (x) => x.accessibilityRole === 'button' && /City/.test(x.accessibilityLabel || '')).props.onPress());
+  const radios = find(r, (x) => x.accessibilityRole === 'radio'); assert.equal(radios.length, 2);
+  act(() => radios[1].props.onPress()); assert.equal(v, 'h');
+});
+ok('Slider: adjustable with increment/decrement and spoken value', () => {
+  let v; const r = render(h(M.Slider, { label: 'Budget', step: 5, defaultValue: 40, format: (x) => `₹${x}`, onChange: (x) => { v = x; } }));
+  const s = one(r, (x) => x.accessibilityRole === 'adjustable'); assert.equal(s.props.accessibilityValue.text, '₹40');
+  act(() => s.props.onAccessibilityAction({ nativeEvent: { actionName: 'increment' } })); assert.equal(v, 45);
+  act(() => one(r, (x) => x.accessibilityRole === 'adjustable').props.onAccessibilityAction({ nativeEvent: { actionName: 'decrement' } })); assert.equal(v, 40);
+});
+ok('Accordion: controlled open + onOpenChange; expanded state', () => {
+  let got; const r = render(h(M.Accordion, { items: [{ id: 'a', title: 'One', content: 'x' }, { id: 'b', title: 'Two', content: 'y' }], open: ['a'], onOpenChange: (ids) => { got = ids; } }));
+  const btns = find(r, (x) => x.accessibilityRole === 'button'); assert.equal(btns[0].props.accessibilityState.expanded, true);
+  act(() => btns[1].props.onPress()); assert.deepEqual(got, ['b']);
+});
+ok('Danger button is outlined in the error colour; Toggle and Checkbox take the web names', () => {
+  const b = one(render(h(M.Button, { variant: 'danger' }, 'Delete')), (x) => x.accessibilityRole === 'button'); const st = flat(b.props.style);
+  assert.equal(st.backgroundColor, 'transparent'); assert.equal(st.borderColor, '#d02a06');
+  let on; const tg = one(render(h(M.Toggle, { label: 'T', checked: false, onCheckedChange: (x) => { on = x; } })), (x) => x.accessibilityRole === 'switch');
+  act(() => tg.props.onPress()); assert.equal(on, true);
+  let ck; const cb = one(render(h(M.Checkbox, { label: 'C', defaultChecked: true, onCheckedChange: (x) => { ck = x; } })), (x) => x.accessibilityRole === 'checkbox');
+  assert.equal(cb.props.accessibilityState.checked, true); act(() => cb.props.onPress()); assert.equal(ck, false);
+});
+ok('Dialog and Sheet: onOpenChange(false) with onClose', () => {
+  for (const C of [M.Dialog, M.Sheet]) { const calls = []; const r = render(h(C, { open: true, title: 'X', onClose: () => calls.push('close'), onOpenChange: (o) => calls.push(o) }, h(M.Text, null, 'b')));
+    act(() => r.root.findByType('Modal').props.onRequestClose()); assert.deepEqual(calls, ['close', false]); }
+});
 ok('Provider required', () => assert.throws(() => TestRenderer.create(h(M.Text, null, 'x')), /MonodotProvider/));
 console.log(`${n} groups passed (stubbed react-native: structure and props only)`);

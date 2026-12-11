@@ -5,46 +5,52 @@ export type IconName = 'house' | 'search' | 'bell' | 'sliders-horizontal' | 'use
 export declare const iconNames: IconName[];
 type Opt = { value: string; label: string; disabled?: boolean; description?: string };
 type FieldProps = { label?: string; hint?: string; error?: string; /** Adds "(optional)" after the label. */ optional?: boolean };
+/** Extra props every component takes: `ref`, and the HTML attributes of its main element (id, style, data-*, aria-*, event handlers).
+ * The ref and attributes go to the native control for form fields, the trigger button for Menu and Popover, the <dialog> for Dialog
+ * and Sheet, otherwise the root element. className and style merge with the component's own. */
+export type Dom<P, E extends Element = HTMLElement> = P & Omit<E extends SVGElement ? React.SVGAttributes<E> : React.HTMLAttributes<E>, keyof P> & React.RefAttributes<E>;
 export type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: 'true'; 'aria-required'?: boolean };
 /** Label, hint, error (alert icon + hidden "Error: ") and then the control; the hint stays while the error shows. Input, Select, Textarea,
  * Combobox, AmountInput and PhoneInput use it. The child gets id, aria-describedby (error id, then hint id), aria-invalid and aria-required;
  * a function child receives those props instead. Also exported from '@studio/monodot-react/forms'. */
-export declare function Field(p: { label?: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode; optional?: boolean; required?: boolean; optionalText?: string; /** Text under the control, e.g. "12/70". */ count?: React.ReactNode; id?: string; className?: string;
-  children: React.ReactElement | ((control: ControlProps) => React.ReactNode) }): React.ReactElement;
+export declare function Field(p: Dom<{ label?: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode; optional?: boolean; required?: boolean; optionalText?: string; /** Text under the control, e.g. "12/70". */ count?: React.ReactNode; id?: string; className?: string;
+  /** Your own aria-describedby ids for the control; kept, and read before the error and hint. */ describedBy?: string;
+  children: React.ReactElement | ((control: ControlProps) => React.ReactNode) }, HTMLDivElement>): React.ReactElement;
 /** Built-in Lucide icon by `name`, or any lucide-react component via `icon` (drawn at 1.5 stroke). */
 export type IconSource = IconName | React.ComponentType<any>;
-export declare function Icon(p: { name?: IconName; icon?: IconSource; size?: 'md' | 'sm'; label?: string; className?: string }): React.ReactElement;
+export declare function Icon(p: Dom<{ name?: IconName; icon?: IconSource; size?: 'md' | 'sm'; label?: string; className?: string }, SVGSVGElement>): React.ReactElement;
 type LinkLike = { /** Renders an <a> with the same look (navigation, not an action). */ href?: string; /** Open in a new tab. Default: true for http(s) links to another origin. */ external?: boolean; target?: string; rel?: string; download?: any };
-export declare function Button(p: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & { type?: 'button' | 'submit' | 'reset' } & LinkLike & { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: IconSource; loading?: boolean }): React.ReactElement;
-export declare function IconButton(p: React.ButtonHTMLAttributes<HTMLButtonElement> & LinkLike & { icon: IconSource; label: string; variant?: 'ghost' | 'primary'; size?: 'md' | 'sm' }): React.ReactElement;
-export declare function Input(p: React.InputHTMLAttributes<HTMLInputElement> & FieldProps): React.ReactElement;
+export declare function Button(p: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & { type?: 'button' | 'submit' | 'reset' } & LinkLike & { /** danger: destructive actions (Delete). Outlined in the error colour, never filled like primary. */ variant?: 'primary' | 'secondary' | 'inverse' | 'ghost' | 'danger'; size?: 'md' | 'sm'; icon?: IconSource; loading?: boolean } & React.RefAttributes<HTMLButtonElement | HTMLAnchorElement>): React.ReactElement;
+export declare function IconButton(p: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'title'> & LinkLike & { icon: IconSource; label: string; variant?: 'ghost' | 'primary'; size?: 'md' | 'sm'; /** Native hover tooltip. Default: label. null turns it off (Tooltip does). */ title?: string | null } & React.RefAttributes<HTMLButtonElement | HTMLAnchorElement>): React.ReactElement;
+export declare function Input(p: React.InputHTMLAttributes<HTMLInputElement> & FieldProps & React.RefAttributes<HTMLInputElement>): React.ReactElement;
 /** @deprecated Native date input: the browser's format (mm/dd/yyyy in many locales) and icon. Use DatePicker from '@studio/monodot-react/dates' (DD/MM/YYYY, Monodot calendar). */
-export declare function DateField(p: React.InputHTMLAttributes<HTMLInputElement> & FieldProps): React.ReactElement;
-export declare function Textarea(p: React.TextareaHTMLAttributes<HTMLTextAreaElement> & FieldProps): React.ReactElement;
-export declare function Select(p: React.SelectHTMLAttributes<HTMLSelectElement> & FieldProps & { options: Opt[]; placeholder?: string }): React.ReactElement;
-export declare function Checkbox(p: React.InputHTMLAttributes<HTMLInputElement> & { label: React.ReactNode; description?: React.ReactNode }): React.ReactElement;
-export declare function RadioGroup(p: { label?: string; name?: string; options: Opt[]; value?: string; defaultValue?: string; onChange?: (v: string) => void; className?: string }): React.ReactElement;
-export declare function Toggle(p: { label: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; onChange?: (on: boolean) => void; className?: string }): React.ReactElement;
+export declare function DateField(p: React.InputHTMLAttributes<HTMLInputElement> & FieldProps & React.RefAttributes<HTMLInputElement>): React.ReactElement;
+export declare function Textarea(p: React.TextareaHTMLAttributes<HTMLTextAreaElement> & FieldProps & React.RefAttributes<HTMLTextAreaElement>): React.ReactElement;
+export declare function Select(p: React.SelectHTMLAttributes<HTMLSelectElement> & FieldProps & { options: Opt[]; placeholder?: string } & React.RefAttributes<HTMLSelectElement>): React.ReactElement;
+export declare function Checkbox(p: React.InputHTMLAttributes<HTMLInputElement> & { label: React.ReactNode; description?: React.ReactNode; /** The new checked state, like Toggle's onChange. onChange still gets the event. */ onCheckedChange?: (checked: boolean) => void } & React.RefAttributes<HTMLInputElement>): React.ReactElement;
+export declare function RadioGroup(p: Dom<{ label?: string; name?: string; options: Opt[]; value?: string; defaultValue?: string; onChange?: (v: string) => void; className?: string }, HTMLFieldSetElement>): React.ReactElement;
+export declare function Toggle(p: Dom<{ /** Accessible name. Optional when a <label htmlFor={id}> or aria-labelledby names it. */ label?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; onChange?: (on: boolean) => void; /** Same as onChange; the name Checkbox also has. */ onCheckedChange?: (on: boolean) => void;
+  /** With name, sends name=value (default 'on') with the form when on, nothing when off (like a checkbox). */ name?: string; value?: string; form?: string; className?: string }, HTMLButtonElement>): React.ReactElement;
 /** With `format`, the input also gets aria-valuetext (screen readers say "₹25,000", not "25000"). */
-export declare function Slider(p: { label: string; id?: string; name?: string; min?: number; max?: number; step?: number; value?: number; defaultValue?: number; onChange?: (v: number) => void; format?: (v: number) => string; disabled?: boolean; className?: string }): React.ReactElement;
-export declare function SegmentedControl(p: { label: string; options: Opt[]; value?: string; defaultValue?: string; onChange?: (v: string) => void; /** Segments share the full width. Default: as wide as the options. */ fill?: boolean; disabled?: boolean; className?: string }): React.ReactElement;
+export declare function Slider(p: Dom<{ label: string; id?: string; name?: string; min?: number; max?: number; step?: number; value?: number; defaultValue?: number; onChange?: (v: number) => void; format?: (v: number) => string; disabled?: boolean; className?: string }, HTMLInputElement>): React.ReactElement;
+export declare function SegmentedControl(p: Dom<{ label: string; options: Opt[]; value?: string; defaultValue?: string; onChange?: (v: string) => void; /** Segments share the full width. Default: as wide as the options. */ fill?: boolean; disabled?: boolean; className?: string }, HTMLDivElement>): React.ReactElement;
 /** Arrow keys follow the visual direction (swapped in dir="rtl") and skip disabled tabs. */
-export declare function Tabs(p: { label: string; tabs: { id: string; label: string; content: React.ReactNode; disabled?: boolean }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; className?: string }): React.ReactElement;
+export declare function Tabs(p: Dom<{ label: string; tabs: { id: string; label: string; content: React.ReactNode; disabled?: boolean }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; className?: string }, HTMLDivElement>): React.ReactElement;
 type NavItem = { id: string; icon: IconSource; label: string; badge?: string };
-export declare function NavBar(p: { items: NavItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; label?: string; className?: string }): React.ReactElement;
-export declare function TopBar(p: { title: React.ReactNode; onBack?: () => void; /** Shown before the title when there is no back button (e.g. a logo). */ leading?: React.ReactNode; actions?: React.ReactNode; className?: string }): React.ReactElement;
-export declare function Sidebar(p: { items: NavItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; collapsed?: boolean; header?: React.ReactNode; footer?: React.ReactNode; label?: string; className?: string }): React.ReactElement;
-export declare function Card(p: { label?: string; value?: React.ReactNode; live?: boolean; raised?: boolean; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function List(p: { label?: string; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function ListItem(p: { icon?: IconSource; title: React.ReactNode; subtitle?: React.ReactNode; meta?: React.ReactNode; trailing?: React.ReactNode; onClick?: () => void }): React.ReactElement;
-export declare function Badge(p: { variant?: 'neutral' | 'outline' | 'accent' | 'inverse'; dot?: boolean; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function Avatar(p: { name?: string; src?: string; size?: 'sm' | 'md' | 'lg'; className?: string }): React.ReactElement;
-export declare function Table<R extends Record<string, any>>(p: { caption: string; columns: { key: string; label: string; numeric?: boolean; render?: (r: R) => React.ReactNode }[]; rows: R[]; rowKey?: string; loading?: boolean; loadingRows?: number; empty?: React.ReactNode; className?: string }): React.ReactElement;
-export declare function Progress(p: { value?: number; max?: number; label: string; variant?: 'bar' | 'dots'; segments?: number; className?: string }): React.ReactElement;
-export declare function Skeleton(p: { width?: number | string; height?: number | string; radius?: string; className?: string }): React.ReactElement;
-export declare function EmptyState(p: { glyph?: string; title: React.ReactNode; body?: React.ReactNode; action?: React.ReactNode; /** Title heading level. Default 2. */ headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }): React.ReactElement;
-export declare function Dialog(p: { open: boolean; onClose?: () => void; title: React.ReactNode; actions?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function Sheet(p: { open: boolean; onClose?: () => void; title: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function NavBar(p: Dom<{ items: NavItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; label?: string; className?: string }, HTMLElement>): React.ReactElement;
+export declare function TopBar(p: Dom<{ title: React.ReactNode; onBack?: () => void; /** Shown before the title when there is no back button (e.g. a logo). */ leading?: React.ReactNode; actions?: React.ReactNode; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Sidebar(p: Dom<{ items: NavItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; collapsed?: boolean; header?: React.ReactNode; footer?: React.ReactNode; label?: string; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Card(p: Dom<{ label?: string; value?: React.ReactNode; live?: boolean; raised?: boolean; className?: string; children?: React.ReactNode }, HTMLElement>): React.ReactElement;
+export declare function List(p: Dom<{ label?: string; className?: string; children?: React.ReactNode }, HTMLUListElement>): React.ReactElement;
+export declare function ListItem(p: Dom<{ icon?: IconSource; title: React.ReactNode; subtitle?: React.ReactNode; meta?: React.ReactNode; trailing?: React.ReactNode; onClick?: () => void }, HTMLLIElement>): React.ReactElement;
+export declare function Badge(p: Dom<{ variant?: 'neutral' | 'outline' | 'accent' | 'inverse'; dot?: boolean; className?: string; children?: React.ReactNode }, HTMLSpanElement>): React.ReactElement;
+export declare function Avatar(p: Dom<{ name?: string; src?: string; size?: 'sm' | 'md' | 'lg'; className?: string }, HTMLSpanElement>): React.ReactElement;
+export declare function Table<R extends Record<string, any>>(p: Dom<{ caption: string; columns: { key: string; label: string; numeric?: boolean; render?: (r: R) => React.ReactNode }[]; rows: R[]; rowKey?: string; loading?: boolean; loadingRows?: number; empty?: React.ReactNode; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Progress(p: Dom<{ value?: number; max?: number; label: string; variant?: 'bar' | 'dots'; segments?: number; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Skeleton(p: Dom<{ width?: number | string; height?: number | string; radius?: string; className?: string }, HTMLSpanElement>): React.ReactElement;
+export declare function EmptyState(p: Dom<{ glyph?: string; title: React.ReactNode; body?: React.ReactNode; action?: React.ReactNode; /** Title heading level. Default 2. */ headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Dialog(p: Dom<{ open: boolean; /** Escape, backdrop click. Fires with onOpenChange(false). */ onClose?: () => void; /** Same moment as onClose, the name CommandPalette uses. */ onOpenChange?: (open: boolean) => void; title: React.ReactNode; actions?: React.ReactNode; className?: string; children?: React.ReactNode }, HTMLDialogElement>): React.ReactElement;
+export declare function Sheet(p: Dom<{ open: boolean; onClose?: () => void; onOpenChange?: (open: boolean) => void; title: React.ReactNode; className?: string; children?: React.ReactNode }, HTMLDialogElement>): React.ReactElement;
 /** Defaults come from the tokens: --component-toast-duration (4000), --component-snackbar-duration (6000), --component-toast-max-visible (3);
  * messages with an action stay at least --component-snackbar-action-min-duration (10000). While a modal Dialog is open the toasts render
  * inside it (top layer), so they stay visible and clickable. */
@@ -61,36 +67,38 @@ export interface ToastApi {
 }
 export declare function useToast(): ToastApi;
 export declare function useSnackbar(): ToastApi['snackbar'];
-export declare function Tooltip(p: { content: React.ReactNode; placement?: 'top' | 'bottom'; children: React.ReactElement }): React.ReactElement;
-export declare function Menu(p: { label: string; icon?: IconSource; align?: 'start' | 'end'; items: ({ label: string; icon?: IconSource; onClick?: () => void; /** @deprecated use onClick */ onSelect?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[] }): React.ReactElement;
+export declare function Tooltip(p: Dom<{ content: React.ReactNode; placement?: 'top' | 'bottom'; className?: string; children: React.ReactElement }, HTMLSpanElement>): React.ReactElement;
+export declare function Menu(p: Dom<{ label: string; icon?: IconSource; align?: 'start' | 'end'; className?: string; items: ({ label: string; icon?: IconSource; onClick?: () => void; /** @deprecated use onClick */ onSelect?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[] }, HTMLButtonElement>): React.ReactElement;
 type Span = 1|2|3|4|5|6|7|8|9|10|11|12;
-export declare function Container(p: { as?: string; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function Grid(p: { className?: string; children?: React.ReactNode }): React.ReactElement;
-/** span: columns below 600px (of 4); sm: 600-904px (of 8); lg: 905px+ (of 12). sm/lg default to scaled span. */
-export declare function Col(p: { span?: Span; sm?: Span; lg?: Span; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function Stack(p: { direction?: 'row' | 'column'; gap?: 0|1|2|3|4|5|6|7|8|9; align?: string; justify?: string; wrap?: boolean; as?: string; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function AppShell(p: { items: { id: string; icon: IconSource; label: string; badge?: string }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; title: React.ReactNode; onBack?: () => void; actions?: React.ReactNode; brand?: React.ReactNode; className?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Container(p: Dom<{ as?: string; className?: string; children?: React.ReactNode }, HTMLElement>): React.ReactElement;
+export declare function Grid(p: Dom<{ className?: string; children?: React.ReactNode }, HTMLDivElement>): React.ReactElement;
+/** span: columns below 600px (of 4); sm: 600-904px (of 8); md: 905px+ (of 12). Same breakpoint names as the tokens and the Tailwind preset. sm/md default to scaled span. */
+export declare function Col(p: Dom<{ span?: Span; sm?: Span; md?: Span; /** @deprecated use md (same 905px breakpoint) */ lg?: Span; className?: string; children?: React.ReactNode }, HTMLDivElement>): React.ReactElement;
+export declare function Stack(p: Dom<{ direction?: 'row' | 'column'; gap?: 0|1|2|3|4|5|6|7|8|9; align?: string; justify?: string; wrap?: boolean; as?: string; className?: string; children?: React.ReactNode }, HTMLElement>): React.ReactElement;
+export declare function AppShell(p: Dom<{ items: { id: string; icon: IconSource; label: string; badge?: string }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; title: React.ReactNode; onBack?: () => void; actions?: React.ReactNode; brand?: React.ReactNode; className?: string; children?: React.ReactNode }, HTMLDivElement>): React.ReactElement;
 
 /* ---- Text, Link, Divider, Chip, Alert, Accordion, Breadcrumb, Pagination, Popover, Combobox, FileUpload ---- */
-export declare function Text(p: React.HTMLAttributes<HTMLElement> & { variant?: 'display-xl' | 'display-l' | 'display-m' | 'headline-l' | 'headline-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption'; as?: keyof React.JSX.IntrinsicElements; tone?: 'secondary' }): React.ReactElement;
-export declare function Link(p: React.AnchorHTMLAttributes<HTMLAnchorElement> & { external?: boolean }): React.ReactElement;
-export declare function Divider(p: { orientation?: 'horizontal' | 'vertical'; label?: string; className?: string }): React.ReactElement;
-export declare function Chip(p: { label: string; selected?: boolean; onClick?: () => void; onRemove?: () => void; icon?: IconSource; disabled?: boolean; className?: string }): React.ReactElement;
-export declare function Alert(p: { variant?: 'info' | 'error'; title?: React.ReactNode; children?: React.ReactNode; onDismiss?: () => void; className?: string }): React.ReactElement;
-export declare function Accordion(p: { items: { id: string; title: React.ReactNode; content: React.ReactNode }[]; multiple?: boolean; defaultOpen?: string | string[]; /** Heading level that wraps each button. Default 3. */ headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }): React.ReactElement;
-export declare function Breadcrumb(p: { items: { label: string; href?: string }[]; label?: string; className?: string }): React.ReactElement;
-export declare function Pagination(p: { page?: number; defaultPage?: number; pageCount: number; onChange?: (page: number) => void; siblings?: number; label?: string; className?: string }): React.ReactElement;
-export declare function Popover(p: { label: string; icon?: IconSource; trigger?: React.ReactNode; align?: 'start' | 'end'; children?: React.ReactNode; className?: string }): React.ReactElement;
-export declare function Combobox<T extends string | number = string>(p: { label: string; options: { value: T; label: string; disabled?: boolean }[]; value?: T | null; defaultValue?: T | null; onChange?: (value: T) => void; placeholder?: string; hint?: string; error?: string; emptyText?: string; disabled?: boolean; className?: string; id?: string }): React.ReactElement;
-export declare function FileUpload(p: { label?: string; accept?: string; multiple?: boolean; maxSize?: number; hint?: string; onChange?: (files: File[]) => void; className?: string }): React.ReactElement;
+export declare function Text(p: React.HTMLAttributes<HTMLElement> & { variant?: 'display-xl' | 'display-l' | 'display-m' | 'headline-l' | 'headline-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption'; as?: keyof React.JSX.IntrinsicElements; tone?: 'secondary' } & React.RefAttributes<HTMLElement>): React.ReactElement;
+export declare function Link(p: React.AnchorHTMLAttributes<HTMLAnchorElement> & { external?: boolean } & React.RefAttributes<HTMLAnchorElement>): React.ReactElement;
+export declare function Divider(p: Dom<{ orientation?: 'horizontal' | 'vertical'; label?: string; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Chip(p: Dom<{ label: string; selected?: boolean; onClick?: () => void; onRemove?: () => void; icon?: IconSource; disabled?: boolean; className?: string }, HTMLSpanElement>): React.ReactElement;
+/** @deprecated variant 'info' is the old name for 'neutral'. */
+export declare function Alert(p: Dom<{ variant: 'info'; title?: React.ReactNode; children?: React.ReactNode; onDismiss?: () => void; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Alert(p: Dom<{ variant?: 'neutral' | 'error'; title?: React.ReactNode; children?: React.ReactNode; onDismiss?: () => void; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Accordion(p: Dom<{ items: { id: string; title: React.ReactNode; content: React.ReactNode }[]; multiple?: boolean; /** Controlled: ids of the open items. */ open?: string[]; defaultOpen?: string | string[]; onOpenChange?: (open: string[]) => void; /** Heading level that wraps each button. Default 3. */ headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function Breadcrumb(p: Dom<{ items: { label: string; href?: string }[]; label?: string; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Pagination(p: Dom<{ page?: number; defaultPage?: number; pageCount: number; onChange?: (page: number) => void; siblings?: number; label?: string; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Popover(p: Dom<{ label: string; icon?: IconSource; trigger?: React.ReactNode; align?: 'start' | 'end'; children?: React.ReactNode; className?: string }, HTMLButtonElement>): React.ReactElement;
+export declare function Combobox<T extends string | number = string>(p: Dom<{ label: string; options: { value: T; label: string; disabled?: boolean }[]; value?: T | null; defaultValue?: T | null; onChange?: (value: T) => void; placeholder?: string; hint?: string; error?: string; emptyText?: string; disabled?: boolean; className?: string; id?: string }, HTMLInputElement>): React.ReactElement;
+export declare function FileUpload(p: Dom<{ id?: string; label?: string; accept?: string; multiple?: boolean; maxSize?: number; hint?: string; onChange?: (files: File[]) => void; className?: string }, HTMLDivElement>): React.ReactElement;
 
 /* ---- Theme. Dark is the default; preference is kept in localStorage ('monodot-theme'). React-free part: '@studio/monodot-react/theme'. ---- */
 /** fallback: preference when nothing is saved (default 'dark'; 'system' follows the OS). */
 export declare function useTheme(opts?: { fallback?: ThemePreference }): { preference: ThemePreference; theme: Theme; setTheme: (preference: ThemePreference) => void };
 
 /* ---- SiteHeader, Timeline ---- */
-export declare function SiteHeader(p: { brand?: React.ReactNode; links?: { label: string; href: string; current?: boolean }[]; actions?: React.ReactNode; /** nav aria-label */ label?: string; sticky?: boolean; className?: string }): React.ReactElement;
-export declare function Timeline(p: { items: { id?: string; title: React.ReactNode; meta?: React.ReactNode; subtitle?: React.ReactNode; content?: React.ReactNode; current?: boolean }[]; label?: string; headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }): React.ReactElement;
+export declare function SiteHeader(p: Dom<{ brand?: React.ReactNode; links?: { label: string; href: string; current?: boolean }[]; actions?: React.ReactNode; /** nav aria-label */ label?: string; sticky?: boolean; className?: string }, HTMLElement>): React.ReactElement;
+export declare function Timeline(p: Dom<{ items: { id?: string; title: React.ReactNode; meta?: React.ReactNode; subtitle?: React.ReactNode; content?: React.ReactNode; current?: boolean }[]; label?: string; headingLevel?: 2 | 3 | 4 | 5 | 6; className?: string }, HTMLOListElement>): React.ReactElement;
 /** Arrow key as the user means it: ArrowLeft/ArrowRight are swapped when the element is right-to-left. */
 export declare function logicalKey(e: { key: string; currentTarget?: EventTarget | null; target?: EventTarget | null }): string;
 
@@ -163,16 +171,16 @@ type XY<R> = Common & {
   /** 'auto': grey ramp up to 3 series, categorical above. */
   palette?: 'auto' | 'mono' | 'categorical';
 };
-export declare function LineChart<R extends Record<string, any>>(p: XY<R> & { area?: boolean; zero?: boolean; /** series key drawn in the one red */ highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
-export declare function AreaChart<R extends Record<string, any>>(p: XY<R> & { zero?: boolean; highlight?: string; markers?: 'auto' | boolean }): React.ReactElement;
-export declare function BarChart<R extends Record<string, any>>(p: XY<R> & { orientation?: 'vertical' | 'horizontal'; /** category (x value) drawn in red; single series */ highlight?: any; /** series key drawn in red */ highlightSeries?: string; valueLabels?: 'auto' | boolean }): React.ReactElement;
-export declare function DonutChart(p: Common & { data: { label: string; value: number }[]; /** label drawn in red, others grey */ highlight?: string;
-  /** 'mono' (default): slices largest first on the grey sequential ramp. 'categorical': hues, only when slice identity must match another chart (ignored with highlight). */ palette?: 'mono' | 'categorical'; centerLabel?: string; centerValue?: React.ReactNode; size?: number; /** slices before folding into Other (default 6) */ max?: number; otherLabel?: string }): React.ReactElement;
-export declare function Sparkline(p: { data: number[]; /** Accessible name, e.g. "Net worth, last 12 months" */ label: string; width?: number | 'fill'; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean; className?: string }): React.ReactElement;
+export declare function LineChart<R extends Record<string, any>>(p: Dom<XY<R> & { area?: boolean; zero?: boolean; /** series key drawn in the one red */ highlight?: string; markers?: 'auto' | boolean }, HTMLElement>): React.ReactElement;
+export declare function AreaChart<R extends Record<string, any>>(p: Dom<XY<R> & { zero?: boolean; highlight?: string; markers?: 'auto' | boolean }, HTMLElement>): React.ReactElement;
+export declare function BarChart<R extends Record<string, any>>(p: Dom<XY<R> & { orientation?: 'vertical' | 'horizontal'; /** category (x value) drawn in red; single series */ highlight?: any; /** series key drawn in red */ highlightSeries?: string; valueLabels?: 'auto' | boolean }, HTMLElement>): React.ReactElement;
+export declare function DonutChart(p: Dom<Common & { data: { label: string; value: number }[]; /** label drawn in red, others grey */ highlight?: string;
+  /** 'mono' (default): slices largest first on the grey sequential ramp. 'categorical': hues, only when slice identity must match another chart (ignored with highlight). */ palette?: 'mono' | 'categorical'; centerLabel?: string; centerValue?: React.ReactNode; size?: number; /** slices before folding into Other (default 6) */ max?: number; otherLabel?: string }, HTMLElement>): React.ReactElement;
+export declare function Sparkline(p: Dom<{ data: number[]; /** Accessible name, e.g. "Net worth, last 12 months" */ label: string; width?: number | 'fill'; height?: number; area?: boolean; format?: (v: number) => string; highlightLast?: boolean; className?: string }, SVGSVGElement>): React.ReactElement;
 
 /* ---- forms.d.ts ---- */
 /** Label, hint, error and "(optional)" for any one control. Same component as the root export (Input, Select... use it). */
-export declare function ErrorSummary(p: { title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }): React.ReactElement | null;
+export declare function ErrorSummary(p: Dom<{ title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }, HTMLDivElement>): React.ReactElement | null;
 export type Errors<V> = Partial<Record<keyof V & string, string | false | null | undefined>>;
 export interface FormApi<V extends Record<string, any>> {
   values: V; errors: Errors<V>; submitting: boolean; submitted: boolean; submitCount: number;
@@ -183,13 +191,13 @@ export interface FormApi<V extends Record<string, any>> {
   summary: { id: string; message: string }[];
 }
 export declare function useForm<V extends Record<string, any>>(o?: { initialValues?: V; validate?: (v: V) => Errors<V>; idPrefix?: string }): FormApi<V>;
-export declare function Form<V extends Record<string, any>>(p: Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> & { form: FormApi<V>; onSubmit?: (values: V) => void | Promise<void>; summaryTitle?: React.ReactNode; children?: React.ReactNode }): React.ReactElement;
+export declare function Form<V extends Record<string, any>>(p: Dom<Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> & { form: FormApi<V>; onSubmit?: (values: V) => void | Promise<void>; summaryTitle?: React.ReactNode; children?: React.ReactNode }, HTMLFormElement>): React.ReactElement;
 type Masked = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange'> & { label: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode; optional?: boolean; required?: boolean;
   /** Plain digits: '100000.50' / '9876543210'. */ value?: string; defaultValue?: string; onChange?: (value: string) => void; onValueChange?: (value: string) => void };
 /** ₹ amount with Indian grouping while typing. onChange gets '100000.50'. */
-export declare function AmountInput(p: Masked & { decimals?: 0 | 1 | 2 }): React.ReactElement;
+export declare function AmountInput(p: Dom<Masked & { decimals?: 0 | 1 | 2 }, HTMLInputElement>): React.ReactElement;
 /** Indian mobile with fixed +91. onChange gets 10 digits. */
-export declare function PhoneInput(p: Masked): React.ReactElement;
+export declare function PhoneInput(p: Dom<Masked, HTMLInputElement>): React.ReactElement;
 export declare function maskAmountIN(input: string, o?: { decimals?: number; maxDigits?: number }): { display: string; value: string };
 export declare function maskPhoneIN(input: string): { display: string; value: string };
 export declare function isMobileIN(digits: string): boolean;
@@ -200,11 +208,11 @@ export type ISODate = string;
 export type DateRange = { start: ISODate | null; end: ISODate | null };
 export type Locale = 'en' | 'hi' | (string & {});
 type Common_dates = { min?: ISODate; max?: ISODate; isDateDisabled?: (d: ISODate) => boolean; locale?: Locale; /** 0 = Sunday (India default), 1 = Monday. */ weekStart?: 0 | 1; /** Override "today" (default: today in IST). */ today?: ISODate };
-export declare function Calendar(p: Common_dates & ({ range?: false; value?: ISODate | null; defaultValue?: ISODate | null; onChange?: (d: ISODate) => void } | { range: true; value?: DateRange; defaultValue?: DateRange; onChange?: (r: { start: ISODate; end: ISODate }) => void }) & { months?: 1 | 2; label?: string; autoFocus?: boolean; className?: string }): React.ReactElement;
-export declare function DatePicker(p: Common_dates & { label: React.ReactNode; value?: ISODate | null; defaultValue?: ISODate | null; onChange?: (d: ISODate | null) => void; hint?: React.ReactNode; error?: React.ReactNode; disabled?: boolean; name?: string; id?: string; className?: string }): React.ReactElement;
+export declare function Calendar(p: Dom<Common_dates & ({ range?: false; value?: ISODate | null; defaultValue?: ISODate | null; onChange?: (d: ISODate) => void } | { range: true; value?: DateRange; defaultValue?: DateRange; onChange?: (r: { start: ISODate; end: ISODate }) => void }) & { months?: 1 | 2; label?: string; autoFocus?: boolean; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function DatePicker(p: Dom<Common_dates & { label: React.ReactNode; value?: ISODate | null; defaultValue?: ISODate | null; onChange?: (d: ISODate | null) => void; hint?: React.ReactNode; error?: React.ReactNode; disabled?: boolean; name?: string; id?: string; className?: string }, HTMLInputElement>): React.ReactElement;
 export type RangePreset = { id: string; label: string; start: ISODate; end: ISODate };
-export declare function DateRangePicker(p: Common_dates & { label: React.ReactNode; value?: DateRange; defaultValue?: DateRange; onChange?: (r: DateRange) => void; hint?: React.ReactNode; error?: React.ReactNode; disabled?: boolean;
-  /** true: Today … Last financial year. Or your own list. */ presets?: boolean | RangePreset[]; months?: 1 | 2; startLabel?: string; endLabel?: string; id?: string; className?: string }): React.ReactElement;
+export declare function DateRangePicker(p: Dom<Common_dates & { label: React.ReactNode; value?: DateRange; defaultValue?: DateRange; onChange?: (r: DateRange) => void; hint?: React.ReactNode; error?: React.ReactNode; disabled?: boolean;
+  /** true: Today … Last financial year. Or your own list. */ presets?: boolean | RangePreset[]; months?: 1 | 2; startLabel?: string; endLabel?: string; id?: string; className?: string }, HTMLFieldSetElement>): React.ReactElement;
 export declare function todayIST(now?: number | Date): ISODate;
 export declare function addDays(d: ISODate, n: number): ISODate;
 export declare function addMonths(d: ISODate, n: number): ISODate;
@@ -223,7 +231,7 @@ export type Column<R> = { key: string; label: string; numeric?: boolean; sortabl
   render?: (row: R) => React.ReactNode; accessor?: (row: R) => unknown; sortValue?: (row: R) => unknown; filterValue?: (row: R) => string; compare?: (a: unknown, b: unknown) => number };
 export type Sort = { key: string; dir: 'asc' | 'desc' } | null;
 type Key = string | number;
-export declare function DataTable<R extends Record<string, any>>(p: {
+export declare function DataTable<R extends Record<string, any>>(p: Dom<{
   columns: Column<R>[]; rows?: R[]; caption: string; /** Default 'id'. Rows without a key fall back to their index in `rows` (dev warning). */ rowKey?: string | ((r: R) => Key); rowLabel?: (r: R) => string; rowHeader?: boolean;
   loading?: boolean; loadingRows?: number; error?: React.ReactNode | boolean; onRetry?: () => void; emptyTitle?: React.ReactNode; emptyBody?: React.ReactNode; noResultsTitle?: React.ReactNode;
   selectable?: boolean; selected?: Key[]; onSelectedChange?: (keys: Key[]) => void; bulkActions?: (rows: R[]) => React.ReactNode;
@@ -233,15 +241,15 @@ export declare function DataTable<R extends Record<string, any>>(p: {
   hiddenColumns?: string[]; defaultHiddenColumns?: string[]; onHiddenColumnsChange?: (keys: string[]) => void;
   /** Server-side: rows are already sorted/filtered/paged; give totalRows. */ manual?: boolean; totalRows?: number;
   /** auto: cards when the table is narrower than cardBreakpoint (600). */ layout?: 'auto' | 'table' | 'cards'; cardBreakpoint?: number;
-  /** Sticky header scrolls inside this height. */ maxHeight?: string | number; keyboardNavigation?: boolean; toolbar?: React.ReactNode; className?: string }): React.ReactElement;
+  /** Sticky header scrolls inside this height. */ maxHeight?: string | number; keyboardNavigation?: boolean; toolbar?: React.ReactNode; className?: string }, HTMLDivElement>): React.ReactElement;
 export declare function processRows<R>(rows: R[], columns: Column<R>[], o: { sort?: Sort; query?: string; filters?: Record<string, string>; page?: number; pageSize?: number }): { rows: R[]; filtered: R[]; total: number; pageCount: number; page: number };
 export declare function compareValues(a: unknown, b: unknown): number;
 
 /* ---- command.d.ts ---- */
 export type Command = { id?: string; label: string; group?: string; keywords?: string[]; /** e.g. 'mod+s' */ shortcut?: string; icon?: IconSource; disabled?: boolean; onSelect?: () => void };
 /** Opens with Cmd+K / Ctrl+K (hotkey; false to turn off). Controlled with open + onOpenChange, or on its own. */
-export declare function CommandPalette(p: { commands: Command[]; open?: boolean; onOpenChange?: (open: boolean) => void; hotkey?: string | false; placeholder?: string; emptyText?: string; label?: string; className?: string }): React.ReactElement;
-export declare function CommandButton(p: { onClick?: () => void; label?: string; shortcut?: string; className?: string }): React.ReactElement;
+export declare function CommandPalette(p: Dom<{ commands: Command[]; open?: boolean; onOpenChange?: (open: boolean) => void; /** Fires with onOpenChange(false), like Dialog. */ onClose?: () => void; hotkey?: string | false; placeholder?: string; emptyText?: string; label?: string; className?: string }, HTMLDialogElement>): React.ReactElement;
+export declare function CommandButton(p: Dom<{ onClick?: () => void; label?: string; shortcut?: string; className?: string }, HTMLButtonElement>): React.ReactElement;
 export declare function formatShortcut(combo: string, mac?: boolean): string;
 export declare function matchShortcut(e: KeyboardEvent | React.KeyboardEvent, combo: string, mac?: boolean): boolean;
 export declare function scoreCommand(c: Command, query: string): number;
@@ -250,16 +258,16 @@ export declare function isMac(): boolean;
 /* ---- tree.d.ts ---- */
 export type TreeNode = { id: string | number; label: React.ReactNode; children?: TreeNode[]; /** null hides the icon. Default folder/file. */ icon?: IconSource | null; meta?: React.ReactNode; disabled?: boolean };
 type Id = string | number;
-export declare function TreeView(p: { items: TreeNode[]; label: string; expanded?: Id[]; defaultExpanded?: Id[]; onExpandedChange?: (ids: Id[]) => void;
-  selected?: Id[]; defaultSelected?: Id[]; onSelectedChange?: (ids: Id[]) => void; selectionMode?: 'single' | 'multiple' | 'none'; /** Enter or click. */ onAction?: (n: TreeNode) => void; className?: string }): React.ReactElement;
+export declare function TreeView(p: Dom<{ items: TreeNode[]; label: string; expanded?: Id[]; defaultExpanded?: Id[]; onExpandedChange?: (ids: Id[]) => void;
+  selected?: Id[]; defaultSelected?: Id[]; onSelectedChange?: (ids: Id[]) => void; selectionMode?: 'single' | 'multiple' | 'none'; /** Enter or click. */ onAction?: (n: TreeNode) => void; className?: string }, HTMLUListElement>): React.ReactElement;
 export declare function visibleNodes(items: TreeNode[], expanded: Set<Id>): { n: TreeNode; depth: number; parent: Id | null; pos: number; size: number }[];
 
 /* ---- motion.d.ts ---- */
 export declare function usePrefersReducedMotion(): boolean;
 /** Fade + 8px rise when transitionKey changes; none under reduced motion. Focuses the new page's h1. */
-export declare function PageTransition(p: React.HTMLAttributes<HTMLElement> & { transitionKey: React.Key; as?: string; focusOnChange?: boolean; children?: React.ReactNode }): React.ReactElement;
+export declare function PageTransition(p: Dom<React.HTMLAttributes<HTMLElement> & { transitionKey: React.Key; as?: string; focusOnChange?: boolean; children?: React.ReactNode }, HTMLElement>): React.ReactElement;
 export declare function useDelayedFlag(on: boolean, o?: { delay?: number; minDuration?: number }): boolean;
 /** Skeleton only after `delay` ms, kept for `minDuration` ms. aria-busy + polite "Loading …" / "… loaded" announcements. */
-export declare function LoadingRegion(p: { loading: boolean; label?: string; /** Default `Loading ${label}`. */ loadingText?: string; /** Default `${Label} loaded`, said when loading ends. */ loadedText?: string; fallback?: React.ReactNode; delay?: number; minDuration?: number; className?: string; children?: React.ReactNode }): React.ReactElement;
-export declare function SkeletonText(p: { lines?: number; className?: string }): React.ReactElement;
-export declare function SkeletonCard(p: { className?: string }): React.ReactElement;
+export declare function LoadingRegion(p: Dom<{ loading: boolean; label?: string; /** Default `Loading ${label}`. */ loadingText?: string; /** Default `${Label} loaded`, said when loading ends. */ loadedText?: string; fallback?: React.ReactNode; delay?: number; minDuration?: number; className?: string; children?: React.ReactNode }, HTMLDivElement>): React.ReactElement;
+export declare function SkeletonText(p: Dom<{ lines?: number; className?: string }, HTMLDivElement>): React.ReactElement;
+export declare function SkeletonCard(p: Dom<{ className?: string }, HTMLDivElement>): React.ReactElement;

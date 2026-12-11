@@ -81,17 +81,15 @@ Web-only (not emitted to native): shadows, easing curves, breakpoints. Native ap
 |---|---|
 | Build for all 7 targets | Ran, clean |
 | TypeScript (web + RN) | Type-checked with `tsc --strict` |
-| Contrast gate | 30/30 pass (Monodot dark + light) |
+| Contrast, chart and breakpoint gates | `npm run check`: contrast pairs (dark + light), chart palette rules, CSS/JS breakpoints match the tokens |
 | Tailwind preset | Loads; not tested inside a Tailwind project |
 | Swift / Kotlin / Dart | Generated, **not compiled** (no toolchains here) |
-
-| React components | 30/30 server-render + a11y attribute checks pass |
-| Real browser (Chromium) | 19 interaction tests: keyboard (tabs, menu, slider, toggle), dialog/sheet, toast, tooltip, focus ring, AppShell phone/desktop, reduced motion, forced colours, Hindi labels, self-hosted fonts, no external requests |
+| React components | Node tests (`packages/react/test`): server render, a11y attributes, forms, dates, refs and extra props on every component, hydration-safe links |
+| Real browser (Playwright, `e2e/`) | Interaction suites: keyboard, dialogs, toasts, forms, DataTable, dates, refs on React 18, hydration, reduced motion, forced colours, Hindi labels, self-hosted fonts, no external requests. Chromium, Firefox, WebKit and two phone emulations in CI |
 | Accessibility scan | axe-core, WCAG 2.2 A/AA, all form/data components, dark + light: 0 violations |
-| Visual regression | 66 baselines: 33 previews × desktop 960px + phone 390px, dark + light in each |
-| React Native library (23 components) | Tests against a stub of `react-native`: structure, a11y props, token use. No device or simulator |
+| Visual regression | Every preview, desktop 960px + iPhone, dark + light; rendered on the CI runner (`e2e/__screenshots__`) |
+| React Native library | Tests against a stub of `react-native`: structure, a11y props, token use, state. No device or simulator |
 | Flutter, SwiftUI, Compose libraries | **Not compiled, not run.** Static check only (`check:native`) |
-| Firefox / WebKit | Interaction + axe suites run in CI (see Actions for the latest result) |
 | iPhone (WebKit) and Android 360px (Chromium) emulation | Touch, target size, reflow, axe; iPhone visual baselines |
 | Safari on a real iPhone, real Android, screen readers | **Not automated.** Manual pack: `docs/testing/manual-test-pack.md` |
 

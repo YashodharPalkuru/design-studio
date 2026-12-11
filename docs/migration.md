@@ -4,7 +4,7 @@ What to change in an app when you upgrade. Only versions that need action are li
 
 | From → to | Effort | Action needed |
 |---|---|---|
-| 0.5 → 0.7 | Small | Fonts file swap (web: none); check layouts at a larger default text size; native apps load Space Grotesk (below). 0.6.0 was never published |
+| 0.5 → 0.7 | Small | Fonts file swap (web: none); check layouts at a larger default text size; native apps load Space Grotesk; Tailwind preset responsive classes changed; `Col lg` / `Alert variant="info"` renamed (still work). 0.6.0 was never published |
 | 0.4 → 0.5 | None to small | Only if you relied on the old Grid or Tooltip behaviour (below) |
 | 0.3 → 0.4 | Small | Add `md-root`; import tokens from the package |
 | 0.2 → 0.3 | None | Additive |
@@ -23,6 +23,12 @@ What to change in an app when you upgrade. Only versions that need action are li
 | Toast region is a labelled `section`; up to 3 toasts, rest queue | Tests that query `role="status"` on the toast list | Query by text or the region name "Notifications (F8)" |
 | Under reduced motion, overlays do not move at all | Tests that wait for a 1ms transition | Wait for visibility instead |
 | Default copy: Combobox empty text "No results" (was "No matches"), DataTable error and loading text | Tests or screenshots that match the old words | Update them, or pass `emptyText` |
+| Tailwind preset `screens` = breakpoint tokens (600 / 905 / 1240) | Apps using `sm:` `md:` `lg:` `xl:` `2xl:` with the preset | Check those pages; `xl:` and `2xl:` no longer exist |
+| `Col lg` → `md` | Grids that pass `lg` | Rename (old name warns once in development) |
+| `Alert variant="info"` → `"neutral"` | Alerts with `info` | Rename (old name warns once) |
+| Components forward `ref` and extra props | Code that worked around it (wrapper divs, `querySelector`) | Optional clean-up |
+| `color-scheme` set per theme | Dark apps | Scrollbars, select menus and autofill turn dark; check custom styles that assumed light ones |
+| Toggle: `id`, `name` | Forms with a Toggle | Optional: give it `name` to submit with the form |
 | New entry points `/forms`, `/dates`, `/command`, `/tree`, `/data-table`, `/motion` | Nobody | Optional |
 
 ## 0.4 → 0.5

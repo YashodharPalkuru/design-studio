@@ -3,6 +3,7 @@
 // Keyboard: WAI-ARIA APG Date Picker Dialog + Grid. Range behaviour: React Aria RangeCalendar (click start, click end, preview between).
 import * as React from 'react';
 import { Icon, IconButton, logicalKey, useStrings, defaultStrings } from './monodot.js';
+import { fwd, useMergedRef, joinIds } from './react-util.js';
 import { todayIST, addDays, addMonths, startOfMonth, startOfWeek, endOfWeek, monthGrid, compareDates, parseDateInput, formatDate, formatDateRange, labelsFor, rangePresets, inRange, clampDate } from './date-core.js';
 export { todayIST, addDays, addMonths, formatDate, formatDateRange, parseDateInput, rangePresets, financialYear, monthGrid, labelsFor } from './date-core.js';
 
@@ -11,7 +12,7 @@ const cx = (...a) => a.filter(Boolean).join(' ');
 const isHi = (l) => String(l || '').toLowerCase().startsWith('hi');
 
 /* ---------- Calendar (single date or range) ---------- */
-export function Calendar({ value, defaultValue, onChange, range = false, min, max, isDateDisabled, locale = 'en', weekStart = 0, months = 1, today: todayProp, label, autoFocus, className }) {
+export const Calendar = fwd(function Calendar({ value, defaultValue, onChange, range = false, min, max, isDateDisabled, locale = 'en', weekStart = 0, months = 1, today: todayProp, label, autoFocus, className, ref: outer, ...rest }) {
   const L = labelsFor(locale); const today = todayProp || todayIST();
   const [inner, setInner] = React.useState(defaultValue ?? (range ? { start: null, end: null } : null));
   const cur = value !== undefined ? value : inner;
@@ -20,7 +21,7 @@ export function Calendar({ value, defaultValue, onChange, range = false, min, ma
   const [focused, setFocused] = React.useState(() => clampDate(sel.start || today, min, max));
   const [view, setView] = React.useState(() => startOfMonth(focused));
   const [msg, setMsg] = React.useState('');
-  const root = React.useRef(null); const wantFocus = React.useRef(!!autoFocus);
+  const root = React.useRef(null); const rootRef = useMergedRef(root, outer); const wantFocus = React.useRef(!!autoFocus);
   const id = React.useId();
   const disabled = (d) => (min && d < min) || (max && d > max) || (isDateDisabled ? !!isDateDisabled(d) : false);
   const last = addMonths(view, months - 1);
@@ -62,13 +63,13 @@ export function Calendar({ value, defaultValue, onChange, range = false, min, ma
               onClick: () => pick(date), onMouseEnter: () => anchor && !dis && setHover(date), onFocus: () => { if (focused !== date) setFocused(date); if (anchor && !dis) setHover(date); } }, Number(date.slice(8))));
         }))))));
   };
-  return h('div', { ref: root, className: cx('md-cal', months > 1 && 'is-multi', className), role: 'group', 'aria-label': label || (range ? L.choose : L.chooseDate), lang: isHi(locale) ? 'hi' : undefined, onKeyDown: onKey },
+  return h('div', { ...rest, ref: rootRef, className: cx('md-cal', months > 1 && 'is-multi', className), role: 'group', 'aria-label': label || (range ? L.choose : L.chooseDate), lang: isHi(locale) ? 'hi' : undefined, onKeyDown: onKey },
     h('div', { className: 'md-cal-nav' },
       h(IconButton, { icon: 'chevron-left', label: L.prevMonth, variant: 'ghost', size: 'sm', 'aria-disabled': atMin || undefined, onClick: () => { if (atMin) return; setView(addMonths(view, -1)); setFocused(clampDate(addMonths(focused, -1), min, max)); } }),
       h(IconButton, { icon: 'chevron-right', label: L.nextMonth, variant: 'ghost', size: 'sm', 'aria-disabled': atMax || undefined, onClick: () => { if (atMax) return; setView(addMonths(view, 1)); setFocused(clampDate(addMonths(focused, 1), min, max)); } })),
     h('div', { className: 'md-cal-months' }, Array.from({ length: months }, (_, i) => grid(addMonths(view, i), i))),
     h('div', { className: 'md-visually-hidden', role: 'status' }, msg));
-}
+});
 
 /* ---------- Field parts shared by the pickers: the forms.js Field layout (label, hint, error, then control) ---------- */
 // The format hint stays visible next to an error: the user needs it most when the date was wrong.
@@ -127,17 +128,17 @@ function useDateText(iso, locale, onValid, { min, max }) {
 }
 
 /* ---------- DatePicker ---------- */
-export function DatePicker({ label, value, defaultValue, onChange, min, max, isDateDisabled, locale = 'en', hint, error, disabled, weekStart = 0, today, name, className, id: idProp }) {
+export const DatePicker = fwd(function DatePicker({ label, value, defaultValue, onChange, min, max, isDateDisabled, locale = 'en', hint, error, disabled, weekStart = 0, today, name, className, id: idProp, ref, 'aria-describedby': ownDesc, ...rest }) {
   const L = labelsFor(locale); const auto = React.useId(); const id = idProp || auto;
   const [inner, setInner] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : inner;
   const set = (d) => { if (value === undefined) setInner(d); onChange && onChange(d); };
   const t = useDateText(cur, locale, set, { min, max }); const p = usePopup(); const prefix = useErrorPrefix(L);
   const err = error || t.err;
-  return h('div', { className: cx('md-field md-datepicker', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined },
+  return h('div', { ...rest, className: cx('md-field md-datepicker', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined },
     h('label', { className: 'md-field-label', htmlFor: id }, label),
     ...fieldMsgs(id, hint, err, L, prefix),
     h('div', { className: 'md-date-row' },
-      h('input', { id, name, className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, value: t.text, disabled, 'aria-describedby': describedBy(id, err), 'aria-invalid': err ? 'true' : undefined,
+      h('input', { ref, id, name, className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, value: t.text, disabled, 'aria-describedby': joinIds(ownDesc, describedBy(id, err)), 'aria-invalid': err ? 'true' : undefined,
         onChange: (e) => t.setText(e.target.value), onBlur: t.blur, onKeyDown: (e) => { if (e.key === 'Enter') t.blur(); if (e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); p.setOpen(true); } } }),
       h('button', { ref: p.btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', disabled, 'aria-label': `${L.chooseDate}${cur ? ', ' + formatDate(cur, { style: 'long', locale }) : ''}`, 'aria-haspopup': 'dialog', 'aria-expanded': p.open, onClick: () => p.setOpen(!p.open) }, h(Icon, { name: 'calendar' }))),
     popPanel(p, id, L.chooseDate, label, 'md-date-pop', [
@@ -145,11 +146,11 @@ export function DatePicker({ label, value, defaultValue, onChange, min, max, isD
       h('div', { key: 'f', className: 'md-date-foot' },
         h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm', onClick: () => { set(clampDate(today || todayIST(), min, max)); p.close(); } }, L.today),
         h('button', { type: 'button', className: 'md-btn md-btn-ghost md-btn-sm', onClick: () => p.close() }, L.cancel))]));
-}
+});
 
 /* ---------- DateRangePicker ---------- */
 // value: { start, end } ISO dates or null. presets: true (Today ... last financial year), false, or your own [{ id, label, start, end }].
-export function DateRangePicker({ label, value, defaultValue, onChange, min, max, isDateDisabled, locale = 'en', hint, error, disabled, presets = true, months = 2, weekStart = 0, today, startLabel, endLabel, className, id: idProp }) {
+export const DateRangePicker = fwd(function DateRangePicker({ label, value, defaultValue, onChange, min, max, isDateDisabled, locale = 'en', hint, error, disabled, presets = true, months = 2, weekStart = 0, today, startLabel, endLabel, className, id: idProp, ...rest }) {
   const L = labelsFor(locale); const auto = React.useId(); const id = idProp || auto;
   const [inner, setInner] = React.useState(defaultValue ?? { start: null, end: null }); const cur = value !== undefined ? value || { start: null, end: null } : inner;
   const set = (v) => { if (value === undefined) setInner(v); onChange && onChange(v); };
@@ -159,8 +160,8 @@ export function DateRangePicker({ label, value, defaultValue, onChange, min, max
   const list = presets === true ? rangePresets(today || todayIST(), locale).filter((x) => (!min || x.start >= min) && (!max || x.end <= max)) : presets || [];
   const err = error || ts.err || te.err; const desc = describedBy(id, err);
   const [phone, setPhone] = React.useState(false);
-  React.useEffect(() => { if (typeof matchMedia !== 'function') return; const mq = matchMedia('(max-width: 599px)'); const f = () => setPhone(mq.matches); f(); mq.addEventListener && mq.addEventListener('change', f); return () => mq.removeEventListener && mq.removeEventListener('change', f); }, []);
-  return h('fieldset', { className: cx('md-fieldset md-field md-datepicker md-daterange', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined }, // the error and hint are described on each input, not also on the group (read once per input)
+  React.useEffect(() => { if (typeof matchMedia !== 'function') return; const mq = matchMedia('(max-width: 599.98px)'); const f = () => setPhone(mq.matches); f(); mq.addEventListener && mq.addEventListener('change', f); return () => mq.removeEventListener && mq.removeEventListener('change', f); }, []);
+  return h('fieldset', { ...rest, className: cx('md-fieldset md-field md-datepicker md-daterange', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined }, // the error and hint are described on each input, not also on the group (read once per input)
     h('legend', { className: 'md-field-label' }, label),
     ...fieldMsgs(id, hint, err, L, prefix),
     h('div', { className: 'md-date-row' },
@@ -172,4 +173,4 @@ export function DateRangePicker({ label, value, defaultValue, onChange, min, max
       list.length ? h('div', { key: 'r', className: 'md-range-presets', role: 'group', 'aria-label': L.presets }, list.map((x) => h('button', { key: x.id, type: 'button', className: cx('md-range-preset', cur.start === x.start && cur.end === x.end && 'is-on md-is-selected'), 'aria-pressed': cur.start === x.start && cur.end === x.end,
         onClick: () => { set({ start: x.start, end: x.end }); p.close(); } }, x.label))) : null,
       h(Calendar, { key: 'c', range: true, value: cur, onChange: (v) => { set(v); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, months: phone ? 1 : months, autoFocus: true })]));
-}
+});
