@@ -3,12 +3,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { formatNumber, formatParts, group, sayNumber, unitFor } from '../src/bit/data-viz/format.ts';
-import { convert, rateOf, UNITS } from '../src/bit/data-viz/units.ts';
-import { numberMapProps } from '../src/bit/data-viz/schema.ts';
+import { formatNumber, formatParts, group, sayNumber, unitFor } from '../src/video-core/data-viz/format.ts';
+import { convert, rateOf, UNITS } from '../src/video-core/data-viz/units.ts';
+import { numberMapProps } from '../src/bit/storyboard/number-map-schema.ts';
 import { Story, toJsonSchema, COMPONENTS } from '../src/bit/storyboard/schema.ts';
-import { MAPS, focusBox, findRegion, project } from '../src/bit/maps/index.ts';
-import { fontFiles } from '../src/bit/fonts.ts';
+import { MAPS, focusBox, findRegion, project } from '../src/video-core/maps/index.ts';
+import { fontFiles } from '../src/video-core/fonts.ts';
 // Monodot's reference implementation (web app formatting); Bit's must agree on Indian grouping.
 import { formatCompactINR, formatINR, groupIndian } from '../../react/src/india.js';
 

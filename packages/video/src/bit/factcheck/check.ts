@@ -1,7 +1,7 @@
 // Storyboard + claims sheet checker. Pure: returns issues; scripts/bit-facts.mjs prints them and sets the exit code.
 import { LANGS, speakable, type LangT, type SceneT, type StoryT } from '../storyboard/schema.ts';
 import { READ_CPS, type VoiceTiming } from '../storyboard/voice.ts';
-import tokens from '../tokens.ts';
+import tokens from '../../video-core/tokens.ts';
 import { STAGES, type ClaimsSheetT, type ClaimT, type SourceT, type Stage } from './claims.ts';
 import { dataNumbers, inMagnitude, numbers, sameValue, screenSpots, spots, type NumToken } from './extract.ts';
 

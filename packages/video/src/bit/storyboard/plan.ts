@@ -1,5 +1,5 @@
 // Storyboard + voice timing -> frame plan. Pure; calculateMetadata calls it so the video length follows the voice.
-import tokens from '../tokens.ts';
+import tokens from '../../video-core/tokens.ts';
 import type { LangT, StoryT } from './schema.ts';
 import type { VoiceTiming, Word } from './voice.ts';
 

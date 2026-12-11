@@ -104,7 +104,7 @@ export function dataNumbers(scene: SceneT): Array<{ where: string; value: number
     if (component === 'BigNumber') out.push({ where: `${base}.value`, value: props.value });
     if (component === 'BarChart') props.bars.forEach((b: any, i: number) => out.push({ where: `${base}.bars[${i}].value`, value: b.value }));
     if (component === 'Timeline') props.events.forEach((e: any, i: number) => out.push({ where: `${base}.events[${i}].at`, value: e.at }));
-    // Number + map pieces (src/bit/data-viz). Converted UnitConvert outputs are arithmetic on value × rate, so only the inputs need claims.
+    // Number + map pieces (src/video-core/data-viz). Converted UnitConvert outputs are arithmetic on value × rate, so only the inputs need claims.
     if (component === 'Counter' || component === 'BigReveal') out.push({ where: `${base}.value`, value: props.value });
     if (component === 'UnitConvert') {
       out.push({ where: `${base}.value`, value: props.value });

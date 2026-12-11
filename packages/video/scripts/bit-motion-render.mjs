@@ -21,7 +21,7 @@ const imp = (p) => import(pathToFileURL(join(pkg, p)).href);
 const { Story } = await imp('src/bit/storyboard/schema.ts');
 const { estimate } = await imp('src/bit/storyboard/voice.ts');
 const { buildPlan } = await imp('src/bit/storyboard/plan.ts');
-const { planCues, checkCaptionCues } = await imp('src/bit/captions/paginate.ts');
+const { planCues, checkCaptionCues } = await imp('src/video-core/captions/paginate.ts');
 const { toSrt, toVtt } = await imp('src/core/captions.js');
 const parsed = Story.parse(story);
 for (const lang of langs) {

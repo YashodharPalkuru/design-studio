@@ -53,7 +53,7 @@ const shared = [400, 600].map((w) => { const f = `noto-sans-devanagari-devanagar
 
 // Bit Explorer channel fonts (Fontsource, OFL) -> public/fonts/bit/. Needs `npm ci` in packages/video.
 {
-  const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/bit/fonts.ts')).href);
+  const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/video-core/fonts.ts')).href);
   const out = join(fontOut, 'bit'); mkdirSync(out, { recursive: true });
   let missing = 0;
   for (const f of fontFiles) {

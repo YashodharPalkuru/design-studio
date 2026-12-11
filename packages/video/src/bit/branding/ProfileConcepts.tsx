@@ -2,9 +2,9 @@
 // becomes the default `Profile`. Monodot palette only: off-white / near-black / one red. Render: npm run bit:branding
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { useBit } from '../context.tsx';
-import { Icon } from '../icons/Icon.tsx';
-import tokens from '../tokens.ts';
+import { useBit } from '../../video-core/context.tsx';
+import { Icon } from '../../video-core/icons/Icon.tsx';
+import tokens from '../../video-core/tokens.ts';
 import { Bust, Frame } from './Branding.tsx';
 import { PROFILE_CONCEPTS, type ProfileConceptId } from './specs.ts';
 

@@ -1,0 +1,20 @@
+// Public entry of @studio/video-core (published as @<owner>/video-core).
+// Channel-agnostic Remotion building blocks: tokens, theme, provider + timing hooks, fonts, components,
+// motion, icons, diagram parts, numbers, maps, captions. No storyboard engine, avatar, stories or channel copy.
+// Maths lives in @studio/video-math. Bit* names are deprecated aliases of the generic ones (removed in 0.3).
+export { default as tokens } from './tokens.ts';
+export { scriptLang, color, family, numberFace, script, type, space, radius, stroke, shadow, motion, avatar } from './tokens.ts';
+export type { Mode, Lang, ScriptLang, ColorSet, TypeName, EaseName, SpringName } from './tokens.ts';
+export { buildTheme, fontStacks, type VideoTheme, type TextStyle, buildBitTheme, type BitTheme } from './theme.ts';
+export { VideoProvider, useVideo, useStart, useProgress, useSpring, useEnter, type At, BitProvider, useBit } from './context.tsx';
+export { loadFonts, fontFiles, type FontFile, loadBitFonts } from './fonts.ts';
+export * from './geometry.ts';
+export * from './components/index.ts';
+export * from './motion/index.ts';
+export { Icon, type IconTone } from './icons/Icon.tsx';
+export { ICONS, ICON_NAMES, CATEGORIES, iconSvg, type IconName, type IconDef, type Category } from './icons/library.ts';
+export { Layers, SignalWave, Flow, Circuit, Pipes, CrossSection, Cutaway, Split, ZoomIn } from './diagrams/parts.tsx';
+export type { LayerItem, FlowPath, FlowPart, Ring, SplitSide } from './diagrams/parts.tsx';
+export * from './data-viz/index.ts';
+export * from './maps/index.ts';
+export * from './captions/index.ts';

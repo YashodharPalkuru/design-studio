@@ -24,6 +24,25 @@ export const PACKAGES = {
     maxKB: 600,
     changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
   },
+  '@studio/video-core': {
+    dir: 'packages/video/dist/video-core', // staged by the build below (one source tree, two packages)
+    build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
+    peersFrom: 'packages/video', // smoke test resolves remotion/react from the video workspace
+    required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/node.mjs', 'assets/fonts/bit/inter-latin-400-normal.woff2'],
+    smoke: true,
+    maxKB: 1700,
+    dependencies: {}, // fonts are bundled; remotion, @remotion/fonts, react are peers
+    changelog: (v) => new RegExp(`@studio/video-core\x60? ${esc(v)}\\b`),
+  },
+  '@studio/video-math': {
+    dir: 'packages/video/dist/video-math',
+    build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
+    peersFrom: 'packages/video',
+    required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/tex.js'],
+    smoke: true,
+    maxKB: 400,
+    changelog: (v) => new RegExp(`@studio/video-math\x60? ${esc(v)}\\b`),
+  },
 };
 export const FORBIDDEN = [/^test\//, /(^|\/)node_modules\//, /(^|\/)\.env/, /\.DS_Store$/, /\.tgz$/, /^scripts\//, /(^|\/)\.npmrc$/];
 

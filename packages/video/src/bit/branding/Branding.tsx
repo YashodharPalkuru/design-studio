@@ -1,14 +1,15 @@
 // @BitExplorer channel art as Remotion stills: banner, end screen, playlist covers, Shorts cover (profile: ProfileConcepts.tsx).
-// Monodot tokens only (src/bit/tokens.ts); presenter = the kit's own Avatar. Layout numbers are real pixels of each canvas.
+// Monodot tokens only (src/video-core/tokens.ts); presenter = the kit's own Avatar. Layout numbers are real pixels of each canvas.
 // Render all: npm run bit:branding  ->  out/bit/branding/
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { fontStacks } from '../theme.ts';
-import { Avatar, Ground } from '../components/index.ts';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { fontStacks } from '../../video-core/theme.ts';
+import { Ground } from '../../video-core/components/index.ts';
+import { Avatar } from '../avatar/Avatar.tsx';
 import type { PoseName, Expression, Outfit } from '../avatar/rig.ts';
-import tokens from '../tokens.ts';
+import tokens from '../../video-core/tokens.ts';
 import { BANNER, CHANNEL, END_SCREEN, SHORTS, type Rect } from './specs.ts';
 export { SERIES } from './specs.ts';
 

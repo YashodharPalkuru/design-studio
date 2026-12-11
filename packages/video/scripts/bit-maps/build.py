@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Bit Explorer India + US state maps -> src/bit/maps/data/{india,us}.ts.
+"""Build the Bit Explorer India + US state maps -> src/video-core/maps/data/{india,us}.ts.
 
 Source: Natural Earth 1:10m, v5.1.2 (public domain), from the official GitHub mirror:
   ne_10m_admin_1_states_provinces   state / UT polygons (India, US)
@@ -22,7 +22,7 @@ NE = f'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{NE_TAG}/g
 FILES = ['ne_10m_admin_1_states_provinces.geojson', 'ne_10m_admin_0_countries_ind.geojson']
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(PKG, 'src/bit/maps/data')
+OUT = os.path.join(PKG, 'src/video-core/maps/data')
 MAPSHAPER = 'mapshaper@0.8.21'
 W = 1000  # viewBox width; height follows the map's aspect
 
@@ -36,7 +36,7 @@ def fetch(cache):
         out[f] = json.load(open(p))
     return out
 
-# ---- projections (same maths as src/bit/maps/projection.ts; test/bit-maps.test.ts checks they agree) ----
+# ---- projections (same maths as src/video-core/maps/projection.ts; test/bit-maps.test.ts checks they agree) ----
 R = math.radians
 def conic_raw(p0, p1):
     sy0 = math.sin(R(p0)); n = (sy0 + math.sin(R(p1))) / 2; c = 1 + sy0 * (2 * n - sy0); r0 = math.sqrt(c) / n

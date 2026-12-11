@@ -28,7 +28,7 @@ The proof repo was not in this repo, project files or the connected Mac folders 
 
 The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes → `Lanes`, Rows → `Rows`, Breath → `Breath`, Person → `Avatar` (+ `LowerThird`).
 
-## Tokens (`src/bit/tokens.ts`)
+## Tokens (`src/video-core/tokens.ts`)
 
 | Group | Values |
 |---|---|
@@ -62,7 +62,7 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 
 `at` on any component = a cue id (from `{{cue}}` in narration) or a delay in ms.
 
-## Avatar v2 (`src/bit/avatar/rig.ts`, `components/Avatar.tsx`)
+## Avatar v2 (`src/bit/avatar/rig.ts`, `avatar/Avatar.tsx`)
 
 One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeScript, so tests check it.
 
@@ -80,7 +80,7 @@ One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeS
 
 Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands] [--mode light,dark] [--look bit] [--reel]` → `out/bit/sheets/*.png`, `out/bit/avatar-reel-<mode>.mp4` (12 s, every pose, talking 2–9 s).
 
-## Icons (`src/bit/icons/library.ts`)
+## Icons (`src/video-core/icons/library.ts`)
 
 209 original line-art objects in 8 categories: electronics 36, computing 30, mechanical 35, civil 19, energy 17, transport 17, science 23, data 32. One style: 48 grid (live area 4–44), stroke 3, round caps and joins, no fills except dots, at most one red part. Drawn as code (a small part syntax in `library.ts`); gears and saw blades are generated.
 
@@ -91,7 +91,7 @@ Review: `npm run bit:avatars -- [--sheets poses,expressions,outfits,looks,hands]
 | Outside video | `node scripts/bit-icons.mjs` → `out/bit/icons/<category>/<name>.svg` + `sprite.svg` (ink = currentColor). |
 | Review | Still `BitIcons` (props `page` 0–3, `mode`). |
 
-## Diagram parts (`src/bit/diagrams/parts.tsx`)
+## Diagram parts (`src/video-core/diagrams/parts.tsx`)
 
 Frame coordinates in 1080-reference px. Each part draws in, then keeps moving.
 
@@ -223,7 +223,7 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 
 ## Motion presets and caption styles
 
-Code: `packages/video/src/bit/motion/` and `packages/video/src/bit/captions/`. All timing comes from `tokens.ts` (`motion.duration`, `motion.ease`, `motion.spring`). Kind of Burgundy is a reference for pace and restraint only; no art or exact moves are copied (I still could not watch it from the sandbox).
+Code: `packages/video/src/video-core/motion/` and `packages/video/src/video-core/captions/`. All timing comes from `tokens.ts` (`motion.duration`, `motion.ease`, `motion.spring`). Kind of Burgundy is a reference for pace and restraint only; no art or exact moves are copied (I still could not watch it from the sandbox).
 
 ```bash
 cd packages/video
@@ -276,7 +276,7 @@ Plus `Stagger` (gives children `at` = start + i × 90 ms). Every move takes `at`
 
 ## Numbers and maps
 
-Five storyboard components for money, counts, units, scale and geography. Code: `src/bit/data-viz/` (format, units, components, schema entries) and `src/bit/maps/` (data, projection, `Map` component). Preview story: `src/bit/stories/numbers-maps.json`. Stills: `node scripts/bit-numbers-preview.mjs --lang en,te --mode light,dark` → `out/bit/numbers/`.
+Five storyboard components for money, counts, units, scale and geography. Code: `src/video-core/data-viz/` (format, units, components, schema entries) and `src/video-core/maps/` (data, projection, `Map` component). Preview story: `src/bit/stories/numbers-maps.json`. Stills: `node scripts/bit-numbers-preview.mjs --lang en,te --mode light,dark` → `out/bit/numbers/`.
 
 ![Number and map pieces, English, light](images/bit-numbers/stills-en-light.png)
 ![Number and map pieces, Telugu, dark](images/bit-numbers/stills-te-dark.png)
@@ -309,7 +309,7 @@ Region ids: ISO 3166-2 (`IN-TG`), the short code (`TG`, vehicle code `TS`) or th
 
 Why India's own outline: publishing a map of India whose external boundary differs from Survey of India's maps can be punished in India with up to six months' imprisonment and/or a fine ([Nyaaya summary](https://nyaaya.org/nyaaya-weekly/know-your-map-regulating-the-official-boundary-of-india/)). Our hi/te videos target Indian viewers and the channel owner is in India, so the India map always uses India's outline. Not legal advice; I am unsure how strictly this is applied to online video (confidence low). Natural Earth is a small-scale dataset: fine for explainers, not a substitute for Survey of India data where precision matters.
 
-Rebuild the map data (only when changing source or simplification): `pip install -r scripts/bit-maps/requirements.txt && python3 scripts/bit-maps/build.py`. It downloads the two files from the Natural Earth GitHub mirror, simplifies with mapshaper (topology kept, ~5%), projects (conic equal-area for India, AlbersUsa for the US) and writes `src/bit/maps/data/{india,us}.ts` (~50 KB each). Names (en/hi/te) come from `scripts/bit-maps/names.json`, not Natural Earth (its Hindi names had errors, it has no Telugu). Runtime projection for markers (`projection.ts`) is the same maths; a test compares it with the build script's own points.
+Rebuild the map data (only when changing source or simplification): `pip install -r scripts/bit-maps/requirements.txt && python3 scripts/bit-maps/build.py`. It downloads the two files from the Natural Earth GitHub mirror, simplifies with mapshaper (topology kept, ~5%), projects (conic equal-area for India, AlbersUsa for the US) and writes `src/video-core/maps/data/{india,us}.ts` (~50 KB each). Names (en/hi/te) come from `scripts/bit-maps/names.json`, not Natural Earth (its Hindi names had errors, it has no Telugu). Runtime projection for markers (`projection.ts`) is the same maths; a test compares it with the build script's own points.
 
 ### What was tested (numbers and maps)
 
@@ -441,7 +441,7 @@ npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud sc
 
 ## Maths animation
 
-`packages/video/src/bit/math/`. Example story: `src/bit/stories/math.json` (5 scenes, en/hi/te). Render: `npm run bit:render -- --story src/bit/stories/math.json --no-avatars`. Quick review reel: `BitMathDemo`, `npm run bit:math`.
+`packages/video/src/video-math/`. Example story: `src/bit/stories/math.json` (5 scenes, en/hi/te). Render: `npm run bit:render -- --story src/bit/stories/math.json --no-avatars`. Quick review reel: `BitMathDemo`, `npm run bit:math`.
 
 ### Storyboard components
 

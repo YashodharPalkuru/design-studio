@@ -3,13 +3,13 @@
 // Keep text to 4 words or fewer. Bottom-right 300 x 120 stays clear: YouTube draws the duration badge there.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
-import { loadBitFonts } from '../fonts.ts';
-import tokens from '../tokens.ts';
-import { BitProvider, useBit } from '../context.tsx';
-import { Ground } from '../components/basics.tsx';
-import { Avatar } from '../components/Avatar.tsx';
-import { Icon } from '../icons/Icon.tsx';
-import { words } from '../components/layout.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import tokens from '../../video-core/tokens.ts';
+import { BitProvider, useBit } from '../../video-core/context.tsx';
+import { Ground } from '../../video-core/components/basics.tsx';
+import { Avatar } from '../avatar/Avatar.tsx';
+import { Icon } from '../../video-core/icons/Icon.tsx';
+import { words } from '../../video-core/components/layout.tsx';
 import { localize, type LangT } from '../storyboard/schema.ts';
 import { Thumb, type ThumbT } from './schema.ts';
 import { Mark } from '../templates/scenes.tsx';

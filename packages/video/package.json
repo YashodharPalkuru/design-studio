@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "YouTube video kit for Design Studio brands (Remotion).",
+  "description": "Design Studio video workspace: builds @studio/video-core and @studio/video-math (dist/), Remotion studio, demos, Bit Explorer channel code (src/bit, moving to its channel repo).",
   "scripts": {
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && node scripts/bit-audio.mjs && remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/bit*.test.ts",
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/boundaries.test.mjs test/video-core.test.ts test/bit*.test.ts",
     "test:bit": "node --test test/bit*.test.ts",
     "typecheck": "tsc -p .",
     "bit:schema": "node scripts/bit-schema.mjs",
@@ -22,7 +22,8 @@
     "bit:thumbs": "node scripts/bit-thumbs.mjs",
     "bit:facts": "node scripts/bit-facts.mjs",
     "bit:check": "node scripts/bit-facts.mjs check",
-    "bit:math": "node scripts/bit-math-render.mjs"
+    "bit:math": "node scripts/bit-math-render.mjs",
+    "build:lib": "node scripts/build-lib.mjs"
   },
   "dependencies": {
     "@fontsource/doto": "5.3.1",
@@ -32,6 +33,7 @@
     "@fontsource/space-grotesk": "5.3.1",
     "@fontsource/space-mono": "5.3.1",
     "@mathjax/mathjax-fira-font": "4.1.3",
+    "@mathjax/mathjax-newcm-font": "4.1.3",
     "@mathjax/src": "4.1.3",
     "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",

@@ -2,12 +2,12 @@
 // Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
 import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
-import { TRANSITIONS } from '../motion/transitions.ts';
-import { CAPTION_STYLES } from '../captions/style.ts';
-import { ICON_NAMES } from '../icons/library.ts';
-import { WAVES } from '../diagrams/math.ts';
-import { numberMapProps } from '../data-viz/schema.ts';
-import { mathProps } from '../math/schema.ts';
+import { TRANSITIONS } from '../../video-core/motion/transitions.ts';
+import { CAPTION_STYLES } from '../../video-core/captions/style.ts';
+import { ICON_NAMES } from '../../video-core/icons/library.ts';
+import { WAVES } from '../../video-core/diagrams/math.ts';
+import { numberMapProps } from './number-map-schema.ts';
+import { mathProps } from './math-schema.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;
 export const Lang = z.enum(LANGS);
@@ -79,8 +79,8 @@ const PropsRaw = {
   Compare: z.object({ a: z.object({ title: Text, icon: IconName.optional() }), b: z.object({ title: Text, icon: IconName.optional() }), rows: z.array(z.object({ label: Text, a: Text, b: Text, win: z.enum(['a', 'b']).optional(), cue: z.string().optional() })).min(1).max(5), vsLabel: Text.optional(), at: At }),
   Recap: z.object({ title: Text.optional(), points: z.array(z.union([Text, z.object({ text: Text, icon: IconName.optional(), cue: z.string().optional() })])).min(1).max(5), at: At }),
   Outro: z.object({ text: Text.optional(), accent: Text.optional(), next: Text.optional(), handle: z.string().optional(), subscribeLabel: Text.optional(), nextLabel: Text.optional(), guides: z.boolean().optional().describe('dashed end-screen slots (preview only)'), at: At }),
-  ...mathProps({ Text, At }), // Equation, Graph, Morph, VectorPlane, Brace, Angle, Dimension (src/bit/math)
-  ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
+  ...mathProps({ Text, At }), // Equation, Graph, Morph, VectorPlane, Brace, Angle, Dimension (src/video-math)
+  ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/video-core/data-viz)
   Sources: z.object({
     title: Text.optional(), note: Text.optional(),
     more: Text.optional().describe('Footer word after the count of sources not shown (evidence variant)'),

@@ -4,3 +4,6 @@ public/fonts/
 out/
 public/bit/voice/
 public/bit/audio/
+lib/
+assets/
+dist/
