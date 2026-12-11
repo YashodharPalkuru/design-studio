@@ -158,3 +158,16 @@ Read-only re-audit in Chromium (scripts and screenshots kept outside the repo). 
 | Literals | New 44px literals in the CSS | nit | Fixed | Select and Combobox padding use `--component-hit-min` |
 
 Still open: screen reader runs for R2-3 (NVDA + Chrome, VoiceOver + Safari); RTL AmountInput prefix placement; `.md-dynamic-type` on a real iOS device; Hindi preset labels.
+
+## Round 3 (CI, Firefox and WebKit)
+
+| id | finding | severity | status | evidence |
+|---|---|---|---|---|
+| R3-1 | Firefox: after round 2, a toast stayed paused after the pointer left. One `paused` flag served hover, focus and hidden tab; a dismissed focused toast fires no blur in Firefox, and hover listeners went through React delegation on a region that now moves. | major | Fixed | Separate hover/focus/hidden flags, native listeners on the region. `e2e/v06.spec.mjs` "Toasts queue…" passes in Firefox on CI. |
+| R3-2 | Firefox: test clicked a rounded panel corner (Firefox hit-tests border-radius). Test bug. | nit | Fixed | `e2e/v06.spec.mjs` Calendar month buttons test. |
+| R3-3 | WebKit: programmatic `focus()` does not scroll; sticky-header test now scrolls with `scrollIntoView`, which follows the same `scroll-padding`. Test bug. | nit | Fixed | `e2e/audit.spec.mjs` A6. |
+| R3-4 | Firefox logs a font "download failed" when a navigation aborts a lazy weight load (NS_BINDING_ABORTED). Not a missing file. | nit | Ignored in test helper (that status only) | `e2e/helpers.mjs`. |
+| R3-5 | 34 visual baselines changed as intended (form errors, donuts, calendar, chips, toasts, selection). Regenerated on the CI runner after a local look. | info | Done | Bot commit on PR 29. |
+
+Verdict after round 3: no open critical or major findings that can be checked here. Open: screen reader checks (toast after dialog close, error summary), real IME, real phones, Telugu rendering, native Hindi review.
+

@@ -68,6 +68,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - RTL: direction icons mirror; Select/Combobox chevron, DataTable search icon and list dividers use logical properties.
 
 ### Fixed (Monodot)
+- Toasts: hover, focus and hidden tab pause timers independently; a dismissed toast no longer leaves timers paused in Firefox (no blur on removal); hover pause works after the region moves into a dialog.
 - **₹ touched the next digit** in the display face (Space Grotesk's own ₹ has a thin right side bearing). The self-hosted Space Grotesk Latin Ext file has ₹ 0.07em wider (`tools/fonts/patch-rupee.py`, OFL Modified Version; outline unchanged).
 - NavBar no longer overflows at 320px (items shrink from 56px to the 44px minimum).
 - Calendar weekday headers had no accessible text (only an `abbr`); they now include the full day name.
