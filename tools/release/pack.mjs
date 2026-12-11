@@ -32,6 +32,7 @@ for (const name of names) {
   cpSync(cfg.dir, stage, { recursive: true, filter: (p) => !/node_modules|\.tgz$/.test(p) });
   const pub = { ...src, name: publishedName(name) };
   delete pub.private; delete pub.devDependencies; delete pub.scripts;
+  if (cfg.dependencies) { pub.dependencies = cfg.dependencies; if (!Object.keys(pub.dependencies).length) delete pub.dependencies; }
   pub.publishConfig = { registry: REGISTRY };
   pub.repository = { type: 'git', url: `git+https://github.com/${repoSlug()}.git`, directory: cfg.dir };
   writeFileSync(`${stage}/package.json`, JSON.stringify(pub, null, 2) + '\n');
@@ -66,7 +67,8 @@ for (const name of names) {
     sh(`tar -xzf ${resolve(tgz)} -C ${dest} --strip-components=1`);
     for (const dep of Object.keys(pub.peerDependencies || {})) {
       const from = resolve(cfg.dir, 'node_modules', dep);
-      if (existsSync(from)) symlinkSync(from, join(app, 'node_modules', dep), 'dir');
+      const to = join(app, 'node_modules', dep);
+      if (existsSync(from)) { mkdirSync(join(to, '..'), { recursive: true }); symlinkSync(from, to, 'dir'); }
     }
     const entries = Object.entries(pub.exports || {}).filter(([k, v]) => !k.includes('*') && /\.js$/.test(typeof v === 'string' ? v : v.default)).map(([k]) => (k === '.' ? pub.name : `${pub.name}/${k.slice(2)}`));
     const code = `const r = []; for (const e of ${JSON.stringify(entries)}) { const m = await import(e); r.push(e + ':' + Object.keys(m).length); } console.log(r.join(' '));`;

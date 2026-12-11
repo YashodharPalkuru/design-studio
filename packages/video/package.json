@@ -1,9 +1,33 @@
 {
-  "name": "@studio/video",
+  "name": "@studio/monodot-video",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "YouTube video kit for Design Studio brands (Remotion).",
+  "description": "Monodot video kit for Remotion: Bit Explorer tokens, theme, fonts, components, motion, icons, diagram parts.",
+  "main": "lib/bit/index.js",
+  "types": "lib/bit/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/bit/index.d.ts",
+      "default": "./lib/bit/index.js"
+    },
+    "./node": {
+      "types": "./lib/node.d.mts",
+      "default": "./lib/node.mjs"
+    },
+    "./fonts/*": "./assets/fonts/bit/*"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "remotion": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "react": "^18.3.0 || ^19.0.0"
+  },
   "scripts": {
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && node scripts/bit-audio.mjs && remotion studio src/index.jsx",
@@ -22,7 +46,8 @@
     "bit:thumbs": "node scripts/bit-thumbs.mjs",
     "bit:facts": "node scripts/bit-facts.mjs",
     "bit:check": "node scripts/bit-facts.mjs check",
-    "bit:math": "node scripts/bit-math-render.mjs"
+    "bit:math": "node scripts/bit-math-render.mjs",
+    "prepack": "node scripts/build-lib.mjs"
   },
   "dependencies": {
     "@fontsource/doto": "5.3.1",

@@ -1,4 +1,4 @@
-# @studio/video
+# @studio/monodot-video
 
 YouTube video kit for every Design Studio brand, built on Remotion 4.0.549. Full guide: [docs/video.md](../../docs/video.md).
 

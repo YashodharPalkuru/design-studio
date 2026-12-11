@@ -5,6 +5,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 ## Unreleased
 
 ### Added
+- Video kit published as a package: `@studio/monodot-video` 0.1.0 (GitHub Packages name `@yashodharpalkuru/monodot-video`). Built JS + types for Bit Explorer tokens, theme, `BitProvider` and timing hooks, fonts (files + OFL texts, `copyFonts()` from `/node`), components, motion, icons and diagram parts. Peers: `remotion` and `@remotion/fonts` 4.0.549, React 18 or 19. Storyboard engine, templates, thumbnails, maps, maths, audio and branding stay in the repo.
 - Video, Bit Explorer maths (`src/bit/math/`): storyboard components `Equation` (MathJax 4 glyphs, write-in, step transforms, answer box), `Graph` (typed formulas via mathjs, guides, tracker dot with live readout, camera), `Morph` (shape to shape), `VectorPlane` (matrix-bent grid, basis vectors, determinant square), `Brace`, `Angle`, `Dimension`. Variable colours `v1`–`v4` (contrast-tested), rate functions, example story `stories/math.json` (en/hi/te), review reel `BitMathDemo` (`npm run bit:math`).
 - Brand `lapisleaf`: light-first, lapis-blue accent `#3A6FB0`, Newsreader / Public Sans / IBM Plex Mono (OFL, self-hosted). See `docs/brands/lapisleaf.md`.
 - Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Field errors, error hint, error Alert, ErrorSummary links and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.

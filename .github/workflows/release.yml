@@ -8,6 +8,7 @@ on:
     paths:
       - 'packages/react/**'
       - 'packages/react-native/**'
+      - 'packages/video/**'
       - '.changeset/**'
       - 'tools/release/**'
       - 'CHANGELOG.md'
@@ -20,6 +21,7 @@ on:
         options:
           - '@studio/monodot-react'
           - '@studio/monodot-react-native'
+          - '@studio/monodot-video'
         default: '@studio/monodot-react'
       publish:
         description: Publish to GitHub Packages after the dry run passes (main only)
@@ -56,11 +58,13 @@ jobs:
             package-lock.json
             packages/react/package-lock.json
             packages/react-native/package-lock.json
+            packages/video/package-lock.json
       - name: Install
         run: |
           npm ci
           npm ci --prefix packages/react
           npm ci --prefix packages/react-native
+          npm ci --prefix packages/video
       - name: Build tokens
         run: npm run build
       - name: Unit tests (release tooling, props reader)
