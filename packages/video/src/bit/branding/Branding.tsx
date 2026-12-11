@@ -1,4 +1,4 @@
-// @BitExplorer channel art as Remotion stills: banner, profile picture, watermark, end screen, playlist covers, Shorts cover.
+// @BitExplorer channel art as Remotion stills: banner, end screen, playlist covers, Shorts cover (profile: ProfileConcepts.tsx).
 // Monodot tokens only (src/bit/tokens.ts); presenter = the kit's own Avatar. Layout numbers are real pixels of each canvas.
 // Render all: npm run bit:branding  ->  out/bit/branding/
 import React, { useEffect, useState } from 'react';
@@ -121,25 +121,7 @@ function BannerBody({ guides }: { guides: boolean }) {
   );
 }
 
-// ---------------- Profile picture 800 x 800 (+ watermark 300 x 300) ----------------
-
-export type ProfileVariant = 'light' | 'red' | 'dark';
-export function Profile({ variant = 'light', circle = false }: { variant?: ProfileVariant; circle?: boolean }) {
-  return <Frame mode={variant === 'dark' ? 'dark' : 'light'} ground="plain"><ProfileBody variant={variant} circle={circle} /></Frame>;
-}
-function ProfileBody({ variant, circle }: { variant: ProfileVariant; circle: boolean }) {
-  const t = useBit();
-  const W = t.width; // square
-  const bg = variant === 'red' ? t.c.accent : t.c.bg;
-  return (
-    <AbsoluteFill style={{ background: circle ? 'transparent' : bg }}>
-      <AbsoluteFill style={{ borderRadius: circle ? '50%' : 0, overflow: 'hidden', background: bg }}>
-        {/* Head and shoulders, nudged up so the circle crop keeps the chin and badge. */}
-        <Bust cx={W / 2} cy={W * 0.56} size={W * 0.98} pose="idle" y0={40} y1={450} />
-      </AbsoluteFill>
-    </AbsoluteFill>
-  );
-}
+// Profile picture + watermark: see ProfileConcepts.tsx (default concept 'wow', chosen by Yash 11 Dec 2026).
 
 // ---------------- End screen 1920 x 1080, 20 s ----------------
 

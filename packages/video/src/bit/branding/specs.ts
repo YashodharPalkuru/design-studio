@@ -55,15 +55,16 @@ export const SERIES = [
   { id: 'numbers', kicker: 'Series', title: 'Big numbers, explained', count: '03', pose: 'think' },
 ] as const;
 
-/** Profile-picture concepts (review set). mode = theme the concept is drawn in. */
+/** Profile-picture concepts. mode = theme the concept is drawn in. Default (BitProfile, BitWatermark) = PROFILE_DEFAULT. */
+export const PROFILE_DEFAULT = 'wow' as const; // Yash, 11 Dec 2026
 export const PROFILE_CONCEPTS = [
-  { id: 'classic', mode: 'light', note: 'Head and shoulders on off-white (current default)' },
+  { id: 'classic', mode: 'light', note: 'Head and shoulders on off-white (v1 default)' },
   { id: 'signal', mode: 'light', note: 'Same bust on the red signal colour' },
   { id: 'closeup', mode: 'light', note: 'Extreme close-up: quiff + round glasses' },
   { id: 'dots', mode: 'light', note: 'Presenter through a dot-matrix screen, solid red badge' },
   { id: 'glyph', mode: 'light', note: 'Dot-matrix B monogram, red last pixel' },
   { id: 'lens', mode: 'light', note: 'Magnifier over the face: the explorer' },
-  { id: 'wow', mode: 'light', note: 'Peeking up, surprised, on red' },
+  { id: 'wow', mode: 'light', note: 'Peeking up, surprised, on red (chosen default)' },
   { id: 'space', mode: 'dark', note: 'Space suit wave, red planet' },
   { id: 'orbit', mode: 'light', note: 'Ring of orbiting bits, red satellite' },
   { id: 'scope', mode: 'light', note: 'Viewfinder ring with ticks, red notch' },

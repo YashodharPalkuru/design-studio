@@ -35,13 +35,13 @@ for (const mode of onlyConcepts ? [] : modes) {
   await still('BitShortsCover', { mode }, `shorts-cover-${mode}.png`);
   await still('BitShortsCover', { mode, guides: true }, `shorts-cover-${mode}-guides.png`);
 }
-for (const variant of onlyConcepts ? [] : ['light', 'red', 'dark']) {
-  const p = await still('BitProfile', { variant }, `profile-${variant}.png`);
+if (!onlyConcepts) {
+  const p = await still('BitProfile', {}, 'profile.png');
   if (statSync(p).size > PROFILE.maxBytes) throw new Error('profile too big');
-  await still('BitWatermark', { variant, circle: true }, `watermark-${variant}.png`);
+  await still('BitWatermark', {}, 'watermark.png');
 }
 for (const c of PROFILE_CONCEPTS) await still('BitProfileConcept', { concept: c.id }, `profile-concept-${c.id}.png`);
-if (!onlyConcepts && statSync(join(out, 'watermark-light.png')).size > WATERMARK.maxBytes) throw new Error('watermark over 1 MB');
+if (!onlyConcepts && statSync(join(out, 'watermark.png')).size > WATERMARK.maxBytes) throw new Error('watermark over 1 MB');
 if (process.argv.includes('--video')) {
   for (const mode of modes) {
     const composition = await selectComposition({ serveUrl, id: 'BitEndScreen', inputProps: { mode }, browserExecutable });
