@@ -99,8 +99,9 @@ export const side = [
     id: 'video',
     tag: 'Platform',
     title: 'Video platform',
-    lede: 'Storyboard to voice to rendered video from one CLI, for any channel.',
+    lede: 'From topic research to post-publish analytics: one agentic pipeline that builds every step of a video, for any channel.',
     points: [
+      'Agents pick topics, research, script, plan visuals, publish and read the analytics. I review at the gates.',
       'Hindi, Telugu and English voices from five speech providers.',
       'Every number on screen needs a source and a person’s sign-off.',
       'Ships its own Claude skills as a Claude Code plugin.',
@@ -109,9 +110,9 @@ export const side = [
 ];
 
 export const skills = [
-  { group: 'Agentic engineering', lead: true, items: ['Claude Code', 'Multi-agent workflows', 'Claude skills and plugins', 'MCP', 'Spec-driven development', 'Quality gates and evals', 'Team enablement'] },
+  { group: 'Agentic engineering', lead: true, items: ['Claude Code', 'Claude Cowork', 'Multi-agent workflows', 'Claude skills and plugins', 'MCP servers', 'Spec-driven development', 'Test-driven development', 'Quality gates and evals', 'RAG pipelines', 'Product research', 'Team enablement'] },
   { group: 'Platform and cloud', items: ['API platforms', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'GCP', 'Docker'] },
-  { group: 'Enterprise integration', items: ['REST APIs', 'Microsoft Teams', 'PeopleSoft', 'DocuSign', 'Kafka', 'Airflow'] },
+  { group: 'Enterprise integration', items: ['REST APIs', 'OpenAPI', 'OAuth 2.0 and SSO', 'Webhooks', 'Event-driven (Kafka)', 'Data mapping and ETL', 'Airflow', 'Microsoft Teams', 'PeopleSoft', 'DocuSign'] },
   { group: 'Product engineering', items: ['Java', 'Spring Boot', 'TypeScript', 'React', 'Python', 'PostgreSQL'] },
 ];
 

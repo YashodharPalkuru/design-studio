@@ -95,11 +95,13 @@ function BrandDemo() {
 }
 
 const PIPE = [
-  { t: 'Storyboard', d: 'validated against a schema' },
+  { t: 'Research', d: 'topics ranked on demand and gaps' },
+  { t: 'Script', d: 'storyboard validated against a schema' },
   { t: 'Fact check', d: 'every number sourced, signed off', gate: true },
   { t: 'Voice', d: 'en · hi · te, word timings' },
   { t: 'Render', d: 'scored for pace and framing', gate: true },
-  { t: 'Master', d: 'loudness set for upload' },
+  { t: 'Publish', d: 'title, thumbnail, chapters' },
+  { t: 'Analytics', d: 'lessons fed back to research' },
 ];
 function Pipeline() {
   return (
