@@ -417,7 +417,7 @@ npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud sc
 
 | Area | Rule | Level |
 |---|---|---|
-| Sourcing | Every number in narration, on-screen text and props (incl. "billions", "twelve thousand", "1.2 M") matches a claim for that scene; BigNumber value, BarChart values and Timeline years too | error |
+| Sourcing | Every number in narration, on-screen text and props (incl. "billions", "twelve thousand", "1.2 M") matches a claim for that scene; BigNumber value, BarChart values and Timeline years too, plus Counter / BigReveal value, UnitConvert value and ₹↔$ rate (converted outputs are arithmetic, not claims; `asOf` and `source` are metadata), ScaleLadder step values, Map choropleth values and marker values | error |
 | Claims | ≥ 1 https source; checked date not in the future; > 365 days old warns; no primary source = info | error / warn |
 | Verification | `verified` false or `confidence: low` | warn at draft, **error at voice/upload** |
 | Research status | Same values as the `bit-explorer-research` skill: WRONG / UNVERIFIED error; STALE and tertiary-only sources warn → error at voice; WEAK warns; ESTIMATE warns unless its scene says "about / roughly / around…" | error / warn |

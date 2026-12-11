@@ -70,7 +70,9 @@ export const inMagnitude = (mag: number, v: number) => v >= mag && v < mag * 100
 
 /** A string the viewer reads or hears, with where it came from. */
 export type Spot = { scene: string; where: string; text: string; lang: LangT };
-const SKIP_KEYS = new Set(['at', 'cue', 'id', 'from', 'to', 'src', 'pose', 'poses', 'tone', 'shape', 'size', 'align', 'facing', 'scale', 'box', 'x', 'y', 'w', 'h', 'weight', 'bend', 'height', 'tickStep', 'decimals', 'variant', 'url', 'icon', 'name', 'zoomIcon', 'kind', 'compare', 'accent', 'draw']);
+const SKIP_KEYS = new Set(['at', 'cue', 'id', 'from', 'to', 'src', 'pose', 'poses', 'tone', 'shape', 'size', 'align', 'facing', 'scale', 'box', 'x', 'y', 'w', 'h', 'weight', 'bend', 'height', 'tickStep', 'decimals', 'variant', 'url', 'icon', 'name', 'zoomIcon', 'kind', 'compare', 'accent', 'draw',
+  // number + map pieces: formatting options, map ids and the date/source of a rate are not claims
+  'currency', 'system', 'compact', 'layout', 'map', 'style', 'zoom', 'asOf', 'source', 'lon', 'lat', 'tone']);
 
 function walk(v: unknown, path: string, lang: LangT, push: (where: string, text: string) => void) {
   if (typeof v === 'string') { push(path, v); return; }
@@ -95,13 +97,24 @@ export function spots(scene: SceneT, lang: LangT): Spot[] {
 /** On-screen strings only (no narration). */
 export const screenSpots = (scene: SceneT, lang: LangT) => spots(scene, lang).filter((s) => s.where !== 'narration');
 
-/** Numbers drawn from data props rather than text: BigNumber.value, BarChart bar values, Timeline event years. */
+/** Numbers drawn from data props rather than text: BigNumber, BarChart, Timeline years, Counter, BigReveal, UnitConvert (value + rate), ScaleLadder steps, Map values + marker values. */
 export function dataNumbers(scene: SceneT): Array<{ where: string; value: number }> {
   const out: Array<{ where: string; value: number }> = [];
   const take = (component: string, props: any, base: string) => {
     if (component === 'BigNumber') out.push({ where: `${base}.value`, value: props.value });
     if (component === 'BarChart') props.bars.forEach((b: any, i: number) => out.push({ where: `${base}.bars[${i}].value`, value: b.value }));
     if (component === 'Timeline') props.events.forEach((e: any, i: number) => out.push({ where: `${base}.events[${i}].at`, value: e.at }));
+    // Number + map pieces (src/bit/data-viz). Converted UnitConvert outputs are arithmetic on value × rate, so only the inputs need claims.
+    if (component === 'Counter' || component === 'BigReveal') out.push({ where: `${base}.value`, value: props.value });
+    if (component === 'UnitConvert') {
+      out.push({ where: `${base}.value`, value: props.value });
+      if (props.rate) out.push({ where: `${base}.rate.value`, value: props.rate.value });
+    }
+    if (component === 'ScaleLadder') props.steps.forEach((st: any, i: number) => out.push({ where: `${base}.steps[${i}].value`, value: st.value }));
+    if (component === 'Map') {
+      for (const [k, v] of Object.entries(props.values ?? {})) out.push({ where: `${base}.values.${k}`, value: v as number });
+      (props.markers ?? []).forEach((m: any, i: number) => { if (m.value != null) out.push({ where: `${base}.markers[${i}].value`, value: m.value }); });
+    }
   };
   take(scene.component, scene.props, 'props');
   scene.layers.forEach((l, i) => take(l.component, l.props, `layers[${i}].props`));
