@@ -657,7 +657,11 @@ const canPopover = () => typeof HTMLElement !== 'undefined' && 'popover' in HTML
 function ToastProvider({ children, duration, snackbarDuration, max: maxProp, label, hotkey = 'F8' }) {
   const S = useStrings();
   const [items, setItems] = React.useState([]);
-  const [paused, setPaused] = React.useState(false);
+  // Three independent reasons to pause: pointer over a toast, focus inside the region, tab hidden. One flag for all three let
+  // a mouse leave resume timers while a toast still had focus, and a removed focused button (no blur in Firefox) pause forever.
+  const [pause, setPause] = React.useState({ hover: false, focus: false, hidden: false });
+  const setP = React.useCallback((k, v) => setPause((p) => (p[k] === v ? p : { ...p, [k]: v })), []);
+  const paused = pause.hover || pause.focus || pause.hidden;
   const region = React.useRef(null); const back = React.useRef(null);
   const [host, setHost] = React.useState(null);
   const box = React.useRef(null);
@@ -710,11 +714,23 @@ function ToastProvider({ children, duration, snackbarDuration, max: maxProp, lab
   }, [paused, visKey]);
   React.useEffect(() => {
     if (typeof document === 'undefined') return;
-    const vis = () => setPaused(document.hidden);
+    const vis = () => setP('hidden', document.hidden);
     const key = (e) => { if (e.key === hotkey && region.current) { const first = region.current.querySelector('.md-toast'); if (first) { e.preventDefault(); back.current = document.activeElement; first.focus(); } } };
     document.addEventListener('visibilitychange', vis); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', key); };
   }, [hotkey]);
+  // Hover pause with native listeners on the region (it moves between body and dialogs): over a toast pauses, leaving every toast resumes.
+  const shownAny = visible.length > 0;
+  React.useEffect(() => {
+    const r = region.current; if (!r) return;
+    const onToast = (n) => !!(n && n.nodeType === 1 && r.contains(n) && n.closest('.md-toast'));
+    const over = (e) => { if (onToast(e.target)) setP('hover', true); };
+    const out = (e) => { if (!onToast(e.relatedTarget)) setP('hover', false); };
+    r.addEventListener('mouseover', over); r.addEventListener('mouseout', out);
+    return () => { r.removeEventListener('mouseover', over); r.removeEventListener('mouseout', out); };
+  }, [shownAny, setP]);
+  // A toast that leaves while hovered fires no mouseout: clear hover when the list empties.
+  React.useEffect(() => { if (!shownAny) setP('hover', false); }, [shownAny, setP]);
   // Show the popover after (so above) a newly opened modal dialog (also covers the first mount).
   useIsoLayoutEffect(() => { const r = region.current; if (r && canPopover() && !r.matches(':popover-open')) try { r.showPopover(); } catch (e) { /* not connected */ } }, [host]);
   // Focused controls must not hide under the stack (WCAG 2.4.11): --md-toast-stack feeds scroll-padding-bottom on <html>.
@@ -738,10 +754,9 @@ function ToastProvider({ children, duration, snackbarDuration, max: maxProp, lab
   }, [add, dismiss]);
   // Focus goes back where it came from: the F8 origin, or the control focused before the user Tabbed or clicked into the region.
   const restore = () => { const el = back.current; back.current = null; if (el && el.focus && document.contains(el)) el.focus(); };
-  const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) restore(); };
+  const close = (t) => { const inside = region.current && region.current.contains(document.activeElement); dismiss(t.id); t.onDismiss && t.onDismiss(); if (inside) { restore(); setP('focus', false); } };
   // Hover handlers sit on each toast: the region itself has pointer-events: none (clicks pass through to the page).
   const item = (t) => h('li', { key: t.id, className: cx(t.kind === 'snackbar' ? 'md-toast md-snackbar' : 'md-toast', t.variant === 'alert' && 'is-alert'), tabIndex: -1, 'aria-atomic': true,
-    onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false),
     onKeyDown: (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(t); } } }, // preventDefault: inside a dialog, Escape closes the toast, not the dialog
     t.variant === 'alert' ? h('span', { className: 'md-live', 'aria-hidden': true }) : null,
     h('span', { className: 'md-toast-msg' }, t.msg),
@@ -750,8 +765,8 @@ function ToastProvider({ children, duration, snackbarDuration, max: maxProp, lab
   const ready = visible.filter((t) => !t.fresh);
   const polite = ready.filter((t) => t.variant !== 'alert'); const loud = ready.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label ?? S.notifications} (${hotkey})`, tabIndex: -1, popover: canPopover() ? 'manual' : undefined,
-    onFocus: (e) => { setPaused(true); if (!e.currentTarget.contains(e.relatedTarget) && !back.current && e.relatedTarget) back.current = e.relatedTarget; },
-    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setPaused(false); if (e.relatedTarget) back.current = null; } } },
+    onFocus: (e) => { setP('focus', true); if (!e.currentTarget.contains(e.relatedTarget) && !back.current && e.relatedTarget) back.current = e.relatedTarget; },
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setP('focus', false); if (e.relatedTarget) back.current = null; } } },
     h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
     h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
     toasts.length > max ? h('p', { className: 'md-toast-more' }, S.moreToasts(toasts.length - max)) : null);

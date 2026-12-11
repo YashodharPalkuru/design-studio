@@ -437,11 +437,13 @@ test('A8: tabbing on a phone, the snackbar never covers the focused control', as
   await mount(page, `function D() { const t = M.useToast(); React.useEffect(() => { t.snackbar('Message archived', { persist: true, action: { label: 'Undo', onClick() {} } }); }, []);
     return h('div', null, Array.from({ length: 30 }, (_, i) => h('div', { key: i, style: { padding: '4px 0' } }, h(M.Button, { id: 'b' + i }, 'Button ' + i)))); } return h(M.ToastProvider, null, h(D))`);
   await expect(page.locator('.md-toast')).toHaveCount(1);
+  // The stack height reaches CSS one frame after the toast shows (ResizeObserver); measure after it is set.
+  await page.waitForFunction(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--md-toast-stack')) > 0);
   await page.locator('#b0').focus();
   let worst = 0;
   for (let i = 1; i < 30; i++) {
     await page.keyboard.press('Tab');
-    const c = await page.evaluate(() => { const el = document.activeElement; if (!el.id.startsWith('b')) return 0; const r = el.getBoundingClientRect(), t = document.querySelector('.md-toast').getBoundingClientRect();
+    const c = await page.evaluate(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const el = document.activeElement; if (!el.id.startsWith('b')) return 0; const r = el.getBoundingClientRect(), t = document.querySelector('.md-toast').getBoundingClientRect();
       return Math.max(0, Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top)) / r.height; });
     worst = Math.max(worst, c);
   }
