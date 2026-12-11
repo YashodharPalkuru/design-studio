@@ -18,7 +18,7 @@ const PAGES = [
   ['Charts', ['LineChart', 'AreaChart', 'BarChart', 'DonutChart', 'Sparkline']],
   ['Layout', ['AppShell']],
 ];
-const NON_VISUAL = /^(on[A-Z]\w*|className|id|name|href|target|rel|download|accept|maxSize|min|max|step|format|xFormat|rowKey|value|defaultValue|defaultChecked|defaultPage|page|defaultOpen|type|as|siblings|segments|loadingRows|x|data|series|columns|rows|required|maxLength|multiple|width|height|headingLevel|max|otherLabel|highlight|highlightSeries|xLabel|centerValue|checked|radius|spanString)$/;
+const NON_VISUAL = /^(on[A-Z]\w*|className|id|name|form|describedBy|href|target|rel|download|accept|maxSize|min|max|step|format|xFormat|rowKey|value|defaultValue|defaultChecked|defaultPage|page|defaultOpen|type|as|siblings|segments|loadingRows|x|data|series|columns|rows|required|maxLength|multiple|width|height|headingLevel|max|otherLabel|highlight|highlightSeries|xLabel|centerValue|checked|radius|spanString)$/;
 const STATE_BOOLS = new Set(['disabled', 'loading', 'selected', 'checked', 'collapsed', 'open', 'current']);
 const TEXTY = /^(string|React\.ReactNode)$/;
 const SLOT = new Set(['actions', 'leading', 'trailing', 'trigger', 'brand', 'empty', 'action', 'header', 'footer', 'children', 'content']);
@@ -49,7 +49,7 @@ function spec(name) {
     const lits = [...p.type.matchAll(/'([^']*)'/g)].map((m) => m[1]);
     if (p.type === 'IconSource' || p.type === 'IconName') { swaps.push(p.name); continue; }
     if (/^('[^']*'\s*\|\s*)*'[^']*'$/.test(p.type)) { variants.push([p.name, lits.length === 1 ? ['default', ...lits] : lits]); continue; }
-    if (/\[\]$|\}\[\]\)?$/.test(p.type) && !/^(data|series|columns|rows)$/.test(p.name)) { lists.push(p.name); continue; }
+    if (/\[\]$|\}\[\]\)?$/.test(p.type) && !/^(data|series|columns|rows|open)$/.test(p.name)) { lists.push(p.name); continue; }
     if (p.type === 'boolean' && STATE_BOOLS.has(p.name)) continue; // folded into "state"
     if (p.type === 'boolean' || /^'auto' \| boolean$/.test(p.type)) { if (!NON_VISUAL.test(p.name)) booleans.push(p.name); continue; }
     if (SLOT.has(p.name) && p.type === 'React.ReactNode' && name !== 'Button' && name !== 'Badge' && name !== 'Link' && name !== 'Text') { slots.push(p.name); continue; }

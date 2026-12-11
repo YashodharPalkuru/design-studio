@@ -10,11 +10,11 @@ export declare const alpha: (hex: string, a: number) => string;
 type Variant = 'display-xl' | 'display-l' | 'display-m' | 'headline-l' | 'headline-m' | 'title' | 'heading' | 'body' | 'body-s' | 'label' | 'caption';
 export declare function Text(p: React.ComponentProps<typeof import('react-native').Text> & { variant?: Variant; tone?: 'secondary'; style?: StyleProp<TextStyle> }): React.ReactElement;
 export declare function Icon(p: { name: string; size?: number; color?: string; label?: string }): React.ReactElement;
-export declare function Button(p: { variant?: 'primary' | 'secondary' | 'inverse' | 'ghost'; size?: 'md' | 'sm'; icon?: string; loading?: boolean; disabled?: boolean; onPress?: () => void; accessibilityLabel?: string; /** Opens with Linking; announced as a link. */ href?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Button(p: { /** danger: destructive actions, outlined in the error colour. */ variant?: 'primary' | 'secondary' | 'inverse' | 'ghost' | 'danger'; size?: 'md' | 'sm'; icon?: string; loading?: boolean; disabled?: boolean; onPress?: () => void; accessibilityLabel?: string; /** Opens with Linking; announced as a link. */ href?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function IconButton(p: { icon: string; label: string; variant?: 'ghost' | 'primary' | 'secondary'; size?: 'md' | 'sm'; disabled?: boolean; onPress?: () => void; href?: string }): React.ReactElement;
 export declare function Input(p: React.ComponentProps<typeof import('react-native').TextInput> & { label?: string; hint?: string; error?: string; disabled?: boolean }): React.ReactElement;
-export declare function Toggle(p: { label: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
-export declare function Checkbox(p: { label: string; description?: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
+export declare function Toggle(p: { label: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; /** Web names, same meaning. */ checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
+export declare function Checkbox(p: { label: string; description?: string; value?: boolean; defaultValue?: boolean; onChange?: (v: boolean) => void; /** Web names, same meaning. */ checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (v: boolean) => void; disabled?: boolean }): React.ReactElement;
 export declare function RadioGroup(p: { label?: string; options: { value: string; label: string; disabled?: boolean }[]; value?: string; defaultValue?: string; onChange?: (v: string) => void }): React.ReactElement;
 export declare function SegmentedControl(p: { label?: string; options: { value: string; label: string }[]; value?: string; defaultValue?: string; onChange?: (v: string) => void }): React.ReactElement;
 export declare function Card(p: { label?: string; value?: string; live?: boolean; style?: StyleProp<ViewStyle>; children?: React.ReactNode }): React.ReactElement;
@@ -24,11 +24,11 @@ export declare function Badge(p: { variant?: 'neutral' | 'outline' | 'accent' | 
 export declare function Chip(p: { label: string; selected?: boolean; onPress?: () => void; onRemove?: () => void; disabled?: boolean }): React.ReactElement;
 export declare function Avatar(p: { name?: string; size?: 'sm' | 'md' | 'lg' }): React.ReactElement;
 export declare function Divider(p: { label?: string }): React.ReactElement;
-export declare function Alert(p: { variant?: 'info' | 'error'; title?: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Alert(p: { /** 'info' is the old name for 'neutral'. */ variant?: 'neutral' | 'error' | 'info'; title?: string; children?: React.ReactNode }): React.ReactElement;
 export declare function Progress(p: { value: number; max?: number; label?: string }): React.ReactElement;
 export declare function Skeleton(p: { width?: number | string; height?: number; style?: StyleProp<ViewStyle> }): React.ReactElement;
 export declare function EmptyState(p: { glyph?: string; title: string; body?: string; action?: React.ReactNode }): React.ReactElement;
-export declare function Dialog(p: { open: boolean; onClose?: () => void; title: string; children?: React.ReactNode; actions?: React.ReactNode }): React.ReactElement;
+export declare function Dialog(p: { open: boolean; onClose?: () => void; onOpenChange?: (open: boolean) => void; title: string; children?: React.ReactNode; actions?: React.ReactNode }): React.ReactElement;
 export declare function Tabs(p: { tabs: { id: string; label: string; content: React.ReactNode }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; label?: string }): React.ReactElement;
 export declare function Link(p: { href?: string; onPress?: () => void; children?: React.ReactNode }): React.ReactElement;
 
@@ -65,3 +65,18 @@ export declare function formatDateRange(s: string | null, e: string | null, o?: 
 export declare function parseDateInput(text: string): string | null;
 export declare function rangePresets(today?: string, locale?: string): { id: string; label: string; start: string; end: string }[];
 export declare function financialYear(d: string): { start: string; end: string; label: string };
+
+/* ---- 0.4.0: Textarea, Select, Slider, Sheet, Menu, Accordion, Pagination, Stack, TopBar, NavBar, DatePicker, Table ---- */
+type Opt = { value: string; label: string; disabled?: boolean };
+export declare function Textarea(p: React.ComponentProps<typeof import('react-native').TextInput> & { label?: string; hint?: string; error?: string; disabled?: boolean; /** Lines tall. Default 4. */ rows?: number }): React.ReactElement;
+export declare function Sheet(p: { open: boolean; onClose?: () => void; onOpenChange?: (open: boolean) => void; title: string; children?: React.ReactNode }): React.ReactElement;
+export declare function Select(p: { label?: string; options: Opt[]; value?: string; defaultValue?: string; onChange?: (v: string) => void; placeholder?: string; hint?: string; error?: string; disabled?: boolean }): React.ReactElement;
+export declare function Slider(p: { label: string; min?: number; max?: number; step?: number; value?: number; defaultValue?: number; onChange?: (v: number) => void; format?: (v: number) => string; disabled?: boolean }): React.ReactElement;
+export declare function Menu(p: { label: string; icon?: string; items: ({ label: string; icon?: string; onPress?: () => void; onClick?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[] }): React.ReactElement;
+export declare function Accordion(p: { items: { id: string; title: React.ReactNode; content: React.ReactNode }[]; multiple?: boolean; open?: string[]; defaultOpen?: string | string[]; onOpenChange?: (open: string[]) => void }): React.ReactElement;
+export declare function Pagination(p: { page?: number; defaultPage?: number; pageCount: number; onChange?: (page: number) => void; label?: string }): React.ReactElement;
+export declare function Stack(p: { direction?: 'row' | 'column'; gap?: 0|1|2|3|4|5|6|7|8|9; align?: ViewStyle['alignItems']; justify?: ViewStyle['justifyContent']; wrap?: boolean; style?: StyleProp<ViewStyle>; children?: React.ReactNode }): React.ReactElement;
+export declare function TopBar(p: { title: string; onBack?: () => void; leading?: React.ReactNode; actions?: React.ReactNode }): React.ReactElement;
+export declare function NavBar(p: { items: { id: string; icon: string; label: string }[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; label?: string }): React.ReactElement;
+export declare function DatePicker(p: { label: string; value?: string | null; defaultValue?: string | null; onChange?: (d: string) => void; min?: string; max?: string; isDateDisabled?: (d: string) => boolean; locale?: string; weekStart?: 0 | 1; today?: string; hint?: string; error?: string; disabled?: boolean }): React.ReactElement;
+export declare function Table<R extends Record<string, any>>(p: { caption: string; columns: { key: string; label: string; numeric?: boolean; render?: (r: R) => React.ReactNode }[]; rows: R[]; rowKey?: string; empty?: string }): React.ReactElement;

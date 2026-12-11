@@ -4,10 +4,21 @@ What to change in an app when you upgrade. Only versions that need action are li
 
 | From → to | Effort | Action needed |
 |---|---|---|
+| 0.6 → 0.7 | None to small | Only if you use the Tailwind preset's responsive classes, or `Col lg` / `Alert variant="info"` (still work) |
 | 0.4 → 0.5 | None to small | Only if you relied on the old Grid or Tooltip behaviour (below) |
 | 0.3 → 0.4 | Small | Add `md-root`; import tokens from the package |
 | 0.2 → 0.3 | None | Additive |
 | 0.1 → 0.2 | Small | Visual review (red budget); deprecated names still work |
+
+## 0.6 → 0.7
+| Change | Who is affected | Action |
+|---|---|---|
+| Tailwind preset `screens` = breakpoint tokens (600 / 905 / 1240) | Apps using `sm:` `md:` `lg:` `xl:` `2xl:` with the preset | Check those pages; `xl:` and `2xl:` no longer exist |
+| `Col lg` → `md` | Grids that pass `lg` | Rename (old name warns once in development) |
+| `Alert variant="info"` → `"neutral"` | Alerts with `info` | Rename (old name warns once) |
+| Components forward `ref` and extra props | Code that worked around it (wrapper divs, `querySelector`) | Optional clean-up |
+| `color-scheme` set per theme | Dark apps | Scrollbars, select menus and autofill turn dark; check custom styles that assumed light ones |
+| Toggle: `id`, `name` | Forms with a Toggle | Optional: give it `name` to submit with the form |
 
 ## 0.4 → 0.5
 

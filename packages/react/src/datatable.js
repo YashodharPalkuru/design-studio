@@ -4,6 +4,7 @@
 // (one tab stop, arrows move between cells, Home/End, Ctrl+Home/End, PageUp/PageDown). Sort semantics: aria-sort on the header.
 import * as React from 'react';
 import { Icon, Button, Pagination, Skeleton, Popover, logicalKey, useStrings } from './monodot.js';
+import { fwd, useMergedRef, domProps } from './react-util.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -38,7 +39,7 @@ function useControlled(prop, initial, onChange) {
   return [v, (x) => { if (prop === undefined) setInner(x); onChange && onChange(x); }];
 }
 
-export function DataTable(props) {
+export const DataTable = fwd(function DataTable(props) {
   const S = useStrings();
   const { columns, rows = [], rowKey = 'id', caption, loading, error, onRetry, emptyTitle = S.noData, emptyBody, noResultsTitle = S.noMatchingRows,
     selectable, bulkActions, searchable = true, searchLabel = S.filterRows, pageSizes = [10, 25, 50], maxHeight, layout = 'auto', cardBreakpoint = 600,
@@ -50,7 +51,7 @@ export function DataTable(props) {
   const [pageSize, setPageSize] = useControlled(props.pageSize, props.defaultPageSize || pageSizes[0], props.onPageSizeChange);
   const [hidden, setHidden] = useControlled(props.hiddenColumns, props.defaultHiddenColumns || [], props.onHiddenColumnsChange);
   const [selected, setSelected] = useControlled(props.selected, [], props.onSelectedChange);
-  const id = React.useId(); const wrap = React.useRef(null); const grid = React.useRef(null);
+  const id = React.useId(); const wrap = React.useRef(null); const wrapRef = useMergedRef(wrap, props.ref); const grid = React.useRef(null);
   const [narrow, setNarrow] = React.useState(false);
   React.useEffect(() => { if (layout !== 'auto' || typeof ResizeObserver === 'undefined' || !wrap.current) return; const ro = new ResizeObserver(([e]) => setNarrow(e.contentRect.width < cardBreakpoint)); ro.observe(wrap.current); return () => ro.disconnect(); }, [layout, cardBreakpoint]);
   const cards = layout === 'cards' || (layout === 'auto' && narrow);
@@ -146,7 +147,8 @@ export function DataTable(props) {
       h('select', { className: 'md-input', value: sort && sort.dir ? `${sort.key}:${sort.dir}` : '', onChange: (e) => { const [key, dir] = e.target.value.split(':'); applySort(key ? { key, dir } : null); } },
         h('option', { value: '' }, S.originalOrder), sortCols.flatMap((c) => (c.numeric ? ['desc', 'asc'] : ['asc', 'desc']).map((d) => h('option', { key: c.key + d, value: `${c.key}:${d}` }, `${c.label}, ${dirText(c, d)}`)))),
       h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null) : null;
-  return h('div', { ref: wrap, className: cx('md-dt', cards && 'is-cards', className) },
+  // id, style, data-* and aria-* reach the root (DataTable's own on* props are callbacks, not DOM events).
+  return h('div', { ...domProps(props), ref: wrapRef, className: cx('md-dt', cards && 'is-cards', className) },
     h('div', { className: 'md-dt-toolbar' },
       searchable ? h('div', { className: 'md-dt-search' }, h(Icon, { name: 'search', size: 'sm' }), h('input', { type: 'search', className: 'md-input', 'aria-label': searchLabel, placeholder: searchLabel, 'aria-controls': id + '-t', value: query, onChange: (e) => { setQuery(e.target.value); setPage(1); } })) : null,
       filterCols.map((c) => h('div', { key: c.key, className: 'md-select md-dt-filter' }, h('select', { className: 'md-input', 'aria-label': S.filterBy(c.label), value: filters[c.key] ?? '', onChange: (e) => { setFilters({ ...filters, [c.key]: e.target.value }); setPage(1); } },
@@ -166,4 +168,4 @@ export function DataTable(props) {
       pageSizes.length > 1 ? h('label', { className: 'md-dt-size' }, h('span', null, S.rowsPerPage), h('span', { className: 'md-select' }, h('select', { className: 'md-input', value: pageSize, onChange: (e) => { setPageSize(Number(e.target.value)); setPage(1); } }, pageSizes.map((n) => h('option', { key: n, value: n }, n))), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null,
       res.pageCount > 1 ? h(Pagination, { page: res.page, pageCount: res.pageCount, onChange: setPage, label: S.pages(caption || S.table) }) : null) : null,
     h('div', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, loading ? S.loadingRows : status));
-}
+});

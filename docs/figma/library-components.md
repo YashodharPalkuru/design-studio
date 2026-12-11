@@ -7,7 +7,7 @@ Property names match React prop names, so a designer's `variant=primary, size=sm
 | | Count |
 |---|---|
 | Component sets | 48 |
-| Variants in total (variant properties × state) | 253 |
+| Variants in total (variant properties × state) | 327 |
 | Sets over 60 variants (split or move states to interactive components) | none |
 
 Legend: **Variant** = Figma variant property (values). **state** = variant property built from the state matrix. **Bool** = boolean component property (shows/hides a layer). **Text** = text property. **Swap** = instance-swap property (preferred values: the Icon set). **Slot** = nested instance swap of any component. **List** = repeat a child component (`<Set>/Item`).
@@ -16,37 +16,37 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 48 |
+| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost / danger<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 60 |
 | [ ] | **IconButton** | `variant`: ghost / primary<br>`size`: md / sm | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 20 |
 | [ ] | **Link** | – | default | `external` | `label` | – | 1 |
-| [ ] | **Chip** | `selected`: false / true | default / pressed / focus / disabled | – | `label` | Swap `icon` | 8 |
+| [ ] | **Chip** | `selected`: false / true | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 10 |
 
 ## Page: Inputs
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Input** | – | default / focus / disabled / error | – | `placeholder`, `label`, `hint`, `error` | – | 4 |
-| [ ] | **Textarea** | – | default / focus / disabled / error | – | `placeholder`, `label`, `hint`, `error` | – | 4 |
-| [ ] | **Select** | – | default / focus / disabled / error | – | `label`, `hint`, `error`, `placeholder` | List `options` → `Select/Item` | 4 |
-| [ ] | **DateField** | – | default / focus / disabled / error | – | `label`, `hint`, `error` | – | 4 |
-| [ ] | **Combobox** | – | default / hover / pressed / focus / disabled / error | – | `label`, `placeholder`, `hint`, `error`, `emptyText` | List `options` → `Combobox/Item` | 6 |
-| [ ] | **Checkbox** | `checked`: false / true | default / pressed / focus / disabled | – | `label`, `description` | – | 8 |
-| [ ] | **RadioGroup** | `checked`: false / true | default / pressed / focus / disabled | – | `label` | List `options` → `RadioGroup/Item` | 8 |
-| [ ] | **Toggle** | `checked`: false / true | default / pressed / focus / disabled | – | `label` | – | 8 |
+| [ ] | **Input** | – | default / focus / disabled / error | `optional` | `placeholder`, `label`, `hint`, `error` | – | 4 |
+| [ ] | **Textarea** | – | default / focus / disabled / error | `optional` | `placeholder`, `label`, `hint`, `error` | – | 4 |
+| [ ] | **Select** | – | default / focus / disabled / error | `optional` | `label`, `hint`, `error`, `placeholder` | List `options` → `Select/Item` | 4 |
+| [ ] | **DateField** | – | default / disabled | `optional` | `label`, `hint`, `error` | – | 2 |
+| [ ] | **Combobox** | `selected`: false / true | default / hover / pressed / focus / disabled / error | – | `label`, `placeholder`, `hint`, `error`, `emptyText` | List `options` → `Combobox/Item` | 12 |
+| [ ] | **Checkbox** | `checked`: false / true<br>`selected`: false / true | default / pressed / focus / disabled | – | `label`, `description` | – | 16 |
+| [ ] | **RadioGroup** | `checked`: false / true<br>`selected`: false / true | default / pressed / focus / disabled | – | `label` | List `options` → `RadioGroup/Item` | 16 |
+| [ ] | **Toggle** | `checked`: false / true<br>`selected`: false / true | default / pressed / focus / disabled | – | `label` | – | 16 |
 | [ ] | **Slider** | – | default / focus / disabled | – | `label` | – | 3 |
-| [ ] | **SegmentedControl** | – | default / pressed / focus | – | `label` | List `options` → `SegmentedControl/Item` | 3 |
+| [ ] | **SegmentedControl** | `selected`: false / true | default / hover / pressed / focus / disabled | `fill` | `label` | List `options` → `SegmentedControl/Item` | 10 |
 | [ ] | **FileUpload** | – | default / focus / error | – | `label`, `hint` | – | 3 |
 
 ## Page: Navigation
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Tabs** | – | default / pressed / focus | – | `label` | List `tabs` → `Tabs/Item` | 3 |
-| [ ] | **NavBar** | – | default / hover / pressed / focus | – | `label` | List `items` → `NavBar/Item` | 4 |
+| [ ] | **Tabs** | `selected`: false / true | default / hover / pressed / focus / disabled | – | `label` | List `tabs` → `Tabs/Item` | 10 |
+| [ ] | **NavBar** | `selected`: false / true | default / hover / pressed / focus | – | `label` | List `items` → `NavBar/Item` | 8 |
 | [ ] | **TopBar** | – | default | – | `title` | Slot `leading`<br>Slot `actions` | 1 |
-| [ ] | **Sidebar** | `collapsed`: false / true | default / hover / pressed / focus | – | `label` | Slot `header`<br>Slot `footer`<br>List `items` → `Sidebar/Item` | 8 |
+| [ ] | **Sidebar** | `selected`: false / true<br>`collapsed`: false / true | default / hover / pressed / focus | – | `label` | Slot `header`<br>Slot `footer`<br>List `items` → `Sidebar/Item` | 16 |
 | [ ] | **Breadcrumb** | – | default | – | `label` | List `items` → `Breadcrumb/Item` | 1 |
-| [ ] | **Pagination** | – | default / hover / pressed / focus / disabled | – | `label` | – | 5 |
+| [ ] | **Pagination** | `selected`: false / true | default / hover / pressed / focus / disabled | – | `label` | – | 10 |
 | [ ] | **SiteHeader** | – | default | `sticky` | `label` | Slot `brand`<br>Slot `actions`<br>List `links` → `SiteHeader/Item` | 1 |
 
 ## Page: Content
@@ -70,7 +70,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Alert** | `variant`: info / error | default | – | `title` | Slot `children` | 2 |
+| [ ] | **Alert** | `variant`: neutral / error | default | – | `title` | Slot `children` | 2 |
 | [ ] | **Progress** | `variant`: bar / dots | default / loading | – | `label` | – | 4 |
 | [ ] | **Skeleton** | – | default | – | – | – | 1 |
 | [ ] | **Tooltip** | `placement`: top / bottom | default / focus | – | – | Slot `content` | 4 |
@@ -86,7 +86,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 | [ ] | **LineChart** | `palette`: auto / mono / categorical | default | `table`, `area`, `zero`, `markers` | `title`, `description` | – | 3 |
 | [ ] | **AreaChart** | `palette`: auto / mono / categorical | default | `table`, `zero`, `markers` | `title`, `description` | – | 3 |
 | [ ] | **BarChart** | `palette`: auto / mono / categorical<br>`orientation`: vertical / horizontal | default | `table`, `valueLabels` | `title`, `description` | – | 6 |
-| [ ] | **DonutChart** | – | default | `table` | `title`, `description`, `centerLabel` | – | 1 |
+| [ ] | **DonutChart** | `palette`: mono / categorical | default | `table` | `title`, `description`, `centerLabel` | – | 2 |
 | [ ] | **Sparkline** | – | default | `area`, `highlightLast` | `label` | – | 1 |
 
 ## Page: Layout

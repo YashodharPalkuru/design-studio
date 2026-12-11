@@ -1,7 +1,7 @@
 // Builds the classic-script bundle used by the Monodot design-system page from packages/react.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 // Tiny module wrapper: each source file becomes a function scope; imports read from earlier modules.
-const ORDER = ['icons', 'theme', 'india', 'chart', 'chart-geom', 'monodot', 'charts', 'mask', 'date-core', 'forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
+const ORDER = ['icons', 'theme', 'india', 'chart', 'chart-geom', 'react-util', 'monodot', 'charts', 'mask', 'date-core', 'forms', 'dates', 'command', 'tree', 'datatable', 'motion'];
 const exportsOf = {};
 const destructure = (list) => '{ ' + list.split(',').map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^(\w+)\s+as\s+(\w+)$/, '$1: $2')).join(', ') + ' }';
 const wrapped = ORDER.map((m) => {

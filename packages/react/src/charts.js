@@ -4,6 +4,7 @@
 // Every chart (except Sparkline) can switch to a data table. Rules: docs/charts.md.
 import * as React from 'react';
 import { Table, useStrings } from './monodot.js';
+import { fwd } from './react-util.js';
 import { seriesStyle, monoStyle, sequential, highlight as HIGHLIGHT, other as OTHER, chrome } from './chart.js';
 import { niceTicks, linear, extent, linePath, areaPath, arcPath, donutSlices, spreadLabels, labelStride, summarize, pickStyles } from './chart-geom.js';
 import { formatNumberIN, formatCompactINR } from './india.js';
@@ -58,9 +59,9 @@ function patternDefs(uid, styles) {
 const barFill = (uid, st, i) => (PATTERNS[i % PATTERNS.length] ? `url(#${uid}-p${i})` : st.color);
 
 /* Figure: caption, optional description, chart/table switch, legend. */
-function ChartFrame({ title, description, kind, tableColumns, tableRows, tableKey, showToggle = true, legend, className, children }) {
+function ChartFrame({ title, description, kind, tableColumns, tableRows, tableKey, showToggle = true, legend, className, children, dom }) {
   const [table, setTable] = React.useState(false); const S = useStrings();
-  return h('figure', { className: cx('md-chart', className) },
+  return h('figure', { ...dom, className: cx('md-chart', className) },
     h('div', { className: 'md-chart-head' },
       h('figcaption', { className: 'md-chart-title' }, title, description ? h('span', { className: 'md-chart-desc' }, description) : null),
       // Toggle button: the name stays "Table view of …" and aria-pressed carries the state (APG: a toggle's label must not change).
@@ -79,7 +80,7 @@ function tableFor(data, x, series, format, xLabel) {
 }
 
 /* ---------- LineChart / AreaChart ---------- */
-export function LineChart({ title, description, data, x, xLabel, series, height = 240, format = defaultFormat, xFormat = String, area = false, zero, palette = 'auto', highlight, markers = 'auto', table = true, className }) {
+export const LineChart = fwd(function LineChart({ title, description, data, x, xLabel, series, height = 240, format = defaultFormat, xFormat = String, area = false, zero, palette = 'auto', highlight, markers = 'auto', table = true, className, ...dom }) {
   const [ref, W, fs, C] = useWidth(600); const n = data.length; const S = useStrings(); const kind = area ? S.areaChart : S.lineChart;
   const styles = pickStyles(series, { palette, highlight }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key), { zero: zero ?? area });
@@ -107,13 +108,13 @@ export function LineChart({ title, description, data, x, xLabel, series, height 
       p.map(([px, py], i) => py != null && (showAll || i === p.length - 1) ? h(Marker, { key: i, shape: st.marker, x: px, y: py, r: 3, color: st.color }) : null)); }),
     direct ? series.map((s, i) => h('text', { key: 'l' + s.key, x: left + pw + 8, y: labelY[i], dy: '0.32em', className: cx('md-chart-direct', styles[i].highlighted && 'is-highlight') }, s.label)) : null);
   const legend = !direct && series.length > 1 ? h(Legend, { items: series.map((s, i) => ({ label: s.label, swatch: lineSwatch(styles[i]) })) }) : null;
-  return h(ChartFrame, { title, description, kind, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
+  return h(ChartFrame, { dom, title, description, kind, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
     h('div', { ref, className: 'md-chart-plot' }, svg));
-}
-export function AreaChart(p) { return h(LineChart, { ...p, area: true }); }
+});
+export const AreaChart = fwd(function AreaChart(p) { return h(LineChart, { ...p, area: true }); });
 
 /* ---------- BarChart ---------- */
-export function BarChart({ title, description, data, x, xLabel, series, height, orientation = 'vertical', format = defaultFormat, xFormat = String, highlight, highlightSeries, palette = 'auto', valueLabels = 'auto', table = true, className }) {
+export const BarChart = fwd(function BarChart({ title, description, data, x, xLabel, series, height, orientation = 'vertical', format = defaultFormat, xFormat = String, highlight, highlightSeries, palette = 'auto', valueLabels = 'auto', table = true, className, ...dom }) {
   const [ref, W, fs, C] = useWidth(600); const uid = React.useId().replace(/:/g, ''); const S = useStrings();
   const n = data.length; const m = series.length; const horiz = orientation === 'horizontal';
   const styles = pickStyles(series, { palette, highlight: highlightSeries }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
@@ -157,14 +158,14 @@ export function BarChart({ title, description, data, x, xLabel, series, height, 
   const svg = h('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': label, className: 'md-chart-svg' }, m > 1 ? patternDefs(uid, styles) : null, body);
   const legend = m > 1 ? h(Legend, { items: series.map((s, i) => ({ label: s.label, swatch: h('rect', { width: 24, height: 12, rx: 2, fill: barFill(uid, styles[i], i) }) })) }) : null;
   const [cols, rows] = tableFor(data, x, series, format, xLabel);
-  return h(ChartFrame, { title, description, kind: S.barChart, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
+  return h(ChartFrame, { dom, title, description, kind: S.barChart, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
     h('div', { ref, className: 'md-chart-plot' }, svg));
-}
+});
 
 /* ---------- DonutChart ---------- */
 // Default: one grey ramp, largest slice strongest (part-to-whole needs no hue identity); `highlight` is the only red.
 // palette="categorical" only when slice identity must match another chart on the page.
-export function DonutChart({ title, description, data, format = defaultFormat, highlight, palette = 'mono', centerLabel, centerValue, size = 200, max = 6, otherLabel, table = true, className }) {
+export const DonutChart = fwd(function DonutChart({ title, description, data, format = defaultFormat, highlight, palette = 'mono', centerLabel, centerValue, size = 200, max = 6, otherLabel, table = true, className, ...dom }) {
   const S = useStrings(); centerLabel = centerLabel ?? S.total; otherLabel = otherLabel ?? S.other;
   const uid = React.useId().replace(/:/g, '');
   const { total, slices } = donutSlices(data, { max, otherLabel });
@@ -192,25 +193,25 @@ export function DonutChart({ title, description, data, format = defaultFormat, h
     h('svg', { width: 12, height: 12, 'aria-hidden': true, className: 'md-chart-swatch' }, pale(s, i) ? h('rect', { x: 0.5, y: 0.5, width: 11, height: 11, rx: 2.5, fill: colors[i], stroke: 'var(--line-strong)', strokeWidth: 1 }) : h('rect', { width: 12, height: 12, rx: 3, fill: colors[i] })),
     h('span', { className: 'md-donut-name' }, s.label), h('span', { className: 'md-donut-num' }, format(s.value)), h('span', { className: 'md-donut-pct' }, pct(s)))));
   const cols = [{ key: 'label', label: S.item }, { key: 'value', label: S.value, numeric: true, render: (r) => format(r.value) }, { key: 'share', label: S.share, numeric: true, render: pct }];
-  return h(ChartFrame, { title, description, kind: S.donutChart, tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
+  return h(ChartFrame, { dom, title, description, kind: S.donutChart, tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
     h('div', { className: 'md-donut' }, svg, legend));
-}
+});
 
 /* ---------- Sparkline ---------- */
 // Word-sized trend. label is required (it is the accessible name). width: number or 'fill'.
-export function Sparkline({ data, label, width = 120, height = 32, area = false, format = defaultFormat, highlightLast = false, className }) {
-  const [ref, W0] = useWidth(typeof width === 'number' ? width : 120); const W = typeof width === 'number' ? width : W0;
+export const Sparkline = fwd(function Sparkline({ data, label, width = 120, height = 32, area = false, format = defaultFormat, highlightLast = false, className, ref: outer, ...rest }) {
+  const [ref, W0] = useWidth(typeof width === 'number' ? width : 120);  const W = typeof width === 'number' ? width : W0;
   const vals = data.map(Number); const ok = vals.filter(Number.isFinite);
   const lo = Math.min(...ok); const hi = Math.max(...ok); const pad = 3;
   const X = linear(0, Math.max(1, vals.length - 1), pad, W - pad); const Y = linear(lo, hi === lo ? lo + 1 : hi, height - pad, pad);
   const pts = vals.map((v, i) => [X(i), Number.isFinite(v) ? Y(v) : null]);
   const last = pts[pts.length - 1];
   const name = ok.length ? `${label}: ${format(ok[0])} to ${format(ok[ok.length - 1])}, low ${format(lo)}, high ${format(hi)}` : `${label}: no data`;
-  const svg = h('svg', { width: W, height, viewBox: `0 0 ${W} ${height}`, role: 'img', 'aria-label': name, className: cx('md-spark', className) },
+  const svg = h('svg', { ...rest, ref: outer, width: W, height, viewBox: `0 0 ${W} ${height}`, role: 'img', 'aria-label': name, className: cx('md-spark', className) },
     area ? h('path', { d: areaPath(pts, height - pad), fill: 'var(--chart-mono-1)', fillOpacity: 0.12 }) : null,
     h('path', { d: linePath(pts), fill: 'none', stroke: 'var(--chart-mono-1)', strokeWidth: 1.5, strokeLinejoin: 'round', strokeLinecap: 'round' }),
     last && last[1] != null ? h('circle', { cx: last[0], cy: last[1], r: 2.5, fill: highlightLast ? HIGHLIGHT : 'var(--chart-mono-1)' }) : null);
   return typeof width === 'number' ? svg : h('span', { ref, className: 'md-spark-fill' }, svg);
-}
+});
 
 export { seriesStyle, monoStyle, sequential, diverging, highlight, other, chrome } from './chart.js';

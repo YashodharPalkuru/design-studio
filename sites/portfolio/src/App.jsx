@@ -103,7 +103,7 @@ export default function App() {
             </Stack>
             <Grid className="pf-stats">
               {stats.map((s) => (
-                <Col key={s.label} span={2} sm={4} lg={3}>
+                <Col key={s.label} span={2} sm={4} md={3}>
                   <Card value={s.value} raised>
                     <Stack direction="row" gap={2} align="flex-start" justify="space-between">
                       <Text variant="body-s" tone="secondary">{s.label}</Text>
@@ -118,12 +118,12 @@ export default function App() {
 
         <Section id="about" label="About" title="Builder, integrator, team lead">
           <Grid>
-            <Col span={4} sm={8} lg={8}>
+            <Col span={4} sm={8} md={8}>
               <Stack gap={4}>
                 {about.map((p) => <Text key={p.slice(0, 20)} className="pf-prose">{p}</Text>)}
               </Stack>
             </Col>
-            <Col span={4} sm={8} lg={4}>
+            <Col span={4} sm={8} md={4}>
               <Card label="Education">
                 <Text variant="heading" as="p">{education.degree}</Text>
                 <Text variant="body-s" tone="secondary">{education.school} · {education.period}</Text>
@@ -135,7 +135,7 @@ export default function App() {
         <Section id="work" label="Selected work" title="Things I designed, led or shipped">
           <Grid>
             {work.map((w) => (
-              <Col key={w.id} span={4} sm={4} lg={4}>
+              <Col key={w.id} span={4} sm={4} md={4}>
                 <Card className="pf-work">
                   <Stack direction="row" justify="space-between" align="center" gap={2}>
                     <Text variant="label" tone="secondary">{w.tag}</Text>
@@ -149,7 +149,7 @@ export default function App() {
                 </Card>
               </Col>
             ))}
-            <Col span={4} sm={8} lg={12}>
+            <Col span={4} sm={8} md={12}>
               <div className="pf-next">
                 <Stack gap={2}>
                   <Stack direction="row" gap={2} align="center"><Badge variant="outline">Planned</Badge><Text variant="label" tone="secondary">Open source</Text></Stack>
@@ -201,7 +201,7 @@ export default function App() {
         <Section id="skills" label="Skills" title="What I work with">
           <Grid>
             {skills.map((s) => (
-              <Col key={s.group} span={4} sm={4} lg={s.group === 'AI' ? 12 : 6}>
+              <Col key={s.group} span={4} sm={4} md={s.group === 'AI' ? 12 : 6}>
                 <Stack gap={3}>
                   <Stack direction="row" gap={2} align="center">
                     <Text variant="label" tone="secondary" as="h3">{s.group}</Text>
@@ -218,7 +218,7 @@ export default function App() {
         <Section id="writing" label="Writing & leadership" title="What I write about">
           <Grid>
             {pillars.map((p) => (
-              <Col key={p.n} span={4} sm={8} lg={4}>
+              <Col key={p.n} span={4} sm={8} md={4}>
                 <Stack gap={2} className="pf-pillar">
                   <span className="pf-num" aria-hidden="true">{p.n}</span>
                   <Text variant="heading" as="h3">{p.title}</Text>
@@ -232,10 +232,10 @@ export default function App() {
 
         <Section id="contact" label="Contact" title="Let’s talk">
           <Grid>
-            <Col span={4} sm={8} lg={6}>
+            <Col span={4} sm={8} md={6}>
               <Text className="pf-prose">The fastest way to reach me is a LinkedIn message.</Text>
             </Col>
-            <Col span={4} sm={8} lg={6}>
+            <Col span={4} sm={8} md={6}>
               <ul className="pf-links">
                 {links.map((l) => (
                   <li key={l.id}>

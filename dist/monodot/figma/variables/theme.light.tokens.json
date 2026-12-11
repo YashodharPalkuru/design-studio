@@ -1056,10 +1056,7 @@
       },
       "size-sm": {
         "$type": "dimension",
-        "$value": {
-          "value": 36,
-          "unit": "px"
-        },
+        "$value": "{component.button.height-sm}",
         "$extensions": {
           "com.figma.scopes": [
             "WIDTH_HEIGHT"
@@ -1422,10 +1419,7 @@
       },
       "item-height": {
         "$type": "dimension",
-        "$value": {
-          "value": 44,
-          "unit": "px"
-        },
+        "$value": "{component.hit.min}",
         "$extensions": {
           "com.figma.scopes": [
             "WIDTH_HEIGHT"
@@ -1580,10 +1574,7 @@
     "calendar": {
       "cell-size": {
         "$type": "dimension",
-        "$value": {
-          "value": 44,
-          "unit": "px"
-        },
+        "$value": "{component.hit.min}",
         "$description": "Day button. Meets the 44px hit area on touch.",
         "$extensions": {
           "com.figma.scopes": [

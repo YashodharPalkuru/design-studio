@@ -3,6 +3,7 @@
  */
 
 :root, [data-theme="light"] {
+  color-scheme: light;
   --component-button-height-md: 48px;
   --component-button-height-sm: 38px;
   --component-button-radius: 12px; /** Secondary, inverse, ghost and small buttons (12px). Primary stays pill. */

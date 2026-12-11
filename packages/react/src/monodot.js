@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ICONS, ALIASES } from './icons.js';
+import { fwd, useMergedRef, joinIds, withStyle } from './react-util.js';
 import { themeScript, createThemeScript, getThemePreference, setTheme, subscribeTheme, themeSnapshot } from './theme.js';
 export { themeScript, createThemeScript, getThemePreference, setTheme };
 
@@ -64,74 +65,85 @@ export const useStrings = () => React.useContext(StringsCtx);
 export const iconNames = Object.keys(ICONS);
 // icon: a built-in icon name (see icons.js) or any Lucide React component (lucide-react), drawn at Monodot's stroke.
 // Every component that takes `icon` accepts both. `name` is kept on Icon as an alias for the string form.
-export function Icon({ name, icon, size, label, className }) {
+export const Icon = fwd(function Icon({ name, icon, size, label, className, ...rest }) {
   const src = icon ?? name; if (typeof src === 'string') { name = src; icon = undefined; } else icon = src;
   const cls = cx('md-icon', size === 'sm' && 'md-icon-sm', className);
-  const a11y = { 'aria-hidden': label ? undefined : true, 'aria-label': label, role: label ? 'img' : undefined };
+  const a11y = { ...rest, 'aria-hidden': label ? undefined : true, 'aria-label': label, role: label ? 'img' : undefined };
   if (icon) return h(icon, { className: cls, strokeWidth: 1.5, absoluteStrokeWidth: false, ...a11y });
   const nodes = ICONS[ALIASES[name] || name] || [];
   return h('svg', { className: cls, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', ...a11y },
     nodes.map(([tag, attrs], i) => h(tag, { key: i, ...attrs })));
-}
+});
 
 /* ---------- Actions ---------- */
 // http(s) link to another origin. Used by Link, Button and IconButton with href.
-const isExternal = (href) => /^https?:\/\//.test(href || '') && !(typeof window !== 'undefined' && String(href).startsWith(window.location.origin));
+// Server and first client render agree (any absolute http(s) URL counts as external, so hydration matches); after mount an
+// absolute URL to this same origin switches back to a normal link. external={true|false} skips the guess.
+const isAbsolute = (href) => /^https?:\/\//i.test(href || '');
+function useExternal(href, external) {
+  const [sameOrigin, setSame] = React.useState(false);
+  React.useEffect(() => { setSame(external == null && isAbsolute(href) && typeof window !== 'undefined' && String(href).startsWith(window.location.origin + '/')); }, [href, external]);
+  return external ?? (isAbsolute(href) && !sameOrigin);
+}
 // With href, Button and IconButton render <a> (navigation) with the same look. Disabled links lose href and get aria-disabled.
-function linkProps(p, omitKeys) {
-  const ext = p.external ?? isExternal(p.href);
+function linkProps(p, omitKeys, ext) {
   return { ...omit(p, [...omitKeys, 'external', 'disabled', 'type', 'href']), href: p.disabled ? undefined : p.href, 'aria-disabled': p.disabled || undefined,
     role: p.disabled ? 'link' : undefined, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ext };
 }
-export function Button(p) {
-  const v = p.variant || 'secondary'; const S = useStrings();
+export const Button = fwd(function Button(p) {
+  const v = p.variant || 'secondary'; const S = useStrings(); const ext = useExternal(p.href, p.external);
   const className = cx('md-btn', 'md-btn-' + v, p.size === 'sm' && 'md-btn-sm', p.className);
   const lead = p.loading ? h('span', { className: 'md-spinner', 'aria-hidden': true }, h('i'), h('i'), h('i')) : p.icon ? h(Icon, { icon: p.icon, size: 'sm' }) : null;
   if (p.href != null) {
-    const { ext, ...a } = linkProps(p, ['variant', 'size', 'icon', 'loading', 'className', 'children']);
+    const { ext: _e, ...a } = linkProps(p, ['variant', 'size', 'icon', 'loading', 'className', 'children'], ext);
     return h('a', { ...a, className }, lead, p.children, ext ? h('span', { className: 'md-visually-hidden' }, S.newTab) : null);
   }
   return h('button', { type: 'button', ...omit(p, ['variant', 'size', 'icon', 'loading', 'className', 'children', 'external']),
     disabled: p.disabled || p.loading, 'aria-busy': p.loading || undefined, className }, lead, p.children);
-}
-export function IconButton(p) {
+});
+export const IconButton = fwd(function IconButton(p) {
   const S = useStrings(); const className = cx('md-iconbtn', p.variant && 'md-iconbtn-' + p.variant, p.size === 'sm' && 'md-iconbtn-sm', p.className);
+  const ext = useExternal(p.href, p.external);
+  // title shows the label on hover. title={null} turns it off (Tooltip does this, so there is one tooltip, not two).
+  const title = p.title === undefined ? p.label : p.title || undefined;
   if (p.href != null) {
-    const { ext, ...a } = linkProps(p, ['icon', 'label', 'variant', 'size', 'className']);
-    return h('a', { ...a, 'aria-label': p.label + (ext ? S.newTab : ''), title: p.label, className }, h(Icon, { icon: p.icon }));
+    const { ext: _e, ...a } = linkProps(p, ['icon', 'label', 'variant', 'size', 'className', 'title'], ext);
+    return h('a', { ...a, 'aria-label': p.label + (ext ? S.newTab : ''), title, className }, h(Icon, { icon: p.icon }));
   }
-  return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className', 'external']), 'aria-label': p.label, title: p.label, className }, h(Icon, { icon: p.icon }));
-}
+  return h('button', { type: 'button', ...omit(p, ['icon', 'label', 'variant', 'size', 'className', 'external', 'title']), 'aria-label': p.label, title, className }, h(Icon, { icon: p.icon }));
+});
 
 /* ---------- Forms ---------- */
 // Field: label, hint, error, then the control (GOV.UK order). The hint stays while the error shows; the error starts with a
 // hidden "Error: " and an alert icon (colour is not the only cue). One implementation for Input, Select, Textarea, Combobox,
 // AmountInput, PhoneInput and the date pickers. The child gets id, aria-describedby (error, then hint), aria-invalid and
 // aria-required; a function child receives those props instead. count: text under the control (Textarea's 12/70).
-export function Field({ label, hint, error, optional, required, optionalText, count, id: idProp, className, children }) {
+export const Field = fwd(function Field({ label, hint, error, optional, required, optionalText, count, id: idProp, className, children, describedBy, ...rest }) {
   const S = useStrings(); const auto = React.useId(); const id = idProp || auto;
   const hintId = hint ? id + '-hint' : undefined; const errId = error ? id + '-error' : undefined;
-  const control = { id, 'aria-describedby': [errId, hintId].filter(Boolean).join(' ') || undefined, 'aria-invalid': error ? 'true' : undefined, 'aria-required': required || undefined };
+  // describedBy: the caller's own aria-describedby on the control, kept and read first.
+  const control = { id, 'aria-describedby': joinIds(describedBy, errId, hintId), 'aria-invalid': error ? 'true' : undefined, 'aria-required': required || undefined };
   const kid = typeof children === 'function' ? children(control) : React.isValidElement(children) ? React.cloneElement(children, { ...control, ...withoutUndef(children.props, ['id']) }) : children;
-  return h('div', { className: cx('md-field', error && 'has-error', className) },
+  return h('div', { ...rest, className: cx('md-field', error && 'has-error', className) },
     label ? h('label', { className: 'md-field-label', htmlFor: id }, label, optional ? h('span', { className: 'md-field-optional' }, ' ', optionalText ?? S.optional) : null) : null,
     hint ? h('div', { id: hintId, className: 'md-field-hint' }, hint) : null,
     error ? h('div', { id: errId, className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, S.error), error)) : null,
     kid,
     count ? h('div', { className: 'md-field-foot' }, h('span'), h('span', { className: 'md-field-count' }, count)) : null);
-}
+});
 const withoutUndef = (p, keys) => { const r = {}; keys.forEach((k) => { if (p[k] !== undefined) r[k] = p[k]; }); return r; };
 const FIELD_KEYS = ['label', 'hint', 'error', 'optional', 'className'];
-const fieldOf = (p, id, extra) => ({ id, label: p.label, hint: p.hint, error: p.error, optional: p.optional, className: p.className, ...extra });
-export function Input(p) {
+const fieldOf = (p, id, extra) => ({ id, label: p.label, hint: p.hint, error: p.error, optional: p.optional, className: p.className, describedBy: p['aria-describedby'], ...extra });
+export const Input = fwd(function Input(p) {
   return h(Field, fieldOf(p, p.id), (c) => h('input', { ...omit(p, FIELD_KEYS), ...c, className: 'md-input' }));
-}
-export function Textarea(p) {
-  const [len, setLen] = React.useState(String(p.value ?? p.defaultValue ?? '').length);
+});
+export const Textarea = fwd(function Textarea(p) {
+  const [typed, setLen] = React.useState(String(p.defaultValue ?? '').length);
+  const len = p.value !== undefined && p.value !== null ? String(p.value).length : typed; // controlled: count what the parent holds (a reset shows 0)
   return h(Field, fieldOf(p, p.id, { count: p.maxLength ? `${len}/${p.maxLength}` : null }), (c) =>
     h('textarea', { rows: 4, ...omit(p, FIELD_KEYS), ...c, className: 'md-input md-textarea', onChange: (e) => { setLen(e.target.value.length); p.onChange && p.onChange(e); } }));
-}
-export function Select(p) {
+});
+export const Select = fwd(function Select(p) {
   return h(Field, fieldOf(p, p.id), (c) =>
     h('div', { className: 'md-select' },
       h('select', { ...omit(p, [...FIELD_KEYS, 'options', 'placeholder']), ...c, className: 'md-input',
@@ -139,49 +151,55 @@ export function Select(p) {
         p.placeholder ? h('option', { value: '', disabled: true }, p.placeholder) : null,
         (p.options || []).map((o) => h('option', { key: o.value, value: o.value, disabled: o.disabled }, o.label))),
       h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' })));
-}
+});
 /** @deprecated Native date input (browser format and icon). Use DatePicker from '@studio/monodot-react/dates'. */
-export function DateField(p) { deprecated('DateField', 'DatePicker from @studio/monodot-react/dates'); return h(Input, { type: 'date', ...p }); }
-export function Checkbox(p) {
+export const DateField = fwd(function DateField(p) { deprecated('DateField', 'DatePicker from @studio/monodot-react/dates'); return h(Input, { type: 'date', ...p }); });
+export const Checkbox = fwd(function Checkbox(p) {
   return h('label', { className: cx('md-check', p.disabled && 'is-disabled', p.className) },
-    h('input', { type: 'checkbox', ...omit(p, ['label', 'description', 'className']), className: 'md-check-box' }),
+    h('input', { type: 'checkbox', ...omit(p, ['label', 'description', 'className', 'onCheckedChange']), className: 'md-check-box',
+      onChange: (e) => { p.onChange && p.onChange(e); p.onCheckedChange && p.onCheckedChange(e.target.checked); } }),
     h('span', { className: 'md-check-text' }, h('span', null, p.label), p.description ? h('span', { className: 'md-check-desc' }, p.description) : null));
-}
-export function RadioGroup({ label, name, options, value, defaultValue, onChange, className }) {
+});
+export const RadioGroup = fwd(function RadioGroup({ label, name, options, value, defaultValue, onChange, className, ...rest }) {
   const auto = React.useId(); const nm = name || auto;
-  return h('fieldset', { className: cx('md-fieldset', className) }, label ? h('legend', { className: 'md-field-label' }, label) : null,
+  return h('fieldset', { ...rest, className: cx('md-fieldset', className) }, label ? h('legend', { className: 'md-field-label' }, label) : null,
     options.map((o) => h('label', { key: o.value, className: cx('md-check', o.disabled && 'is-disabled') },
       h('input', { type: 'radio', name: nm, value: o.value, disabled: o.disabled, className: 'md-check-box md-radio',
         checked: value !== undefined ? value === o.value : undefined, defaultChecked: value === undefined ? defaultValue === o.value : undefined,
         onChange: () => onChange && onChange(o.value) }),
       h('span', { className: 'md-check-text' }, h('span', null, o.label), o.description ? h('span', { className: 'md-check-desc' }, o.description) : null))));
-}
-export function Toggle(p) {
+});
+// Toggle (switch). id lets a visible <label htmlFor> name it (then label is optional). With name it takes part in forms like a
+// checkbox: sends name=value ('on' by default) when on, nothing when off. onChange and onCheckedChange both get the new state.
+export const Toggle = fwd(function Toggle(p) {
   const [s, set] = React.useState(!!p.defaultChecked); const on = p.checked != null ? p.checked : s;
-  return h('button', { type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': p.label, disabled: p.disabled, className: cx('md-toggle', p.className),
-    onClick: () => { if (p.checked == null) set(!on); p.onChange && p.onChange(!on); } });
-}
-export function Slider(p) {
+  const rest = omit(p, ['label', 'checked', 'defaultChecked', 'onChange', 'onCheckedChange', 'className', 'name', 'value', 'form', 'onClick']);
+  const btn = h('button', { type: 'button', ...rest, role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': p.label ?? p['aria-label'], className: cx('md-toggle', p.className),
+    onClick: (e) => { p.onClick && p.onClick(e); if (e.defaultPrevented) return; if (p.checked == null) set(!on); p.onChange && p.onChange(!on); p.onCheckedChange && p.onCheckedChange(!on); } });
+  if (!p.name) return btn;
+  return h(React.Fragment, null, btn, h('input', { type: 'hidden', name: p.name, value: p.value ?? 'on', form: p.form, disabled: !on || p.disabled }));
+});
+export const Slider = fwd(function Slider(p) {
   const auto = React.useId(); const id = p.id || auto;
   const [v, setV] = React.useState(p.value ?? p.defaultValue ?? p.min ?? 0); const cur = p.value ?? v;
   const min = p.min ?? 0, max = p.max ?? 100, pct = ((cur - min) / (max - min)) * 100;
   return h('div', { className: cx('md-field', p.className) },
     h('div', { className: 'md-field-head' }, h('label', { className: 'md-field-label', htmlFor: id }, p.label), h('output', { className: 'md-slider-val', htmlFor: id }, (p.format || String)(cur))),
-    h('input', { type: 'range', ...omit(p, ['label', 'format', 'className', 'value', 'defaultValue', 'onChange']), id, min, max, value: cur, className: 'md-slider', style: { '--pct': pct + '%' },
+    h('input', { type: 'range', ...omit(p, ['label', 'format', 'className', 'value', 'defaultValue', 'onChange']), id, min, max, value: cur, className: 'md-slider', style: withStyle(p, { '--pct': pct + '%' }),
       'aria-valuetext': p.format ? p.format(cur) : undefined, // screen readers say "₹25,000", as shown, not "25000"
       onChange: (e) => { const n = Number(e.target.value); setV(n); p.onChange && p.onChange(n); } }));
-}
+});
 // fill: segments share the full width (a phone toolbar). Otherwise the track is as wide as its options.
-export function SegmentedControl({ label, options, value, defaultValue, onChange, fill, disabled, className }) {
+export const SegmentedControl = fwd(function SegmentedControl({ label, options, value, defaultValue, onChange, fill, disabled, className, ...rest }) {
   const nm = React.useId(); const [s, set] = React.useState(defaultValue ?? options[0]?.value); const cur = value ?? s;
-  return h('div', { role: 'radiogroup', 'aria-label': label, 'aria-disabled': disabled || undefined, className: cx('md-seg', fill && 'md-seg-fill', className) },
+  return h('div', { ...rest, role: 'radiogroup', 'aria-label': label, 'aria-disabled': disabled || undefined, className: cx('md-seg', fill && 'md-seg-fill', className) },
     options.map((o) => { const off = disabled || o.disabled;
       return h('label', { key: o.value, className: cx('md-seg-item', cur === o.value && 'is-on', off && 'is-disabled') },
         h('input', { type: 'radio', name: nm, value: o.value, checked: cur === o.value, disabled: off, className: 'md-visually-hidden', onChange: () => { set(o.value); onChange && onChange(o.value); } }), o.label); }));
-}
+});
 
 /* ---------- Navigation ---------- */
-export function Tabs({ tabs, value, defaultValue, onChange, label, className }) {
+export const Tabs = fwd(function Tabs({ tabs, value, defaultValue, onChange, label, className, ...rest }) {
   const base = React.useId(); const [s, set] = React.useState(defaultValue ?? tabs[0]?.id); const cur = value ?? s;
   const refs = React.useRef({});
   const go = (id) => { set(id); onChange && onChange(id); refs.current[id]?.focus(); };
@@ -190,38 +208,38 @@ export function Tabs({ tabs, value, defaultValue, onChange, label, className }) 
     const k = { ArrowRight: 1, ArrowLeft: -1 }[logicalKey(e)]; let t = null;
     if (k) t = on[(i + k + n) % n]; if (e.key === 'Home') t = on[0]; if (e.key === 'End') t = on[n - 1];
     if (t) { e.preventDefault(); go(t.id); } };
-  return h('div', { className: cx('md-tabs', className) },
+  return h('div', { ...rest, className: cx('md-tabs', className) },
     h('div', { role: 'tablist', 'aria-label': label, className: 'md-tablist', onKeyDown: onKey },
       tabs.map((t) => h('button', { key: t.id, ref: (el) => (refs.current[t.id] = el), role: 'tab', id: `${base}-t-${t.id}`, 'aria-controls': `${base}-p-${t.id}`,
         'aria-selected': cur === t.id, tabIndex: cur === t.id ? 0 : -1, disabled: t.disabled, className: 'md-tab', onClick: () => go(t.id) }, t.label))),
     tabs.map((t) => h('div', { key: t.id, role: 'tabpanel', id: `${base}-p-${t.id}`, 'aria-labelledby': `${base}-t-${t.id}`, hidden: cur !== t.id, tabIndex: 0, className: 'md-tabpanel' }, t.content)));
-}
-export function NavBar({ items, value, defaultValue, onChange, label, className }) {
+});
+export const NavBar = fwd(function NavBar({ items, value, defaultValue, onChange, label, className, ...rest }) {
   const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s; const S = useStrings();
-  return h('nav', { className: cx('md-nav', className), 'aria-label': label || S.main },
+  return h('nav', { ...rest, className: cx('md-nav', className), 'aria-label': label || S.main },
     items.map((it) => h('button', { key: it.id, className: 'md-nav-item', 'aria-current': it.id === cur ? 'page' : undefined, 'aria-label': it.label, title: it.label,
       onClick: () => { set(it.id); onChange && onChange(it.id); } }, h(Icon, { icon: it.icon }), h('span', { className: 'md-nav-dot' }))));
-}
-export function TopBar({ title, onBack, leading, actions, className }) {
+});
+export const TopBar = fwd(function TopBar({ title, onBack, leading, actions, className, ...rest }) {
   const S = useStrings();
-  return h('header', { className: cx('md-topbar', className) },
+  return h('header', { ...rest, className: cx('md-topbar', className) },
     onBack ? h(IconButton, { icon: 'chevron-left', label: S.back, variant: 'ghost', className: 'md-dir-icon', onClick: onBack }) : leading ? h('div', { className: 'md-topbar-leading' }, leading) : null,
     h('h1', { className: 'md-topbar-title' }, title), h('div', { className: 'md-topbar-actions' }, actions));
-}
-export function Sidebar({ items, value, defaultValue, onChange, collapsed, header, footer, label, className }) {
+});
+export const Sidebar = fwd(function Sidebar({ items, value, defaultValue, onChange, collapsed, header, footer, label, className, ...rest }) {
   const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s; const S = useStrings();
-  return h('nav', { className: cx('md-sidebar', collapsed && 'is-collapsed', className), 'aria-label': label || S.sidebar },
+  return h('nav', { ...rest, className: cx('md-sidebar', collapsed && 'is-collapsed', className), 'aria-label': label || S.sidebar },
     header ? h('div', { className: 'md-sidebar-head' }, header) : null,
     h('ul', { className: 'md-sidebar-list' }, items.map((it) => h('li', { key: it.id },
       h('button', { className: cx('md-sidebar-item', it.id === cur && 'md-is-selected'), 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
         onClick: () => { set(it.id); onChange && onChange(it.id); } },
       h(Icon, { icon: it.icon }), h('span', { className: 'md-sidebar-label' }, it.label), it.badge ? h('span', { className: 'md-sidebar-badge' }, it.badge) : null)))),
     footer ? h('div', { className: 'md-sidebar-foot' }, footer) : null);
-}
+});
 
 /* ---------- Data display ---------- */
 // A display value never wraps ("02:14" stays on one line): it scales with its column (CSS cqi) and, if still too wide, shrinks to fit (--md-fit).
-export function Card(p) {
+export const Card = fwd(function Card(p) {
   const S = useStrings(); const val = React.useRef(null);
   useIsoLayoutEffect(() => { const el = val.current; if (!el) return; let raf = 0;
     const fit = () => { el.style.removeProperty('--md-fit'); const r = el.clientWidth / el.scrollWidth; if (r < 1) el.style.setProperty('--md-fit', String(Math.floor(r * 100) / 100)); };
@@ -229,80 +247,82 @@ export function Card(p) {
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }); ro.observe(el.parentNode);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); }; }, [p.value]);
-  return h('section', { className: cx('md-card', p.raised && 'md-card-raised', p.className) },
+  return h('section', { ...omit(p, ['label', 'value', 'live', 'raised', 'className', 'children']), className: cx('md-card', p.raised && 'md-card-raised', p.className) },
     p.label || p.live ? h('div', { className: 'md-card-head' }, h('span', { className: 'md-card-label' }, p.label), p.live ? h('span', { className: 'md-live', role: 'img', 'aria-label': S.live }) : null) : null,
     p.value != null ? h('div', { ref: val, className: 'md-card-value' }, p.value) : null, p.children);
-}
-export function List({ label, className, children }) { return h('ul', { className: cx('md-list', className), 'aria-label': label }, children); }
-export function ListItem(p) {
+});
+export const List = fwd(function List({ label, className, children, ...rest }) { return h('ul', { ...rest, className: cx('md-list', className), 'aria-label': label }, children); });
+export const ListItem = fwd(function ListItem(p) {
   const inner = [
     p.icon ? h(Icon, { key: 'i', icon: p.icon }) : null,
     h('span', { key: 't', className: 'md-li-text' }, h('span', { className: 'md-li-title' }, p.title), p.subtitle ? h('span', { className: 'md-li-sub' }, p.subtitle) : null),
     p.meta ? h('span', { key: 'm', className: 'md-li-meta' }, p.meta) : null,
     p.trailing || null,
     p.onClick && !p.trailing ? h(Icon, { key: 'c', name: 'chevron-right', size: 'sm', className: 'md-chev' }) : null];
-  return h('li', { className: 'md-li-wrap' }, p.onClick ? h('button', { type: 'button', className: 'md-li is-clickable', onClick: p.onClick }, ...inner) : h('div', { className: 'md-li' }, ...inner));
-}
-export function Badge({ variant = 'neutral', dot, children, className }) {
-  return h('span', { className: cx('md-badge', 'md-badge-' + variant, className) }, dot ? h('span', { className: 'md-badge-dot', 'aria-hidden': true }) : null, children);
-}
-export function Avatar({ name = '', src, size = 'md', className }) {
+  return h('li', { ...omit(p, ['icon', 'title', 'subtitle', 'meta', 'trailing', 'onClick', 'className']), className: cx('md-li-wrap', p.className) }, p.onClick ? h('button', { type: 'button', className: 'md-li is-clickable', onClick: p.onClick }, ...inner) : h('div', { className: 'md-li' }, ...inner));
+});
+export const Badge = fwd(function Badge({ variant = 'neutral', dot, children, className, ...rest }) {
+  return h('span', { ...rest, className: cx('md-badge', 'md-badge-' + variant, className) }, dot ? h('span', { className: 'md-badge-dot', 'aria-hidden': true }) : null, children);
+});
+export const Avatar = fwd(function Avatar({ name = '', src, size = 'md', className, ...rest }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   // No name: decoration only (an image called "Avatar" tells nobody anything).
-  return h('span', { className: cx('md-avatar', 'md-avatar-' + size, className), role: name ? 'img' : undefined, 'aria-label': name || undefined, 'aria-hidden': name ? undefined : true },
+  return h('span', { ...rest, className: cx('md-avatar', 'md-avatar-' + size, className), role: name ? 'img' : undefined, 'aria-label': name || undefined, 'aria-hidden': name ? undefined : true },
     src ? h('img', { src, alt: '' }) : h('span', { 'aria-hidden': true }, initials || '·'));
-}
+});
 // loading: shows skeleton rows. rows empty + `empty`: shows a message row instead of an empty body.
 // The wrapper is a focusable, named region only while it scrolls sideways (keyboard users can then scroll it).
-export function Table({ columns, rows, caption, rowKey = 'id', loading, loadingRows = 4, empty, className }) {
-  const cols = columns.length; const S = useStrings(); const wrap = React.useRef(null); const [scrolls, setScrolls] = React.useState(false);
+export const Table = fwd(function Table({ columns, rows, caption, rowKey = 'id', loading, loadingRows = 4, empty, className, ref, ...rest }) {
+  const cols = columns.length; const S = useStrings(); const wrap = React.useRef(null); const wrapRef = useMergedRef(wrap, ref); const [scrolls, setScrolls] = React.useState(false);
   React.useEffect(() => { const el = wrap.current; if (!el || typeof ResizeObserver === 'undefined') return; const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
     const ro = new ResizeObserver(check); ro.observe(el); if (el.firstChild) ro.observe(el.firstChild); check(); return () => ro.disconnect(); }, []);
   const body = loading ? Array.from({ length: loadingRows }, (_, i) => h('tr', { key: 'sk' + i, 'aria-hidden': true }, columns.map((c) => h('td', { key: c.key }, h(Skeleton, { height: 14, width: c.numeric ? '40%' : '70%' })))))
     : rows.length === 0 ? h('tr', { key: 'empty' }, h('td', { colSpan: cols, className: 'md-table-empty' }, empty || S.noData))
     : rows.map((r, i) => h('tr', { key: r[rowKey] ?? i }, columns.map((c) => h('td', { key: c.key, className: c.numeric ? 'is-num' : undefined }, c.render ? c.render(r) : r[c.key]))));
-  return h('div', { ref: wrap, className: cx('md-table-wrap', className), tabIndex: scrolls ? 0 : undefined, role: scrolls ? 'region' : undefined, 'aria-label': scrolls ? caption || S.table : undefined, 'aria-busy': loading || undefined },
+  return h('div', { ...rest, ref: wrapRef, className: cx('md-table-wrap', className), tabIndex: scrolls ? 0 : undefined, role: scrolls ? 'region' : undefined, 'aria-label': scrolls ? caption || S.table : undefined, 'aria-busy': loading || undefined },
     h('table', { className: 'md-table' }, caption ? h('caption', { className: 'md-visually-hidden' }, caption) : null,
       h('thead', null, h('tr', null, columns.map((c) => h('th', { key: c.key, scope: 'col', className: c.numeric ? 'is-num' : undefined }, c.label)))),
       h('tbody', null, body)));
-}
+});
 
 /* ---------- Feedback ---------- */
-export function Progress({ value, max = 100, label, variant = 'bar', segments = 10, className }) {
+export const Progress = fwd(function Progress({ value, max = 100, label, variant = 'bar', segments = 10, className, ...rest }) {
   const indet = value == null; const pct = indet ? 0 : Math.max(0, Math.min(1, value / max));
-  const common = { role: 'progressbar', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': indet ? undefined : value };
+  const common = { ...rest, role: 'progressbar', 'aria-label': label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': indet ? undefined : value };
   if (variant === 'dots') {
     const on = Math.round(pct * segments);
     return h('div', { ...common, className: cx('md-progress-dots', className) }, Array.from({ length: segments }, (_, i) => h('span', { key: i, className: i < on ? 'is-on' : undefined })));
   }
   return h('div', { ...common, className: cx('md-progress', indet && 'is-indeterminate', className) }, h('span', { style: indet ? undefined : { width: pct * 100 + '%' } }));
-}
-export function Skeleton({ width = '100%', height = 16, radius = 'var(--radius-sm)', className }) {
-  return h('span', { className: cx('md-skeleton', className), 'aria-hidden': true, style: { width, height, borderRadius: radius } });
-}
-export function EmptyState({ glyph = '0', title, body, action, headingLevel = 2, className }) {
-  return h('div', { className: cx('md-empty', className) }, h('div', { className: 'md-empty-glyph', 'aria-hidden': true }, glyph),
+});
+export const Skeleton = fwd(function Skeleton({ width = '100%', height = 16, radius = 'var(--radius-sm)', className, ...rest }) {
+  return h('span', { ...rest, className: cx('md-skeleton', className), 'aria-hidden': true, style: withStyle(rest, { width, height, borderRadius: radius }) });
+});
+export const EmptyState = fwd(function EmptyState({ glyph = '0', title, body, action, headingLevel = 2, className, ...rest }) {
+  return h('div', { ...rest, className: cx('md-empty', className) }, h('div', { className: 'md-empty-glyph', 'aria-hidden': true }, glyph),
     h('h' + headingLevel, { className: 'md-empty-title' }, title), body ? h('p', { className: 'md-empty-body' }, body) : null, action || null);
-}
+});
 
 /* ---------- Overlays ---------- */
-function useDialog(open, onClose) {
-  const ref = React.useRef(null);
+// onClose and onOpenChange(false) both fire when the user asks to close (Escape, backdrop, close button): the parent sets open.
+function useDialog(open, onClose, onOpenChange, outer) {
+  const ref = React.useRef(null); const merged = useMergedRef(ref, outer);
   React.useEffect(() => { const d = ref.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
-  return { ref, onCancel: (e) => { e.preventDefault(); onClose && onClose(); }, onClick: (e) => { if (e.target === ref.current) onClose && onClose(); } };
+  const ask = () => { onClose && onClose(); onOpenChange && onOpenChange(false); };
+  return { ref: merged, ask, onCancel: (e) => { e.preventDefault(); ask(); }, onClick: (e) => { if (e.target === ref.current) ask(); } };
 }
-export function Dialog({ open, onClose, title, children, actions, className }) {
-  const d = useDialog(open, onClose); const tid = React.useId();
-  return h('dialog', { ...d, className: cx('md-dialog', className), 'aria-labelledby': tid },
+export const Dialog = fwd(function Dialog({ open, onClose, onOpenChange, title, children, actions, className, ref, ...rest }) {
+  const { ask, ...d } = useDialog(open, onClose, onOpenChange, ref); const tid = React.useId();
+  return h('dialog', { ...rest, ...d, className: cx('md-dialog', className), 'aria-labelledby': tid },
     h('div', { className: 'md-dialog-body' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), children,
       actions ? h('div', { className: 'md-dialog-actions' }, actions) : null));
-}
-export function Sheet({ open, onClose, title, children, className }) {
-  const d = useDialog(open, onClose); const tid = React.useId(); const S = useStrings();
-  return h('dialog', { ...d, className: cx('md-dialog md-sheet', className), 'aria-labelledby': tid },
+});
+export const Sheet = fwd(function Sheet({ open, onClose, onOpenChange, title, children, className, ref, ...rest }) {
+  const { ask, ...d } = useDialog(open, onClose, onOpenChange, ref); const tid = React.useId(); const S = useStrings();
+  return h('dialog', { ...rest, ...d, className: cx('md-dialog md-sheet', className), 'aria-labelledby': tid },
     h('div', { className: 'md-dialog-body' }, h('span', { className: 'md-sheet-handle', 'aria-hidden': true }),
-      h('div', { className: 'md-sheet-head' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), h(IconButton, { icon: 'x', label: S.close, variant: 'ghost', size: 'sm', onClick: onClose })), children));
-}
+      h('div', { className: 'md-sheet-head' }, h('h2', { id: tid, className: 'md-dialog-title' }, title), h(IconButton, { icon: 'x', label: S.close, variant: 'ghost', size: 'sm', onClick: ask })), children));
+});
 /* ---------- Toast queue + Snackbar ---------- */
 // Toasts: up to `max` visible, newest nearest the edge, the rest wait in a queue (never dropped). Snackbar: one at a time, with an action.
 // Timers pause while the pointer or focus is in the region or the tab is hidden (WCAG 2.2.1). F8 moves focus to the region,
@@ -441,9 +461,9 @@ export const useToast = () => { const t = React.useContext(ToastCtx); if (!t) th
 /** Snackbar: one message at a time with an optional action, e.g. snackbar('Archived', { action: { label: 'Undo', onClick } }). */
 export const useSnackbar = () => useToast().snackbar;
 // A tooltip must be reachable by keyboard: a non-interactive child (Badge, Icon, text) is wrapped in a focusable span.
-const FOCUSABLE = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', Button, IconButton, Link]);
-const focusable = (el) => FOCUSABLE.has(el.type) || el.props.tabIndex != null;
-export function Tooltip({ content, children, placement = 'top' }) {
+let FOCUSABLE = null; // built on first use: Link is defined further down
+const focusable = (el) => (FOCUSABLE ??= new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', Button, IconButton, Link])).has(el.type) || el.props.tabIndex != null;
+export const Tooltip = fwd(function Tooltip({ content, children, placement = 'top', className, ...rest }) {
   const child = React.Children.only(children);
   const id = React.useId(); const [open, setOpen] = React.useState(false); const timer = React.useRef();
   const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), cssNum('--component-tooltip-delay', 400)); };
@@ -452,13 +472,17 @@ export function Tooltip({ content, children, placement = 'top' }) {
   // While open, the first Escape closes only the tooltip: preventDefault stops an enclosing <dialog> from also closing (capture phase, so it runs first).
   React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(); } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true); }, [open]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
-  return h('span', { className: 'md-tip-wrap', onMouseEnter: show, onMouseLeave: hide, onFocus: () => setOpen(true), onBlur: hide, onKeyDown: (e) => e.key === 'Escape' && hide() },
-    focusable(child) ? React.cloneElement(child, { 'aria-describedby': id }) : h('span', { className: 'md-tip-target', tabIndex: 0, 'aria-describedby': id }, child),
+  // The child keeps its own aria-describedby. Text that repeats the child's name (IconButton label) is not read twice, and the
+  // child's native title tooltip is turned off so only this one shows.
+  const same = typeof content === 'string' && (child.props.label === content || child.props['aria-label'] === content);
+  const extra = { 'aria-describedby': same ? child.props['aria-describedby'] : joinIds(child.props['aria-describedby'], id), ...(child.type === IconButton || child.props.title != null ? { title: null } : {}) };
+  return h('span', { ...rest, className: cx('md-tip-wrap', className), onMouseEnter: show, onMouseLeave: hide, onFocus: () => setOpen(true), onBlur: hide, onKeyDown: (e) => e.key === 'Escape' && hide() },
+    focusable(child) ? React.cloneElement(child, extra) : h('span', { className: 'md-tip-target', tabIndex: 0, 'aria-describedby': id }, child),
     h('span', { role: 'tooltip', id, className: cx('md-tip', 'md-tip-' + placement, open && 'is-open') }, content));
-}
+});
 // APG Menu Button: Enter/Space/ArrowDown open on the first item, ArrowUp on the last. In the menu: arrows, Home/End, type a letter.
-export function Menu({ label, icon = 'more', items, align = 'end' }) {
-  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const list = React.useRef(); const startAt = React.useRef('first');
+export const Menu = fwd(function Menu({ label, icon = 'more', items, align = 'end', className, ref, ...rest }) {
+  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const btnRef = useMergedRef(btn, ref); const list = React.useRef(); const startAt = React.useRef('first');
   const els = () => [...(list.current ? list.current.querySelectorAll('[role=menuitem]:not([disabled])') : [])];
   React.useEffect(() => { if (!open) return; const all = els(); const first = startAt.current === 'last' ? all[all.length - 1] : all[0]; first && first.focus(); startAt.current = 'first';
     const away = (e) => { if (!list.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
@@ -473,96 +497,106 @@ export function Menu({ label, icon = 'more', items, align = 'end' }) {
     if (t) { e.preventDefault(); t.focus(); }
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } // inside a <dialog>, Escape closes the menu, not the dialog
     if (e.key === 'Escape' || e.key === 'Tab') close(); };
-  return h('span', { className: 'md-menu-wrap' },
-    h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? id : undefined, onClick: () => setOpen(!open), onKeyDown: onBtnKey }, h(Icon, { icon })),
+  return h('span', { ...rest, className: cx('md-menu-wrap', className) },
+    h('button', { ref: btnRef, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? id : undefined, onClick: () => setOpen(!open), onKeyDown: onBtnKey }, h(Icon, { icon })),
     open ? h('div', { ref: list, id, role: 'menu', 'aria-label': label, className: cx('md-menu', 'md-menu-' + align), onKeyDown: onKey },
       items.map((it, i) => it.separator ? h('div', { key: i, role: 'separator', className: 'md-menu-sep' }) :
         h('button', { key: i, role: 'menuitem', type: 'button', tabIndex: -1, disabled: it.disabled, className: cx('md-menu-item', it.danger && 'is-danger'),
           onClick: () => { const fn = it.onClick || (it.onSelect && (deprecated('Menu item onSelect', 'onClick'), it.onSelect)); fn && fn(); close(); } }, it.icon ? h(Icon, { icon: it.icon, size: 'sm' }) : null, it.label))) : null);
-}
+});
 
 /* ---------- Layout ---------- */
-// Breakpoints (tokens): base < 600 (4 cols) · sm 600–904 (8 cols) · lg >= 905 (12 cols)
-export function Container({ as = 'div', className, children }) { return h(as, { className: cx('md-container', className) }, children); }
-export function Grid({ className, children }) { return h('div', { className: cx('md-grid', className) }, children); }
-export function Col({ span = 4, sm, lg, className, children }) {
-  const s = sm ?? Math.min(span * 2, 8); const l = lg ?? Math.min(s * 1.5, 12);
-  return h('div', { className: cx('md-col', className), style: { '--s': span, '--s-sm': s, '--s-lg': l } }, children);
-}
-export function Stack({ direction = 'column', gap = 4, align, justify, wrap, as = 'div', className, children }) {
-  return h(as, { className: cx('md-stack', className), style: { flexDirection: direction, gap: `var(--space-${gap})`, alignItems: align, justifyContent: justify, flexWrap: wrap ? 'wrap' : undefined } }, children);
-}
+// Breakpoints (tokens breakpoint.sm / .md, same names as the Tailwind preset): base < 600 (4 cols) · sm 600–904 (8 cols) · md >= 905 (12 cols).
+export const Container = fwd(function Container({ as = 'div', className, children, ...rest }) { return h(as, { ...rest, className: cx('md-container', className) }, children); });
+export const Grid = fwd(function Grid({ className, children, ...rest }) { return h('div', { ...rest, className: cx('md-grid', className) }, children); });
+// span: columns of 4 below 600 · sm: of 8 at 600+ · md: of 12 at 905+. lg is the old name for md (deprecated).
+export const Col = fwd(function Col({ span = 4, sm, md, lg, className, children, ...rest }) {
+  if (lg != null) deprecated('Col lg', 'md (same 905px breakpoint, named like the tokens)');
+  const s = sm ?? Math.min(span * 2, 8); const l = md ?? lg ?? Math.min(Math.round(s * 1.5), 12);
+  return h('div', { ...rest, className: cx('md-col', className), style: withStyle(rest, { '--s': span, '--s-sm': s, '--s-lg': l }) }, children);
+});
+// gap: a step of the space scale (0–9, tokens space.0–space.9). Anything else warns in development and uses step 4.
+const SPACE_STEPS = 10;
+export const Stack = fwd(function Stack({ direction = 'column', gap = 4, align, justify, wrap, as = 'div', className, children, ...rest }) {
+  const ok = Number.isInteger(gap) && gap >= 0 && gap < SPACE_STEPS;
+  if (!ok) deprecated('Stack gap ' + gap, 'a space step from 0 to 9');
+  return h(as, { ...rest, className: cx('md-stack', className), style: withStyle(rest, { flexDirection: direction, gap: `var(--space-${ok ? gap : 4})`, alignItems: align, justifyContent: justify, flexWrap: wrap ? 'wrap' : undefined }) }, children);
+});
 // AppShell: bottom NavBar under 905px of its own width, Sidebar at 905px+. Uses container queries, so it also adapts inside panels.
-export function AppShell({ items, value, defaultValue, onChange, title, onBack, actions, brand, children, className }) {
+export const AppShell = fwd(function AppShell({ items, value, defaultValue, onChange, title, onBack, actions, brand, children, className, ...rest }) {
   const [s, set] = React.useState(defaultValue ?? items[0]?.id); const cur = value ?? s;
   const pick = (id) => { set(id); onChange && onChange(id); };
-  return h('div', { className: cx('md-shell', className) },
+  return h('div', { ...rest, className: cx('md-shell', className) },
     h('div', { className: 'md-shell-inner' },
       h('div', { className: 'md-shell-side' }, h(Sidebar, { items, value: cur, onChange: pick, header: brand })),
       h('div', { className: 'md-shell-main' }, h(TopBar, { title, onBack, actions, leading: brand ? h('div', { className: 'md-shell-brand' }, brand) : null }), h('main', { className: 'md-shell-content' }, children)),
       h('div', { className: 'md-shell-bottom' }, h(NavBar, { items, value: cur, onChange: pick }))));
-}
+});
 
 /* ---------- Text, Link, Divider ---------- */
 const TEXT_TAGS = { 'display-xl': 'div', 'display-l': 'div', 'display-m': 'div', 'headline-l': 'h1', 'headline-m': 'h2', title: 'h1', heading: 'h2', body: 'p', 'body-s': 'p', label: 'span', caption: 'span' };
 // variant = a type style from the tokens. tone 'secondary' uses ink-2. Pick `as` for the right heading level; the style does not depend on the tag.
-export function Text({ variant = 'body', as, tone, className, children, ...rest }) {
+export const Text = fwd(function Text({ variant = 'body', as, tone, className, children, ...rest }) {
   return h(as || TEXT_TAGS[variant] || 'p', { ...rest, className: cx('md-text', 'md-text-' + variant, tone === 'secondary' && 'is-secondary', className) }, children);
-}
-export function Link({ href, external, className, children, ...rest }) {
-  const S = useStrings(); const ext = external ?? (typeof window !== 'undefined' && isExternal(href));
+});
+export const Link = fwd(function Link({ href, external, className, children, ...rest }) {
+  const S = useStrings(); const ext = useExternal(href, external);
   return h('a', { href, ...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}), ...rest, className: cx('md-link', className) },
     children, ext ? h(Icon, { name: 'external-link', size: 'sm', className: 'md-link-ext' }) : null, ext ? h('span', { className: 'md-visually-hidden' }, S.newTab) : null);
-}
-export function Divider({ orientation = 'horizontal', label, className }) {
-  if (orientation === 'vertical') return h('span', { role: 'separator', 'aria-orientation': 'vertical', className: cx('md-divider-v', className) });
-  return label ? h('div', { role: 'separator', className: cx('md-divider md-divider-label', className) }, h('span', null, label)) : h('hr', { className: cx('md-divider', className) });
-}
+});
+export const Divider = fwd(function Divider({ orientation = 'horizontal', label, className, ...rest }) {
+  if (orientation === 'vertical') return h('span', { ...rest, role: 'separator', 'aria-orientation': 'vertical', className: cx('md-divider-v', className) });
+  return label ? h('div', { ...rest, role: 'separator', className: cx('md-divider md-divider-label', className) }, h('span', null, label)) : h('hr', { ...rest, className: cx('md-divider', className) });
+});
 
 /* ---------- Chip ---------- */
 // Filter chip: onClick toggles (aria-pressed). onRemove adds a remove button. Static chip when neither is given.
-export function Chip({ label, selected, onClick, onRemove, icon, disabled, className }) {
+export const Chip = fwd(function Chip({ label, selected, onClick, onRemove, icon, disabled, className, ...rest }) {
   const S = useStrings(); const body = [icon ? h(Icon, { key: 'i', icon, size: 'sm' }) : null, h('span', { key: 'l' }, label)];
-  return h('span', { className: cx('md-chip', selected && 'is-on', disabled && 'is-disabled', className) },
+  return h('span', { ...rest, className: cx('md-chip', selected && 'is-on', disabled && 'is-disabled', className) },
     onClick ? h('button', { type: 'button', className: 'md-chip-main', 'aria-pressed': !!selected, disabled, onClick }, body) : h('span', { className: 'md-chip-main' }, body),
     onRemove ? h('button', { type: 'button', className: 'md-chip-x', 'aria-label': S.remove(label), disabled, onClick: onRemove }, h(Icon, { name: 'x', size: 'sm' })) : null);
-}
+});
 
 /* ---------- Alert (inline message) ---------- */
-export function Alert({ variant = 'info', title, children, onDismiss, className }) {
+// variant 'neutral' (default) or 'error', the same words as Badge and toasts. 'info' is the old name for 'neutral' (deprecated).
+export const Alert = fwd(function Alert({ variant = 'neutral', title, children, onDismiss, className, ...rest }) {
+  if (variant === 'info') deprecated("Alert variant 'info'", "'neutral'");
   const err = variant === 'error'; const S = useStrings();
-  return h('div', { role: err ? 'alert' : 'status', className: cx('md-alert', err && 'is-error', className) },
+  return h('div', { ...rest, role: err ? 'alert' : 'status', className: cx('md-alert', err && 'is-error', className) },
     h(Icon, { name: err ? 'triangle-alert' : 'info', className: 'md-alert-icon' }),
     h('div', { className: 'md-alert-text' }, title ? h('div', { className: 'md-alert-title' }, title) : null, children ? h('div', { className: 'md-alert-body' }, children) : null),
     onDismiss ? h(IconButton, { icon: 'x', label: S.dismiss, variant: 'ghost', size: 'sm', onClick: onDismiss }) : null);
-}
+});
 
 /* ---------- Accordion ---------- */
-export function Accordion({ items, multiple, defaultOpen, headingLevel = 3, className }) {
-  const base = React.useId(); const [open, setOpen] = React.useState(() => new Set(defaultOpen ? [].concat(defaultOpen) : []));
+// open + onOpenChange: controlled (ids of the open items). defaultOpen: uncontrolled start.
+export const Accordion = fwd(function Accordion({ items, multiple, open: openProp, defaultOpen, onOpenChange, headingLevel = 3, className, ...rest }) {
+  const base = React.useId(); const [own, setOwn] = React.useState(() => new Set(defaultOpen ? [].concat(defaultOpen) : []));
+  const open = openProp !== undefined ? new Set([].concat(openProp || [])) : own;
   const refs = React.useRef({});
-  const toggle = (id) => setOpen((s) => { const n = new Set(multiple ? s : []); if (s.has(id)) n.delete(id); else n.add(id); return n; });
+  const toggle = (id) => { const n = new Set(multiple ? open : []); if (open.has(id)) n.delete(id); else n.add(id); if (openProp === undefined) setOwn(n); onOpenChange && onOpenChange([...n]); };
   const onKey = (e, i) => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; const n = items.length; let t = null;
     if (k) t = (i + k + n) % n; if (e.key === 'Home') t = 0; if (e.key === 'End') t = n - 1;
     if (t !== null) { e.preventDefault(); refs.current[items[t].id]?.focus(); } };
-  return h('div', { className: cx('md-accordion', className) }, items.map((it, i) => {
+  return h('div', { ...rest, className: cx('md-accordion', className) }, items.map((it, i) => {
     const on = open.has(it.id);
     return h('div', { key: it.id, className: 'md-acc-item' },
       h('h' + headingLevel, { className: 'md-acc-head' }, h('button', { type: 'button', ref: (el) => (refs.current[it.id] = el), id: `${base}-b-${it.id}`, className: 'md-acc-btn', 'aria-expanded': on, 'aria-controls': `${base}-p-${it.id}`,
         onClick: () => toggle(it.id), onKeyDown: (e) => onKey(e, i) }, h('span', null, it.title), h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-acc-chev' }))),
       h('div', { role: 'region', id: `${base}-p-${it.id}`, 'aria-labelledby': `${base}-b-${it.id}`, hidden: !on, className: 'md-acc-panel' }, it.content));
   }));
-}
+});
 
 /* ---------- Breadcrumb ---------- */
-export function Breadcrumb({ items, label, className }) {
+export const Breadcrumb = fwd(function Breadcrumb({ items, label, className, ...rest }) {
   const S = useStrings();
-  return h('nav', { 'aria-label': label ?? S.breadcrumb, className: cx('md-crumbs', className) }, h('ol', { className: 'md-crumbs-list' }, items.map((it, i) => {
+  return h('nav', { ...rest, 'aria-label': label ?? S.breadcrumb, className: cx('md-crumbs', className) }, h('ol', { className: 'md-crumbs-list' }, items.map((it, i) => {
     const last = i === items.length - 1;
     return h('li', { key: i, className: 'md-crumb' }, last || !it.href ? h('span', { 'aria-current': last ? 'page' : undefined, className: 'md-crumb-cur' }, it.label) : h('a', { href: it.href, className: 'md-link md-crumb-link' }, it.label),
       last ? null : h(Icon, { name: 'chevron-right', size: 'sm', className: 'md-crumb-sep' }));
   })));
-}
+});
 
 /* ---------- Pagination ---------- */
 function pageRange(page, count, sib) {
@@ -573,32 +607,32 @@ function pageRange(page, count, sib) {
   out.push(1, '…l'); for (let i = l; i <= r; i++) out.push(i); out.push('…r', count); return out;
 }
 // Previous/Next at the ends are aria-disabled, not disabled: a disabled button drops the focus the user just put there to <body>.
-export function Pagination({ page, defaultPage = 1, pageCount, onChange, siblings = 1, label, className }) {
+export const Pagination = fwd(function Pagination({ page, defaultPage = 1, pageCount, onChange, siblings = 1, label, className, ...rest }) {
   const [s, set] = React.useState(defaultPage); const cur = page ?? s; const S = useStrings();
   const go = (n) => { if (n < 1 || n > pageCount || n === cur) return; set(n); onChange && onChange(n); };
   const pages = pageRange(cur, pageCount, siblings);
-  return h('nav', { 'aria-label': label ?? S.pagination, className: cx('md-pager', className) },
+  return h('nav', { ...rest, 'aria-label': label ?? S.pagination, className: cx('md-pager', className) },
     h(IconButton, { icon: 'chevron-left', label: S.previousPage, size: 'sm', className: 'md-dir-icon', 'aria-disabled': cur <= 1 || undefined, onClick: () => go(cur - 1) }),
     pages.map((p, i) => typeof p === 'string' ? h('span', { key: p, className: 'md-pager-gap' }, h('span', { 'aria-hidden': true }, '…'), h('span', { className: 'md-visually-hidden' }, S.pagesSkipped(pages[i - 1] + 1, pages[i + 1] - 1))) :
       h('button', { key: p, type: 'button', className: 'md-pager-btn', 'aria-current': p === cur ? 'page' : undefined, 'aria-label': S.page(p), onClick: () => go(p) }, p)),
     h(IconButton, { icon: 'chevron-right', label: S.nextPage, size: 'sm', className: 'md-dir-icon', 'aria-disabled': cur >= pageCount || undefined, onClick: () => go(cur + 1) }));
-}
+});
 
 /* ---------- Popover (non-modal panel anchored to a button) ---------- */
-export function Popover({ label, icon, trigger, children, align = 'start', className }) {
-  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const panel = React.useRef();
+export const Popover = fwd(function Popover({ label, icon, trigger, children, align = 'start', className, ref, ...rest }) {
+  const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const panel = React.useRef(); const btnRef = useMergedRef(btn, ref);
   const close = () => { setOpen(false); btn.current?.focus(); };
   React.useEffect(() => { if (!open) return; const away = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
     const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }; // preventDefault: an enclosing <dialog> stays open
     document.addEventListener('mousedown', away); document.addEventListener('keydown', esc); return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); }; }, [open]);
-  const props = { ref: btn, type: 'button', 'aria-expanded': open, 'aria-controls': open ? id : undefined, 'aria-haspopup': 'dialog', onClick: () => setOpen(!open) };
-  return h('span', { className: cx('md-pop-wrap', className) },
+  const props = { ref: btnRef, type: 'button', 'aria-expanded': open, 'aria-controls': open ? id : undefined, 'aria-haspopup': 'dialog', onClick: () => setOpen(!open) };
+  return h('span', { ...rest, className: cx('md-pop-wrap', className) },
     icon ? h('button', { ...props, className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label }, h(Icon, { icon })) : h('button', { ...props, className: 'md-btn' }, trigger || label),
     open ? h('div', { ref: panel, id, role: 'dialog', 'aria-label': label, className: cx('md-pop', 'md-pop-' + align)}, children) : null);
-}
+});
 
 /* ---------- Combobox (ARIA 1.2 editable combobox with list autocomplete) ---------- */
-export function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText, disabled, className, id: idProp }) {
+export const Combobox = fwd(function Combobox({ label, options, value, defaultValue, onChange, placeholder, hint, error, emptyText, disabled, className, id: idProp, 'aria-describedby': describedBy, ...rest }) {
   const auto = React.useId(); const id = idProp || auto; const lid = id + '-list'; const S = useStrings(); const empty = emptyText ?? S.noResults;
   const [sel, setSel] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : sel;
   const chosen = options.find((o) => o.value === cur);
@@ -617,8 +651,8 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
     else if (e.key === 'Enter' && open && active >= 0 && !(e.nativeEvent && e.nativeEvent.isComposing) && e.keyCode !== 229) { e.preventDefault(); choose(list[active]); } // IME: the Enter that ends a composition does not pick
     else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); reset(); }
   };
-  return h(Field, { id, label, hint, error, className }, (c) => h('div', { className: 'md-combo' },
-    h('input', { id, type: 'text', role: 'combobox', autoComplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': open, 'aria-controls': lid, 'aria-activedescendant': open && active >= 0 ? `${id}-o-${active}` : undefined,
+  return h(Field, { id, label, hint, error, className, describedBy }, (c) => h('div', { className: 'md-combo' },
+    h('input', { ...rest, id, type: 'text', role: 'combobox', autoComplete: 'off', 'aria-autocomplete': 'list', 'aria-expanded': open, 'aria-controls': lid, 'aria-activedescendant': open && active >= 0 ? `${id}-o-${active}` : undefined,
       'aria-invalid': c['aria-invalid'], 'aria-describedby': c['aria-describedby'], className: 'md-input', placeholder, disabled, value: text,
       onChange: (e) => { setText(e.target.value); setTyped(true); setOpen(true); setActive(step(match(e.target.value), -1, 1)); }, onKeyDown: onKey, onBlur: reset, onClick: () => setOpen(true), onFocus: (e) => e.target.select() }),
     h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }),
@@ -627,14 +661,14 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
         className: cx('md-combo-opt', i === active && 'is-active md-is-active-desc', o.value === cur && 'is-on'), onMouseEnter: () => setActive(i), onClick: () => choose(o) }, o.label, o.value === cur ? h(Icon, { name: 'check', size: 'sm' }) : null))
         : h('li', { role: 'presentation', className: 'md-combo-empty' }, empty)) : null,
     h('span', { className: 'md-visually-hidden', role: 'status', 'aria-live': 'polite' }, open ? (list.length ? S.results(list.length) : empty) : '')));
-}
+});
 
 /* ---------- FileUpload ---------- */
 const fmtSize = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${Math.round(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`);
 // After Remove, focus moves to the next file's Remove, else the previous one, else "Choose file" (the removed button is gone).
 const typesOf = (accept) => listOr(accept.split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('.') ? x.slice(1).toUpperCase() : x.endsWith('/*') ? x.slice(0, -2) : x.split('/').pop().toUpperCase())));
-export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, className }) {
-  const S = useStrings(); const auto = React.useId(); const id = auto; const inp = React.useRef(); const root = React.useRef(); const pick = React.useRef(); const refocus = React.useRef(null);
+export const FileUpload = fwd(function FileUpload({ label, accept, multiple, maxSize, hint, onChange, className, name, ref, ...rest }) {
+  const S = useStrings(); const auto = React.useId(); const id = rest.id || auto; const inp = React.useRef(); const root = React.useRef(); const rootRef = useMergedRef(root, ref); const pick = React.useRef(); const refocus = React.useRef(null);
   const [files, setFiles] = React.useState([]); const [errs, setErrs] = React.useState([]); const [drag, setDrag] = React.useState(false);
   const ok = (f) => { if (maxSize && f.size > maxSize) return S.fileTooLarge(f.name, fmtSize(maxSize), fmtSize(f.size));
     if (accept) { const rules = accept.split(',').map((x) => x.trim().toLowerCase()); const n = f.name.toLowerCase(); const t = (f.type || '').toLowerCase();
@@ -647,7 +681,7 @@ export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, c
   React.useEffect(() => { const i = refocus.current; if (i == null) return; refocus.current = null;
     const btns = root.current ? root.current.querySelectorAll('.md-drop-file .md-iconbtn') : []; const b = btns[Math.min(i, btns.length - 1)]; (b || pick.current)?.focus(); }, [files]);
   const choose = multiple ? S.chooseFiles : S.chooseFile;
-  return h('div', { ref: root, className: cx('md-field', className) },
+  return h('div', { ...omit(rest, ['id']), ref: rootRef, className: cx('md-field', className) },
     label ? h('span', { className: 'md-field-label', id: id + '-l' }, label) : null,
     h('div', { className: cx('md-drop', drag && 'is-drag'), role: 'group', 'aria-labelledby': label ? id + '-l' : undefined,
       onDragOver: (e) => { e.preventDefault(); setDrag(true); }, onDragLeave: () => setDrag(false), onDrop: (e) => { e.preventDefault(); setDrag(false); take(e.dataTransfer.files); } },
@@ -659,18 +693,18 @@ export function FileUpload({ label, accept, multiple, maxSize, hint, onChange, c
     files.length ? h('ul', { className: 'md-drop-files', 'aria-label': S.selectedFiles }, files.map((f, i) => h('li', { key: f.name + i, className: 'md-drop-file' },
       h(Icon, { name: 'file', size: 'sm' }), h('span', { className: 'md-drop-name' }, f.name), h('span', { className: 'md-field-count' }, fmtSize(f.size)),
       h(IconButton, { icon: 'x', label: S.remove(f.name), variant: 'ghost', size: 'sm', onClick: () => remove(i) })))) : null);
-}
+});
 
 /* ---------- SiteHeader: website header with nav ---------- */
 // Brand left, links inline at 905px+ of its own width, a menu button with a disclosure panel below that.
 // links: [{ label, href, current }]. current sets aria-current="page". Escape or picking a link closes the panel.
-export function SiteHeader({ brand, links = [], actions, label, sticky = true, className }) {
+export const SiteHeader = fwd(function SiteHeader({ brand, links = [], actions, label, sticky = true, className, ...rest }) {
   const S = useStrings(); label = label ?? S.main; const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef();
   React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [open]);
   const list = (cls) => h('ul', { className: cls }, links.map((l) => h('li', { key: l.href + l.label },
     h('a', { href: l.href, className: 'md-site-link', 'aria-current': l.current ? 'page' : undefined, onClick: () => setOpen(false) }, l.label))));
-  return h('header', { className: cx('md-site', sticky && 'is-sticky', open && 'is-open', className) },
+  return h('header', { ...rest, className: cx('md-site', sticky && 'is-sticky', open && 'is-open', className) },
     h('div', { className: 'md-site-bar' },
       brand ? h('div', { className: 'md-site-brand' }, brand) : null,
       links.length ? h('nav', { className: 'md-site-nav', 'aria-label': label }, list('md-site-list')) : null,
@@ -678,12 +712,12 @@ export function SiteHeader({ brand, links = [], actions, label, sticky = true, c
         links.length ? h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost md-site-menu', 'aria-expanded': open, 'aria-controls': id,
           'aria-label': S.menu, onClick: () => setOpen((o) => !o) }, h(Icon, { icon: open ? 'x' : 'menu' })) : null)),
     links.length ? h('nav', { id, className: 'md-site-panel', 'aria-label': label, hidden: !open }, list('md-site-panel-list')) : null);
-}
+});
 
 /* ---------- Timeline ---------- */
 // Ordered events (work history, releases). Newest first is the caller's choice. Dots are decoration; dates are text.
-export function Timeline({ items, label, headingLevel = 3, className }) {
-  return h('ol', { className: cx('md-timeline', className), 'aria-label': label },
+export const Timeline = fwd(function Timeline({ items, label, headingLevel = 3, className, ...rest }) {
+  return h('ol', { ...rest, className: cx('md-timeline', className), 'aria-label': label },
     items.map((it, i) => h('li', { key: it.id ?? i, className: cx('md-tl-item', it.current && 'is-current') },
       h('span', { className: 'md-tl-dot', 'aria-hidden': true }),
       h('div', { className: 'md-tl-body' },
@@ -691,7 +725,7 @@ export function Timeline({ items, label, headingLevel = 3, className }) {
         h('h' + headingLevel, { className: 'md-tl-title' }, it.title),
         it.subtitle ? h('p', { className: 'md-tl-sub' }, it.subtitle) : null,
         it.content ? h('div', { className: 'md-tl-content' }, it.content) : null))));
-}
+});
 
 /* ---------- Theme ---------- */
 // React binding for ./theme.js. fallback: preference used when nothing is saved (default 'dark').

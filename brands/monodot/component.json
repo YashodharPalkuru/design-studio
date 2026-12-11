@@ -169,7 +169,7 @@
       },
       "size-sm": {
         "$type": "dimension",
-        "$value": "36px"
+        "$value": "{component.button.height-sm}"
       },
       "radius": {
         "$type": "dimension",
@@ -351,7 +351,7 @@
       },
       "item-height": {
         "$type": "dimension",
-        "$value": "44px"
+        "$value": "{component.hit.min}"
       },
       "radius": {
         "$type": "dimension",
@@ -451,7 +451,7 @@
     "calendar": {
       "cell-size": {
         "$type": "dimension",
-        "$value": "44px",
+        "$value": "{component.hit.min}",
         "$description": "Day button. Meets the 44px hit area on touch."
       },
       "selected-bg": {

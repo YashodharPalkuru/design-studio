@@ -72,6 +72,34 @@ Web components live in `packages/react`. Native teams build from this table plus
 ## 0.6.0 notes
 See [advanced-components.md](advanced-components.md) (references, keyboard, limits), [motion.md](motion.md) and [content-writing.md](content-writing.md).
 
+## Refs and extra props
+Every component forwards `ref` (React 18 and 19) and passes `id`, `style`, `data-*`, `aria-*` and event handlers through. Both go to the same element:
+
+| Component | `ref` and extra props go to |
+|---|---|
+| Input, Textarea, Select, Checkbox, Slider, Combobox, AmountInput, PhoneInput, DatePicker | the native control (so `react-hook-form`'s `register` works) |
+| Button, IconButton | the `<button>`, or the `<a>` with `href` |
+| Toggle | the switch `<button>`. With `name` it also renders a hidden input that submits `name=value` when on |
+| Menu, Popover | the trigger button (extra props go on the wrapper) |
+| Dialog, Sheet, CommandPalette | the `<dialog>` |
+| DataTable, charts | the root; only plain attributes (id, style, title, data-*, aria-*), because their own `on*` props are callbacks |
+| Everything else | the root element |
+
+`className` and `style` merge with the component's own. Your `aria-describedby` on a field is kept and read before the error and hint.
+
+## Breakpoints
+One set everywhere: tokens `breakpoint.sm` 600px, `md` 905px, `lg` 1240px. `Col` props `span` (below 600, of 4) · `sm` (600+, of 8) · `md` (905+, of 12). The Tailwind preset uses the same `screens`. CSS media queries repeat the numbers (CSS cannot read variables there); `npm run check` fails if they drift.
+
+## API names
+| Pattern | Name |
+|---|---|
+| Choice controls (Tabs, SegmentedControl, RadioGroup, Pagination, Combobox, Slider, Toggle) | `value` / `defaultValue` / `onChange(value)` |
+| Native-backed fields (Input, Textarea, Select, Checkbox) | `onChange(event)`, like the DOM. Checkbox and Toggle also take `onCheckedChange(checked)` |
+| Overlays (Dialog, Sheet, CommandPalette) | `open` + `onOpenChange(open)`; `onClose` also works |
+| Disclosure (Accordion) | `open` (ids) / `defaultOpen` / `onOpenChange(ids)` |
+| Neutral vs error (Alert, Badge, toasts) | `neutral` / `error` (`alert` for toasts is the same as `error`) |
+| Destructive action | `Button variant="danger"`, Menu item `danger` |
+
 ## Writing rules
 Full guide with Hindi: [content-writing.md](content-writing.md).
 - Labels: verb first, sentence case in code; CSS uppercases mono labels (Latin only).

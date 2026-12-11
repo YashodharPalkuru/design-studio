@@ -1,7 +1,8 @@
 import type * as React from 'react';
+import type { Dom } from './monodot.js';
 /** Label, hint, error and "(optional)" for any one control. Same component as the root export (Input, Select... use it). */
 export { Field, ControlProps } from './monodot.js';
-export declare function ErrorSummary(p: { title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }): React.ReactElement | null;
+export declare function ErrorSummary(p: Dom<{ title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }, HTMLDivElement>): React.ReactElement | null;
 export type Errors<V> = Partial<Record<keyof V & string, string | false | null | undefined>>;
 export interface FormApi<V extends Record<string, any>> {
   values: V; errors: Errors<V>; submitting: boolean; submitted: boolean; submitCount: number;
@@ -12,13 +13,13 @@ export interface FormApi<V extends Record<string, any>> {
   summary: { id: string; message: string }[];
 }
 export declare function useForm<V extends Record<string, any>>(o?: { initialValues?: V; validate?: (v: V) => Errors<V>; idPrefix?: string }): FormApi<V>;
-export declare function Form<V extends Record<string, any>>(p: Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> & { form: FormApi<V>; onSubmit?: (values: V) => void | Promise<void>; summaryTitle?: React.ReactNode; children?: React.ReactNode }): React.ReactElement;
+export declare function Form<V extends Record<string, any>>(p: Dom<Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> & { form: FormApi<V>; onSubmit?: (values: V) => void | Promise<void>; summaryTitle?: React.ReactNode; children?: React.ReactNode }, HTMLFormElement>): React.ReactElement;
 type Masked = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange'> & { label: React.ReactNode; hint?: React.ReactNode; error?: React.ReactNode; optional?: boolean; required?: boolean;
   /** Plain digits: '100000.50' / '9876543210'. */ value?: string; defaultValue?: string; onChange?: (value: string) => void; onValueChange?: (value: string) => void };
 /** ₹ amount with Indian grouping while typing. onChange gets '100000.50'. */
-export declare function AmountInput(p: Masked & { decimals?: 0 | 1 | 2 }): React.ReactElement;
+export declare function AmountInput(p: Dom<Masked & { decimals?: 0 | 1 | 2 }, HTMLInputElement>): React.ReactElement;
 /** Indian mobile with fixed +91. onChange gets 10 digits. */
-export declare function PhoneInput(p: Masked): React.ReactElement;
+export declare function PhoneInput(p: Dom<Masked, HTMLInputElement>): React.ReactElement;
 export declare function maskAmountIN(input: string, o?: { decimals?: number; maxDigits?: number }): { display: string; value: string };
 export declare function maskPhoneIN(input: string): { display: string; value: string };
 export declare function isMobileIN(digits: string): boolean;

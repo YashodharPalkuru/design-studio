@@ -77,7 +77,10 @@ StyleDictionary.registerFormat({
     const pick = (top) => Object.fromEntries(dictionary.allTokens.filter((t) => t.path[0] === top && t.path.length === 2).map((t) => [t.path[1], `var(--${t.name})`]));
     const colors = Object.fromEntries(dictionary.allTokens.filter((t) => t.path[0] === 'color' && t.path.length === 2).map((t) => [t.path[1], `var(--${t.name})`]));
     const theme = { colors, spacing: pick('space'), borderRadius: pick('radius'), boxShadow: pick('shadow'), transitionDuration: pick('duration'), transitionTimingFunction: pick('ease'), opacity: pick('opacity'),
-      fontFamily: Object.fromEntries(dictionary.allTokens.filter((t) => t.path[0] === 'font').map((t) => [t.path[1], `var(--${t.name})`])) };
+      fontFamily: Object.fromEntries(dictionary.allTokens.filter((t) => t.path[0] === 'font').map((t) => [t.path[1], `var(--${t.name})`])),
+      // Media queries cannot read CSS variables, so screens are the raw breakpoint values. They replace Tailwind's 640/768/1024 defaults,
+      // so `md:` and `lg:` switch at the same widths as Monodot's Grid, Col and AppShell.
+      screens: Object.fromEntries(dictionary.allTokens.filter((t) => t.path[0] === 'breakpoint').map((t) => [t.path[1], t.$value ?? t.value])) };
     return `// Generated. Do not edit.\n/** @type {import('tailwindcss').Config} */\nexport default { darkMode: ['selector', '[data-theme="dark"]'], theme: ${JSON.stringify(theme, null, 2)} };\n`;
   },
 });
@@ -111,7 +114,10 @@ for (const brand of brands) {
       },
     });
     await sd.buildAllPlatforms();
-    cssParts.push(readFileSync(`${out}web/tokens.${mode}.css`, 'utf8'));
+    // color-scheme: native scrollbars, form controls, select menus and autofill follow the theme (dark pages get dark ones).
+    let css = readFileSync(`${out}web/tokens.${mode}.css`, 'utf8');
+    if (mode === 'light' || mode === 'dark') { css = css.replace(/\{\n/, `{\n  color-scheme: ${mode};\n`); writeFileSync(`${out}web/tokens.${mode}.css`, css); }
+    cssParts.push(css);
   }
   writeFileSync(`${out}web/tokens.css`, `/* ${cfg.name}: all modes. Default ${cfg.defaultMode}; switch with <html data-theme="..."> */\n` + cssParts.join('\n'));
   console.log(`built ${brand}: ${cfg.modes.join(', ')}`);

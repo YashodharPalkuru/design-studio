@@ -2,6 +2,7 @@
 // Behaviour cross-checked with React Aria Tree and Ariakit. Nodes: [{ id, label, icon?, meta?, children?, disabled? }]; navigate with onAction.
 import * as React from 'react';
 import { Icon, logicalKey } from './monodot.js';
+import { fwd, useMergedRef } from './react-util.js';
 
 const h = React.createElement;
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -13,12 +14,12 @@ export function visibleNodes(nodes, expanded, depth = 1, parent = null, out = []
 }
 const toSet = (x) => new Set(x || []);
 
-export function TreeView({ items, label, expanded: expProp, defaultExpanded, onExpandedChange, selected: selProp, defaultSelected, onSelectedChange, selectionMode = 'single', onAction, className }) {
+export const TreeView = fwd(function TreeView({ items, label, expanded: expProp, defaultExpanded, onExpandedChange, selected: selProp, defaultSelected, onSelectedChange, selectionMode = 'single', onAction, className, ref: outer, ...rest }) {
   const [expIn, setExpIn] = React.useState(() => toSet(defaultExpanded)); const expanded = expProp ? toSet(expProp) : expIn;
   const [selIn, setSelIn] = React.useState(() => toSet(defaultSelected)); const selected = selProp ? toSet(selProp) : selIn;
   const vis = visibleNodes(items, expanded);
   const [focus, setFocus] = React.useState(null); const cur = vis.find((v) => v.n.id === focus) ? focus : (vis.find((v) => selected.has(v.n.id)) || vis[0] || {}).n?.id;
-  const root = React.useRef(null); const want = React.useRef(false); const typed = React.useRef({ s: '', t: 0 });
+  const root = React.useRef(null); const rootRef = useMergedRef(root, outer); const want = React.useRef(false); const typed = React.useRef({ s: '', t: 0 });
   React.useEffect(() => { if (!want.current || !root.current) return; want.current = false; const el = root.current.querySelector(`[data-id="${CSS.escape(String(cur))}"]`); el && el.focus(); });
   const setExp = (next) => { if (!expProp) setExpIn(next); onExpandedChange && onExpandedChange([...next]); };
   const toggle = (id, open) => { const s = new Set(expanded); (open ?? !s.has(id)) ? s.add(id) : s.delete(id); setExp(s); };
@@ -60,6 +61,6 @@ export function TreeView({ items, label, expanded: expProp, defaultExpanded, onE
         n.meta ? h('span', { className: 'md-tree-meta' }, n.meta) : null),
       open ? h('ul', { role: 'group', className: 'md-tree-group' }, render(n.children, depth + 1)) : null);
   });
-  return h('ul', { ref: root, role: 'tree', 'aria-label': label, 'aria-multiselectable': selectionMode === 'multiple' || undefined, className: cx('md-tree', className), onKeyDown: onKey }, render(items, 1));
-}
+  return h('ul', { ...rest, ref: rootRef, role: 'tree', 'aria-label': label, 'aria-multiselectable': selectionMode === 'multiple' || undefined, className: cx('md-tree', className), onKeyDown: onKey }, render(items, 1));
+});
 function findNode(nodes, id) { for (const n of nodes) { if (n.id === id) return n; const f = n.children && findNode(n.children, id); if (f) return f; } return null; }

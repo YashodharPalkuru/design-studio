@@ -2,3 +2,4 @@ export { MonodotProvider, useMonodot, useReducedMotion, tokenSets, defaultFonts,
 export * from './components.js';
 export * from './charts.js';
 export * from './advanced.js';
+export * from './more.js';
