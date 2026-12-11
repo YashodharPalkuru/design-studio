@@ -48,7 +48,8 @@ export const standard = {
   },
   /** No channel default: picked per video, stored as storyboard meta.theme. */
   themes: ['dark', 'light'] as const,
-  thumbnail: { w: 1280, h: 720, safe: 72 },
+  /** Same safe area as the videos: 5% / 7% = 64 px / 50 px at 1280x720. */
+  thumbnail: { w: 1280, h: 720, safe: { x: 64, y: 50 } },
 } as const;
 
 export type Standard = typeof standard;
