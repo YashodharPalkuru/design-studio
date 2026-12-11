@@ -379,11 +379,13 @@ Remotion stills from Monodot tokens and the kit's own Avatar. `npm run bit:brand
 | Asset | Size | Spec ([YouTube help](https://support.google.com/youtube/answer/10456525)) | Composition |
 |---|---|---|---|
 | Banner | 2560×1440 | min 2048×1152, safe 1235×338 (= 1544×423 here), ≤ 6 MB | `BitBanner` |
-| Profile picture | 800×800 | square, shown as a circle down to 98×98, ≤ 15 MB | `BitProfile` (`variant`: light / red / dark) |
-| Watermark | 300×300 | square, ≥ 150×150, < 1 MB | `BitWatermark` |
+| Profile picture | 800×800 | square, shown as a circle down to 98×98, ≤ 15 MB | `BitProfile` (concept `wow`, chosen 11 Dec 2026) |
+| Watermark | 300×300 | square, ≥ 150×150, < 1 MB | `BitWatermark` (same concept) |
 | End screen | 1920×1080, 20 s | last 5–20 s, video ≥ 25 s, ≤ 4 elements ([help](https://support.google.com/youtube/answer/6388789)) | `BitEndScreen` (slots for 2 videos + subscribe) |
 | Playlist / series cover | 1280×720 | thumbnail spec | `BitPlaylistCover` (3 sample series) |
 | Shorts cover | 1080×1920 | custom Shorts thumbnails rolled out to YPP creators Jul 2026 ([Tubefilter](https://www.tubefilter.com/2026/07/24/youtube-shorts-custom-thumbnails-neal-mohan-feature-update/)) | `BitShortsCover` |
+
+Profile concepts (review set, `BitProfileConcept`, `--props='{"concept":"lens"}'`; `npm run bit:branding -- --concepts`): classic, signal, closeup, dots, glyph, lens, wow, space, orbit, scope, idea, split, wordmark. List and notes in `PROFILE_CONCEPTS` (`branding/specs.ts`). Default: `wow` (`PROFILE_DEFAULT`), picked by Yash on 11 Dec 2026.
 
 Notes: phones show only the banner safe box, so the presenter is cropped inside it and the topic "orbit" is TV-only decoration. Custom playlist cover upload is **unsure** (≈ 60% not available; a 2024 report said playlists use a video's thumbnail): use the covers as the first video's thumbnail or a series title card. The presenter here is the v1 avatar on `main`; if the avatar v2 PR keeps `<Avatar>`'s props, branding picks it up with no change.
 

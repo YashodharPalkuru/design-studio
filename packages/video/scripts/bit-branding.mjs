@@ -1,5 +1,5 @@
 // Render @BitExplorer channel art to out/bit/branding/ (light + dark, with and without safe-area guides).
-//   node scripts/bit-branding.mjs [--mode light|dark] [--video]   --video also renders the 20 s end screen mp4
+//   node scripts/bit-branding.mjs [--mode light|dark] [--video] [--concepts]   --concepts renders only the profile concepts   --video also renders the 20 s end screen mp4
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +11,7 @@ const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const modes = arg('mode') ? [arg('mode')] : ['light', 'dark'];
 const browserExecutable = process.env.REMOTION_BROWSER || undefined;
-const { BANNER, PROFILE, WATERMARK, SERIES } = await import(pathToFileURL(join(pkg, 'src/bit/branding/specs.ts')).href);
+const { BANNER, PROFILE, WATERMARK, SERIES, PROFILE_CONCEPTS } = await import(pathToFileURL(join(pkg, 'src/bit/branding/specs.ts')).href);
 execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' });
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
 const out = join(pkg, 'out/bit/branding'); mkdirSync(out, { recursive: true });
@@ -24,7 +24,8 @@ const still = async (id, props, file, frame = 0) => {
   return output;
 };
 
-for (const mode of modes) {
+const onlyConcepts = process.argv.includes('--concepts');
+for (const mode of onlyConcepts ? [] : modes) {
   const b = await still('BitBanner', { mode }, `banner-${mode}.png`);
   if (statSync(b).size > BANNER.maxBytes) throw new Error(`banner over ${BANNER.maxBytes} bytes`);
   await still('BitBanner', { mode, guides: true }, `banner-${mode}-guides.png`);
@@ -34,12 +35,13 @@ for (const mode of modes) {
   await still('BitShortsCover', { mode }, `shorts-cover-${mode}.png`);
   await still('BitShortsCover', { mode, guides: true }, `shorts-cover-${mode}-guides.png`);
 }
-for (const variant of ['light', 'red', 'dark']) {
-  const p = await still('BitProfile', { variant }, `profile-${variant}.png`);
+if (!onlyConcepts) {
+  const p = await still('BitProfile', {}, 'profile.png');
   if (statSync(p).size > PROFILE.maxBytes) throw new Error('profile too big');
-  await still('BitWatermark', { variant, circle: true }, `watermark-${variant}.png`);
+  await still('BitWatermark', {}, 'watermark.png');
 }
-if (statSync(join(out, 'watermark-light.png')).size > WATERMARK.maxBytes) throw new Error('watermark over 1 MB');
+for (const c of PROFILE_CONCEPTS) await still('BitProfileConcept', { concept: c.id }, `profile-concept-${c.id}.png`);
+if (!onlyConcepts && statSync(join(out, 'watermark.png')).size > WATERMARK.maxBytes) throw new Error('watermark over 1 MB');
 if (process.argv.includes('--video')) {
   for (const mode of modes) {
     const composition = await selectComposition({ serveUrl, id: 'BitEndScreen', inputProps: { mode }, browserExecutable });
