@@ -1,7 +1,7 @@
 // Burned-in captions driven by word timestamps. Styles: karaoke | build | standard (style.ts).
 import React, { useMemo } from 'react';
 import { AbsoluteFill, spring, useCurrentFrame } from 'remotion';
-import tokens from '../tokens.ts';
+import tokens, { scriptLang } from '../tokens.ts';
 import { useVideo } from '../context.tsx';
 import { CAPTION_STYLE, captionBox, captionPalette, fontPx, type CaptionStyleName } from './style.ts';
 import { activeIndex, pageOptions, paginate, type Word } from './paginate.ts';
@@ -15,7 +15,7 @@ export function Captions({ words, style: name = 'karaoke' }: { words: Word[]; st
   const page = pages.find((p) => sec >= p.start && sec < p.end);
   if (!page) return null;
   const pal = captionPalette(t.mode); const box = captionBox(format, t.width, t.height);
-  const size = fontPx(name, t.lang, t.s); const sc = tokens.script[t.lang];
+  const size = fontPx(name, t.lang, t.s); const sc = tokens.script[scriptLang(t.lang)];
   const lh = t.lang === 'en' ? 1.25 : sc.bodyLineHeight;
   const k = activeIndex(page, sec);
   // build: lines are left-aligned in a box sized for the whole page, so words land in place and nothing re-centres.

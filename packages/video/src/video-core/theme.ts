@@ -1,5 +1,5 @@
 // Pure theme resolver: tokens + mode + lang + frame size -> ready-to-use values. No React, so Node tests can import it.
-import tokens, { type Lang, type Mode, type TypeName, type EaseName, type ColorSet } from './tokens.ts';
+import tokens, { scriptLang, type Lang, type Mode, type TypeName, type EaseName, type ColorSet } from './tokens.ts';
 import { bezier } from '../core/motion.js';
 
 export type TextStyle = {
@@ -23,7 +23,8 @@ const q = (f: string) => `'${f}'`;
 const eases = Object.fromEntries(Object.entries(tokens.motion.ease).map(([k, v]) => [k, bezier(...(v as [number, number, number, number]))])) as Record<EaseName, (t: number) => number>;
 
 export function fontStacks(lang: Lang) {
-  const scriptFace = lang === 'en' ? [] : [q(tokens.family.script[lang])];
+  const k = scriptLang(lang);
+  const scriptFace = k === 'en' ? [] : [q(tokens.family.script[k])];
   const sans = [q(tokens.family.sans), ...scriptFace, 'sans-serif'].join(', ');
   return {
     sans,
@@ -40,10 +41,10 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
   const font = fontStacks(lang);
-  const sc = tokens.script[lang];
+  const sc = tokens.script[scriptLang(lang)];
   const text = (name: TypeName, opts: { latin?: boolean } = {}): TextStyle => {
     const t = tokens.type[name];
-    const latin = opts.latin || lang === 'en' || t.role === 'number';
+    const latin = opts.latin || scriptLang(lang) === 'en' || t.role === 'number';
     const role = t.role === 'number' ? 'number' : t.role === 'mono' ? 'label' : 'sans';
     const scale = latin ? 1 : sc.scale;
     const lh = latin ? t.lineHeight : Math.max(t.lineHeight, t.role === 'sans' && t.size <= 60 ? sc.bodyLineHeight : sc.lineHeight);

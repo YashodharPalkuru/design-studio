@@ -2,7 +2,7 @@
 // Geometry: Natural Earth 1:10m (public domain); India drawn with India's official outline (see scripts/bit-maps/build.py).
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import tokens from '../tokens.ts';
+import tokens, { scriptLang } from '../tokens.ts';
 import { useVideo, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { useBox, type Box } from '../components/layout.tsx';
 import { formatParts, type Currency } from '../data-viz/format.ts';
@@ -97,7 +97,7 @@ export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], 
         const [x, y0] = toScreen(r.label[0], r.label[1]);
         // A marker near the label point (a capital in its state) pushes the label up out of its way.
         const y = markerPts.some(([mx, my]) => Math.abs(mx - x) < t.px(220) && Math.abs(my - y0) < t.px(70)) ? y0 - t.px(h.value ? 110 : 70) : y0;
-        return <RegionLabel key={r.id} x={x} y={y} name={r.name[t.lang]} value={h.value} start={h.cue && t.cues[h.cue] != null ? t.cues[h.cue] : hlBase + i * t.ms(tokens.motion.stagger * 3)} />;
+        return <RegionLabel key={r.id} x={x} y={y} name={r.name[scriptLang(t.lang)]} value={h.value} start={h.cue && t.cues[h.cue] != null ? t.cues[h.cue] : hlBase + i * t.ms(tokens.motion.stagger * 3)} />;
       })}
       {markers.map((m, i) => {
         const [mx, my] = project(map, m.lon, m.lat); const [x, y] = toScreen(mx, my);

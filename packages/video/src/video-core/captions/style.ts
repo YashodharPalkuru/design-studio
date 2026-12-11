@@ -1,5 +1,5 @@
 // Caption styles, safe zones and contrast. Pure (no React) so Node tests can check them.
-import tokens, { type Lang, type Mode } from '../tokens.ts';
+import tokens, { scriptLang, type Lang, type Mode, type ScriptLang } from '../tokens.ts';
 import { contrast, ensureContrast, over } from '../../core/color.js';
 
 export const CAPTION_STYLES = ['karaoke', 'build', 'standard'] as const;
@@ -8,7 +8,7 @@ export type Format = 'landscape' | 'vertical';
 
 type StyleSpec = {
   about: string;
-  /** px at the 1080 reference edge (Inter). Indic sizes are scaled by tokens.script[lang].scale. */
+  /** px at the 1080 reference edge (Inter). Indic sizes are scaled by tokens.script[scriptLang(lang)].scale. */
   size: number; weight: number;
   maxLines: number; maxPageMs: number;
   /** How the spoken word is shown. pill = red pill behind it; text = red text; none = plain. */
@@ -48,20 +48,20 @@ export function captionBox(format: Format, width: number, height: number) {
  * at weight 700 (scripts/bit-caption-measure.mjs, 10 Dec 2026): en 0.472, hi 0.569, te 0.728. Values here add
  * ~12% so a line of wide words still fits.
  */
-export const ADVANCE: Record<Lang, number> = { en: 0.53, hi: 0.64, te: 0.82 };
+export const ADVANCE: Record<ScriptLang, number> = { en: 0.53, hi: 0.64, te: 0.82 };
 
 const seg = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
 /** Visible length: grapheme clusters, so a Telugu conjunct counts once. */
 export const glyphs = (s: string) => (seg ? [...seg.segment(s)].length : [...s].length);
 
-export function fontPx(style: CaptionStyleName, lang: Lang, s: number) { return CAPTION_STYLE[style].size * tokens.script[lang].scale * s; }
+export function fontPx(style: CaptionStyleName, lang: Lang, s: number) { return CAPTION_STYLE[style].size * tokens.script[scriptLang(lang)].scale * s; }
 
 /** Characters per line that fit the caption box (minus the box padding). */
 export function charsPerLine(style: CaptionStyleName, lang: Lang, format: Format, width: number, height: number) {
   const s = (format === 'vertical' ? width : height) / 1080;
   const box = captionBox(format, width, height);
   const inner = box.w - 2 * tokens.space[3] * s;
-  const n = Math.floor(inner / (fontPx(style, lang, s) * ADVANCE[lang]));
+  const n = Math.floor(inner / (fontPx(style, lang, s) * ADVANCE[scriptLang(lang)]));
   return format === 'landscape' && style === 'standard' ? Math.min(n, 42) : n; // 42 = docs/video.md caption rule
 }
 

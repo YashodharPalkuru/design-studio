@@ -1,6 +1,6 @@
 // Word timestamps -> caption pages (what is on screen at once) -> lines. Pure.
 // Words come from the storyboard voice timing (plan.words: seconds from scene start, including the lead pad).
-import type { Lang } from '../tokens.ts';
+import { scriptLang, type Lang, type ScriptLang } from '../tokens.ts';
 /** The timing a caption track needs: any storyboard engine's plan fits (frames for from/duration, seconds for words). */
 export type CaptionPlan = { lang: Lang; fps: number; scenes: Array<{ from: number; duration: number; words: Array<{ text: string; start: number; end: number }> }> };
 import { CAPTION_STYLE, charsPerLine, glyphs, type CaptionStyleName, type Format } from './style.ts';
@@ -78,13 +78,13 @@ export function planCues(plan: CaptionPlan, style: CaptionStyleName, format: For
 }
 
 /** Reading-speed and length problems. Speed follows the voice, so these are warnings for the script, not the layout. */
-export const MAX_CPS: Record<Lang, number> = { en: 17, hi: 15, te: 14 };
+export const MAX_CPS: Record<ScriptLang, number> = { en: 17, hi: 15, te: 14 };
 export function checkCaptionCues(cues: Cue[], lang: Lang) {
   const issues: Array<{ i: number; issue: string }> = [];
   cues.forEach((c, i) => {
     const sec = (c.end - c.start) / 1000; const cps = glyphs(c.text.replace(/\s+/g, ' ')) / Math.max(sec, 0.001);
     if (sec < 0.7) issues.push({ i, issue: `on screen ${sec.toFixed(2)} s (< 0.7 s)` });
-    if (cps > MAX_CPS[lang] * 1.25) issues.push({ i, issue: `${cps.toFixed(1)} chars/s (${lang} target ${MAX_CPS[lang]})` });
+    if (cps > MAX_CPS[scriptLang(lang)] * 1.25) issues.push({ i, issue: `${cps.toFixed(1)} chars/s (${lang} target ${MAX_CPS[scriptLang(lang)]})` });
     if (i && c.start < cues[i - 1].end) issues.push({ i, issue: 'overlaps previous cue' });
   });
   return issues;

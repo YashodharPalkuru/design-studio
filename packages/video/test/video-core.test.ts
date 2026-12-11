@@ -13,3 +13,13 @@ test('buildTheme: colors override the mode palette, the rest stays', () => {
 });
 
 test('deprecated alias buildBitTheme is buildTheme', () => { assert.equal(buildBitTheme, buildTheme); });
+
+test('any language code: unknown languages use Latin (en) metrics', async () => {
+  const { fontStacks } = await import('../src/video-core/theme.ts');
+  const { scriptLang } = await import('../src/video-core/tokens.ts');
+  assert.equal(scriptLang('es'), 'en'); assert.equal(scriptLang('pt-BR'), 'en'); assert.equal(scriptLang('te'), 'te');
+  const es = buildTheme({ lang: 'es' }), en = buildTheme({ lang: 'en' });
+  assert.deepEqual(es.text('h1'), en.text('h1'));
+  assert.equal(fontStacks('es').sans, fontStacks('en').sans);
+  assert.ok(fontStacks('hi').sans.includes('Devanagari'));
+});

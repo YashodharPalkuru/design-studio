@@ -3,8 +3,8 @@
 // motion, icons, diagram parts, numbers, maps, captions. No storyboard engine, avatar, stories or channel copy.
 // Maths lives in @studio/video-math. Bit* names are deprecated aliases of the generic ones (removed in 0.3).
 export { default as tokens } from './tokens.ts';
-export { color, family, numberFace, script, type, space, radius, stroke, shadow, motion, avatar } from './tokens.ts';
-export type { Mode, Lang, ColorSet, TypeName, EaseName, SpringName } from './tokens.ts';
+export { scriptLang, color, family, numberFace, script, type, space, radius, stroke, shadow, motion, avatar } from './tokens.ts';
+export type { Mode, Lang, ScriptLang, ColorSet, TypeName, EaseName, SpringName } from './tokens.ts';
 export { buildTheme, fontStacks, type VideoTheme, type TextStyle, buildBitTheme, type BitTheme } from './theme.ts';
 export { VideoProvider, useVideo, useStart, useProgress, useSpring, useEnter, type At, BitProvider, useBit } from './context.tsx';
 export { loadFonts, fontFiles, type FontFile, loadBitFonts } from './fonts.ts';

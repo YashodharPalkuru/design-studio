@@ -3,7 +3,12 @@
 // Colours are Monodot's (brands/monodot); test/bit.test.ts fails if they drift.
 
 export type Mode = 'light' | 'dark';
-export type Lang = 'en' | 'hi' | 'te';
+/** Languages with their own script tokens (fonts, scale, line height). */
+export type ScriptLang = 'en' | 'hi' | 'te';
+/** Any language code. Codes without script tokens (es, pt-BR, de...) use the Latin (en) metrics. */
+export type Lang = ScriptLang | (string & {});
+/** The script-token key for a language: hi / te, else en (Latin). */
+export const scriptLang = (lang: Lang): ScriptLang => (lang === 'hi' || lang === 'te' ? (lang as ScriptLang) : 'en');
 
 export const color = {
   light: {

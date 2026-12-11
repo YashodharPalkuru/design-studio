@@ -2,7 +2,7 @@
 // Numbers use Space Grotesk (tokens numberFace) with Monodot's patched ₹. Unit words (lakh, करोड़, కోట్లు) use the script face.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import tokens, { type TypeName } from '../tokens.ts';
+import tokens, { scriptLang, type TypeName } from '../tokens.ts';
 import { useVideo, useEnter, useProgress, useStart, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from '../components/layout.tsx';
 import { DrawnArrow } from '../components/Arrow.tsx';
@@ -139,7 +139,7 @@ export function UnitConvert({ value, from, to, rate, decimals, compact, showRate
   const colW = b.w * 0.4; const arrowX0 = b.x + colW + t.space(4); const arrowX1 = b.x + b.w - colW - t.space(4);
   const rowH = Math.min(t.px(200), (b.h - t.px(120)) / targets.length); // numberS (160) + air
   const midY = b.y + (b.h - t.px(120)) / 2;
-  const rateTxt = showRate ? rateLine(from, targets[0], t.lang, rate) : '';
+  const rateTxt = showRate ? rateLine(from, targets[0], scriptLang(t.lang), rate) : '';
   const rIn = useEnter(arrowStart + t.ms(600 + 350 * targets.length));
   const unitStyle = { ...t.text('h3', { latin: true }), color: t.c.ink2 };
   return (
@@ -225,8 +225,8 @@ function Stairs({ steps, unit, currency, ratios = true, title, stepMs = 1200, at
     <div style={{ position: 'absolute', inset: 0 }}>
       {title && <div style={{ position: 'absolute', left: b.x, top: b.y, ...t.text('label'), color: t.c.ink2, opacity: tt }}>{title}</div>}
       <div style={{ position: 'absolute', left: b.x, width: b.w * tt, top: base, height: Math.max(1, t.px(tokens.stroke.hair)), background: t.c.lineStrong }} />
-      {steps.map((s, i) => <Stair key={i} s={s} i={i} x={b.x + i * (colW + colGap)} w={colW} base={base} h={H(i)} start={starts[i]} text={stepText(s, t.lang, unit, currency)}
-        ratio={ratios && i ? ratioText(steps[i - 1].value, s.value, t.lang) : ''} prevH={i ? H(i - 1) : 0} gap={colGap} />)}
+      {steps.map((s, i) => <Stair key={i} s={s} i={i} x={b.x + i * (colW + colGap)} w={colW} base={base} h={H(i)} start={starts[i]} text={stepText(s, scriptLang(t.lang), unit, currency)}
+        ratio={ratios && i ? ratioText(steps[i - 1].value, s.value, scriptLang(t.lang)) : ''} prevH={i ? H(i - 1) : 0} gap={colGap} />)}
     </div>
   );
 }
@@ -270,7 +270,7 @@ function Squares({ steps, unit, currency, title, stepMs = 1600, at, box }: Scale
         {steps.map((s, i) => {
           const vis = frame >= starts[i] && i >= cur - 1;
           if (!vis) return null;
-          return <SquareReadout key={i} s={s} start={starts[i]} current={i === cur} text={stepText(s, t.lang, unit, currency)} ratio={i ? ratioText(steps[i - 1].value, s.value, t.lang) : ''} />;
+          return <SquareReadout key={i} s={s} start={starts[i]} current={i === cur} text={stepText(s, scriptLang(t.lang), unit, currency)} ratio={i ? ratioText(steps[i - 1].value, s.value, scriptLang(t.lang)) : ''} />;
         })}
       </div>
     </div>
