@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { texToFormula, parseTransform } from '../src/bit/math/tex.ts';
 import { matchGlyphs } from '../src/bit/math/match.ts';
 import { smooth, thereAndBack, rushInto, rushFrom } from '../src/bit/math/rate.ts';
-import { cameraAt } from '../src/bit/math/camera.ts';
+import { cameraAt } from '../src/bit/math/camera-math.ts';
 import { plotPath, axesMap } from '../src/bit/math/plot.ts';
 import { VAR_COLORS } from '../src/bit/math/colors.ts';
 

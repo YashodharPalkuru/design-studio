@@ -3,8 +3,8 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { useBit, useStart, type At } from '../context.tsx';
-import { cameraAt } from './camera.ts';
-export { cameraAt, type CamState } from './camera.ts';
+import { cameraAt } from './camera-math.ts';
+export { cameraAt, type CamState } from './camera-math.ts';
 
 export type CamKey = { at: At; ms?: number; x: number; y: number; zoom?: number };
 export function Camera({ keys, children }: { keys: CamKey[]; children: React.ReactNode }) {
