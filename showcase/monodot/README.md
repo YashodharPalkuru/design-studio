@@ -128,7 +128,7 @@ Why Lucide: highest weighted score across style fit, coverage, active releases, 
 
 ## 7. Components
 
-67 components (incl. 5 charts), plus layout. Version 0.6.0 + the December audit fixes. Each component preview shows dark and light side by side.
+67 components (incl. 5 charts), plus layout. Version 0.7.0: the 0.6 advanced set plus the December audit and deep-review fixes. Each component preview shows dark and light side by side.
 
 | Group | Components |
 |---|---|
@@ -147,7 +147,7 @@ Why Lucide: highest weighted score across style fit, coverage, active releases, 
 
 Responsive by default: fluid components, 4/8/12-column grid at 600px and 905px, display text steps down below 600px, safe areas respected.
 
-Button and IconButton take `href` to render links. Beyond React: React Native 0.3.0 (core, charts and the 0.6 advanced set, tested against a stub), Flutter, SwiftUI and Jetpack Compose (written, **not compiled**). Indian formatting helpers (₹, lakh/crore, IST) and chart colours ship in the package. See the repo's `docs/`.
+Button and IconButton take `href` to render links; Button `variant="danger"` is for destructive actions. Every component forwards `ref` and passes extra props (id, style, data-*, aria-*, events) to its main element. Beyond React: React Native 0.4.0 (core, charts, the 0.6 advanced set and the deep-review parity set, tested against a stub), Flutter, SwiftUI and Jetpack Compose (written, **not compiled**). Indian formatting helpers (₹, lakh/crore, IST) and chart colours ship in the package. See the repo's `docs/`.
 
 Words: every built-in string is in `defaultStrings`; wrap the app in `StringsProvider` to translate or reword them. Field errors sit above the control, with the hint kept.
 
