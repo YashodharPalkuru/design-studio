@@ -5,6 +5,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 ## Unreleased
 
 ### Added
+- Video, Bit Explorer maths prototype (`src/bit/math/`, review only): MathJax 4 equations as SVG glyphs with write-in, step transforms that move shared glyphs and fade the rest, variable colour tokens (contrast-tested), rate functions, `Camera` over a larger world, `Axes` / `Plot` / `Segment` / `TrackerDot` with live readout. 20 s demo `BitMathDemo`, `npm run bit:math`.
 - Brand `lapisleaf`: light-first, lapis-blue accent `#3A6FB0`, Newsreader / Public Sans / IBM Plex Mono (OFL, self-hosted). See `docs/brands/lapisleaf.md`.
 - Optional semantic tokens `danger`, `danger-text`, `danger-soft`. Field errors, error hint, error Alert, ErrorSummary links and danger menu items use them and fall back to the accent when a brand does not define them (Monodot and Inkfold unchanged). Contrast gate checks them when present.
 - `showcase/inkfold/compare.html?brands=a,b,c`: compare any set of brands.

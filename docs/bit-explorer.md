@@ -438,3 +438,19 @@ npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud sc
 **Skill alignment.** The `bit-explorer-script` skill's skeleton, sentence rules, banned words, 155 wpm and 12-point checklist are reused as is (quality checklist part A maps each to a checker code). The `bit-explorer-research` skill's statuses and tiers map onto the sheet (`status`; T1 → `primary`, T2 → `secondary`, T3 → `tertiary`, T4 never cited); its `research.md` stays the human-readable notes, the JSON sheet is what the checker reads. Two differences with the script skill: it names Doto for big numbers (the kit uses Space Grotesk since 10 Dec) and doesn't yet emit `stories/<id>.claims.json`; the skill should be updated to write this format and run `bit:check`.
 
 **YouTube policy (read 10 Dec 2026).** [Monetization policies](https://support.google.com/youtube/answer/1311392): inauthentic content = "looks like it's made with a template" or "AI-generated content made with generic or unoriginal templates giving the impression of mass production"; reused content allowed only with a "meaningful difference"; AI personas can't monetize on sensitive topics. [GenAI disclosure](https://support.google.com/youtube/answer/14328491): only realistic content needs the "AI use" flag; animated/non-realistic content and cloning your own voice don't. A stock AI narrator voice isn't named either way (unsure, ~60% it needs no flag); decide at the `disclosure` gate.
+
+## Maths animation (prototype)
+
+`packages/video/src/bit/math/`. Review composition `BitMathDemo` (20 s), `npm run bit:math` renders it to `out/bit/math/`.
+
+| Piece | What it does |
+|---|---|
+| `tex.ts` | TeX to glyph paths with MathJax 4 (Apache-2.0). One glyph per character, tagged with its TeX token. |
+| `Equation` | First step writes in (stroke, then fill). Later steps: glyphs in both steps glide, the rest fade. `hints` lets one glyph turn into another (`{ '2B': '2212' }` for + to −). `align: '='` keeps the equals sign still. |
+| `Tex` | Static or written-in formula, for labels. |
+| `colors.ts` | `v1`–`v4`: one hue per quantity, whole video. Red accent stays for the answer. |
+| `rate.ts` | `smooth`, `rushInto`, `rushFrom`, `thereAndBack`, `wiggle`. |
+| `Camera` | Pan and zoom over a larger world. Zoom eases in log space. |
+| `Axes`, `Plot`, `Segment`, `TrackerDot` | Coordinate plane, function graphs that draw on, guides, a dot that rides a curve with a live value. |
+
+Not in the storyboard schema yet. Not done: shape morph, vectors, matrix grids, braces, 3D.
