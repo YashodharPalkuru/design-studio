@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react';
 import {
-  Container, Grid, Col, Stack, Text, Link, Button, IconButton, Badge, Chip, Card, Divider, Alert, Tooltip, Icon,
-  SiteHeader, Timeline, useTheme,
+  Container, Grid, Col, Stack, Text, Link, Button, IconButton, Badge, Chip, Card, Divider, Tooltip, Icon,
+  SiteHeader, Timeline, SegmentedControl, Toggle, Progress, useTheme,
 } from '@studio/monodot-react';
-import { person, links, stats, about, experience, work, next, skills, pillars, education } from './content.js';
+import { BarChart } from '@studio/monodot-react/charts';
+import {
+  person, links, runLog, stats, loop, projects, prSplit, skills, experience, pillars, education,
+} from './content.js';
 
 const REVIEW = import.meta.env.VITE_REVIEW !== '0';
 
@@ -17,14 +21,9 @@ function Verify({ note }) {
   );
 }
 
-function countReview() {
-  const all = [...links, ...stats, ...experience, ...experience.flatMap((e) => e.groups), ...work, ...skills];
-  return all.filter((x) => x.review).map((x) => x.review);
-}
-
 const NAV = [
+  { id: 'how', label: 'How I work' },
   { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -47,13 +46,14 @@ function Header({ theme, onTheme }) {
   );
 }
 
-function Section({ id, label, title, children }) {
+function Section({ id, label, title, intro, children }) {
   return (
     <section id={id} className="pf-section" aria-labelledby={`${id}-h`}>
       <Container>
-        <Stack gap={2} className="pf-section-head">
+        <Stack gap={3} className="pf-section-head">
           <Text variant="label" tone="secondary">{label}</Text>
           <Text variant="headline-m" as="h2" id={`${id}-h`}>{title}</Text>
+          {intro && <Text tone="secondary" className="pf-prose">{intro}</Text>}
         </Stack>
         {children}
       </Container>
@@ -61,62 +61,248 @@ function Section({ id, label, title, children }) {
   );
 }
 
+/* Hero run log: lines appear once, then it stops. Static under reduced motion. */
+function RunLog() {
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [shown, setShown] = useState(reduce ? runLog.length : 0);
+  useEffect(() => {
+    if (shown >= runLog.length) return undefined;
+    const t = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 400 : 520);
+    return () => clearTimeout(t);
+  }, [shown]);
+  const done = shown >= runLog.length;
+  return (
+    <figure className="pf-run" aria-label="Agent session summary">
+      <div className="pf-run-bar" aria-hidden="true">
+        <span className="pf-run-dot is-live" />
+        <Text variant="caption" tone="secondary" as="span">agent session</Text>
+        <Text variant="caption" tone="secondary" as="span" className="pf-run-state">{done ? 'done' : 'running'}</Text>
+      </div>
+      <ol className="pf-run-lines">
+        {runLog.map((l, i) => (
+          <li key={l.t} className={`pf-run-line is-${l.k}${i < shown ? ' is-on' : ''}`}>
+            <span className="pf-run-k" aria-hidden="true">{l.k === 'cmd' ? '$' : l.k === 'ok' ? '✓' : '›'}</span>
+            <span>{l.t}</span>
+          </li>
+        ))}
+      </ol>
+      <Progress label="Session progress" value={shown} max={runLog.length} variant="dots" segments={runLog.length} className="pf-run-progress" />
+    </figure>
+  );
+}
+
+/* Live brand switcher: the same components, three token sets. */
+const BRANDS = [
+  { value: 'monodot', label: 'Monodot' },
+  { value: 'inkfold', label: 'Inkfold' },
+  { value: 'lapisleaf', label: 'Lapisleaf' },
+];
+function BrandDemo() {
+  const [brand, setBrand] = useState('monodot');
+  const [on, setOn] = useState(true);
+  return (
+    <div className="pf-demo">
+      <SegmentedControl label="Brand" options={BRANDS} value={brand} onChange={setBrand} fill />
+      <div className="pf-brand md-root" data-brand={brand}>
+        <Stack gap={4}>
+          <Stack direction="row" justify="space-between" align="center" gap={3}>
+            <Text variant="label" tone="secondary">Live preview</Text>
+            <Badge variant="outline">{BRANDS.find((b) => b.value === brand).label}</Badge>
+          </Stack>
+          <Card value="₹4.2 L" label="Monthly cloud spend" />
+          <Stack direction="row" justify="space-between" align="center" gap={3}>
+            <Text variant="body-s">Alerts on</Text>
+            <Toggle label="Alerts" checked={on} onCheckedChange={setOn} />
+          </Stack>
+          <Stack direction="row" gap={2} wrap>
+            <Button variant="primary" size="sm">Approve</Button>
+            <Button size="sm">Details</Button>
+          </Stack>
+        </Stack>
+      </div>
+      <Text variant="caption" tone="secondary">Same components, swapped tokens. Other brands' fonts fall back here.</Text>
+    </div>
+  );
+}
+
+const PIPE = [
+  { t: 'Storyboard', d: 'validated against a schema' },
+  { t: 'Fact check', d: 'every number sourced, signed off', gate: true },
+  { t: 'Voice', d: 'en · hi · te, word timings' },
+  { t: 'Render', d: 'scored for pace and framing', gate: true },
+  { t: 'Master', d: '−14 LUFS for upload' },
+];
+function Pipeline() {
+  return (
+    <ol className="pf-pipe" aria-label="Pipeline stages">
+      {PIPE.map((p) => (
+        <li key={p.t} className={p.gate ? 'is-gate' : undefined}>
+          <span className="pf-pipe-dot" aria-hidden="true" />
+          <span className="pf-pipe-t">{p.t}</span>
+          <span className="pf-pipe-d">{p.d}{p.gate && <span className="md-visually-hidden"> (gate)</span>}</span>
+          {p.gate && <Badge variant="outline" aria-hidden="true">Gate</Badge>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Project({ p, aside }) {
+  return (
+    <article className={`pf-project pf-project-${p.id}`} aria-labelledby={`p-${p.id}`}>
+      <Grid>
+        <Col span={4} sm={8} md={aside ? 7 : 12}>
+          <Stack gap={4}>
+            <Text variant="label" tone="secondary">{p.tag}</Text>
+            <Text variant="headline-m" as="h3" id={`p-${p.id}`}>{p.title}</Text>
+            <Text className="pf-lede-s">{p.lede}</Text>
+            <ul className="pf-points">
+              {p.points.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <div className="pf-chips" aria-label="Tools">
+              {p.stack.map((s) => <Chip key={s} label={s} />)}
+            </div>
+          </Stack>
+        </Col>
+        {aside && <Col span={4} sm={8} md={5}>{aside}</Col>}
+      </Grid>
+    </article>
+  );
+}
+
 export default function App() {
   // Nothing saved: follow the OS (matches the pre-paint script in index.html).
   const { theme, setTheme } = useTheme({ fallback: 'system' });
   const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
-  const open = countReview();
+  const [monodot, video, channel, pulse] = projects;
   return (
     <>
       <a href="#main" className="pf-skip">Skip to content</a>
       <Header theme={theme} onTheme={toggle} />
       <main id="main">
-        {REVIEW && open.length > 0 && (
-          <Container className="pf-review">
-            <Alert title={`Review build: ${open.length} items need your confirmation`}>
-              Items marked Verify come from your resume or LinkedIn drafts but conflict, guess, or may fall under employer policy. Build with VITE_REVIEW=0 to hide the marks.
-            </Alert>
-          </Container>
-        )}
-
         {/* Hero */}
         <section id="top" className="pf-hero" aria-labelledby="hero-h">
           <div className="pf-dotfield" aria-hidden="true" />
           <Container>
-            <Stack gap={5}>
-              <Stack direction="row" gap={2} align="center" wrap>
-                <span className="pf-now" role="img" aria-label="Currently" />
-                <Text variant="label" tone="secondary">{person.role} · {person.location}</Text>
-              </Stack>
-              <Text variant="headline-l" as="h1" id="hero-h" className="pf-h1">{person.name}</Text>
-              <p className="pf-lede">{person.intro}</p>
-              <Text tone="secondary" className="pf-sub">{person.headline}</Text>
-              <Stack direction="row" gap={3} wrap>
-                <Button variant="primary" href={links[0].href} icon="brand-linkedin">LinkedIn</Button>
-                <Button href={links[1].href} icon="brand-github">GitHub</Button>
-              </Stack>
-            </Stack>
+            <Grid className="pf-hero-grid">
+              <Col span={4} sm={8} md={7}>
+                <Stack gap={5}>
+                  <Stack direction="row" gap={2} align="center" wrap>
+                    <span className="pf-now" role="img" aria-label="Currently" />
+                    <Text variant="label" tone="secondary">{person.role} · {person.location}</Text>
+                  </Stack>
+                  <Text variant="headline-l" as="h1" id="hero-h" className="pf-h1">
+                    <span className="pf-name">{person.name}<span className="md-visually-hidden">: </span></span>
+                    {person.headline}
+                  </Text>
+                  <p className="pf-lede">{person.intro}</p>
+                  <Stack direction="row" gap={3} wrap>
+                    <Button variant="primary" href={links[0].href} icon="brand-linkedin">LinkedIn</Button>
+                    <Button href={links[1].href} icon="brand-github">GitHub</Button>
+                  </Stack>
+                </Stack>
+              </Col>
+              <Col span={4} sm={8} md={5}>
+                <RunLog />
+              </Col>
+            </Grid>
             <Grid className="pf-stats">
               {stats.map((s) => (
                 <Col key={s.label} span={2} sm={4} md={3}>
-                  <Card value={s.value} raised>
-                    <Stack direction="row" gap={2} align="flex-start" justify="space-between">
-                      <Text variant="body-s" tone="secondary">{s.label}</Text>
-                      <Verify note={s.review} />
-                    </Stack>
-                  </Card>
+                  <div className="pf-stat">
+                    <span className="pf-stat-v">{s.value}</span>
+                    <Text variant="body-s" tone="secondary">{s.label}</Text>
+                    <Verify note={s.review} />
+                  </div>
                 </Col>
               ))}
             </Grid>
           </Container>
         </section>
 
-        <Section id="about" label="About" title="Builder, integrator, team lead">
+        <Section
+          id="how"
+          label="How I work"
+          title="Agents write the code. Gates and review decide what ships."
+          intro="The same loop runs on every project below. My job is the brief, the gates and the final call."
+        >
+          <ol className="pf-loop">
+            {loop.map((s, i) => (
+              <li key={s.id} className={`pf-loop-step${s.signal ? ' is-signal' : ''}`}>
+                <span className="pf-loop-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <Text variant="heading" as="h3">{s.title}</Text>
+                <Text variant="body-s" tone="secondary">{s.body}</Text>
+              </li>
+            ))}
+          </ol>
+          <Grid className="pf-proof">
+            <Col span={4} sm={8} md={5}>
+              <Stack gap={3}>
+                <Text variant="label" tone="secondary">Proof</Text>
+                <Text variant="heading" as="h3">Two days of this loop on one repo</Text>
+                <Text variant="body-s" tone="secondary" className="pf-prose">38 pull requests merged on 10 and 11 December 2026: a design system, a video kit and this site. Each one passed the same gates.</Text>
+              </Stack>
+            </Col>
+            <Col span={4} sm={8} md={7}>
+              <div className="pf-chart">
+                <BarChart
+                  title="Where the 38 pull requests went"
+                  description="design-studio repo, 10–11 Dec 2026"
+                  data={prSplit}
+                  x="area"
+                  xLabel="Area"
+                  series={[{ key: 'prs', label: 'Pull requests' }]}
+                  orientation="horizontal"
+                  highlight="Design system"
+                  format={(v) => String(Math.round(v))}
+                  height={180}
+                />
+              </div>
+            </Col>
+          </Grid>
+        </Section>
+
+        <Section id="work" label="Selected work" title="Built with agents, shipped with care">
+          <Stack gap={8}>
+            <Project p={monodot} aside={<BrandDemo />} />
+            <Divider />
+            <Project p={video} aside={<Pipeline />} />
+            <Divider />
+            <Grid>
+              <Col span={4} sm={8} md={6}><Project p={channel} /></Col>
+              <Col span={4} sm={8} md={6}><Project p={pulse} /></Col>
+            </Grid>
+          </Stack>
+        </Section>
+
+        <Section id="skills" label="Skills" title="What I work with">
+          <Grid>
+            {skills.map((s) => (
+              <Col key={s.group} span={4} sm={8} md={s.lead ? 12 : 4}>
+                <Stack gap={3} className={s.lead ? 'pf-skill-lead' : 'pf-skill'}>
+                  <Text variant="label" tone={s.lead ? undefined : 'secondary'} as="h3">{s.group}</Text>
+                  <div className="pf-chips">{s.items.map((i) => <Chip key={i} label={i} selected={s.lead} />)}</div>
+                </Stack>
+              </Col>
+            ))}
+          </Grid>
+        </Section>
+
+        <Section id="experience" label="Experience" title="11 years of production before the agents">
           <Grid>
             <Col span={4} sm={8} md={8}>
-              <Stack gap={4}>
-                {about.map((p) => <Text key={p.slice(0, 20)} className="pf-prose">{p}</Text>)}
-              </Stack>
+              <Timeline
+                label="Work history"
+                className="pf-timeline"
+                items={experience.map((e, i) => ({
+                  id: e.company,
+                  current: i === 0,
+                  meta: e.period,
+                  title: e.role,
+                  subtitle: e.company,
+                  content: <Text variant="body-s" tone="secondary" className="pf-prose">{e.note}</Text>,
+                }))}
+              />
             </Col>
             <Col span={4} sm={8} md={4}>
               <Card label="Education">
@@ -127,93 +313,11 @@ export default function App() {
           </Grid>
         </Section>
 
-        <Section id="work" label="Selected work" title="Things I designed, led or shipped">
-          <Grid>
-            {work.map((w) => (
-              <Col key={w.id} span={4} sm={4} md={4}>
-                <Card className="pf-work">
-                  <Stack direction="row" justify="space-between" align="center" gap={2}>
-                    <Text variant="label" tone="secondary">{w.tag}</Text>
-                    <Stack direction="row" gap={2} align="center">
-                      <Verify note={w.review} />
-                      <Text variant="caption" tone="secondary">{w.year}</Text>
-                    </Stack>
-                  </Stack>
-                  <Text variant="heading" as="h3">{w.title}</Text>
-                  <Text variant="body-s" tone="secondary">{w.body}</Text>
-                </Card>
-              </Col>
-            ))}
-            <Col span={4} sm={8} md={12}>
-              <div className="pf-next">
-                <Stack gap={2}>
-                  <Stack direction="row" gap={2} align="center"><Badge variant="outline">Planned</Badge><Text variant="label" tone="secondary">Open source</Text></Stack>
-                  <Text variant="heading" as="h3">{next.title}</Text>
-                  <Text variant="body-s" tone="secondary">{next.body}</Text>
-                </Stack>
-              </div>
-            </Col>
-          </Grid>
-        </Section>
-
-        <Section id="experience" label="Experience" title="11+ years, three companies">
-          <Timeline
-            label="Work history"
-            className="pf-timeline"
-            items={experience.map((e, i) => ({
-              id: e.company,
-              current: i === 0,
-              meta: `${e.period} · ${e.place}`,
-              title: <>{e.role} <Verify note={e.review} /></>,
-              subtitle: e.company,
-              content: (
-                <div className="pf-role-body">
-                  {e.progression && <Text variant="body-s" tone="secondary">{e.progression}</Text>}
-                  {e.groups.map((g, gi) => (
-                    <div key={gi} className="pf-group">
-                      {g.title && (
-                        <Stack direction="row" gap={2} align="center" wrap>
-                          <Text variant="body" as="h4" className="pf-group-t">{g.title}</Text>
-                          <Verify note={g.review} />
-                        </Stack>
-                      )}
-                      <ul className="pf-points">
-                        {g.points.map((p) => <li key={p}>{p}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                  <div className="pf-chips" aria-label="Stack">
-                    {e.stack.map((s) => <Chip key={s} label={s} />)}
-                  </div>
-                </div>
-              ),
-            }))}
-          />
-        </Section>
-
-        <Section id="skills" label="Skills" title="What I work with">
-          <Grid>
-            {skills.map((s) => (
-              <Col key={s.group} span={4} sm={4} md={s.group === 'AI' ? 12 : 6}>
-                <Stack gap={3}>
-                  <Stack direction="row" gap={2} align="center">
-                    <Text variant="label" tone="secondary" as="h3">{s.group}</Text>
-                    <Verify note={s.review} />
-                  </Stack>
-                  <div className="pf-chips">{s.items.map((i) => <Chip key={i} label={i} />)}</div>
-                  {s.group === 'AI' && <Text variant="body-s" tone="secondary">Proficient with LLMs, RAG, AI agents and MCP. Next: an open-source MCP server and write-ups on what works in enterprise settings.</Text>}
-                </Stack>
-              </Col>
-            ))}
-          </Grid>
-        </Section>
-
-        <Section id="writing" label="Writing & leadership" title="What I write about">
+        <Section id="writing" label="Writing" title="What I write about">
           <Grid>
             {pillars.map((p) => (
-              <Col key={p.n} span={4} sm={8} md={4}>
+              <Col key={p.title} span={4} sm={8} md={4}>
                 <Stack gap={2} className="pf-pillar">
-                  <span className="pf-num" aria-hidden="true">{p.n}</span>
                   <Text variant="heading" as="h3">{p.title}</Text>
                   <Text variant="body-s" tone="secondary">{p.body}</Text>
                 </Stack>
@@ -223,7 +327,7 @@ export default function App() {
           <Text variant="body-s" tone="secondary" className="pf-soon">First articles coming soon. Follow on LinkedIn to read them.</Text>
         </Section>
 
-        <Section id="contact" label="Contact" title="Let’s talk">
+        <Section id="contact" label="Contact" title="Building with agents? Let’s compare notes.">
           <Grid>
             <Col span={4} sm={8} md={6}>
               <Text className="pf-prose">The fastest way to reach me is a LinkedIn message.</Text>
@@ -236,10 +340,7 @@ export default function App() {
                       <Icon name={`brand-${l.id}`} size="sm" className="pf-link-icon" />
                       <Text variant="label" tone="secondary" as="span">{l.label}</Text>
                     </Stack>
-                    <Stack direction="row" gap={2} align="center">
-                      <Link href={l.href}>{l.handle}</Link>
-                      <Verify note={l.review} />
-                    </Stack>
+                    <Link href={l.href}>{l.handle}</Link>
                   </li>
                 ))}
               </ul>
@@ -251,7 +352,7 @@ export default function App() {
         <Container>
           <Divider />
           <Stack direction="row" justify="space-between" wrap gap={3}>
-            <Text variant="caption" tone="secondary">© 2026 {person.name}</Text>
+            <Text variant="caption" tone="secondary">© 2026 {person.name} · Built with Monodot</Text>
             <Text variant="caption" tone="secondary">{person.location}</Text>
           </Stack>
         </Container>
