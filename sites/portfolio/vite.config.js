@@ -7,4 +7,5 @@ export default defineConfig({
   plugins: [react()],
   resolve: { dedupe: ['react', 'react-dom'] },
   build: { outDir: 'dist', assetsInlineLimit: 0 },
+  ssr: { noExternal: ['@studio/monodot-react'] },
 });

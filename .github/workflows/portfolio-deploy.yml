@@ -1,0 +1,65 @@
+name: Portfolio deploy
+
+# Builds sites/portfolio and deploys it to Cloudflare Pages.
+# Does nothing until these are set in the repo settings (Settings → Secrets and variables → Actions):
+#   secrets.CLOUDFLARE_API_TOKEN   (Cloudflare API token with "Cloudflare Pages: Edit")
+#   secrets.CLOUDFLARE_ACCOUNT_ID
+#   vars.CF_PAGES_PROJECT          (Pages project name, e.g. yashodhar-site)
+#   vars.SITE_URL                  (public origin, e.g. https://yashodhar.dev)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sites/portfolio/**'
+      - 'packages/react/src/**'
+      - 'brands/**'
+      - '.github/workflows/portfolio-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && vars.CF_PAGES_PROJECT != '' && vars.SITE_URL != '' }}
+    steps:
+      - name: Skip until Cloudflare is configured
+        if: env.HAS_TOKEN != 'true'
+        run: echo "Cloudflare secrets/vars not set; nothing deployed."
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/react/package-lock.json
+            sites/portfolio/package-lock.json
+      - name: Install and build
+        if: env.HAS_TOKEN == 'true'
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          VITE_REVIEW: '0'
+        run: |
+          npm ci
+          npm ci --prefix packages/react
+          npm ci --prefix sites/portfolio
+          npm run build
+          npm --prefix sites/portfolio run build
+          npm --prefix sites/portfolio test
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy sites/portfolio/dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main

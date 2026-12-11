@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
   Container, Grid, Col, Stack, Text, Link, Button, IconButton, Badge, Chip, Card, Divider, Tooltip, Icon,
-  SiteHeader, Timeline, SegmentedControl, Toggle, Progress, useTheme,
+  Timeline, SegmentedControl, Toggle, Progress,
 } from '@studio/monodot-react';
+import { Shell, useHref } from './Shell.jsx';
 import {
   person, links, runLog, stats, platform, sow, shift, loop, side, skills, experience, awards, pillars, education,
 } from './content.js';
@@ -17,31 +18,6 @@ function Verify({ note }) {
         <Badge variant="outline">Verify</Badge>
       </span>
     </Tooltip>
-  );
-}
-
-const NAV = [
-  { id: 'impact', label: 'Impact' },
-  { id: 'teams', label: 'Teams' },
-  { id: 'built', label: 'Built' },
-  { id: 'contact', label: 'Contact' },
-];
-
-function Header({ theme, onTheme }) {
-  return (
-    <SiteHeader
-      label="Sections"
-      brand={<a href="#top" className="pf-mark" aria-label={`${person.name}, home`}><span aria-hidden="true">{person.initials}</span></a>}
-      links={NAV.map((n) => ({ label: n.label, href: `#${n.id}` }))}
-      actions={
-        <IconButton
-          icon={theme === 'dark' ? 'sun' : 'moon'}
-          label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          variant="ghost"
-          onClick={onTheme}
-        />
-      }
-    />
   );
 }
 
@@ -62,9 +38,10 @@ function Section({ id, label, title, intro, children }) {
 
 /* Hero session log: lines appear once, then it stops. Static under reduced motion. */
 function RunLog() {
-  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [shown, setShown] = useState(reduce ? runLog.length : 0);
+  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [shown, setShown] = useState(0);
   useEffect(() => {
+    if (reduce && shown < runLog.length) { setShown(runLog.length); return undefined; }
     if (shown >= runLog.length) return undefined;
     const t = setTimeout(() => setShown((n) => n + 1), shown === 0 ? 400 : 560);
     return () => clearTimeout(t);
@@ -164,16 +141,29 @@ function SideProject({ p, aside }) {
   );
 }
 
-export default function App() {
-  // Nothing saved: follow the OS (matches the pre-paint script in index.html).
-  const { theme, setTheme } = useTheme({ fallback: 'system' });
-  const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+function PostList({ posts }) {
+  const href = useHref();
+  return (
+    <ul className="pf-posts">
+      {posts.map((p) => (
+        <li key={p.slug}>
+          <a className="pf-post-a" href={href(`blog/${p.slug}/`)}>
+            <Text variant="caption" tone="secondary" as="span">{p.dateText}{p.youtube ? ' · video' : ''}</Text>
+            <Text variant="heading" as="span" className="pf-post-t">{p.title}</Text>
+            <Text variant="body-s" tone="secondary" as="span">{p.description}</Text>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+export { PostList };
+
+export default function App({ posts = [] }) {
+  const href = useHref();
   const [monodot, video] = side;
   return (
-    <>
-      <a href="#main" className="pf-skip">Skip to content</a>
-      <Header theme={theme} onTheme={toggle} />
-      <main id="main">
+    <Shell>
         {/* Hero */}
         <section id="top" className="pf-hero" aria-labelledby="hero-h">
           <div className="pf-dotfield" aria-hidden="true" />
@@ -355,7 +345,9 @@ export default function App() {
               </Col>
             ))}
           </Grid>
-          <Text variant="body-s" tone="secondary" className="pf-soon">First articles coming soon. Follow on LinkedIn to read them.</Text>
+          {posts.length > 0
+            ? <Stack gap={4} className="pf-soon"><PostList posts={posts.slice(0, 3)} /><Link href={href('blog/')} external={false}>All writing</Link></Stack>
+            : <Text variant="body-s" tone="secondary" className="pf-soon">First articles coming soon. Follow on LinkedIn to read them.</Text>}
         </Section>
 
         <Section id="contact" label="Contact" title="Taking your team agentic? Let’s talk.">
@@ -378,16 +370,6 @@ export default function App() {
             </Col>
           </Grid>
         </Section>
-      </main>
-      <footer className="pf-footer">
-        <Container>
-          <Divider />
-          <Stack direction="row" justify="space-between" wrap gap={3}>
-            <Text variant="caption" tone="secondary">© 2026 {person.name} · Built with Monodot</Text>
-            <Text variant="caption" tone="secondary">{person.location}</Text>
-          </Stack>
-        </Container>
-      </footer>
-    </>
+    </Shell>
   );
 }

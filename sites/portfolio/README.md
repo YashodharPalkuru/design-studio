@@ -1,7 +1,7 @@
 # Portfolio site (Monodot real-world test)
 
-One-page personal branding site for Yashodhar Palkuru, built with `@studio/monodot-react` and Monodot tokens.
-Not deployed anywhere. Review build shows "Verify" badges on claims that need confirmation.
+Personal site and blog for Yashodhar Palkuru, built with `@studio/monodot-react` and Monodot tokens.
+Pre-rendered static pages (home, /blog/, posts), RSS, sitemap. Going public: see `DEPLOY.md`. Posts live in `content/posts/`. Review build shows "Verify" badges on claims that need confirmation.
 
 ```bash
 npm ci            # links ../../packages/react (Monodot 0.7.0)
