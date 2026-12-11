@@ -2,7 +2,7 @@ import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
 import { ticks as niceTicks } from '../geometry.ts';
-import { useBit, useProgress, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useStart, type At } from '../context.tsx';
 import { Head } from './Arrow.tsx';
 import { useBox, type Box } from './layout.tsx';
 
@@ -16,7 +16,7 @@ export type TimelineEvent = { at: number; year?: string; label: string; sub?: st
  * Events appear in order, or on their voice cue when `cue` is set.
  */
 export function Timeline({ events, from, to, tickStep, title, at, box }: { events: TimelineEvent[]; from?: number; to?: number; tickStep?: number; title?: string; at?: At; box?: Box }) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at, 100);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 100);
   const b = useBox(box ?? { y: 260, h: 560 });
   const vals = events.map((e) => e.at);
   const span = Math.max(...vals) - Math.min(...vals) || 1;
@@ -66,7 +66,7 @@ export function Timeline({ events, from, to, tickStep, title, at, box }: { event
 }
 
 function TimelineMark({ e, i, level, x, axisY, b, start, frame }: { e: TimelineEvent; i: number; level: number; x: number; axisY: number; b: { h: number }; start: number; frame: number }) {
-  const t = useBit();
+  const t = useVideo();
   const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   const above = i % 2 === 0; const reach = b.h * (0.2 + level * 0.17); const lead = reach * p; const dotR = t.px(e.highlight ? 16 : 11);
   const col = e.highlight ? t.c.accent : t.c.ink;

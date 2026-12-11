@@ -3,7 +3,7 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens, { type TypeName } from '../tokens.ts';
-import { useBit, useEnter, useProgress, useStart, type At } from '../context.tsx';
+import { useVideo, useEnter, useProgress, useStart, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from '../components/layout.tsx';
 import { DrawnArrow } from '../components/Arrow.tsx';
 import { formatParts, type Currency, type FormatOpts, type NumSystem, type UnitStyle } from './format.ts';
@@ -21,7 +21,7 @@ function lockFor(value: number, o: FormatOpts) {
 
 /** Number with its parts styled: symbol and digits in the number face, unit word smaller in the reading face. */
 function NumberLine({ parts, size, color, unitColor }: { parts: ReturnType<typeof formatParts>; size: TypeName; color: string; unitColor?: string }) {
-  const t = useBit(); const ns = t.text(size);
+  const t = useVideo(); const ns = t.text(size);
   const short = /^\s?(K|M|B|T|L|Cr|L Cr)$/.test(parts.unit); // en abbreviations sit at half height; words smaller
   const unitStyle = { ...(short ? t.text(size) : t.text('h2')), fontSize: ns.fontSize * (short ? 0.5 : 0.36), letterSpacing: '0em', color: unitColor ?? color, marginLeft: short ? '0.06em' : '0.08em' };
   return (
@@ -36,7 +36,7 @@ export type CounterProps = NumOpts & { value: number; from?: number; label?: str
 
 /** Count-up for money and counts: ₹12.5 L, $4.2B, 1,40,00,00,000. Unit locks to the final value; digits are tabular. */
 export function Counter({ value, from = 0, currency, compact, system, decimals, label, kicker, accent = true, size = 'number', align = 'left', ms = tokens.motion.duration.count, at, box }: CounterProps) {
-  const t = useBit(); const start = useStart(at, 100);
+  const t = useVideo(); const start = useStart(at, 100);
   const p = useProgress(start, ms, 'standard');
   const o = lockFor(value, { lang: t.lang, currency, compact, system, decimals });
   const now = formatParts(from + (value - from) * p, o); const fin = formatParts(value, o);
@@ -59,7 +59,7 @@ export type BigRevealProps = NumOpts & { value: number; kicker?: string; label?:
 
 /** The big moment: digits roll like a slot and land left → right (or stamp in), then an underline draws and a comparison line rises. */
 export function BigReveal({ value, currency, compact, system, decimals, kicker, label, compare, style = 'roll', size = 'number', align = 'center', at, box }: BigRevealProps) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at, 150);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 150);
   const parts = formatParts(value, { lang: t.lang, currency, compact, system, decimals });
   const ns = t.text(size); const color = t.c.ink;
   const chars = [...`${parts.sign}${parts.currency}${parts.number}`];
@@ -95,7 +95,7 @@ export function BigReveal({ value, currency, compact, system, decimals, kicker, 
 
 /** One digit column: spins two full turns and settles on `digit` with an ease-out (no overshoot, so it reads). */
 function RollDigit({ digit, start, ms }: { digit: number; start: number; ms: number }) {
-  const t = useBit(); const frame = useCurrentFrame();
+  const t = useVideo(); const frame = useCurrentFrame();
   const p = t.ease.standard(Math.min(1, Math.max(0, (frame - start) / ms)));
   const turns = 2; const total = turns * 10 + digit;
   const pos = p * total;
@@ -125,7 +125,7 @@ export function convertValue(value: number, from: string, to: string, rate?: { v
 
 /** "5 mi → 8.047 km": source on the left, arrow draws, each target counts up in turn. Rate line underneath (with date for money). */
 export function UnitConvert({ value, from, to, rate, decimals, compact, showRate = true, label, at, box }: UnitConvertProps) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
   const targets = Array.isArray(to) ? to : [to];
   const fmt = (v: number, u: string, d?: number) => {
     const money = isMoney(u);
@@ -162,7 +162,7 @@ export function UnitConvert({ value, from, to, rate, decimals, compact, showRate
 }
 
 function Target({ v, u, opts, x, y, w, h, start, first, unitStyle }: { v: number; u: string; opts: FormatOpts; x: number; y: number; w: number; h: number; start: number; first: boolean; unitStyle: React.CSSProperties }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.count - 400, 'standard'); const e = useEnter(start);
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.count - 400, 'standard'); const e = useEnter(start);
   const lock = lockFor(v, opts);
   const parts = formatParts(v * p, lock);
   return (
@@ -197,7 +197,7 @@ export function ScaleLadder(props: ScaleLadderProps) {
 }
 
 function useStepStarts(steps: LadderStep[], start: number, stepMs: number) {
-  const t = useBit(); const out: number[] = [];
+  const t = useVideo(); const out: number[] = [];
   steps.forEach((s, i) => { const own = s.cue && t.cues[s.cue] != null ? t.cues[s.cue] : start + i * t.ms(stepMs); out.push(i && !(s.cue && t.cues[s.cue] != null) ? Math.max(own, out[i - 1] + t.ms(300)) : own); });
   return out;
 }
@@ -213,7 +213,7 @@ function ratioText(a: number, b: number, lang: 'en' | 'hi' | 'te') {
 }
 
 function Stairs({ steps, unit, currency, ratios = true, title, stepMs = 1200, at, box }: ScaleLadderProps) {
-  const t = useBit(); const start = useStart(at, 200); const b = useBox(box ?? { y: 200, h: 700 });
+  const t = useVideo(); const start = useStart(at, 200); const b = useBox(box ?? { y: 200, h: 700 });
   const starts = useStepStarts(steps, start, stepMs);
   const logs = steps.map((s) => Math.log10(Math.max(s.value, 1e-300)));
   const lo = Math.min(...logs), hi = Math.max(...logs);
@@ -232,7 +232,7 @@ function Stairs({ steps, unit, currency, ratios = true, title, stepMs = 1200, at
 }
 
 function Stair({ s, x, w, base, h, start, text, ratio }: { s: LadderStep; i: number; x: number; w: number; base: number; h: number; start: number; text: string; ratio: string; prevH: number; gap: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow + 200, 'standard'); const lab = useEnter(start + t.ms(250)); const rp = useProgress(start + t.ms(100), tokens.motion.duration.base, 'enter');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow + 200, 'standard'); const lab = useEnter(start + t.ms(250)); const rp = useProgress(start + t.ms(100), tokens.motion.duration.base, 'enter');
   const hl = s.highlight; const fill = hl ? t.c.accent : t.c.ink;
   return (
     <>
@@ -249,7 +249,7 @@ function Stair({ s, x, w, base, h, start, text, ratio }: { s: LadderStep; i: num
 }
 
 function Squares({ steps, unit, currency, title, stepMs = 1600, at, box }: ScaleLadderProps) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box ?? { y: 160, h: 760 });
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box ?? { y: 160, h: 760 });
   const starts = useStepStarts(steps, start, stepMs);
   const sides = steps.map((s) => Math.sqrt(Math.max(s.value, 0))); // area-true: side ∝ √value
   // Zoom: the view fits the largest square landed so far; eases between steps.
@@ -278,7 +278,7 @@ function Squares({ steps, unit, currency, title, stepMs = 1600, at, box }: Scale
 }
 
 function Square({ side, x, y, start, current, highlight }: { side: number; x: number; y: number; start: number; current: boolean; highlight: boolean }) {
-  const t = useBit(); const frame = useCurrentFrame(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
+  const t = useVideo(); const frame = useCurrentFrame(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   const sz = side * (0.6 + 0.4 * p);
   if (sz < 0.5 || frame < start) return null;
   const hl = highlight || current;
@@ -286,7 +286,7 @@ function Square({ side, x, y, start, current, highlight }: { side: number; x: nu
 }
 
 function SquareReadout({ s, start, current, text, ratio }: { s: LadderStep; start: number; current: boolean; text: string; ratio: string }) {
-  const t = useBit(); const e = useEnter(start + t.ms(200));
+  const t = useVideo(); const e = useEnter(start + t.ms(200));
   return (
     <div style={{ ...e, opacity: e.opacity * (current ? 1 : 0.45) }}>
       <div style={{ ...t.text('numberS'), fontSize: t.px(current ? 120 : 64), color: current ? t.c.accentText : t.c.ink, whiteSpace: 'nowrap' }}>{text}</div>

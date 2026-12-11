@@ -1,11 +1,11 @@
 import React from 'react';
-import { useBit } from '../context.tsx';
+import { useVideo } from '../context.tsx';
 
 /** Box in 1080-reference px from the frame's top-left. Omit to fill the safe area. */
 export type Box = { x?: number; y?: number; w?: number; h?: number };
 
 export function useBox(box?: Box) {
-  const t = useBit();
+  const t = useVideo();
   const x = box?.x != null ? t.px(box.x) : t.safe.x;
   const y = box?.y != null ? t.px(box.y) : t.safe.y;
   const w = box?.w != null ? t.px(box.w) : t.safe.x + t.safe.w - x;

@@ -30,9 +30,12 @@ export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weig
 
 let loading: Promise<unknown> | null = null;
 /** Register every face once per bundle. Safe to call from many components. */
-export function loadBitFonts(): Promise<unknown> {
+export function loadFonts(): Promise<unknown> {
   if (loading) return loading;
   loading = Promise.all([import('@remotion/fonts'), import('remotion')]).then(([{ loadFont }, { staticFile }]) =>
     Promise.all(fontFiles.map((f) => loadFont({ family: f.family, url: staticFile(`fonts/bit/${f.file}`), weight: String(f.weight), unicodeRange: f.unicodeRange, format: 'woff2' }))));
   return loading;
 }
+
+/** @deprecated Use loadFonts. Kept until 0.3. */
+export const loadBitFonts = loadFonts;

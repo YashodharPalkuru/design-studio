@@ -1,9 +1,9 @@
 // Storyboard schema entries for the number + map pieces. schema.ts spreads numberMapProps(...) into its component list,
 // passing its shared Text / At / Box so the JSON Schema keeps one $defs entry for each.
 import { z } from 'zod';
-import { MAPS } from '../maps/index.ts';
-import { findRegionId } from '../maps/find.ts';
-import { UNITS, UNIT_IDS } from './units.ts';
+import { MAPS } from '../../video-core/maps/index.ts';
+import { findRegionId } from '../../video-core/maps/find.ts';
+import { UNITS, UNIT_IDS } from '../../video-core/data-viz/units.ts';
 
 type Shared = { Text: z.ZodType; At: z.ZodType; Box: z.ZodType };
 

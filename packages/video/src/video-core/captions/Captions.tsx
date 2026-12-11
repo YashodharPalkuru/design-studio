@@ -2,13 +2,13 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, spring, useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit } from '../context.tsx';
+import { useVideo } from '../context.tsx';
 import { CAPTION_STYLE, captionBox, captionPalette, fontPx, type CaptionStyleName } from './style.ts';
 import { activeIndex, pageOptions, paginate, type Word } from './paginate.ts';
 
 /** words: seconds from the start of the enclosing Sequence (plan.words for a scene). */
 export function Captions({ words, style: name = 'karaoke' }: { words: Word[]; style?: CaptionStyleName }) {
-  const t = useBit(); const frame = useCurrentFrame(); const sec = frame / t.fps;
+  const t = useVideo(); const frame = useCurrentFrame(); const sec = frame / t.fps;
   const format = t.vertical ? 'vertical' : 'landscape';
   const st = CAPTION_STYLE[name];
   const pages = useMemo(() => paginate(words, pageOptions(name, t.lang, format, t.width, t.height)), [words, name, t.lang, format, t.width, t.height]);

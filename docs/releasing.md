@@ -6,9 +6,10 @@ Private packages on **GitHub Packages** (npm registry). Nothing is published unt
 |---|---|---|
 | `@studio/monodot-react` | `@yashodharpalkuru/monodot-react` | `https://npm.pkg.github.com` |
 | `@studio/monodot-react-native` | `@yashodharpalkuru/monodot-react-native` | same |
-| `@studio/monodot-video` | `@yashodharpalkuru/monodot-video` | same |
+| `@studio/video-core` | `@yashodharpalkuru/video-core` | same |
+| `@studio/video-math` | `@yashodharpalkuru/video-math` | same |
 
-`@studio/monodot-video` is the Remotion video kit (`packages/video/src/bit/`, built to `lib/` by `scripts/build-lib.mjs` on prepack). It ships tokens, theme, fonts, provider, components, motion, icons and diagram parts; peers `remotion` + `@remotion/fonts` 4.0.549. Fonts: call `copyFonts('public')` from `@studio/monodot-video/node` before bundling, then `loadBitFonts()` in the composition. Changesets: `npm run changeset -- video minor "Added: ..."`.
+`@studio/video-core` and `@studio/video-math` are the Remotion video kit, built from one source tree (`packages/video/src/video-core`, `src/video-math`) by `packages/video/scripts/build-lib.mjs` into `packages/video/dist/<name>/`, which the release tooling stages. Core ships tokens, theme, fonts, provider, components, motion, icons, diagrams, numbers, maps and captions with no runtime dependencies; maths depends on MathJax and mathjs and peers on the core. Peers: `remotion` + `@remotion/fonts` 4.0.549. Fonts: call `copyFonts('public')` from `@studio/video-core/node` before bundling, then `loadFonts()` in the composition. Changesets: `npm run changeset -- video minor "Added: ..."` or `-- math ...`.
 
 Why the name changes: GitHub Packages only accepts a scope equal to the repo owner. The source keeps `@studio/…`, so apps install with an npm alias and their imports stay `@studio/monodot-react` (see [Consume the package](#consume-the-package)).
 

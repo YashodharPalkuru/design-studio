@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { formatNumber, formatParts, group, sayNumber, unitFor } from '../src/video-core/data-viz/format.ts';
 import { convert, rateOf, UNITS } from '../src/video-core/data-viz/units.ts';
-import { numberMapProps } from '../src/video-core/data-viz/schema.ts';
+import { numberMapProps } from '../src/bit/storyboard/number-map-schema.ts';
 import { Story, toJsonSchema, COMPONENTS } from '../src/bit/storyboard/schema.ts';
 import { MAPS, focusBox, findRegion, project } from '../src/video-core/maps/index.ts';
 import { fontFiles } from '../src/video-core/fonts.ts';

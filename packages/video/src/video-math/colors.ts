@@ -1,7 +1,7 @@
 // Variable colours for maths scenes: one hue per quantity, kept for the whole video (x is always v1).
 // Monodot's red accent stays reserved for "the answer / look here". Contrast >= 4.5:1 on bg and surface in both modes.
 // Prototype values (11 Dec 2026): would move into Monodot tokens if adopted.
-import type { Mode } from '../video-core/tokens.ts';
+import type { Mode } from '../video-core/index.ts';
 
 export const VAR_COLORS = {
   dark: { v1: '#F2A33A', v2: '#5B9BFF', v3: '#3FC28F', v4: '#C08CFF' },

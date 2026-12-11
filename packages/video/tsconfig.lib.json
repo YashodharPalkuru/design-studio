@@ -8,5 +8,5 @@
     "outDir": "lib",
     "types": []
   },
-  "include": ["src/bit/index.ts"]
+  "include": ["src/video-core/index.ts", "src/video-math/index.ts"]
 }

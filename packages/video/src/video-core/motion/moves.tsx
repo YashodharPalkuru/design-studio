@@ -8,7 +8,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { useBox, type Box } from '../components/layout.tsx';
 import { maskRise, popScale, spotlightDim } from './moves-math.ts';
 
@@ -28,7 +28,7 @@ export function PopIn({ at, children, origin = '50% 50%', style }: { at?: At; ch
 
 /** Draws an SVG path. d is in 1080-reference px; uses pathLength=1 so no measuring is needed. */
 export function DrawOn({ d, at, ms = tokens.motion.duration.draw, tone = 'ink', weight = 'base', dashed = false }: { d: string; at?: At; ms?: number; tone?: 'ink' | 'accent' | 'muted'; weight?: keyof typeof tokens.stroke; dashed?: boolean }) {
-  const t = useBit(); const start = useStart(at); const p = useProgress(start, ms, 'draw'); const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const t = useVideo(); const start = useStart(at); const p = useProgress(start, ms, 'draw'); const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const color = tone === 'accent' ? t.c.accent : tone === 'muted' ? t.c.lineStrong : t.c.ink;
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
@@ -43,7 +43,7 @@ export function DrawOn({ d, at, ms = tokens.motion.duration.draw, tone = 'ink', 
 
 /** Dim everything but `box` (1080-reference px). `until` (ms or cue) fades it back out. */
 export function Spotlight({ box, at, until, radius = tokens.radius.md }: { box: Required<Box>; at?: At; until?: At; radius?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at);
   const untilF = useStart(until ?? 0); const end = until == null ? Infinity : untilF; const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const p = useProgress(start, tokens.motion.duration.slow, 'standard');
   const q = Number.isFinite(end) ? t.ease.standard(Math.min(1, Math.max(0, (frame - end) / t.ms(tokens.motion.duration.base)))) : 0;
@@ -65,7 +65,7 @@ export function Spotlight({ box, at, until, radius = tokens.radius.md }: { box: 
 
 /** Marker under (or behind) inline text. Wraps a word or phrase. */
 export function Mark({ at, children, kind = 'under', ms = tokens.motion.duration.slow }: { at?: At; children: React.ReactNode; kind?: 'under' | 'fill'; ms?: number }) {
-  const t = useBit(); const start = useStart(at); const p = useProgress(start, ms, 'draw');
+  const t = useVideo(); const start = useStart(at); const p = useProgress(start, ms, 'draw');
   return (
     <span style={{ position: 'relative', display: 'inline-block' }}>
       <span style={{

@@ -1,4 +1,4 @@
-// Bit Explorer channel tokens. Every number a scene uses comes from here.
+// Video kit tokens (Monodot defaults; channels override colours via VideoProvider). Every number a scene uses comes from here.
 // Sizes are px at the 1080-px reference edge (height for 16:9, width for 9:16); theme.ts scales them.
 // Colours are Monodot's (brands/monodot); test/bit.test.ts fails if they drift.
 

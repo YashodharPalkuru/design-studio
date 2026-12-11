@@ -62,7 +62,7 @@ The 6 proof scenes map to: Bars → `BarChart`, Timeline → `Timeline`, Lanes �
 
 `at` on any component = a cue id (from `{{cue}}` in narration) or a delay in ms.
 
-## Avatar v2 (`src/bit/avatar/rig.ts`, `components/Avatar.tsx`)
+## Avatar v2 (`src/bit/avatar/rig.ts`, `avatar/Avatar.tsx`)
 
 One character, drawn in code (no AI art, nothing traced). Rig data is pure TypeScript, so tests check it.
 

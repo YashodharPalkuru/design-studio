@@ -2,11 +2,10 @@
 // All sizes are px at 1080 reference, in the same space as <Camera> world.
 import React, { createContext, useContext } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../video-core/context.tsx';
-import { ticks } from '../video-core/geometry.ts';
+import { useVideo, useStart, ticks, tokens } from '../video-core/index.ts';
+import type { At } from '../video-core/index.ts';
 import { smooth, span, thereAndBack } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 import { axesMap, plotPath } from './plot.ts';
@@ -18,7 +17,7 @@ const AxesCtx = createContext<Map | null>(null);
 export const useAxes = () => { const m = useContext(AxesCtx); if (!m) throw new Error('Put plots inside <Axes>'); return m; };
 
 export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, children }: { x: [number, number]; y: [number, number]; box: { x: number; y: number; w: number; h: number }; at?: At; ms?: number; grid?: boolean; labels?: boolean; children?: React.ReactNode }) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at);
   const { ux, uy } = axesMap(x, y, box);
   const map: Map = { ux, uy, sx: (v) => t.px(ux(v)), sy: (v) => t.px(uy(v)), x, y };
   const p = span(frame, start, t.ms(ms));
@@ -53,7 +52,7 @@ export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, chi
 
 /** A function graph that draws on from left to right. */
 export function Plot({ f, domain, tone = 'v2', at, ms = 1400, width = SW('plot') }: { f: (x: number) => number; domain?: [number, number]; tone?: MathTone; at?: At; ms?: number; width?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
   const p = span(frame, start, t.ms(ms));
   if (p <= 0) return null;
   const [lo, hi] = domain ?? a.x;
@@ -67,7 +66,7 @@ export function Plot({ f, domain, tone = 'v2', at, ms = 1400, width = SW('plot')
 
 /** Straight segment in data space, drawn on; dashed for guides. */
 export function Segment({ from, to, tone = 'ink2', at, ms = 900, dashed = false, width = SW('guide') }: { from: [number, number]; to: [number, number]; tone?: MathTone; at?: At; ms?: number; dashed?: boolean; width?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const a = useAxes(); const start = useStart(at);
   const p = span(frame, start, t.ms(ms)); if (p <= 0) return null;
   const x1 = a.sx(from[0]), y1 = a.sy(from[1]); const x2 = x1 + (a.sx(to[0]) - x1) * p, y2 = y1 + (a.sy(to[1]) - y1) * p;
   return (
@@ -82,7 +81,7 @@ export function Segment({ from, to, tone = 'ink2', at, ms = 900, dashed = false,
  * pulseAt: a there-and-back scale pulse, e.g. when it lands on the answer.
  */
 export function TrackerDot({ f, from, to, at, ms = 1800, tone = 'v1', landTone, readout, decimals = 2, pulseAt, appearMs = 300 }: { f: (x: number) => number; from: number; to: number; at?: At; ms?: number; tone?: MathTone; landTone?: MathTone; readout?: string | ((x: number, y: number) => string); decimals?: number; pulseAt?: At; appearMs?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const a = useAxes();
+  const t = useVideo(); const frame = useCurrentFrame(); const a = useAxes();
   const start = useStart(at); const pulse = useStart(pulseAt ?? -1);
   const appear = span(frame, start - t.ms(appearMs), t.ms(appearMs));
   if (appear <= 0) return null;

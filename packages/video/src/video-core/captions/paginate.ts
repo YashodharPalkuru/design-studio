@@ -1,7 +1,8 @@
 // Word timestamps -> caption pages (what is on screen at once) -> lines. Pure.
 // Words come from the storyboard voice timing (plan.words: seconds from scene start, including the lead pad).
 import type { Lang } from '../tokens.ts';
-import type { Plan } from '../../bit/storyboard/plan.ts';
+/** The timing a caption track needs: any storyboard engine's plan fits (frames for from/duration, seconds for words). */
+export type CaptionPlan = { lang: Lang; fps: number; scenes: Array<{ from: number; duration: number; words: Array<{ text: string; start: number; end: number }> }> };
 import { CAPTION_STYLE, charsPerLine, glyphs, type CaptionStyleName, type Format } from './style.ts';
 
 export type Word = { text: string; start: number; end: number };
@@ -67,7 +68,7 @@ export function activeIndex(page: Page, sec: number) {
 }
 
 /** Whole-video cues (ms) from a plan: one cue per page, scene offsets added. Feeds toSrt / toVtt. */
-export function planCues(plan: Plan, style: CaptionStyleName, format: Format, width = format === 'vertical' ? 1080 : 1920, height = format === 'vertical' ? 1920 : 1080): Cue[] {
+export function planCues(plan: CaptionPlan, style: CaptionStyleName, format: Format, width = format === 'vertical' ? 1080 : 1920, height = format === 'vertical' ? 1920 : 1080): Cue[] {
   const o = pageOptions(style, plan.lang, format, width, height); const cues: Cue[] = [];
   for (const sc of plan.scenes) {
     const off = sc.from / plan.fps;

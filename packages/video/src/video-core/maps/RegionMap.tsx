@@ -3,7 +3,7 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { useBox, type Box } from '../components/layout.tsx';
 import { formatParts, type Currency } from '../data-viz/format.ts';
 import { MAPS } from './index.ts';
@@ -29,7 +29,7 @@ export type RegionMapProps = {
 };
 
 /** Small fade + rise for labels (useEnter's rise is the scene-block size). */
-function useRise(start: number, px: number) { const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); return { opacity: p, transform: `translateY(${(1 - p) * t.px(px)}px)` }; }
+function useRise(start: number, px: number) { const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); return { opacity: p, transform: `translateY(${(1 - p) * t.px(px)}px)` }; }
 
 const hex = (c: string) => { const h = c.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
 const mix = (a: string, b: string, p: number) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * p).toString(16).padStart(2, '0')).join('');
@@ -39,7 +39,7 @@ const ZOOM_MS = tokens.motion.duration.slow + 500;
 
 /** View box at this frame: full map, then each zoom step eases to its regions. */
 function useView(map: MapData, zoom: MapZoom[], aspect: number, start: number) {
-  const t = useBit(); const frame = useCurrentFrame();
+  const t = useVideo(); const frame = useCurrentFrame();
   const [vx, vy, vw, vh] = map.viewBox;
   const all: [number, number, number, number] = vw / vh > aspect ? [vx, vy - (vw / aspect - vh) / 2, vw, vw / aspect] : [vx - (vh * aspect - vw) / 2, vy, vh * aspect, vh];
   let view = all;
@@ -56,7 +56,7 @@ function useView(map: MapData, zoom: MapZoom[], aspect: number, start: number) {
 }
 
 export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], markers = [], title, context = true, at, box }: RegionMapProps) {
-  const t = useBit(); const start = useStart(at, 0);
+  const t = useVideo(); const start = useStart(at, 0);
   const map = MAPS[id];
   const outer = useBox(box ?? { y: 80, h: 920 });
   // Title above and legend below get their own bands so they never sit on the map.
@@ -111,7 +111,7 @@ export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], 
 }
 
 function Region({ r, h, base, fill, stroke }: { r: MapRegion; h?: MapHighlight & { i: number }; base: number; fill: string; stroke: number }) {
-  const t = useBit();
+  const t = useVideo();
   const s = h ? (h.cue && t.cues[h.cue] != null ? t.cues[h.cue] : base + h.i * t.ms(tokens.motion.stagger * 3)) : 0;
   const p = useProgress(s, tokens.motion.duration.base, 'standard');
   const to = !h ? fill : h.tone === 'ink' ? t.c.ink : h.tone === 'soft' ? t.c.accentSoft : t.c.accent;
@@ -121,7 +121,7 @@ function Region({ r, h, base, fill, stroke }: { r: MapRegion; h?: MapHighlight &
 }
 
 function RegionLabel({ x, y, name, value, start }: { x: number; y: number; name: string; value?: string; start: number }) {
-  const t = useBit(); const e = useRise(start + t.ms(200), 16);
+  const t = useVideo(); const e = useRise(start + t.ms(200), 16);
   const halo = `0 0 ${t.px(6)}px ${t.c.bg}, 0 0 ${t.px(12)}px ${t.c.bg}, 0 0 ${t.px(3)}px ${t.c.bg}`;
   return (
     <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) ${e.transform}`, opacity: e.opacity, textAlign: 'center', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
@@ -132,7 +132,7 @@ function RegionLabel({ x, y, name, value, start }: { x: number; y: number; name:
 }
 
 function Marker({ m, x, y, r, start }: { m: MapMarker; x: number; y: number; r: number; start: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const s = useSpring(start, 'pop'); const e = useRise(start + t.ms(200), 12);
+  const t = useVideo(); const frame = useCurrentFrame(); const s = useSpring(start, 'pop'); const e = useRise(start + t.ms(200), 12);
   const color = m.tone === 'ink' ? t.c.ink : t.c.accent;
   const ring = Math.min(1, Math.max(0, (frame - start) / t.ms(900)));
   const text = m.display ?? (m.value != null ? formatParts(m.value, { lang: t.lang, compact: true }).text : '');
@@ -151,7 +151,7 @@ function Marker({ m, x, y, r, start }: { m: MapMarker; x: number; y: number; r: 
 }
 
 function Legend({ min, max, lo, hi, title, currency, compact }: { min: number; max: number; lo: string; hi: string; title?: string; currency?: Currency; compact?: boolean }) {
-  const t = useBit(); const e = useEnter(useStart(800));
+  const t = useVideo(); const e = useEnter(useStart(800));
   const f = (v: number) => formatParts(v, { lang: t.lang, currency, compact: compact ?? true }).text;
   return (
     <div style={{ position: 'absolute', right: 0, top: 0, width: t.px(480), ...e }}>

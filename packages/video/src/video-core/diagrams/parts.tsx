@@ -3,27 +3,27 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { Icon } from '../icons/Icon.tsx';
 import { polyline, slab, tangents, wavePath, type Pt, type WaveKind } from './math.ts';
 
 /** Full-frame SVG in reference px. */
 function Stage({ children }: { children: React.ReactNode }) {
-  const t = useBit();
+  const t = useVideo();
   return <svg width={t.width} height={t.height} viewBox={`0 0 ${t.width / t.s} ${t.height / t.s}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>{children}</svg>;
 }
 function Label({ x, y, text, align = 'left', tone = 'ink', size = 'labelS', opacity = 1, w = 520, backed = false }: { x: number; y: number; text: string; align?: 'left' | 'center' | 'right'; tone?: 'ink' | 'muted' | 'accent'; size?: 'label' | 'labelS' | 'h3'; opacity?: number; w?: number; backed?: boolean }) {
-  const t = useBit();
+  const t = useVideo();
   const left = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
   return <div style={{ position: 'absolute', left: t.px(left), top: t.px(y) - t.px(tokens.type[size].size * 0.65), width: t.px(w), textAlign: align, ...t.text(size), color: tone === 'accent' ? t.c.accentText : tone === 'muted' ? t.c.ink2 : t.c.ink, opacity }}>{backed ? <span style={{ background: t.c.bg, padding: `${t.px(4)}px ${t.px(10)}px` }}>{text}</span> : text}</div>;
 }
-const startOf = (t: ReturnType<typeof useBit>, cue: string | undefined, fallback: number) => (cue && t.cues[cue] != null ? t.cues[cue] : fallback);
+const startOf = (t: ReturnType<typeof useVideo>, cue: string | undefined, fallback: number) => (cue && t.cues[cue] != null ? t.cues[cue] : fallback);
 
 // ---------- Layers ----------
 export type LayerItem = { label: string; sub?: string; highlight?: boolean; cue?: string };
 /** Isometric stack (OSI model, chip layers, road build-up). Index 0 = bottom. explode = gaps open on a cue/delay. */
 export function Layers({ layers, x = 760, y = 800, w = 640, depth = 220, thick = 44, gap = 18, explode, at }: { layers: LayerItem[]; x?: number; y?: number; w?: number; depth?: number; thick?: number; gap?: number; explode?: At; at?: At }) {
-  const t = useBit(); const start = useStart(at, 100); const ex = useStart(explode, 1e6);
+  const t = useVideo(); const start = useStart(at, 100); const ex = useStart(explode, 1e6);
   const open = useProgress(ex, tokens.motion.duration.slow, 'standard');
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
@@ -32,7 +32,7 @@ export function Layers({ layers, x = 760, y = 800, w = 640, depth = 220, thick =
   );
 }
 function Slab({ l, i, x, y, w, depth, thick, start }: { l: LayerItem; i: number; x: number; y: number; w: number; depth: number; thick: number; start: number }) {
-  const t = useBit(); const s = useSpring(start, 'pop'); const p = Math.min(1, Math.max(0, s));
+  const t = useVideo(); const s = useSpring(start, 'pop'); const p = Math.min(1, Math.max(0, s));
   const dy = (1 - p) * -60; const g = slab(x, y + dy, w, depth, thick);
   const top = l.highlight ? t.c.accent : t.c.surface; const side = l.highlight ? t.c.accent : t.c.surface2;
   const sw = tokens.stroke.thin;
@@ -55,7 +55,7 @@ function Slab({ l, i, x, y, w, depth, thick, start }: { l: LayerItem; i: number;
 // ---------- SignalWave ----------
 /** Animated waveform. Draws in left → right, then scrolls at `speed` cycles/s. compare = a second, muted wave behind. */
 export function SignalWave({ kind = 'sine', compare, x = 160, y = 540, w = 1600, amp = 140, cycles = 3, speed = 0.5, label, axis = true, accent = true, at }: { kind?: WaveKind; compare?: WaveKind; x?: number; y?: number; w?: number; amp?: number; cycles?: number; speed?: number; label?: string; axis?: boolean; accent?: boolean; at?: At }) {
-  const t = useBit(); const frame = useCurrentFrame(); const { fps } = useVideoConfig();
+  const t = useVideo(); const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const start = useStart(at, 100); const draw = useProgress(start, tokens.motion.duration.draw * 1.5, 'draw');
   const phase = Math.max(0, frame - start) / fps * speed;
   const d = wavePath(kind, { x, y, w, amp, cycles, phase: -phase });
@@ -79,7 +79,7 @@ export type FlowPath = { points: Pt[]; highlight?: boolean; cue?: string; revers
 export type FlowPart = { icon: string; x: number; y: number; size?: number; label?: string; labelDx?: number; labelDy?: number; cue?: string };
 /** Wires or pipes that draw in, then carry moving current dots / fluid dashes. Parts (icons) sit on the lines. */
 export function Flow({ kind = 'wire', paths, parts = [], flow = true, speed = 160, at }: { kind?: 'wire' | 'pipe'; paths: FlowPath[]; parts?: FlowPart[]; flow?: boolean | At; speed?: number; at?: At }) {
-  const t = useBit(); const frame = useCurrentFrame(); const { fps } = useVideoConfig();
+  const t = useVideo(); const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const start = useStart(at, 100); const flowAt = useStart(typeof flow === 'boolean' ? undefined : flow, 0);
   const flowStart = typeof flow === 'boolean' ? start + t.ms(tokens.motion.duration.draw) : flowAt;
   const flowing = flow !== false && frame >= flowStart; const fo = Math.min(1, Math.max(0, (frame - flowStart) / t.ms(300)));
@@ -116,7 +116,7 @@ export function Flow({ kind = 'wire', paths, parts = [], flow = true, speed = 16
   );
 }
 function FlowPartView({ pt, start }: { pt: FlowPart; start: number }) {
-  const t = useBit(); const s = useSpring(start, 'pop'); const size = pt.size ?? 120;
+  const t = useVideo(); const s = useSpring(start, 'pop'); const size = pt.size ?? 120;
   return (
     <>
       <div style={{ position: 'absolute', left: t.px(pt.x - size / 2 - 8), top: t.px(pt.y - size / 2 - 8), width: t.px(size + 16), height: t.px(size + 16), background: t.c.bg, borderRadius: t.px(tokens.radius.md), transform: `scale(${s})`, opacity: Math.min(1, s * 2) }} />
@@ -134,7 +134,7 @@ export const Pipes = (p: Omit<Parameters<typeof Flow>[0], 'kind'>) => <Flow {...
 export type Ring = { label: string; highlight?: boolean; cue?: string };
 /** Concentric layers (cable, pipe wall, Earth, battery cell). rings[0] = outermost. Leaders fan out to labels on the right. */
 export function CrossSection({ rings, x = 640, y = 540, r = 320, shape = 'circle', at }: { rings: Ring[]; x?: number; y?: number; r?: number; shape?: 'circle' | 'square'; at?: At }) {
-  const t = useBit(); const start = useStart(at, 100); const frame = useCurrentFrame();
+  const t = useVideo(); const start = useStart(at, 100); const frame = useCurrentFrame();
   const n = rings.length; const labelX = x + r + 200; const step = Math.min(110, (r * 2) / n);
   return (
     <>
@@ -168,7 +168,7 @@ export function CrossSection({ rings, x = 640, y = 540, r = 320, shape = 'circle
 // ---------- Cutaway ----------
 /** A closed casing (labelled) whose front panel wipes away to show what is inside (icons with labels). */
 export function Cutaway({ title, parts, x = 960, y = 560, w = 1100, h = 560, at, open: openAt }: { title?: string; parts: Array<{ icon: string; label?: string; highlight?: boolean }>; x?: number; y?: number; w?: number; h?: number; at?: At; open?: At }) {
-  const t = useBit(); const start = useStart(at, 100); const os = useStart(openAt, 900);
+  const t = useVideo(); const start = useStart(at, 100); const os = useStart(openAt, 900);
   const shell = useProgress(start, tokens.motion.duration.slow, 'enter');
   const open = useProgress(os, tokens.motion.duration.draw, 'standard');
   const L = x - w / 2, T = y - h / 2; const cols = Math.min(parts.length, 4); const rows = Math.ceil(parts.length / cols);
@@ -205,7 +205,7 @@ export function Cutaway({ title, parts, x = 960, y = 560, w = 1100, h = 560, at,
 export type SplitSide = { title: string; icon?: string; value?: string; text?: string };
 /** Two halves; the divider draws top → bottom, then each side rises in. The right side is the 'after' (accent). */
 export function Split({ left, right, at, y = 140, h = 800 }: { left: SplitSide; right: SplitSide; at?: At; y?: number; h?: number }) {
-  const t = useBit(); const start = useStart(at, 100);
+  const t = useVideo(); const start = useStart(at, 100);
   const div = useProgress(start, tokens.motion.duration.draw, 'draw');
   const W = t.width / t.s; const mid = W / 2;
   return (
@@ -217,7 +217,7 @@ export function Split({ left, right, at, y = 140, h = 800 }: { left: SplitSide; 
   );
 }
 function SplitHalf({ s, cx, y, h, start, tone }: { s: SplitSide; cx: number; y: number; h: number; start: number; tone: 'ink' | 'accent' }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const rise = (1 - p) * 40;
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const rise = (1 - p) * 40;
   const col = tone === 'accent' ? t.c.accentText : t.c.ink;
   return (
     <div style={{ position: 'absolute', left: t.px(cx - 400), width: t.px(800), top: t.px(y + rise), height: t.px(h), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: t.space(4), opacity: p }}>
@@ -232,7 +232,7 @@ function SplitHalf({ s, cx, y, h, start, tone }: { s: SplitSide; cx: number; y: 
 // ---------- ZoomIn ----------
 /** Main object; a focus ring appears on a detail, connector tangents draw, and an inset circle grows with the detail enlarged. */
 export function ZoomIn({ icon, x = 560, y = 560, size = 420, focus = { dx: 60, dy: -40, r: 50 }, zoomIcon, to = { x: 1340, y: 500, r: 260 }, label, at }: { icon: string; x?: number; y?: number; size?: number; focus?: { dx: number; dy: number; r: number }; zoomIcon: string; to?: { x: number; y: number; r: number }; label?: string; at?: At }) {
-  const t = useBit(); const start = useStart(at, 100);
+  const t = useVideo(); const start = useStart(at, 100);
   const ring = useProgress(start + t.ms(500), tokens.motion.duration.base, 'enter');
   const lines = useProgress(start + t.ms(800), tokens.motion.duration.slow, 'draw');
   const grow = useSpring(start + t.ms(1100), 'pop');

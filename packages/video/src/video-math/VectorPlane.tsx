@@ -2,11 +2,11 @@
 // Coordinates: centre (x, y) px, `unit` px per 1; y up in maths space.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../video-core/context.tsx';
+import { useVideo, useStart, tokens } from '../video-core/index.ts';
+import type { At } from '../video-core/index.ts';
 import { applyMat, det, matAt, type Mat } from './linear.ts';
 import { smooth, span } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 
@@ -29,7 +29,7 @@ export function Arrow({ x1, y1, x2, y2, color, width, p = 1 }: { x1: number; y1:
 }
 
 export function VectorPlane({ x = 960, y = 540, unit = 120, range = 7, steps = [], basis = true, square = true, showDet = false, vectors = [], at }: PlaneProps) {
-  const t = useBit(); const frame = useCurrentFrame();
+  const t = useVideo(); const frame = useCurrentFrame();
   const start = useStart(at);
   const sts = steps.map((s) => ({ m: s.m, start: useStart(s.at), dur: t.ms(s.ms ?? 1600) })); // eslint-disable-line react-hooks/rules-of-hooks -- fixed length
   const vStarts = vectors.map((v) => useStart(v.at ?? at)); // eslint-disable-line react-hooks/rules-of-hooks -- fixed length

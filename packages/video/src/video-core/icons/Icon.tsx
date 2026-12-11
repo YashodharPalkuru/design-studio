@@ -1,16 +1,16 @@
 import React from 'react';
 import tokens from '../tokens.ts';
-import { useBit, useProgress, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useStart, type At } from '../context.tsx';
 import { ICONS, parsePart } from './library.ts';
 
 export type IconTone = 'ink' | 'muted' | 'accent' | 'inverse';
 
 /**
- * Line-art object from the Bit Explorer library. x, y = centre in 1080-reference px; size = box edge in the same units.
+ * Line-art object from the kit library. x, y = centre in 1080-reference px; size = box edge in the same units.
  * draw: strokes draw themselves over `ms`, then dots and fills fade in. accent: false turns the red part to ink.
  */
 export function Icon({ name, x, y, size = 160, tone = 'ink', accent = true, draw = true, at, ms = tokens.motion.duration.draw, inline }: { name: string; x?: number; y?: number; size?: number; tone?: IconTone; accent?: boolean; draw?: boolean; at?: At; ms?: number; inline?: boolean }) {
-  const t = useBit(); const start = useStart(at, 0);
+  const t = useVideo(); const start = useStart(at, 0);
   const p = useProgress(start, draw ? ms : tokens.motion.duration.base, draw ? 'draw' : 'enter');
   const def = ICONS[name];
   if (!def) throw new Error(`Icon "${name}" is not in the library`);

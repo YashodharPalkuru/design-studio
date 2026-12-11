@@ -7,7 +7,7 @@ import demo from './bit/stories/demo.json';
 import { MotionReel, REEL_FRAMES } from './bit/demos/MotionReel.tsx';
 import { MathDemo, MATH_DEMO_FRAMES } from './bit/demos/MathDemo.tsx';
 import { CaptionPreview, calculateCaptionPreview } from './bit/demos/CaptionsPreview.tsx';
-import { IconSheet } from './video-core/icons/IconSheet.tsx';
+import { IconSheet } from './bit/demos/IconSheet.tsx';
 import { PartsReel } from './bit/demos/PartsReel.tsx';
 import { Banner, EndScreen, PlaylistCover, ShortsCover } from './bit/branding/Branding.tsx';
 import { ProfileConcept } from './bit/branding/ProfileConcepts.tsx';

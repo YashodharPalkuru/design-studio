@@ -5,7 +5,7 @@
 // `Cite` is the in-video tag ("SOURCE · INTEL") shown next to a hero number or chart.
 import React from 'react';
 import tokens from '../tokens.ts';
-import { useBit, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from './layout.tsx';
 
 export type SourceItem = { publisher: string; title: string; url?: string; quote?: string; type?: 'primary' | 'secondary' | 'tertiary' };
@@ -24,7 +24,7 @@ export function Sources(p: Common & { variant?: 'evidence' | 'index' | 'list' })
 
 /* ---------- heading shared by list + evidence: red dot + title + count ---------- */
 function Head({ title, count, start }: { title: string; count: number; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.base);
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.base);
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: t.space(3), opacity: p }}>
       <div style={{ width: t.px(20), height: t.px(20), borderRadius: '50%', background: t.c.accent }} />
@@ -36,7 +36,7 @@ function Head({ title, count, start }: { title: string; count: number; start: nu
 
 /* ---------- evidence: documents with the supporting sentence highlighted ---------- */
 function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items, at, box }: Common) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 110, h: 880 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 110, h: 880 });
   // Sources with a quote first, then primary; at most 3 documents, the rest are named in the footer.
   const ranked = [...items].sort((a, c) => score(c) - score(a));
   const docs = ranked.slice(0, Math.min(3, items.length)); const rest = ranked.slice(docs.length);
@@ -60,7 +60,7 @@ function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items
 const score = (s: SourceItem) => (s.quote ? 2 : 0) + (s.type === 'primary' ? 1 : 0);
 
 function Doc({ it, left, top, w, h, tilt, start }: { it: SourceItem; left: number; top: number; w: number; h: number; tilt: number; start: number }) {
-  const t = useBit(); const s = useSpring(start, 'gentle'); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
+  const t = useVideo(); const s = useSpring(start, 'gentle'); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   const hl = useProgress(start + t.ms(700), tokens.motion.duration.draw, 'draw');
   const pad = t.space(6);
   const bar = (f: number, i: number) => <div key={i} style={{ height: t.px(10), width: `${f * 100}%`, borderRadius: t.px(5), background: t.c.surface2 }} />;
@@ -95,7 +95,7 @@ function Doc({ it, left, top, w, h, tilt, start }: { it: SourceItem; left: numbe
 
 /* ---------- index: big count + publishers ---------- */
 function SourcesIndex({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 170, h: 760 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 170, h: 760 });
   const groups = [...items.reduce((m, it) => m.set(it.publisher, [...(m.get(it.publisher) ?? []), it]), new Map<string, SourceItem[]>())];
   const leftW = t.px(560); const rightX = leftW + t.px(120); const rightW = b.w - rightX;
   const rowH = Math.min(b.h / groups.length, t.px(170));
@@ -121,7 +121,7 @@ function SourcesIndex({ title = 'Sources', note, items, at, box }: Common) {
   );
 }
 function IndexRow({ pub, list, left, top, w, h, start }: { pub: string; list: SourceItem[]; left: number; top: number; w: number; h: number; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
   const primary = list.some((s) => s.type === 'primary');
   return (
     <div style={{ position: 'absolute', left, top, width: w, height: h, display: 'flex', alignItems: 'center', gap: t.space(5) }}>
@@ -140,7 +140,7 @@ function IndexRow({ pub, list, left, top, w, h, start }: { pub: string; list: So
 
 /* ---------- list: v1 numbered list ---------- */
 function SourcesList({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 150, h: 800 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 150, h: 800 });
   const head = t.px(120); const foot = note ? t.px(72) : 0;
   const cols = items.length > 5 ? 2 : 1; const perCol = Math.ceil(items.length / cols);
   const gap = t.space(8); const colW = (b.w - gap * (cols - 1)) / cols;
@@ -158,7 +158,7 @@ function SourcesList({ title = 'Sources', note, items, at, box }: Common) {
   );
 }
 function ListRow({ it, n, domain, left, top, w, h, start }: { it: SourceItem; n: number; domain: boolean; left: number; top: number; w: number; h: number; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
   return (
     <div style={{ position: 'absolute', left, top, width: w, height: h, display: 'flex', alignItems: 'center', gap: t.space(4), opacity: p, transform: `translateY(${(1 - p) * t.px(tokens.motion.rise / 2)}px)` }}>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: Math.max(1, t.px(2)), background: t.c.line, transform: `scaleX(${line})`, transformOrigin: 'left' }} />
@@ -176,7 +176,7 @@ function ListRow({ it, n, domain, left, top, w, h, start }: { it: SourceItem; n:
 
 /** In-video citation tag for a hero number or chart ("Source: Intel" → SOURCE  INTEL). Bottom-left of the safe area by default. Text = the claim's `onScreenCite`. */
 export function Cite({ text, at, box }: { text: string; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 400); const p = useProgress(start, tokens.motion.duration.base, 'enter');
+  const t = useVideo(); const start = useStart(at, 400); const p = useProgress(start, tokens.motion.duration.base, 'enter');
   const [label, ...rest] = String(text).split(/:\s*/); const value = rest.join(': ');
   return (
     <Positioned box={box ?? { x: 128, y: 950, h: 60 }} style={{ display: 'flex', alignItems: 'center', gap: t.space(3), opacity: p, transform: `translateX(${(1 - p) * -t.px(16)}px)` }}>

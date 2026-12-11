@@ -6,7 +6,7 @@ import { TRANSITIONS } from '../../video-core/motion/transitions.ts';
 import { CAPTION_STYLES } from '../../video-core/captions/style.ts';
 import { ICON_NAMES } from '../../video-core/icons/library.ts';
 import { WAVES } from '../../video-core/diagrams/math.ts';
-import { numberMapProps } from '../../video-core/data-viz/schema.ts';
+import { numberMapProps } from './number-map-schema.ts';
 import { mathProps } from './math-schema.ts';
 
 export const LANGS = ['en', 'hi', 'te'] as const;

@@ -1,5 +1,4 @@
-// Maths animation pieces for the Bit Explorer kit. Storyboard components by schema name + the prop a scene's text feeds.
-export { MATH_COMPONENTS, MATH_TEXT_PROP } from '../bit/storyboard/math-scenes.tsx';
+// Public entry of @studio/video-math (published as @<owner>/video-math): maths animation on top of @studio/video-core.
 export { Equation, Tex } from './Equation.tsx';
 export { Axes, Plot, Segment, TrackerDot } from './Graph.tsx';
 export { Camera } from './Camera.tsx';

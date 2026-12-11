@@ -2,7 +2,8 @@
 // new place, the rest fade out / in. Colours follow the quantity (colors: { x: 'v1' }), not the step.
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../video-core/context.tsx';
+import { useVideo, useStart } from '../video-core/index.ts';
+import type { At } from '../video-core/index.ts';
 import { texToFormula, placeCss, type Formula } from './tex.ts';
 import { matchGlyphs } from './match.ts';
 import { lerp, smooth, span } from './rate.ts';
@@ -31,12 +32,12 @@ function place(f: Formula, k: number, x: number, y: number, align: '=' | 'center
 }
 
 export function useTone(colors: Record<string, MathTone> = {}) {
-  const t = useBit();
+  const t = useVideo();
   return (tex: string) => toneColor(colors[tex] ?? 'ink', t.mode, t.c);
 }
 
 export function Equation({ steps, x, y, size = MATH.size.equation, align = '=', colors, writeMs = 1400, lagMs }: EquationProps) {
-  const t = useBit(); const frame = useCurrentFrame(); const tone = useTone(colors);
+  const t = useVideo(); const frame = useCurrentFrame(); const tone = useTone(colors);
   const k = t.px(size) / 1000; const X = t.px(x), Y = t.px(y);
   const placed = useMemo(() => steps.map((s) => place(texToFormula(s.tex), k, X, Y, align)), [steps, k, X, Y, align]);
   const starts = steps.map((s) => s.at);
@@ -92,7 +93,7 @@ export function stepBox(tex: string, opts: { x: number; y: number; size?: number
 
 /** A static (or written-in) formula, e.g. a graph label. */
 export function Tex({ tex, x, y, size = MATH.size.label, color = 'ink', anchor = 'center', at, writeMs = 900, opacity = 1 }: { tex: string; x: number; y: number; size?: number; color?: MathTone; anchor?: 'center' | 'left' | 'right'; at?: At; writeMs?: number; opacity?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at);
   const f = texToFormula(tex); const k = t.px(size) / 1000;
   const ax = anchor === 'left' ? f.box.x : anchor === 'right' ? f.box.x + f.box.w : f.box.x + f.box.w / 2;
   const dx = t.px(x) - ax * k, dy = t.px(y) - (f.box.y + f.box.h / 2) * k;

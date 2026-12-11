@@ -21,7 +21,8 @@ on:
         options:
           - '@studio/monodot-react'
           - '@studio/monodot-react-native'
-          - '@studio/monodot-video'
+          - '@studio/video-core'
+          - '@studio/video-math'
         default: '@studio/monodot-react'
       publish:
         description: Publish to GitHub Packages after the dry run passes (main only)

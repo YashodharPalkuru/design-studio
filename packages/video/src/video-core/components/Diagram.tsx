@@ -1,7 +1,7 @@
 import React from 'react';
 import tokens from '../tokens.ts';
 import { exitPoint } from '../geometry.ts';
-import { useBit, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { DrawnArrow } from './Arrow.tsx';
 import { useBox, type Box } from './layout.tsx';
 import { Icon } from '../icons/Icon.tsx';
@@ -14,7 +14,7 @@ export type DEdge = { from: string; to: string; label?: string; bend?: number; h
  * Edges start/end on node borders, not centres.
  */
 export function Diagram({ nodes, edges = [], at, box }: { nodes: DNode[]; edges?: DEdge[]; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box);
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box);
   const ref = (n: DNode) => ({ cx: (b.x + n.x * b.w) / t.s, cy: (b.y + n.y * b.h) / t.s, w: n.w ?? (n.shape === 'circle' ? 170 : n.shape === 'diamond' ? Math.max(300, n.label.length * 30 + 160) : Math.max(240, n.label.length * 30 + 96)), h: n.h ?? (n.shape === 'circle' ? 170 : n.shape === 'diamond' ? 200 : (n.sub ? 150 : 120) + (n.icon ? 90 : 0)) });
   const nodeStart = (n: DNode, i: number) => (n.cue && t.cues[n.cue] != null ? t.cues[n.cue] : start + i * t.ms(tokens.motion.stagger * 3));
   const starts = new Map(nodes.map((n, i) => [n.id, nodeStart(n, i)]));
@@ -42,17 +42,17 @@ export function Diagram({ nodes, edges = [], at, box }: { nodes: DNode[]; edges?
 }
 
 function EdgeDraw({ e, a, z, start }: { e: DEdge; a: { x: number; y: number }; z: { x: number; y: number }; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.draw, 'draw');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.draw, 'draw');
   return <DrawnArrow from={a} to={z} bend={e.bend ?? 0} progress={p} color={e.highlight ? t.c.accent : t.c.ink2} width={t.px(tokens.stroke.thin)} dashed={e.dashed} />;
 }
 
 function EdgeLabel({ text, x, y, start, highlight }: { text: string; x: number; y: number; start: number; highlight?: boolean }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.base);
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.base);
   return <div style={{ position: 'absolute', left: x - t.px(200), width: t.px(400), top: y - t.px(64), textAlign: 'center', ...t.text('labelS'), color: highlight ? t.c.accentText : t.c.ink2, opacity: p }}><span style={{ background: t.c.bg, padding: `0 ${t.space(1)}px` }}>{text}</span></div>;
 }
 
 function Node({ n, x, y, w, h, start }: { n: DNode; x: number; y: number; w: number; h: number; start: number }) {
-  const t = useBit(); const s = useSpring(start, 'pop');
+  const t = useVideo(); const s = useSpring(start, 'pop');
   const diamond = n.shape === 'diamond';
   const r = n.shape === 'circle' ? '50%' : n.shape === 'pill' ? t.px(tokens.radius.pill) : t.px(tokens.radius.md);
   const bg = n.highlight ? t.c.accent : t.c.surface; const fg = n.highlight ? t.c.onAccent : t.c.ink; const sw = t.px(tokens.stroke.thin);

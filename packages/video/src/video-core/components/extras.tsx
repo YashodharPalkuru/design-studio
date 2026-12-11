@@ -2,14 +2,14 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from './layout.tsx';
 
 export type Lane = { label: string; items: Array<{ label: string; span?: number; highlight?: boolean; cue?: string }> };
 
 /** Swim lanes: lane rules draw in, blocks slide along their lane (left → right) in sequence. */
 export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
   const labelW = t.px(300); const laneH = b.h / lanes.length; const blockH = Math.min(laneH * 0.56, t.px(96));
   const unit = (b.w - labelW) / Math.max(...lanes.map((l) => l.items.reduce((s, i) => s + (i.span ?? 1), 0)));
   const rule = useProgress(start, tokens.motion.duration.draw, 'draw');
@@ -34,7 +34,7 @@ export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box })
   );
 }
 function LaneBlock({ it, left, width, top, h, start }: { it: Lane['items'][number]; left: number; width: number; top: number; h: number; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   return (
     <div style={{ position: 'absolute', left: left - (1 - p) * t.px(80), top, width, height: h, opacity: p, borderRadius: t.px(tokens.radius.sm), background: it.highlight ? t.c.accent : t.c.surface, border: `${t.px(tokens.stroke.thin)}px solid ${it.highlight ? t.c.accent : t.c.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...t.text('h3'), fontSize: t.px(t.lang === 'en' ? 40 : 36), color: it.highlight ? t.c.onAccent : t.c.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{it.label}</div>
   );
@@ -42,7 +42,7 @@ function LaneBlock({ it, left, width, top, h, start }: { it: Lane['items'][numbe
 
 /** Ranked rows: index, label, value; rise in one by one; highlight row in red. */
 export function Rows({ rows, title, at, box }: { rows: Array<{ label: string; value?: string; highlight?: boolean; cue?: string }>; title?: string; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 100); const b = useBox(box ?? { y: 200, h: 680 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 200, h: 680 });
   const head = title ? t.px(90) : 0; const rowH = (b.h - head) / rows.length;
   const tp = useProgress(start, tokens.motion.duration.base);
   return (
@@ -53,7 +53,7 @@ export function Rows({ rows, title, at, box }: { rows: Array<{ label: string; va
   );
 }
 function Row({ r, i, top, h, start }: { r: { label: string; value?: string; highlight?: boolean }; i: number; top: number; h: number; start: number }) {
-  const t = useBit(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
+  const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter'); const line = useProgress(start, tokens.motion.duration.draw, 'draw');
   const col = r.highlight ? t.c.accentText : t.c.ink;
   return (
     <div style={{ position: 'absolute', top, left: 0, right: 0, height: h, display: 'flex', alignItems: 'center', gap: t.space(5) }}>
@@ -67,7 +67,7 @@ function Row({ r, i, top, h, start }: { r: { label: string; value?: string; high
 
 /** A breath: one statement and a slowly pulsing red dot. Lets a point land before the next idea. */
 export function Breath({ text, at, box }: { text: string; at?: At; box?: Box }) {
-  const t = useBit(); const frame = useCurrentFrame(); const start = useStart(at, 150);
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 150);
   const s = useSpring(start, 'gentle'); const p = useProgress(start + t.ms(350), tokens.motion.duration.slow + 300, 'enter');
   const pulse = 1 + 0.12 * Math.sin(((frame - start) / t.fps) * Math.PI * 2 * 0.3);
   return (

@@ -1,4 +1,4 @@
-// Bit Explorer object + icon library. Original line art, drawn in code on a 48 × 48 grid (live area 4–44).
+// Video kit object + icon library. Original line art, drawn in code on a 48 × 48 grid (live area 4–44).
 // One style: round caps and joins, no fills except small dots, stroke 3 at 48 px (scales with size), one optional
 // red part per icon. Pure data, so tests and the SVG exporter can read it without React.
 //

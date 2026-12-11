@@ -21,9 +21,11 @@ const commit = (() => { try { return sh('git rev-parse HEAD'); } catch { return 
 const changelog = readFileSync('CHANGELOG.md', 'utf8');
 const results = []; let failed = false;
 
+const built = new Set(); // a build step that stages several packages runs once
 for (const name of names) {
   const cfg = PACKAGES[name]; const checks = [];
   const ok = (label, pass, detail = '') => { checks.push({ label, pass, detail }); if (!pass) failed = true; };
+  if (cfg.build && !built.has(cfg.build.cwd + cfg.build.cmd)) { sh(cfg.build.cmd, { cwd: cfg.build.cwd }); built.add(cfg.build.cwd + cfg.build.cmd); }
   const src = readJSON(`${cfg.dir}/package.json`);
 
   // 1. Stage: copy the package (no node_modules), rewrite package.json for GitHub Packages.
@@ -65,8 +67,9 @@ for (const name of names) {
     const dest = join(app, 'node_modules', ...pub.name.split('/'));
     mkdirSync(dest, { recursive: true });
     sh(`tar -xzf ${resolve(tgz)} -C ${dest} --strip-components=1`);
-    for (const dep of Object.keys(pub.peerDependencies || {})) {
-      const from = resolve(cfg.dir, 'node_modules', dep);
+    for (const dep of [...Object.keys(pub.peerDependencies || {}), ...Object.keys(pub.dependencies || {})]) {
+      // A peer or dependency that is another package of this repo resolves to its staged build; others to the workspace's node_modules.
+      const from = PACKAGES[dep]?.dir ? resolve(PACKAGES[dep].dir) : resolve(cfg.peersFrom || cfg.dir, 'node_modules', dep);
       const to = join(app, 'node_modules', dep);
       if (existsSync(from)) { mkdirSync(join(to, '..'), { recursive: true }); symlinkSync(from, to, 'dir'); }
     }

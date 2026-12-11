@@ -1,0 +1,27 @@
+// The published packages must stay channel-agnostic: checks import edges between the source folders.
+// video-core: only itself, src/core helpers and npm packages. video-math: itself, the core's index, npm packages.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, dirname, resolve, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const src = resolve(dirname(fileURLToPath(import.meta.url)), '../src');
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+const imports = (f) => [...readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)].map((m) => relative(src, resolve(dirname(f), m[1])));
+
+test('video-core imports nothing from src/bit or src/video-math', () => {
+  const bad = walk(join(src, 'video-core')).flatMap((f) => imports(f).filter((t) => !t.startsWith('video-core/') && !t.startsWith('core/')).map((t) => `${relative(src, f)} -> ${t}`));
+  assert.deepEqual(bad, []);
+});
+
+test('video-math reaches the core only through its index', () => {
+  const bad = walk(join(src, 'video-math')).flatMap((f) => imports(f).filter((t) => !t.startsWith('video-math/') && t !== 'video-core/index.ts').map((t) => `${relative(src, f)} -> ${t}`));
+  assert.deepEqual(bad, []);
+});
+
+test('no channel names in the published source', () => {
+  const hits = [...walk(join(src, 'video-core')), ...walk(join(src, 'video-math'))]
+    .filter((f) => /\.tsx?$/.test(f) && /Bit Explorer|@BitExplorer|bitexplorer/i.test(readFileSync(f, 'utf8'))).map((f) => relative(src, f));
+  assert.deepEqual(hits, []);
+});

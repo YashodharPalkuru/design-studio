@@ -1,17 +1,17 @@
 // Morph between shapes (circle -> square -> star ...) or any closed path. Each step starts at `at` and settles over ms.
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../video-core/context.tsx';
+import { useVideo, useStart, tokens } from '../video-core/index.ts';
+import type { At } from '../video-core/index.ts';
 import { align, morphPoints, pointsPath, resample, shapePath, type P, type ShapeName } from './morph.ts';
 import { smooth, span } from './rate.ts';
 import { MATH, mixHex, toneColor, type MathTone } from './colors.ts';
-import tokens from '../video-core/tokens.ts';
 import { Tex } from './Equation.tsx';
 
 export type MorphStep = { shape?: ShapeName; d?: string; at?: At; ms?: number; tone?: MathTone; label?: string };
 
 export function Morph({ steps, x = 960, y = 540, size = 220, fill = true, at }: { steps: MorphStep[]; x?: number; y?: number; size?: number; fill?: boolean; at?: At }) {
-  const t = useBit(); const frame = useCurrentFrame();
+  const t = useVideo(); const frame = useCurrentFrame();
   const r = t.px(size);
   const outlines = useMemo(() => {
     const raw = steps.map((s) => resample(s.d ?? shapePath(s.shape ?? 'circle', r), 160));

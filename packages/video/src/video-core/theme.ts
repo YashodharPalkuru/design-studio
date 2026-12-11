@@ -7,7 +7,7 @@ export type TextStyle = {
   letterSpacing: string; textTransform?: 'uppercase'; fontVariantNumeric?: string;
 };
 
-export type BitTheme = {
+export type VideoTheme = {
   mode: Mode; lang: Lang; width: number; height: number; s: number; vertical: boolean;
   c: ColorSet; shadow: (typeof tokens.shadow)[Mode];
   px: (n: number) => number; space: (k: keyof typeof tokens.space) => number;
@@ -34,7 +34,8 @@ export function fontStacks(lang: Lang) {
   };
 }
 
-export function buildBitTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30 }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number }): BitTheme {
+/** Theme for one frame size. `colors` overrides the mode's palette (a channel's brand, or e.g. pure #000/#FFF dark). */
+export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet> }): VideoTheme {
   const vertical = height > width;
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
@@ -57,9 +58,14 @@ export function buildBitTheme({ mode = 'light', lang = 'en', width = 1920, heigh
   const m = tokens.grid.margin;
   return {
     mode, lang, width, height, s, vertical, fps,
-    c: { ...tokens.color[mode] }, shadow: tokens.shadow[mode],
+    c: { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
     px, space: (k) => px(tokens.space[k]), font, text, ease: eases,
     ms: (ms) => (ms === 0 ? 0 : ms < 0 ? Math.round((ms * fps) / 1000) : Math.max(1, Math.round((ms * fps) / 1000))),
     safe: vertical ? { x: px(64), y: px(260), w: width - 2 * px(64), h: height - px(260) - px(420) } : { x: px(m), y: px(96), w: width - 2 * px(m), h: height - 2 * px(96) },
   };
 }
+
+/** @deprecated Use VideoTheme. Kept until 0.3. */
+export type BitTheme = VideoTheme;
+/** @deprecated Use buildTheme. Kept until 0.3. */
+export const buildBitTheme = buildTheme;

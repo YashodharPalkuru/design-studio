@@ -2,12 +2,12 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
 import { Positioned, words, type Box } from './layout.tsx';
 
 /** Dot-grid ground. Dots fade in from the centre outwards; `drift` slowly pans the grid. */
 export function Ground({ variant = 'dots', drift = true, tone = 'bg' }: { variant?: 'dots' | 'plain'; drift?: boolean; tone?: 'bg' | 'surface' }) {
-  const t = useBit(); const frame = useCurrentFrame();
+  const t = useVideo(); const frame = useCurrentFrame();
   const sp = t.px(tokens.grid.dot.spacing); const r = t.px(tokens.grid.dot.radius);
   const off = drift ? (frame * t.px(0.25)) % sp : 0;
   return (
@@ -24,7 +24,7 @@ export function Ground({ variant = 'dots', drift = true, tone = 'bg' }: { varian
 
 /** Kicker label + headline. Words rise in one by one; `accent` word(s) turn red. */
 export function Title({ kicker, text, accent, size = 'h1', align = 'left', at, box }: { kicker?: string; text: string; accent?: string | string[]; size?: 'h1' | 'h2' | 'h3'; align?: 'left' | 'center'; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 150); const frame = useCurrentFrame();
+  const t = useVideo(); const start = useStart(at, 150); const frame = useCurrentFrame();
   const style = t.text(size); const k = useEnter(start);
   const list = words(text, accent);
   return (
@@ -47,7 +47,7 @@ export function Title({ kicker, text, accent, size = 'h1', align = 'left', at, b
 
 /** Count-up number (Doto by default). value counts from `from`; label sits under it. */
 export function BigNumber({ value, from = 0, decimals = 0, prefix = '', suffix = '', label, accent = true, size = 'number', at, box, align = 'left' }: { value: number; from?: number; decimals?: number; prefix?: string; suffix?: string; label?: string; accent?: boolean; size?: 'number' | 'numberS'; at?: At; box?: Box; align?: 'left' | 'center' }) {
-  const t = useBit(); const start = useStart(at, 100);
+  const t = useVideo(); const start = useStart(at, 100);
   const p = useProgress(start, tokens.motion.duration.count, 'standard');
   const n = from + (value - from) * p;
   const locale = t.lang === 'en' ? 'en-US' : `${t.lang}-IN`; // Indian grouping (1,00,000) for hi/te; digits stay Latin.
@@ -63,7 +63,7 @@ export function BigNumber({ value, from = 0, decimals = 0, prefix = '', suffix =
 
 /** Lower third: accent bar wipes in, then label + line slide in. */
 export function LowerThird({ label, text, at, box }: { label?: string; text: string; at?: At; box?: Box }) {
-  const t = useBit(); const start = useStart(at, 200);
+  const t = useVideo(); const start = useStart(at, 200);
   const bar = useProgress(start, tokens.motion.duration.base, 'standard');
   const body = useProgress(start + t.ms(150), tokens.motion.duration.slow, 'enter');
   const b = box ?? { x: tokens.grid.margin, y: 760, w: 1100, h: 200 };
@@ -80,7 +80,7 @@ export function LowerThird({ label, text, at, box }: { label?: string; text: str
 
 /** Pill chip with a status dot. Pops in on a spring. */
 export function Chip({ text, tone = 'neutral', at, x, y }: { text: string; tone?: 'neutral' | 'accent' | 'inverse'; at?: At; x?: number; y?: number }) {
-  const t = useBit(); const start = useStart(at, 0); const s = useSpring(start, 'pop');
+  const t = useVideo(); const start = useStart(at, 0); const s = useSpring(start, 'pop');
   const bg = tone === 'accent' ? t.c.accent : tone === 'inverse' ? t.c.ink : t.c.surface;
   const fg = tone === 'neutral' ? t.c.ink : tone === 'accent' ? t.c.onAccent : t.c.bg;
   const dot = tone === 'neutral' ? t.c.accent : fg;
@@ -95,7 +95,7 @@ export function Chip({ text, tone = 'neutral', at, x, y }: { text: string; tone?
 
 /** Burned-in caption (Shorts / social cut-downs). Multi-script; current word turns red when word times are given. */
 export function Caption({ text, words: timed, box }: { text: string; words?: Array<{ text: string; start: number; end: number }>; box?: Box }) {
-  const t = useBit(); const frame = useCurrentFrame(); const sec = frame / t.fps;
+  const t = useVideo(); const frame = useCurrentFrame(); const sec = frame / t.fps;
   const o = interpolate(frame, [0, t.ms(tokens.motion.duration.fast)], [0, 1], { extrapolateRight: 'clamp' });
   const b = box ?? { x: 260, y: 880, w: 1400, h: 140 };
   const list = timed?.length ? timed : words(text).map((w) => ({ text: w.w, start: -1, end: -1 }));

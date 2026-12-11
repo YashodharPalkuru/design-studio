@@ -1,21 +1,21 @@
 // Geometry marks in screen px (1080 reference): curly brace, angle arc / right angle, dimension line. All draw on.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useBit, useStart, type At } from '../video-core/context.tsx';
+import { useVideo, useStart, tokens } from '../video-core/index.ts';
+import type { At } from '../video-core/index.ts';
 import { smooth, span } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
-import tokens from '../video-core/tokens.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
 
 import { bracePath, type Pt } from './marks-math.ts';
 export { bracePath } from './marks-math.ts';
 
-const Svg = ({ children }: { children: React.ReactNode }) => { const t = useBit(); return <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>{children}</svg>; };
+const Svg = ({ children }: { children: React.ReactNode }) => { const t = useVideo(); return <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>{children}</svg>; };
 
 /** Brace under/over a span. side 'left' of the from->to direction (from left to right = brace above; swap for below). */
 export function Brace({ from, to, label, tone = 'ink2', at, ms = 800, depth = 36 }: { from: Pt; to: Pt; label?: string; tone?: MathTone; at?: At; ms?: number; depth?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const s = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const s = useStart(at);
   const p = span(frame, s, t.ms(ms)); if (p <= 0) return null;
   const b = bracePath({ x: t.px(from.x), y: t.px(from.y) }, { x: t.px(to.x), y: t.px(to.y) }, t.px(depth));
   const col = toneColor(tone, t.mode, t.c);
@@ -27,7 +27,7 @@ export function Brace({ from, to, label, tone = 'ink2', at, ms = 800, depth = 36
 
 /** Angle at a vertex between rays to a and b (the smaller angle). right = square corner mark. rays = draw the two sides. */
 export function AngleMark({ vertex, a, b, r = 70, label, tone = 'v3', right = false, rays = false, at, ms = 800 }: { vertex: Pt; a: Pt; b: Pt; r?: number; label?: string; tone?: MathTone; right?: boolean; rays?: boolean; at?: At; ms?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const s = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const s = useStart(at);
   const p = span(frame, s, t.ms(ms)); if (p <= 0) return null;
   const V = { x: t.px(vertex.x), y: t.px(vertex.y) }; const R = t.px(r);
   let a1 = Math.atan2(a.y - vertex.y, a.x - vertex.x), a2 = Math.atan2(b.y - vertex.y, b.x - vertex.x);
@@ -52,7 +52,7 @@ export function AngleMark({ vertex, a, b, r = 70, label, tone = 'v3', right = fa
 
 /** Dimension line: offset from the measured edge, end ticks, label in the middle. */
 export function Dimension({ from, to, label, offset = 50, tone = 'ink2', at, ms = 700 }: { from: Pt; to: Pt; label?: string; offset?: number; tone?: MathTone; at?: At; ms?: number }) {
-  const t = useBit(); const frame = useCurrentFrame(); const s = useStart(at);
+  const t = useVideo(); const frame = useCurrentFrame(); const s = useStart(at);
   const p = span(frame, s, t.ms(ms)); if (p <= 0) return null;
   const ang = Math.atan2(to.y - from.y, to.x - from.x); const n = { x: Math.sin(ang), y: -Math.cos(ang) };
   const A = { x: t.px(from.x + n.x * offset), y: t.px(from.y + n.y * offset) }, B = { x: t.px(to.x + n.x * offset), y: t.px(to.y + n.y * offset) };

@@ -1,11 +1,11 @@
 // Contact sheet: every icon in the library, grouped by category. Still composition BitIcons.
 import React, { useEffect, useState } from 'react';
 import { continueRender, delayRender } from 'remotion';
-import { BitProvider, useBit } from '../context.tsx';
-import { loadBitFonts } from '../fonts.ts';
-import { Ground } from '../components/basics.tsx';
-import { CATEGORIES, ICONS } from './library.ts';
-import { Icon } from './Icon.tsx';
+import { BitProvider, useVideo } from '../../video-core/context.tsx';
+import { loadBitFonts } from '../../video-core/fonts.ts';
+import { Ground } from '../../video-core/components/basics.tsx';
+import { CATEGORIES, ICONS } from '../../video-core/icons/library.ts';
+import { Icon } from '../../video-core/icons/Icon.tsx';
 
 export function IconSheet({ mode = 'light', page = 0 }: { mode?: 'light' | 'dark'; page?: number }) {
   const [h] = useState(() => delayRender('fonts'));
@@ -16,7 +16,7 @@ export function IconSheet({ mode = 'light', page = 0 }: { mode?: 'light' | 'dark
 const PAGES: (typeof CATEGORIES[number])[][] = [['electronics', 'computing'], ['mechanical', 'civil'], ['energy', 'transport', 'science'], ['data']];
 
 function Body({ page }: { page: number }) {
-  const t = useBit(); const cats = PAGES[page] ?? PAGES[0];
+  const t = useVideo(); const cats = PAGES[page] ?? PAGES[0];
   const total = Object.keys(ICONS).length;
   const cols = 14, cw = 128, ch = 118, x0 = 70; let y = 110;
   const blocks = cats.map((cat) => {

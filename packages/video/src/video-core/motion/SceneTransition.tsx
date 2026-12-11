@@ -2,12 +2,12 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
-import { useBit } from '../context.tsx';
+import { useVideo } from '../context.tsx';
 import { TRANSITION_SPEC, dotCell, halfFrames, transitionFrame, type TransitionFrame, type TransitionName } from './transitions.ts';
 
 /** Frame-accurate transition state for a scene of `duration` frames. Both halves can be active in a very short scene. */
 export function useSceneTransition(enter: TransitionName, exit: TransitionName, duration: number) {
-  const frame = useCurrentFrame(); const t = useBit();
+  const frame = useCurrentFrame(); const t = useVideo();
   const inF = Math.min(halfFrames(enter, t.fps), Math.floor(duration / 2));
   const outF = Math.min(halfFrames(exit, t.fps), Math.floor(duration / 2));
   const ease = (name: TransitionName, side: 'in' | 'out', x: number) => t.ease[TRANSITION_SPEC[name][side]](x);
@@ -35,7 +35,7 @@ export function SceneTransition({ enter = 'fade', exit = 'fade', duration, child
 }
 
 function Cover({ f }: { f: TransitionFrame }) {
-  const t = useBit(); const c = f.cover!;
+  const t = useVideo(); const c = f.cover!;
   if (c.kind === 'line') {
     const w = t.px(tokens.stroke.bold * 1.6);
     return <AbsoluteFill><div style={{ position: 'absolute', top: 0, bottom: 0, left: `calc(${(c.x * 100).toFixed(3)}% - ${w / 2}px)`, width: w, background: t.c.accent }} /></AbsoluteFill>;

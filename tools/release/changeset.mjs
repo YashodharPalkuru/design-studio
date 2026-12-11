@@ -6,11 +6,11 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { PACKAGES } from './lib.mjs';
 
-const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native', video: '@studio/monodot-video' };
+const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native', video: '@studio/video-core', 'video-core': '@studio/video-core', math: '@studio/video-math', 'video-math': '@studio/video-math' };
 const [pkgArg, kind, ...words] = process.argv.slice(2);
 const summary = words.join(' ').trim();
 if (!pkgArg || !/^(patch|minor|major)$/.test(kind || '') || !summary) {
-  console.error('Usage: npm run changeset -- <react|rn|video|@studio/name>[,more] <patch|minor|major> "Section: summary"\n'
+  console.error('Usage: npm run changeset -- <react|rn|video|math|@studio/name>[,more] <patch|minor|major> "Section: summary"\n'
     + 'Sections: Breaking, Added, Changed, Deprecated, Removed, Fixed, Security (default Changed).\n'
     + 'Before 1.0: breaking changes are "minor". See docs/releasing.md.');
   process.exit(1);
