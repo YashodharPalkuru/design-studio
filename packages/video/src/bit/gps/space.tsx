@@ -212,6 +212,76 @@ export const Constellation: React.FC<ConstellationProps> = ({kicker, big, bigAt,
   );
 };
 
+/** Camera distance for the pull-back, in Earth radii: geometric (each frame covers the same zoom ratio). */
+export const zoomDist = (u: number, from: number, to: number) => Math.exp(Math.log(from) + (Math.log(to) - Math.log(from)) * Math.min(1, Math.max(0, u)));
+
+export type EarthZoomProps = {
+  /** Receiver on the ground (the red dot). Default Chicago. */
+  receiver?: {lat: number; lng: number};
+  /** When the pull-back starts and how long it takes (frames). Default: whole scene. */
+  pullAt?: At; pullFrames?: number;
+  /** Camera distance in Earth radii, close start -> wide end. */
+  fromDist?: number; toDist?: number;
+  /** Orbit rings draw on during the pull (default: when the camera passes 40%). */
+  planesAt?: At;
+  /** Links from the 4 nearest satellites to the dot (default: from the start, so it matches a 2D "4 spheres meet" shot). */
+  fourAt?: At;
+  kicker?: string; big?: string; bigAt?: At; sub?: string; subAt?: At;
+  at?: At; dur?: number; earthTexture?: string;
+};
+
+/**
+ * One continuous shot from just above the receiver (red dot, 4 satellites linked to it) back to the whole Earth and
+ * the full constellation. Use it after a flat 2D explanation to show "the complete picture".
+ */
+export const EarthZoom: React.FC<EarthZoomProps> = ({receiver = {lat: 41.88, lng: -87.63}, pullAt, pullFrames, fromDist = 1.35, toDist = 12, planesAt, fourAt, kicker, big, bigAt, sub, subAt, at, dur, earthTexture = 'assets/earth/blue-marble-mono-4096.jpg'}) => {
+  const b = useBit(); const c = b.c;
+  const {durationInFrames} = useVideoConfig();
+  const f = useCurrentFrame();
+  const total = dur ?? durationInFrames;
+  const start = frameOf(b, at, 0);
+  const pullF = frameOf(b, pullAt, start);
+  const pullN = pullFrames ?? Math.max(1, total - pullF);
+  const u = interpolate(f, [pullF, pullF + pullN], [0, 1], {...clamp, easing: b.ease.draw});
+  const dist = zoomDist(u, fromDist, toDist);
+  const planesF = planesAt === undefined ? pullF + pullN * 0.4 : frameOf(b, planesAt, start);
+  const fourF = fourAt === undefined ? undefined : frameOf(b, fourAt, start);
+  const four = fourF === undefined ? 1 : interpolate(f, [fourF, fourF + 20], [0, 1], clamp);
+  const ringP = (p: number) => interpolate(f, [planesF + p * 4, planesF + p * 4 + 22], [0, 1], {...clamp, easing: b.ease.enter});
+  const spin = -((receiver.lng + 90) * DEG) + f * 0.0008;
+  const rx = useMemo(() => latLngToVec(receiver.lat, receiver.lng, 1.01), [receiver.lat, receiver.lng]);
+  const rxWorld = rx.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), spin);
+  const uOrbit = f * 0.0045;
+  const sats: {v: THREE.Vector3}[] = [];
+  for (let p = 0; p < ORBIT.planes; p++) for (let k = 0; k < ORBIT.perPlane; k++) sats.push({v: satPos(p, k, uOrbit)});
+  const visible = visibleSats(sats, rxWorld, 4);
+  // Camera: straight above the dot when close, swinging to an oblique view of the whole system when wide.
+  const up = rxWorld.clone().normalize();
+  const wide = new THREE.Vector3(Math.sin(0.55), 0.27, Math.cos(0.55)).normalize();
+  const dir = up.clone().lerp(wide, Math.pow(u, 1.4)).normalize();
+  const pos = dir.multiplyScalar(dist);
+  const look = rxWorld.clone().multiplyScalar(1 - u);
+  const satScale = SAT_SCALE * interpolate(dist, [fromDist, toDist], [0.35, 1], clamp);
+  return (
+    <Stage>
+      <ThreeCanvas width={STAGE.w} height={STAGE.h} camera={{fov: 32, position: [pos.x, pos.y, pos.z], near: 0.01, far: 200}}>
+        <CameraRig pos={[pos.x, pos.y, pos.z]} look={[look.x, look.y, look.z]} />
+        <Lights />
+        <Earth spin={spin} dot={{...receiver, k: interpolate(dist, [fromDist, toDist], [0.35, 1.3], clamp)}} accent={c.accent} texture={earthTexture} />
+        {Array.from({length: ORBIT.planes}, (_, p) => <OrbitRing key={p} p={p} progress={ringP(p)} />)}
+        {sats.map((s, i) => <GpsSatellite key={i} position={s.v} scale={satScale} />)}
+        {visible.map((s, i) => (
+          <React.Fragment key={'v' + i}>
+            <SatMarker position={s.v} radius={0.27 * satScale / SAT_SCALE} color={c.accent} />
+            <Segment a={s.v} b={s.v.clone().lerp(rxWorld, four)} color={c.accent} />
+          </React.Fragment>
+        ))}
+      </ThreeCanvas>
+      <Copy kicker={kicker} big={big} bigAt={frameOf(b, bigAt, start + 10)} sub={sub} subAt={frameOf(b, subAt, start + 20)} start={start} credit={EARTH_CREDIT} />
+    </Stage>
+  );
+};
+
 const OrbitRing: React.FC<{p: number; progress: number}> = ({p, progress}) => {
   const geom = useMemo(() => {
     const pts: THREE.Vector3[] = [];

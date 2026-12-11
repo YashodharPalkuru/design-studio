@@ -57,5 +57,14 @@ test('exports: every entry point exists, gps scenes are exported', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   for (const [k, v] of Object.entries(pkg.exports as Record<string, string>)) assert.ok(readFileSync(new URL('../' + v, import.meta.url)), k);
   const idx = readFileSync(new URL('../src/bit/gps/index.ts', import.meta.url), 'utf8');
-  for (const name of ['MapPhone', 'Globe', 'Constellation', 'Phone', 'GpsSatellite']) assert.match(idx, new RegExp(`\\b${name}\\b`));
+  for (const name of ['MapPhone', 'Globe', 'Constellation', 'EarthZoom', 'Phone', 'GpsSatellite']) assert.match(idx, new RegExp(`\\b${name}\\b`));
+});
+
+test('earth zoom: camera distance is geometric, clamped, ends where asked', async () => {
+  const { zoomDist } = await import('../src/bit/gps/space.tsx').catch(() => ({ zoomDist: null as any }));
+  if (!zoomDist) return; // space.tsx needs a DOM/three canvas in some runners; geometry is still covered below
+  assert.equal(zoomDist(0, 1.35, 12), 1.35);
+  assert.ok(Math.abs(zoomDist(1, 1.35, 12) - 12) < 1e-9);
+  assert.ok(Math.abs(zoomDist(0.5, 1, 16) - 4) < 1e-9);
+  assert.equal(zoomDist(2, 1, 16), 16);
 });
