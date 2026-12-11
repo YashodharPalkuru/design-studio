@@ -81,7 +81,7 @@ html { scroll-behavior: smooth; }
 .pf-project .md-grid { row-gap: var(--space-6); }
 
 .pf-demo { display: flex; flex-direction: column; gap: var(--space-3); }
-.pf-brand { background: var(--bg); color: var(--ink); border-radius: var(--radius-lg); padding: var(--space-5); border: 1px solid var(--line);
+.pf-brand { background: var(--bg); color: var(--ink); border-radius: var(--radius-lg); padding: var(--space-5); border: 1px solid var(--line-strong);
   font-family: var(--font-sans); transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard); }
 @media (prefers-reduced-motion: reduce) { .pf-brand { transition: none; } }
 

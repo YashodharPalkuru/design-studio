@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Container, Grid, Col, Stack, Text, Link, Button, IconButton, Badge, Chip, Card, Divider, Tooltip, Icon,
-  Timeline, SegmentedControl, Toggle, Progress,
+  Timeline, Toggle, Progress,
 } from '@studio/monodot-react';
 import { Shell, useHref } from './Shell.jsx';
 import {
@@ -67,23 +67,16 @@ function RunLog() {
   );
 }
 
-/* Live brand switcher: the same components, three token sets. */
-const BRANDS = [
-  { value: 'monodot', label: 'Monodot' },
-  { value: 'inkfold', label: 'Inkfold' },
-  { value: 'lapisleaf', label: 'Lapisleaf' },
-];
+/* Live Monodot preview: real components from the system this page is built on. */
 function BrandDemo() {
-  const [brand, setBrand] = useState('monodot');
   const [on, setOn] = useState(true);
   return (
     <div className="pf-demo">
-      <SegmentedControl label="Brand" options={BRANDS} value={brand} onChange={setBrand} fill />
-      <div className="pf-brand md-root" data-brand={brand}>
+      <div className="pf-brand">
         <Stack gap={4}>
           <Stack direction="row" justify="space-between" align="center" gap={3}>
             <Text variant="label" tone="secondary">Live preview</Text>
-            <Badge variant="outline">{BRANDS.find((b) => b.value === brand).label}</Badge>
+            <Badge variant="outline">Monodot</Badge>
           </Stack>
           <Card value="₹4.2 L" label="Monthly cloud spend" />
           <Stack direction="row" justify="space-between" align="center" gap={3}>
@@ -96,7 +89,7 @@ function BrandDemo() {
           </Stack>
         </Stack>
       </div>
-      <Text variant="caption" tone="secondary">Same components, swapped tokens.</Text>
+      <Text variant="caption" tone="secondary">Real components, not a screenshot. Try the toggle.</Text>
     </div>
   );
 }

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare-monodot": "node ../../packages/react/scripts/copy-tokens.mjs && node scripts/scope-brands.mjs",
+    "prepare-monodot": "node ../../packages/react/scripts/copy-tokens.mjs",
     "predev": "npm run prepare-monodot",
     "prebuild": "npm run prepare-monodot",
     "dev": "vite",

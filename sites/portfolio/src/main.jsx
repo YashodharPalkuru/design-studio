@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@studio/monodot-react/tokens.css';
 import '@studio/monodot-react/fonts/fonts.css';
 import '@studio/monodot-react/monodot.css';
-import './brands.gen.css';
 import './site.css';
 import Root from './Root.jsx';
 

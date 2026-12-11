@@ -86,7 +86,7 @@ export const side = [
     points: [
       'Accessible React components, charts and a responsive grid.',
       'One token source for web, React Native, iOS, Android and Flutter.',
-      'Three brands from the same tokens. Switch them on the right.',
+      'Light and dark themes from the same semantic tokens.',
       'CI fails on a contrast drop or an accessibility violation.',
     ],
   },
