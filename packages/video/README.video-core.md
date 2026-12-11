@@ -10,7 +10,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 | `Reveal`, `PopIn`, `DrawOn`, `SceneTransition`... | Motion presets and transitions |
 | `Icon`, `ICONS` (209), `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts |
 | `Counter`, `BigReveal`, `UnitConvert`, `ScaleLadder`, `formatNumber`, `convertValue`, `rateLine` | Numbers: any ISO currency (`CURRENCY_SYMBOL`), rate per 1 `rate.base` (default USD), Indian grouping for Indic languages only |
-| `RegionMap`, `MAPS`, `registerMap` | Region maps: India and US built in, add your own |
+| `RegionMap`, `MAPS`, `registerMap` | Region maps: India and US built in, add your own. India uses the Government of India outline; register another map for a different border view |
 | `Captions`, `paginate`, `planCues` | Burned-in captions and SRT cues |
 
 Brand: `VideoProvider` takes `colors` (palette) and `fonts` (families: `sans`, `mono`, `number`, `script` per language), inherited by nested providers:

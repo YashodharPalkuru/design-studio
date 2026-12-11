@@ -1,6 +1,6 @@
 // Video kit tokens (Monodot defaults; channels override colours via VideoProvider). Every number a scene uses comes from here.
 // Sizes are px at the 1080-px reference edge (height for 16:9, width for 9:16); theme.ts scales them.
-// Colours are Monodot's (brands/monodot); test/bit.test.ts fails if they drift.
+// Colours are Monodot's (brands/monodot); test/showcase.test.ts fails if they drift.
 
 export type Mode = 'light' | 'dark';
 /** Languages with built-in script tokens (fonts, scale, line height). More via registerScript(). */
@@ -50,7 +50,7 @@ export type ColorSet = { [K in keyof typeof color.light]: string };
 export const family = {
   sans: 'Inter',
   mono: 'Space Mono',
-  /** Big numbers. Space Grotesk matches Monodot's display face (Yash, 10 Dec 2026). 'doto' = the brief's dot-matrix option. */
+  /** Big numbers. Space Grotesk matches Monodot's display face. 'doto' = the dot-matrix option. */
   number: { doto: 'Doto', grotesk: 'Space Grotesk' },
   script: { hi: 'Noto Sans Devanagari', te: 'Noto Sans Telugu' },
 } as const;
@@ -110,7 +110,7 @@ export const type = {
   h3: { size: 60, weight: 600, tracking: -0.01, lineHeight: 1.15, role: 'sans' },
   body: { size: 56, weight: 500, tracking: -0.005, lineHeight: 1.3, role: 'sans' },
   caption: { size: 54, weight: 600, tracking: 0, lineHeight: 1.3, role: 'sans' },
-  /** On-screen key word (caption rail, keyword pill). 92 px: larger covers the picture (Bit visual standard v1.0). */
+  /** On-screen key word (caption rail, keyword pill). 92 px: larger covers the picture (platform visual standard). */
   keyword: { size: 92, weight: 600, tracking: -0.035, lineHeight: 1.08, role: 'sans' },
   /** Labels 40-45 px (44). labelS is for small credits only. */
   label: { size: 44, weight: 400, tracking: 0.08, lineHeight: 1.2, role: 'mono' },

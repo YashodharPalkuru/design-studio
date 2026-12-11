@@ -31,3 +31,11 @@ test('no channel names in the source, showcase or scripts (channel content lives
     .filter((f) => /\.(tsx?|jsx?|mjs|py|json)$/.test(f) && /Bit Explorer|@BitExplorer|bitexplorer|src\/bit\/|\bbit:[a-z]/i.test(readFileSync(f, 'utf8'))).map((f) => relative(src, f));
   assert.deepEqual(hits, []);
 });
+
+test('no first-channel topic content, owner name or reference channels in the published sources', () => {
+  const TOPIC = /\bgps\b|constellation|trilateration|\byash\b|burgundy|bit visual/i;
+  const hits = ['video-core', 'video-geo', 'video-math'].flatMap((d) => walk(join(src, d)))
+    .filter((f) => /\.(tsx?|jsx?|mjs|json)$/.test(f) && TOPIC.test(readFileSync(f, 'utf8')))
+    .map((f) => `${relative(src, f)}: ${readFileSync(f, 'utf8').match(TOPIC)[0]}`);
+  assert.deepEqual(hits, []);
+});

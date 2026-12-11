@@ -4,6 +4,8 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+- video-core, video-geo: no first-channel traces left in comments (owner name, reference channel, old test names); video-geo package description no longer lists the moved GPS scenes; README notes that the Earth texture is not in the package and that the India map uses the official outline. No code change.
+
 ## video 0.2.0 (2026-12-12)
 
 @studio/video-core 0.2.0, @studio/video-math 0.2.0, @studio/video-geo 0.2.0. The kit no longer carries anything of one channel: channel content lives in the channel's repo.

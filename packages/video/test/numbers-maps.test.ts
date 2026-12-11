@@ -1,4 +1,4 @@
-// Bit Explorer number + map pieces: formatting (en/hi/te, lakh/crore), units, schema entries, map data + projection.
+// video-core number + map pieces: formatting (en/hi/te, lakh/crore), units, schema entries, map data + projection.
 // Pure logic only; the components are checked by eye with scripts/preview-numbers.mjs. Run: node --test test/numbers-maps.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
