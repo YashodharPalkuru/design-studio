@@ -8,6 +8,7 @@ import { smooth, span, thereAndBack } from './rate.ts';
 import { toneColor, type MathTone } from './colors.ts';
 import { Tex } from './Equation.tsx';
 import { axesMap, plotPath } from './plot.ts';
+import { fillReadout } from './expr.ts';
 export { axesMap, plotPath } from './plot.ts';
 
 type Map = { sx: (v: number) => number; sy: (v: number) => number; ux: (v: number) => number; uy: (v: number) => number; x: [number, number]; y: [number, number] };
@@ -78,7 +79,7 @@ export function Segment({ from, to, tone = 'ink2', at, ms = 900, dashed = false,
  * A dot that rides along f: x goes from `from` to `to` between at and at+ms. Optional live readout (value tracker).
  * pulseAt: a there-and-back scale pulse, e.g. when it lands on the answer.
  */
-export function TrackerDot({ f, from, to, at, ms = 1800, tone = 'v1', landTone, readout, decimals = 2, pulseAt, appearMs = 300 }: { f: (x: number) => number; from: number; to: number; at?: At; ms?: number; tone?: MathTone; landTone?: MathTone; readout?: (x: number) => string; decimals?: number; pulseAt?: At; appearMs?: number }) {
+export function TrackerDot({ f, from, to, at, ms = 1800, tone = 'v1', landTone, readout, decimals = 2, pulseAt, appearMs = 300 }: { f: (x: number) => number; from: number; to: number; at?: At; ms?: number; tone?: MathTone; landTone?: MathTone; readout?: string | ((x: number, y: number) => string); decimals?: number; pulseAt?: At; appearMs?: number }) {
   const t = useBit(); const frame = useCurrentFrame(); const a = useAxes();
   const start = useStart(at); const pulse = useStart(pulseAt ?? -1);
   const appear = span(frame, start - t.ms(appearMs), t.ms(appearMs));
@@ -90,7 +91,7 @@ export function TrackerDot({ f, from, to, at, ms = 1800, tone = 'v1', landTone, 
   const ps = pulseAt === undefined ? 0 : thereAndBack(span(frame, pulse, t.ms(700), (v) => v));
   const r = t.px(16) * appear * (1 + ps * 0.8);
   const cx = a.sx(xv), cy = a.sy(yv);
-  const txt = readout ? readout(Number(xv.toFixed(decimals))) : null;
+  const txt = readout == null ? null : typeof readout === 'string' ? fillReadout(readout, { x: xv, y: yv }, decimals) : readout(Number(xv.toFixed(decimals)), yv);
   return (<>
     <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
       {ps > 0 && <circle cx={cx} cy={cy} r={r * 2.2} fill="none" stroke={col} strokeWidth={t.px(3)} opacity={1 - ps} />}

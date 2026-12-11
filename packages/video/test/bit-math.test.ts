@@ -61,3 +61,45 @@ test('variable colours pass 4.5:1 on both grounds', () => {
   for (const c of Object.values(VAR_COLORS.dark)) assert.ok(cr(c, '#111111') >= 4.5 && cr(c, '#1E1E1E') >= 4.5, c);
   for (const c of Object.values(VAR_COLORS.light)) assert.ok(cr(c, '#F2F2F2') >= 4.5 && cr(c, '#FFFFFF') >= 4.5, c);
 });
+
+import { align, morphPoints, resample, shapePath, SHAPES } from '../src/bit/math/morph.ts';
+import { applyMat, det, matAt } from '../src/bit/math/linear.ts';
+import { checkExpr, fillReadout, fnOf } from '../src/bit/math/expr.ts';
+import { bracePath } from '../src/bit/math/marks-math.ts';
+import { Story } from '../src/bit/storyboard/schema.ts';
+import { readFileSync } from 'node:fs';
+
+test('every shape resamples to N points and morph ends on the target', () => {
+  for (const s of SHAPES) assert.equal(resample(shapePath(s, 100), 64).length, 64);
+  const a = resample(shapePath('circle', 100), 64); const b = align(a, resample(shapePath('square', 100), 64));
+  assert.deepEqual(morphPoints(a, b, 0), a); assert.deepEqual(morphPoints(a, b, 1), b);
+  // aligned start is the nearest point, not an arbitrary one
+  assert.ok(Math.hypot(a[0].x - b[0].x, a[0].y - b[0].y) < 30);
+});
+
+test('linear maps: steps compose by lerp, determinant', () => {
+  assert.deepEqual(applyMat([1, 1, 0, 1], 0, 1), { x: 1, y: 1 });
+  assert.equal(det([2, 1, 0, 1.5]), 3);
+  const steps = [{ m: [1, 1, 0, 1] as [number, number, number, number], start: 0, dur: 10 }];
+  assert.deepEqual(matAt(5, steps, (t) => t), [1, 0.5, 0, 1]);
+});
+
+test('formulas from text, readouts', () => {
+  assert.equal(fnOf('2*x + 3')(4), 11);
+  assert.ok(Math.abs(fnOf('sin(x)/x')(1e-6) - 1) < 1e-6);
+  assert.equal(checkExpr('2*x +'), checkExpr('2*x +')); assert.ok(checkExpr('2*x +'));
+  assert.equal(checkExpr('x^2'), null);
+  assert.equal(fillReadout('x = {x}, y = {y}', { x: 4, y: 3.14159 }), 'x = 4, y = 3.14');
+});
+
+test('brace tip sits at the middle, pushed to the left of from -> to', () => {
+  const b = bracePath({ x: 0, y: 0 }, { x: 100, y: 0 }, 20);
+  assert.ok(Math.abs(b.tip.x - 50) < 1e-9 && Math.abs(b.tip.y + 20) < 1e-9);
+});
+
+test('maths demo storyboard validates; bad formula is caught', () => {
+  const story = JSON.parse(readFileSync(new URL('../src/bit/stories/math.json', import.meta.url), 'utf8'));
+  assert.ok(Story.safeParse(story).success);
+  const bad = structuredClone(story); bad.scenes[1].props.plots[0].fn = '2*x +';
+  assert.equal(Story.safeParse(bad).success, false);
+});

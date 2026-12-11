@@ -10,6 +10,7 @@
 | React, React DOM | MIT | Peer dependency. |
 | Remotion 4.0.549 (`remotion`, `@remotion/*`) | Remotion License: free for individuals and companies of up to 3 people; company licence otherwise | Dependency of `packages/video` only (not of any published package). Source-available, not open source. See `packages/video/node_modules/remotion/LICENSE.md` and docs/video.md. |
 | MathJax 4.1.3 (`@mathjax/src`, `@mathjax/mathjax-newcm-font`) | Apache License 2.0 | Dependency of `packages/video` only (maths prototype, `src/bit/math/`). Glyph outlines from the New Computer Modern font data are drawn as SVG paths into rendered video; no font files are shipped. |
+| mathjs 15.3.0 | Apache License 2.0 | Dependency of `packages/video` only: parses plot formulas in maths storyboards (`src/bit/math/expr.ts`). |
 | Noto Sans Devanagari | SIL Open Font License 1.1 | Fontsource 5.3.2 woff2 (400, 600; Devanagari subset) in `packages/video/fonts/`, with `OFL-NotoSansDevanagari.txt`. Unmodified. For Hindi captions and titles in video. |
 | Inter, Space Mono, Doto, Space Grotesk, Noto Sans Telugu, Noto Sans Devanagari (Bit Explorer video kit) | SIL Open Font License 1.1 | npm `@fontsource/*` 5.3.x (each package ships its LICENSE); `packages/video/scripts/sync-brands.mjs` copies the woff2 files into `public/fonts/bit/` (not committed). Unmodified. Rendered video contains pixels, not font files. |
 | zod 4.6.7, @remotion/fonts, @remotion/zod-types | MIT; Remotion License | `packages/video` only. |
