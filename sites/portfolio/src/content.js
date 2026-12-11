@@ -1,6 +1,6 @@
 // Site content, v3 (2026-12-11): impact first, agentic engineering throughout.
 // Sources: Yash's own statements in the Personal Branding project (API platform for 10+ products,
-// team of 8 moved to agentic workflows, an API in 3 days, hackathon), LinkedIn for titles and dates,
+// 6 engineers (team of 8 incl. Yash and his manager) moved to agentic workflows, an API in 3 days, hackathon), LinkedIn for titles and dates,
 // Employer products and features stay unnamed (Yash, 2026-12-12): only the employer name in Experience.
 // resume for earlier bullets, and the design-studio / video-platform repos (private, not linked).
 // `review` marks a claim Yash must confirm. Shown as a badge in review builds.
@@ -33,7 +33,7 @@ export const runLog = [
 export const stats = [
   { value: '10+', label: 'Products on the API platform I lead' },
   { value: '3 days', label: 'From spec to delivery: an enterprise integration API, built with agents' },
-  { value: '8', label: 'Engineers I moved to agentic workflows' },
+  { value: '6', label: 'Engineers I moved from standard development to agentic workflows' },
   { value: '#1', label: 'ADP India Hackathon, top 10 worldwide' },
 ];
 
@@ -62,7 +62,7 @@ export const sow = {
 
 export const shift = {
   title: 'I learn it first. Then I teach it.',
-  lede: 'Tools change every month. My team of 8 now builds with AI agents because I tried each practice on real features first, kept what worked and taught it.',
+  lede: 'Tools change every month. The 6 engineers on my team now build with AI agents because I tried each practice on real features first, kept what worked and taught it.',
   steps: [
     { t: 'Learn', b: 'Try the tool on real production work, not demos.' },
     { t: 'Codify', b: 'Write down what works: specs, prompts, review checklists, gates.' },
