@@ -66,3 +66,11 @@ test('earth zoom: camera distance is geometric, clamped, ends where asked', asyn
   assert.ok(Math.abs(zoomDist(0.5, 1, 16) - 4) < 1e-9);
   assert.equal(zoomDist(2, 1, 16), 16);
 });
+
+test('mapStyle: default palette = the deprecated monodotMapStyle; colors override', async () => {
+  const { mapStyle, MONO_DARK_MAP } = await import('../src/video-geo/geo.ts');
+  assert.deepEqual(monodotMapStyle(), mapStyle());
+  const s = mapStyle({ colors: { water: '#0A2540' } });
+  assert.equal((s.layers.find((l) => l.id === 'water')!.paint as any)['fill-color'], '#0A2540');
+  assert.equal((s.layers.find((l) => l.id === 'bg')!.paint as any)['background-color'], MONO_DARK_MAP.bg);
+});

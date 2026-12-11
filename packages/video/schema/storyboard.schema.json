@@ -1,5 +1,5 @@
 {
- "title": "Bit Explorer storyboard",
+ "title": "showcase storyboard",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "type": "object",
  "properties": {
@@ -51,10 +51,6 @@
     }
    }
   },
-  "music": {
-   "description": "Music bed under the whole video (loops), ducked under voice",
-   "$ref": "#/$defs/Music"
-  },
   "scenes": {
    "minItems": 1,
    "type": "array",
@@ -68,7 +64,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -92,7 +88,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -217,38 +213,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -838,7 +802,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -872,22 +836,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -913,7 +861,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -937,7 +885,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -1062,38 +1010,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -1683,7 +1599,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -1717,22 +1633,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -1758,7 +1658,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -1782,7 +1682,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -1907,38 +1807,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -2528,7 +2396,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -2562,22 +2430,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -2603,7 +2455,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -2627,7 +2479,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -2752,38 +2604,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -3373,7 +3193,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -3407,22 +3227,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -3448,7 +3252,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -3472,7 +3276,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -3597,38 +3401,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -4218,7 +3990,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -4252,22 +4024,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -4293,7 +4049,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -4317,7 +4073,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -4442,38 +4198,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -5063,7 +4787,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -5097,22 +4821,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -5138,7 +4846,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -5162,7 +4870,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -5287,38 +4995,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -5908,7 +5584,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -5942,22 +5618,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -5983,7 +5643,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -6007,7 +5667,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -6132,38 +5792,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -6753,7 +6381,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -6787,22 +6415,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -6828,7 +6440,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -6852,7 +6464,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -6977,38 +6589,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -7598,7 +7178,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -7632,1712 +7212,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
-        ]
-       },
-       "component": {
-        "type": "string",
-        "const": "Avatar"
-       },
-       "props": {
-        "$ref": "#/$defs/AvatarProps"
-       }
-      },
-      "required": [
-       "id",
-       "narration",
-       "component",
-       "props"
-      ]
-     },
-     {
-      "type": "object",
-      "properties": {
-       "id": {
-        "type": "string",
-        "pattern": "^[a-z0-9-]+$"
-       },
-       "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
-        "type": "string",
-        "enum": [
-         "cold_open",
-         "primer",
-         "problem",
-         "mechanism",
-         "history",
-         "twist",
-         "big_picture",
-         "close",
-         "sources"
-        ]
-       },
-       "narration": {
-        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
-        "$ref": "#/$defs/L"
-       },
-       "text": {
-        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
-        "$ref": "#/$defs/L"
-       },
-       "layers": {
-        "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
-        "type": "array",
-        "items": {
-         "oneOf": [
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Title"
-            },
-            "props": {
-             "$ref": "#/$defs/TitleProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BigNumber"
-            },
-            "props": {
-             "$ref": "#/$defs/BigNumberProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "LowerThird"
-            },
-            "props": {
-             "$ref": "#/$defs/LowerThirdProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Chip"
-            },
-            "props": {
-             "$ref": "#/$defs/ChipProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Arrow"
-            },
-            "props": {
-             "$ref": "#/$defs/ArrowProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Timeline"
-            },
-            "props": {
-             "$ref": "#/$defs/TimelineProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BarChart"
-            },
-            "props": {
-             "$ref": "#/$defs/BarChartProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Diagram"
-            },
-            "props": {
-             "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Lanes"
-            },
-            "props": {
-             "$ref": "#/$defs/LanesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Rows"
-            },
-            "props": {
-             "$ref": "#/$defs/RowsProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Breath"
-            },
-            "props": {
-             "$ref": "#/$defs/BreathProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Caption"
-            },
-            "props": {
-             "$ref": "#/$defs/CaptionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Icon"
-            },
-            "props": {
-             "$ref": "#/$defs/IconProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Layers"
-            },
-            "props": {
-             "$ref": "#/$defs/LayersProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "SignalWave"
-            },
-            "props": {
-             "$ref": "#/$defs/SignalWaveProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Circuit"
-            },
-            "props": {
-             "$ref": "#/$defs/CircuitProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Pipes"
-            },
-            "props": {
-             "$ref": "#/$defs/PipesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "CrossSection"
-            },
-            "props": {
-             "$ref": "#/$defs/CrossSectionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Cutaway"
-            },
-            "props": {
-             "$ref": "#/$defs/CutawayProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Split"
-            },
-            "props": {
-             "$ref": "#/$defs/SplitProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ZoomIn"
-            },
-            "props": {
-             "$ref": "#/$defs/ZoomInProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ColdOpen"
-            },
-            "props": {
-             "$ref": "#/$defs/ColdOpenProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Hook"
-            },
-            "props": {
-             "$ref": "#/$defs/HookProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Steps"
-            },
-            "props": {
-             "$ref": "#/$defs/StepsProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "MythFact"
-            },
-            "props": {
-             "$ref": "#/$defs/MythFactProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Compare"
-            },
-            "props": {
-             "$ref": "#/$defs/CompareProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Recap"
-            },
-            "props": {
-             "$ref": "#/$defs/RecapProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Outro"
-            },
-            "props": {
-             "$ref": "#/$defs/OutroProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Equation"
-            },
-            "props": {
-             "$ref": "#/$defs/EquationProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Graph"
-            },
-            "props": {
-             "$ref": "#/$defs/GraphProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Morph"
-            },
-            "props": {
-             "$ref": "#/$defs/MorphProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "VectorPlane"
-            },
-            "props": {
-             "$ref": "#/$defs/VectorPlaneProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Brace"
-            },
-            "props": {
-             "$ref": "#/$defs/BraceProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Angle"
-            },
-            "props": {
-             "$ref": "#/$defs/AngleProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Dimension"
-            },
-            "props": {
-             "$ref": "#/$defs/DimensionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Counter"
-            },
-            "props": {
-             "$ref": "#/$defs/CounterProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BigReveal"
-            },
-            "props": {
-             "$ref": "#/$defs/BigRevealProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "UnitConvert"
-            },
-            "props": {
-             "$ref": "#/$defs/UnitConvertProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ScaleLadder"
-            },
-            "props": {
-             "$ref": "#/$defs/ScaleLadderProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Map"
-            },
-            "props": {
-             "$ref": "#/$defs/MapProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Sources"
-            },
-            "props": {
-             "$ref": "#/$defs/SourcesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Cite"
-            },
-            "props": {
-             "$ref": "#/$defs/CiteProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          }
-         ]
-        }
-       },
-       "motion": {
-        "default": {
-         "enter": "fade",
-         "exit": "fade",
-         "camera": "push"
-        },
-        "type": "object",
-        "properties": {
-         "enter": {
-          "default": "fade",
-          "type": "string",
-          "enum": [
-           "fade",
-           "rise",
-           "cut"
-          ]
-         },
-         "exit": {
-          "default": "fade",
-          "type": "string",
-          "enum": [
-           "fade",
-           "cut"
-          ]
-         },
-         "camera": {
-          "default": "push",
-          "description": "slow push-in over the scene",
-          "type": "string",
-          "enum": [
-           "push",
-           "static"
-          ]
-         },
-         "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
-          "type": "string",
-          "enum": [
-           "fade",
-           "cut",
-           "dotWipe",
-           "iris",
-           "lineWipe",
-           "pan",
-           "zoomThrough"
-          ]
-         }
-        }
-       },
-       "duration": {
-        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
-        "type": "number",
-        "exclusiveMinimum": 0
-       },
-       "captions": {
-        "default": false,
-        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
-        "anyOf": [
-         {
-          "type": "boolean"
-         },
-         {
-          "type": "string",
-          "enum": [
-           "karaoke",
-           "build",
-           "standard"
-          ]
-         }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
-        ]
-       },
-       "component": {
-        "type": "string",
-        "const": "PointerHand"
-       },
-       "props": {
-        "$ref": "#/$defs/PointerHandProps"
-       }
-      },
-      "required": [
-       "id",
-       "narration",
-       "component",
-       "props"
-      ]
-     },
-     {
-      "type": "object",
-      "properties": {
-       "id": {
-        "type": "string",
-        "pattern": "^[a-z0-9-]+$"
-       },
-       "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
-        "type": "string",
-        "enum": [
-         "cold_open",
-         "primer",
-         "problem",
-         "mechanism",
-         "history",
-         "twist",
-         "big_picture",
-         "close",
-         "sources"
-        ]
-       },
-       "narration": {
-        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
-        "$ref": "#/$defs/L"
-       },
-       "text": {
-        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
-        "$ref": "#/$defs/L"
-       },
-       "layers": {
-        "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
-        "type": "array",
-        "items": {
-         "oneOf": [
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Title"
-            },
-            "props": {
-             "$ref": "#/$defs/TitleProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BigNumber"
-            },
-            "props": {
-             "$ref": "#/$defs/BigNumberProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "LowerThird"
-            },
-            "props": {
-             "$ref": "#/$defs/LowerThirdProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Chip"
-            },
-            "props": {
-             "$ref": "#/$defs/ChipProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Arrow"
-            },
-            "props": {
-             "$ref": "#/$defs/ArrowProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Timeline"
-            },
-            "props": {
-             "$ref": "#/$defs/TimelineProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BarChart"
-            },
-            "props": {
-             "$ref": "#/$defs/BarChartProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Diagram"
-            },
-            "props": {
-             "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Lanes"
-            },
-            "props": {
-             "$ref": "#/$defs/LanesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Rows"
-            },
-            "props": {
-             "$ref": "#/$defs/RowsProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Breath"
-            },
-            "props": {
-             "$ref": "#/$defs/BreathProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Caption"
-            },
-            "props": {
-             "$ref": "#/$defs/CaptionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Icon"
-            },
-            "props": {
-             "$ref": "#/$defs/IconProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Layers"
-            },
-            "props": {
-             "$ref": "#/$defs/LayersProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "SignalWave"
-            },
-            "props": {
-             "$ref": "#/$defs/SignalWaveProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Circuit"
-            },
-            "props": {
-             "$ref": "#/$defs/CircuitProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Pipes"
-            },
-            "props": {
-             "$ref": "#/$defs/PipesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "CrossSection"
-            },
-            "props": {
-             "$ref": "#/$defs/CrossSectionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Cutaway"
-            },
-            "props": {
-             "$ref": "#/$defs/CutawayProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Split"
-            },
-            "props": {
-             "$ref": "#/$defs/SplitProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ZoomIn"
-            },
-            "props": {
-             "$ref": "#/$defs/ZoomInProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ColdOpen"
-            },
-            "props": {
-             "$ref": "#/$defs/ColdOpenProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Hook"
-            },
-            "props": {
-             "$ref": "#/$defs/HookProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Steps"
-            },
-            "props": {
-             "$ref": "#/$defs/StepsProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "MythFact"
-            },
-            "props": {
-             "$ref": "#/$defs/MythFactProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Compare"
-            },
-            "props": {
-             "$ref": "#/$defs/CompareProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Recap"
-            },
-            "props": {
-             "$ref": "#/$defs/RecapProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Outro"
-            },
-            "props": {
-             "$ref": "#/$defs/OutroProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Equation"
-            },
-            "props": {
-             "$ref": "#/$defs/EquationProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Graph"
-            },
-            "props": {
-             "$ref": "#/$defs/GraphProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Morph"
-            },
-            "props": {
-             "$ref": "#/$defs/MorphProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "VectorPlane"
-            },
-            "props": {
-             "$ref": "#/$defs/VectorPlaneProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Brace"
-            },
-            "props": {
-             "$ref": "#/$defs/BraceProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Angle"
-            },
-            "props": {
-             "$ref": "#/$defs/AngleProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Dimension"
-            },
-            "props": {
-             "$ref": "#/$defs/DimensionProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Counter"
-            },
-            "props": {
-             "$ref": "#/$defs/CounterProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "BigReveal"
-            },
-            "props": {
-             "$ref": "#/$defs/BigRevealProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "UnitConvert"
-            },
-            "props": {
-             "$ref": "#/$defs/UnitConvertProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "ScaleLadder"
-            },
-            "props": {
-             "$ref": "#/$defs/ScaleLadderProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Map"
-            },
-            "props": {
-             "$ref": "#/$defs/MapProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Sources"
-            },
-            "props": {
-             "$ref": "#/$defs/SourcesProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Cite"
-            },
-            "props": {
-             "$ref": "#/$defs/CiteProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          }
-         ]
-        }
-       },
-       "motion": {
-        "default": {
-         "enter": "fade",
-         "exit": "fade",
-         "camera": "push"
-        },
-        "type": "object",
-        "properties": {
-         "enter": {
-          "default": "fade",
-          "type": "string",
-          "enum": [
-           "fade",
-           "rise",
-           "cut"
-          ]
-         },
-         "exit": {
-          "default": "fade",
-          "type": "string",
-          "enum": [
-           "fade",
-           "cut"
-          ]
-         },
-         "camera": {
-          "default": "push",
-          "description": "slow push-in over the scene",
-          "type": "string",
-          "enum": [
-           "push",
-           "static"
-          ]
-         },
-         "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
-          "type": "string",
-          "enum": [
-           "fade",
-           "cut",
-           "dotWipe",
-           "iris",
-           "lineWipe",
-           "pan",
-           "zoomThrough"
-          ]
-         }
-        }
-       },
-       "duration": {
-        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
-        "type": "number",
-        "exclusiveMinimum": 0
-       },
-       "captions": {
-        "default": false,
-        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
-        "anyOf": [
-         {
-          "type": "boolean"
-         },
-         {
-          "type": "string",
-          "enum": [
-           "karaoke",
-           "build",
-           "standard"
-          ]
-         }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -9363,7 +7237,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -9387,7 +7261,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -9512,38 +7386,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -10133,7 +7975,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -10167,22 +8009,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -10208,7 +8034,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -10232,7 +8058,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -10357,38 +8183,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -10978,7 +8772,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -11012,22 +8806,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -11053,7 +8831,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -11077,7 +8855,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -11202,38 +8980,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -11823,7 +9569,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -11857,22 +9603,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -11898,7 +9628,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -11922,7 +9652,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -12047,38 +9777,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -12668,7 +10366,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -12702,22 +10400,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -12743,7 +10425,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -12767,7 +10449,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -12892,38 +10574,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -13513,7 +11163,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -13547,22 +11197,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -13588,7 +11222,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -13612,7 +11246,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -13737,38 +11371,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -14358,7 +11960,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -14392,22 +11994,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -14433,7 +12019,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -14457,7 +12043,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -14582,38 +12168,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -15203,7 +12757,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -15237,22 +12791,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -15278,7 +12816,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -15302,7 +12840,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -15427,38 +12965,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -16048,7 +13554,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -16082,22 +13588,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -16123,7 +13613,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -16147,7 +13637,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -16272,38 +13762,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -16893,7 +14351,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -16927,22 +14385,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -16968,7 +14410,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -16992,7 +14434,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -17117,38 +14559,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -17738,7 +15148,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -17772,22 +15182,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -17813,7 +15207,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -17837,7 +15231,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -17962,38 +15356,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -18583,7 +15945,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -18617,22 +15979,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -18658,7 +16004,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -18682,7 +16028,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -18807,38 +16153,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -19428,7 +16742,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -19462,22 +16776,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -19503,7 +16801,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -19527,7 +16825,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -19652,38 +16950,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -20273,7 +17539,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -20307,22 +17573,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -20348,7 +17598,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -20372,7 +17622,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -20497,38 +17747,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -21118,7 +18336,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -21152,22 +18370,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -21193,7 +18395,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -21217,7 +18419,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -21342,38 +18544,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -21963,7 +19133,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -21997,22 +19167,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -22038,7 +19192,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -22062,7 +19216,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -22187,38 +19341,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -22808,7 +19930,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -22842,22 +19964,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -22883,7 +19989,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -22907,7 +20013,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -23032,38 +20138,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -23653,7 +20727,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -23687,22 +20761,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -23728,7 +20786,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -23752,7 +20810,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -23877,38 +20935,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -24498,7 +21524,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -24532,22 +21558,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -24573,7 +21583,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -24597,7 +21607,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -24722,38 +21732,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -25343,7 +22321,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -25377,22 +22355,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -25418,7 +22380,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -25442,7 +22404,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -25567,38 +22529,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -26188,7 +23118,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -26222,22 +23152,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -26263,7 +23177,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -26287,7 +23201,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -26412,38 +23326,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -27033,7 +23915,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -27067,22 +23949,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -27108,7 +23974,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -27132,7 +23998,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -27257,38 +24123,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -27878,7 +24712,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -27912,22 +24746,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -27953,7 +24771,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -27977,7 +24795,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -28102,38 +24920,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -28723,7 +25509,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -28757,22 +25543,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -28798,7 +25568,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -28822,7 +25592,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -28947,38 +25717,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -29568,7 +26306,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -29602,22 +26340,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -29643,7 +26365,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -29667,7 +26389,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -29792,38 +26514,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -30413,7 +27103,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -30447,22 +27137,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -30488,7 +27162,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -30512,7 +27186,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -30637,38 +27311,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -31258,7 +27900,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -31292,22 +27934,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -31333,7 +27959,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -31357,7 +27983,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -31482,38 +28108,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -32103,7 +28697,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -32137,22 +28731,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -32178,7 +28756,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -32202,7 +28780,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -32327,38 +28905,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -32948,7 +29494,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -32982,22 +29528,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -33023,7 +29553,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -33047,7 +29577,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -33172,38 +29702,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -33793,7 +30291,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -33827,22 +30325,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -33868,7 +30350,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -33892,7 +30374,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -34017,38 +30499,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -34638,7 +31088,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -34672,22 +31122,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -34713,7 +31147,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -34737,7 +31171,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -34862,38 +31296,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -35483,7 +31885,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -35517,22 +31919,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -35558,7 +31944,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -35582,7 +31968,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -35707,38 +32093,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -36328,7 +32682,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -36362,22 +32716,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -36403,7 +32741,7 @@
         "pattern": "^[a-z0-9-]+$"
        },
        "section": {
-        "description": "Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks",
+        "description": "Script beat (explainer skeleton)",
         "type": "string",
         "enum": [
          "cold_open",
@@ -36427,7 +32765,7 @@
        },
        "layers": {
         "default": [],
-        "description": "Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)",
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
         "type": "array",
         "items": {
          "oneOf": [
@@ -36552,38 +32890,6 @@
             },
             "props": {
              "$ref": "#/$defs/DiagramProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "Avatar"
-            },
-            "props": {
-             "$ref": "#/$defs/AvatarProps"
-            }
-           },
-           "required": [
-            "component",
-            "props"
-           ]
-          },
-          {
-           "type": "object",
-           "properties": {
-            "component": {
-             "type": "string",
-             "const": "PointerHand"
-            },
-            "props": {
-             "$ref": "#/$defs/PointerHandProps"
             }
            },
            "required": [
@@ -37173,7 +33479,7 @@
           ]
          },
          "transition": {
-          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion",
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
           "type": "string",
           "enum": [
            "fade",
@@ -37207,22 +33513,6 @@
            "standard"
           ]
          }
-        ]
-       },
-       "sfx": {
-        "description": "Sound effects; at = voice cue id or ms from scene start",
-        "type": "array",
-        "items": {
-         "$ref": "#/$defs/Sfx"
-        }
-       },
-       "music": {
-        "description": "Music bed in this scene: on (ducks under voice, default), open (no duck), off",
-        "type": "string",
-        "enum": [
-         "on",
-         "open",
-         "off"
         ]
        },
        "component": {
@@ -37272,43 +33562,6 @@
     "te"
    ],
    "description": "Same text in English, Hindi, Telugu"
-  },
-  "Music": {
-   "type": "object",
-   "properties": {
-    "bed": {
-     "type": "string",
-     "minLength": 1,
-     "description": "built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)"
-    },
-    "under": {
-     "description": "dB while voice is audible (default -18)",
-     "type": "number",
-     "maximum": 0
-    },
-    "open": {
-     "description": "dB with no voice (default -8)",
-     "type": "number",
-     "maximum": 0
-    },
-    "duck": {
-     "description": "duck under voice (default true)",
-     "type": "boolean"
-    },
-    "fadeIn": {
-     "description": "ms",
-     "type": "number",
-     "minimum": 0
-    },
-    "fadeOut": {
-     "description": "ms",
-     "type": "number",
-     "minimum": 0
-    }
-   },
-   "required": [
-    "bed"
-   ]
   },
   "TitleProps": {
    "type": "object",
@@ -37756,176 +34009,6 @@
    },
    "required": [
     "nodes"
-   ]
-  },
-  "AvatarProps": {
-   "type": "object",
-   "properties": {
-    "pose": {
-     "type": "string",
-     "enum": [
-      "idle",
-      "wave",
-      "point",
-      "pointUp",
-      "hold",
-      "explain",
-      "think",
-      "shrug",
-      "cheer",
-      "thumbsUp",
-      "oops",
-      "wow"
-     ]
-    },
-    "poses": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "properties": {
-       "pose": {
-        "type": "string",
-        "enum": [
-         "idle",
-         "wave",
-         "point",
-         "pointUp",
-         "hold",
-         "explain",
-         "think",
-         "shrug",
-         "cheer",
-         "thumbsUp",
-         "oops",
-         "wow"
-        ]
-       },
-       "at": {
-        "$ref": "#/$defs/At"
-       }
-      },
-      "required": [
-       "pose"
-      ]
-     }
-    },
-    "expression": {
-     "description": "default: the pose's own face",
-     "type": "string",
-     "enum": [
-      "neutral",
-      "smile",
-      "grin",
-      "curious",
-      "surprised",
-      "concerned"
-     ]
-    },
-    "expressions": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "properties": {
-       "expression": {
-        "type": "string",
-        "enum": [
-         "neutral",
-         "smile",
-         "grin",
-         "curious",
-         "surprised",
-         "concerned"
-        ]
-       },
-       "at": {
-        "$ref": "#/$defs/At"
-       }
-      },
-      "required": [
-       "expression"
-      ]
-     }
-    },
-    "outfit": {
-     "type": "string",
-     "enum": [
-      "casual",
-      "lab",
-      "site",
-      "workshop",
-      "space"
-     ]
-    },
-    "look": {
-     "description": "face + hair parts preset id (avatar/rig.ts LOOKS)",
-     "type": "string"
-    },
-    "talk": {
-     "description": "'voice' = lip flap while this scene's words are spoken",
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "string",
-       "const": "voice"
-      }
-     ]
-    },
-    "x": {
-     "type": "number"
-    },
-    "y": {
-     "type": "number"
-    },
-    "height": {
-     "type": "number"
-    },
-    "facing": {
-     "type": "string",
-     "enum": [
-      "left",
-      "right"
-     ]
-    },
-    "src": {
-     "description": "image mode: file in public/ or https URL",
-     "type": "string"
-    },
-    "badge": {
-     "type": "boolean"
-    },
-    "at": {
-     "$ref": "#/$defs/At"
-    }
-   }
-  },
-  "PointerHandProps": {
-   "type": "object",
-   "properties": {
-    "x": {
-     "type": "number"
-    },
-    "y": {
-     "type": "number"
-    },
-    "angle": {
-     "description": "0 = points right, 90 = down",
-     "type": "number"
-    },
-    "size": {
-     "type": "number"
-    },
-    "tap": {
-     "type": "boolean"
-    },
-    "at": {
-     "$ref": "#/$defs/At"
-    }
-   },
-   "required": [
-    "x",
-    "y"
    ]
   },
   "LanesProps": {
@@ -40702,7 +36785,7 @@
        "title"
       ]
      },
-     "description": "From the claims sheet: npm run bit:facts -- sources <story>"
+     "description": "From a claims sheet (video-platform: vp facts sources)"
     },
     "at": {
      "$ref": "#/$defs/At"
@@ -40731,27 +36814,6 @@
    },
    "required": [
     "text"
-   ]
-  },
-  "Sfx": {
-   "type": "object",
-   "properties": {
-    "sound": {
-     "type": "string",
-     "minLength": 1,
-     "description": "built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)"
-    },
-    "at": {
-     "$ref": "#/$defs/At"
-    },
-    "gain": {
-     "description": "dB; default per sound in audio/mix.ts",
-     "type": "number",
-     "maximum": 0
-    }
-   },
-   "required": [
-    "sound"
    ]
   }
  }

@@ -1,4 +1,4 @@
-// lon/lat → map viewBox units, matching scripts/bit-maps/build.py exactly (a test compares against its checks).
+// lon/lat → map viewBox units, matching scripts/maps/build.py exactly (a test compares against its checks).
 // Conic equal-area is d3's conicEqualArea; albersUsa is d3.geoAlbersUsa's three-part composite (lower 48, Alaska, Hawaii insets).
 import type { MapData, MapProjection } from './types.ts';
 

@@ -1,5 +1,5 @@
-// State-level India / US map: highlight states, zoom to a region, choropleth values, data-driven markers.
-// Geometry: Natural Earth 1:10m (public domain); India drawn with India's official outline (see scripts/bit-maps/build.py).
+// Region map (built in: India and US states; more via registerMap): highlight states, zoom to a region, choropleth values, data-driven markers.
+// Geometry: Natural Earth 1:10m (public domain); India drawn with India's official outline (see scripts/maps/build.py).
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens, { scriptLang } from '../tokens.ts';
@@ -16,7 +16,8 @@ export type MapHighlight = { id: string; tone?: 'accent' | 'ink' | 'soft'; label
 export type MapMarker = { lon: number; lat: number; label?: string; value?: number; display?: string; tone?: 'accent' | 'ink'; cue?: string };
 export type MapZoom = { to: string[] | 'all'; at?: At; pad?: number };
 export type RegionMapProps = {
-  map: 'india' | 'us';
+  /** Map id: 'india', 'us' or one added with registerMap(). */
+  map: string;
   highlight?: MapHighlight[];
   values?: Record<string, number>;
   legend?: { title?: string; currency?: Currency; compact?: boolean };
@@ -58,6 +59,7 @@ function useView(map: MapData, zoom: MapZoom[], aspect: number, start: number) {
 export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], markers = [], title, context = true, at, box }: RegionMapProps) {
   const t = useVideo(); const start = useStart(at, 0);
   const map = MAPS[id];
+  if (!map) throw new Error(`RegionMap: unknown map "${id}" (built in: india, us; add more with registerMap)`);
   const outer = useBox(box ?? { y: 80, h: 920 });
   // Title above and legend below get their own bands so they never sit on the map.
   const top = title ? t.px(80) : 0; const bottom = values ? t.px(100) : 0;
@@ -97,7 +99,7 @@ export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], 
         const [x, y0] = toScreen(r.label[0], r.label[1]);
         // A marker near the label point (a capital in its state) pushes the label up out of its way.
         const y = markerPts.some(([mx, my]) => Math.abs(mx - x) < t.px(220) && Math.abs(my - y0) < t.px(70)) ? y0 - t.px(h.value ? 110 : 70) : y0;
-        return <RegionLabel key={r.id} x={x} y={y} name={r.name[scriptLang(t.lang)]} value={h.value} start={h.cue && t.cues[h.cue] != null ? t.cues[h.cue] : hlBase + i * t.ms(tokens.motion.stagger * 3)} />;
+        return <RegionLabel key={r.id} x={x} y={y} name={r.name[t.lang] ?? r.name[scriptLang(t.lang)] ?? r.name.en} value={h.value} start={h.cue && t.cues[h.cue] != null ? t.cues[h.cue] : hlBase + i * t.ms(tokens.motion.stagger * 3)} />;
       })}
       {markers.map((m, i) => {
         const [mx, my] = project(map, m.lon, m.lat); const [x, y] = toScreen(mx, my);

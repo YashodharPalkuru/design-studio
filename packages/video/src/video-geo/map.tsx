@@ -7,13 +7,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { useVideo, useEnter, useProgress, useSpring, type At, tokens } from '../video-core/index.ts';
 import { Phone } from './device.tsx';
-import { metersPerPixel, monodotMapStyle, OSM_ATTRIBUTION, phoneGeometry } from './geo.ts';
+import { mapStyle, metersPerPixel, OSM_ATTRIBUTION, phoneGeometry, type MapPalette } from './geo.ts';
 import { clamp, frameOf, Stage, STAGE } from './kit.tsx';
 
 export type MapCamera = { center: [number, number]; zoom: number; bearing?: number; pitch?: number };
 
 /** A MapLibre map sized to its box, with the camera set every frame. */
-export function MonoMap({ width, height, camera, workerPath = 'vendor/maplibre/maplibre-gl-worker.mjs' }: { width: number; height: number; camera: MapCamera; workerPath?: string }) {
+export function MonoMap({ width, height, camera, workerPath = 'vendor/maplibre/maplibre-gl-worker.mjs', colors }: { width: number; height: number; camera: MapCamera; workerPath?: string; /** Map palette (default Monodot dark greys). */ colors?: Partial<MapPalette> }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const [ready, setReady] = useState(false);
@@ -26,7 +26,7 @@ export function MonoMap({ width, height, camera, workerPath = 'vendor/maplibre/m
       maplibre.setWorkerUrl(new URL(staticFile(workerPath), window.location.href).href);
       if (cancelled || !ref.current) return;
       const map = new maplibre.Map({
-        container: ref.current, style: monodotMapStyle() as any, center: camera.center, zoom: camera.zoom, bearing: camera.bearing ?? 0, pitch: camera.pitch ?? 0,
+        container: ref.current, style: mapStyle({ colors }) as any, center: camera.center, zoom: camera.zoom, bearing: camera.bearing ?? 0, pitch: camera.pitch ?? 0,
         interactive: false, attributionControl: false, fadeDuration: 0, pixelRatio: 1, canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
       } as any);
       mapRef.current = map;
@@ -73,10 +73,12 @@ export type MapPhoneProps = {
   /** Scene length in frames for the slow camera (default: the composition's). */
   dur?: number;
   workerPath?: string;
+  /** Street-map palette (default Monodot dark greys). */
+  mapColors?: Partial<MapPalette>;
 };
 
 /** Hero device shot: a big generic phone, whole in frame, showing a real street map with the red location dot. */
-export function MapPhone({ center = [-87.6278, 41.8819], zoomFrom = 15.2, zoomTo = 16.4, accuracy, accuracyAt, dotAt, big, bigAt, sub, subAt, drift, listenAt, sendAt, crossAt, at, dur, workerPath }: MapPhoneProps) {
+export function MapPhone({ center = [-87.6278, 41.8819], zoomFrom = 15.2, zoomTo = 16.4, accuracy, accuracyAt, dotAt, big, bigAt, sub, subAt, drift, listenAt, sendAt, crossAt, at, dur, workerPath, mapColors }: MapPhoneProps) {
   const t = useVideo(); const c = t.c;
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -104,7 +106,7 @@ export function MapPhone({ center = [-87.6278, 41.8819], zoomFrom = 15.2, zoomTo
       <div style={{ opacity: enter, transform: `translateY(${(1 - enter) * 60}px)` }}>
         <Phone x={PX} y={PY} w={PW} h={PH}>
           <div style={{ position: 'absolute', left: 0, top: 0, width: SW, height: SH }}>
-            <MonoMap width={SW} height={SH} camera={{ center, zoom, bearing }} workerPath={workerPath} />
+            <MonoMap width={SW} height={SH} camera={{ center, zoom, bearing }} workerPath={workerPath} colors={mapColors} />
           </div>
           <svg width={SW} height={SH} style={{ position: 'absolute', left: 0, top: 0 }}>
             {accR > 0 ? <circle cx={SW / 2} cy={SH / 2} r={accR * accK} fill={c.accent} fillOpacity={0.16} stroke={c.accent} strokeOpacity={0.7} strokeWidth={2} /> : null}

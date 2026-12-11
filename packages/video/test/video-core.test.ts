@@ -23,3 +23,44 @@ test('any language code: unknown languages use Latin (en) metrics', async () => 
   assert.equal(fontStacks('es').sans, fontStacks('en').sans);
   assert.ok(fontStacks('hi').sans.includes('Devanagari'));
 });
+
+// 0.2: neutral defaults with channel overrides (fonts, currency, maps). Defaults must stay byte-identical.
+import { fontStacks } from '../src/video-core/theme.ts';
+import { formatNumber, defaultSystem } from '../src/video-core/data-viz/format.ts';
+import { convertValue, rateLine } from '../src/video-core/data-viz/money.ts';
+import { MAPS, registerMap } from '../src/video-core/maps/index.ts';
+import { FONT_DIR } from '../src/video-core/fonts.ts';
+
+test('fonts: families override sans/mono/number/script; defaults unchanged', () => {
+  assert.equal(fontStacks('en').sans, "'Inter', sans-serif");
+  assert.equal(fontStacks('te').sans, "'Inter', 'Noto Sans Telugu', sans-serif");
+  const f = fontStacks('ta', { sans: 'Lexend', number: 'Lexend', script: { ta: 'Noto Sans Tamil' } });
+  assert.equal(f.sans, "'Lexend', 'Noto Sans Tamil', sans-serif");
+  assert.ok(f.number.startsWith("'Lexend'"));
+  assert.equal(buildTheme({ fonts: { mono: 'IBM Plex Mono' } }).font.mono, "'IBM Plex Mono', monospace");
+  assert.equal(FONT_DIR, 'fonts/bit');
+});
+
+test('money: any ISO currency; INR/USD output unchanged; grouping by language', () => {
+  assert.equal(formatNumber(1234567, { currency: 'INR' }), '₹12,34,567');
+  assert.equal(formatNumber(1234567, { currency: 'USD' }), '$1,234,567');
+  assert.equal(formatNumber(1234567, { currency: 'EUR' }), '€1,234,567');
+  assert.equal(formatNumber(1500, { currency: 'CHF' }), 'CHF 1,500');
+  assert.equal(defaultSystem('hi'), 'indian');
+  assert.equal(defaultSystem('es'), 'western');
+  // Unit words exist for en/hi/te only; other languages fall back to English words (locale packs: 0.3).
+  assert.equal(formatNumber(4.2e9, { lang: 'es', compact: true }), '4.2 billion');
+  assert.equal(convertValue(10, 'USD', 'INR', { value: 92.74 }), 927.4);
+  assert.equal(convertValue(927.4, 'INR', 'USD', { value: 92.74 }), 10);
+  assert.equal(convertValue(10, 'EUR', 'GBP', { value: 0.85, base: 'EUR' }), 8.5);
+  assert.throws(() => convertValue(10, 'EUR', 'GBP', { value: 0.85 }));
+  assert.equal(rateLine('USD', 'INR', 'en', { value: 92.74, asOf: '10 Dec 2026', source: 'Wise' }), '$1 = ₹92.74 · 10 Dec 2026 · Wise');
+  assert.equal(rateLine('EUR', 'GBP', 'en', { value: 0.85, asOf: '1 Jan', base: 'EUR' }), '€1 = £0.85 · 1 Jan');
+});
+
+test('maps: india + us built in; registerMap adds one', () => {
+  assert.deepEqual(Object.keys(MAPS).sort(), ['india', 'us']);
+  registerMap({ ...MAPS.us, id: 'test-map' });
+  assert.equal(MAPS['test-map'].regions.length, MAPS.us.regions.length);
+  delete MAPS['test-map'];
+});

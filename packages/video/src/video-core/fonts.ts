@@ -1,5 +1,5 @@
 // Fonts bundled locally (Fontsource woff2, all SIL OFL 1.1). scripts/sync-brands.mjs copies the files listed here
-// into public/fonts/bit/; loadBitFonts() registers them with @remotion/fonts (which blocks rendering until loaded).
+// into public/<FONT_DIR>/; loadFonts() registers them with @remotion/fonts (which blocks rendering until loaded).
 // No request leaves the machine at render time.
 
 const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
@@ -28,12 +28,17 @@ const PATCHED: FontFile[] = [
 export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weights, subsets]) =>
   weights.flatMap((weight) => subsets.map(([sub, unicodeRange]) => ({ family, weight, pkg, file: `${slug}-${sub}-${weight}-normal.woff2`, unicodeRange })))), ...PATCHED];
 
+/** Default folder under public/ that holds the font files (what `copyFonts()` from '@studio/video-core/node' writes).
+ * The name is historical; 0.3 moves the default to 'fonts/video-core'. Pass `dir` to loadFonts to use another folder. */
+export const FONT_DIR = 'fonts/bit';
+
 let loading: Promise<unknown> | null = null;
-/** Register every face once per bundle. Safe to call from many components. */
-export function loadFonts(): Promise<unknown> {
+/** Register every face once per bundle (the first call's `dir` wins). Safe to call from many components. */
+export function loadFonts({ dir = FONT_DIR }: { dir?: string } = {}): Promise<unknown> {
   if (loading) return loading;
+  const base = dir.replace(/\/$/, '');
   loading = Promise.all([import('@remotion/fonts'), import('remotion')]).then(([{ loadFont }, { staticFile }]) =>
-    Promise.all(fontFiles.map((f) => loadFont({ family: f.family, url: staticFile(`fonts/bit/${f.file}`), weight: String(f.weight), unicodeRange: f.unicodeRange, format: 'woff2' }))));
+    Promise.all(fontFiles.map((f) => loadFont({ family: f.family, url: staticFile(`${base}/${f.file}`), weight: String(f.weight), unicodeRange: f.unicodeRange, format: 'woff2' }))));
   return loading;
 }
 

@@ -20,26 +20,36 @@ export const EARTH_CREDIT = 'Earth: NASA Blue Marble';
 /** GPS orbit radius in Earth radii: 26,560 km / 6,371 km. */
 export const GPS_ORBIT_R = 26560 / 6371;
 
-/** Monodot dark map style for MapLibre: OpenFreeMap vector tiles (OpenStreetMap, ODbL), greys only, no labels. */
-export const monodotMapStyle = (tiles = 'https://tiles.openfreemap.org/planet') => ({
+/** Colours of a MapLibre street map. Defaults = Monodot dark greys. */
+export type MapPalette = { bg: string; park: string; landcover: string; water: string; building: string; buildingLine: string; roadMinor: string; roadMid: string; roadMajor: string; rail: string };
+export const MONO_DARK_MAP: MapPalette = { bg: '#151515', park: '#1b1b1b', landcover: '#181818', water: '#000000', building: '#202020', buildingLine: '#2c2c2c', roadMinor: '#2e2e2e', roadMid: '#444444', roadMajor: '#6a6a6a', rail: '#333333' };
+
+/** MapLibre style: OpenFreeMap vector tiles (OpenStreetMap, ODbL), no labels, in the given palette (a channel's brand). */
+export const mapStyle = ({ tiles = 'https://tiles.openfreemap.org/planet', colors = {} }: { tiles?: string; colors?: Partial<MapPalette> } = {}) => {
+  const c = { ...MONO_DARK_MAP, ...colors };
+  return {
   version: 8 as const,
   sources: { omt: { type: 'vector' as const, url: tiles } },
   layers: [
-    { id: 'bg', type: 'background', paint: { 'background-color': '#151515' } },
-    { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': '#1b1b1b' } },
-    { id: 'landcover', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': '#181818', 'fill-opacity': 0.6 } },
-    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#000000' } },
-    { id: 'building', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': '#202020', 'fill-outline-color': '#2c2c2c' } },
+    { id: 'bg', type: 'background', paint: { 'background-color': c.bg } },
+    { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': c.park } },
+    { id: 'landcover', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': c.landcover, 'fill-opacity': 0.6 } },
+    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': c.water } },
+    { id: 'building', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': c.building, 'fill-outline-color': c.buildingLine } },
     { id: 'road-minor', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'track', 'path']]],
-      paint: { 'line-color': '#2e2e2e', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 0.5, 17, 7] } },
+      paint: { 'line-color': c.roadMinor, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, 0.5, 17, 7] } },
     { id: 'road-mid', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['secondary', 'tertiary']]],
-      paint: { 'line-color': '#444444', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 0.8, 17, 12] } },
+      paint: { 'line-color': c.roadMid, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 0.8, 17, 12] } },
     { id: 'road-major', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary']]],
-      paint: { 'line-color': '#6a6a6a', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 8, 1, 17, 16] } },
+      paint: { 'line-color': c.roadMajor, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 8, 1, 17, 16] } },
     { id: 'rail', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['==', ['get', 'class'], 'rail'],
-      paint: { 'line-color': '#333333', 'line-width': 1.5, 'line-dasharray': [3, 3] } },
+      paint: { 'line-color': c.rail, 'line-width': 1.5, 'line-dasharray': [3, 3] } },
   ],
-});
+  };
+};
+
+/** @deprecated Use mapStyle({ tiles }). Monodot dark greys; kept until 0.3. */
+export const monodotMapStyle = (tiles = 'https://tiles.openfreemap.org/planet') => mapStyle({ tiles });
 
 /** lat/lng (degrees) -> point on a sphere of radius r, matching three's SphereGeometry UVs for an equirectangular map. */
 export function latLngToVec(lat: number, lng: number, r = 1) {

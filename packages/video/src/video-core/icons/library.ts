@@ -1,6 +1,7 @@
 // Video kit object + icon library. Original line art, drawn in code on a 48 × 48 grid (live area 4–44).
 // One style: round caps and joins, no fills except small dots, stroke 3 at 48 px (scales with size), one optional
 // red part per icon. Pure data, so tests and the SVG exporter can read it without React.
+import { color } from '../tokens.ts';
 //
 // Part syntax (one SVG element per string):
 //   "M …"            path            "c cx cy r"        circle      "e cx cy rx ry"   ellipse
@@ -288,7 +289,7 @@ export function parsePart(raw: string): Part {
 }
 
 /** Standalone SVG markup for an icon (exporter, docs, Figma import). currentColor = ink. */
-export function iconSvg(name: string, { size = 48, stroke = 3, ink = 'currentColor', accent = '#D02A06' } = {}) {
+export function iconSvg(name: string, { size = 48, stroke = 3, ink = 'currentColor', accent = color.light.accent } = {}) {
   const def = ICONS[name]; if (!def) throw new Error(`no icon ${name}`);
   const body = def.parts.map(parsePart).map((p) => {
     const col = p.accent ? accent : ink;
