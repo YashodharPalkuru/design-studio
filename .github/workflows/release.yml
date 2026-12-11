@@ -95,6 +95,7 @@ jobs:
             .release/SHA256SUMS
             .release/report.md
           retention-days: 30
+          include-hidden-files: true # .release/ is a dot folder; v4 skips those by default
 
   publish:
     name: Publish to GitHub Packages
