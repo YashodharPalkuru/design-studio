@@ -1,4 +1,4 @@
-// Map data shape written by scripts/bit-maps/build.py. Coordinates are SVG user units in viewBox space.
+// Map data shape written by scripts/maps/build.py. Coordinates are SVG user units in viewBox space.
 export type MapRegion = {
   id: string; // ISO 3166-2, e.g. IN-TG, US-TX
   abbr: string;

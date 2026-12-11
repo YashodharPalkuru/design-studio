@@ -1,4 +1,4 @@
-// Sources: the claims sheet made visible. Props come from `npm run bit:facts -- sources`.
+// Sources: the claims sheet made visible. Props come from the claims sheet (video-platform `vp facts sources`).
 //   variant 'evidence' (default): up to 3 source documents laid on the ground, the supporting sentence highlighted in red.
 //   variant 'index': big source count + sources grouped by publisher. Calm, fits any length.
 //   variant 'list': numbered list (v1). Compact fallback.

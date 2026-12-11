@@ -9,12 +9,12 @@
 | Tabler Icons 3.57.0 (brand-linkedin, brand-github, brand-x) | MIT | Vendored in `vendor/tabler-icons-3.57.0/` with LICENSE; built into `packages/react/src/icons.js`. Keep the licence text in notices. |
 | React, React DOM | MIT | Peer dependency. |
 | Remotion 4.0.549 (`remotion`, `@remotion/*`) | Remotion License: free for individuals and companies of up to 3 people; company licence otherwise | Dependency of `packages/video` only (not of any published package). Source-available, not open source. See `packages/video/node_modules/remotion/LICENSE.md` and docs/video.md. |
-| MathJax 4.1.3 (`@mathjax/src`, `@mathjax/mathjax-newcm-font`, `@mathjax/mathjax-fira-font`) | Apache License 2.0 | Dependency of `packages/video` only (maths prototype, `src/bit/math/`). Glyph outlines from the New Computer Modern font data are drawn as SVG paths into rendered video; no font files are shipped. |
-| mathjs 15.3.0 | Apache License 2.0 | Dependency of `packages/video` only: parses plot formulas in maths storyboards (`src/bit/math/expr.ts`). |
+| MathJax 4.1.3 (`@mathjax/src`, `@mathjax/mathjax-newcm-font`, `@mathjax/mathjax-fira-font`) | Apache License 2.0 | Dependency of `packages/video` only (`@studio/video-math`, `src/video-math/`). Glyph outlines from the New Computer Modern font data are drawn as SVG paths into rendered video; no font files are shipped. |
+| mathjs 15.3.0 | Apache License 2.0 | Dependency of `packages/video` only: parses plot formulas in maths storyboards (`src/video-math/expr.ts`). |
 | Noto Sans Devanagari | SIL Open Font License 1.1 | Fontsource 5.3.2 woff2 (400, 600; Devanagari subset) in `packages/video/fonts/`, with `OFL-NotoSansDevanagari.txt`. Unmodified. For Hindi captions and titles in video. |
-| Inter, Space Mono, Doto, Space Grotesk, Noto Sans Telugu, Noto Sans Devanagari (Bit Explorer video kit) | SIL Open Font License 1.1 | npm `@fontsource/*` 5.3.x (each package ships its LICENSE); `packages/video/scripts/sync-brands.mjs` copies the woff2 files into `public/fonts/bit/` (not committed). Unmodified. Rendered video contains pixels, not font files. |
+| Inter, Space Mono, Doto, Space Grotesk, Noto Sans Telugu, Noto Sans Devanagari (`@studio/video-core` fonts) | SIL Open Font License 1.1 | npm `@fontsource/*` 5.3.x (each package ships its LICENSE); `packages/video/scripts/sync-brands.mjs` copies the woff2 files into `public/fonts/bit/` (not committed). Unmodified. Rendered video contains pixels, not font files. |
 | zod 4.6.7, @remotion/fonts, @remotion/zod-types | MIT; Remotion License | `packages/video` only. |
-| espeak-ng (optional, placeholder voice) | GPL-3.0 | Not bundled or linked: `scripts/bit-voice.mjs` calls the system binary if installed. Its audio is a pipeline test, not for upload. |
+| espeak-ng (optional, placeholder voice) | GPL-3.0 | Not bundled or linked: `packages/video/scripts/showcase-voice.mjs` calls the system binary if installed. Its audio is a pipeline test, not for upload. |
 | Style Dictionary | Apache-2.0 | Build tool only. |
 | Playwright, axe-core | Apache-2.0, MPL-2.0 | Test tools; not in any package. The built docs site (`docs-site/`, not committed) copies `axe.min.js` unmodified with its licence (`assets/axe.LICENSE.txt`) for the playground's accessibility check. |
 

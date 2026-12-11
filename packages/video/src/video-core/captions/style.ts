@@ -45,7 +45,7 @@ export function captionBox(format: Format, width: number, height: number) {
 
 /**
  * Advance per grapheme, in em, incl. spaces. Measured in Chromium with the bundled fonts on the demo narration
- * at weight 700 (scripts/bit-caption-measure.mjs, 10 Dec 2026): en 0.472, hi 0.569, te 0.728. Values here add
+ * at weight 700 (scripts/caption-measure.mjs, 10 Dec 2026): en 0.472, hi 0.569, te 0.728. Values here add
  * ~12% so a line of wide words still fits.
  */
 export const ADVANCE: Record<ScriptLang, number> = { en: 0.53, hi: 0.64, te: 0.82 };

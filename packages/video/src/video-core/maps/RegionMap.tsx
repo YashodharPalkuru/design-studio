@@ -1,5 +1,5 @@
 // State-level India / US map: highlight states, zoom to a region, choropleth values, data-driven markers.
-// Geometry: Natural Earth 1:10m (public domain); India drawn with India's official outline (see scripts/bit-maps/build.py).
+// Geometry: Natural Earth 1:10m (public domain); India drawn with India's official outline (see scripts/maps/build.py).
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import tokens, { scriptLang } from '../tokens.ts';

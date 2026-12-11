@@ -4,6 +4,13 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+### Changed (video workspace, not published)
+- `packages/video/src/bit/` is now `src/showcase/`: review demos for video-core/math/geo only. Bit Explorer channel content moved to the `bit-explorer-studio` repo (presenter avatar, channel art, sound pack, Remotion thumbnails, script templates, fact-check, demo claims). The storyboard runner, demo stories and scene templates stay as the showcase; the Outro mark is now a neutral placeholder.
+- Scripts renamed: `bit:schema/voice/render` → `showcase:*`, `bit:motion/math` → `preview:*`, new `preview:numbers`, `icons:export`; `scripts/bit-maps/` → `scripts/maps/`. Removed `bit:avatars`, `bit:branding`, `bit:audio`, `bit:loudnorm`, `bit:thumbs`, `bit:facts`, `bit:check` (video-platform `vp check`, `vp facts`, `vp master` replace the last three).
+- Tests renamed (`showcase`, `math`, `motion-captions`, `numbers-maps`); CI also runs `video-geo.test.ts`; `test/boundaries.test.mjs` now fails on channel names anywhere in `src/` or `scripts/`.
+- `docs/bit-explorer.md` → `docs/video-showcase.md` (generic sections only).
+- No change to the published `video-core`, `video-math`, `video-geo` APIs (comments only).
+
 ## 0.7.0 (2026-12-12)
 
 Also released: @studio/monodot-react-native 0.4.0, @studio/video-core 0.1.0, @studio/video-math 0.1.0, @studio/video-geo 0.1.0.

@@ -10,7 +10,7 @@ const src = resolve(dirname(fileURLToPath(import.meta.url)), '../src');
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const imports = (f) => [...readFileSync(f, 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)].map((m) => relative(src, resolve(dirname(f), m[1])));
 
-test('video-core imports nothing from src/bit or src/video-math', () => {
+test('video-core imports nothing from src/showcase or src/video-math', () => {
   const bad = walk(join(src, 'video-core')).flatMap((f) => imports(f).filter((t) => !t.startsWith('video-core/') && !t.startsWith('core/')).map((t) => `${relative(src, f)} -> ${t}`));
   assert.deepEqual(bad, []);
 });
@@ -25,8 +25,9 @@ test('video-geo reaches the core only through its index', () => {
   assert.deepEqual(bad, []);
 });
 
-test('no channel names in the published source', () => {
-  const hits = [...walk(join(src, 'video-core')), ...walk(join(src, 'video-math')), ...walk(join(src, 'video-geo'))]
-    .filter((f) => /\.tsx?$/.test(f) && /Bit Explorer|@BitExplorer|bitexplorer/i.test(readFileSync(f, 'utf8'))).map((f) => relative(src, f));
+test('no channel names in the source, showcase or scripts (channel content lives in the channel repo)', () => {
+  const scripts = resolve(src, '../scripts');
+  const hits = [...walk(src), ...walk(scripts)]
+    .filter((f) => /\.(tsx?|jsx?|mjs|py|json)$/.test(f) && /Bit Explorer|@BitExplorer|bitexplorer|src\/bit\/|\bbit:[a-z]/i.test(readFileSync(f, 'utf8'))).map((f) => relative(src, f));
   assert.deepEqual(hits, []);
 });

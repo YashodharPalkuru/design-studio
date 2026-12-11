@@ -48,14 +48,12 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit
       - name: Build tokens
         run: npm run build
-      - name: Video kit + Bit Explorer kit (tokens, contrast, schema, voice timing, typecheck; no render)
+      - name: Video kit + showcase (tokens, contrast, schema, voice timing, boundaries, typecheck; no render)
         run: |
           node packages/video/scripts/sync-brands.mjs
-          node --test packages/video/test/kit.test.mjs packages/video/test/boundaries.test.mjs packages/video/test/video-core.test.ts packages/video/test/bit*.test.ts
+          node --test packages/video/test/kit.test.mjs packages/video/test/boundaries.test.mjs packages/video/test/video-core.test.ts packages/video/test/video-geo.test.ts packages/video/test/showcase.test.ts packages/video/test/math.test.ts packages/video/test/motion-captions.test.ts packages/video/test/numbers-maps.test.ts
           npm --prefix packages/video run typecheck
-          npm --prefix packages/video run bit:schema -- --check
-          npm --prefix packages/video run bit:facts -- schema --check
-          npm --prefix packages/video run bit:check -- src/bit/stories/demo.json
+          npm --prefix packages/video run showcase:schema -- --check
       - name: Figma export (build + validate)
         run: |
           npm run figma
