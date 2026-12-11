@@ -53,7 +53,9 @@ const ENTRIES = ['monodot', 'charts', 'forms', 'dates', 'command', 'tree', 'data
 const exported = Object.keys(readComponentProps(ENTRIES.map((f) => `packages/react/src/${f}.d.ts`)));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const documented = (n) => (html[`c-${n}.html`] && /id="props"/.test(html[`c-${n}.html`])) || pages.some((p) => p.startsWith('c-') && html[p].includes(`id="props-${slug(n)}"`));
-const undocumented = exported.filter((n) => !documented(n));
+// Providers with no visual output (StringsProvider) may be documented in a guide instead of a component page.
+const inGuide = (n) => /Provider$/.test(n) && pages.some((p) => p.startsWith('g-') && new RegExp(`<code>(&lt;)?${n}\\b`).test(html[p]));
+const undocumented = exported.filter((n) => !documented(n) && !inGuide(n));
 // ListItem is documented on the List page and DateField, Skeleton etc. have their own pages; anything left is a gap.
 for (const n of undocumented) fail('coverage', `${n}: no props table on any component page`);
 const playgrounds = pages.filter((p) => /id="pg"/.test(html[p]));
@@ -63,7 +65,7 @@ if (!sgFiles.length) fail('coverage', 'fonts.css has no Space Grotesk @font-face
 for (const f of sgFiles) if (!existsSync(`${SITE}/assets/fonts/${f}`)) fail('coverage', `font file missing: ${f}`);
 if (!existsSync(`${SITE}/assets/fonts/OFL-SpaceGrotesk.txt`)) fail('coverage', 'OFL-SpaceGrotesk.txt missing');
 for (const p of pages) if (!/^(changelog|g-migration|g-figma-component-spec|tokens)\.html$/.test(p) && /\bDoto\b/.test(html[p].replace(/<[^>]+>/g, ' '))) fail('coverage', `${p} still mentions Doto`);
-summary.push(['Coverage', `${exported.length} exported components, ${exported.length - undocumented.length} with props tables; ${playgrounds.length} playground pages; Space Grotesk: ${sgFiles.length} woff2 + OFL`]);
+summary.push(['Coverage', `${exported.length} exported components, ${exported.length - undocumented.length} documented (props table, or a guide for providers); ${playgrounds.length} playground pages; Space Grotesk: ${sgFiles.length} woff2 + OFL`]);
 
 /* ---------- 3. Browser ---------- */
 const { chromium } = require('playwright');
