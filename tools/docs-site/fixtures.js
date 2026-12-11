@@ -61,8 +61,21 @@
     BarChart: { props: { title: 'Monthly spend', orientation: 'vertical', valueLabels: 'auto', palette: 'auto', table: true, height: 220 }, data: { data: rows, x: 'month', series: [series[1]] } },
     DonutChart: { props: { title: 'Spend by category', centerLabel: 'Total', centerValue: '₹69k', highlight: 'Rent', size: 180, table: true }, data: { data: [{ label: 'Rent', value: 28000 }, { label: 'Food', value: 14000 }, { label: 'Travel', value: 9000 }, { label: 'Bills', value: 8000 }, { label: 'Other', value: 10000 }] } },
     Sparkline: { props: { label: 'Balance, last 6 months', height: 40, area: true, highlightLast: true }, data: { data: [82, 85, 85, 91, 94, 96] } },
+    // 0.6.0 entry points (forms, dates, command, tree, data-table, motion)
+    AmountInput: { props: { label: 'Amount', hint: 'Up to ₹10,00,000', error: '', optional: false, decimals: 0, disabled: false } },
+    Calendar: { props: { range: false, months: 1, locale: 'en', weekStart: 0, label: 'Choose a date' } },
+    DateRangePicker: { props: { label: 'Statement period', hint: '', error: '', months: 1, locale: 'en', disabled: false } },
+    CommandPalette: { props: { open: false, placeholder: 'Type a command or search', emptyText: 'No results', label: 'Command menu' }, closes: 'open',
+      data: { commands: [{ label: 'New transfer', group: 'Actions', icon: 'plus', shortcut: 'mod+n' }, { label: 'Download statement', group: 'Actions', icon: 'download' }, { label: 'Settings', group: 'Go to', icon: 'settings' }] },
+      render: function (C, p, h, M, set) { var q = Object.assign({}, p, { hotkey: false, onOpenChange: function (o) { set('open', o); } }); delete q.onClose; return h(React.Fragment, null, h(M.CommandButton, { onClick: function () { set('open', true); } }), h(C, q)); } },
+    TreeView: { props: { label: 'Files', selectionMode: 'single' }, data: { items: [{ id: 'src', label: 'src', children: [{ id: 'app', label: 'App.tsx' }, { id: 'main', label: 'main.tsx' }] }, { id: 'readme', label: 'README.md' }], defaultExpanded: ['src'] } },
+    DataTable: { props: { caption: 'Invoices', searchable: true, selectable: false, loading: false, layout: 'auto', defaultPageSize: 5 },
+      data: { rowKey: 'id', columns: [{ key: 'name', label: 'Invoice', sortable: true }, { key: 'city', label: 'City', sortable: true, filter: 'select' }, { key: 'amount', label: 'Amount (₹)', numeric: true, sortable: true }],
+        rows: ['Pune', 'Delhi', 'Chennai', 'Hyderabad', 'Mumbai', 'Pune', 'Delhi'].map(function (c, i) { return { id: i + 1, name: 'INV-' + (1041 + i), city: c, amount: [12500, 48000, 7300, 99000, 2150, 61000, 18400][i] }; }) } },
+    LoadingRegion: { props: { loading: true, label: 'statement', delay: 300, minDuration: 500 },
+      render: function (C, p, h, M) { return h(C, p, h(M.Card, { label: 'Balance', value: '₹1,24,500' })); } },
   };
   // Components that fill their container: the canvas stretches them instead of hugging.
-  ['Input', 'DateField', 'Textarea', 'Select', 'Combobox', 'FileUpload', 'Slider', 'Tabs', 'Card', 'List', 'ListItem', 'Table', 'Progress', 'Alert', 'Accordion', 'Timeline', 'SiteHeader', 'AppShell', 'Sidebar', 'TopBar', 'NavBar', 'Divider', 'EmptyState', 'LineChart', 'AreaChart', 'BarChart', 'DonutChart', 'Sparkline', 'RadioGroup', 'SegmentedControl'].forEach(function (n) { if (F[n]) F[n].wide = true; });
+  ['Input', 'DateField', 'Textarea', 'Select', 'Combobox', 'FileUpload', 'Slider', 'Tabs', 'Card', 'List', 'ListItem', 'Table', 'Progress', 'Alert', 'Accordion', 'Timeline', 'SiteHeader', 'AppShell', 'Sidebar', 'TopBar', 'NavBar', 'Divider', 'EmptyState', 'LineChart', 'AreaChart', 'BarChart', 'DonutChart', 'Sparkline', 'RadioGroup', 'SegmentedControl', 'AmountInput', 'DateRangePicker', 'DataTable', 'TreeView', 'LoadingRegion'].forEach(function (n) { if (F[n]) F[n].wide = true; });
   window.MonodotDocsFixtures = F;
 })();

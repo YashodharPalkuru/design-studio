@@ -19,7 +19,8 @@ export const PACKAGES = {
     dir: 'packages/react-native',
     prepack: false,
     required: ['package.json', 'README.md', 'src/index.js', 'src/index.d.ts'],
-    smoke: false, // needs react-native; not available in CI
+    smoke: true, // react-native and react-native-svg resolve to the test stubs (smokeImport)
+    smokeImport: 'packages/react-native/test/register.mjs',
     maxKB: 600,
     changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
   },
@@ -79,4 +80,31 @@ export const SECTIONS = ['Breaking', 'Added', 'Changed', 'Deprecated', 'Removed'
 export function sectionOf(summary) {
   const m = summary.match(/^(Breaking|Added|Changed|Deprecated|Removed|Fixed|Security):\s*/i);
   return m ? [SECTIONS.find((s) => s.toLowerCase() === m[1].toLowerCase()), summary.slice(m[0].length)] : ['Changed', summary];
+}
+
+/**
+ * Insert a release entry into the CHANGELOG text. Hand-written notes under "## Unreleased" are
+ * moved into the entry and the Unreleased heading is kept, empty, at the top. A changeset section
+ * whose heading exactly matches one in the notes ("### Added") is merged into it, its lines first;
+ * other changeset sections go above the notes.
+ */
+export function insertEntry(log, head, changesetBody) {
+  const un = log.match(/^## Unreleased[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  let notes = un ? un[1].trim() : '';
+  const own = [];
+  for (const block of changesetBody.trim().split(/\n{2,}(?=### )/).filter(Boolean)) {
+    const [h, ...lines] = block.trim().split('\n');
+    const at = h.startsWith('### ') ? notes.search(new RegExp(`^${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm')) : -1;
+    if (at < 0) { own.push(block.trim()); continue; }
+    const after = at + h.length + 1;
+    notes = notes.slice(0, after) + lines.join('\n') + '\n' + notes.slice(after);
+  }
+  const body = [...own, notes].filter(Boolean).join('\n\n');
+  const entry = `${head}\n\n${body}\n\n`;
+  if (un) {
+    const start = un.index; const end = start + un[0].length;
+    return log.slice(0, start) + '## Unreleased\n\n' + entry + log.slice(end);
+  }
+  const at = log.search(/^## /m);
+  return at < 0 ? log + '\n' + entry : log.slice(0, at) + entry + log.slice(at);
 }
