@@ -12,7 +12,7 @@ YouTube video kit for every Design Studio brand, built on Remotion 4.0.549. This
 | `fonts/` | Noto Sans Devanagari 400/600 (OFL) for Hindi |
 | `src/video-core/` | **`@studio/video-core`** (published): tokens, theme, `VideoProvider`, fonts, components, motion, icons, diagrams, numbers, maps, captions. Must not import `src/showcase` or `src/video-math` (`test/boundaries.test.mjs`). [README](README.video-core.md) |
 | `src/video-math/` | **`@studio/video-math`** (published): equations, graphs, morph, vectors, marks. Imports the core only through its index. [README](README.video-math.md) |
-| `src/video-geo/` | **`@studio/video-geo`** (published): `Phone`, MapLibre `MapPhone`, three.js `Globe` / `Constellation` / `EarthZoom`, satellites. Imports the core only through its index. [README](README.video-geo.md) |
+| `src/video-geo/` | **`@studio/video-geo`** (published): `Phone`, MapLibre `MapPhone`, three.js `Globe` and Earth building blocks. Imports the core only through its index. [README](README.video-geo.md) |
 | `scripts/build-lib.mjs` | `npm run build:lib` → `dist/video-core`, `dist/video-math`, `dist/video-geo` (what the release tooling packs) |
 | `src/showcase/` | Review demos (not published): a small storyboard runner (en/hi/te), scene templates, demo stories, motion/maths/caption/icon/parts reels. Guide: [docs/video-showcase.md](../../docs/video-showcase.md) |
 | `schema/storyboard.schema.json` | JSON Schema of the showcase storyboard (`npm run showcase:schema`) |

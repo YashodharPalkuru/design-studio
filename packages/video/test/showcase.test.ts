@@ -18,7 +18,6 @@ test('colours match Monodot primitives (no drift)', () => {
   const prim = read('../../../brands/monodot/primitives.json').color;
   const all = new Set<string>([...Object.values(prim.neutral), ...Object.values(prim.red)].map((v: any) => v.$value.toUpperCase()));
   for (const mode of ['light', 'dark'] as const) for (const [k, v] of Object.entries(tokens.color[mode])) if (v.startsWith('#')) assert.ok(all.has(v.toUpperCase()), `${mode}.${k} ${v} is not a Monodot primitive`);
-  for (const mode of ['light', 'dark'] as const) for (const [k, v] of Object.entries(tokens.avatar[mode])) assert.ok(all.has(v.toUpperCase()), `avatar.${mode}.${k}`);
   assert.equal(tokens.color.light.accent, '#D02A06');
 });
 

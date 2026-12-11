@@ -30,7 +30,7 @@ export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weig
 
 /** Default folder under public/ that holds the font files (what `copyFonts()` from '@studio/video-core/node' writes).
  * The name is historical; 0.3 moves the default to 'fonts/video-core'. Pass `dir` to loadFonts to use another folder. */
-export const FONT_DIR = 'fonts/bit';
+export const FONT_DIR = 'fonts/video-core';
 
 let loading: Promise<unknown> | null = null;
 /** Register every face once per bundle (the first call's `dir` wins). Safe to call from many components. */
@@ -42,5 +42,3 @@ export function loadFonts({ dir = FONT_DIR }: { dir?: string } = {}): Promise<un
   return loading;
 }
 
-/** @deprecated Use loadFonts. Kept until 0.3. */
-export const loadBitFonts = loadFonts;

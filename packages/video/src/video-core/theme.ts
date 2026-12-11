@@ -1,5 +1,5 @@
 // Pure theme resolver: tokens + mode + lang + frame size -> ready-to-use values. No React, so Node tests can import it.
-import tokens, { scriptLang, type Lang, type Mode, type TypeName, type EaseName, type ColorSet } from './tokens.ts';
+import tokens, { scriptOf, type Lang, type Mode, type TypeName, type EaseName, type ColorSet } from './tokens.ts';
 import { bezier } from '../core/motion.js';
 
 export type TextStyle = {
@@ -9,6 +9,8 @@ export type TextStyle = {
 
 export type VideoTheme = {
   mode: Mode; lang: Lang; width: number; height: number; s: number; vertical: boolean;
+  /** The language uses Latin metrics (en, es, de... or any script registered with latin: true). */
+  latin: boolean;
   c: ColorSet; shadow: (typeof tokens.shadow)[Mode];
   px: (n: number) => number; space: (k: keyof typeof tokens.space) => number;
   font: { sans: string; mono: string; number: string; label: string };
@@ -26,8 +28,7 @@ const eases = Object.fromEntries(Object.entries(tokens.motion.ease).map(([k, v])
 export type FontFamilies = { sans?: string; mono?: string; number?: string; script?: Record<string, string> };
 
 export function fontStacks(lang: Lang, families: FontFamilies = {}) {
-  const k = scriptLang(lang);
-  const script = families.script?.[lang] ?? (k === 'en' ? undefined : tokens.family.script[k]);
+  const script = families.script?.[lang] ?? scriptOf(lang).family;
   const scriptFace = script ? [q(script)] : [];
   const sansFace = families.sans ?? tokens.family.sans; const monoFace = families.mono ?? tokens.family.mono;
   const sans = [q(sansFace), ...scriptFace, 'sans-serif'].join(', ');
@@ -46,10 +47,10 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
   const font = fontStacks(lang, fonts);
-  const sc = tokens.script[scriptLang(lang)];
+  const sc = scriptOf(lang);
   const text = (name: TypeName, opts: { latin?: boolean } = {}): TextStyle => {
     const t = tokens.type[name];
-    const latin = opts.latin || scriptLang(lang) === 'en' || t.role === 'number';
+    const latin = opts.latin || sc.latin || t.role === 'number';
     const role = t.role === 'number' ? 'number' : t.role === 'mono' ? 'label' : 'sans';
     const scale = latin ? 1 : sc.scale;
     const lh = latin ? t.lineHeight : Math.max(t.lineHeight, t.role === 'sans' && t.size <= 60 ? sc.bodyLineHeight : sc.lineHeight);
@@ -63,7 +64,7 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
   };
   const m = tokens.grid.margin;
   return {
-    mode, lang, width, height, s, vertical, fps,
+    mode, lang, latin: sc.latin, width, height, s, vertical, fps,
     c: { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
     px, space: (k) => px(tokens.space[k]), font, text, ease: eases,
     ms: (ms) => (ms === 0 ? 0 : ms < 0 ? Math.round((ms * fps) / 1000) : Math.max(1, Math.round((ms * fps) / 1000))),
@@ -71,7 +72,3 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
   };
 }
 
-/** @deprecated Use VideoTheme. Kept until 0.3. */
-export type BitTheme = VideoTheme;
-/** @deprecated Use buildTheme. Kept until 0.3. */
-export const buildBitTheme = buildTheme;
