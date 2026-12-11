@@ -1,7 +1,7 @@
 // Burned-in captions driven by word timestamps. Styles: karaoke | build | standard (style.ts).
 import React, { useMemo } from 'react';
 import { AbsoluteFill, spring, useCurrentFrame } from 'remotion';
-import tokens, { scriptLang } from '../tokens.ts';
+import tokens, { scriptOf } from '../tokens.ts';
 import { useVideo } from '../context.tsx';
 import { CAPTION_STYLE, captionBox, captionPalette, fontPx, type CaptionStyleName } from './style.ts';
 import { activeIndex, pageOptions, paginate, type Word } from './paginate.ts';
@@ -15,8 +15,8 @@ export function Captions({ words, style: name = 'karaoke' }: { words: Word[]; st
   const page = pages.find((p) => sec >= p.start && sec < p.end);
   if (!page) return null;
   const pal = captionPalette(t.mode); const box = captionBox(format, t.width, t.height);
-  const size = fontPx(name, t.lang, t.s); const sc = tokens.script[scriptLang(t.lang)];
-  const lh = t.lang === 'en' ? 1.25 : sc.bodyLineHeight;
+  const size = fontPx(name, t.lang, t.s); const sc = scriptOf(t.lang);
+  const lh = t.latin ? 1.25 : sc.bodyLineHeight;
   const k = activeIndex(page, sec);
   // build: lines are left-aligned in a box sized for the whole page, so words land in place and nothing re-centres.
   // Page enters with a short rise (fast token); the active word pops on the snappy spring.
@@ -27,7 +27,7 @@ export function Captions({ words, style: name = 'karaoke' }: { words: Word[]; st
       <div style={{ position: 'absolute', left: box.x, width: box.w, bottom: t.height - box.bottom, display: 'flex', justifyContent: 'center', opacity: enter, transform: `translateY(${(1 - enter) * t.px(16)}px)` }}>
         <div style={{
           background: pal.box, borderRadius: t.px(tokens.radius.md), padding: `${t.px(tokens.space[1] + 4)}px ${t.px(tokens.space[3])}px`, maxWidth: '100%',
-          fontFamily: t.font.sans, fontSize: size, fontWeight: st.weight, lineHeight: lh, letterSpacing: t.lang === 'en' ? '-0.01em' : 0, textAlign: st.upcoming === 'hidden' ? 'left' : 'center', color: pal.ink,
+          fontFamily: t.font.sans, fontSize: size, fontWeight: st.weight, lineHeight: lh, letterSpacing: t.latin ? '-0.01em' : 0, textAlign: st.upcoming === 'hidden' ? 'left' : 'center', color: pal.ink,
         }}>
           {page.lines.map((line, li) => (
             <div key={li} style={{ whiteSpace: 'nowrap' }}>

@@ -87,7 +87,7 @@ function TimelineMark({ e, i, level, x, axisY, b, start, frame }: { e: TimelineE
         display: 'flex', flexDirection: above ? 'column-reverse' : 'column', alignItems: 'center', gap: t.space(1),
       }}>
         <div style={{ ...t.text('label', { latin: true }), color: e.highlight ? t.c.accentText : t.c.ink2 }}>{e.year ?? e.at}</div>
-        <div style={{ ...t.text('h3'), fontSize: t.px(50 * (t.lang === 'en' ? 1 : 0.9)), color: t.c.ink }}>{e.label}</div>
+        <div style={{ ...t.text('h3'), fontSize: t.px(50 * (t.latin ? 1 : 0.9)), color: t.c.ink }}>{e.label}</div>
         {e.sub && <div style={{ ...t.text('labelS'), color: t.c.ink2 }}>{e.sub}</div>}
       </div>
     </>

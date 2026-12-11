@@ -36,7 +36,7 @@ export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box })
 function LaneBlock({ it, left, width, top, h, start }: { it: Lane['items'][number]; left: number; width: number; top: number; h: number; start: number }) {
   const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   return (
-    <div style={{ position: 'absolute', left: left - (1 - p) * t.px(80), top, width, height: h, opacity: p, borderRadius: t.px(tokens.radius.sm), background: it.highlight ? t.c.accent : t.c.surface, border: `${t.px(tokens.stroke.thin)}px solid ${it.highlight ? t.c.accent : t.c.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...t.text('h3'), fontSize: t.px(t.lang === 'en' ? 40 : 36), color: it.highlight ? t.c.onAccent : t.c.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{it.label}</div>
+    <div style={{ position: 'absolute', left: left - (1 - p) * t.px(80), top, width, height: h, opacity: p, borderRadius: t.px(tokens.radius.sm), background: it.highlight ? t.c.accent : t.c.surface, border: `${t.px(tokens.stroke.thin)}px solid ${it.highlight ? t.c.accent : t.c.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...t.text('h3'), fontSize: t.px(t.latin ? 40 : 36), color: it.highlight ? t.c.onAccent : t.c.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{it.label}</div>
   );
 }
 
@@ -59,7 +59,7 @@ function Row({ r, i, top, h, start }: { r: { label: string; value?: string; high
     <div style={{ position: 'absolute', top, left: 0, right: 0, height: h, display: 'flex', alignItems: 'center', gap: t.space(5) }}>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: Math.max(1, t.px(2)), background: t.c.line, transform: `scaleX(${line})`, transformOrigin: 'left' }} />
       <div style={{ ...t.text('label', { latin: true }), color: r.highlight ? t.c.accentText : t.c.ink3, width: t.px(80), opacity: p }}>{String(i + 1).padStart(2, '0')}</div>
-      <div style={{ ...t.text('h2'), fontSize: t.px(t.lang === 'en' ? 64 : 56), color: col, flex: 1, opacity: p, transform: `translateY(${(1 - p) * t.px(tokens.motion.rise)}px)` }}>{r.label}</div>
+      <div style={{ ...t.text('h2'), fontSize: t.px(t.latin ? 64 : 56), color: col, flex: 1, opacity: p, transform: `translateY(${(1 - p) * t.px(tokens.motion.rise)}px)` }}>{r.label}</div>
       {r.value && <div style={{ ...t.text('label', { latin: true }), fontSize: t.px(44), color: col, opacity: p }}>{r.value}</div>}
     </div>
   );

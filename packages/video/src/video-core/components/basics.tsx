@@ -3,6 +3,7 @@ import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import tokens from '../tokens.ts';
 import { useVideo, useEnter, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { INDIAN_GROUPING_LANGS } from '../data-viz/format.ts';
 import { Positioned, words, type Box } from './layout.tsx';
 
 /** Dot-grid ground. Dots fade in from the centre outwards; `drift` slowly pans the grid. */
@@ -50,7 +51,7 @@ export function BigNumber({ value, from = 0, decimals = 0, prefix = '', suffix =
   const t = useVideo(); const start = useStart(at, 100);
   const p = useProgress(start, tokens.motion.duration.count, 'standard');
   const n = from + (value - from) * p;
-  const locale = t.lang === 'en' ? 'en-US' : `${t.lang}-IN`; // Indian grouping (1,00,000) for hi/te; digits stay Latin.
+  const locale = t.lang === 'en' ? 'en-US' : INDIAN_GROUPING_LANGS.has(t.lang) ? `${t.lang}-IN` : t.lang; // Indian grouping (1,00,000) for Indic languages; digits stay Latin.
   const txt = new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals, numberingSystem: 'latn' }).format(n);
   const e = useEnter(start); const l = useEnter(start + t.ms(300));
   return (
@@ -88,7 +89,7 @@ export function Chip({ text, tone = 'neutral', at, x, y }: { text: string; tone?
   return (
     <div style={{ ...pos, display: 'inline-flex', alignItems: 'center', gap: t.space(2), padding: `${t.space(2)}px ${t.space(4)}px`, borderRadius: t.px(tokens.radius.pill), background: bg, color: fg, boxShadow: tone === 'neutral' ? t.shadow.lift : 'none', transform: `scale(${s})`, opacity: Math.min(1, s * 1.5), transformOrigin: 'left center' }}>
       <span style={{ width: t.px(14), height: t.px(14), borderRadius: '50%', background: dot }} />
-      <span style={{ ...t.text('label'), textTransform: t.lang === 'en' ? 'uppercase' : undefined }}>{text}</span>
+      <span style={{ ...t.text('label'), textTransform: t.latin ? 'uppercase' : undefined }}>{text}</span>
     </div>
   );
 }

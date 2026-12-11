@@ -127,7 +127,7 @@ function RegionLabel({ x, y, name, value, start }: { x: number; y: number; name:
   const halo = `0 0 ${t.px(6)}px ${t.c.bg}, 0 0 ${t.px(12)}px ${t.c.bg}, 0 0 ${t.px(3)}px ${t.c.bg}`;
   return (
     <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) ${e.transform}`, opacity: e.opacity, textAlign: 'center', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
-      <div style={{ ...t.text('h3'), fontSize: t.px(t.lang === 'en' ? 44 : 40), color: t.c.ink, textShadow: halo }}>{name}</div>
+      <div style={{ ...t.text('h3'), fontSize: t.px(t.latin ? 44 : 40), color: t.c.ink, textShadow: halo }}>{name}</div>
       {value && <div style={{ ...t.text('h3', { latin: true }), fontFamily: t.font.number, fontSize: t.px(52), color: t.c.accentText, textShadow: halo }}>{value}</div>}
     </div>
   );

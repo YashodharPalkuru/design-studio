@@ -5,7 +5,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 | Export | What |
 |---|---|
 | `tokens`, `buildTheme`, `VideoProvider`, `useVideo`, `useStart`, `useEnter` | Brand tokens, theme per frame size, provider with voice-cue timing |
-| `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/bit/`; default public folder `fonts/bit`, moving to `fonts/video-core` in 0.3) |
+| `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/video-core/`; default public folder `fonts/video-core` since 0.2; `copyFonts(publicDir, dir)` and `loadFonts({ dir })` take another) |
 | `Title`, `BigNumber`, `LowerThird`, `Chip`, `Arrow`, `Timeline`, `BarChart`, `Diagram`, `Lanes`, `Rows`, `Sources`, `Cite`... | Components |
 | `Reveal`, `PopIn`, `DrawOn`, `SceneTransition`... | Motion presets and transitions |
 | `Icon`, `ICONS` (209), `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts |
@@ -24,5 +24,5 @@ import { copyFonts } from '@studio/video-core/node'; copyFonts('public');   // o
 import { VideoProvider, loadFonts, Title } from '@studio/video-core';
 ```
 
-Deprecated aliases (removed in 0.3): `BitProvider`, `useBit`, `loadBitFonts`, `buildBitTheme`, `BitTheme`.
+Languages: en, hi, te built in; `registerScript(lang, { family, latin, scale, lineHeight, bodyLineHeight, advance, maxCps })` adds another script (load its font yourself). Any other code uses Latin metrics.
 Maths: `@studio/video-math`. Storyboard engine, avatar and channel content are not in this package.

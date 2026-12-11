@@ -4,21 +4,33 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
-### Changed (video workspace, not published)
+## video 0.2.0 (2026-12-12)
+
+@studio/video-core 0.2.0, @studio/video-math 0.2.0, @studio/video-geo 0.2.0. The kit no longer carries anything of one channel: channel content lives in the channel's repo.
+
+### Changed (breaking)
+- video-core: removed the deprecated `BitProvider`, `useBit`, `loadBitFonts`, `buildBitTheme`, `BitTheme` (use `VideoProvider`, `useVideo`, `loadFonts`, `buildTheme`, `VideoTheme`) and the presenter `avatar` tokens (`tokens.avatar`; the presenter belongs to its channel).
+- video-core: fonts live in `fonts/video-core/` (was `fonts/bit/`) in the package and in your `public/` folder. `copyFonts('public')` + `loadFonts()` keep working together; pass `dir` to both for another folder.
+- video-core: languages that are not built in or registered (es, de, pt...) now use Latin sizes in Timeline, Diagram, BarChart, RegionMap, the list/stack parts and captions (before: the Indic-tuned smaller sizes). Counter grouping uses the language's own locale (Indian grouping only for Indic languages). en, hi, te unchanged.
+- video-geo: the GPS scenes moved to the channel that uses them: `Constellation`, `EarthZoom`, `GpsSatellite`, `SatMarker`, `satPos`, `visibleSats`, `ORBIT`, `GPS_ORBIT_R`, `zoomDist` are gone. `monodotMapStyle` removed (use `mapStyle()`).
+- video-math: version follows the core (peer `@studio/video-core` 0.2.0); no API change.
+
+### Added
+- `VideoProvider` / `buildTheme` take `fonts` (`sans`, `mono`, `number`, `script` per language) next to `colors`, so a channel can use its own typefaces. Defaults unchanged.
+- Money in any ISO 4217 currency (`Currency` widened, `CURRENCY_SYMBOL`, `currencySymbol`); `UnitConvert` rate may set `base` (default USD, so `$1 = ₹92.74` is unchanged). Indian digit grouping is the default only for Indic languages (`INDIAN_GROUPING_LANGS`), not for every non-English language; unknown languages fall back to English unit words instead of crashing. `convertValue`, `rateLine` moved to pure `data-viz/money.ts` and are exported.
+- `registerMap()` adds region maps beyond India and US; `MapData.id` and region names are open (`name.en` required).
+- `loadFonts({ dir })`, `FONT_DIR` and `copyFonts(publicDir, dir)` from `/node`.
+- video-geo: `mapStyle({ tiles, colors })`, `MONO_DARK_MAP`, `MapPalette`; `MapPhone mapColors`, `MonoMap colors`.
+- `iconSvg` accent defaults to the token accent (same value).
+- Script registry: `registerScript(lang, profile)`, `scriptOf(lang)`, `ScriptProfile` (font family, size and line-height tuning, caption advance and reading speed). en/hi/te are built in; any other script (Tamil, Arabic...) can be added by a channel. `theme.latin` tells components whether to use Latin metrics.
+- video-geo: `Earth`, `SpaceLights`, `CameraRig`, `SpaceCopy`, `Segment` exported, to build your own space scenes around `Globe`.
+
+### Changed (video workspace)
 - `packages/video/src/bit/` is now `src/showcase/`: review demos for video-core/math/geo only. Bit Explorer channel content moved to the `bit-explorer-studio` repo (presenter avatar, channel art, sound pack, Remotion thumbnails, script templates, fact-check, demo claims). The storyboard runner, demo stories and scene templates stay as the showcase; the Outro mark is now a neutral placeholder.
 - Scripts renamed: `bit:schema/voice/render` → `showcase:*`, `bit:motion/math` → `preview:*`, new `preview:numbers`, `icons:export`; `scripts/bit-maps/` → `scripts/maps/`. Removed `bit:avatars`, `bit:branding`, `bit:audio`, `bit:loudnorm`, `bit:thumbs`, `bit:facts`, `bit:check` (video-platform `vp check`, `vp facts`, `vp master` replace the last three).
 - Tests renamed (`showcase`, `math`, `motion-captions`, `numbers-maps`); CI also runs `video-geo.test.ts`; `test/boundaries.test.mjs` now fails on channel names anywhere in `src/` or `scripts/`.
 - `docs/bit-explorer.md` → `docs/video-showcase.md` (generic sections only).
-- No change to the published `video-core`, `video-math`, `video-geo` APIs (comments only).
-
-### Added (video-core, video-geo: next minor, not released)
-- `VideoProvider` / `buildTheme` take `fonts` (`sans`, `mono`, `number`, `script` per language) next to `colors`, so a channel can use its own typefaces. Defaults unchanged.
-- Money in any ISO 4217 currency (`Currency` widened, `CURRENCY_SYMBOL`, `currencySymbol`); `UnitConvert` rate may set `base` (default USD, so `$1 = ₹92.74` is unchanged). Indian digit grouping is the default only for Indic languages (`INDIAN_GROUPING_LANGS`), not for every non-English language; unknown languages fall back to English unit words instead of crashing. `convertValue`, `rateLine` moved to pure `data-viz/money.ts` and are exported.
-- `registerMap()` adds region maps beyond India and US; `MapData.id` and region names are open (`name.en` required).
-- `loadFonts({ dir })` and `FONT_DIR` (still `fonts/bit`; the default moves to `fonts/video-core` in 0.3).
-- video-geo: `mapStyle({ tiles, colors })`, `MONO_DARK_MAP`, `MapPalette`; `MapPhone mapColors`, `MonoMap colors`. `monodotMapStyle` is a deprecated alias (same output).
-- `iconSvg` accent defaults to the token accent (same value).
-- Renders unchanged: 9 showcase compositions and 18 number/map stills identical to main.
+- Renders unchanged for en, hi and te: 9 showcase compositions, Telugu/Hindi demo and template stills, 18 number/map stills identical to 0.1.0.
 
 ## 0.7.0 (2026-12-12)
 

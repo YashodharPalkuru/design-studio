@@ -50,7 +50,3 @@ export function useEnter(start: number, { rise = tokens.motion.rise, ms = tokens
   return { opacity: p, transform: `translateY(${(1 - p) * t.px(rise)}px)` } as const;
 }
 
-/** @deprecated Use VideoProvider. Kept until 0.3. */
-export const BitProvider = VideoProvider;
-/** @deprecated Use useVideo. Kept until 0.3. */
-export const useBit = useVideo;

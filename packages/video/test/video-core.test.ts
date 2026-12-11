@@ -1,7 +1,7 @@
 // Generic API of @studio/video-core: brand colour override and deprecated aliases.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTheme, buildBitTheme } from '../src/video-core/theme.ts';
+import { buildTheme } from '../src/video-core/theme.ts';
 import tokens from '../src/video-core/tokens.ts';
 
 test('buildTheme: colors override the mode palette, the rest stays', () => {
@@ -12,7 +12,11 @@ test('buildTheme: colors override the mode palette, the rest stays', () => {
   assert.equal(buildTheme({ mode: 'dark' }).c.bg, tokens.color.dark.bg);
 });
 
-test('deprecated alias buildBitTheme is buildTheme', () => { assert.equal(buildBitTheme, buildTheme); });
+test('0.2: Bit* aliases and avatar tokens are gone', async () => {
+  const t = await import('../src/video-core/theme.ts'); const tok = await import('../src/video-core/tokens.ts');
+  assert.equal((t as any).buildBitTheme, undefined);
+  assert.equal((tok.tokens as any).avatar, undefined);
+});
 
 test('any language code: unknown languages use Latin (en) metrics', async () => {
   const { fontStacks } = await import('../src/video-core/theme.ts');
@@ -38,7 +42,7 @@ test('fonts: families override sans/mono/number/script; defaults unchanged', () 
   assert.equal(f.sans, "'Lexend', 'Noto Sans Tamil', sans-serif");
   assert.ok(f.number.startsWith("'Lexend'"));
   assert.equal(buildTheme({ fonts: { mono: 'IBM Plex Mono' } }).font.mono, "'IBM Plex Mono', monospace");
-  assert.equal(FONT_DIR, 'fonts/bit');
+  assert.equal(FONT_DIR, 'fonts/video-core');
 });
 
 test('money: any ISO currency; INR/USD output unchanged; grouping by language', () => {
@@ -63,4 +67,22 @@ test('maps: india + us built in; registerMap adds one', () => {
   registerMap({ ...MAPS.us, id: 'test-map' });
   assert.equal(MAPS['test-map'].regions.length, MAPS.us.regions.length);
   delete MAPS['test-map'];
+});
+
+test('script registry: built-ins unchanged, new scripts register, unknown codes fall back to Latin', async () => {
+  const { scriptOf, scriptLang, registerScript, script } = await import('../src/video-core/tokens.ts');
+  const { buildTheme } = await import('../src/video-core/theme.ts');
+  assert.equal(scriptOf('hi').scale, script.hi.scale);
+  assert.equal(scriptOf('te').family, 'Noto Sans Telugu');
+  assert.equal(scriptLang('es'), 'en');
+  assert.equal(buildTheme({ lang: 'es' }).latin, true);
+  assert.equal(buildTheme({ lang: 'hi' }).latin, false);
+  registerScript('ta', { family: 'Noto Sans Tamil', latin: false, scale: 0.88, lineHeight: 1.5, bodyLineHeight: 1.6, advance: 0.8, maxCps: 13 });
+  assert.equal(scriptLang('ta'), 'ta');
+  assert.equal(scriptLang('ta-IN'), 'ta');
+  const t = buildTheme({ lang: 'ta' });
+  assert.equal(t.latin, false);
+  assert.match(t.font.sans, /Noto Sans Tamil/);
+  assert.equal(scriptOf('ta').upper, false);
+  assert.equal(t.text('h1').fontSize, Math.round(buildTheme({ lang: 'en' }).text('h1').fontSize as number * 0.88 * 100) / 100);
 });

@@ -70,7 +70,7 @@ function Node({ n, x, y, w, h, start }: { n: DNode; x: number; y: number; w: num
         </svg>
       )}
       {n.icon && <div style={{ position: 'relative' }}><Icon name={n.icon} size={80} inline draw={false} tone={n.highlight ? 'inverse' : 'ink'} accent={!n.highlight} at={-5000} /></div>}
-      <div style={{ position: 'relative', ...t.text('h3'), fontSize: t.px(t.lang === 'en' ? (diamond ? 40 : 46) : 38), textAlign: 'center', padding: `0 ${t.space(2)}px` }}>{n.label}</div>
+      <div style={{ position: 'relative', ...t.text('h3'), fontSize: t.px(t.latin ? (diamond ? 40 : 46) : 38), textAlign: 'center', padding: `0 ${t.space(2)}px` }}>{n.label}</div>
       {n.sub && <div style={{ position: 'relative', ...t.text('labelS'), opacity: 0.8 }}>{n.sub}</div>}
     </div>
   );

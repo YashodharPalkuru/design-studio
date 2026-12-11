@@ -1,5 +1,5 @@
 // Build the publishable packages from this one source tree:
-//   dist/video-core  ← src/video-core (+ src/core helpers it uses), fonts in assets/fonts/bit/ (+ OFL texts)
+//   dist/video-core  ← src/video-core (+ src/core helpers it uses), fonts in assets/fonts/video-core/ (+ OFL texts)
 //   dist/video-math  ← src/video-math, imports of the core rewritten to the package name '@studio/video-core'
 //   dist/video-geo   ← src/video-geo (devices, MapLibre maps, three.js space), same rewrite
 // Runs as `prepack` (tools/release/pack.mjs stages dist/<name>). Needs `npm ci` in packages/video.
@@ -20,7 +20,7 @@ execSync('npx tsc -p tsconfig.lib.json', { cwd: pkg, stdio: 'inherit' });
 
 // Fonts + licence texts (core only).
 const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/video-core/fonts.ts')).href);
-const fontsOut = join(pkg, 'assets/fonts/bit'); mkdirSync(fontsOut, { recursive: true });
+const fontsOut = join(pkg, 'assets/fonts/video-core'); mkdirSync(fontsOut, { recursive: true });
 const licences = new Set();
 for (const f of fontFiles) {
   const src = f.from ? join(pkg, f.from) : join(pkg, 'node_modules/@fontsource', f.pkg, 'files', f.file);
@@ -44,16 +44,17 @@ mkdirSync(join(core, 'lib'), { recursive: true });
 cpSync(join(pkg, 'lib/video-core'), join(core, 'lib/video-core'), { recursive: true });
 cpSync(join(pkg, 'lib/core'), join(core, 'lib/core'), { recursive: true });
 cpSync(join(pkg, 'assets'), join(core, 'assets'), { recursive: true });
-writeFileSync(join(core, 'lib/node.mjs'), `// Node helper: copy the kit's fonts into a Remotion public/ folder (they load via staticFile('fonts/bit/...')).
+writeFileSync(join(core, 'lib/node.mjs'), `// Node helper: copy the kit's fonts into a Remotion public/ folder (they load via staticFile('fonts/video-core/...')).
+// copyFonts(publicDir, dir) copies to <publicDir>/<dir>; pass the same dir to loadFonts({ dir }).
 import { cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-export const fontsDir = fileURLToPath(new URL('../assets/fonts/bit/', import.meta.url));
-export function copyFonts(publicDir) { cpSync(fontsDir, publicDir.replace(/\\/$/, '') + '/fonts/bit', { recursive: true }); }
+export const fontsDir = fileURLToPath(new URL('../assets/fonts/video-core/', import.meta.url));
+export function copyFonts(publicDir, dir = 'fonts/video-core') { cpSync(fontsDir, publicDir.replace(/\\/$/, '') + '/' + dir, { recursive: true }); }
 `);
-writeFileSync(join(core, 'lib/node.d.mts'), 'export declare const fontsDir: string;\nexport declare function copyFonts(publicDir: string): void;\n');
+writeFileSync(join(core, 'lib/node.d.mts'), 'export declare const fontsDir: string;\nexport declare function copyFonts(publicDir: string, dir?: string): void;\n');
 writeFileSync(join(core, 'package.json'), JSON.stringify(base('@studio/video-core', 'Channel-agnostic Remotion video kit: tokens, theme, fonts, components, motion, icons, diagrams, numbers, maps, captions.', {
   main: 'lib/video-core/index.js', types: 'lib/video-core/index.d.ts',
-  exports: { '.': { types: './lib/video-core/index.d.ts', default: './lib/video-core/index.js' }, './node': { types: './lib/node.d.mts', default: './lib/node.mjs' }, './fonts/*': './assets/fonts/bit/*' },
+  exports: { '.': { types: './lib/video-core/index.d.ts', default: './lib/video-core/index.js' }, './node': { types: './lib/node.d.mts', default: './lib/node.mjs' }, './fonts/*': './assets/fonts/video-core/*' },
   files: ['lib', 'assets', 'README.md'], peerDependencies: PEERS,
 }), null, 2) + '\n');
 copyFileSync(join(pkg, 'README.video-core.md'), join(core, 'README.md'));

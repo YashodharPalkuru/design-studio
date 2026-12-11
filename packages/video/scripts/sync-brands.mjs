@@ -51,10 +51,10 @@ for (const root of roots) {
 mkdirSync(join(fontOut, 'shared'), { recursive: true });
 const shared = [400, 600].map((w) => { const f = `noto-sans-devanagari-devanagari-${w}-normal.woff2`; copyFileSync(join(pkg, 'fonts', f), join(fontOut, 'shared', f)); return { family: 'Noto Sans Devanagari', style: 'normal', weight: String(w), file: `fonts/shared/${f}`, unicodeRange: 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF' }; });
 
-// video-core fonts (Fontsource, OFL) -> public/fonts/bit/ (folder name kept for video-core 0.1 channels). Needs `npm ci` in packages/video.
+// video-core fonts (Fontsource, OFL) -> public/fonts/video-core/ (FONT_DIR). Needs `npm ci` in packages/video.
 {
   const { fontFiles } = await import(pathToFileURL(join(pkg, 'src/video-core/fonts.ts')).href);
-  const out = join(fontOut, 'bit'); mkdirSync(out, { recursive: true });
+  const out = join(fontOut, 'video-core'); mkdirSync(out, { recursive: true });
   let missing = 0;
   for (const f of fontFiles) {
     const src = f.from ? join(pkg, f.from) : join(pkg, 'node_modules/@fontsource', f.pkg, 'files', f.file);
