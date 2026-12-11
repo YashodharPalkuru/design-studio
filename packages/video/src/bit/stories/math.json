@@ -1,0 +1,394 @@
+{
+  "$schema": "../../../schema/storyboard.schema.json",
+  "id": "math-demo",
+  "title": {
+    "en": "Maths, animated",
+    "hi": "गणित, एनिमेशन में",
+    "te": "గణితం, యానిమేషన్‌లో"
+  },
+  "fps": 30,
+  "format": "landscape",
+  "mode": "dark",
+  "scenes": [
+    {
+      "id": "solve",
+      "component": "Equation",
+      "text": {
+        "en": "Solve for x",
+        "hi": "x का मान निकालें",
+        "te": "x విలువ కనుగొనండి"
+      },
+      "narration": {
+        "en": "Two x plus three is eleven. {{s1}}Take three from both sides. {{s2}}That leaves two x equals eight. {{s3}}Divide by two, {{s4}}and x is four.",
+        "hi": "दो x जमा तीन बराबर ग्यारह। {{s1}}दोनों तरफ़ से तीन घटाइए। {{s2}}बचता है दो x बराबर आठ। {{s3}}दो से भाग दीजिए, {{s4}}और x है चार।",
+        "te": "రెండు x ప్లస్ మూడు సమానం పదకొండు. {{s1}}రెండు వైపులా మూడు తీసేయండి. {{s2}}మిగిలింది రెండు x సమానం ఎనిమిది. {{s3}}రెండుతో భాగించండి, {{s4}}x విలువ నాలుగు."
+      },
+      "props": {
+        "steps": [
+          {
+            "tex": "2x + 3 = 11",
+            "at": 300
+          },
+          {
+            "tex": "2x + 3 - 3 = 11 - 3",
+            "at": "s1",
+            "ms": 800
+          },
+          {
+            "tex": "2x = 8",
+            "at": "s2",
+            "ms": 800
+          },
+          {
+            "tex": "x = \\frac{8}{2}",
+            "at": "s3",
+            "ms": 800
+          },
+          {
+            "tex": "x = 4",
+            "at": "s4",
+            "ms": 800
+          }
+        ],
+        "colors": {
+          "x": "v1"
+        },
+        "answer": {
+          "at": "s4"
+        }
+      },
+      "motion": {
+        "camera": "static",
+        "transition": "pan"
+      },
+      "duration": 13
+    },
+    {
+      "id": "graph",
+      "component": "Graph",
+      "text": {
+        "en": "Same answer, as a picture",
+        "hi": "वही जवाब, तस्वीर में",
+        "te": "అదే జవాబు, చిత్రంలో"
+      },
+      "narration": {
+        "en": "Draw {{line}}two x plus three as a line, {{eleven}}and eleven as a flat one. {{walk}}Walk along the line {{meet}}until they meet. Same answer: four.",
+        "hi": "{{line}}दो x जमा तीन को एक रेखा बनाइए, {{eleven}}और ग्यारह को एक सीधी रेखा। {{walk}}रेखा पर चलते जाइए {{meet}}जब तक दोनों मिल न जाएँ। वही जवाब: चार।",
+        "te": "{{line}}రెండు x ప్లస్ మూడును ఒక గీతగా గీయండి, {{eleven}}పదకొండును ఒక అడ్డగీతగా. {{walk}}గీత మీద నడవండి, {{meet}}రెండూ కలిసే వరకు. అదే జవాబు: నాలుగు."
+      },
+      "props": {
+        "x": [
+          -1,
+          6
+        ],
+        "y": [
+          -1,
+          16
+        ],
+        "at": 0,
+        "plots": [
+          {
+            "fn": "2*x + 3",
+            "tone": "v2",
+            "at": "line",
+            "label": {
+              "tex": "y = 2x + 3",
+              "at": 1.4,
+              "dx": 40,
+              "dy": 70
+            }
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              -1,
+              11
+            ],
+            "to": [
+              6,
+              11
+            ],
+            "dashed": true,
+            "at": "eleven"
+          },
+          {
+            "from": [
+              4,
+              11
+            ],
+            "to": [
+              4,
+              0
+            ],
+            "tone": "accent",
+            "dashed": true,
+            "at": "meet"
+          }
+        ],
+        "labels": [
+          {
+            "tex": "y = 11",
+            "x": 5.0,
+            "y": 10.3,
+            "at": "eleven"
+          }
+        ],
+        "dots": [
+          {
+            "fn": "2*x + 3",
+            "from": 0,
+            "to": 4,
+            "at": "walk",
+            "ms": 1800,
+            "tone": "v1",
+            "landTone": "accent",
+            "readout": "x = {x}",
+            "pulseAt": "meet"
+          }
+        ],
+        "camera": [
+          {
+            "at": "meet",
+            "ms": 1600,
+            "x": 4,
+            "y": 9.5,
+            "zoom": 1.7
+          }
+        ]
+      },
+      "motion": {
+        "camera": "static",
+        "transition": "iris"
+      },
+      "duration": 9
+    },
+    {
+      "id": "shapes",
+      "component": "Morph",
+      "text": {
+        "en": "One idea: area",
+        "hi": "एक विचार: क्षेत्रफल",
+        "te": "ఒకే ఆలోచన: వైశాల్యం"
+      },
+      "narration": {
+        "en": "A circle's area is pi r squared. {{sq}}A square's is side squared. {{tri}}A triangle's is half base times height.",
+        "hi": "वृत्त का क्षेत्रफल पाई r का वर्ग है। {{sq}}वर्ग का, भुजा का वर्ग। {{tri}}त्रिभुज का, आधा आधार गुणा ऊँचाई।",
+        "te": "వృత్తం వైశాల్యం పై r వర్గం. {{sq}}చతురస్రం వైశాల్యం భుజం వర్గం. {{tri}}త్రిభుజం వైశాల్యం సగం భూమి గుణించి ఎత్తు."
+      },
+      "props": {
+        "steps": [
+          {
+            "shape": "circle",
+            "tone": "v1",
+            "label": "A = \\pi r^2",
+            "at": 200
+          },
+          {
+            "shape": "square",
+            "tone": "v2",
+            "label": "A = s^2",
+            "at": "sq"
+          },
+          {
+            "shape": "triangle",
+            "tone": "v3",
+            "label": "A = \\tfrac{1}{2}\\,bh",
+            "at": "tri"
+          }
+        ],
+        "y": 500
+      },
+      "motion": {
+        "camera": "static",
+        "transition": "dotWipe"
+      },
+      "duration": 8
+    },
+    {
+      "id": "matrix",
+      "component": "VectorPlane",
+      "text": {
+        "en": "A matrix moves the whole grid",
+        "hi": "मैट्रिक्स पूरी ग्रिड को हिलाता है",
+        "te": "మ్యాట్రిక్స్ మొత్తం గ్రిడ్‌ను కదిలిస్తుంది"
+      },
+      "narration": {
+        "en": "Every matrix moves the whole grid. {{shear}}This one slants it, {{scale}}this one stretches it, and the shaded square shows how area changes.",
+        "hi": "हर मैट्रिक्स पूरी ग्रिड को हिलाता है। {{shear}}यह उसे तिरछा करता है, {{scale}}यह उसे खींचता है, और रंगा हुआ वर्ग दिखाता है कि क्षेत्रफल कैसे बदलता है।",
+        "te": "ప్రతి మ్యాట్రిక్స్ మొత్తం గ్రిడ్‌ను కదిలిస్తుంది. {{shear}}ఇది దాన్ని వాలుగా చేస్తుంది, {{scale}}ఇది దాన్ని సాగదీస్తుంది, రంగు చతురస్రం వైశాల్యం ఎలా మారుతుందో చూపిస్తుంది."
+      },
+      "props": {
+        "x": 1060,
+        "y": 600,
+        "unit": 110,
+        "range": 9,
+        "at": 0,
+        "showDet": true,
+        "steps": [
+          {
+            "m": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "at": "shear"
+          },
+          {
+            "m": [
+              2,
+              1,
+              0,
+              1.5
+            ],
+            "at": "scale"
+          }
+        ],
+        "vectors": [
+          {
+            "x": -1,
+            "y": 2,
+            "tone": "accent",
+            "label": "\\vec{v}",
+            "at": 900
+          }
+        ]
+      },
+      "motion": {
+        "camera": "static",
+        "transition": "lineWipe"
+      },
+      "duration": 9
+    },
+    {
+      "id": "triangle",
+      "component": "Equation",
+      "text": {
+        "en": "Right triangles",
+        "hi": "समकोण त्रिभुज",
+        "te": "లంబకోణ త్రిభుజాలు"
+      },
+      "narration": {
+        "en": "In a right triangle, {{legs}}the two short sides, {{hyp}}the long side, {{law}}and one rule that ties them together.",
+        "hi": "समकोण त्रिभुज में, {{legs}}दो छोटी भुजाएँ, {{hyp}}एक लंबी भुजा, {{law}}और एक नियम जो इन्हें जोड़ता है।",
+        "te": "లంబకోణ త్రిభుజంలో, {{legs}}రెండు చిన్న భుజాలు, {{hyp}}ఒక పొడవైన భుజం, {{law}}వాటిని కలిపే ఒకే నియమం."
+      },
+      "props": {
+        "steps": [
+          {
+            "tex": "a^2 + b^2 = c^2",
+            "at": "law"
+          }
+        ],
+        "x": 1480,
+        "y": 620,
+        "size": 96,
+        "colors": {
+          "a": "v1",
+          "b": "v2",
+          "c": "v3"
+        }
+      },
+      "layers": [
+        {
+          "component": "Angle",
+          "props": {
+            "vertex": {
+              "x": 560,
+              "y": 880
+            },
+            "a": {
+              "x": 1160,
+              "y": 880
+            },
+            "b": {
+              "x": 560,
+              "y": 430
+            },
+            "right": true,
+            "rays": true,
+            "tone": "ink2",
+            "r": 50,
+            "at": 200
+          }
+        },
+        {
+          "component": "Angle",
+          "props": {
+            "vertex": {
+              "x": 1160,
+              "y": 880
+            },
+            "a": {
+              "x": 560,
+              "y": 880
+            },
+            "b": {
+              "x": 560,
+              "y": 430
+            },
+            "rays": true,
+            "r": 110,
+            "label": "\\theta",
+            "tone": "v4",
+            "at": 500
+          }
+        },
+        {
+          "component": "Brace",
+          "props": {
+            "from": {
+              "x": 560,
+              "y": 880
+            },
+            "to": {
+              "x": 560,
+              "y": 430
+            },
+            "label": "a",
+            "tone": "v1",
+            "at": "legs"
+          }
+        },
+        {
+          "component": "Brace",
+          "props": {
+            "from": {
+              "x": 1160,
+              "y": 880
+            },
+            "to": {
+              "x": 560,
+              "y": 880
+            },
+            "label": "b",
+            "tone": "v2",
+            "at": "legs"
+          }
+        },
+        {
+          "component": "Dimension",
+          "props": {
+            "from": {
+              "x": 560,
+              "y": 430
+            },
+            "to": {
+              "x": 1160,
+              "y": 880
+            },
+            "label": "c",
+            "tone": "v3",
+            "offset": 46,
+            "at": "hyp"
+          }
+        }
+      ],
+      "motion": {
+        "camera": "static"
+      },
+      "duration": 7
+    }
+  ]
+}

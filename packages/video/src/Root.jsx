@@ -5,6 +5,7 @@ import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } fro
 import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
 import demo from './bit/stories/demo.json';
 import { MotionReel, REEL_FRAMES } from './bit/motion/Reel.tsx';
+import { MathDemo, MATH_DEMO_FRAMES } from './bit/math/MathDemo.tsx';
 import { CaptionPreview, calculateCaptionPreview } from './bit/captions/Preview.tsx';
 import { IconSheet } from './bit/icons/IconSheet.tsx';
 import { PartsReel } from './bit/diagrams/PartsReel.tsx';
@@ -51,6 +52,8 @@ export function Root() {
       <Still id="BitPlaylistCover" component={PlaylistCover} width={PLAYLIST.width} height={PLAYLIST.height} defaultProps={{ mode: 'light' }} />
       <Still id="BitShortsCover" component={ShortsCover} width={SHORTS.width} height={SHORTS.height} defaultProps={{ mode: 'light', guides: false }} />
       {/* Bit Explorer motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
+      {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
+      <Composition id="BitMathDemo" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ mode: 'dark' }} />
       <Composition id="BitMotionReel" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
       <Composition id="BitCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
       <Composition id="BitCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />

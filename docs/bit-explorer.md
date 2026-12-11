@@ -438,3 +438,42 @@ npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud sc
 **Skill alignment.** The `bit-explorer-script` skill's skeleton, sentence rules, banned words, 155 wpm and 12-point checklist are reused as is (quality checklist part A maps each to a checker code). The `bit-explorer-research` skill's statuses and tiers map onto the sheet (`status`; T1 → `primary`, T2 → `secondary`, T3 → `tertiary`, T4 never cited); its `research.md` stays the human-readable notes, the JSON sheet is what the checker reads. Two differences with the script skill: it names Doto for big numbers (the kit uses Space Grotesk since 10 Dec) and doesn't yet emit `stories/<id>.claims.json`; the skill should be updated to write this format and run `bit:check`.
 
 **YouTube policy (read 10 Dec 2026).** [Monetization policies](https://support.google.com/youtube/answer/1311392): inauthentic content = "looks like it's made with a template" or "AI-generated content made with generic or unoriginal templates giving the impression of mass production"; reused content allowed only with a "meaningful difference"; AI personas can't monetize on sensitive topics. [GenAI disclosure](https://support.google.com/youtube/answer/14328491): only realistic content needs the "AI use" flag; animated/non-realistic content and cloning your own voice don't. A stock AI narrator voice isn't named either way (unsure, ~60% it needs no flag); decide at the `disclosure` gate.
+
+## Maths animation
+
+`packages/video/src/bit/math/`. Example story: `src/bit/stories/math.json` (5 scenes, en/hi/te). Render: `npm run bit:render -- --story src/bit/stories/math.json --no-avatars`. Quick review reel: `BitMathDemo`, `npm run bit:math`.
+
+### Storyboard components
+
+| Component | Use | Key props |
+|---|---|---|
+| `Equation` | Solve or rearrange step by step | `steps: [{tex, at, ms?, hints?}]`, `colors: {"x": "v1"}`, `answer: {at}`, `align: "="` |
+| `Graph` | Axes, plots from typed formulas, guides, moving dot, camera | `x`, `y` ranges; `plots: [{fn: "2*x + 3"}]`, `lines`, `labels`, `dots: [{fn, from, to, readout: "x = {x}"}]`, `camera: [{at, x, y, zoom}]` (data units) |
+| `Morph` | One shape turning into another | `steps: [{shape: circle/square/triangle/hexagon/star/diamond or d, tone, label}]` |
+| `VectorPlane` | Grid bent by a matrix, basis vectors, area square | `steps: [{m: [a, b, c, d], at}]`, `vectors`, `showDet` |
+| `Brace`, `Angle`, `Dimension` | Geometry marks (use as layers) | screen px points, TeX `label` |
+
+Formulas (`tex`, `fn`) are plain strings: maths reads the same in every language. Bad `fn` fails schema validation.
+
+### Rules
+
+- One colour per quantity for the whole video: `v1`–`v4`. x is always `v1`. Red (`accent`) only for the answer or "look here".
+- Equation steps: glyphs that appear in both steps glide, the rest fade. Keep one change per step. `hints: {"2B": "2212"}` turns + into − instead of fading.
+- Give a scene room after its last cue: an answer box lands about 1.7 s after its step starts. Set `duration` if the last cue sits at the end of the narration.
+- Use `camera: "static"` on maths scenes; the slow push fights the Graph camera.
+- Sizes and strokes come from `MATH` in `colors.ts`: equation 120, formula 72, labels 64, small 56, ticks 44 (px at 1080); strokes map to `tokens.stroke` roles. Single-letter labels below 56 px don't read on a phone.
+- Glyph font: `MATH.font` = `fira` (sans, default, matches Monodot) or `newcm` (classic serif TeX).
+
+### Pieces
+
+| File | What |
+|---|---|
+| `tex.ts` | TeX to glyph paths with MathJax 4 (Apache-2.0), tagged by TeX token |
+| `match.ts` | Glyph pairing for step transforms |
+| `morph.ts` | Resample + align outlines, lerp points (uses `@remotion/paths`) |
+| `expr.ts` | Formula strings to functions (mathjs, Apache-2.0) |
+| `linear.ts`, `camera-math.ts`, `plot.ts`, `marks-math.ts` | Pure maths, tested in Node |
+| `rate.ts` | `smooth`, `rushInto`, `rushFrom`, `thereAndBack`, `wiggle` |
+| `colors.ts` | `v1`–`v4`, ≥ 4.5:1 on both grounds |
+
+Not done: 3D, physics, number line component, equation-to-shape morphs.
