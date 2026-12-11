@@ -4,7 +4,28 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## 0.7.0 (2026-12-12)
+
+Also released: @studio/monodot-react-native 0.4.0, @studio/video-core 0.1.0, @studio/video-math 0.1.0, @studio/video-geo 0.1.0.
+
+### Changed (breaking)
+- the token build's Tailwind preset (`dist/<brand>/web/tailwind.preset.js`, not in the npm package) now sets `screens` from the breakpoint tokens (sm 600, md 905, lg 1240) instead of Tailwind's defaults (640/768/1024; xl and 2xl are gone), so `md:` matches Monodot's Grid, Col and AppShell. Check pages that use Tailwind responsive classes.
+
+### Changed
+- (monodot-react-native) Default display font `SpaceGrotesk-SemiBold` (was `Doto-Bold`); `fonts.dot` still works and sets `fonts.display`. The package now ships only `src`, `tokens` and `README.md` (tests were included). First release to GitHub Packages.
+- tokens.css sets `color-scheme` per theme (dark / light), so native scrollbars, select menus, date pickers and autofill follow the theme. Text styles read their `--type-*-font-family` tokens (same fonts in Monodot; a brand can now set a family per style). `Stack gap` outside 0–9 warns and uses step 4. IconButton inside Tooltip shows one tooltip and is not read twice; Tooltip keeps the child's own aria-describedby. Media queries use 599.98px everywhere (no gap at fractional widths) and `npm run check` fails when a CSS or JS breakpoint drifts from the tokens.
+
+### Fixed
+- `Link`, and `Button` / `IconButton` with `href`, render the same on the server and the first client render, so server-rendered pages (Next.js) no longer get a hydration error on external links. An absolute URL to the page's own origin turns back into a normal link after mount.
+- `Textarea` counter follows a controlled `value` (a form reset shows 0/100, not the old count).
+
 ### Added
+- `Button variant="danger"` for destructive actions: outlined in the error colour (the accent, like Menu danger items and field errors), never filled like primary.
+- `Dialog` and `Sheet` take `onOpenChange(false)` (with `onClose`); `CommandPalette` takes `onClose`. `Accordion` can be controlled: `open` + `onOpenChange(ids)`.
+- every component forwards `ref` (React 18 too) to its main element (the native control for form fields, the trigger for Menu and Popover, the <dialog> for Dialog and Sheet, else the root) and passes `id`, `style`, `data-*`, `aria-*` and event handlers to the same element. DataTable and charts pass the plain attributes (id, style, title, data-*, aria-*). Input, Select, Textarea, Combobox, AmountInput, PhoneInput and DatePicker keep your `aria-describedby` and read it before the error and hint.
+- First release to GitHub Packages, as `@yashodharpalkuru/monodot-react` (install with an npm alias, see docs/releasing.md).
+- (monodot-react-native) Textarea, Select, Slider, Sheet, Menu (action sheet), Accordion, Pagination, Stack, TopBar, NavBar, DatePicker and Table. `Button variant="danger"`; Toggle and Checkbox take the web names `checked` / `defaultChecked` / `onCheckedChange`; Dialog takes `onOpenChange`; Alert variant `neutral`. README lists what stays web only and why.
+- `Toggle` takes `id` (a visible <label htmlFor> names it; `label` becomes optional), `name` / `value` / `form` (submits like a checkbox: name=value when on, nothing when off) and `onCheckedChange`. `Checkbox` gets `onCheckedChange(checked)` too.
 - Video kit as two channel-agnostic packages (not yet published): `@studio/video-core` 0.1.0 (GitHub Packages `@yashodharpalkuru/video-core`): tokens, theme, `VideoProvider` + timing hooks, fonts (files + OFL texts, `copyFonts()` from `/node`), components, motion, icons, diagram parts, numbers, India/US maps, captions; and `@studio/video-math` 0.1.0 (`@yashodharpalkuru/video-math`): equations, graphs, morph, vectors, marks, with MathJax and mathjs as its own dependencies. Peers: `remotion` and `@remotion/fonts` 4.0.549, React 18 or 19. Built from one source tree (`packages/video/src/video-core`, `src/video-math`) by `scripts/build-lib.mjs`. Brand hook: `VideoProvider colors={...}` overrides the palette.
 - `@studio/video-geo` 0.1.0 (`@yashodharpalkuru/video-geo`, not yet published): `Phone`, `MapPhone` / `MonoMap` (MapLibre + OpenStreetMap, Monodot style), `Globe`, `Constellation`, `EarthZoom`, `GpsSatellite`, `SatMarker` and geometry helpers, from the GPS video (PR 34). Peers: `three` 0.187.0, `@react-three/fiber` 8.18.0, `@remotion/three` 4.0.549, `maplibre-gl` 6.22.0. Built from `packages/video/src/video-geo`.
 - Changed (video-core tokens, visual standard v1.0 from the GPS video): new `type.keyword` 92 px / 600; `type.label` 40 → 44 px; `stroke.thin` 4 → 6, `stroke.base` 6 → 8; `grid.safe.y` 5% → 7%.
@@ -120,6 +141,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - Select and Combobox chevron padding uses `--component-hit-min` instead of a literal 44px.
 
 ### Deprecated
+- `Col lg` is now `md` (same 905px breakpoint, the name the tokens and the Tailwind preset use). `Alert variant="info"` is now `"neutral"` (the word Badge and toasts use). Both old names still work and warn once in development.
 - `DateField` (native date input: browser format and icon). Use `DatePicker` from `@studio/monodot-react/dates`.
 
 ### Visible changes for apps
