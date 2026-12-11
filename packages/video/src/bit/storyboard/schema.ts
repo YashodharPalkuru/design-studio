@@ -2,6 +2,8 @@
 // Export to JSON Schema: npm run bit:schema  → schema/storyboard.schema.json (editor autocomplete + CI validation).
 import { z } from 'zod';
 import { EXPRESSIONS, OUTFITS, POSE_NAMES } from '../avatar/rig.ts';
+import { TRANSITIONS } from '../motion/transitions.ts';
+import { CAPTION_STYLES } from '../captions/style.ts';
 import { ICON_NAMES } from '../icons/library.ts';
 import { WAVES } from '../diagrams/math.ts';
 import { numberMapProps } from '../data-viz/schema.ts';
@@ -77,6 +79,14 @@ const PropsRaw = {
   Recap: z.object({ title: Text.optional(), points: z.array(z.union([Text, z.object({ text: Text, icon: IconName.optional(), cue: z.string().optional() })])).min(1).max(5), at: At }),
   Outro: z.object({ text: Text.optional(), accent: Text.optional(), next: Text.optional(), handle: z.string().optional(), subscribeLabel: Text.optional(), nextLabel: Text.optional(), guides: z.boolean().optional().describe('dashed end-screen slots (preview only)'), at: At }),
   ...numberMapProps({ Text, At, Box }), // Counter, BigReveal, UnitConvert, ScaleLadder, Map (src/bit/data-viz)
+  Sources: z.object({
+    title: Text.optional(), note: Text.optional(),
+    more: Text.optional().describe('Footer word after the count of sources not shown (evidence variant)'),
+    variant: z.enum(['evidence', 'index', 'list']).optional().describe('evidence (default): up to 3 documents with the quote highlighted; index: count + publishers; list: numbered list'),
+    items: z.array(z.object({ publisher: z.string(), title: z.string(), url: z.string().optional(), quote: z.string().optional(), type: z.enum(['primary', 'secondary', 'tertiary']).optional() })).min(1).describe('From the claims sheet: npm run bit:facts -- sources <story>'),
+    at: At, box: Box,
+  }),
+  Cite: z.object({ text: Text.describe('Claim onScreenCite, e.g. "Source: Intel"'), at: At, box: Box }),
 } as const;
 /** Same schemas, registered with ids so the JSON Schema has one $defs entry per component. */
 export const Props = Object.fromEntries(Object.entries(PropsRaw).map(([k, v]) => [k, v.meta({ id: `${k}Props` })])) as unknown as typeof PropsRaw;
@@ -86,26 +96,46 @@ export const COMPONENTS = Object.keys(Props) as ComponentName[];
 const layer = <K extends ComponentName>(k: K) => z.object({ component: z.literal(k), props: Props[k] });
 export const Layer = z.discriminatedUnion('component', COMPONENTS.map(layer) as unknown as [ReturnType<typeof layer>, ...ReturnType<typeof layer>[]]);
 
+/** Script skeleton beats, in order (see src/bit/script/script-template.md). */
+export const SECTIONS = ['cold_open', 'primer', 'problem', 'mechanism', 'history', 'twist', 'big_picture', 'close', 'sources'] as const;
+
 export const Motion = z.object({
   enter: z.enum(['fade', 'rise', 'cut']).default('fade'),
   exit: z.enum(['fade', 'cut']).default('fade'),
   camera: z.enum(['push', 'static']).default('push').describe('slow push-in over the scene'),
+  transition: z.enum(TRANSITIONS).optional().describe('Signature transition into the next scene (overrides this exit and the next enter). See docs/bit-explorer.md#motion'),
 }).default({ enter: 'fade', exit: 'fade', camera: 'push' });
+
+// Sound (optional; old storyboards stay valid). Built-in ids come from src/bit/audio (npm run bit:audio); other values are files in public/.
+const SoundRef = z.string().min(1).describe('built-in: click | tick | pop | whoosh (sfx), focus | curious | build (beds); or a file in public/ (log third-party files in NOTICE.md)');
+export const Sfx = z.object({ sound: SoundRef, at: At, gain: z.number().max(0).optional().describe('dB; default per sound in audio/mix.ts') }).meta({ id: 'Sfx' });
+export const Music = z.object({
+  bed: SoundRef,
+  under: z.number().max(0).optional().describe('dB while voice is audible (default -18)'),
+  open: z.number().max(0).optional().describe('dB with no voice (default -8)'),
+  duck: z.boolean().optional().describe('duck under voice (default true)'),
+  fadeIn: z.number().min(0).optional().describe('ms'), fadeOut: z.number().min(0).optional().describe('ms'),
+}).meta({ id: 'Music' });
 
 const SceneBase = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, 'kebab-case id'),
+  section: z.enum(SECTIONS).optional().describe('Script beat (bit-explorer-script skeleton); the fact checker uses it for hook and structure checks'),
   narration: L.describe('Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.'),
   text: L.optional().describe("Main on-screen text; becomes the component's text prop (label for BigNumber)"),
   layers: z.array(Layer).default([]).describe('Extra components over the main one (Avatar, LowerThird, Chip, Arrow...)'),
   motion: Motion,
   duration: z.number().positive().optional().describe('Seconds. Minimum length; with voice the scene is at least as long as its narration'),
-  captions: z.boolean().default(false).describe('Burn narration in as a caption (Shorts). Long videos upload .srt instead'),
+  captions: z.union([z.boolean(), z.enum(CAPTION_STYLES)]).default(false).describe('Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead'),
+  sfx: z.array(Sfx).optional().describe('Sound effects; at = voice cue id or ms from scene start'),
+  music: z.enum(['on', 'open', 'off']).optional().describe("Music bed in this scene: on (ducks under voice, default), open (no duck), off"),
 });
 const sceneOf = <K extends ComponentName>(k: K) => SceneBase.extend({ component: z.literal(k), props: Props[k] });
 const cueList = (txt: string) => [...txt.matchAll(/\{\{([a-z0-9-]+)\}\}/g)].map((m) => m[1]).sort().join(',');
 export const Scene = z.discriminatedUnion('component', COMPONENTS.map(sceneOf) as unknown as [ReturnType<typeof sceneOf>, ...ReturnType<typeof sceneOf>[]])
   .superRefine((s, ctx) => {
     for (const lang of ['hi', 'te'] as const) if (cueList(s.narration[lang]) !== cueList(s.narration.en)) ctx.addIssue({ code: 'custom', path: ['narration', lang], message: `cue markers differ from en (${cueList(s.narration.en) || 'none'})` });
+    const cues = new Set(cueList(s.narration.en).split(','));
+    (s.sfx ?? []).forEach((x, i) => { if (typeof x.at === 'string' && !cues.has(x.at)) ctx.addIssue({ code: 'custom', path: ['sfx', i, 'at'], message: `cue "${x.at}" is not in the narration` }); });
   });
 
 export const Story = z.object({
@@ -116,6 +146,7 @@ export const Story = z.object({
   format: z.enum(['landscape', 'vertical']).default('landscape'),
   mode: z.enum(['light', 'dark']).default('light'),
   voice: z.object({ en: z.string().optional(), hi: z.string().optional(), te: z.string().optional() }).default({}).describe('Timing JSON per language, path in public/ (see voice.ts)'),
+  music: Music.optional().describe('Music bed under the whole video (loops), ducked under voice'),
   scenes: z.array(Scene).min(1),
 }).superRefine((s, ctx) => {
   const seen = new Set<string>();

@@ -221,6 +221,59 @@ Kind of Burgundy was named as the motion reference. I could not watch videos fro
 | Renders: EN demo 33 s, TE demo 43 s (light, espeak placeholder voice; length follows the voice), stills light + dark, avatar sheets | YouTube player, real phone, Hindi render (text drafted, schema-checked only) |
 | Telugu glyphs (conjuncts, ₹ via Inter latin-ext) visually in stills | Native-speaker review of hi/te text |
 
+## Motion presets and caption styles
+
+Code: `packages/video/src/bit/motion/` and `packages/video/src/bit/captions/`. All timing comes from `tokens.ts` (`motion.duration`, `motion.ease`, `motion.spring`). Kind of Burgundy is a reference for pace and restraint only; no art or exact moves are copied (I still could not watch it from the sandbox).
+
+```bash
+cd packages/video
+npm run bit:motion                 # out/bit/motion/: reel mp4, transition stills light+dark, caption stills (3 styles × en/hi/te × light/dark), Shorts mp4s, .srt/.vtt
+npm run bit:motion -- --stills-only
+npm run studio                     # BitMotionReel, BitCaptionsShort, BitCaptionsLandscape
+```
+
+### 10 signature moves
+
+| # | Move | Kind | Use it for | Timing (tokens) |
+|---|---|---|---|---|
+| 1 | `dotWipe` | transition | Chapter change. Ground dots swell diagonally to solid ink, then shrink away. | 500 ms each side, `draw` ease |
+| 2 | `iris` | transition | "Zoom into the idea". Scene closes to the red dot; next opens from it. | 450 ms, `draw` |
+| 3 | `lineWipe` | transition | Topic switch inside a chapter. Red line sweeps and clears; second sweep lays the new scene. | 450 ms, `draw` |
+| 4 | `pan` | transition | Next step of a sequence. Content slides 22% left/in from the right with a fade. | 450 ms, `exit`/`enter` |
+| 5 | `zoomThrough` | transition | One level deeper. Push 1.6× and fade, next settles from 0.88×. | 400 ms, `exit`/`enter` |
+| 6 | `Reveal` | move | Text and blocks rise through a mask (default entry). | `slow` 700 ms, `enter` |
+| 7 | `PopIn` | move | Nodes, chips, icons. Scale 0.6→1 on the `pop` spring (small overshoot). | spring `pop` |
+| 8 | `DrawOn` | move | Any SVG path draws on (`pathLength=1`, no measuring); solid or dashed. | `draw` 900 ms |
+| 9 | `Spotlight` | move | Dim the frame to the ground colour except one box; red outline draws round it. `until` fades it out. | `slow` in, `base` out |
+| 10 | `Mark` | move | Stress one word: red underline wipes in, or `kind="fill"` soft red behind it. | `slow`, `draw` |
+
+Plus `Stagger` (gives children `at` = start + i × 90 ms). Every move takes `at` = cue id or ms, like the v1 components.
+
+**In a storyboard:** `"motion": { "transition": "iris" }` on a scene sets how it hands over to the next scene (this scene's exit half and the next scene's entry half). Without it, v1 behaviour stays (`fade`/`cut`, `rise`). Transitions never overlap scenes: each half plays inside its own scene, and the cover moves (dot, iris, line) fully hide the frame at the cut. Rule of thumb: one signature transition per chapter; `fade` or `cut` inside a chapter.
+
+### Caption styles
+
+| Style | For | Look | Size @1080 | Lines × chars (en / hi / te) |
+|---|---|---|---|---|
+| `karaoke` | Shorts | Whole phrase shown; spoken word on a red pill, unspoken words grey | Inter 700, 76 px (hi 71, te 68) | 2 × 18 / 16 / 13 |
+| `build` | Shorts | Words appear as spoken (left-aligned so nothing re-centres); newest word red | same | same |
+| `standard` | Long videos | 2 lines, no highlight. Prefer uploading the `.srt` (same pages) | Inter 600, 54 px | 2 × 42 |
+
+- **Words come from the voice timing** (`plan.words`, per scene). Real TTS with timestamps gives exact highlights; `estimate` spreads words by character share, so highlights drift until real voice is in.
+- **Pages** break at sentence ends (`. ? ! ।`), pauses over 600 ms, 2.6 s (Shorts) / 6 s (standard), and at commas once half full. Two lines are balanced, preferring a break after punctuation. A page stays up 400 ms after its last word, or until the next page.
+- **Fonts per language:** the theme's stack (Inter + Noto Sans Devanagari / Noto Sans Telugu, bundled). Indic size × `script.scale`, line height from `script`, no tracking. Line length counts grapheme clusters, so a Telugu conjunct counts once. Advance per grapheme measured in Chromium (`scripts/bit-caption-measure.mjs`: en 0.47, hi 0.57, te 0.73 em at 700) plus ~12% margin.
+- **Safe zones** (docs/video.md): Shorts captions sit inside left 9% / right 18%, bottom edge 3% above the 33% bottom keep-out. Landscape: inside the 5% title safe. `guides: true` on `BitCaptionsShort` shades the keep-out zones.
+- **Contrast** (tested, both modes, box composited over pure white AND pure black footage): ink ≥ 7:1, grey unspoken words ≥ 4.5:1, red active word ≥ 4.5:1 (nudged in place if the box would push it under), white on red pill 5.2:1.
+- **Storyboard:** `"captions": true` = `karaoke` on vertical, `standard` on landscape; or name a style. `planCues()` + `toSrt()`/`toVtt()` export the same pages as subtitle files (`npm run bit:motion` writes `demo-transistors.<lang>.srt/.vtt`).
+
+### Tested / not tested (motion + captions)
+
+| Tested | Not tested |
+|---|---|
+| `test/bit-motion-captions.test.ts` (14): every transition untouched away from the cut and fully hidden at it; whole frames at 30/60 fps; dot cover has no gaps; move curves; schema accepts/rejects; safe-zone maths vs docs/video.md; contrast pairs both modes; type floors; grapheme counting; pagination, line fit for the demo in en/hi/te × 3 styles; SRT export, no overlaps, ends inside video | Real phone / YouTube Shorts player (UI overlay positions are secondary-source, see docs/video.md) |
+| `tsc` strict, `bit:schema --check`, full `npm test` | Highlight timing against a real TTS voice (estimate only) |
+| Renders: reel (15 s, light), transition stills light + dark, caption stills 3 styles × en/hi/te × light/dark, karaoke Shorts en + te | Hindi/Telugu line breaks by a native reader; motion side by side with the reference channel |
+
 ## Numbers and maps
 
 Five storyboard components for money, counts, units, scale and geography. Code: `src/bit/data-viz/` (format, units, components, schema entries) and `src/bit/maps/` (data, projection, `Map` component). Preview story: `src/bit/stories/numbers-maps.json`. Stills: `node scripts/bit-numbers-preview.mjs --lang en,te --mode light,dark` → `out/bit/numbers/`.
@@ -266,3 +319,120 @@ Rebuild the map data (only when changing source or simplification): `pip install
 | `tsc` strict; existing demo story still validates; JSON Schema regenerated | Hindi render (schema-checked only); real phones and YouTube player |
 | Stills en + te × light + dark for all nine preview scenes; preview video en + te (estimated timing, no voice) | Legal review of the India map; Survey of India data itself |
 
+## Sound pack (`src/bit/audio/`)
+
+Four UI sounds and three loopable music beds, **synthesised in code** (our own work, no licence to track). `npm run bit:audio` writes them to `public/bit/audio/` (48 kHz WAV, git-ignored, same bytes every run). `bit:render` and `studio` run it for you.
+
+| Id | Kind | Length | Use |
+|---|---|---|---|
+| `click` | sfx | 60 ms | chip, row, list item appears |
+| `tick` | sfx | 80 ms | timeline marks, counters |
+| `pop` | sfx | 140 ms | node / badge / number lands |
+| `whoosh` | sfx (stereo L→R) | 700 ms | scene change, camera move |
+| `focus` | bed, 84 bpm, 45.7 s loop | | default under narration (pad + sparse pluck) |
+| `curious` | bed, 100 bpm, 38.4 s loop | | setups, "how does this work?" |
+| `build` | bed, 112 bpm, 34.3 s loop | | intro, outro, montage (kick + pulse) |
+
+### Storyboard fields (optional; old storyboards are unchanged)
+
+```json
+{ "music": { "bed": "focus" },
+  "scenes": [{ "id": "timeline", "sfx": [{ "sound": "tick", "at": "t1947" }], "music": "on" }] }
+```
+
+- `music.bed`: built-in id or a file in `public/`. Optional `under` (dB under voice, default −18), `open` (dB with no voice, −8), `duck` (true), `fadeIn` / `fadeOut` ms.
+- `scene.sfx[]`: `sound` (id or file), `at` (voice cue id or ms from scene start), `gain` (dB). A cue that is not in the narration fails validation.
+- `scene.music`: `on` (ducks under voice), `open` (no duck), `off` (muted, 300 ms ramps).
+- Wiring: `audio/Soundtrack.tsx` (Remotion `<Audio>`, bed looped with a per-frame volume curve), rules in `audio/mix.ts`.
+
+### Levels
+
+| Stage | Target | How |
+|---|---|---|
+| Voice stem | −16 LUFS | `npm run bit:loudnorm -- --stem voice.wav` before `bit:voice import` |
+| Bed stem | −16 LUFS, peak ≤ −1 dBFS | generator (own BS.1770 meter, matches ffmpeg `ebur128` to 0.1 LU) |
+| SFX stem | peak −1 dBFS | generator |
+| Bed under voice | −18 dB (≈ −34 LUFS) | ducking: 180 ms attack before words, 500 ms release, pauses < 700 ms stay ducked |
+| Bed alone | −8 dB | title cards, breaths, montage |
+| SFX in mix | −12 to −18 dB by sound | `LEVELS.sfx` in `mix.ts` |
+| **Master (upload)** | **−14 LUFS integrated, ≤ −1 dBTP** | `npm run bit:loudnorm -- out/bit/bit-demo-en.mp4` (two-pass: measure, one linear gain, 4× oversampled limiter only if peaks need it; video stream copied) |
+
+Why −14: YouTube turns loud uploads down to about −14 LUFS and does **not** turn quiet ones up ([Production Advice](https://productionadvice.co.uk/stats-for-nerds/); YouTube publishes no number, its [Stable volume](https://support.google.com/youtube/answer/16619284) page is qualitative). −1 dBTP leaves room for YouTube's re-encode; the script aims at −2 because AAC adds up to ~0.8 dB of overshoot (seen in testing). Check any file: `npm run bit:loudnorm -- --check file.mp4`.
+
+### Third-party audio sources (checked 10 Dec 2026, official pages; not legal advice)
+
+| Source | Licence | Credit | Monetised YouTube | Risk |
+|---|---|---|---|---|
+| **YouTube Audio Library** | YouTube's own terms, inside Studio | No for "Attribution not required" tracks; **yes** (description) for Creative Commons tracks | Yes, and "won't be claimed … through Content ID" | Lowest. Terms don't cover use **off** YouTube ([help](https://support.google.com/youtube/answer/3376882)) |
+| **Sonniss GDC bundle** (2026) | Royalty-free, commercial, lifetime | Not required | Yes | Low. **AI/ML training prohibited** ([gdc.sonniss.com](https://gdc.sonniss.com/)). SFX only, no music |
+| **Pixabay** | Pixabay Content License | Not required | Yes, inside a larger work; not standalone | Medium: Pixabay's own FAQ says Content ID **may still flag** legal use; tracks with a shield icon are registered and come with a certificate ([licence](https://pixabay.com/service/license/), [FAQ](https://pixabay.com/service/faq/)) |
+| **Freesound** | Per file: CC0 / CC BY / CC BY-NC | CC0 no; BY yes | **CC0 only** for us (BY-NC bars earning) | Medium: uploads are user-submitted and moderated, not rights-verified ([FAQ](https://freesound.org/help/faq)) |
+
+**Shortlist:** 1) our built-ins, 2) YouTube Audio Library ("Attribution not required" filter) for music, 3) Sonniss GDC for real-world SFX, 4) Pixabay / Freesound CC0 only when 1–3 lack it, with the download page saved. Rule: any third-party file goes in `public/assets/<source>/` with a `NOTICE.md` line (source, licence, URL, date); keep the licence PDF/screenshot for disputes.
+
+Not verified: Pixabay's full licence text (summary only), Sonniss redistribution terms (full licence page blocked by this sandbox's proxy), whether YouTube Audio Library tracks may be used in videos also posted elsewhere.
+
+## Channel branding (`src/bit/branding/`)
+
+Remotion stills from Monodot tokens and the kit's own Avatar. `npm run bit:branding [-- --video]` → `out/bit/branding/` (light + dark, `-guides` versions show safe zones).
+
+| Asset | Size | Spec ([YouTube help](https://support.google.com/youtube/answer/10456525)) | Composition |
+|---|---|---|---|
+| Banner | 2560×1440 | min 2048×1152, safe 1235×338 (= 1544×423 here), ≤ 6 MB | `BitBanner` |
+| Profile picture | 800×800 | square, shown as a circle down to 98×98, ≤ 15 MB | `BitProfile` (`variant`: light / red / dark) |
+| Watermark | 300×300 | square, ≥ 150×150, < 1 MB | `BitWatermark` |
+| End screen | 1920×1080, 20 s | last 5–20 s, video ≥ 25 s, ≤ 4 elements ([help](https://support.google.com/youtube/answer/6388789)) | `BitEndScreen` (slots for 2 videos + subscribe) |
+| Playlist / series cover | 1280×720 | thumbnail spec | `BitPlaylistCover` (3 sample series) |
+| Shorts cover | 1080×1920 | custom Shorts thumbnails rolled out to YPP creators Jul 2026 ([Tubefilter](https://www.tubefilter.com/2026/07/24/youtube-shorts-custom-thumbnails-neal-mohan-feature-update/)) | `BitShortsCover` |
+
+Notes: phones show only the banner safe box, so the presenter is cropped inside it and the topic "orbit" is TV-only decoration. Custom playlist cover upload is **unsure** (≈ 60% not available; a 2024 report said playlists use a video's thumbnail): use the covers as the first video's thumbnail or a series title card. The presenter here is the v1 avatar on `main`; if the avatar v2 PR keeps `<Avatar>`'s props, branding picks it up with no change.
+
+### Sound + branding: what was tested
+
+| Tested | Not tested |
+|---|---|
+| `npm test`: 10 new tests (BS.1770 meter vs reference sine, SFX peaks/ends, bed loudness + seamless loop seam, WAV round trip, schema back-compat + cue checks, sfx frame placement, ducking curve, banner safe-area maths, end-screen slot layout) | **Listening.** Sounds were checked by meter and spectrogram only; nobody has heard them yet |
+| Generated stems measured with ffmpeg `ebur128`: all beds −16.0 LUFS | Whether the beds feel good musically (simple synthesis, not a composer) |
+| EN demo rendered with bed + 8 SFX + espeak placeholder voice; mastered −20.7 → −14.3 LUFS, TP −2.0 dBTP | Mix against a real TTS voice; YouTube player playback |
+| `tsc` strict; all branding stills rendered light + dark, sizes under YouTube limits; profile checked at 98 px | Upload of any asset (nothing uploaded); banner on a real phone / TV |
+
+
+## Script and fact tooling
+
+Every number a viewer hears or reads must trace to a source a person has checked. Code: `packages/video/src/bit/factcheck/` (claims schema, number extractor, checker) and `scripts/bit-facts.mjs`. Templates: `packages/video/src/bit/script/` (topic checklist, research notes, script template, quality checklist incl. YouTube policy). Example: `src/bit/stories/demo.claims.json` for the demo storyboard.
+
+```bash
+cd packages/video
+npm run bit:facts -- init   src/bit/stories/<id>.json     # stub claim per unsourced number ([VERIFY], confidence low)
+npm run bit:check --        src/bit/stories/<id>.json     # stage draft: unverified = warning; exit 1 on errors
+npm run bit:check --        src/bit/stories/<id>.json --stage voice --target 5-8   # before voicing: verified + 6 sign-offs
+npm run bit:facts -- sources src/bit/stories/<id>.json --write   # add/refresh the Sources end-card scene
+npm run bit:facts -- description src/bit/stories/<id>.json      # sources block for the YouTube description
+npm run bit:facts -- script src/bit/stories/<id>.json            # read-aloud script with timestamps (gate 3)
+```
+
+**Claims sheet** (`stories/<id>.claims.json`, schema `schema/claims.schema.json`): per claim `id`, `text`, `kind`, `values` (numbers it covers), `phrases` (wording it covers when there's no digit, e.g. "billions of switches"), `scenes`, `sources [{url, title, publisher, type primary|secondary|tertiary, quote}]`, `checked` (date read), `confidence`, `verified` + `verifiedBy` (**a person, never an agent**). Optional `status` (research verdict, separate from the human flag), `ref` (research row id C1, C2…) and `onScreenCite` (≤ 6-word tag). Sheet-level `names` (model numbers like "Intel 4004" that aren't claims), `exempt` (numbers that aren't claims, with a reason) and `signoff` (gate → `{by, date}`).
+
+**What `bit:check` checks**
+
+| Area | Rule | Level |
+|---|---|---|
+| Sourcing | Every number in narration, on-screen text and props (incl. "billions", "twelve thousand", "1.2 M") matches a claim for that scene; BigNumber value, BarChart values and Timeline years too | error |
+| Claims | ≥ 1 https source; checked date not in the future; > 365 days old warns; no primary source = info | error / warn |
+| Verification | `verified` false or `confidence: low` | warn at draft, **error at voice/upload** |
+| Research status | Same values as the `bit-explorer-research` skill: WRONG / UNVERIFIED error; STALE and tertiary-only sources warn → error at voice; WEAK warns; ESTIMATE warns unless its scene says "about / roughly / around…" | error / warn |
+| Placeholders | `[VERIFY]`, `TODO`, `TBD` in any language | warn at draft, error after |
+| en/hi/te | hi has Devanagari, te has Telugu, not a copy of en; same numbers in all three (lakh/crore/अरब/కోట్ల converted); hi/te ≤ 1.4× en length | error / warn |
+| Reading speed | Scene narration ≤ 15 s; main on-screen text ≤ 6 words; on-screen words ≤ 3 per second of scene; voice ≤ 175 wpm when timing exists | warn |
+| Script | Banned words (skill rule 10) error; parentheses and ALL-CAPS in narration warn; short-sentence share reported; with `--target`: length 775-1,250 words and sections present | error / warn |
+| Structure | Optional scene `section` (cold_open … close, sources); cold open ≤ 45 s | warn |
+| End card | Sources scene lists every source of a used claim | warn |
+| Gates | Sign-offs for the stage: voice = topic, research, script, storyboard, translation-hi, translation-te; upload = all 11 | error |
+
+**Sources end card.** `Sources` has three variants. `evidence` (default): up to 3 sources shown as documents (publisher masthead, title, grey lines for the page) with the supporting `quote` swept by a soft red highlighter, `+N more sources` underneath; this follows the document-on-desk citation style common in journalism explainers (from memory of the genre, not studied frame by frame). `index`: big source count, primary count, sources grouped by publisher. `list`: the v1 numbered list. `Cite` is the in-video tag (`— SOURCE  INTEL`) for a hero number or chart, fed by the claim's `onScreenCite`. Source titles are citations, so the checker doesn't treat their years as claims.
+
+**Demo result (10 Dec 2026).** 10 claims, 10 sources, 0 errors at draft. All `verified: false` on purpose: an agent found and read the pages, a person still has to. Open points recorded in the sheet: the A17 Pro "19 billion" is from press (Apple's newsroom page doesn't state it); the switch diagram has no device-physics source yet; "flipping billions of times a second" is a clock-rate simplification. Warnings left: timeline and bar chart carry more on-screen words than the estimated scene time allows (hold longer once voiced), the Breath line is 8 words.
+
+**Skill alignment.** The `bit-explorer-script` skill's skeleton, sentence rules, banned words, 155 wpm and 12-point checklist are reused as is (quality checklist part A maps each to a checker code). The `bit-explorer-research` skill's statuses and tiers map onto the sheet (`status`; T1 → `primary`, T2 → `secondary`, T3 → `tertiary`, T4 never cited); its `research.md` stays the human-readable notes, the JSON sheet is what the checker reads. Two differences with the script skill: it names Doto for big numbers (the kit uses Space Grotesk since 10 Dec) and doesn't yet emit `stories/<id>.claims.json`; the skill should be updated to write this format and run `bit:check`.
+
+**YouTube policy (read 10 Dec 2026).** [Monetization policies](https://support.google.com/youtube/answer/1311392): inauthentic content = "looks like it's made with a template" or "AI-generated content made with generic or unoriginal templates giving the impression of mass production"; reused content allowed only with a "meaningful difference"; AI personas can't monetize on sensitive topics. [GenAI disclosure](https://support.google.com/youtube/answer/14328491): only realistic content needs the "AI use" flag; animated/non-realistic content and cloning your own voice don't. A stock AI narrator voice isn't named either way (unsure, ~60% it needs no flag); decide at the `disclosure` gate.
