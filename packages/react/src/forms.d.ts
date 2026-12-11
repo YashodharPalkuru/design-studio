@@ -1,6 +1,6 @@
 import type * as React from 'react';
 /** Label, hint, error and "(optional)" for any one control. Same component as the root export (Input, Select... use it). */
-export { Field, ControlProps } from './monodot';
+export { Field, ControlProps } from './monodot.js';
 export declare function ErrorSummary(p: { title?: React.ReactNode; errors: { id: string; message: React.ReactNode }[]; focusOnMount?: boolean; /** Focus moves to the summary when this changes. Default: when the list of fields changes. */ focusKey?: unknown; className?: string }): React.ReactElement | null;
 export type Errors<V> = Partial<Record<keyof V & string, string | false | null | undefined>>;
 export interface FormApi<V extends Record<string, any>> {
