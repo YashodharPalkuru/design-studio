@@ -1,6 +1,6 @@
 # @studio/video-geo
 
-Devices, maps and space on top of `@studio/video-core`: `Phone` (generic handset, no brand look-alike), `MapPhone` / `MonoMap` (MapLibre GL with a Monodot style over OpenStreetMap data), `Globe`, `Constellation`, `EarthZoom` (three.js through `@remotion/three`), `GpsSatellite`, `SatMarker`, and geometry helpers (`latLngToVec`, `satPos`, `visibleSats`, `metersPerPixel`). Published as `@<owner>/video-geo` on GitHub Packages.
+Devices, maps and space on top of `@studio/video-core`: `Phone` (generic handset, no brand look-alike), `MapPhone` / `MonoMap` (MapLibre GL over OpenStreetMap data; `mapStyle({ colors })` / `mapColors` prop for your palette, Monodot greys by default), `Globe`, `Constellation`, `EarthZoom` (three.js through `@remotion/three`), `GpsSatellite`, `SatMarker`, and geometry helpers (`latLngToVec`, `satPos`, `visibleSats`, `metersPerPixel`). Published as `@<owner>/video-geo` on GitHub Packages.
 
 Separate from the core because three.js and MapLibre are large and need GPU-friendly render settings.
 

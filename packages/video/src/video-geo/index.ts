@@ -3,5 +3,5 @@ export { Phone, type PhoneProps } from './device.tsx';
 export { MapPhone, MonoMap, type MapPhoneProps, type MapCamera } from './map.tsx';
 export { Globe, Constellation, EarthZoom, zoomDist, type GlobeProps, type ConstellationProps, type EarthZoomProps } from './space.tsx';
 export { GpsSatellite, SatMarker } from './satellite.tsx';
-export { phoneGeometry, metersPerPixel, monodotMapStyle, latLngToVec, satPos, visibleSats, ORBIT, GPS_ORBIT_R, OSM_ATTRIBUTION, EARTH_CREDIT } from './geo.ts';
+export { phoneGeometry, metersPerPixel, mapStyle, MONO_DARK_MAP, type MapPalette, monodotMapStyle, latLngToVec, satPos, visibleSats, ORBIT, GPS_ORBIT_R, OSM_ATTRIBUTION, EARTH_CREDIT } from './geo.ts';
 export { Stage, STAGE, Kicker, frameOf, useNumberStyle } from './kit.tsx';

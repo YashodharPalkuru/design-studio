@@ -11,6 +11,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - `docs/bit-explorer.md` → `docs/video-showcase.md` (generic sections only).
 - No change to the published `video-core`, `video-math`, `video-geo` APIs (comments only).
 
+### Added (video-core, video-geo: next minor, not released)
+- `VideoProvider` / `buildTheme` take `fonts` (`sans`, `mono`, `number`, `script` per language) next to `colors`, so a channel can use its own typefaces. Defaults unchanged.
+- Money in any ISO 4217 currency (`Currency` widened, `CURRENCY_SYMBOL`, `currencySymbol`); `UnitConvert` rate may set `base` (default USD, so `$1 = ₹92.74` is unchanged). Indian digit grouping is the default only for Indic languages (`INDIAN_GROUPING_LANGS`), not for every non-English language; unknown languages fall back to English unit words instead of crashing. `convertValue`, `rateLine` moved to pure `data-viz/money.ts` and are exported.
+- `registerMap()` adds region maps beyond India and US; `MapData.id` and region names are open (`name.en` required).
+- `loadFonts({ dir })` and `FONT_DIR` (still `fonts/bit`; the default moves to `fonts/video-core` in 0.3).
+- video-geo: `mapStyle({ tiles, colors })`, `MONO_DARK_MAP`, `MapPalette`; `MapPhone mapColors`, `MonoMap colors`. `monodotMapStyle` is a deprecated alias (same output).
+- `iconSvg` accent defaults to the token accent (same value).
+- Renders unchanged: 9 showcase compositions and 18 number/map stills identical to main.
+
 ## 0.7.0 (2026-12-12)
 
 Also released: @studio/monodot-react-native 0.4.0, @studio/video-core 0.1.0, @studio/video-math 0.1.0, @studio/video-geo 0.1.0.

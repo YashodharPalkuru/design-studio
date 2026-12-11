@@ -1,18 +1,19 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import tokens, { type Lang, type Mode, type SpringName } from './tokens.ts';
-import { buildTheme, type VideoTheme } from './theme.ts';
+import { buildTheme, type FontFamilies, type VideoTheme } from './theme.ts';
 import type { ColorSet } from './tokens.ts';
 
-type Ctx = VideoTheme & { colors?: Partial<ColorSet>; cues: Record<string, number>; words: Array<{ start: number; end: number }> };
+type Ctx = VideoTheme & { colors?: Partial<ColorSet>; fonts?: FontFamilies; cues: Record<string, number>; words: Array<{ start: number; end: number }> };
 const VideoCtx = createContext<Ctx | null>(null);
 
-/** Theme for every kit component. colors = brand palette override (inherited by nested providers). cues = frame (relative to scene start) of each voice cue in this scene; words = spoken word times (s) for lip flap. */
-export function VideoProvider({ mode = 'light', lang = 'en', colors, cues = {}, words, children }: { mode?: Mode; lang?: Lang; colors?: Partial<ColorSet>; cues?: Record<string, number>; words?: Array<{ start: number; end: number }>; children: React.ReactNode }) {
+/** Theme for every kit component. colors / fonts = brand palette and font-family overrides (inherited by nested providers). cues = frame (relative to scene start) of each voice cue in this scene; words = spoken word times (s) for lip flap. */
+export function VideoProvider({ mode = 'light', lang = 'en', colors, fonts, cues = {}, words, children }: { mode?: Mode; lang?: Lang; colors?: Partial<ColorSet>; fonts?: FontFamilies; cues?: Record<string, number>; words?: Array<{ start: number; end: number }>; children: React.ReactNode }) {
   const { width, height, fps } = useVideoConfig();
   const parent = useContext(VideoCtx);
   const pal = colors ?? parent?.colors;
-  const value = useMemo(() => ({ ...buildTheme({ mode, lang, width, height, fps, colors: pal }), colors: pal, cues: { ...(parent?.cues || {}), ...cues }, words: words ?? parent?.words ?? [] }), [mode, lang, width, height, fps, pal, cues, words, parent]);
+  const fam = fonts ?? parent?.fonts;
+  const value = useMemo(() => ({ ...buildTheme({ mode, lang, width, height, fps, colors: pal, fonts: fam }), colors: pal, fonts: fam, cues: { ...(parent?.cues || {}), ...cues }, words: words ?? parent?.words ?? [] }), [mode, lang, width, height, fps, pal, fam, cues, words, parent]);
   return <VideoCtx.Provider value={value}>{children}</VideoCtx.Provider>;
 }
 

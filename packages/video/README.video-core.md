@@ -5,14 +5,16 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 | Export | What |
 |---|---|
 | `tokens`, `buildTheme`, `VideoProvider`, `useVideo`, `useStart`, `useEnter` | Brand tokens, theme per frame size, provider with voice-cue timing |
-| `loadFonts`, `fontFiles`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/bit/`) |
+| `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/bit/`; default public folder `fonts/bit`, moving to `fonts/video-core` in 0.3) |
 | `Title`, `BigNumber`, `LowerThird`, `Chip`, `Arrow`, `Timeline`, `BarChart`, `Diagram`, `Lanes`, `Rows`, `Sources`, `Cite`... | Components |
 | `Reveal`, `PopIn`, `DrawOn`, `SceneTransition`... | Motion presets and transitions |
 | `Icon`, `ICONS` (209), `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts |
-| `Counter`, `BigReveal`, `UnitConvert`, `ScaleLadder`, `RegionMap`, `MAPS` | Numbers and India/US maps |
+| `Counter`, `BigReveal`, `UnitConvert`, `ScaleLadder`, `formatNumber`, `convertValue`, `rateLine` | Numbers: any ISO currency (`CURRENCY_SYMBOL`), rate per 1 `rate.base` (default USD), Indian grouping for Indic languages only |
+| `RegionMap`, `MAPS`, `registerMap` | Region maps: India and US built in, add your own |
 | `Captions`, `paginate`, `planCues` | Burned-in captions and SRT cues |
 
-Brand: pass `colors` to `VideoProvider` to override the palette (`<VideoProvider mode="dark" colors={{ bg: '#000' }}>`).
+Brand: `VideoProvider` takes `colors` (palette) and `fonts` (families: `sans`, `mono`, `number`, `script` per language), inherited by nested providers:
+`<VideoProvider mode="dark" colors={{ bg: '#000' }} fonts={{ sans: 'Lexend', script: { ta: 'Noto Sans Tamil' } }}>`. Load extra fonts yourself (`@remotion/fonts`).
 
 ```bash
 npm i @studio/video-core@npm:@<owner>/video-core remotion@4.0.549 @remotion/fonts@4.0.549

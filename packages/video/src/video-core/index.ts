@@ -5,9 +5,9 @@
 export { default as tokens } from './tokens.ts';
 export { scriptLang, color, family, numberFace, script, type, space, radius, stroke, shadow, motion, avatar } from './tokens.ts';
 export type { Mode, Lang, ScriptLang, ColorSet, TypeName, EaseName, SpringName } from './tokens.ts';
-export { buildTheme, fontStacks, type VideoTheme, type TextStyle, buildBitTheme, type BitTheme } from './theme.ts';
+export { buildTheme, fontStacks, type VideoTheme, type TextStyle, type FontFamilies, buildBitTheme, type BitTheme } from './theme.ts';
 export { VideoProvider, useVideo, useStart, useProgress, useSpring, useEnter, type At, BitProvider, useBit } from './context.tsx';
-export { loadFonts, fontFiles, type FontFile, loadBitFonts } from './fonts.ts';
+export { loadFonts, fontFiles, FONT_DIR, type FontFile, loadBitFonts } from './fonts.ts';
 export * from './geometry.ts';
 export * from './components/index.ts';
 export * from './motion/index.ts';

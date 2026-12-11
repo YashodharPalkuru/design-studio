@@ -22,25 +22,30 @@ export type VideoTheme = {
 const q = (f: string) => `'${f}'`;
 const eases = Object.fromEntries(Object.entries(tokens.motion.ease).map(([k, v]) => [k, bezier(...(v as [number, number, number, number]))])) as Record<EaseName, (t: number) => number>;
 
-export function fontStacks(lang: Lang) {
+/** Font family overrides (a channel's brand fonts). Unset keys keep the Monodot defaults. `script` adds or replaces the face per language. */
+export type FontFamilies = { sans?: string; mono?: string; number?: string; script?: Record<string, string> };
+
+export function fontStacks(lang: Lang, families: FontFamilies = {}) {
   const k = scriptLang(lang);
-  const scriptFace = k === 'en' ? [] : [q(tokens.family.script[k])];
-  const sans = [q(tokens.family.sans), ...scriptFace, 'sans-serif'].join(', ');
+  const script = families.script?.[lang] ?? (k === 'en' ? undefined : tokens.family.script[k]);
+  const scriptFace = script ? [q(script)] : [];
+  const sansFace = families.sans ?? tokens.family.sans; const monoFace = families.mono ?? tokens.family.mono;
+  const sans = [q(sansFace), ...scriptFace, 'sans-serif'].join(', ');
   return {
     sans,
-    mono: [q(tokens.family.mono), 'monospace'].join(', '),
-    // Labels: Space Mono for Latin; Indic labels fall back to the script face (Space Mono has no Indic glyphs).
-    label: [q(tokens.family.mono), ...scriptFace, 'monospace'].join(', '),
-    number: [q(tokens.family.number[tokens.numberFace]), q(tokens.family.sans), 'sans-serif'].join(', '),
+    mono: [q(monoFace), 'monospace'].join(', '),
+    // Labels: the mono face for Latin; Indic labels fall back to the script face (Space Mono has no Indic glyphs).
+    label: [q(monoFace), ...scriptFace, 'monospace'].join(', '),
+    number: [q(families.number ?? tokens.family.number[tokens.numberFace]), q(sansFace), 'sans-serif'].join(', '),
   };
 }
 
-/** Theme for one frame size. `colors` overrides the mode's palette (a channel's brand, or e.g. pure #000/#FFF dark). */
-export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet> }): VideoTheme {
+/** Theme for one frame size. `colors` overrides the mode's palette, `fonts` the families (a channel's brand). */
+export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies }): VideoTheme {
   const vertical = height > width;
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
-  const font = fontStacks(lang);
+  const font = fontStacks(lang, fonts);
   const sc = tokens.script[scriptLang(lang)];
   const text = (name: TypeName, opts: { latin?: boolean } = {}): TextStyle => {
     const t = tokens.type[name];
