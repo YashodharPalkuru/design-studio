@@ -1,5 +1,6 @@
 import {
-  Container, Grid, Col, Stack, Text, Link, IconButton, Badge, Chip, Card, Divider, Alert, Tooltip, Icon, useTheme,
+  Container, Grid, Col, Stack, Text, Link, Button, IconButton, Badge, Chip, Card, Divider, Alert, Tooltip, Icon,
+  SiteHeader, Timeline, useTheme,
 } from '@studio/monodot-react';
 import { person, links, stats, about, experience, work, next, skills, pillars, education } from './content.js';
 
@@ -30,22 +31,19 @@ const NAV = [
 
 function Header({ theme, onTheme }) {
   return (
-    <header className="pf-header">
-      <Container className="pf-header-in">
-        <a href="#top" className="pf-mark" aria-label={`${person.name}, home`}>
-          <span className="pf-mark-dots" aria-hidden="true">{person.initials}</span>
-        </a>
-        <nav aria-label="Sections" className="pf-nav">
-          {NAV.map((n) => <a key={n.id} href={`#${n.id}`} className="pf-nav-a">{n.label}</a>)}
-        </nav>
+    <SiteHeader
+      label="Sections"
+      brand={<a href="#top" className="pf-mark" aria-label={`${person.name}, home`}><span aria-hidden="true">{person.initials}</span></a>}
+      links={NAV.map((n) => ({ label: n.label, href: `#${n.id}` }))}
+      actions={
         <IconButton
           icon={theme === 'dark' ? 'sun' : 'moon'}
           label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           variant="ghost"
           onClick={onTheme}
         />
-      </Container>
-    </header>
+      }
+    />
   );
 }
 
@@ -55,7 +53,7 @@ function Section({ id, label, title, children }) {
       <Container>
         <Stack gap={2} className="pf-section-head">
           <Text variant="label" tone="secondary">{label}</Text>
-          <Text variant="title" as="h2" id={`${id}-h`}>{title}</Text>
+          <Text variant="headline-m" as="h2" id={`${id}-h`}>{title}</Text>
         </Stack>
         {children}
       </Container>
@@ -64,7 +62,8 @@ function Section({ id, label, title, children }) {
 }
 
 export default function App() {
-  const { theme, setTheme } = useTheme();
+  // Nothing saved: follow the OS (matches the pre-paint script in index.html).
+  const { theme, setTheme } = useTheme({ fallback: 'system' });
   const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const open = countReview();
   return (
@@ -89,16 +88,12 @@ export default function App() {
                 <span className="pf-now" role="img" aria-label="Currently" />
                 <Text variant="label" tone="secondary">{person.role} · {person.location}</Text>
               </Stack>
-              <h1 id="hero-h" className="pf-h1">{person.name}</h1>
+              <Text variant="headline-l" as="h1" id="hero-h" className="pf-h1">{person.name}</Text>
               <p className="pf-lede">{person.intro}</p>
               <Text tone="secondary" className="pf-sub">{person.headline}</Text>
               <Stack direction="row" gap={3} wrap>
-                <a className="md-btn md-btn-primary" href={links[0].href} target="_blank" rel="noopener noreferrer">
-                  <Icon name="external-link" size="sm" /> LinkedIn<span className="md-visually-hidden"> (opens in a new tab)</span>
-                </a>
-                <a className="md-btn md-btn-secondary" href={links[1].href} target="_blank" rel="noopener noreferrer">
-                  <Icon name="external-link" size="sm" /> GitHub<span className="md-visually-hidden"> (opens in a new tab)</span>
-                </a>
+                <Button variant="primary" href={links[0].href} icon="brand-linkedin">LinkedIn</Button>
+                <Button href={links[1].href} icon="brand-github">GitHub</Button>
               </Stack>
             </Stack>
             <Grid className="pf-stats">
@@ -162,22 +157,20 @@ export default function App() {
         </Section>
 
         <Section id="experience" label="Experience" title="11+ years, three companies">
-          <ol className="pf-timeline">
-            {experience.map((e) => (
-              <li key={e.company} className="pf-role">
-                <div className="pf-role-meta">
-                  <Text variant="label" tone="secondary">{e.period}</Text>
-                  <Text variant="caption" tone="secondary">{e.place}</Text>
-                </div>
+          <Timeline
+            label="Work history"
+            className="pf-timeline"
+            items={experience.map((e, i) => ({
+              id: e.company,
+              current: i === 0,
+              meta: `${e.period} · ${e.place}`,
+              title: <>{e.role} <Verify note={e.review} /></>,
+              subtitle: e.company,
+              content: (
                 <div className="pf-role-body">
-                  <Stack direction="row" gap={2} align="center" wrap>
-                    <Text variant="heading" as="h3">{e.role}</Text>
-                    <Verify note={e.review} />
-                  </Stack>
-                  <Text tone="secondary">{e.company}</Text>
                   {e.progression && <Text variant="body-s" tone="secondary">{e.progression}</Text>}
-                  {e.groups.map((g, i) => (
-                    <div key={i} className="pf-group">
+                  {e.groups.map((g, gi) => (
+                    <div key={gi} className="pf-group">
                       {g.title && (
                         <Stack direction="row" gap={2} align="center" wrap>
                           <Text variant="body" as="h4" className="pf-group-t">{g.title}</Text>
@@ -193,9 +186,9 @@ export default function App() {
                     {e.stack.map((s) => <Chip key={s} label={s} />)}
                   </div>
                 </div>
-              </li>
-            ))}
-          </ol>
+              ),
+            }))}
+          />
         </Section>
 
         <Section id="skills" label="Skills" title="What I work with">
@@ -239,7 +232,10 @@ export default function App() {
               <ul className="pf-links">
                 {links.map((l) => (
                   <li key={l.id}>
-                    <Text variant="label" tone="secondary" as="span">{l.label}</Text>
+                    <Stack direction="row" gap={2} align="center">
+                      <Icon name={`brand-${l.id}`} size="sm" className="pf-link-icon" />
+                      <Text variant="label" tone="secondary" as="span">{l.label}</Text>
+                    </Stack>
                     <Stack direction="row" gap={2} align="center">
                       <Link href={l.href}>{l.handle}</Link>
                       <Verify note={l.review} />

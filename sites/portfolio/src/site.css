@@ -1,26 +1,16 @@
 /* Portfolio layer on top of Monodot. Tokens only: no colour, font or spacing literals
    except hairline widths and layout fractions. Prefix: pf- */
 
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--size-touch-min) + var(--space-5)); }
+html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .pf-skip { position: absolute; left: var(--space-4); top: calc(-1 * var(--space-8)); z-index: var(--z-toast);
   background: var(--inverse); color: var(--on-inverse); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); }
 .pf-skip:focus { top: var(--space-2); }
 
-/* Header */
-.pf-header { position: sticky; top: 0; z-index: var(--z-nav); background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.pf-header-in { display: flex; align-items: center; gap: var(--space-4); min-height: calc(var(--size-touch-min) + var(--space-3)); }
-.pf-mark { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--size-touch-min); }
-.pf-mark-dots { font-family: var(--font-dot); font-size: var(--type-display-m-font-size); line-height: 1; font-weight: var(--type-display-m-font-weight); letter-spacing: var(--type-display-m-letter-spacing); }
-.pf-mark:focus-visible, .pf-nav-a:focus-visible, .pf-verify:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); border-radius: var(--radius-sm); }
-.pf-nav { display: flex; gap: var(--space-1); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.pf-nav-a { font-family: var(--font-mono); font-size: var(--type-label-font-size); letter-spacing: var(--type-label-letter-spacing); text-transform: uppercase;
-  color: var(--ink-2); text-decoration: none; padding: 0 var(--space-2); min-height: var(--size-touch-min); display: inline-flex; align-items: center; white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-standard); }
-@media (hover: hover) { .pf-nav-a:hover { color: var(--ink); } }
-@media (max-width: 599px) { .pf-nav-a:nth-child(n+3) { display: none; } }
+/* Header: Monodot SiteHeader. Brand mark in the display face. */
+.pf-mark { font-family: var(--font-display); font-size: var(--type-display-m-font-size); line-height: 1; font-weight: var(--type-display-m-font-weight); letter-spacing: var(--type-display-m-letter-spacing); }
+.pf-mark:focus-visible, .pf-verify:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); border-radius: var(--radius-sm); }
 
 .pf-review { padding-top: var(--space-5); }
 
@@ -31,15 +21,13 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--size-touch-min) +
   -webkit-mask-image: radial-gradient(circle at 70% 30%, #000 0, transparent 70%); mask-image: radial-gradient(circle at 70% 30%, #000 0, transparent 70%); opacity: .55; }
 .pf-hero .md-container { position: relative; }
 .pf-now { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); background: var(--accent); flex: none; }
-.pf-h1 { margin: 0; font-family: var(--font-sans); font-weight: var(--type-heading-font-weight);
-  font-size: clamp(var(--type-display-l-font-size-compact), 8vw, var(--type-display-xl-font-size)); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; }
+.pf-h1 { margin: 0; max-width: 14ch; }
 .pf-lede { margin: 0; font-size: var(--type-title-font-size); line-height: var(--type-title-line-height); letter-spacing: var(--type-title-letter-spacing); max-width: 32ch; }
 .pf-sub { max-width: 52ch; }
-@media (max-width: 599px) {
+@media (max-width: 599.98px) {
   .pf-hero { padding-top: var(--space-7); }
   .pf-lede { font-size: var(--type-title-font-size-compact); line-height: var(--type-title-line-height-compact); }
 }
-a.md-btn { text-decoration: none; box-sizing: border-box; }
 .pf-stats { margin-top: var(--space-7); }
 .pf-stats .md-card { height: 100%; box-sizing: border-box; }
 
@@ -51,14 +39,12 @@ a.md-btn { text-decoration: none; box-sizing: border-box; }
 .pf-work { height: 100%; box-sizing: border-box; }
 .pf-next { border: 1px dashed var(--line-strong); border-radius: var(--component-card-radius); padding: var(--component-card-padding); }
 
-/* Experience timeline */
-.pf-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.pf-role { display: grid; grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-6) 0; border-top: 1px solid var(--line); }
-.pf-role:first-child { border-top: 0; padding-top: 0; }
-@media (min-width: 905px) { .pf-role { grid-template-columns: 220px 1fr; gap: var(--space-6); } }
-.pf-role-meta { display: flex; flex-direction: column; gap: var(--space-1); }
+/* Experience: Monodot Timeline */
+.pf-timeline .md-tl-item { padding-bottom: var(--space-7); }
+.pf-timeline .md-tl-item:last-child { padding-bottom: 0; }
 .pf-role-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .pf-group { margin-top: var(--space-3); }
+.pf-role-body > .pf-group:first-child { margin-top: 0; }
 .pf-group-t { margin: 0; font-weight: var(--type-heading-font-weight); }
 .pf-points { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink-2); max-width: 72ch;
   font-size: var(--type-body-font-size); line-height: var(--type-body-line-height); }
@@ -67,11 +53,12 @@ a.md-btn { text-decoration: none; box-sizing: border-box; }
 
 /* Writing */
 .pf-pillar { padding-top: var(--space-4); border-top: 1px solid var(--line); }
-.pf-num { font-family: var(--font-dot); font-size: var(--type-display-m-font-size); line-height: var(--type-display-m-line-height); font-weight: var(--type-display-m-font-weight); color: var(--ink-3); }
+.pf-num { font-family: var(--font-display); letter-spacing: var(--type-display-m-letter-spacing); font-size: var(--type-display-m-font-size); line-height: var(--type-display-m-line-height); font-weight: var(--type-display-m-font-weight); color: var(--ink-3); }
 .pf-soon { margin-top: var(--space-6); }
 
 /* Contact */
 .pf-links { list-style: none; margin: 0; padding: 0; }
+.pf-link-icon { color: var(--ink-2); }
 .pf-links li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: var(--size-touch-min); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 
 .pf-verify { display: inline-flex; cursor: help; border-radius: var(--radius-sm); }

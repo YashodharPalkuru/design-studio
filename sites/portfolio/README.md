@@ -4,7 +4,7 @@ One-page personal branding site for Yashodhar Palkuru, built with `@studio/monod
 Not deployed anywhere. Review build shows "Verify" badges on claims that need confirmation.
 
 ```bash
-npm ci            # links ../../packages/react (Monodot 0.4.0)
+npm ci            # links ../../packages/react (Monodot 0.7.0)
 npm run dev       # http://localhost:5173
 npm run build     # copies tokens.css into the package (its prepack script), then review build
 VITE_REVIEW=0 npm run build   # clean build, no badges
@@ -20,7 +20,7 @@ None. Yash answered all Verify items on 2026-12-10. The `review` field and badge
 
 ## Monodot friction log
 
-Status after Monodot 0.4.0 (PR 3). The tarball route (`npm pack` + install the .tgz) was also checked: installs on React 19 with no workaround and builds.
+Status after Monodot 0.7.0 (site moved to SiteHeader, Timeline, Button href, headline type, brand icons). The tarball route (`npm pack` + install the .tgz) was also checked: installs on React 19 with no workaround and builds.
 
 | # | Friction | Severity | Status | Workaround still here |
 |---|---|---|---|---|
@@ -29,13 +29,13 @@ Status after Monodot 0.4.0 (PR 3). The tarball route (`npm pack` + install the .
 | 3 | `file:` directory link loads a second React from `packages/react/node_modules` | High | Open | Vite `resolve.dedupe` (not needed with the .tgz) |
 | 4 | No theme helper | Medium | Fixed in 0.4.0 (`useTheme`, `themeScript`) | See 4a, 4b |
 | 4a | `themeScript` is only exported from the main module, which imports React, so a build config can't use it | Low | Open | Pre-paint script inlined in `index.html` (same key) |
-| 4b | No "follow OS when nothing saved" default; preference defaults to dark | Low | Open | `setTheme('system', { persist: false })` before render |
-| 5 | `Button` can't render a link (`href`/`as`) | Medium | Open | Raw `<a class="md-btn md-btn-primary">` |
-| 6 | `Text` display variants are Doto only; no big sans heading | Medium | Open | Custom `.pf-h1` from type tokens |
+| 4b | No "follow OS when nothing saved" default; preference defaults to dark | Low | Fixed (`useTheme({ fallback: 'system' })`) | None |
+| 5 | `Button` can't render a link (`href`/`as`) | Medium | Fixed in 0.7.0 (`href`) | None |
+| 6 | `Text` display variants are Doto only; no big sans heading | Medium | Fixed (`headline-l`, `headline-m`; display is Space Grotesk) | None |
 | 7 | Hidden `Tooltip` bubble widens the page near the right edge | Medium (bug) | Open | `html, body { overflow-x: clip }` |
-| 8 | No brand icons (LinkedIn, GitHub, X) | Low | Open | `external-link` icon |
-| 9 | No website header / site nav | Low | Open | Custom `.pf-header` |
-| 10 | No Timeline pattern | Low | Open | Custom `.pf-timeline` |
+| 8 | No brand icons (LinkedIn, GitHub, X) | Low | Fixed (`brand-*` icons) | None |
+| 9 | No website header / site nav | Low | Fixed (`SiteHeader`, menu panel on phones) | None |
+| 10 | No Timeline pattern | Low | Fixed (`Timeline`) | None |
 | 11 | `Tooltip` child must be focusable; `Badge` isn't | Low | Open | `<span tabIndex=0>` wrapper |
 | 12 | Types used global `JSX` namespace | Low | Fixed in 0.4.0 | None |
 | 13 | Body base styles became opt-in (`md-root`) in 0.4.0 | Low (breaking) | By design | `<body class="md-root">` |
