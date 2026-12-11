@@ -18,7 +18,7 @@ class MonodotLight {
     static const colorBg = Color(0xFFF2F2F2);
     static const colorChartAxis = Color(0xFF7A7A7A); /** Baseline and axis line. */
     static const colorChartCat1 = Color(0xFF337BD0); /** Categorical slot 1 (blue). Assign in order, never cycle. */
-    static const colorChartCat2 = Color(0xFFC38406); /** Categorical slot 2 (amber). Assign in order, never cycle. */
+    static const colorChartCat2 = Color(0xFFBA7E05); /** Categorical slot 2 (amber). Assign in order, never cycle. */
     static const colorChartCat3 = Color(0xFF803385); /** Categorical slot 3 (pink). Assign in order, never cycle. */
     static const colorChartCat4 = Color(0xFF026A2E); /** Categorical slot 4 (green). Assign in order, never cycle. */
     static const colorChartCat5 = Color(0xFF6040A1); /** Categorical slot 5 (violet). Assign in order, never cycle. */

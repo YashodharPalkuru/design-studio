@@ -85,6 +85,18 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 - AmountInput, PhoneInput: no `useLayoutEffect` warning on the server.
 - AppShell desktop title lines up with the content column. CommandPalette footer keys fit. A Dialog with no control shows no UA focus ring.
 - `--danger-*` fallbacks and card value fallbacks match the tokens.
+- Escape in an open Menu, Popover or Tooltip inside a modal Dialog closes only that popup; the Dialog stays open and focus returns to the trigger (was: both closed, focus fell to `<body>`).
+- DataTable row and select-all checkboxes draw their check and minus marks again (`display: block` had pushed the mark out of the box).
+- Toasts: the live region is one DOM node for the provider's life. It is moved (not re-created) into and out of a modal Dialog, and a new message is inserted after the move, so "Save → toast + close dialog" is announced.
+- Calendar: in a narrow box (170px) the month title wraps between the month buttons instead of running under Next.
+- DateRangePicker: the presets divider uses logical properties (correct side in RTL); the error and hint are described once per input (not also on the fieldset); label, hint, error and inputs use the 8px Field rhythm.
+- StringsProvider now reaches the DataTable card bar (`selectAll`, `sortBy`, `originalOrder`, `clearSelection`, `sortDirection`), the date pickers' hidden "Error:" prefix (an `error` override wins over the locale table) and chart names (`chartKind`, `lineChart`, `areaChart`, `barChart`, `donutChart`, `highlighted`).
+- DonutChart: grey steps under 3:1 on the page (the light end in light mode, the dark end in dark) get a 1px `line-strong` outline on the slice and its legend swatch; `highlight` no longer changes which grey the other slices get.
+- Selected state is no longer a fill only on the current Sidebar item and the chosen range preset (`md-is-selected` ink bar + weight).
+- Toast stack: a spacer the height of the stack lets the last controls on a page scroll clear of it (scroll-padding alone could not scroll past the end).
+- DataTable sort buttons show hover. Combobox ignores the Enter that ends an IME composition.
+- Light `chart.cat.2` (amber) `#C38406` → `#BA7E05`: 3.09:1 on the page (was 2.83), CVD and highlight gates still pass.
+- Select and Combobox chevron padding uses `--component-hit-min` instead of a literal 44px.
 
 ### Deprecated
 - `DateField` (native date input: browser format and icon). Use `DatePicker` from `@studio/monodot-react/dates`.

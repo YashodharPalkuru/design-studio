@@ -39,14 +39,17 @@ export const defaultStrings = {
   fileTooLarge: (name, max, size) => `Choose a file smaller than ${max} (${name} is ${size})`,
   fileWrongType: (name, types) => `Choose ${article(types)} ${types} file (${name} is not)`,
   inRupees: (label) => `${label}, in rupees`, errorSummary: 'There is a problem',
-  // DataTable (the card layout's own words are not routed yet)
+  // DataTable
   filterRows: 'Filter rows', noMatchingRows: 'No matching rows', loadError: 'Could not load the data. Check your connection and try again.', tryAgain: 'Try again', clearFilters: 'Clear filters',
   columns: 'Columns', showColumns: 'Show columns', selectAllRows: 'Select all rows', selectRow: (row) => `Select row ${row}`, filterBy: (col) => `Filter by ${col}`, allValues: (col) => `${col}: all`,
   rowsPerPage: 'Rows per page', selection: 'Selection', selected: (n) => `${n} selected`, loadingRows: 'Loading rows', rowsFound: (n) => `${n} row${n === 1 ? '' : 's'} found`,
   range: (from, to, total) => `${from}–${to} of ${total}`, pages: (caption) => `${caption} pages`, sortedBy: (col, asc) => `Sorted by ${col}, ${asc ? 'ascending' : 'descending'}`, sortRemoved: 'Sort removed',
+  selectAll: (n) => `Select all (${n})`, sortBy: 'Sort by', originalOrder: 'Original order', clearSelection: 'Clear selection',
+  sortDirection: (numeric, asc) => (numeric ? (asc ? 'low to high' : 'high to low') : asc ? 'A to Z' : 'Z to A'),
   // CommandPalette, charts
   commandPalette: 'Command palette', commandPlaceholder: 'Type a command or search', search: 'Search', toMove: ' to move', toRun: ' to run',
-  tableView: 'Table', viewOf: (kind) => ` view of ${kind}`, item: 'Item', value: 'Value', share: 'Share', total: 'Total', other: 'Other',
+  tableView: 'Table', viewOf: (kind) => ` view of ${kind}`, lineChart: 'line chart', areaChart: 'area chart', barChart: 'bar chart', donutChart: 'donut chart',
+  chartKind: (kind) => `${kind.charAt(0).toUpperCase()}${kind.slice(1)}.`, highlighted: (label) => ` Highlighted: ${label}.`, item: 'Item', value: 'Value', share: 'Share', total: 'Total', other: 'Other',
 };
 const StringsCtx = React.createContext(defaultStrings);
 /** Override built-in strings for everything inside. Nests: an inner provider changes only the keys it names. */
@@ -210,7 +213,7 @@ export function Sidebar({ items, value, defaultValue, onChange, collapsed, heade
   return h('nav', { className: cx('md-sidebar', collapsed && 'is-collapsed', className), 'aria-label': label || S.sidebar },
     header ? h('div', { className: 'md-sidebar-head' }, header) : null,
     h('ul', { className: 'md-sidebar-list' }, items.map((it) => h('li', { key: it.id },
-      h('button', { className: 'md-sidebar-item', 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
+      h('button', { className: cx('md-sidebar-item', it.id === cur && 'md-is-selected'), 'aria-current': it.id === cur ? 'page' : undefined, title: collapsed ? it.label : undefined,
         onClick: () => { set(it.id); onChange && onChange(it.id); } },
       h(Icon, { icon: it.icon }), h('span', { className: 'md-sidebar-label' }, it.label), it.badge ? h('span', { className: 'md-sidebar-badge' }, it.badge) : null)))),
     footer ? h('div', { className: 'md-sidebar-foot' }, footer) : null);
@@ -308,6 +311,9 @@ const ToastCtx = React.createContext(null);
 const uid = () => Math.random().toString(36).slice(2);
 // Where the region lives: inside the newest modal <dialog> while one is open (outside it, everything is inert and under the
 // backdrop), otherwise <body>. The region is also a manual popover, shown after the dialog, so it is on top of the top layer.
+// The region is portalled into one stable box element that is moved (appendChild) between hosts, so the live regions are the
+// same DOM nodes for the provider's whole life: screen readers keep tracking them. New messages are rendered one commit after
+// they are added, after the box has moved, so "Save → toast + close dialog" inserts the text into the region where it now lives.
 const isModal = (d) => { try { return d.matches(':modal'); } catch (e) { return true; } };
 const modalHost = () => { const ds = [...document.querySelectorAll('dialog[open]')].filter(isModal); return ds[ds.length - 1] || document.body; };
 const canPopover = () => typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
@@ -318,16 +324,27 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
   const [items, setItems] = React.useState([]);
   const [paused, setPaused] = React.useState(false);
   const region = React.useRef(null); const back = React.useRef(null);
-  const [host, setHost] = React.useState(null); const hostRef = React.useRef(null); hostRef.current = host;
+  const [host, setHost] = React.useState(null);
+  const box = React.useRef(null);
   const [maxTok, setMaxTok] = React.useState(3); const max = maxProp ?? maxTok;
+  // Move the box (not a copy) into the current host, and re-show the popover (moving a node hides it) so it is above the dialog.
+  const rehost = React.useCallback(() => {
+    const b = box.current; if (!b || typeof document === 'undefined') return;
+    const hst = modalHost(); if (b.parentNode !== hst) hst.appendChild(b);
+    const r = region.current; if (r && canPopover() && !r.matches(':popover-open')) try { r.showPopover(); } catch (e) { /* not connected */ }
+    setHost(hst);
+  }, []);
   React.useEffect(() => {
     setMaxTok(cssNum('--component-toast-max-visible', 3));
-    const sync = () => setHost(modalHost()); sync();
-    if (typeof MutationObserver === 'undefined') return;
-    const mo = new MutationObserver((ms) => { if (ms.some((m) => m.type === 'attributes') || !(hostRef.current && hostRef.current.isConnected)) sync(); });
-    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
-    return () => mo.disconnect();
-  }, []);
+    const b = document.createElement('div'); b.className = 'md-toasts-host'; b.style.display = 'contents'; box.current = b;
+    rehost();
+    let mo = null;
+    if (typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver((ms) => { if (ms.some((m) => m.type === 'attributes') || !b.isConnected) rehost(); });
+      mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+    }
+    return () => { mo && mo.disconnect(); b.remove(); box.current = null; };
+  }, [rehost]);
   const dismiss = React.useCallback((id) => setItems((xs) => xs.filter((x) => x.id !== id)), []);
   const add = React.useCallback((kind, msg, opts = {}) => {
     if (opts.tone) { deprecated('useToast tone', 'variant'); opts = { variant: opts.tone, ...opts }; }
@@ -336,7 +353,7 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
     const base = kind === 'snackbar' ? snackbarDuration ?? cssNum('--component-snackbar-duration', 6000) : duration ?? cssNum('--component-toast-duration', 4000);
     // An action needs time to reach: at least 10s (Material 3 guidance), unless persist.
     const ms = opts.duration || (opts.action ? Math.max(base, cssNum('--component-snackbar-action-min-duration', 10000)) : base);
-    setItems((xs) => { const t = { kind, msg, ...opts, id, ms, left: ms }; const i = xs.findIndex((x) => x.id === id); if (i < 0) return [...xs, t]; const c = xs.slice(); c[i] = { ...xs[i], ...t }; return c; });
+    setItems((xs) => { const t = { kind, msg, ...opts, id, ms, left: ms }; const i = xs.findIndex((x) => x.id === id); if (i < 0) return [...xs, { ...t, fresh: true }]; const c = xs.slice(); c[i] = { ...xs[i], ...t }; return c; });
     return id;
   }, [duration, snackbarDuration]);
   // Visible: last `max` toasts, first snackbar. Only visible items count down.
@@ -344,6 +361,9 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
   const snack = items.find((x) => x.kind === 'snackbar');
   const visible = snack ? [...visT, snack] : visT;
   const visKey = visible.map((x) => x.id + (x.persist ? 'p' : '')).join('|');
+  // Reveal new messages after this commit's effects (a child Dialog's close() runs first) and after the box has moved.
+  const hasFresh = items.some((x) => x.fresh);
+  React.useEffect(() => { if (!hasFresh) return; rehost(); setItems((xs) => xs.map((x) => (x.fresh ? { ...x, fresh: false } : x))); }, [hasFresh, rehost]);
   React.useEffect(() => {
     if (paused) return;
     const live = visible.filter((x) => !x.persist); if (!live.length) return;
@@ -360,7 +380,7 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
     document.addEventListener('visibilitychange', vis); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('visibilitychange', vis); document.removeEventListener('keydown', key); };
   }, [hotkey]);
-  // Show the popover after (so above) a newly opened modal dialog.
+  // Show the popover after (so above) a newly opened modal dialog (also covers the first mount).
   useIsoLayoutEffect(() => { const r = region.current; if (r && canPopover() && !r.matches(':popover-open')) try { r.showPopover(); } catch (e) { /* not connected */ } }, [host]);
   // Focused controls must not hide under the stack (WCAG 2.4.11): --md-toast-stack feeds scroll-padding-bottom on <html>.
   const shown = visible.length > 0;
@@ -392,14 +412,15 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
     h('span', { className: 'md-toast-msg' }, t.msg),
     t.action ? h('button', { type: 'button', className: 'md-toast-action', onClick: () => { t.action.onClick && t.action.onClick(); close(t); } }, t.action.label) : null,
     h('button', { type: 'button', className: 'md-toast-close', 'aria-label': S.dismiss, onClick: () => close(t) }, h(Icon, { name: 'x', size: 'sm' })));
-  const polite = visible.filter((t) => t.variant !== 'alert'); const loud = visible.filter((t) => t.variant === 'alert');
+  const ready = visible.filter((t) => !t.fresh);
+  const polite = ready.filter((t) => t.variant !== 'alert'); const loud = ready.filter((t) => t.variant === 'alert');
   const regionEl = h('section', { ref: region, className: 'md-toasts', 'aria-label': `${label ?? S.notifications} (${hotkey})`, tabIndex: -1, popover: canPopover() ? 'manual' : undefined,
     onFocus: (e) => { setPaused(true); if (!e.currentTarget.contains(e.relatedTarget) && !back.current && e.relatedTarget) back.current = e.relatedTarget; },
     onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setPaused(false); if (e.relatedTarget) back.current = null; } } },
     h('ol', { className: 'md-toast-list', 'aria-live': 'polite', 'aria-relevant': 'additions text' }, polite.map(item)),
     h('ol', { className: 'md-toast-list', 'aria-live': 'assertive', 'aria-relevant': 'additions text' }, loud.map(item)),
     toasts.length > max ? h('p', { className: 'md-toast-more' }, S.moreToasts(toasts.length - max)) : null);
-  return h(ToastCtx.Provider, { value: api }, children, host ? createPortal(regionEl, host) : null);
+  return h(ToastCtx.Provider, { value: api }, children, host && box.current ? createPortal(regionEl, box.current) : null);
 }
 export const useToast = () => { const t = React.useContext(ToastCtx); if (!t) throw new Error('useToast needs <ToastProvider>'); return t; };
 /** Snackbar: one message at a time with an optional action, e.g. snackbar('Archived', { action: { label: 'Undo', onClick } }). */
@@ -413,7 +434,8 @@ export function Tooltip({ content, children, placement = 'top' }) {
   const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), cssNum('--component-tooltip-delay', 400)); };
   const hide = () => { clearTimeout(timer.current); setOpen(false); };
   // Escape hides it wherever focus is, also when the pointer opened it (WCAG 1.4.13 dismissible).
-  React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') hide(); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [open]);
+  // While open, the first Escape closes only the tooltip: preventDefault stops an enclosing <dialog> from also closing (capture phase, so it runs first).
+  React.useEffect(() => { if (!open) return; const k = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(); } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true); }, [open]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
   return h('span', { className: 'md-tip-wrap', onMouseEnter: show, onMouseLeave: hide, onFocus: () => setOpen(true), onBlur: hide, onKeyDown: (e) => e.key === 'Escape' && hide() },
     focusable(child) ? React.cloneElement(child, { 'aria-describedby': id }) : h('span', { className: 'md-tip-target', tabIndex: 0, 'aria-describedby': id }, child),
@@ -434,6 +456,7 @@ export function Menu({ label, icon = 'more', items, align = 'end' }) {
     else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { const c = e.key.toLowerCase(); // type-ahead: next item starting with the letter
       for (let j = 1; j <= n && !t; j++) { const el = all[(i + j) % n]; if (el.textContent.trim().toLowerCase().startsWith(c)) t = el; } }
     if (t) { e.preventDefault(); t.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } // inside a <dialog>, Escape closes the menu, not the dialog
     if (e.key === 'Escape' || e.key === 'Tab') close(); };
   return h('span', { className: 'md-menu-wrap' },
     h('button', { ref: btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': open, 'aria-controls': open ? id : undefined, onClick: () => setOpen(!open), onKeyDown: onBtnKey }, h(Icon, { icon })),
@@ -551,7 +574,7 @@ export function Popover({ label, icon, trigger, children, align = 'start', class
   const [open, setOpen] = React.useState(false); const id = React.useId(); const btn = React.useRef(); const panel = React.useRef();
   const close = () => { setOpen(false); btn.current?.focus(); };
   React.useEffect(() => { if (!open) return; const away = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
-    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }; // preventDefault: an enclosing <dialog> stays open
     document.addEventListener('mousedown', away); document.addEventListener('keydown', esc); return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); }; }, [open]);
   const props = { ref: btn, type: 'button', 'aria-expanded': open, 'aria-controls': open ? id : undefined, 'aria-haspopup': 'dialog', onClick: () => setOpen(!open) };
   return h('span', { className: cx('md-pop-wrap', className) },
@@ -576,7 +599,7 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
   const onKey = (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) { setOpen(true); setActive(step(list, -1, 1)); } else setActive((a) => step(list, a, 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (!open) { setOpen(true); setActive(step(list, list.length, -1)); } else setActive((a) => step(list, a, -1)); }
-    else if (e.key === 'Enter' && open && active >= 0) { e.preventDefault(); choose(list[active]); }
+    else if (e.key === 'Enter' && open && active >= 0 && !(e.nativeEvent && e.nativeEvent.isComposing) && e.keyCode !== 229) { e.preventDefault(); choose(list[active]); } // IME: the Enter that ends a composition does not pick
     else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); reset(); }
   };
   return h(Field, { id, label, hint, error, className }, (c) => h('div', { className: 'md-combo' },

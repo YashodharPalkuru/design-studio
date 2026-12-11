@@ -2,7 +2,7 @@
 // "today" is the date in IST, financial-year presets, English or Hindi labels (locale 'en' | 'hi').
 // Keyboard: WAI-ARIA APG Date Picker Dialog + Grid. Range behaviour: React Aria RangeCalendar (click start, click end, preview between).
 import * as React from 'react';
-import { Icon, IconButton, logicalKey } from './monodot.js';
+import { Icon, IconButton, logicalKey, useStrings, defaultStrings } from './monodot.js';
 import { todayIST, addDays, addMonths, startOfMonth, startOfWeek, endOfWeek, monthGrid, compareDates, parseDateInput, formatDate, formatDateRange, labelsFor, rangePresets, inRange, clampDate } from './date-core.js';
 export { todayIST, addDays, addMonths, formatDate, formatDateRange, parseDateInput, rangePresets, financialYear, monthGrid, labelsFor } from './date-core.js';
 
@@ -72,9 +72,11 @@ export function Calendar({ value, defaultValue, onChange, range = false, min, ma
 
 /* ---------- Field parts shared by the pickers: the forms.js Field layout (label, hint, error, then control) ---------- */
 // The format hint stays visible next to an error: the user needs it most when the date was wrong.
-const fieldMsgs = (id, hint, err, L) => [
+// The hidden "Error:" prefix: a StringsProvider override of `error` wins; otherwise the locale table's word (Hindi or English).
+const useErrorPrefix = (L) => { const S = useStrings(); return S.error !== defaultStrings.error ? S.error : L.error + ' '; };
+const fieldMsgs = (id, hint, err, L, prefix) => [
   h('div', { key: 'h', id: id + '-hint', className: 'md-field-hint' }, hint || L.format),
-  err ? h('div', { key: 'e', id: id + '-error', className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, L.error + ' '), err)) : null];
+  err ? h('div', { key: 'e', id: id + '-error', className: 'md-field-error' }, h(Icon, { name: 'alert', size: 'sm' }), h('span', null, h('span', { className: 'md-visually-hidden' }, prefix), err)) : null];
 const describedBy = (id, err) => (err ? `${id}-error ${id}-hint` : id + '-hint');
 // Anchored popover on wider screens; on phones a bottom sheet over a scrim, with a handle, like Sheet.
 // Named by aria-labelledby on a hidden copy of the label, which may be JSX. tabIndex -1 keeps focus inside when the panel's padding is clicked.
@@ -129,11 +131,11 @@ export function DatePicker({ label, value, defaultValue, onChange, min, max, isD
   const L = labelsFor(locale); const auto = React.useId(); const id = idProp || auto;
   const [inner, setInner] = React.useState(defaultValue ?? null); const cur = value !== undefined ? value : inner;
   const set = (d) => { if (value === undefined) setInner(d); onChange && onChange(d); };
-  const t = useDateText(cur, locale, set, { min, max }); const p = usePopup();
+  const t = useDateText(cur, locale, set, { min, max }); const p = usePopup(); const prefix = useErrorPrefix(L);
   const err = error || t.err;
   return h('div', { className: cx('md-field md-datepicker', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined },
     h('label', { className: 'md-field-label', htmlFor: id }, label),
-    ...fieldMsgs(id, hint, err, L),
+    ...fieldMsgs(id, hint, err, L, prefix),
     h('div', { className: 'md-date-row' },
       h('input', { id, name, className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, value: t.text, disabled, 'aria-describedby': describedBy(id, err), 'aria-invalid': err ? 'true' : undefined,
         onChange: (e) => t.setText(e.target.value), onBlur: t.blur, onKeyDown: (e) => { if (e.key === 'Enter') t.blur(); if (e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); p.setOpen(true); } } }),
@@ -153,21 +155,21 @@ export function DateRangePicker({ label, value, defaultValue, onChange, min, max
   const set = (v) => { if (value === undefined) setInner(v); onChange && onChange(v); };
   const ts = useDateText(cur.start, locale, (d) => set({ start: d, end: cur.end && d && cur.end < d ? null : cur.end }), { min, max });
   const te = useDateText(cur.end, locale, (d) => set({ start: cur.start, end: d }), { min: cur.start || min, max });
-  const p = usePopup();
+  const p = usePopup(); const prefix = useErrorPrefix(L);
   const list = presets === true ? rangePresets(today || todayIST(), locale).filter((x) => (!min || x.start >= min) && (!max || x.end <= max)) : presets || [];
   const err = error || ts.err || te.err; const desc = describedBy(id, err);
   const [phone, setPhone] = React.useState(false);
   React.useEffect(() => { if (typeof matchMedia !== 'function') return; const mq = matchMedia('(max-width: 599px)'); const f = () => setPhone(mq.matches); f(); mq.addEventListener && mq.addEventListener('change', f); return () => mq.removeEventListener && mq.removeEventListener('change', f); }, []);
-  return h('fieldset', { className: cx('md-fieldset md-field md-datepicker md-daterange', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined, 'aria-describedby': desc },
+  return h('fieldset', { className: cx('md-fieldset md-field md-datepicker md-daterange', err && 'has-error', className), lang: isHi(locale) ? 'hi' : undefined }, // the error and hint are described on each input, not also on the group (read once per input)
     h('legend', { className: 'md-field-label' }, label),
-    ...fieldMsgs(id, hint, err, L),
+    ...fieldMsgs(id, hint, err, L, prefix),
     h('div', { className: 'md-date-row' },
       h('input', { id: id + '-s', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': startLabel || L.start, value: ts.text, disabled, 'aria-invalid': ts.err || error ? 'true' : undefined, 'aria-describedby': desc, onChange: (e) => ts.setText(e.target.value), onBlur: ts.blur, onKeyDown: (e) => e.key === 'Enter' && ts.blur() }),
       h('span', { className: 'md-date-dash', 'aria-hidden': true }, '–'),
       h('input', { id: id + '-e', className: 'md-input', inputMode: 'numeric', autoComplete: 'off', placeholder: L.format, 'aria-label': endLabel || L.end, value: te.text, disabled, 'aria-invalid': te.err || error ? 'true' : undefined, 'aria-describedby': desc, onChange: (e) => te.setText(e.target.value), onBlur: te.blur, onKeyDown: (e) => e.key === 'Enter' && te.blur() }),
       h('button', { ref: p.btn, type: 'button', className: 'md-iconbtn md-iconbtn-ghost', disabled, 'aria-label': `${L.choose}${cur.start ? ', ' + formatDateRange(cur.start, cur.end, { locale }) : ''}`, 'aria-haspopup': 'dialog', 'aria-expanded': p.open, onClick: () => p.setOpen(!p.open) }, h(Icon, { name: 'calendar-range' }))),
     popPanel(p, id, L.choose, label, 'md-date-pop md-range-pop', [
-      list.length ? h('div', { key: 'r', className: 'md-range-presets', role: 'group', 'aria-label': L.presets }, list.map((x) => h('button', { key: x.id, type: 'button', className: cx('md-range-preset', cur.start === x.start && cur.end === x.end && 'is-on'), 'aria-pressed': cur.start === x.start && cur.end === x.end,
+      list.length ? h('div', { key: 'r', className: 'md-range-presets', role: 'group', 'aria-label': L.presets }, list.map((x) => h('button', { key: x.id, type: 'button', className: cx('md-range-preset', cur.start === x.start && cur.end === x.end && 'is-on md-is-selected'), 'aria-pressed': cur.start === x.start && cur.end === x.end,
         onClick: () => { set({ start: x.start, end: x.end }); p.close(); } }, x.label))) : null,
       h(Calendar, { key: 'c', range: true, value: cur, onChange: (v) => { set(v); p.close(); }, min, max, isDateDisabled, locale, weekStart, today, months: phone ? 1 : months, autoFocus: true })]));
 }

@@ -10,7 +10,9 @@
 }
 /* Focused controls never hide under a sticky SiteHeader or the toast stack (WCAG 2.4.11). --md-toast-stack is set by ToastProvider. */
 html:has(.md-site.is-sticky) { --md-site-height: calc(var(--component-topbar-height) + 1px); scroll-padding-top: calc(var(--md-site-height) + var(--space-2)); }
-html:has(.md-toasts .md-toast) { scroll-padding-bottom: calc(var(--md-toast-stack, 0px) + var(--space-6) + var(--space-2) + env(safe-area-inset-bottom)); }
+html:has(.md-toasts .md-toast) { --md-toast-clear: calc(var(--md-toast-stack, 0px) + var(--space-6) + var(--space-2) + env(safe-area-inset-bottom)); scroll-padding-bottom: var(--md-toast-clear); }
+/* scroll-padding cannot scroll past the end of the page: while toasts show, a spacer the height of the stack lets the last controls clear it. */
+html:has(.md-toasts .md-toast) body::after { content: ""; display: block; height: var(--md-toast-clear); }
 .md-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .md-icon { width: 24px; height: 24px; flex: none; display: block; }
 .md-icon-sm { width: 20px; height: 20px; }
@@ -111,13 +113,15 @@ html:has(.md-toasts .md-toast) { scroll-padding-bottom: calc(var(--md-toast-stac
 .md-field-head, .md-field-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
 .md-field-count { font-family: var(--font-mono); font-size: var(--type-caption-font-size); letter-spacing: var(--type-caption-letter-spacing); color: var(--ink-2); }
 .md-textarea { height: auto; min-height: 96px; padding: var(--space-3) var(--space-4); resize: vertical; }
-.md-select { position: relative; } .md-select select { appearance: none; -webkit-appearance: none; padding-inline-end: 44px; cursor: pointer; }
+.md-select { position: relative; } .md-select select { appearance: none; -webkit-appearance: none; padding-inline-end: var(--component-hit-min); cursor: pointer; }
 .md-select-chev { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ink-2); }
 input[type="date"].md-input { color-scheme: dark; } [data-theme="light"] input[type="date"].md-input { color-scheme: light; }
 
 /* Checkbox & radio */
 .md-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .md-fieldset legend { margin-bottom: var(--space-3); padding: 0; }
+/* A fieldset that is a form Field (DateRangePicker) uses the Field rhythm: 8px between label, hint, error and control. */
+.md-fieldset.md-field { gap: var(--space-2); } .md-fieldset.md-field > legend { margin-bottom: var(--space-2); }
 .md-check { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; font-size: var(--type-body-font-size); line-height: var(--type-body-line-height); color: var(--ink); }
 .md-check.is-disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .md-check-text { display: flex; flex-direction: column; }
@@ -441,7 +445,7 @@ button.md-chip-main:focus-visible, .md-chip-x:focus-visible { outline: var(--com
 .md-pop { position: absolute; z-index: var(--z-menu); top: calc(100% + 4px); min-width: 240px; max-width: min(360px, calc(100vw - 32px)); padding: var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-2); font-size: var(--type-body-s-font-size); line-height: var(--type-body-s-line-height); color: var(--ink); }
 .md-pop-start { left: 0; } .md-pop-end { right: 0; }
 .md-combo { position: relative; }
-.md-combo .md-input { padding-inline-end: 44px; }
+.md-combo .md-input { padding-inline-end: var(--component-hit-min); }
 .md-combo-list { position: absolute; z-index: var(--z-menu); left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: var(--space-1); list-style: none; max-height: 280px; overflow-y: auto; background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-2); }
 .md-combo-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--component-menu-item-height); padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: var(--type-body-font-size); cursor: pointer; color: var(--ink); }
 .md-combo-opt.is-active { background: var(--surface-2); }
@@ -584,6 +588,10 @@ a.md-btn[aria-disabled="true"], a.md-iconbtn[aria-disabled="true"] { opacity: va
 .md-cal-nav .md-iconbtn[aria-disabled="true"] { opacity: var(--opacity-disabled); cursor: not-allowed; background: none; }
 .md-cal-months { display: flex; gap: var(--space-5); flex-wrap: wrap; overflow-x: auto; position: relative; } /* relative: hidden day names scroll with it */
 .md-cal-title { text-align: center; font-family: var(--font-mono); font-size: var(--type-label-font-size); line-height: var(--component-icon-button-size-sm); letter-spacing: var(--type-label-letter-spacing); text-transform: uppercase; color: var(--ink); margin-bottom: var(--space-2); }
+/* The title sits between the month buttons: it never runs under them, wraps when the box is narrow (a 170px sidebar), and in a single
+   month stays over the visible box (sticky, 100cqi) while the grid scrolls sideways under it. */
+.md-cal-title { min-height: var(--component-icon-button-size-sm); display: flex; align-items: center; justify-content: center; line-height: var(--type-label-line-height); padding-inline: calc(var(--component-icon-button-size-sm) + var(--space-1)); box-sizing: border-box; overflow-wrap: anywhere; }
+.md-cal:not(.is-multi) .md-cal-title { position: sticky; inset-inline-start: 0; width: 100cqi; }
 .md-cal-grid { border-collapse: separate; border-spacing: 0 var(--space-1); }
 .md-cal-grid th { width: var(--md-cal-cell); font-family: var(--font-mono); font-weight: 400; font-size: var(--type-caption-font-size); color: var(--ink-2); padding-bottom: var(--space-1); }
 .md-cal-grid td { padding: 0; text-align: center; }
@@ -614,7 +622,7 @@ td.is-sel:not(.is-range) .md-cal-day.is-today::after, td.is-edge .md-cal-day.is-
 .md-date-foot { display: flex; justify-content: space-between; }
 .md-date-pop:focus { outline: none; } /* tabIndex -1 only keeps focus inside on a click; days and buttons show the ring */
 .md-date-scrim, .md-date-handle { display: none; }
-.md-range-presets { display: flex; flex-direction: column; gap: var(--space-1); min-width: 180px; border-right: 1px solid var(--line); padding-right: var(--space-4); }
+.md-range-presets { display: flex; flex-direction: column; gap: var(--space-1); min-width: 180px; border-inline-end: 1px solid var(--line); padding-inline-end: var(--space-4); }
 .md-range-preset { all: unset; box-sizing: border-box; min-height: var(--component-hit-min); padding: 0 var(--space-3); display: flex; align-items: center; border-radius: var(--radius-sm); cursor: pointer; font-size: var(--type-body-s-font-size); color: var(--ink-2); }
 @media (hover: hover) { .md-range-preset:hover { background: var(--surface-2); color: var(--ink); } }
 .md-range-preset.is-on { color: var(--ink); background: var(--surface-2); }
@@ -622,7 +630,7 @@ td.is-sel:not(.is-range) .md-cal-day.is-today::after, td.is-edge .md-cal-day.is-
 @keyframes md-pop-in { from { opacity: 0; transform: translateY(calc(var(--motion-distance-sm) * -1)); } }
 @media (max-width: 599px) {
   .md-date-pop { position: fixed; left: 0; right: 0; top: auto; bottom: 0; margin: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); flex-direction: column; align-items: center; max-height: 90vh; overflow-y: auto; animation-name: md-up; }
-  .md-range-presets { flex-direction: row; flex-wrap: wrap; border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); min-width: 0; }
+  .md-range-presets { flex-direction: row; flex-wrap: wrap; border-inline-end: 0; padding-inline-end: 0; border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); min-width: 0; }
   .md-date-pop { gap: var(--space-3); padding-top: var(--space-2); } .md-date-handle { display: block; flex: none; margin-bottom: 0; }
   .md-date-scrim { display: block; position: fixed; inset: 0; z-index: var(--z-menu); background: var(--component-dialog-scrim); }
 }
@@ -684,9 +692,11 @@ td.is-sel:not(.is-range) .md-cal-day.is-today::after, td.is-edge .md-cal-day.is-
 .md-dt-table tr:last-child th.md-dt-rowhead { border-bottom: 0; }
 .md-dt-table [data-cell]:focus, .md-dt-table [data-cell]:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: calc(var(--component-focus-ring-width) * -1); }
 .md-dt-sel { width: 1%; white-space: nowrap; } /* shrink to the 44px hit target; a fixed width is only a hint in auto table layout */
-.md-dt-sel .md-check-box, .md-dt-hit .md-check-box { margin: 0; display: block; }
+.md-dt-sel .md-check-box, .md-dt-hit .md-check-box { margin: 0; display: grid; } /* grid (not block) keeps the ::after mark centred */
 .md-dt-hit { display: inline-grid; place-items: center; width: var(--component-hit-min); height: var(--component-hit-min); margin: calc((var(--component-hit-min) - var(--component-checkbox-size)) / -2); cursor: pointer; }
 .md-dt-sort { all: unset; display: inline-flex; vertical-align: middle; align-items: center; gap: var(--space-1); cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; min-height: var(--space-5); } /* middle: in numeric columns (row-reverse) the icon would set the baseline */
+/* Hover: the shared half-press overlay, spread 4px past the label with a shadow so the header layout does not move. */
+@media (hover: hover) { .md-dt-sort:hover { background-color: var(--md-hover); box-shadow: 0 0 0 var(--space-1) var(--md-hover); border-radius: var(--radius-sm); } }
 .md-dt-sort:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); }
 th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
 .md-dt-sort-icon.is-idle { opacity: .5; }
@@ -740,4 +750,6 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
    Active descendant (the option Enter will pick in a listbox): the focus ring, inset, because DOM focus stays in the input. */
 .md-is-selected { position: relative; font-weight: var(--component-selection-font-weight); }
 .md-is-selected::before { content: ""; position: absolute; inset-block: var(--space-2); inset-inline-start: 0; width: var(--component-selection-bar-width); background: var(--component-selection-bar-color); border-radius: var(--radius-sm); }
+/* Pill-shaped items (Sidebar) keep the bar inside the rounded end. */
+.md-sidebar-item.md-is-selected::before { inset-inline-start: var(--space-2); }
 .md-is-active-desc { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: calc(var(--component-focus-ring-width) * -1); }

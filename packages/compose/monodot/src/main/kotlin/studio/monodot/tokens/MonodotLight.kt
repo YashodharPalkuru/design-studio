@@ -17,7 +17,7 @@ object MonodotLight {
   val colorBg = Color(0xfff2f2f2)
   val colorChartAxis = Color(0xff7a7a7a)
   val colorChartCat1 = Color(0xff337bd0)
-  val colorChartCat2 = Color(0xffc38406)
+  val colorChartCat2 = Color(0xffba7e05)
   val colorChartCat3 = Color(0xff803385)
   val colorChartCat4 = Color(0xff026a2e)
   val colorChartCat5 = Color(0xff6040a1)

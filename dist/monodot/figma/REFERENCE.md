@@ -64,7 +64,7 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/chart/mono/3 | color/neutral/600 → #6E6E6E | color/neutral/450 → #8C8C8C |
 | color/chart/highlight | color/accent → #D02A06 | color/accent → #D02A06 |
 | color/chart/cat/1 | #59A0F9 | #337BD0 |
-| color/chart/cat/2 | #CA8907 | #C38406 |
+| color/chart/cat/2 | #CA8907 | #BA7E05 |
 | color/chart/cat/3 | #A557AA | #803385 |
 | color/chart/cat/4 | #1B9247 | #026A2E |
 | color/chart/cat/5 | #8264C8 | #6040A1 |

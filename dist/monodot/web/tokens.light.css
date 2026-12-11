@@ -70,7 +70,7 @@
   --chart-mono-3: #8c8c8c;
   --chart-highlight: #d02a06; /** The one signal: a single series or point the reader must see. Never with cat.*. */
   --chart-cat-1: #337bd0; /** Categorical slot 1 (blue). Assign in order, never cycle. */
-  --chart-cat-2: #c38406; /** Categorical slot 2 (amber). Assign in order, never cycle. */
+  --chart-cat-2: #ba7e05; /** Categorical slot 2 (amber). Assign in order, never cycle. */
   --chart-cat-3: #803385; /** Categorical slot 3 (pink). Assign in order, never cycle. */
   --chart-cat-4: #026a2e; /** Categorical slot 4 (green). Assign in order, never cycle. */
   --chart-cat-5: #6040a1; /** Categorical slot 5 (violet). Assign in order, never cycle. */

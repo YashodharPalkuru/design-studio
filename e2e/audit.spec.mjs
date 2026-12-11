@@ -125,6 +125,7 @@ test('A5: Tabbing into a toast and dismissing it returns focus to where the user
   await mount(page, `function T() { const t = M.useToast(); return h(M.Button, { onClick: () => t('Saved', { persist: true }) }, 'Save'); } return h(M.ToastProvider, null, h(T))`);
   const save = page.getByRole('button', { name: 'Save' });
   await save.click();
+  await expect(page.locator('.md-toast')).toHaveCount(1); // new messages render one commit after they are added (R2-3)
   await save.focus(); await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Dismiss' })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -267,4 +268,201 @@ test('D11: StringsProvider replaces built-in strings', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'पेज' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'अगला पेज' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'पेज 2' })).toBeVisible();
+});
+
+/* ---------- Round 2 (December 2026) ---------- */
+
+// R2-1 / R2-4: Escape in a Menu, Popover or open Tooltip inside a modal Dialog closes only that popup.
+test('R2-1/R2-4: Escape in a Menu, Popover or Tooltip inside a Dialog closes only the popup', async ({ page }) => {
+  await mount(page, `window.__closed = 0; return h(M.Dialog, { open: true, onClose() { window.__closed++; }, title: 'Edit' },
+    h(M.Menu, { label: 'Actions', items: [{ label: 'Rename', onClick() {} }, { label: 'Delete', onClick() {} }] }),
+    h(M.Popover, { label: 'Filters' }, h('button', null, 'Inside')),
+    h(M.Tooltip, { content: 'Synced' }, h(M.Button, null, 'Sync')))`);
+  const dlg = page.getByRole('dialog', { name: 'Edit' });
+  await page.getByRole('button', { name: 'Actions' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(dlg).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Actions' })).toBeFocused();
+  await page.getByRole('button', { name: 'Filters' }).click();
+  await page.getByRole('button', { name: 'Inside' }).focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.md-pop')).toHaveCount(0);
+  await expect(dlg).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Filters' })).toBeFocused();
+  await page.getByRole('button', { name: 'Sync' }).focus();
+  await expect(page.locator('.md-tip')).toHaveClass(/is-open/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.md-tip')).not.toHaveClass(/is-open/);
+  await expect(dlg).toBeVisible();
+  expect(await page.evaluate(() => window.__closed)).toBe(0);
+});
+
+// R2-2: DataTable checkboxes draw the same check and minus marks as the core Checkbox (the mark was pushed out by display: block).
+test('R2-2: DataTable row and select-all checkboxes show the check and minus marks', async ({ page }) => {
+  await mount(page, `const rows = [{ id: 1, name: 'A' }, { id: 2, name: 'B' }, { id: 3, name: 'C' }];
+    return h('div', { style: { background: 'var(--surface)', padding: 16 } },
+      h(M.DataTable, { caption: 'T', columns: [{ key: 'name', label: 'Name' }], rows, selectable: true, layout: 'table', searchable: false }))`);
+  const row = page.getByRole('checkbox', { name: /Select row/ }).first();
+  await row.check();
+  await page.evaluate(() => document.activeElement.blur());
+  const head = page.locator('.md-dt-table thead input[type=checkbox]');
+  expect(await head.evaluate((e) => e.indeterminate)).toBe(true);
+  // The mark is a grid item centred in the box: it has its real size and sits fully inside the box.
+  for (const loc of [row, head]) {
+    const m = await loc.evaluate((e) => { const s = getComputedStyle(e), a = getComputedStyle(e, '::after'); return { display: s.display, w: a.width, op: a.opacity }; });
+    expect(m.display).toBe('grid'); expect(m.w).toBe('10px'); expect(m.op).toBe('1');
+  }
+  // Pixels: the centre 8x8 of each box changes when the mark is hidden, so the mark is drawn there (inside the box).
+  await page.waitForTimeout(300); // let the fill transition finish
+  const centre = async (loc) => { const b = await loc.boundingBox(); return page.screenshot({ clip: { x: b.x + b.width / 2 - 4, y: b.y + b.height / 2 - 4, width: 8, height: 8 } }); };
+  const withMark = [await centre(row), await centre(head)];
+  await page.addStyleTag({ content: '.md-check-box::after { opacity: 0 !important; }' });
+  expect(await centre(row)).not.toEqual(withMark[0]);
+  expect(await centre(head)).not.toEqual(withMark[1]);
+});
+
+// R2-3: the toast live region is one DOM node for the provider's life; it moves into and out of a modal dialog, and a toast fired
+// in the action that closes the dialog is inserted after the move, into the region where it now lives.
+test('R2-3: toast live region keeps its identity across a dialog; Save + close inserts the text after the move', async ({ page }) => {
+  await mount(page, `function D() { const [o, set] = React.useState(false); const t = M.useToast();
+    return h('div', null, h(M.Button, { onClick: () => set(true) }, 'Open'),
+      h(M.Dialog, { open: o, onClose: () => set(false), title: 'Edit' }, h(M.Button, { onClick: () => { t('Saved', { persist: true }); set(false); } }, 'Save'))); }
+    return h(M.ToastProvider, null, h(D))`);
+  await page.waitForSelector('.md-toasts', { state: 'attached' });
+  await page.evaluate(() => {
+    window.__region = document.querySelector('.md-toasts'); window.__polite = window.__region.querySelector('[aria-live=polite]'); window.__ins = [];
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.classList.contains('md-toast'))
+      window.__ins.push({ text: n.textContent, inDialog: !!n.closest('dialog'), sameList: n.parentElement === window.__polite }); }))).observe(document.body, { subtree: true, childList: true });
+  });
+  await page.getByRole('button', { name: 'Open' }).click();
+  await expect(page.locator('dialog[open]')).toHaveCount(1);
+  expect(await page.evaluate(() => document.querySelector('.md-toasts') === window.__region && !!window.__region.closest('dialog'))).toBe(true);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('.md-toast')).toContainText('Saved');
+  const r = await page.evaluate(() => ({ same: document.querySelector('.md-toasts') === window.__region, sameList: document.querySelector('[aria-live=polite]') === window.__polite,
+    inBody: !window.__region.closest('dialog'), ins: window.__ins }));
+  expect(r.same).toBe(true); expect(r.sameList).toBe(true); expect(r.inBody).toBe(true);
+  expect(r.ins).toEqual([{ text: expect.stringContaining('Saved'), inDialog: false, sameList: true }]);
+});
+
+// R2-5: in a 170px box the month title stays between the month buttons (wraps), in English and Hindi.
+test('R2-5: Calendar month title never runs under the month buttons in a 170px box', async ({ page }) => {
+  await mount(page, `return h('div', { style: { display: 'flex', gap: 24 } }, ['en', 'hi'].map((l) => h('div', { key: l, style: { width: 170 } }, h(M.Calendar, { locale: l, today: '2026-12-11', defaultValue: '2026-12-11' }))))`);
+  const r = await page.locator('.md-cal').evaluateAll((cals) => cals.map((c) => { const t = c.querySelector('.md-cal-title'); const rg = document.createRange(); rg.selectNodeContents(t);
+    const rects = [...rg.getClientRects()]; const [p, n] = c.querySelectorAll('.md-cal-nav .md-iconbtn'); const pr = p.getBoundingClientRect(), nr = n.getBoundingClientRect();
+    return { left: Math.min(...rects.map((x) => x.left)), right: Math.max(...rects.map((x) => x.right)), prev: pr.right, next: nr.left }; }));
+  for (const x of r) { expect(x.left).toBeGreaterThanOrEqual(x.prev); expect(x.right).toBeLessThanOrEqual(x.next); }
+});
+
+// R2-6 / R2-7 / R2-8: range presets divider is logical (RTL); the error and hint are described once per input; Field spacing.
+test('R2-6/R2-7/R2-8: DateRangePicker RTL divider, describedby once, 8px Field rhythm', async ({ page }) => {
+  await mount(page, `document.documentElement.dir = 'rtl'; return h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, padding: 16 } },
+    h(M.DatePicker, { label: 'Date', error: 'Enter a date', today: '2026-12-10' }),
+    h(M.DateRangePicker, { label: 'Period', error: 'Enter a range', today: '2026-12-10', defaultValue: { start: '2026-12-01', end: '2026-12-10' } }))`);
+  const fs = page.locator('fieldset.md-daterange');
+  expect(await fs.getAttribute('aria-describedby')).toBeNull();
+  for (const i of await fs.locator('input').all()) expect(await i.getAttribute('aria-describedby')).toMatch(/-error .*-hint$/);
+  const gaps = await page.evaluate(() => [...document.querySelectorAll('.md-datepicker')].map((f) => { const y = (s) => f.querySelector(s).getBoundingClientRect();
+    return [y('.md-field-hint').top - y('.md-field-label').bottom, y('.md-field-error').top - y('.md-field-hint').bottom, y('.md-date-row').top - y('.md-field-error').bottom].map(Math.round); }));
+  expect(gaps[1]).toEqual(gaps[0]);
+  if ((page.viewportSize()?.width ?? 960) < 600) return; // phones: presets are a row above the calendar, no side divider
+  await page.getByRole('button', { name: /Choose dates/ }).click();
+  const b = await page.locator('.md-range-presets').evaluate((e) => { const s = getComputedStyle(e); return [s.borderLeftWidth, s.borderRightWidth, s.paddingLeft]; });
+  expect(b).toEqual(['1px', '0px', '16px']); // inline-end is the left edge in RTL
+});
+
+// R2-9: a StringsProvider override reaches the date pickers' hidden error prefix, the DataTable card bar and chart names.
+test('R2-9: StringsProvider reaches date pickers, DataTable cards and chart names', async ({ page }) => {
+  await mount(page, `const S = { error: 'ERR> ', selectAll: (n) => 'Alle (' + n + ')', sortBy: 'Sortieren', originalOrder: 'Original', clearSelection: 'Leeren',
+      sortDirection: (num, asc) => (asc ? 'auf' : 'ab'), chartKind: (k) => '[' + k + ']', barChart: 'Balken', donutChart: 'Torte', lineChart: 'Linie' };
+    const rows = [{ id: 1, name: 'A', amt: 3 }, { id: 2, name: 'B', amt: 1 }];
+    return h(M.StringsProvider, { strings: S }, h('div', null,
+      h(M.DatePicker, { label: 'D', error: 'Bad', today: '2026-12-10' }), h(M.DateRangePicker, { label: 'R', error: 'Bad', today: '2026-12-10' }),
+      h(M.DataTable, { caption: 'T', layout: 'cards', columns: [{ key: 'name', label: 'Name', sortable: true }, { key: 'amt', label: 'Amt', numeric: true, sortable: true }], rows, selectable: true }),
+      h(M.BarChart, { title: 'B', data: rows, x: 'name', series: [{ key: 'amt', label: 'Amt' }] }), h(M.LineChart, { title: 'L', data: rows, x: 'name', series: [{ key: 'amt', label: 'Amt' }] }),
+      h(M.DonutChart, { title: 'P', data: [{ label: 'A', value: 3 }, { label: 'B', value: 1 }] })))`);
+  const prefixes = await page.locator('.md-field-error .md-visually-hidden').allTextContents();
+  expect(prefixes).toEqual(['ERR> ', 'ERR> ']);
+  await expect(page.locator('.md-dt-cardbar')).toContainText('Alle (2)');
+  await expect(page.locator('.md-dt-sortby')).toContainText('Sortieren');
+  const opts = await page.locator('.md-dt-sortby option').allTextContents();
+  expect(opts[0]).toBe('Original'); expect(opts).toContain('Name, auf');
+  await page.getByRole('checkbox', { name: 'Alle (2)' }).check();
+  await expect(page.getByRole('button', { name: 'Leeren' })).toBeVisible();
+  const names = await page.locator('svg.md-chart-svg[role=img]').evaluateAll((s) => s.map((e) => e.getAttribute('aria-label')));
+  expect(names[0]).toMatch(/^\[Balken\] /); expect(names[1]).toMatch(/^\[Linie\] /); expect(names[2]).toMatch(/^\[Torte\] /);
+});
+
+// R2-10 / R2-11: every grey donut slice is >= 3:1 on the page or outlined in line-strong; highlight does not reshade the others.
+test('R2-10/R2-11: donut greys stay visible and stable with highlight', async ({ page }) => {
+  for (const theme of ['light', 'dark']) {
+    await mount(page, `const d = [{ label: 'MF', value: 40 }, { label: 'EPF', value: 30 }, { label: 'Stocks', value: 20 }, { label: 'FD', value: 8 }, { label: 'Gold', value: 5 }, { label: 'PPF', value: 3 }];
+      return h('div', null, h(M.DonutChart, { title: 'A', data: d }), h(M.DonutChart, { title: 'B', data: d, highlight: 'EPF' }))`, { theme });
+    const res = await page.evaluate(() => {
+      const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      const bg = getComputedStyle(document.body).backgroundColor; const probe = document.createElement('i'); document.body.append(probe);
+      const col = (v) => { probe.style.color = v; return getComputedStyle(probe).color; };
+      return [...document.querySelectorAll('.md-chart')].map((c) => { const paths = [...c.querySelectorAll('.md-donut-svg > path')];
+        const slices = paths.filter((p) => !p.classList.contains('md-donut-outline')); const outlined = new Set(paths.filter((p) => p.classList.contains('md-donut-outline')).map((p) => p.getAttribute('d')));
+        return { fills: slices.map((p) => p.getAttribute('fill')), weak: slices.filter((p) => /seq/.test(p.getAttribute('fill')) && ratio(col(p.getAttribute('fill')), bg) < 3).length,
+          outlines: outlined.size, outlineRatio: outlined.size ? ratio(col('var(--line-strong)'), bg) : 99 }; });
+    });
+    const [plain, hl] = res;
+    expect(plain.outlines, theme).toBeGreaterThanOrEqual(plain.weak); // every sub-3:1 slice has an outline
+    expect(plain.outlineRatio, theme).toBeGreaterThanOrEqual(3);
+    expect(hl.fills[1]).toBe('var(--chart-highlight)');
+    expect(hl.fills.filter((_, i) => i !== 1)).toEqual(plain.fills.filter((_, i) => i !== 1)); // R2-11
+  }
+});
+
+// S8: the current Sidebar item and the chosen range preset carry the shared selected recipe (ink bar + weight), not a fill alone.
+test('S8: Sidebar current item and selected range preset show the ink bar', async ({ page }) => {
+  await mount(page, `return h('div', { style: { display: 'flex', gap: 24, padding: 16 } }, h(M.Sidebar, { items: [{ id: 'h', label: 'Home', icon: 'home' }, { id: 's', label: 'Search', icon: 'search' }], value: 'h' }),
+    h(M.DateRangePicker, { label: 'Period', today: '2026-12-10', defaultValue: { start: '2026-12-10', end: '2026-12-10' } }))`);
+  const bar = (loc) => loc.evaluate((e) => { const a = getComputedStyle(e, '::before'); return { cls: e.classList.contains('md-is-selected'), w: parseFloat(a.width), bg: a.backgroundColor }; });
+  const side = await bar(page.locator('.md-sidebar-item[aria-current=page]'));
+  expect(side.cls).toBe(true); expect(side.w).toBeGreaterThan(0);
+  await page.getByRole('button', { name: /Choose dates/ }).click();
+  const preset = await bar(page.locator('.md-range-preset[aria-pressed=true]'));
+  expect(preset.cls).toBe(true); expect(preset.w).toBeGreaterThan(0);
+});
+
+// A8: Tabbing through a page on a phone, no focused control is covered by a persistent snackbar.
+test('A8: tabbing on a phone, the snackbar never covers the focused control', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await mount(page, `function D() { const t = M.useToast(); React.useEffect(() => { t.snackbar('Message archived', { persist: true, action: { label: 'Undo', onClick() {} } }); }, []);
+    return h('div', null, Array.from({ length: 30 }, (_, i) => h('div', { key: i, style: { padding: '4px 0' } }, h(M.Button, { id: 'b' + i }, 'Button ' + i)))); } return h(M.ToastProvider, null, h(D))`);
+  await expect(page.locator('.md-toast')).toHaveCount(1);
+  await page.locator('#b0').focus();
+  let worst = 0;
+  for (let i = 1; i < 30; i++) {
+    await page.keyboard.press('Tab');
+    const c = await page.evaluate(() => { const el = document.activeElement; if (!el.id.startsWith('b')) return 0; const r = el.getBoundingClientRect(), t = document.querySelector('.md-toast').getBoundingClientRect();
+      return Math.max(0, Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top)) / r.height; });
+    worst = Math.max(worst, c);
+  }
+  expect(worst).toBe(0);
+});
+
+// S15: the DataTable sort button shows hover. Combobox: the Enter that ends an IME composition does not pick an option.
+test('S15/IME: DataTable sort hover; Combobox ignores Enter while composing', async ({ page }) => {
+  await mount(page, `return h('div', null, h(M.DataTable, { caption: 'T', layout: 'table', searchable: false, columns: [{ key: 'name', label: 'Name', sortable: true }], rows: [{ id: 1, name: 'A' }] }),
+    h(M.Combobox, { label: 'City', options: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }] }))`);
+  const sort = page.locator('.md-dt-sort');
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) { // touch screens have no hover
+    const before = await sort.evaluate((e) => getComputedStyle(e).backgroundColor);
+    await sort.hover();
+    expect(await sort.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
+  }
+  const input = page.getByRole('combobox', { name: 'City' });
+  await input.click(); await input.press('ArrowDown');
+  await input.evaluate((el) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, isComposing: true, bubbles: true })));
+  await expect(input).toHaveValue('');
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await input.press('Enter');
+  await expect(input).toHaveValue('Alpha');
 });

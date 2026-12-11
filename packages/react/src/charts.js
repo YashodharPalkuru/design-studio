@@ -80,7 +80,7 @@ function tableFor(data, x, series, format, xLabel) {
 
 /* ---------- LineChart / AreaChart ---------- */
 export function LineChart({ title, description, data, x, xLabel, series, height = 240, format = defaultFormat, xFormat = String, area = false, zero, palette = 'auto', highlight, markers = 'auto', table = true, className }) {
-  const [ref, W, fs, C] = useWidth(600); const n = data.length;
+  const [ref, W, fs, C] = useWidth(600); const n = data.length; const S = useStrings(); const kind = area ? S.areaChart : S.lineChart;
   const styles = pickStyles(series, { palette, highlight }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key), { zero: zero ?? area });
   const ticks = niceTicks(lo, hi, height < 180 ? 3 : 4); const y0 = ticks[0]; const y1 = ticks[ticks.length - 1]; const tf = axisFormat(format, ticks);
@@ -96,7 +96,7 @@ export function LineChart({ title, description, data, x, xLabel, series, height 
   const labelY = direct ? spreadLabels(lastY, 14 * fs, top + 4, top + ph) : [];
   const [cols, rows] = tableFor(data, x, series, format, xLabel);
   const order = styles.map((st, i) => i).sort((a, b) => (styles[a].highlighted ? 1 : 0) - (styles[b].highlighted ? 1 : 0)); // highlighted drawn last
-  const svg = h('svg', { width: W, height, viewBox: `0 0 ${W} ${height}`, role: 'img', 'aria-label': `${area ? 'Area' : 'Line'} chart. ${summarize(data, x, series, format)}`, className: 'md-chart-svg' },
+  const svg = h('svg', { width: W, height, viewBox: `0 0 ${W} ${height}`, role: 'img', 'aria-label': `${S.chartKind(kind)} ${summarize(data, x, series, format)}`, className: 'md-chart-svg' },
     ticks.map((t) => h('g', { key: 't' + t },
       h('line', { x1: left, x2: left + pw, y1: Y(t), y2: Y(t), stroke: t === 0 ? chrome.axis : chrome.grid, strokeWidth: 1 }),
       h('text', { x: left - 8, y: Y(t), dy: '0.32em', textAnchor: 'end' }, tf(t)))),
@@ -107,14 +107,14 @@ export function LineChart({ title, description, data, x, xLabel, series, height 
       p.map(([px, py], i) => py != null && (showAll || i === p.length - 1) ? h(Marker, { key: i, shape: st.marker, x: px, y: py, r: 3, color: st.color }) : null)); }),
     direct ? series.map((s, i) => h('text', { key: 'l' + s.key, x: left + pw + 8, y: labelY[i], dy: '0.32em', className: cx('md-chart-direct', styles[i].highlighted && 'is-highlight') }, s.label)) : null);
   const legend = !direct && series.length > 1 ? h(Legend, { items: series.map((s, i) => ({ label: s.label, swatch: lineSwatch(styles[i]) })) }) : null;
-  return h(ChartFrame, { title, description, kind: area ? 'area chart' : 'line chart', tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
+  return h(ChartFrame, { title, description, kind, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
     h('div', { ref, className: 'md-chart-plot' }, svg));
 }
 export function AreaChart(p) { return h(LineChart, { ...p, area: true }); }
 
 /* ---------- BarChart ---------- */
 export function BarChart({ title, description, data, x, xLabel, series, height, orientation = 'vertical', format = defaultFormat, xFormat = String, highlight, highlightSeries, palette = 'auto', valueLabels = 'auto', table = true, className }) {
-  const [ref, W, fs, C] = useWidth(600); const uid = React.useId().replace(/:/g, '');
+  const [ref, W, fs, C] = useWidth(600); const uid = React.useId().replace(/:/g, ''); const S = useStrings();
   const n = data.length; const m = series.length; const horiz = orientation === 'horizontal';
   const styles = pickStyles(series, { palette, highlight: highlightSeries }, { monoStyle, seriesStyle, highlightColor: HIGHLIGHT });
   const [lo, hi] = extent(data, series.map((s) => s.key)); const ticks = niceTicks(lo, hi, 4);
@@ -153,11 +153,11 @@ export function BarChart({ title, description, data, x, xLabel, series, height, 
             showVals ? h('text', { y: by + bh / 2, dy: '0.32em', x: v >= 0 ? xb + 6 : xa - 6, textAnchor: v >= 0 ? 'start' : 'end', className: cx('md-chart-value', m === 1 && d[x] === highlight && 'is-highlight') }, format(v)) : null); })); }),
     ];
   }
-  const label = `Bar chart. ${summarize(data, x, series, format)}${highlight != null ? ` Highlighted: ${xFormat(highlight)}.` : ''}`;
+  const label = `${S.chartKind(S.barChart)} ${summarize(data, x, series, format)}${highlight != null ? S.highlighted(xFormat(highlight)) : ''}`;
   const svg = h('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': label, className: 'md-chart-svg' }, m > 1 ? patternDefs(uid, styles) : null, body);
   const legend = m > 1 ? h(Legend, { items: series.map((s, i) => ({ label: s.label, swatch: h('rect', { width: 24, height: 12, rx: 2, fill: barFill(uid, styles[i], i) }) })) }) : null;
   const [cols, rows] = tableFor(data, x, series, format, xLabel);
-  return h(ChartFrame, { title, description, kind: 'bar chart', tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
+  return h(ChartFrame, { title, description, kind: S.barChart, tableColumns: table ? cols : null, tableRows: rows, tableKey: x, legend, className },
     h('div', { ref, className: 'md-chart-plot' }, svg));
 }
 
@@ -169,22 +169,30 @@ export function DonutChart({ title, description, data, format = defaultFormat, h
   const uid = React.useId().replace(/:/g, '');
   const { total, slices } = donutSlices(data, { max, otherLabel });
   const hl = (s) => highlight != null && s.label === highlight; const cat = palette === 'categorical' && highlight == null;
-  const n = slices.filter((s) => !s.other && !hl(s)).length; const lo = n >= 6 ? 2 : 3; let g = 0;
-  const colors = slices.map((s, i) => s.other ? `url(#${uid}-other)` : hl(s) ? HIGHLIGHT : cat ? seriesStyle(Math.min(5, i)).color : sequential(n <= 1 ? 7 : 7 - (g++ * (7 - lo)) / (n - 1)));
+  // Grey step by sorted position among the named slices, the same with or without `highlight` (it only takes over its slot's colour).
+  const n = slices.filter((s) => !s.other).length; const lo = n >= 6 ? 2 : 3;
+  const step = (i) => Math.round(n <= 1 ? 7 : 7 - (i * (7 - lo)) / (n - 1));
+  const colors = slices.map((s, i) => s.other ? `url(#${uid}-other)` : hl(s) ? HIGHLIGHT : cat ? seriesStyle(Math.min(5, i)).color : sequential(step(i)));
+  // Steps 1-3 are under 3:1 on the page (the light end in light mode, the dark end in dark): a 1px line-strong outline keeps those
+  // slices and their legend swatches visible (WCAG 1.4.11). Steps 4-7 pass on their own.
+  const pale = (s, i) => !s.other && !hl(s) && !cat && step(i) <= 3;
   const r = size / 2; const ir = r * 0.62; const sep = slices.filter((s) => s.value > 0).length > 1;
   const pct = (s) => (Math.round(s.share * 1000) / 10).toString().replace(/\.0$/, '') + '%';
   // Centre text is sized from the hole, so larger text settings cannot push it into the ring.
   const svg = h('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}`, role: 'img', className: 'md-chart-svg md-donut-svg',
-    'aria-label': `Donut chart. ${centerLabel} ${format(total)}. ` + slices.map((s) => `${s.label} ${pct(s)}`).join(', ') + '.' },
+    'aria-label': `${S.chartKind(S.donutChart)} ${centerLabel} ${format(total)}. ` + slices.map((s) => `${s.label} ${pct(s)}`).join(', ') + '.' },
     h('defs', null, h('pattern', { id: `${uid}-other`, width: 6, height: 6, patternUnits: 'userSpaceOnUse' }, h('rect', { width: 6, height: 6, fill: OTHER }), h('path', { d: PATTERNS[1], stroke: 'var(--surface)', strokeWidth: 1.5, strokeLinecap: 'round' }))),
     slices.map((s, i) => s.value > 0 ? h('path', { key: i, d: arcPath(r, r, r, ir, s.a0, Math.max(s.a0 + 0.001, s.a1)), fill: colors[i], stroke: sep ? 'var(--surface)' : undefined, strokeWidth: sep ? 2 : undefined, strokeLinejoin: 'round' }) : null),
+    // Outline inside the slice (inset past the 2px separators), so it never bridges the gaps between slices.
+    slices.map((s, i) => { if (!(s.value > 0) || !pale(s, i)) return null; const d = sep ? 2 / ((r + ir) / 2) : 0; const a0 = s.a0 + d, a1 = Math.max(a0 + 0.001, s.a1 - d);
+      return h('path', { key: 'o' + i, className: 'md-donut-outline', d: arcPath(r, r, r - 1, ir + 1, a0, a1), fill: 'none', stroke: 'var(--line-strong)', strokeWidth: 1, strokeLinejoin: 'round' }); }),
     h('text', { x: r, y: r - ir * 0.13, textAnchor: 'middle', className: 'md-donut-label', style: { fontSize: `min(var(--type-caption-font-size), ${Math.round(ir * 0.18)}px)` } }, centerLabel),
     h('text', { x: r, y: r + ir * 0.23, textAnchor: 'middle', className: 'md-donut-value', style: { fontSize: `min(var(--type-heading-font-size), ${Math.round(ir * 0.33)}px)` } }, centerValue ?? format(total)));
   const legend = h('ul', { className: 'md-donut-legend' }, slices.map((s, i) => h('li', { key: i, className: hl(s) ? 'is-highlight' : undefined },
-    h('svg', { width: 12, height: 12, 'aria-hidden': true, className: 'md-chart-swatch' }, h('rect', { width: 12, height: 12, rx: 3, fill: colors[i] })),
+    h('svg', { width: 12, height: 12, 'aria-hidden': true, className: 'md-chart-swatch' }, pale(s, i) ? h('rect', { x: 0.5, y: 0.5, width: 11, height: 11, rx: 2.5, fill: colors[i], stroke: 'var(--line-strong)', strokeWidth: 1 }) : h('rect', { width: 12, height: 12, rx: 3, fill: colors[i] })),
     h('span', { className: 'md-donut-name' }, s.label), h('span', { className: 'md-donut-num' }, format(s.value)), h('span', { className: 'md-donut-pct' }, pct(s)))));
   const cols = [{ key: 'label', label: S.item }, { key: 'value', label: S.value, numeric: true, render: (r) => format(r.value) }, { key: 'share', label: S.share, numeric: true, render: pct }];
-  return h(ChartFrame, { title, description, kind: 'donut chart', tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
+  return h(ChartFrame, { title, description, kind: S.donutChart, tableColumns: table ? cols : null, tableRows: slices, tableKey: 'label', className },
     h('div', { className: 'md-donut' }, svg, legend));
 }
 

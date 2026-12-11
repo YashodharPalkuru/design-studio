@@ -1110,7 +1110,7 @@
             "description": "Categorical slot 1 (blue). Assign in order, never cycle."
           },
           "2": {
-            "value": "#C38406",
+            "value": "#BA7E05",
             "type": "color",
             "description": "Categorical slot 2 (amber). Assign in order, never cycle."
           },

@@ -15,7 +15,7 @@ public class MonodotLight {
     public static let colorBg = UIColor(red: 0.949, green: 0.949, blue: 0.949, alpha: 1)
     public static let colorChartAxis = UIColor(red: 0.478, green: 0.478, blue: 0.478, alpha: 1) /** Baseline and axis line. */
     public static let colorChartCat1 = UIColor(red: 0.200, green: 0.482, blue: 0.816, alpha: 1) /** Categorical slot 1 (blue). Assign in order, never cycle. */
-    public static let colorChartCat2 = UIColor(red: 0.765, green: 0.518, blue: 0.024, alpha: 1) /** Categorical slot 2 (amber). Assign in order, never cycle. */
+    public static let colorChartCat2 = UIColor(red: 0.729, green: 0.494, blue: 0.020, alpha: 1) /** Categorical slot 2 (amber). Assign in order, never cycle. */
     public static let colorChartCat3 = UIColor(red: 0.502, green: 0.200, blue: 0.522, alpha: 1) /** Categorical slot 3 (pink). Assign in order, never cycle. */
     public static let colorChartCat4 = UIColor(red: 0.008, green: 0.416, blue: 0.180, alpha: 1) /** Categorical slot 4 (green). Assign in order, never cycle. */
     public static let colorChartCat5 = UIColor(red: 0.376, green: 0.251, blue: 0.631, alpha: 1) /** Categorical slot 5 (violet). Assign in order, never cycle. */

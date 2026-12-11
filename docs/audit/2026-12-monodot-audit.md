@@ -25,7 +25,7 @@ Severity: **major** = clear AA failure or broken pattern in a common path; **min
 | A5 | Toast reached by Tab lost focus on dismiss | minor | Fixed | audit "A5: Tabbing into a toast and dismissing it returns focus…" |
 | A6 | Sticky SiteHeader covered the focused link | major | Fixed | audit "A6: a sticky SiteHeader never covers the focused link (scroll-padding-top)" |
 | A7 | DataTable sticky header covered the focused cell | major | Fixed | v06 "DataTable: sticky header never covers the focused cell" |
-| A8 | Toast stack covered the focused control on phones | minor | Fixed | audit "A8: on a phone the toast stack never covers the focused control" |
+| A8 | Toast stack covered the focused control on phones | minor | Fixed | audit "A8: on a phone…" and "A8: tabbing on a phone, the snackbar never covers the focused control" (round 2: a page-end spacer; scroll-padding could not scroll past the end, 43% was covered) |
 | A9 | Hover tooltip did not close on Escape | major | Fixed | audit "A9: a tooltip opened by hover closes on Escape while focus is elsewhere" |
 | A10 | Combobox and CommandPalette active option was a 1.1:1 fill only | major | Fixed | audit "A10/A28/D32…"; v06 "CommandPalette: active option has a focus ring…" |
 | A11 | TreeView selected row was a 1.1:1 fill only | major | Fixed | v06 "TreeView: selected bar, Enter toggles parents…" |
@@ -48,7 +48,7 @@ Severity: **major** = clear AA failure or broken pattern in a common path; **min
 | A28 | Combobox arrows landed on disabled options | nit | Fixed | audit "A10/A28/D32…" |
 | A29 | Paged DataTable had no `aria-rowcount` | nit | Fixed | v06 "DataTable: … aria-rowcount when paged" |
 | A30 | Tabs and pager hit areas were 40px on touch | nit | Fixed | audit "A30: on touch screens tabs and pager buttons get a 44px hit area" |
-| A31 | Light categorical slot 2 (amber) is 2.83:1 on the page | nit | Not fixed | `--chart-cat-2` light still `#c38406`; docs/charts.md keeps the "labels or table" rule |
+| A31 | Light categorical slot 2 (amber) is 2.83:1 on the page | nit | Fixed | `--chart-cat-2` light `#BA7E05`: 3.09:1 on bg, 3.46:1 on surface; `npm run check` 0 fail (CVD, normal dE, highlight dE 16.3) |
 | A32 | Light control border was exactly 3.00:1 | nit | Fixed | audit "A32/S10: light control border is #7a7a7a…" |
 | A33 | Closed Menu had a dangling `aria-controls` | nit | Fixed | audit "A21/A33…"; v06.test "A3/A20/A33…" |
 
@@ -63,14 +63,14 @@ Severity: **major** = clear AA failure or broken pattern in a common path; **min
 | S5 | Three error patterns across inputs | major | Fixed | audit "S5/D10: Input uses the forms Field pattern…"; v06.test "S5/D10: one Field…" |
 | S6 | Toast under a modal Dialog backdrop | major | Fixed | audit "S6: a toast fired inside a modal Dialog is on top (hit-testable)…" |
 | S7 | DateRangePicker inputs clipped below 380px | major | Fixed | v06 "DateRangePicker at 320px: dates are not clipped…" |
-| S8 | Selected state was a fill only (TreeView, CommandPalette, range presets, Sidebar) | major | Partly | TreeView and CommandPalette fixed (`md-is-selected`, `md-is-active-desc`); range presets and Sidebar still fill only |
+| S8 | Selected state was a fill only (TreeView, CommandPalette, range presets, Sidebar) | major | Fixed | TreeView, CommandPalette (round 1); range presets and Sidebar current item get `md-is-selected` (round 2, audit "S8: Sidebar current item and selected range preset show the ink bar") |
 | S9 | TreeView hover used `surface` (invisible in a Card) | minor | Fixed | `monodot.css` `.md-tree-row:hover` uses `surface-2` |
 | S10 | Light skeleton nearly invisible | minor | Fixed | audit "A32/S10…"; v06.test "S20/S10…" |
 | S11 | Toast 64px tall, chip 34px (content-box) | minor | Fixed | audit "S11/S15: a one-line toast is 48px tall, a chip 32px…" |
 | S12 | CommandPalette footer keys overflowed and clipped | minor | Fixed | v06 "CommandPalette: … footer keys fit" |
 | S13 | Date popover on phone had no scrim and no handle | minor | Fixed | v06 "DateRangePicker at 320px: … phone sheet has scrim and handle" |
 | S14 | DateField and DatePicker: two visual languages for dates | major | Partly | DateField marked deprecated only (`monodot.d.ts`); not aliased or restyled |
-| S15 | Hover and press recipes inconsistent; hover missing on several controls | minor | Partly | Hover added to toast buttons, chips, segments, tabs (audit "S11/S15…"); `.md-cmd-btn` has hover; `.md-dt-sort` still has none |
+| S15 | Hover and press recipes inconsistent; hover missing on several controls | minor | Fixed | Hover on toast buttons, chips, segments, tabs ("S11/S15…"); `.md-dt-sort` hover added in round 2 ("S15/IME…") |
 | S16 | No disabled style for Tabs, SegmentedControl, Slider, NavBar/Sidebar, pager, CommandButton, presets | minor | Partly | Tabs, segments, pager fixed (audit "A13/S23/S16", "A14/S16", "A3/A25"); Slider, NavBar/Sidebar, CommandButton, presets still none |
 | S17 | docs/states.md stale | minor | Fixed | `docs/states.md` (0.6.0 rows, Selected column, gaps) |
 | S18 | charts.md said the diverging positive arm is ink; tokens use blue | minor | Fixed | `docs/charts.md` now says "positive blue arm" (tokens unchanged; second red not derived from accent) |
@@ -98,8 +98,8 @@ Severity: **major** = clear AA failure or broken pattern in a common path; **min
 | D8 | Date picker dialog named "[object Object]" for JSX labels | major | Fixed | v06 "DatePicker: JSX label names the dialog…" |
 | D9 | Chart toggle name and `aria-pressed` changed together | major | Fixed | v05 "Chart toggle keeps its name; aria-pressed carries the state" |
 | D10 | Three error patterns in one form | major | Fixed | audit "S5/D10…"; v06.test "S5/D10…" |
-| D11 | About 35 strings had no override | major | Partly | audit and v06.test "D11: StringsProvider…". DataTable card-layout strings and chart summary sentences are not routed |
-| D12 | `command.d.ts`, `tree.d.ts` import `./monodot` without `.js` (TS2835 under nodenext) | major | Not fixed | `command.d.ts:2`, `tree.d.ts:2` |
+| D11 | About 35 strings had no override | major | Fixed | audit and v06.test "D11: StringsProvider…"; round 2 routes the DataTable card bar, date picker error prefix and chart names (audit "R2-9…"). The `summarize` sentence inside chart names is still English |
+| D12 | `command.d.ts`, `tree.d.ts` import `./monodot` without `.js` (TS2835 under nodenext) | major | Fixed | `from './monodot.js'` in both files |
 | D13 | Slider type missing `id`, `name` | minor | Fixed | `monodot.d.ts` Slider |
 | D14 | Install docs pin `^0.5.0` | major | Handed to release thread | `docs/getting-started.md`, `docs/migration.md` |
 | D15 | Six entry points missing from getting-started | minor | Handed to release thread | `docs/getting-started.md` |
@@ -135,4 +135,26 @@ Open items outside the tables: Hindi preset labels ("इस महीने", "�
 
 ## Round 2
 
-(pending)
+Read-only re-audit in Chromium (scripts and screenshots kept outside the repo). Fixes and tests: `e2e/audit.spec.mjs`, tests named by id.
+
+| id | finding | severity | status | evidence |
+|---|---|---|---|---|
+| R2-1 | Escape in a Menu or Popover inside a Dialog also closed the Dialog; focus fell to `<body>` | major | Fixed | `preventDefault` + `stopPropagation` on Escape; audit "R2-1/R2-4: Escape in a Menu, Popover or Tooltip inside a Dialog closes only the popup" |
+| R2-2 | DataTable row and select-all checkboxes showed no check or minus mark | major | Fixed | `.md-dt-sel/.md-dt-hit .md-check-box` is `display: grid`; audit "R2-2…" (mark is 10px, centre pixels change when it is hidden) |
+| R2-3 | Toast fired in the action that closes a Dialog was likely not announced (region re-created in `<body>` with the text inside) | major | Fixed | Region portalled into one box that is moved with `appendChild`; new messages render one commit later, after the move. Audit "R2-3…" (same node before/after, the `<li>` is inserted once, outside the dialog). Screen reader confirmation still to do |
+| R2-4 | Tooltip open inside a Dialog: first Escape closed both | minor | Fixed | Capture-phase document listener consumes Escape while open; same test as R2-1 |
+| R2-5 | Calendar month title overlapped Next in a 170px box | minor | Fixed | Title padded past both buttons, wraps, sticky over the visible box; audit "R2-5…" (en and hi) |
+| R2-6 | RTL: range presets divider on the wrong side | minor | Fixed | `border-inline-end`/`padding-inline-end`; audit "R2-6/R2-7/R2-8…" |
+| R2-7 | DateRangePicker error and hint read up to 3 times | minor | Fixed | No `aria-describedby` on the fieldset; each input keeps error + hint; same test |
+| R2-8 | DateRangePicker used a 12px rhythm, other Fields 8px | minor | Fixed | `.md-fieldset.md-field` gap and legend margin `--space-2`; same test compares with DatePicker |
+| R2-9 | StringsProvider did not reach date picker error prefix, DataTable card bar, chart names | minor | Fixed | New keys `selectAll`, `sortBy`, `originalOrder`, `clearSelection`, `sortDirection`, `chartKind`, `lineChart`, `areaChart`, `barChart`, `donutChart`, `highlighted`; audit "R2-9…" |
+| R2-10 | Donut grey extremes nearly vanish (light #C4C4C4 1.56:1, dark #4A4A4A 2.37:1) | minor | Fixed | Steps 1-3 get a 1px `line-strong` outline inside the slice and on the swatch; audit "R2-10/R2-11…" (light and dark: every sub-3:1 slice outlined, outline ≥3:1) |
+| R2-11 | `highlight` changed the other slices' greys | nit | Fixed | Grey step by sorted position among all named slices; same test (fills equal apart from the highlighted slot) |
+| R2-12 | D12 carry-over: extensionless `./monodot` import in d.ts | major | Fixed | See D12 |
+| S8 (rest) | Range presets and Sidebar current item fill only | major | Fixed | See S8 |
+| A8 (rest) | Snackbar covered 40% of a focused control on a phone | minor | Fixed | See A8 |
+| S15 (rest) | DataTable sort button had no hover; Combobox Enter during IME | minor | Fixed | See S15; Combobox checks `isComposing` / keyCode 229 (audit "S15/IME…", synthetic event; a real IME still to try) |
+| A31 | Light amber 2.83:1 | nit | Fixed | See A31 |
+| Literals | New 44px literals in the CSS | nit | Fixed | Select and Combobox padding use `--component-hit-min` |
+
+Still open: screen reader runs for R2-3 (NVDA + Chrome, VoiceOver + Safari); RTL AmountInput prefix placement; `.md-dynamic-type` on a real iOS device; Hindi preset labels.

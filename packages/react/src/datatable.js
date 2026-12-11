@@ -65,7 +65,7 @@ export function DataTable(props) {
   const toggleRow = (k) => setSelected(selSet.has(k) ? selected.filter((x) => x !== k) : [...selected, k]);
   const toggleAll = () => setSelected(onCount === allKeys.length ? selected.filter((k) => !allKeys.includes(k)) : [...new Set([...selected, ...allKeys])]);
   const [status, setStatus] = React.useState('');
-  const dirText = (c, d) => (c.numeric ? (d === 'asc' ? 'low to high' : 'high to low') : d === 'asc' ? 'A to Z' : 'Z to A');
+  const dirText = (c, d) => S.sortDirection(!!c.numeric, d === 'asc');
   const applySort = (next) => { setSort(next); setPage(1); const c = next && columns.find((x) => x.key === next.key);
     setStatus(c ? S.sortedBy(c.label, next.dir === 'asc') : S.sortRemoved); };
   const cycleSort = (c) => applySort(!sort || sort.key !== c.key ? { key: c.key, dir: c.numeric ? 'desc' : 'asc' } : sort.dir === (c.numeric ? 'desc' : 'asc') ? { key: c.key, dir: c.numeric ? 'asc' : 'desc' } : null);
@@ -141,10 +141,10 @@ export function DataTable(props) {
   const sortCols = cols.filter((c) => c.sortable);
   const cardBar = cards && !loading && !error && res.total > 0 && (selectable || sortCols.length) ? h('div', { className: 'md-dt-cardbar' },
     selectable ? h('label', { className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box md-dt-selall', checked: onCount > 0 && onCount === allKeys.length, ref: indet, onChange: toggleAll }),
-      h('span', { className: 'md-check-text' }, h('span', null, `Select all (${allKeys.length})`))) : null,
-    sortCols.length ? h('label', { className: 'md-dt-size md-dt-sortby' }, h('span', null, 'Sort by'), h('span', { className: 'md-select' },
+      h('span', { className: 'md-check-text' }, h('span', null, S.selectAll(allKeys.length)))) : null,
+    sortCols.length ? h('label', { className: 'md-dt-size md-dt-sortby' }, h('span', null, S.sortBy), h('span', { className: 'md-select' },
       h('select', { className: 'md-input', value: sort && sort.dir ? `${sort.key}:${sort.dir}` : '', onChange: (e) => { const [key, dir] = e.target.value.split(':'); applySort(key ? { key, dir } : null); } },
-        h('option', { value: '' }, 'Original order'), sortCols.flatMap((c) => (c.numeric ? ['desc', 'asc'] : ['asc', 'desc']).map((d) => h('option', { key: c.key + d, value: `${c.key}:${d}` }, `${c.label}, ${dirText(c, d)}`)))),
+        h('option', { value: '' }, S.originalOrder), sortCols.flatMap((c) => (c.numeric ? ['desc', 'asc'] : ['asc', 'desc']).map((d) => h('option', { key: c.key + d, value: `${c.key}:${d}` }, `${c.label}, ${dirText(c, d)}`)))),
       h(Icon, { name: 'chevron-down', size: 'sm', className: 'md-select-chev' }))) : null) : null;
   return h('div', { ref: wrap, className: cx('md-dt', cards && 'is-cards', className) },
     h('div', { className: 'md-dt-toolbar' },
@@ -156,7 +156,7 @@ export function DataTable(props) {
           columns.filter((c) => c.hideable !== false).map((c) => h('label', { key: c.key, className: 'md-check' }, h('input', { type: 'checkbox', className: 'md-check-box', checked: !hidden.includes(c.key), disabled: !hidden.includes(c.key) && cols.length === 1,
             onChange: () => setHidden(hidden.includes(c.key) ? hidden.filter((x) => x !== c.key) : [...hidden, c.key]) }), h('span', { className: 'md-check-text' }, h('span', null, c.label)))))) : null)),
     selectable && selected.length ? h('div', { className: 'md-dt-bulk', role: 'region', 'aria-label': S.selection }, h('span', null, S.selected(selected.length)), bulkActions ? bulkActions(rows.filter((r) => selSet.has(keyOf(r)))) : null,
-      h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setSelected([]); refocus.current = '.md-dt-selall, .md-dt-table thead input, .md-dt-cards input, [data-cell][tabindex="0"]'; } }, 'Clear selection')) : null,
+      h(Button, { size: 'sm', variant: 'ghost', onClick: () => { setSelected([]); refocus.current = '.md-dt-selall, .md-dt-table thead input, .md-dt-cards input, [data-cell][tabindex="0"]'; } }, S.clearSelection)) : null,
     cardBar, cards ? cardList() : h('div', { className: 'md-dt-scroll', tabIndex: keyboardNavigation ? -1 : 0, // grid mode: the cells are the tab stop (Firefox would make the scroller one too)
        role: keyboardNavigation ? undefined : 'region', 'aria-label': keyboardNavigation ? undefined : caption, style: maxHeight ? { maxHeight } : undefined },
       h('table', { ref: grid, id: id + '-t', role: keyboardNavigation ? 'grid' : undefined, 'aria-rowcount': paged ? res.total + 1 : undefined, 'aria-label': caption, 'aria-busy': loading || undefined, 'aria-multiselectable': keyboardNavigation && selectable ? true : undefined,
