@@ -23,6 +23,7 @@ on:
           - '@studio/monodot-react-native'
           - '@studio/video-core'
           - '@studio/video-math'
+          - '@studio/video-geo'
         default: '@studio/monodot-react'
       publish:
         description: Publish to GitHub Packages after the dry run passes (main only)

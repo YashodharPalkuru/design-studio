@@ -1,5 +1,5 @@
 // The published packages must stay channel-agnostic: checks import edges between the source folders.
-// video-core: only itself, src/core helpers and npm packages. video-math: itself, the core's index, npm packages.
+// video-core: only itself, src/core helpers and npm packages. video-math, video-geo: themselves, the core's index, npm packages.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,8 +20,13 @@ test('video-math reaches the core only through its index', () => {
   assert.deepEqual(bad, []);
 });
 
+test('video-geo reaches the core only through its index', () => {
+  const bad = walk(join(src, 'video-geo')).flatMap((f) => imports(f).filter((t) => !t.startsWith('video-geo/') && t !== 'video-core/index.ts').map((t) => `${relative(src, f)} -> ${t}`));
+  assert.deepEqual(bad, []);
+});
+
 test('no channel names in the published source', () => {
-  const hits = [...walk(join(src, 'video-core')), ...walk(join(src, 'video-math'))]
+  const hits = [...walk(join(src, 'video-core')), ...walk(join(src, 'video-math')), ...walk(join(src, 'video-geo'))]
     .filter((f) => /\.tsx?$/.test(f) && /Bit Explorer|@BitExplorer|bitexplorer/i.test(readFileSync(f, 'utf8'))).map((f) => relative(src, f));
   assert.deepEqual(hits, []);
 });

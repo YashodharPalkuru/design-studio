@@ -12,7 +12,8 @@ YouTube video kit for every Design Studio brand, built on Remotion 4.0.549. This
 | `fonts/` | Noto Sans Devanagari 400/600 (OFL) for Hindi |
 | `src/video-core/` | **`@studio/video-core`** (published): tokens, theme, `VideoProvider`, fonts, components, motion, icons, diagrams, numbers, maps, captions. Must not import `src/bit` or `src/video-math` (`test/boundaries.test.mjs`). [README](README.video-core.md) |
 | `src/video-math/` | **`@studio/video-math`** (published): equations, graphs, morph, vectors, marks. Imports the core only through its index. [README](README.video-math.md) |
-| `scripts/build-lib.mjs` | `npm run build:lib` → `dist/video-core`, `dist/video-math` (what the release tooling packs) |
+| `src/video-geo/` | **`@studio/video-geo`** (published): `Phone`, MapLibre `MapPhone`, three.js `Globe` / `Constellation` / `EarthZoom`, satellites. Imports the core only through its index. [README](README.video-geo.md) |
+| `scripts/build-lib.mjs` | `npm run build:lib` → `dist/video-core`, `dist/video-math`, `dist/video-geo` (what the release tooling packs) |
 | `src/bit/` | **Bit Explorer channel code** (not published; moves to the channel repo): avatar, branding, templates, thumbnails, audio, fact-check, zod storyboard (en/hi/te), voice timing adapters, `BitDemo` + `BitAvatars` compositions. Guide: [docs/bit-explorer.md](../../docs/bit-explorer.md) |
 | `schema/storyboard.schema.json` | JSON Schema generated from the zod storyboard (`npm run bit:schema`) |
 

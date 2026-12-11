@@ -6,7 +6,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { PACKAGES } from './lib.mjs';
 
-const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native', video: '@studio/video-core', 'video-core': '@studio/video-core', math: '@studio/video-math', 'video-math': '@studio/video-math' };
+const ALIAS = { react: '@studio/monodot-react', rn: '@studio/monodot-react-native', 'react-native': '@studio/monodot-react-native', video: '@studio/video-core', 'video-core': '@studio/video-core', math: '@studio/video-math', 'video-math': '@studio/video-math', geo: '@studio/video-geo', 'video-geo': '@studio/video-geo' };
 const [pkgArg, kind, ...words] = process.argv.slice(2);
 const summary = words.join(' ').trim();
 if (!pkgArg || !/^(patch|minor|major)$/.test(kind || '') || !summary) {

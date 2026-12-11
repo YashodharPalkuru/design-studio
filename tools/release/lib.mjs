@@ -43,6 +43,15 @@ export const PACKAGES = {
     maxKB: 400,
     changelog: (v) => new RegExp(`@studio/video-math\x60? ${esc(v)}\\b`),
   },
+  '@studio/video-geo': {
+    dir: 'packages/video/dist/video-geo',
+    build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
+    peersFrom: 'packages/video', // three, @react-three/fiber, @remotion/three, maplibre-gl are peers
+    required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/geo.js'],
+    smoke: true,
+    maxKB: 200,
+    changelog: (v) => new RegExp(`@studio/video-geo\x60? ${esc(v)}\\b`),
+  },
 };
 export const FORBIDDEN = [/^test\//, /(^|\/)node_modules\//, /(^|\/)\.env/, /\.DS_Store$/, /\.tgz$/, /^scripts\//, /(^|\/)\.npmrc$/];
 

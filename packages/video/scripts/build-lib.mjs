@@ -1,6 +1,7 @@
-// Build the two publishable packages from this one source tree:
+// Build the publishable packages from this one source tree:
 //   dist/video-core  ← src/video-core (+ src/core helpers it uses), fonts in assets/fonts/bit/ (+ OFL texts)
 //   dist/video-math  ← src/video-math, imports of the core rewritten to the package name '@studio/video-core'
+//   dist/video-geo   ← src/video-geo (devices, MapLibre maps, three.js space), same rewrite
 // Runs as `prepack` (tools/release/pack.mjs stages dist/<name>). Needs `npm ci` in packages/video.
 // Why one source tree: a single node_modules keeps one React/Remotion instance for the studio, tests and demos.
 import { execSync } from 'node:child_process';
@@ -57,25 +58,33 @@ writeFileSync(join(core, 'package.json'), JSON.stringify(base('@studio/video-cor
 }), null, 2) + '\n');
 copyFileSync(join(pkg, 'README.video-core.md'), join(core, 'README.md'));
 
-// ---- video-math
-const math = join(pkg, 'dist/video-math');
-mkdirSync(join(math, 'lib'), { recursive: true });
-cpSync(join(pkg, 'lib/video-math'), join(math, 'lib'), { recursive: true });
-let rewrites = 0;
-for (const f of walk(join(math, 'lib')).filter((f) => /\.(js|d\.ts)$/.test(f))) {
-  const s = readFileSync(f, 'utf8');
-  const out = s.replace(/(['"])\.\.\/video-core\/index\.(?:js|ts)\1/g, () => { rewrites++; return "'@studio/video-core'"; });
-  if (/\.\.\/(video-core|core|bit)\//.test(out)) throw new Error(`${f}: video-math may import the core only through its index`);
-  writeFileSync(f, out);
-}
-if (!rewrites) throw new Error('video-math: no core imports rewritten (layout changed?)');
-writeFileSync(join(math, 'package.json'), JSON.stringify(base('@studio/video-math', 'Maths animation for @studio/video-core: equations (MathJax), graphs, morphs, vectors, geometry marks.', {
-  main: 'lib/index.js', types: 'lib/index.d.ts',
-  exports: { '.': { types: './lib/index.d.ts', default: './lib/index.js' } },
-  files: ['lib', 'README.md'],
-  peerDependencies: { '@studio/video-core': repoPkg.version, ...PEERS },
-  dependencies: Object.fromEntries(['@mathjax/src', '@mathjax/mathjax-fira-font', '@mathjax/mathjax-newcm-font', '@remotion/paths', 'mathjs'].map((n) => [n, dep(n)])),
-}), null, 2) + '\n');
-copyFileSync(join(pkg, 'README.video-math.md'), join(math, 'README.md'));
+// ---- packages that sit on the core (video-math, video-geo): imports of the core rewritten to '@studio/video-core'
+const onCore = (dir, name, description, deps, peers = {}) => {
+  const out = join(pkg, 'dist', dir);
+  mkdirSync(join(out, 'lib'), { recursive: true });
+  cpSync(join(pkg, 'lib', dir), join(out, 'lib'), { recursive: true });
+  let n = 0;
+  for (const f of walk(join(out, 'lib')).filter((f) => /\.(js|d\.ts)$/.test(f))) {
+    const s = readFileSync(f, 'utf8');
+    const o = s.replace(/(['"])\.\.\/video-core\/index\.(?:js|ts)\1/g, () => { n++; return "'@studio/video-core'"; });
+    if (/\.\.\/(video-core|core|bit)\//.test(o)) throw new Error(`${f}: ${dir} may import the core only through its index`);
+    writeFileSync(f, o);
+  }
+  if (!n) throw new Error(`${dir}: no core imports rewritten (layout changed?)`);
+  writeFileSync(join(out, 'package.json'), JSON.stringify(base(name, description, {
+    main: 'lib/index.js', types: 'lib/index.d.ts',
+    exports: { '.': { types: './lib/index.d.ts', default: './lib/index.js' } },
+    files: ['lib', 'README.md'],
+    peerDependencies: { '@studio/video-core': repoPkg.version, ...PEERS, ...peers },
+    dependencies: Object.fromEntries(deps.map((d) => [d, dep(d)])),
+  }), null, 2) + '\n');
+  copyFileSync(join(pkg, `README.${dir}.md`), join(out, 'README.md'));
+  return n;
+};
+const rewrites = onCore('video-math', '@studio/video-math', 'Maths animation for @studio/video-core: equations (MathJax), graphs, morphs, vectors, geometry marks.',
+  ['@mathjax/src', '@mathjax/mathjax-fira-font', '@mathjax/mathjax-newcm-font', '@remotion/paths', 'mathjs']);
+// three, @react-three/fiber and @remotion/three must be single instances in the channel's bundle: peers, not deps.
+const geoRewrites = onCore('video-geo', '@studio/video-geo', 'Devices, maps (MapLibre, OpenStreetMap) and space scenes (three.js globe, satellites, constellation) for @studio/video-core.',
+  [], Object.fromEntries(['three', '@react-three/fiber', '@remotion/three', 'maplibre-gl'].map((d) => [d, dep(d)])));
 
-console.log(`video kit: dist/video-core (${fontFiles.length} fonts, ${licences.size} licence sources), dist/video-math (${rewrites} core imports → @studio/video-core)`);
+console.log(`video kit: dist/video-core (${fontFiles.length} fonts, ${licences.size} licence sources), dist/video-math (${rewrites} core imports), dist/video-geo (${geoRewrites} core imports) → @studio/video-core`);
