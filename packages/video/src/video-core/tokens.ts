@@ -17,14 +17,14 @@ export const color = {
     surface2: '#E8E8E8',
     ink: '#000000',
     ink2: '#555555',
-    ink3: '#8A8A8A',
+    ink3: '#6B6B6B', // 4.5:1 on every light ground layer (phone viewing: labels read as small text)
     line: '#DEDEDE',
-    lineStrong: '#8C8C8C',
+    lineStrong: '#7A7A7A', // 3:1 on every light layer (axes, outlines carry meaning)
     accent: '#D02A06', // the one red signal
     accentText: '#D02A06',
     accentSoft: '#FDEFEC',
     onAccent: '#FFFFFF',
-    dot: 'rgba(0,0,0,0.10)',
+    dot: 'rgba(0,0,0,0.13)', // survives YouTube compression (design audit 12 Dec)
   },
   dark: {
     // Video-softened Monodot dark: near-black ground, off-white ink (pure #000/#FFF smears on OLED + YouTube compression).
@@ -33,14 +33,14 @@ export const color = {
     surface2: '#262626',
     ink: '#E8E8E8',
     ink2: '#A6A6A6',
-    ink3: '#6E6E6E',
+    ink3: '#8A8A8A', // 4.5:1 on every dark ground layer
     line: '#262626',
-    lineStrong: '#6B6B6B',
+    lineStrong: '#7A7A7A',
     accent: '#D02A06',
     accentText: '#FF5438',
     accentSoft: '#2A0F0B',
     onAccent: '#FFFFFF',
-    dot: 'rgba(232,232,232,0.10)',
+    dot: 'rgba(232,232,232,0.12)',
   },
 } as const;
 
@@ -127,7 +127,7 @@ export const stroke = { hair: 2, thin: 6, base: 8, bold: 10 } as const;
 
 /** Flat system: shadows are a 1-step lift only, never glow. Dark mode uses a border instead. */
 export const shadow = {
-  light: { none: 'none', lift: '0 2px 0 rgba(0,0,0,0.06), 0 0 0 2px #DEDEDE', float: '0 16px 48px rgba(0,0,0,0.10)' },
+  light: { none: 'none', lift: '0 2px 0 rgba(0,0,0,0.06), 0 0 0 2px #DEDEDE', float: '0 0 0 2px rgba(0,0,0,0.07), 0 16px 48px rgba(0,0,0,0.10)' },
   dark: { none: 'none', lift: '0 0 0 2px #262626', float: '0 0 0 2px #333333, 0 16px 48px rgba(0,0,0,0.6)' },
 } as const;
 

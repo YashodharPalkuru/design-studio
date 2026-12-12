@@ -8,7 +8,7 @@
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/boundaries.test.mjs test/video-core.test.ts test/video-geo.test.ts test/showcase.test.ts test/math.test.ts test/motion-captions.test.ts test/numbers-maps.test.ts",
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/boundaries.test.mjs test/video-core.test.ts test/video-geo.test.ts test/showcase.test.ts test/math.test.ts test/motion-captions.test.ts test/numbers-maps.test.ts test/grounds.test.ts",
     "typecheck": "tsc -p .",
     "showcase:schema": "node scripts/showcase-schema.mjs",
     "showcase:voice": "node scripts/showcase-voice.mjs",
@@ -16,6 +16,7 @@
     "preview:motion": "node scripts/preview-motion.mjs",
     "preview:math": "node scripts/preview-math.mjs",
     "preview:numbers": "node scripts/preview-numbers.mjs",
+    "preview:grounds": "node scripts/preview-grounds.mjs",
     "icons:export": "node scripts/export-icons.mjs",
     "build:lib": "node scripts/build-lib.mjs"
   },

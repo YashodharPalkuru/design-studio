@@ -6,6 +6,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 |---|---|
 | `tokens`, `buildTheme`, `VideoProvider`, `useVideo`, `useStart`, `useEnter` | Brand tokens, theme per frame size, provider with voice-cue timing |
 | `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/video-core/`; default public folder `fonts/video-core` since 0.2; `copyFonts(publicDir, dir)` and `loadFonts({ dir })` take another) |
+| `grounds`, `GROUND_NAMES`, `resolveGround`, `groundMode`, `Ground` | Scene grounds: `light`, `dark`, `paper`, `ink`, `accent`, `blueprint`, `deep`, `photo`, each with a texture (dots, grid, circuit, none) and a "use when" line. `<VideoProvider ground="paper">` sets mode and background colours; `<Ground />` draws the ground's texture (`grain` adds paper noise). A ground never changes the brand core (see docs/brand-core.md) |
 | `Title`, `BigNumber`, `LowerThird`, `Chip`, `Arrow`, `Timeline`, `BarChart`, `Diagram`, `Lanes`, `Rows`, `Sources`, `Cite`... | Components |
 | `Reveal`, `PopIn`, `DrawOn`, `SceneTransition`... | Motion presets and transitions |
 | `Icon`, `ICONS` (209), `registerIcons`, `iconNames`, `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts. `registerIcons(index)` adds a channel's own icons and wordless diagrams (e.g. `assets/index.json` from video-platform `vp asset save`); `Icon` then draws them like kit icons, wide boxes (diagrams) at the video stroke |
