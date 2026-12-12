@@ -4,8 +4,14 @@ import { useVideo } from '../context.tsx';
 /** Box in 1080-reference px from the frame's top-left. Omit to fill the safe area. */
 export type Box = { x?: number; y?: number; w?: number; h?: number };
 
-export function useBox(box?: Box) {
+/**
+ * Where a component draws. `box` (the caller's) wins; else `landscape` (the component's own 16:9 default) in landscape
+ * frames; else the safe area. Vertical frames (Shorts) always fall back to the safe area: a 16:9 box would sit under the
+ * Shorts UI at the top.
+ */
+export function useBox(box?: Box, landscape?: Box) {
   const t = useVideo();
+  box = box ?? (t.vertical ? undefined : landscape);
   const x = box?.x != null ? t.px(box.x) : t.safe.x;
   const y = box?.y != null ? t.px(box.y) : t.safe.y;
   const w = box?.w != null ? t.px(box.w) : t.safe.x + t.safe.w - x;
