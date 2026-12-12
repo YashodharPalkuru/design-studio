@@ -12,7 +12,7 @@ export * from './geometry.ts';
 export * from './components/index.ts';
 export * from './motion/index.ts';
 export { Icon, type IconTone } from './icons/Icon.tsx';
-export { ICONS, ICON_NAMES, CATEGORIES, iconSvg, type IconName, type IconDef, type Category } from './icons/library.ts';
+export { ICONS, ICON_NAMES, CATEGORIES, iconSvg, registerIcons, getIcon, iconNames, type IconName, type IconDef, type ExtraIconDef, type Category } from './icons/library.ts';
 export { Layers, SignalWave, Flow, Circuit, Pipes, CrossSection, Cutaway, Split, ZoomIn } from './diagrams/parts.tsx';
 export type { LayerItem, FlowPath, FlowPart, Ring, SplitSide } from './diagrams/parts.tsx';
 export * from './data-viz/index.ts';
