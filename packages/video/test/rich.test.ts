@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { HAND_KINDS, handPaths, rng, seedOf, boil, tornEdge, pathWeight, roughEllipse } from '../src/video-core/rich/hand.ts';
 import { monotone } from '../src/video-core/rich/hand.ts';
 import { parallaxLayer, depthBlur, niceTicks, plotPoints, pictogramCells, CAMERA_MOVES } from '../src/video-core/rich/depth.ts';
+import { POSES, POSE_DEFS, COSTUMES, blendPose, blinking } from '../src/video-core/rich/poses.ts';
 import { transitionFrame, TRANSITION_SPEC, halfFrames } from '../src/video-core/motion/transitions.ts';
 import { fontFiles } from '../src/video-core/fonts.ts';
 import { fontStacks } from '../src/video-core/theme.ts';
@@ -90,4 +91,17 @@ test('chart maths: round ticks, points inside the plot, a monotone line never ov
   const ys = monotone(pts).match(/-?\d+(\.\d+)?/g)!.map(Number).filter((_, i) => i % 2 === 1);
   assert.ok(Math.max(...ys) <= 500.05, 'never below the axis'); assert.ok(Math.min(...ys) >= Math.min(...pts.map((p) => p[1])) - 0.05);
   const cells = pictogramCells(20, 7, 10); assert.equal(cells.filter((c) => c.on).length, 7); assert.deepEqual([cells[19].col, cells[19].row], [9, 1]);
+});
+
+test('character: every pose stays inside its box, blends land exactly, blinks are short and seeded', () => {
+  for (const p of POSES) {
+    const d = POSE_DEFS[p]; assert.ok(d.use.length > 10, p);
+    for (const [x, y] of [d.le, d.lh, d.re, d.rh]) assert.ok(x >= 0 && x <= 200 && y >= 60 && y <= 320, `${p} joint ${x},${y}`);
+  }
+  const a = POSE_DEFS.idle, b = POSE_DEFS.happy;
+  assert.deepEqual(blendPose(a, b, 0).rh, a.rh); assert.deepEqual(blendPose(a, b, 1).rh, b.rh); assert.equal(blendPose(a, b, 0.4).eyes, a.eyes); assert.equal(blendPose(a, b, 0.6).mouth, b.mouth);
+  const closed = Array.from({ length: 300 }, (_, f) => blinking(f, 30, 9)).filter(Boolean).length;
+  assert.ok(closed >= 6 && closed <= 15, String(closed));
+  assert.notDeepEqual(Array.from({ length: 150 }, (_, f) => blinking(f, 30, 9)), Array.from({ length: 150 }, (_, f) => blinking(f, 30, 10)));
+  assert.equal(new Set(COSTUMES).size, 8);
 });

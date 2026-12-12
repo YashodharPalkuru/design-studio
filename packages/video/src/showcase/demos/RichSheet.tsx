@@ -10,6 +10,8 @@ import { FullBleed, MediaSplit } from '../../video-core/layouts/index.tsx';
 import { SceneTransition } from '../../video-core/motion/SceneTransition.tsx';
 import { Annotate, HandLabel, Puppet, Headline, Grade } from '../../video-core/rich/components.tsx';
 import { Parallax, LineChart, Pictogram } from '../../video-core/rich/scene.tsx';
+import { Character } from '../../video-core/rich/character.tsx';
+import { POSES, COSTUMES } from '../../video-core/rich/poses.ts';
 import type { GroundName } from '../../video-core/grounds.ts';
 import type { TransitionName } from '../../video-core/motion/transitions.ts';
 
@@ -74,6 +76,24 @@ const picto = (
   </Scene>
 );
 
+const poses = (
+  <Scene ground="paper">
+    {POSES.map((p, i) => (
+      <React.Fragment key={p}>
+        <Character pose={p} costume={COSTUMES[i]} seed={p} at={-5000} box={{ x: 110 + (i % 4) * 440, y: 90 + Math.floor(i / 4) * 490, w: 380, h: 400 }} />
+        <HandLabel x={300 + (i % 4) * 440} y={500 + Math.floor(i / 4) * 490} at={-5000} size={40} rotate={0} align="center" tone="ink">{p} · {COSTUMES[i]}</HandLabel>
+      </React.Fragment>
+    ))}
+  </Scene>
+);
+const presenter = (
+  <Scene ground="ink">
+    <Photo src={P + 'sample-object.jpg'} treatment="mono" frame="card" box={{ x: 150, y: 190, w: 900, h: 640 }} rotate={-1.5} at={0} />
+    <Annotate kind="circle" box={{ x: 500, y: 430, w: 230, h: 180 }} at={900} />
+    <Character pose="think" then={{ at: 900, pose: 'point' }} facing="left" costume="hardhat" at={200} box={{ x: 1250, y: 380, w: 420, h: 620 }} say="Wait. Who turned this dial?" sayAt={300} />
+  </Scene>
+);
+
 const A = <Scene ground="paper"><MediaSplit at={-5000} media={{ src: P + 'sample-photo.jpg' }} kicker="Scene A" title="A tower on a hill, 1958" accent="1958" body="The outgoing scene." /></Scene>;
 const B = <Scene ground="ink"><Title at={-5000} text="Scene B arrives" kicker="Next" /></Scene>;
 /** Out half over the first frames (the scene is `out` frames long), in half after: shows both sides of one cut. */
@@ -94,6 +114,8 @@ export function RichSheet({ demo = 'notes' }: { demo?: string }) {
   if (demo === 'puppets') return puppets;
   if (demo === 'headline') return headline;
   if (demo === 'parallax') return parallax;
+  if (demo === 'poses') return poses;
+  if (demo === 'presenter') return presenter;
   if (demo === 'line') return line;
   if (demo === 'picto') return picto;
   if (demo.startsWith('grade-')) return grade(demo.slice(6) as 'sepia');
