@@ -14,8 +14,15 @@ if (!sets.length) { console.log('No changesets in .changeset/. Nothing to releas
 const plan = {};
 for (const s of sets) for (const [p, k] of Object.entries(s.bumps)) plan[p] = maxBump(plan[p], k);
 const pending = /^## Unreleased[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(readFileSync('CHANGELOG.md', 'utf8'))?.[1].trim();
+// Packages built from one source tree share a version file (the three video packages): a bump to one bumps them all,
+// by the largest bump asked for. The version is read from the source package.json, never from a build output
+// (dist/ does not exist before a build, and is not committed).
+const fileOf = (p) => PACKAGES[p].versionFile ?? `${PACKAGES[p].dir}/package.json`;
+for (const [p, k] of Object.entries({ ...plan })) {
+  for (const q of Object.keys(PACKAGES)) if (fileOf(q) === fileOf(p)) plan[q] = maxBump(plan[q], k);
+}
 const rows = Object.entries(plan).map(([p, k]) => {
-  const file = `${PACKAGES[p].dir}/package.json`; const j = readJSON(file);
+  const file = fileOf(p); const j = readJSON(file);
   return { p, k, file, from: j.version, to: bump(j.version, k, { graduate }) };
 });
 console.log('Package | Bump | From | To');
@@ -39,9 +46,9 @@ if (lead.p !== '@studio/monodot-react') body += `${lead.p} ${lead.to}.\n\n`;
 if (others.length) body += `Also released: ${others.join(', ')}.\n\n`;
 for (const sec of SECTIONS) if (bySection[sec]) body += `### ${sec === 'Breaking' ? 'Changed (breaking)' : sec}\n${bySection[sec].join('\n')}\n\n`;
 // Notes written by hand under "## Unreleased" become part of this entry (see insertEntry).
-writeFileSync('CHANGELOG.md', insertEntry(readFileSync('CHANGELOG.md', 'utf8'), `## ${lead.to} (${today})`, body));
+writeFileSync('CHANGELOG.md', insertEntry(readFileSync('CHANGELOG.md', 'utf8'), `## ${PACKAGES[lead.p].versionFile ? 'video ' : ''}${lead.to} (${today})`, body));
 
-for (const r of rows) {
+for (const r of rows.filter((r, i) => rows.findIndex((x) => x.file === r.file) === i)) {
   const src = readFileSync(r.file, 'utf8');
   writeFileSync(r.file, src.replace(/"version":\s*"[^"]+"/, `"version": "${r.to}"`));
   const lockFile = r.file.replace('package.json', 'package-lock.json');
@@ -51,4 +58,4 @@ for (const r of rows) {
   }
 }
 for (const s of sets) rmSync(s.file);
-console.log(`\nUpdated CHANGELOG.md and ${rows.length} package.json. Removed ${sets.length} changeset(s).\nNext: review the diff, commit "Release ${lead.to}", merge, then run the Release workflow.`);
+console.log(`\nUpdated CHANGELOG.md and ${new Set(rows.map((r) => r.file)).size} package.json. Removed ${sets.length} changeset(s).\nNext: review the diff, commit "Release ${lead.to}", merge, then run the Release workflow.`);
