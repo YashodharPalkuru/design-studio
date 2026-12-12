@@ -269,6 +269,35 @@ export const ICONS: Record<string, IconDef> = {
 export const ICON_NAMES = Object.keys(ICONS);
 export type IconName = keyof typeof ICONS;
 
+// ---------- channel icons (run-time registry) ----------
+/**
+ * An icon a channel adds: same part syntax as the kit. box = viewBox size, default [48, 48] (diagrams use a wider box,
+ * e.g. [480, 270]). `vp asset save` (video-platform) writes these to the channel's assets/index.json.
+ */
+export type ExtraIconDef = { parts: string[]; box?: [number, number]; cat?: string; kind?: string };
+const EXTRA: Record<string, ExtraIconDef> = {};
+
+/**
+ * Add a channel's own icons, e.g. `registerIcons(index)` with the channel's assets/index.json. Call it once, at module
+ * level of the channel's registry, before any scene renders. Kit names are refused unless override is set.
+ */
+export function registerIcons(defs: Record<string, ExtraIconDef>, { override = false }: { override?: boolean } = {}) {
+  for (const [name, def] of Object.entries(defs)) {
+    if (Object.hasOwn(ICONS, name) && !override) throw new Error(`Icon "${name}" is a kit icon; pick another name or pass { override: true }`);
+    if (!Array.isArray(def?.parts) || !def.parts.length) throw new Error(`Icon "${name}" has no parts`);
+    def.parts.forEach(parsePart); // throws on a part it cannot read
+    if (def.box && !(def.box.length === 2 && def.box.every((v) => v > 0))) throw new Error(`Icon "${name}": box must be [width, height]`);
+    EXTRA[name] = def;
+  }
+}
+/** A kit or registered icon (registered wins when it overrides a kit name). */
+export const getIcon = (name: string): (ExtraIconDef & { box: [number, number] }) | undefined => {
+  const d = Object.hasOwn(EXTRA, name) ? EXTRA[name] : Object.hasOwn(ICONS, name) ? ICONS[name] : undefined;
+  return d && { ...d, box: (d as ExtraIconDef).box ?? [48, 48] };
+};
+/** Every name Icon can draw: kit plus registered. */
+export const iconNames = () => [...new Set([...ICON_NAMES, ...Object.keys(EXTRA)])];
+
 // ---------- part parsing (shared by React + SVG export) ----------
 export type Part = { tag: 'path' | 'circle' | 'rect' | 'ellipse'; attrs: Record<string, string | number>; accent: boolean; filled: boolean; dot: boolean; transform?: string };
 
@@ -290,12 +319,13 @@ export function parsePart(raw: string): Part {
 
 /** Standalone SVG markup for an icon (exporter, docs, Figma import). currentColor = ink. */
 export function iconSvg(name: string, { size = 48, stroke = 3, ink = 'currentColor', accent = color.light.accent } = {}) {
-  const def = ICONS[name]; if (!def) throw new Error(`no icon ${name}`);
+  const def = getIcon(name); if (!def) throw new Error(`no icon ${name}`);
+  const [bw, bh] = def.box;
   const body = def.parts.map(parsePart).map((p) => {
     const col = p.accent ? accent : ink;
     const paint = p.filled ? `fill="${col}" stroke="${p.dot ? 'none' : col}"` : `fill="none" stroke="${col}"`;
     const attrs = Object.entries(p.attrs).map(([k, v]) => `${k}="${v}"`).join(' ');
     return `<${p.tag} ${attrs} ${paint}${p.transform ? ` transform="${p.transform}"` : ''}/>`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${size}" height="${size}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${bw} ${bh}" width="${size}" height="${Math.round((size * bh) / bw * 100) / 100}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }

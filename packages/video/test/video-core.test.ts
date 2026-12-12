@@ -86,3 +86,16 @@ test('script registry: built-ins unchanged, new scripts register, unknown codes 
   assert.equal(scriptOf('ta').upper, false);
   assert.equal(t.text('h1').fontSize, Math.round(buildTheme({ lang: 'en' }).text('h1').fontSize as number * 0.88 * 100) / 100);
 });
+
+test('registerIcons: channel icons join the kit; kit names are protected; wide boxes keep their ratio', async () => {
+  const { registerIcons, getIcon, iconNames, iconSvg, ICON_NAMES } = await import('../src/video-core/icons/library.ts');
+  registerIcons({ kettleTest: { parts: ['M 12 40 H 36 L 33 18 H 15 Z', '!M 19 32 H 29', 'd 24 9'] }, flowTest: { kind: 'diagram', box: [480, 270], parts: ['r 20 20 100 60 8', 'M 120 50 H 300'] } });
+  assert.deepEqual(getIcon('kettleTest')!.box, [48, 48]);
+  assert.ok(iconNames().includes('kettleTest') && iconNames().length === ICON_NAMES.length + 2);
+  assert.match(iconSvg('flowTest', { size: 480 }), /viewBox="0 0 480 270" width="480" height="270"/);
+  assert.throws(() => registerIcons({ gear: { parts: ['c 24 24 10'] } }), /kit icon/);
+  assert.throws(() => registerIcons({ badTest: { parts: ['x 1 2'] } }), /not understood/);
+  assert.equal(getIcon('constructor'), undefined);
+  registerIcons({ gear: { parts: ['c 24 24 10'] } }, { override: true });
+  assert.deepEqual(getIcon('gear')!.parts, ['c 24 24 10']);
+});

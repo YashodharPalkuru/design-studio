@@ -8,7 +8,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 | `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/video-core/`; default public folder `fonts/video-core` since 0.2; `copyFonts(publicDir, dir)` and `loadFonts({ dir })` take another) |
 | `Title`, `BigNumber`, `LowerThird`, `Chip`, `Arrow`, `Timeline`, `BarChart`, `Diagram`, `Lanes`, `Rows`, `Sources`, `Cite`... | Components |
 | `Reveal`, `PopIn`, `DrawOn`, `SceneTransition`... | Motion presets and transitions |
-| `Icon`, `ICONS` (209), `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts |
+| `Icon`, `ICONS` (209), `registerIcons`, `iconNames`, `Layers`, `Circuit`, `Pipes`, `Cutaway`, `Split`, `ZoomIn`... | Icons and diagram parts. `registerIcons(index)` adds a channel's own icons and wordless diagrams (e.g. `assets/index.json` from video-platform `vp asset save`); `Icon` then draws them like kit icons, wide boxes (diagrams) at the video stroke |
 | `Counter`, `BigReveal`, `UnitConvert`, `ScaleLadder`, `formatNumber`, `convertValue`, `rateLine` | Numbers: any ISO currency (`CURRENCY_SYMBOL`), rate per 1 `rate.base` (default USD), Indian grouping for Indic languages only |
 | `RegionMap`, `MAPS`, `registerMap` | Region maps: India and US built in, add your own. India uses the Government of India outline; register another map for a different border view |
 | `Captions`, `paginate`, `planCues` | Burned-in captions and SRT cues |
