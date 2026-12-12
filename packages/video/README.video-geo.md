@@ -1,6 +1,6 @@
 # @studio/video-geo
 
-Devices, maps and space on top of `@studio/video-core`: `Phone` (generic handset, no brand look-alike), `MapPhone` / `MonoMap` (MapLibre GL over OpenStreetMap data; `mapStyle({ colors })` / `mapColors` prop for your palette, Monodot greys by default), `Globe` plus building blocks for your own space scenes (`Earth`, `SpaceLights`, `CameraRig`, `SpaceCopy`, `Segment`; three.js through `@remotion/three`), and geometry helpers (`latLngToVec`, `metersPerPixel`). The GPS constellation scenes moved to the channel that uses them in 0.2.0. Published as `@<owner>/video-geo` on GitHub Packages.
+Devices, maps and space on top of `@studio/video-core`: `Phone` (generic handset, no brand look-alike), `MapZoom` (one continuous zoom from a country or city down to a street, with labelled pins that stay on their place; paper palette `MONO_PAPER_MAP` on light grounds; `flyCamera`, `projectToScreen` for your own moves), `MapPhone` / `MonoMap` (MapLibre GL over OpenStreetMap data; `mapStyle({ colors })` / `mapColors` prop for your palette, Monodot greys by default), `Globe` plus building blocks for your own space scenes (`Earth`, `SpaceLights`, `CameraRig`, `SpaceCopy`, `Segment`; three.js through `@remotion/three`), and geometry helpers (`latLngToVec`, `metersPerPixel`). The GPS constellation scenes moved to the channel that uses them in 0.2.0. Published as `@<owner>/video-geo` on GitHub Packages.
 
 Separate from the core because three.js and MapLibre are large and need GPU-friendly render settings.
 

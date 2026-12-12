@@ -2,5 +2,6 @@
 export { Phone, type PhoneProps } from './device.tsx';
 export { MapPhone, MonoMap, type MapPhoneProps, type MapCamera } from './map.tsx';
 export { Globe, Earth, SpaceLights, CameraRig, SpaceCopy, Segment, type GlobeProps } from './space.tsx';
-export { phoneGeometry, metersPerPixel, mapStyle, MONO_DARK_MAP, type MapPalette, latLngToVec, OSM_ATTRIBUTION, EARTH_CREDIT } from './geo.ts';
+export { phoneGeometry, metersPerPixel, mapStyle, MONO_DARK_MAP, type MapPalette, latLngToVec, OSM_ATTRIBUTION, EARTH_CREDIT, MONO_PAPER_MAP, mercator, flyCamera, projectToScreen } from './geo.ts';
+export { MapZoom, type MapPin } from './zoom.tsx';
 export { Stage, STAGE, Kicker, frameOf, useNumberStyle } from './kit.tsx';
