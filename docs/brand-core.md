@@ -33,7 +33,8 @@ A layer may **add**, never **redefine** core. Tests enforce it.
 |---|---|
 | Grounds change only background keys | `packages/video/test/grounds.test.ts` |
 | Video colours are Monodot primitives | `packages/video/test/showcase.test.ts` |
-| Readable on every ground | `packages/video/test/grounds.test.ts` (contrast) |
+| Readable on every ground and layer (bg, surface, surface2): ink 7, ink2/ink3/accent text 4.5 (phone viewing), lines and red graphics 3; red ground 3.5 for black | `packages/video/test/grounds.test.ts` |
+| Textures quiet: dot contrast 1.15-1.45 | `packages/video/test/grounds.test.ts` |
 | Variety: grounds, layouts, transitions | video-platform `vp variety` (Visuals stage) |
 | Fake motion and empty panels | video-platform stills/render standard (`framing.maxEmptyPanel`, content-only pace) |
 | Palette and font on rendered frames | planned (P1: palette sampler with media ledger exceptions) |

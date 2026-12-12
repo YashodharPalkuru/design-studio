@@ -17,9 +17,9 @@ export const color = {
     surface2: '#E8E8E8',
     ink: '#000000',
     ink2: '#555555',
-    ink3: '#8A8A8A',
+    ink3: '#6B6B6B', // 4.5:1 on every light ground layer (phone viewing: labels read as small text)
     line: '#DEDEDE',
-    lineStrong: '#8C8C8C',
+    lineStrong: '#7A7A7A', // 3:1 on every light layer (axes, outlines carry meaning)
     accent: '#D02A06', // the one red signal
     accentText: '#D02A06',
     accentSoft: '#FDEFEC',
@@ -33,9 +33,9 @@ export const color = {
     surface2: '#262626',
     ink: '#E8E8E8',
     ink2: '#A6A6A6',
-    ink3: '#6E6E6E',
+    ink3: '#8A8A8A', // 4.5:1 on every dark ground layer
     line: '#262626',
-    lineStrong: '#6B6B6B',
+    lineStrong: '#7A7A7A',
     accent: '#D02A06',
     accentText: '#FF5438',
     accentSoft: '#2A0F0B',

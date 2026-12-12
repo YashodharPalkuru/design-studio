@@ -30,26 +30,27 @@ export const grounds = {
   dark: { base: 'dark', texture: 'dots', use: 'Default dark ground (near-black). Same role as ink; kept for old storyboards.' },
   paper: {
     base: 'light', texture: 'dots',
-    colors: { bg: '#EFEBE3', surface: '#FAF8F4', surface2: '#E3DDD1', line: '#D9D2C4', lineStrong: '#8E8678', dot: 'rgba(70,50,20,0.16)' },
+    colors: { bg: '#F3EFE7', surface: '#FFFDF8', surface2: '#E8E3D9', line: '#D9D2C4', lineStrong: '#888173', dot: 'rgba(70,50,20,0.16)' },
     use: 'Warm paper. Main teaching ground: words, cards, diagrams, treated photos and cutouts.',
   },
   ink: { base: 'dark', texture: 'dots', use: 'Near-black. Hooks, tension, space and night scenes, big numbers.' },
   accent: {
     base: 'dark', texture: 'none',
     colors: {
-      bg: '#D02A06', surface: '#B92404', surface2: '#A51F03', line: '#E0573A', lineStrong: '#F4A898', dot: 'rgba(255,255,255,0.16)',
-      ink: '#FFFFFF', ink2: '#FCE3DC', ink3: '#F4A898', accent: '#111111', accentText: '#111111', accentSoft: '#8F1C04', onAccent: '#FFFFFF',
+      // Red has a narrow readable band: white needs L <= 0.18, black needs L >= 0.13. Cards stay inside it.
+      bg: '#D02A06', surface: '#D42E0A', surface2: '#C62805', line: '#E0573A', lineStrong: '#FFD6CB', dot: 'rgba(255,255,255,0.16)',
+      ink: '#FFFFFF', ink2: '#FFF1ED', ink3: '#FFE0D8', accent: '#000000', accentText: '#000000', accentSoft: '#8F1C04', onAccent: '#FFFFFF',
     },
     use: 'Full red field. At most one or two beats per video: the thesis, the twist, a section title.',
   },
   blueprint: {
     base: 'dark', texture: 'grid',
-    colors: { bg: '#14171C', surface: '#1C2027', surface2: '#252A33', line: '#2A303A', lineStrong: '#5C6676', dot: 'rgba(150,170,200,0.14)' },
+    colors: { bg: '#14171C', surface: '#1C2027', surface2: '#1F232A', line: '#2A303A', lineStrong: '#646E7D', dot: 'rgba(150,170,200,0.14)' },
     use: 'Engineering grid. Mechanisms, cutaways, measurements, how a part is built.',
   },
   deep: {
     base: 'dark', texture: 'circuit',
-    colors: { bg: '#1C0B08', surface: '#2A110C', surface2: '#361711', line: '#3A1A13', lineStrong: '#7A3A2C', dot: 'rgba(255,120,90,0.14)' },
+    colors: { bg: '#1C0B08', surface: '#2E140E', surface2: '#361711', line: '#3A1A13', lineStrong: '#925D52', dot: 'rgba(255,120,90,0.14)' },
     use: 'Dark red with circuit traces. Electronics, computing, data, "inside the machine".',
   },
   photo: { base: 'dark', texture: 'none', use: 'The scene fills the frame with treated media (photo, b-roll, map). Colours are the dark palette for overlays.' },

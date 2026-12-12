@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import tokens from '../src/video-core/tokens.ts';
 import { grounds, GROUND_KEYS, ACCENT_GROUND_KEYS, GROUND_NAMES, resolveGround, groundMode } from '../src/video-core/grounds.ts';
 import { buildTheme } from '../src/video-core/theme.ts';
-import { contrast } from '../src/core/color.js';
+import { contrast, parseHex, toHex } from '../src/core/color.js';
 
 test('grounds only change background keys (brand core stays fixed)', () => {
   for (const name of GROUND_NAMES) {
@@ -15,14 +15,40 @@ test('grounds only change background keys (brand core stays fixed)', () => {
   }
 });
 
-test('every ground is readable: ink, ink2, accent text, on-accent', () => {
+// Video bars (docs/brand-core.md): a 1080p frame on a phone shrinks a 44 px label to ~16 pt, so text is held to the
+// normal-text bar (4.5:1), not WCAG's large-text 3:1. Checked on bg, surface and surface2: text sits on all three.
+// The full-red `accent` ground cannot reach 4.5 for black (max 4.0), so its signal and ink3 get 3.5.
+const LAYERS = ['bg', 'surface', 'surface2'] as const;
+const BARS: Record<string, [normal: number, accentGround: number]> = {
+  ink: [7, 4.5], ink2: [4.5, 4.5], ink3: [4.5, 3.5], accentText: [4.5, 3.5], accent: [3, 3.5], lineStrong: [3, 3],
+};
+// surface2 is for small chips; text there gets a little slack.
+// The red fill on dark chips (#262626, a Monodot primitive) is 2.9:1; its hue carries the rest, so 2.8 there.
+const SURFACE2_SLACK: Record<string, number> = { ink3: 0.5, accentText: 0.5, accent: 0.2 };
+
+test('every ground is readable on every layer (video bars)', () => {
+  const fails: string[] = [];
+  for (const name of GROUND_NAMES) {
+    const c = resolveGround(name).colors as Record<string, string>;
+    for (const [key, [normal, onRed]] of Object.entries(BARS)) for (const layer of LAYERS) {
+      const bar = (name === 'accent' ? onRed : normal) - (layer === 'surface2' ? SURFACE2_SLACK[key] ?? 0 : 0);
+      const r = contrast(c[key], c[layer]);
+      if (r < bar) fails.push(`${name} ${key} on ${layer} ${r.toFixed(2)} < ${bar}`);
+    }
+    if (contrast(c.onAccent, c.accent) < 4.5) fails.push(`${name} onAccent on accent ${contrast(c.onAccent, c.accent).toFixed(2)}`);
+  }
+  assert.deepEqual(fails, []);
+});
+
+test('textures stay quiet: dots visible but never compete with text', () => {
   for (const name of GROUND_NAMES) {
     const c = resolveGround(name).colors;
-    const inkMin = name === 'accent' ? 4.5 : 7; // white on the red field
-    assert.ok(contrast(c.ink, c.bg) >= inkMin, `${name} ink ${contrast(c.ink, c.bg).toFixed(2)}`);
-    assert.ok(contrast(c.ink2, c.bg) >= (name === 'accent' ? 3 : 4.5), `${name} ink2 ${contrast(c.ink2, c.bg).toFixed(2)}`);
-    assert.ok(contrast(c.accentText, c.bg) >= 3, `${name} accentText ${contrast(c.accentText, c.bg).toFixed(2)}`);
-    assert.ok(contrast(c.onAccent, c.accent) >= 3, `${name} onAccent`);
+    const m = c.dot.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/);
+    assert.ok(m, `${name} dot is rgba`);
+    const a = +m[4]; const bg = parseHex(c.bg);
+    const over = toHex({ r: (+m[1] / 255) * a + bg.r * (1 - a), g: (+m[2] / 255) * a + bg.g * (1 - a), b: (+m[3] / 255) * a + bg.b * (1 - a) });
+    const r = contrast(over, c.bg);
+    assert.ok(r >= 1.15 && r <= 1.45, `${name} dot ${r.toFixed(2)} outside 1.15-1.45`);
   }
 });
 
@@ -33,7 +59,7 @@ test('the red is the same red everywhere it is the signal', () => {
 
 test('theme: ground sets mode, palette and texture; brand colours sit under the ground keys', () => {
   const t = buildTheme({ ground: 'paper' });
-  assert.equal(t.mode, 'light'); assert.equal(t.c.bg, '#EFEBE3'); assert.equal(t.texture, 'dots'); assert.equal(t.ground, 'paper');
+  assert.equal(t.mode, 'light'); assert.equal(t.c.bg, '#F3EFE7'); assert.equal(t.texture, 'dots'); assert.equal(t.ground, 'paper');
   const b = buildTheme({ ground: 'blueprint', colors: { accent: '#123456', bg: '#000000' } });
   assert.equal(b.mode, 'dark'); assert.equal(b.c.accent, '#123456'); assert.equal(b.c.bg, '#14171C'); assert.equal(b.texture, 'grid');
   const plain = buildTheme({ mode: 'dark' });
