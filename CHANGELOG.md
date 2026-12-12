@@ -4,6 +4,19 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.5.0 (2026-12-13)
+
+@studio/video-core 0.5.0.
+
+Also released: @studio/video-geo 0.5.0, @studio/video-math 0.5.0.
+
+### Added
+- Character (8 poses, 7 costumes, speech bubble, sprite mode for a channel's own art).
+- hand-made layer (Annotate marker marks, HandLabel, Puppet cutout moves with stop-motion wobble, Headline with accent serif italic, Grade film looks), transitions whip, push and tear, accent serif font Instrument Serif (theme.font.serif, fonts.serif override).
+- (video-geo) MapZoom (continuous zoom between two map views with pins), MONO_PAPER_MAP palette, flyCamera, projectToScreen, mercator.
+- (video-geo) Object3D (glb model or primitive on a turntable, flat faces + ink edges), turntable, fitDistance.
+- Parallax (2.5D layers), LineChart (monotone line), Pictogram.
+
 ## video 0.4.0 (2026-12-13)
 
 @studio/video-core 0.4.0.
