@@ -4,6 +4,17 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.6.0 (2026-12-13)
+
+@studio/video-core 0.6.0.
+
+Also released: @studio/video-geo 0.6.0, @studio/video-math 0.6.0.
+
+### Changed
+- Character is now the full presenter figure (12 poses, 6 expressions, 5 outfits, looks, lip flap, PointerHand) in place of the line figure: pose names changed, costume becomes outfit. Design-audit fixes: HandLabel uses a handwriting face (Caveat, theme.font.hand), marks and notes use one red per ground, Grade can wrap media so type keeps its colour, LineChart value label never crosses the line and ticks are larger, Pictogram icons one size with the number leading the caption, Cutout border is smooth, card frame reads as a print, push is a real push, tear has a fibre edge, Object3D gear teeth and shading.
+- (video-geo) Object3D: regular gear teeth, paper-toned shading on dark grounds, contact shadow.
+- (video-math) Version kept in step with video-core.
+
 ## video 0.5.0 (2026-12-13)
 
 @studio/video-core 0.5.0.
