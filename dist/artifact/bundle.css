@@ -285,8 +285,13 @@ html:has(.md-toasts .md-toast) body::after { content: ""; display: block; height
 .md-btn-ghost { border-color: rgba(0,0,0,0); padding: 0 var(--space-3); }
 /* Danger: destructive actions (Delete, Remove). Outlined in the error colour (the accent: Monodot has one red) so it never
    looks like the filled primary button. Same colour as Menu danger items and field errors. */
-.md-btn-danger { border-color: var(--accent); color: var(--accent-text); }
-@media (hover: hover) { .md-btn-danger:hover { background: var(--accent-soft); } }
+.md-btn-danger { border-color: var(--danger, var(--accent)); color: var(--danger-text, var(--accent-text)); }
+@media (hover: hover) { .md-btn-danger:hover { background: var(--danger-soft, var(--accent-soft)); } }
+/* Success: the confirming action of a review step (Approve, Mark done). Filled in the status green so it reads as "go",
+   never as the error red. Brands without status tokens fall back to the primary look. */
+.md-btn-success { background: var(--success, var(--component-button-bg-primary)); border-color: var(--success, var(--component-button-bg-primary)); color: var(--on-success, var(--component-button-fg-primary)); }
+.md-btn-success:not(.md-btn-sm) { border-radius: var(--component-button-radius-primary); }
+@media (hover: hover) { .md-btn-success:hover { background: var(--success, var(--component-button-bg-primary)); filter: brightness(1.08); } }
 .md-btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; filter: none; }
 .md-btn:focus-visible, .md-toggle:focus-visible, .md-nav-item:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); }
 
@@ -446,6 +451,15 @@ html:has(.md-toasts .md-toast) body::after { content: ""; display: block; height
 .md-badge-outline { border: 1px solid var(--line-strong); color: var(--ink); }
 .md-badge-accent { background: var(--accent); color: var(--on-accent); }
 .md-badge-inverse { background: var(--inverse); color: var(--on-inverse); }
+/* Status badges: soft tint + status text colour, dot in the status colour. Read by colour AND by word (never colour alone). */
+.md-badge-success { background: var(--success-soft, var(--component-badge-bg)); color: var(--success-text, var(--ink)); }
+.md-badge-warning { background: var(--warning-soft, var(--component-badge-bg)); color: var(--warning-text, var(--ink)); }
+.md-badge-info { background: var(--info-soft, var(--component-badge-bg)); color: var(--info-text, var(--ink)); }
+.md-badge-danger { background: var(--danger-soft, var(--accent-soft)); color: var(--danger-text, var(--accent-text)); }
+.md-badge-success .md-badge-dot { background: var(--success-text, var(--ink)); }
+.md-badge-warning .md-badge-dot { background: var(--warning-text, var(--ink)); }
+.md-badge-info .md-badge-dot { background: var(--info-text, var(--ink)); }
+.md-badge-danger .md-badge-dot { background: var(--danger-text, var(--accent-text)); }
 .md-badge-dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--accent); }
 .md-badge-accent .md-badge-dot { background: var(--on-accent); }
 
