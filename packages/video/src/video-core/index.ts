@@ -19,3 +19,5 @@ export type { LayerItem, FlowPath, FlowPart, Ring, SplitSide } from './diagrams/
 export * from './data-viz/index.ts';
 export * from './maps/index.ts';
 export * from './captions/index.ts';
+export { Photo, Cutout, Broll, Gif, Credit, useTreatment, mediaSrc, type MediaFrame, type KenBurns } from './media/components.tsx';
+export { treatment, TREATMENTS, duotoneTables, greyMatrix, scrimFor, type Treatment, type TreatmentDef } from './media/treatments.ts';
