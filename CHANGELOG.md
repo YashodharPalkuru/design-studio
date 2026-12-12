@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.3.0 (2026-12-12)
+
+@studio/video-core 0.3.0.
+
+Also released: @studio/video-geo 0.3.0, @studio/video-math 0.3.0.
+
+### Added
+- (video-core, video-geo, video-math) registerIcons() lets a channel add its own line-art icons (from vp asset's assets/index.json); vertical (9:16) frames keep content clear of the Shorts UI (top 15%, sides 9%, above the caption band) via useBox().
+
 - video-core, video-geo: no first-channel traces left in comments (owner name, reference channel, old test names); video-geo package description no longer lists the moved GPS scenes; README notes that the Earth texture is not in the package and that the India map uses the official outline. No code change.
 
 ## video 0.2.0 (2026-12-12)
