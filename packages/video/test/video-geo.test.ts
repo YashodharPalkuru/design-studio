@@ -59,3 +59,10 @@ test('map zoom: camera starts and ends exact, target glides to the centre at a s
   assert.deepEqual(mercator([0, 0]), [0.5, 0.5]);
   assert.deepEqual(Object.keys(MONO_PAPER_MAP).sort(), Object.keys(MONO_DARK_MAP).sort());
 });
+
+test('3d object: turntable is linear over the scene, camera distance fits the object', async () => {
+  const { turntable, fitDistance } = await import('../src/video-geo/geo.ts');
+  const a0 = turntable(0, 91, 0.5, -30), a1 = turntable(90, 91, 0.5, -30), mid = turntable(45, 91, 0.5, -30);
+  assert.ok(Math.abs(a0 - (-30 * Math.PI) / 180) < 1e-9); assert.ok(Math.abs(a1 - a0 - Math.PI) < 1e-9); assert.ok(Math.abs(mid - (a0 + a1) / 2) < 1e-9);
+  assert.ok(fitDistance(2) > fitDistance(1)); assert.ok(Math.abs(fitDistance(1, 30, 1) - 1 / Math.sin((15 * Math.PI) / 180)) < 1e-9);
+});

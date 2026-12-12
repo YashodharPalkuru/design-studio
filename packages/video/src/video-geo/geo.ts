@@ -81,3 +81,8 @@ export function projectToScreen(lngLat: [number, number], camera: { center: [num
   const scale = TILE * 2 ** camera.zoom; const c = mercator(camera.center), m = mercator(lngLat);
   return [width / 2 + (m[0] - c[0]) * scale, height / 2 + (m[1] - c[1]) * scale];
 }
+
+/** Turntable angle (radians) at a frame: `turns` full turns over the scene, starting at `from` degrees. Linear: a turntable does not ease. */
+export const turntable = (frame: number, total: number, turns = 0.5, from = -30) => from * DEG + (frame / Math.max(1, total - 1)) * turns * 2 * Math.PI;
+/** Camera distance that fits a sphere of radius r in a vertical field of view (degrees) with `margin` (1.2 = 20% air). */
+export const fitDistance = (r: number, fov = 30, margin = 1.25) => (r * margin) / Math.sin((fov * DEG) / 2);

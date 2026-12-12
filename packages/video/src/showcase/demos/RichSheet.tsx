@@ -12,6 +12,7 @@ import { Annotate, HandLabel, Puppet, Headline, Grade } from '../../video-core/r
 import { Parallax, LineChart, Pictogram } from '../../video-core/rich/scene.tsx';
 import { Character } from '../../video-core/rich/character.tsx';
 import { POSES, COSTUMES } from '../../video-core/rich/poses.ts';
+import { Object3D } from '../../video-geo/object.tsx';
 import type { GroundName } from '../../video-core/grounds.ts';
 import type { TransitionName } from '../../video-core/motion/transitions.ts';
 
@@ -94,6 +95,15 @@ const presenter = (
   </Scene>
 );
 
+const object3d = (
+  <Scene ground="blueprint">
+    <Object3D shape="gear" look="edges" turns={0.25} from={-40} lean={62} box={{ x: 760, y: 120, w: 1000, h: 840 }} />
+    <Headline text="One gear set the *pace*" at={0} box={{ x: 150, y: 380, w: 640, h: 300 }} size={96} />
+    <Annotate kind="arrow" box={{ x: 640, y: 760, w: 300, h: -120 }} at={600} />
+    <HandLabel x={260} y={770} at={700} size={56}>12 teeth, no more</HandLabel>
+  </Scene>
+);
+
 const A = <Scene ground="paper"><MediaSplit at={-5000} media={{ src: P + 'sample-photo.jpg' }} kicker="Scene A" title="A tower on a hill, 1958" accent="1958" body="The outgoing scene." /></Scene>;
 const B = <Scene ground="ink"><Title at={-5000} text="Scene B arrives" kicker="Next" /></Scene>;
 /** Out half over the first frames (the scene is `out` frames long), in half after: shows both sides of one cut. */
@@ -114,6 +124,7 @@ export function RichSheet({ demo = 'notes' }: { demo?: string }) {
   if (demo === 'puppets') return puppets;
   if (demo === 'headline') return headline;
   if (demo === 'parallax') return parallax;
+  if (demo === 'object3d') return object3d;
   if (demo === 'poses') return poses;
   if (demo === 'presenter') return presenter;
   if (demo === 'line') return line;
