@@ -1,6 +1,7 @@
 // Pure theme resolver: tokens + mode + lang + frame size -> ready-to-use values. No React, so Node tests can import it.
 import tokens, { scriptOf, type Lang, type Mode, type TypeName, type EaseName, type ColorSet } from './tokens.ts';
 import { bezier } from '../core/motion.js';
+import { resolveGround, type GroundName, type Texture } from './grounds.ts';
 
 export type TextStyle = {
   fontFamily: string; fontSize: number; fontWeight: number; lineHeight: number;
@@ -8,7 +9,9 @@ export type TextStyle = {
 };
 
 export type VideoTheme = {
-  mode: Mode; lang: Lang; width: number; height: number; s: number; vertical: boolean;
+  mode: Mode; lang: Lang; width: number;
+  /** The scene's ground (grounds.ts) and its default texture. `undefined` = the plain light/dark mode palette. */
+  ground?: GroundName; texture: Texture; height: number; s: number; vertical: boolean;
   /** The language uses Latin metrics (en, es, de... or any script registered with latin: true). */
   latin: boolean;
   c: ColorSet; shadow: (typeof tokens.shadow)[Mode];
@@ -54,7 +57,10 @@ export function verticalSafe(width: number, height: number, px: (n: number) => n
 }
 
 /** Theme for one frame size. `colors` overrides the mode's palette, `fonts` the families (a channel's brand). */
-export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies }): VideoTheme {
+export function buildTheme({ mode: modeIn = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts, ground }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies; ground?: GroundName }): VideoTheme {
+  // A ground sets the mode and its own background keys; brand colours sit between (grounds.ts).
+  const g = ground ? resolveGround(ground, colors) : null;
+  const mode: Mode = g ? g.mode : modeIn;
   const vertical = height > width;
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
@@ -76,8 +82,8 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
   };
   const m = tokens.grid.margin;
   return {
-    mode, lang, latin: sc.latin, width, height, s, vertical, fps,
-    c: { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
+    mode, ground, texture: g ? g.texture : 'dots', lang, latin: sc.latin, width, height, s, vertical, fps,
+    c: g ? g.colors : { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
     px, space: (k) => px(tokens.space[k]), font, text, ease: eases,
     ms: (ms) => (ms === 0 ? 0 : ms < 0 ? Math.round((ms * fps) / 1000) : Math.max(1, Math.round((ms * fps) / 1000))),
     safe: vertical ? verticalSafe(width, height, px) : { x: px(m), y: px(96), w: width - 2 * px(m), h: height - 2 * px(96) },

@@ -6,20 +6,74 @@ import { useVideo, useEnter, useProgress, useSpring, useStart, type At } from '.
 import { INDIAN_GROUPING_LANGS } from '../data-viz/format.ts';
 import { Positioned, words, type Box } from './layout.tsx';
 
-/** Dot-grid ground. Dots fade in from the centre outwards; `drift` slowly pans the grid. */
-export function Ground({ variant = 'dots', drift = true, tone = 'bg' }: { variant?: 'dots' | 'plain'; drift?: boolean; tone?: 'bg' | 'surface' }) {
+/**
+ * The scene's background. Colour comes from the scene's ground (VideoProvider ground, grounds.ts); the texture defaults
+ * to the ground's own (paper/ink: dots, blueprint: grid, deep: circuit, accent/photo: none). `variant` overrides it:
+ * 'plain' = flat colour. `drift` slowly pans dots and grid. `grain` adds a faint paper-like noise over any texture.
+ */
+export function Ground({ variant, drift = true, tone = 'bg', grain }: { variant?: 'dots' | 'plain' | 'grid' | 'circuit' | 'none'; drift?: boolean; tone?: 'bg' | 'surface'; grain?: boolean }) {
   const t = useVideo(); const frame = useCurrentFrame();
+  const tex = variant === 'plain' ? 'none' : variant ?? t.texture;
   const sp = t.px(tokens.grid.dot.spacing); const r = t.px(tokens.grid.dot.radius);
   const off = drift ? (frame * t.px(0.25)) % sp : 0;
+  const cell = sp * 2; const goff = drift ? (frame * t.px(0.25)) % cell : 0;
   return (
     <AbsoluteFill style={{ background: tone === 'surface' ? t.c.surface : t.c.bg }}>
-      {variant === 'dots' && (
+      {tex === 'dots' && (
         <AbsoluteFill style={{
           backgroundImage: `radial-gradient(circle, ${t.c.dot} ${r}px, transparent ${r + 0.8}px)`,
           backgroundSize: `${sp}px ${sp}px`, backgroundPosition: `${sp / 2 - off}px ${sp / 2}px`,
         }} />
       )}
+      {tex === 'grid' && (
+        <AbsoluteFill style={{
+          backgroundImage: `linear-gradient(${t.c.line} ${t.px(2)}px, transparent ${t.px(2)}px), linear-gradient(90deg, ${t.c.line} ${t.px(2)}px, transparent ${t.px(2)}px), linear-gradient(${t.c.dot} 1px, transparent 1px), linear-gradient(90deg, ${t.c.dot} 1px, transparent 1px)`,
+          backgroundSize: `${cell * 4}px ${cell * 4}px, ${cell * 4}px ${cell * 4}px, ${cell}px ${cell}px, ${cell}px ${cell}px`,
+          backgroundPosition: `${-goff}px 0`,
+        }} />
+      )}
+      {tex === 'circuit' && <CircuitTexture />}
+      {grain && <Grain />}
     </AbsoluteFill>
+  );
+}
+
+/** Deterministic circuit traces (same layout every frame and every render): right-angle runs ending in pads. */
+function CircuitTexture() {
+  const t = useVideo(); const { width: W, height: H } = t;
+  const paths = React.useMemo(() => {
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const step = t.px(60); const out: { d: string; x: number; y: number }[] = [];
+    for (let i = 0; i < 46; i++) {
+      let x = Math.round((rnd() * W) / step) * step; let y = Math.round((rnd() * H) / step) * step; let d = `M${x} ${y}`;
+      for (let k = 0; k < 3 + Math.floor(rnd() * 3); k++) {
+        if (rnd() < 0.5) x += step * (1 + Math.floor(rnd() * 3)) * (rnd() < 0.5 ? -1 : 1); else y += step * (1 + Math.floor(rnd() * 2)) * (rnd() < 0.5 ? -1 : 1);
+        d += ` L${x} ${y}`;
+      }
+      out.push({ d, x, y });
+    }
+    return out;
+  }, [W, H, t]);
+  return (
+    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+      {paths.map((p, i) => (
+        <g key={i} stroke={t.c.line} strokeWidth={t.px(3)} fill="none">
+          <path d={p.d} />
+          <circle cx={p.x} cy={p.y} r={t.px(7)} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Faint static noise (feTurbulence), like paper or film. Same every frame. */
+function Grain() {
+  const t = useVideo();
+  return (
+    <svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, opacity: t.mode === 'light' ? 0.07 : 0.05, mixBlendMode: t.mode === 'light' ? 'multiply' : 'screen' }}>
+      <filter id="vc-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter="url(#vc-grain)" />
+    </svg>
   );
 }
 
