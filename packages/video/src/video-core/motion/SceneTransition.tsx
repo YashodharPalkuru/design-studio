@@ -43,8 +43,8 @@ function WhipBlur({ amount }: { amount: number }) {
   return <svg width={0} height={0} style={{ position: 'absolute' }}><filter id={`whipblur-${Math.round(amount * 1000)}`} x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${(amount * t.width).toFixed(1)} 0`} /></filter></svg>;
 }
 
-const TEAR_N = 28;
-const TEAR_L = tornEdge(TEAR_N, 11), TEAR_R = tornEdge(TEAR_N, 23);
+const TEAR_N = 72;
+const TEAR_L = tornEdge(TEAR_N, 11), TEAR_R = tornEdge(TEAR_N, 23), TEAR_L2 = tornEdge(TEAR_N, 41), TEAR_R2 = tornEdge(TEAR_N, 57);
 
 function Cover({ f }: { f: TransitionFrame }) {
   const t = useVideo(); const c = f.cover!;
@@ -53,9 +53,12 @@ function Cover({ f }: { f: TransitionFrame }) {
     const rag = t.px(26); const right = c.x * t.width, left = (c.x - 1.3) * t.width;
     const edge = (x: number, e: number[], rev: boolean) => (rev ? [...e.keys()].reverse() : [...e.keys()]).map((i) => `${(x + e[i] * rag).toFixed(1)},${((i / TEAR_N) * t.height).toFixed(1)}`).join(' ');
     const pts = `${edge(left, TEAR_L, false)} ${edge(right, TEAR_R, true)}`;
-    const paper = t.mode === 'dark' ? '#EDE6D6' : '#FFFFFF';
+    // The torn lip: the paper's rough inner fibre shows as a paler band outside the printed face, with its own ragged line.
+    const lip = t.px(16); const fibre = `${edge(left - lip, TEAR_L2, false)} ${edge(right + lip, TEAR_R2, true)}`;
+    const paper = t.mode === 'dark' ? '#EDE6D6' : '#FBF7EE';
     return (
       <AbsoluteFill><svg width={t.width} height={t.height} style={{ position: 'absolute', inset: 0, overflow: 'visible', filter: `drop-shadow(${t.px(-14)}px 0 ${t.px(18)}px rgba(0,0,0,0.28)) drop-shadow(${t.px(14)}px 0 ${t.px(18)}px rgba(0,0,0,0.28))` }}>
+        <polygon points={fibre} fill={t.mode === 'dark' ? '#FFFDF6' : '#F1EADB'} />
         <polygon points={pts} fill={paper} />
       </svg></AbsoluteFill>
     );

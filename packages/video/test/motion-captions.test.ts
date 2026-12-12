@@ -30,7 +30,7 @@ test('transitions: untouched away from the cut, fully hidden at the cut', () => 
       if (name === 'cut') continue;
       const cut = transitionFrame(name, phase, phase === 'out' ? 1 : 0);
       const hidden = cut.opacity === 0 || cut.cover?.kind === 'dots' && cut.cover.amount === 1 || /circle\(0\.000%|inset\(0 0 0 100\.000%\)|inset\(0 100\.000% 0 0\)/.test(cut.clip ?? '')
-        || Math.abs(cut.tx) >= 1 // whip: the scene is off the frame
+        || Math.abs(cut.tx) >= 1 || Math.abs(cut.ty ?? 0) >= 1 // whip, push: the scene is off the frame
         || cut.cover?.kind === 'tear' && cut.cover.x >= 1.1 && cut.cover.x - 1.3 <= -0.1; // tear: the sheet spans the frame
       assert.ok(hidden, `${name} ${phase} hides the scene at the cut`);
     }

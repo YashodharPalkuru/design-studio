@@ -1,7 +1,7 @@
 // The "made by a person" layer: marker notes over a picture, paper cutouts that move like puppets, headlines with an
 // italic serif accent, and a film grade that ties mixed media into one look.
 //   Annotate   a hand-drawn circle, underline, arrow, box, bracket, cross, tick or scribble that draws on at a cue
-//   HandLabel  a short note in the accent serif, set at a slight angle (pairs with an Annotate arrow)
+//   HandLabel  a short note in the marker handwriting face, set at a slight angle (pairs with an Annotate arrow)
 //   Puppet     wraps a Cutout/Photo/anything: slides, drops, flips or swings in, casts a paper shadow, and "boils" on twos
 //   Headline   words rise in one at a time; *starred* words switch to the italic serif in the accent colour
 //   Grade      grain, vignette and a tint over the whole scene (one per scene, above the content)
@@ -13,7 +13,7 @@ import { useBox, type Box } from '../components/layout.tsx';
 import { boil, handPaths, pathWeight, seedOf, type HandKind, type RBox } from './hand.ts';
 
 type Tone = 'accent' | 'ink' | 'paper';
-const useTone = (tone: Tone) => { const t = useVideo(); return tone === 'accent' ? t.c.accent : tone === 'paper' ? t.c.onAccent : t.c.ink; };
+const useTone = (tone: Tone) => { const t = useVideo(); return tone === 'accent' ? t.c.accentText : tone === 'paper' ? t.c.onAccent : t.c.ink; };
 
 /**
  * A marker mark over the frame. `box` is in 1080-reference px: the thing to circle/underline/box, or for an arrow the
@@ -44,14 +44,14 @@ export function Annotate({ kind = 'circle', box, at, ms, tone = 'accent', weight
   );
 }
 
-/** A handwritten-feeling note: accent serif italic, a few degrees off level. x/y in 1080-reference px (top-left of the text). */
+/** A marker note in the handwriting face, a few degrees off level. One red for marks and notes on every ground (accentText). x/y in 1080-reference px (top-left of the text). */
 export function HandLabel({ children, x, y, at, size = 54, rotate = -4, tone = 'accent', align = 'left', maxWidth }: { children: React.ReactNode; x: number; y: number; at?: At; size?: number; rotate?: number; tone?: Tone; align?: 'left' | 'center' | 'right'; maxWidth?: number }) {
   const t = useVideo(); const start = useStart(at); const p = useProgress(start, tokens.motion.duration.base, 'enter'); const color = useTone(tone);
   if (p <= 0) return null;
   return (
     <div style={{
       position: 'absolute', left: t.px(x), top: t.px(y), maxWidth: maxWidth ? t.px(maxWidth) : undefined, color, textAlign: align,
-      fontFamily: t.font.serif, fontStyle: t.latin ? 'italic' : 'normal', fontSize: t.px(size * (t.latin ? 1 : 0.8)), lineHeight: t.latin ? 1.05 : 1.4, letterSpacing: t.latin ? '-0.01em' : 0,
+      fontFamily: t.font.hand, fontWeight: 600, fontSize: t.px(size * (t.latin ? 1.22 : 0.8)), lineHeight: t.latin ? 0.95 : 1.4, textWrap: 'balance' as never,
       transform: `translate(${align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0'}, ${(1 - p) * t.px(10)}px) rotate(${rotate}deg)`, transformOrigin: align === 'right' ? '100% 50%' : '0 50%', opacity: p,
     }}>{children}</div>
   );
@@ -121,7 +121,7 @@ export function Headline({ text, at, box, size = 120, align = 'left', step = 70,
           <span key={i} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom', paddingBottom: '0.14em', marginBottom: '-0.14em', paddingRight: serif ? '0.06em' : 0, marginRight: '0.24em' }}>
             <span style={{
               display: 'inline-block', transform: `translateY(${(1 - p) * 105}%) rotate(${(1 - p) * (w.accent ? -3 : 0)}deg)`, transformOrigin: '0 100%',
-              ...(w.accent ? { color: t.c.accentText } : {}), ...(serif ? { fontFamily: t.font.serif, fontStyle: 'italic', fontWeight: 400, fontSize: '1.16em', letterSpacing: '-0.01em', lineHeight: 0.9 } : {}),
+              ...(w.accent ? { color: t.c.accentText } : {}), ...(serif ? { fontFamily: t.font.serif, fontStyle: 'italic', fontWeight: 400, fontSize: '1.22em', letterSpacing: '-0.005em', lineHeight: 0.9, WebkitTextStroke: `${t.ground === 'accent' ? 0.03 : 0.014}em currentColor` } : {}),
             }}>{w.w}</span>
           </span>
         );
@@ -140,10 +140,13 @@ export const LOOKS = {
 export type Look = keyof typeof LOOKS;
 
 /**
- * Film grade over a scene. Put it last (above the content). `grain` and `vignette` are 0..1. Grain is redrawn 12 times
+ * Film grade. Wrap the media in it (`<Grade look="sepia"><Photo .../></Grade>`) and put type after it, so text and the
+ * accent keep their colours. Without children it grades everything below it (footage-only scenes). `grain` and `vignette` are 0..1. Grain is redrawn 12 times
  * a second so it shimmers like film without boiling every frame; `still` freezes it (thumbnails, stills).
  */
-export function Grade({ look = 'none', grain = 0.35, vignette = 0.3, still = false }: { look?: Look; grain?: number; vignette?: number; still?: boolean }) {
+export function Grade({ look = 'none', grain = 0.35, vignette = 0.3, still = false, children }: { look?: Look; grain?: number; vignette?: number; still?: boolean; children?: React.ReactNode }) {
+  // With children: grade only what is inside (the photo, the footage), so type and the red accent placed after it keep their exact colours.
+  if (children) return <AbsoluteFill style={{ isolation: 'isolate' }}>{children}<Grade look={look} grain={grain} vignette={vignette} still={still} /></AbsoluteFill>;
   const t = useVideo(); const frame = useCurrentFrame(); const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const l = LOOKS[look]; const seed = still ? 3 : 3 + Math.floor((frame / t.fps) * 12);
   return (

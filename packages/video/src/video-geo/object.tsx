@@ -40,8 +40,10 @@ function primitive(shape: Shape): THREE.BufferGeometry {
     case 'torus': return new THREE.TorusGeometry(0.75, 0.28, 24, 64);
     case 'gear': {
       const s = new THREE.Shape(); const teeth = 12;
-      for (let i = 0; i < teeth * 4; i++) { const a = (i / (teeth * 4)) * Math.PI * 2; const r = i % 4 < 2 ? 1 : 0.8; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
-      s.closePath(); const hole = new THREE.Path(); hole.absarc(0, 0, 0.3, 0, Math.PI * 2, true); s.holes.push(hole);
+      // One tooth = root, flank up, flat tip, flank down: tips narrower than roots, every tooth identical.
+      const step = (Math.PI * 2) / teeth; const at = (a: number, r: number, first = false) => s[first ? 'moveTo' : 'lineTo'](Math.cos(a) * r, Math.sin(a) * r);
+      for (let i = 0; i < teeth; i++) { const a = i * step; at(a, 0.8, i === 0); at(a + step * 0.16, 1); at(a + step * 0.44, 1); at(a + step * 0.6, 0.8); }
+      s.closePath(); const hole = new THREE.Path(); hole.absarc(0, 0, 0.26, 0, Math.PI * 2, true); s.holes.push(hole);
       const g = new THREE.ExtrudeGeometry(s, { depth: 0.35, bevelEnabled: false }); g.center(); return g;
     }
     default: return new THREE.BoxGeometry(1.3, 1.3, 1.3);
@@ -89,15 +91,17 @@ export function Object3D({ model, shape = 'box', accentParts = [], turns = 0.5, 
   const t = useVideo(); const frame = useCurrentFrame(); const { durationInFrames } = useVideoConfig(); const start = useStart(at);
   const [radius, setRadius] = useState(1);
   const b = box ? { x: t.px(box.x), y: t.px(box.y), w: t.px(box.w), h: t.px(box.h) } : { x: 0, y: 0, w: t.width, h: t.height };
-  const colors = useMemo(() => ({ base: t.mode === 'dark' ? t.c.ink3 : '#FFFFFF', accent: t.c.accent, ink: t.c.ink }), [t.mode, t.c.surface2, t.c.accent, t.c.ink]);
+  const colors = useMemo(() => ({ base: t.mode === 'dark' ? '#E9E2D2' : '#FFFFFF', accent: t.c.accent, ink: t.mode === 'dark' ? '#111111' : t.c.ink }), [t.mode, t.c.surface2, t.c.accent, t.c.ink]);
   const dist = fitDistance(radius, fov, 0.92); const p = (pitch * Math.PI) / 180;
   const pos: [number, number, number] = [0, Math.sin(p) * dist, Math.cos(p) * dist];
   const enter = t.ease.enter(Math.min(1, Math.max(0, (frame - start) / t.ms(400))));
   return (
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, opacity: enter, transform: `scale(${0.94 + 0.06 * enter})` }}>
+      {/* Contact shadow: the object sits on the ground instead of floating in it. */}
+      <div style={{ position: 'absolute', left: '20%', right: '20%', bottom: '13%', height: '12%', background: `radial-gradient(ellipse at center, rgba(0,0,0,${t.mode === 'dark' ? 0.5 : 0.2}) 0%, rgba(0,0,0,0) 68%)` }} />
       <ThreeCanvas width={b.w} height={b.h} camera={{ fov, position: pos, near: 0.01, far: 1000 }}>
         <CameraRig pos={pos} />
-        <ambientLight intensity={1.5} /><directionalLight position={[3, 6, 5]} intensity={2.4} /><directionalLight position={[-4, 1, 2]} intensity={0.6} />
+        <ambientLight intensity={1.1} /><directionalLight position={[3, 6, 5]} intensity={2.6} /><directionalLight position={[-4, 1, 2]} intensity={0.4} />
         <Model model={model} shape={shape} angle={turntable(frame, durationInFrames, turns, from)} lean={(-lean * Math.PI) / 180} colors={colors} look={look} accentParts={accentParts} onRadius={setRadius} lineWidth={Math.max(2, t.px(3.5))} size={[b.w, b.h]} />
       </ThreeCanvas>
     </div>

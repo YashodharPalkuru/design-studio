@@ -26,5 +26,5 @@ export { Annotate, HandLabel, Puppet, Headline, Grade, headlineWords, LOOKS, PUP
 export { handPaths, roughEllipse, roughLine, smooth, monotone, rng, seedOf, boil, tornEdge, pathWeight, HAND_KINDS, type HandKind, type RBox } from './rich/hand.ts';
 export { Parallax, LineChart, Pictogram, type ParallaxLayer, type LinePoint } from './rich/scene.tsx';
 export { parallaxLayer, depthBlur, niceTicks, plotPoints, pictogramCells, CAMERA_MOVES, type CameraMove } from './rich/depth.ts';
-export { Character } from './rich/character.tsx';
-export { POSES, POSE_DEFS, COSTUMES, blendPose, blinking, type Pose, type Costume, type PoseDef } from './rich/poses.ts';
+export { Character, PointerHand } from './rich/character.tsx';
+export { POSES, POSE_DEFS, POSE_USE, POSE_FACE, EXPRESSIONS, OUTFITS, OUTFIT_TOPICS, PRESENTER_LOOKS, PRESENTER_COLORS, blendPose, blinking, mouthOpen, type PoseName, type Pose, type Expression, type Outfit, type PresenterLook, type HairStyle } from './rich/poses.ts';
