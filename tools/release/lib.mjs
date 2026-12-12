@@ -31,7 +31,8 @@ export const PACKAGES = {
     required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/node.mjs', 'assets/fonts/video-core/inter-latin-400-normal.woff2'],
     smoke: true,
     maxKB: 1700,
-    dependencies: {}, // fonts are bundled; remotion, @remotion/fonts, react are peers
+    // fonts are bundled; remotion, @remotion/fonts, react are peers. @remotion/gif draws <Gif> (same pin as packages/video).
+    dependencies: { '@remotion/gif': '4.0.549' },
     changelog: (v) => new RegExp(`@studio/video-core\x60? ${esc(v)}\\b`),
   },
   '@studio/video-math': {
