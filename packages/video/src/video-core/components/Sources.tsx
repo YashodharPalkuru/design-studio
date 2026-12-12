@@ -36,7 +36,7 @@ function Head({ title, count, start }: { title: string; count: number; start: nu
 
 /* ---------- evidence: documents with the supporting sentence highlighted ---------- */
 function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 110, h: 880 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 110, h: 880 });
   // Sources with a quote first, then primary; at most 3 documents, the rest are named in the footer.
   const ranked = [...items].sort((a, c) => score(c) - score(a));
   const docs = ranked.slice(0, Math.min(3, items.length)); const rest = ranked.slice(docs.length);
@@ -95,7 +95,7 @@ function Doc({ it, left, top, w, h, tilt, start }: { it: SourceItem; left: numbe
 
 /* ---------- index: big count + publishers ---------- */
 function SourcesIndex({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 170, h: 760 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 170, h: 760 });
   const groups = [...items.reduce((m, it) => m.set(it.publisher, [...(m.get(it.publisher) ?? []), it]), new Map<string, SourceItem[]>())];
   const leftW = t.px(560); const rightX = leftW + t.px(120); const rightW = b.w - rightX;
   const rowH = Math.min(b.h / groups.length, t.px(170));
@@ -140,7 +140,7 @@ function IndexRow({ pub, list, left, top, w, h, start }: { pub: string; list: So
 
 /* ---------- list: v1 numbered list ---------- */
 function SourcesList({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 150, h: 800 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 150, h: 800 });
   const head = t.px(120); const foot = note ? t.px(72) : 0;
   const cols = items.length > 5 ? 2 : 1; const perCol = Math.ceil(items.length / cols);
   const gap = t.space(8); const colW = (b.w - gap * (cols - 1)) / cols;

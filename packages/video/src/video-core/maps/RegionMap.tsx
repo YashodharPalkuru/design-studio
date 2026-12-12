@@ -60,7 +60,7 @@ export function RegionMap({ map: id, highlight = [], values, legend, zoom = [], 
   const t = useVideo(); const start = useStart(at, 0);
   const map = MAPS[id];
   if (!map) throw new Error(`RegionMap: unknown map "${id}" (built in: india, us; add more with registerMap)`);
-  const outer = useBox(box ?? { y: 80, h: 920 });
+  const outer = useBox(box, { y: 80, h: 920 });
   // Title above and legend below get their own bands so they never sit on the map.
   const top = title ? t.px(80) : 0; const bottom = values ? t.px(100) : 0;
   const b = { x: outer.x, y: outer.y + top, w: outer.w, h: outer.h - top - bottom };

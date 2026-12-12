@@ -1,5 +1,5 @@
 // Caption styles, safe zones and contrast. Pure (no React) so Node tests can check them.
-import tokens, { scriptOf, type Lang, type Mode, type BuiltInScript } from '../tokens.ts';
+import tokens, { scriptOf, type Lang, type Mode, type BuiltInScript, type ColorSet } from '../tokens.ts';
 import { contrast, ensureContrast, over } from '../../core/color.js';
 
 export const CAPTION_STYLES = ['karaoke', 'build', 'standard'] as const;
@@ -66,9 +66,9 @@ export function charsPerLine(style: CaptionStyleName, lang: Lang, format: Format
   return format === 'landscape' && style === 'standard' ? Math.min(n, 42) : n; // 42 = docs/video.md caption rule
 }
 
-/** Colours per mode. Box is translucent so footage shows through; contrast is checked against white AND black behind it. */
-export function captionPalette(mode: Mode) {
-  const c = tokens.color[mode];
+/** Colours per mode (and brand overrides). Box is translucent so footage shows through; contrast is checked against white AND black behind it. */
+export function captionPalette(mode: Mode, brand?: Partial<ColorSet>) {
+  const c = { ...tokens.color[mode], ...brand }; // brand = VideoProvider colors (the channel's accent on the pill)
   const box = mode === 'dark' ? '#111111E6' : '#FFFFFFEB'; // 90% / 92% (same as the v1 Caption)
   const worst = (fg: string) => Math.min(contrast(fg, over(box, '#FFFFFF')), contrast(fg, over(box, '#000000')));
   // Fix accent text in place if the box would push it under 4.5:1 (keeps hue).

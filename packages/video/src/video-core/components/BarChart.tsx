@@ -7,7 +7,7 @@ export type Bar = { label: string; value: number; display?: string; highlight?: 
 
 /** Horizontal bars grow in with a stagger. scale 'log' for counts spanning orders of magnitude (axis note shown). */
 export function BarChart({ bars, scale = 'linear', title, note, at, box }: { bars: Bar[]; scale?: 'linear' | 'log'; title?: string; note?: string; at?: At; box?: Box }) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 220, h: 640 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 220, h: 640 });
   const max = Math.max(...bars.map((x) => x.value));
   const min = Math.min(...bars.map((x) => x.value));
   const f = (v: number) => (scale === 'log' ? (Math.log10(v) - Math.log10(min) * 0.9) / (Math.log10(max) - Math.log10(min) * 0.9) : v / max);

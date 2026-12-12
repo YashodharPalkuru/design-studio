@@ -41,6 +41,18 @@ export function fontStacks(lang: Lang, families: FontFamilies = {}) {
   };
 }
 
+/**
+ * Content area of a vertical frame (Shorts): below the top 15% (search bar, channel name), above the burned-in caption
+ * band, which sits on the bottom UI zone (33%, see captions/style.ts SAFE). Sides 9% (the right-hand buttons sit lower,
+ * beside the captions). 1080x1920: x 98, y 288, w 884, h 701.
+ */
+export const VERTICAL_CAPTION_BAND = 240; // 2 caption lines + box padding + gap, px at the 1080 edge
+export function verticalSafe(width: number, height: number, px: (n: number) => number) {
+  const x = Math.ceil(width * 0.09), y = Math.ceil(height * 0.15);
+  const bottom = height * (1 - 0.33) - height * 0.03 - px(VERTICAL_CAPTION_BAND);
+  return { x, y, w: width - 2 * x, h: Math.round(bottom - y) };
+}
+
 /** Theme for one frame size. `colors` overrides the mode's palette, `fonts` the families (a channel's brand). */
 export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies }): VideoTheme {
   const vertical = height > width;
@@ -68,7 +80,7 @@ export function buildTheme({ mode = 'light', lang = 'en', width = 1920, height =
     c: { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
     px, space: (k) => px(tokens.space[k]), font, text, ease: eases,
     ms: (ms) => (ms === 0 ? 0 : ms < 0 ? Math.round((ms * fps) / 1000) : Math.max(1, Math.round((ms * fps) / 1000))),
-    safe: vertical ? { x: px(64), y: px(260), w: width - 2 * px(64), h: height - px(260) - px(420) } : { x: px(m), y: px(96), w: width - 2 * px(m), h: height - 2 * px(96) },
+    safe: vertical ? verticalSafe(width, height, px) : { x: px(m), y: px(96), w: width - 2 * px(m), h: height - 2 * px(96) },
   };
 }
 

@@ -115,7 +115,7 @@ export type UnitConvertProps = { value: number; from: string; to: string | strin
 
 /** "5 mi → 8.047 km": source on the left, arrow draws, each target counts up in turn. Rate line underneath (with date for money). */
 export function UnitConvert({ value, from, to, rate, decimals, compact, showRate = true, label, at, box }: UnitConvertProps) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 240, h: 600 });
   const targets = Array.isArray(to) ? to : [to];
   const fmt = (v: number, u: string, d?: number) => {
     const money = isMoney(u);
@@ -191,7 +191,7 @@ function ratioText(a: number, b: number, lang: Lang) {
 }
 
 function Stairs({ steps, unit, currency, ratios = true, title, stepMs = 1200, at, box }: ScaleLadderProps) {
-  const t = useVideo(); const start = useStart(at, 200); const b = useBox(box ?? { y: 200, h: 700 });
+  const t = useVideo(); const start = useStart(at, 200); const b = useBox(box, { y: 200, h: 700 });
   const starts = useStepStarts(steps, start, stepMs);
   const logs = steps.map((s) => Math.log10(Math.max(s.value, 1e-300)));
   const lo = Math.min(...logs), hi = Math.max(...logs);
@@ -227,7 +227,7 @@ function Stair({ s, x, w, base, h, start, text, ratio }: { s: LadderStep; i: num
 }
 
 function Squares({ steps, unit, currency, title, stepMs = 1600, at, box }: ScaleLadderProps) {
-  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box ?? { y: 160, h: 760 });
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box, { y: 160, h: 760 });
   const starts = useStepStarts(steps, start, stepMs);
   const sides = steps.map((s) => Math.sqrt(Math.max(s.value, 0))); // area-true: side ∝ √value
   // Zoom: the view fits the largest square landed so far; eases between steps.
