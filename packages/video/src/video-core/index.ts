@@ -22,3 +22,5 @@ export * from './captions/index.ts';
 export { Photo, Cutout, Broll, Gif, Credit, useTreatment, mediaSrc, type MediaFrame, type KenBurns } from './media/components.tsx';
 export { treatment, TREATMENTS, duotoneTables, greyMatrix, scrimFor, type Treatment, type TreatmentDef } from './media/treatments.ts';
 export { Media, MediaSplit, FullBleed, PortraitQuote, Callouts, Compare, CardRow, PhotoTimeline, PinBoard, type MediaSpec } from './layouts/index.tsx';
+export { Annotate, HandLabel, Puppet, Headline, Grade, headlineWords, LOOKS, PUPPET_ENTERS, type Look, type PuppetEnter } from './rich/components.tsx';
+export { handPaths, roughEllipse, roughLine, smooth, rng, seedOf, boil, tornEdge, pathWeight, HAND_KINDS, type HandKind, type RBox } from './rich/hand.ts';

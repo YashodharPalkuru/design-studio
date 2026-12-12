@@ -15,7 +15,7 @@ const { speakable } = await import(pathToFileURL(join(pkg, 'src/showcase/storybo
 const story = JSON.parse(readFileSync(join(pkg, 'src/showcase/stories/demo.json'), 'utf8'));
 const faces = fontFiles.filter((f) => /Inter|Noto/.test(f.family)).map((f) => {
   const b64 = readFileSync(join(pkg, 'node_modules/@fontsource', f.pkg, 'files', f.file)).toString('base64');
-  return `@font-face{font-family:'${f.family}';font-weight:${f.weight};src:url(data:font/woff2;base64,${b64}) format('woff2');unicode-range:${f.unicodeRange}}`;
+  return `@font-face{font-family:'${f.family}';font-weight:${f.weight};${f.style ? `font-style:${f.style};` : ''}src:url(data:font/woff2;base64,${b64}) format('woff2');unicode-range:${f.unicodeRange}}`;
 }).join('\n');
 const stack = { en: "'Inter', sans-serif", hi: "'Inter', 'Noto Sans Devanagari', sans-serif", te: "'Inter', 'Noto Sans Telugu', sans-serif" };
 const browser = await chromium.launch(); const page = await browser.newPage();

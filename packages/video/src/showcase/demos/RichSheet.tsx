@@ -1,0 +1,78 @@
+// The "made by a person" layer on one reel per demo: marker notes, cutout puppets, kinetic headline, film grade and the
+// whip / push / tear transitions. Composition ShowcaseRich (prop demo). Sample media are generated placeholders.
+import React, { useEffect, useState } from 'react';
+import { AbsoluteFill, continueRender, delayRender } from 'remotion';
+import { VideoProvider } from '../../video-core/context.tsx';
+import { loadFonts } from '../../video-core/fonts.ts';
+import { Ground, Title } from '../../video-core/components/basics.tsx';
+import { Photo, Cutout } from '../../video-core/media/components.tsx';
+import { FullBleed, MediaSplit } from '../../video-core/layouts/index.tsx';
+import { SceneTransition } from '../../video-core/motion/SceneTransition.tsx';
+import { Annotate, HandLabel, Puppet, Headline, Grade } from '../../video-core/rich/components.tsx';
+import type { GroundName } from '../../video-core/grounds.ts';
+import type { TransitionName } from '../../video-core/motion/transitions.ts';
+
+const P = 'showcase/media/';
+export const RICH_FRAMES = 90;
+
+const Scene = ({ ground, children }: { ground: GroundName; children: React.ReactNode }) => <VideoProvider ground={ground} lang="en"><Ground drift={false} />{children}</VideoProvider>;
+
+const notes = (
+  <Scene ground="paper">
+    <Photo src={P + 'sample-object.jpg'} treatment="mono" frame="card" box={{ x: 150, y: 170, w: 980, h: 700 }} rotate={-1.5} at={0} />
+    <Annotate kind="circle" box={{ x: 520, y: 430, w: 250, h: 190 }} at={500} />
+    <Annotate kind="arrow" box={{ x: 1230, y: 330, w: -430, h: 150 }} at={1000} />
+    <HandLabel x={1250} y={240} at={1100} size={72}>this dial<br />did all the work</HandLabel>
+    <Headline text="One part *nobody* noticed" at={300} box={{ x: 1230, y: 520, w: 560, h: 300 }} size={84} />
+    <Annotate kind="underline" box={{ x: 1236, y: 690, w: 300, h: 86 }} at={1500} tone="ink" weight={5} />
+    <Annotate kind="tick" box={{ x: 1240, y: 868, w: 56, h: 50 }} at={1700} />
+    <HandLabel x={1322} y={862} at={1750} size={50} rotate={-2} tone="ink">checked against the patent</HandLabel>
+  </Scene>
+);
+
+const puppets = (
+  <Scene ground="ink">
+    <Headline text="Two people, *one* bad idea" at={0} box={{ x: 150, y: 110, w: 1500, h: 200 }} size={104} />
+    <Puppet box={{ x: 180, y: 360, w: 460, h: 620 }} at={200} enter="slide" from="left" rotate={-4}><Cutout src={P + 'sample-portrait.png'} box={{ x: 0, y: 0, w: 460, h: 620 }} at={-5000} /></Puppet>
+    <Puppet box={{ x: 1250, y: 380, w: 460, h: 600 }} at={500} enter="swing" rotate={5}><Cutout src={P + 'sample-portrait.png'} treatment="accent" box={{ x: 0, y: 0, w: 460, h: 600 }} at={-5000} /></Puppet>
+    <Puppet box={{ x: 760, y: 470, w: 400, h: 400 }} at={900} enter="drop" rotate={3}><Cutout src={P + 'sample-cutout.png'} box={{ x: 0, y: 0, w: 400, h: 400 }} at={-5000} /></Puppet>
+    <Annotate kind="cross" box={{ x: 820, y: 520, w: 280, h: 280 }} at={1700} weight={12} />
+    <HandLabel x={960} y={900} at={1900} align="center" size={64} tone="paper">never shipped</HandLabel>
+  </Scene>
+);
+
+const headline = (
+  <Scene ground="accent">
+    <Headline text="The whole internet ran through *one* room" at={100} box={{ x: 180, y: 300, w: 1560, h: 500 }} size={170} align="center" tone="paper" />
+  </Scene>
+);
+
+const grade = (look: 'sepia' | 'warm' | 'cool' | 'noir') => (
+  <Scene ground="photo">
+    <FullBleed at={-5000} media={{ src: P + 'sample-photo.jpg', treatment: 'none' }} kicker={`Grade: ${look}`} title="Same photo, a different year" accent="year" />
+    <Grade look={look} grain={0.6} vignette={0.5} />
+  </Scene>
+);
+
+const A = <Scene ground="paper"><MediaSplit at={-5000} media={{ src: P + 'sample-photo.jpg' }} kicker="Scene A" title="A tower on a hill, 1958" accent="1958" body="The outgoing scene." /></Scene>;
+const B = <Scene ground="ink"><Title at={-5000} text="Scene B arrives" kicker="Next" /></Scene>;
+/** Out half over the first frames (the scene is `out` frames long), in half after: shows both sides of one cut. */
+const cut = (name: TransitionName, frame: number, half: number) => frame < half
+  ? <SceneTransition enter="cut" exit={name} duration={half}>{A}</SceneTransition>
+  : <ShiftFrames by={half}><SceneTransition enter={name} exit="cut" duration={RICH_FRAMES}>{B}</SceneTransition></ShiftFrames>;
+
+import { Sequence, useCurrentFrame } from 'remotion';
+const ShiftFrames = ({ by, children }: { by: number; children: React.ReactNode }) => <Sequence from={by}>{children}</Sequence>;
+function Cut({ name }: { name: TransitionName }) { const f = useCurrentFrame(); const half = 20; return <VideoProvider ground="ink" lang="en"><AbsoluteFill style={{ background: '#111' }}>{cut(name, f, half)}</AbsoluteFill></VideoProvider>; }
+
+export const RICH_DEMOS = ['notes', 'puppets', 'headline', 'grade-sepia', 'grade-cool', 'whip', 'push', 'tear'] as const;
+
+export function RichSheet({ demo = 'notes' }: { demo?: string }) {
+  const [h] = useState(() => delayRender('fonts'));
+  useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
+  if (demo === 'notes') return notes;
+  if (demo === 'puppets') return puppets;
+  if (demo === 'headline') return headline;
+  if (demo.startsWith('grade-')) return grade(demo.slice(6) as 'sepia');
+  return <Cut name={demo as TransitionName} />;
+}

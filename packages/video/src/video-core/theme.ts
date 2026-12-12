@@ -16,7 +16,7 @@ export type VideoTheme = {
   latin: boolean;
   c: ColorSet; shadow: (typeof tokens.shadow)[Mode];
   px: (n: number) => number; space: (k: keyof typeof tokens.space) => number;
-  font: { sans: string; mono: string; number: string; label: string };
+  font: { sans: string; mono: string; number: string; label: string; serif: string };
   text: (name: TypeName, opts?: { latin?: boolean }) => TextStyle;
   ease: Record<EaseName, (t: number) => number>;
   ms: (ms: number) => number; // ms -> frames
@@ -28,7 +28,7 @@ const q = (f: string) => `'${f}'`;
 const eases = Object.fromEntries(Object.entries(tokens.motion.ease).map(([k, v]) => [k, bezier(...(v as [number, number, number, number]))])) as Record<EaseName, (t: number) => number>;
 
 /** Font family overrides (a channel's brand fonts). Unset keys keep the Monodot defaults. `script` adds or replaces the face per language. */
-export type FontFamilies = { sans?: string; mono?: string; number?: string; script?: Record<string, string> };
+export type FontFamilies = { sans?: string; mono?: string; number?: string; serif?: string; script?: Record<string, string> };
 
 export function fontStacks(lang: Lang, families: FontFamilies = {}) {
   const script = families.script?.[lang] ?? scriptOf(lang).family;
@@ -37,6 +37,8 @@ export function fontStacks(lang: Lang, families: FontFamilies = {}) {
   const sans = [q(sansFace), ...scriptFace, 'sans-serif'].join(', ');
   return {
     sans,
+    // Accent serif: Latin only; other scripts fall back to their script face (set upright, coloured by the component).
+    serif: [q(families.serif ?? tokens.family.serif), ...scriptFace, 'serif'].join(', '),
     mono: [q(monoFace), 'monospace'].join(', '),
     // Labels: the mono face for Latin; Indic labels fall back to the script face (Space Mono has no Indic glyphs).
     label: [q(monoFace), ...scriptFace, 'monospace'].join(', '),

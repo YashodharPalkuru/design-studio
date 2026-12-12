@@ -50,6 +50,8 @@ export type ColorSet = { [K in keyof typeof color.light]: string };
 export const family = {
   sans: 'Inter',
   mono: 'Space Mono',
+  /** Accent serif for kinetic headlines and hand-labels (italic). Video only; never body text. */
+  serif: 'Instrument Serif',
   /** Big numbers. Space Grotesk matches Monodot's display face. 'doto' = the dot-matrix option. */
   number: { doto: 'Doto', grotesk: 'Space Grotesk' },
   script: { hi: 'Noto Sans Devanagari', te: 'Noto Sans Telugu' },

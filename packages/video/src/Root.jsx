@@ -11,6 +11,7 @@ import { IconSheet } from './showcase/demos/IconSheet.tsx';
 import { GroundSheet } from './showcase/demos/GroundSheet.tsx';
 import { MediaSheet } from './showcase/demos/MediaSheet.tsx';
 import { LayoutSheet } from './showcase/demos/LayoutSheet.tsx';
+import { RichSheet, RICH_FRAMES } from './showcase/demos/RichSheet.tsx';
 import { PartsReel } from './showcase/demos/PartsReel.tsx';
 import templates from './showcase/stories/templates.json';
 
@@ -37,6 +38,7 @@ export function Root() {
       <Still id="ShowcaseGround" component={GroundSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
+      <Composition id="ShowcaseRich" component={RichSheet} width={1920} height={1080} fps={30} durationInFrames={RICH_FRAMES} defaultProps={{ demo: 'notes' }} />
       <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ mode: 'light', page: 0 }} />
       <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{ mode: 'light' }} />
       <Composition id="ShowcaseTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
