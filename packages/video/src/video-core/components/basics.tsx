@@ -55,7 +55,8 @@ function CircuitTexture() {
     return out;
   }, [W, H, t]);
   return (
-    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+    // Traces stay in the outer band: the centre, where titles, numbers and cards sit, is masked quiet (design audit).
+    <svg width={W} height={H} style={{ position: 'absolute', inset: 0, maskImage: 'radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, black 100%)', WebkitMaskImage: 'radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, black 100%)' }}>
       {paths.map((p, i) => (
         <g key={i} stroke={t.c.line} strokeWidth={t.px(3)} fill="none">
           <path d={p.d} />

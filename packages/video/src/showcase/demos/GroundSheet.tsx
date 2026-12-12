@@ -4,7 +4,7 @@ import { continueRender, delayRender } from 'remotion';
 import { VideoProvider, OnCard, useVideo } from '../../video-core/context.tsx';
 import { loadFonts } from '../../video-core/fonts.ts';
 import { Ground } from '../../video-core/components/basics.tsx';
-import { grounds, type GroundName } from '../../video-core/grounds.ts';
+import { grounds, canonicalGround, type GroundName } from '../../video-core/grounds.ts';
 
 export function GroundSheet({ ground = 'paper' }: { ground?: GroundName }) {
   const [h] = useState(() => delayRender('fonts'));
@@ -31,9 +31,9 @@ function Body() {
 function Card({ g }: { g: GroundName }) {
   const t = useVideo();
   return (
-    <div style={{ position: 'absolute', right: t.safe.x, top: t.px(300), width: t.px(640), background: t.c.surface, borderRadius: t.px(28), padding: t.px(40), boxShadow: t.shadow.float }}>
+    <div style={{ position: 'absolute', right: t.safe.x, top: t.px(285), width: t.px(700), maxHeight: t.px(660), boxSizing: 'border-box', background: t.c.surface, borderRadius: t.px(28), padding: t.px(40), boxShadow: t.shadow.float }}>
       <div style={{ ...t.text('keyword'), color: t.c.ink }}>Card on {g}</div>
-      <div style={{ ...t.text('body'), color: t.c.ink2, marginTop: t.px(16) }}>{(grounds[g] as { use: string }).use}</div>
+      <div style={{ ...t.text('body'), color: t.c.ink2, marginTop: t.px(16), display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{(grounds[canonicalGround(g) as keyof typeof grounds] as { use: string }).use}</div>
       <div style={{ marginTop: t.px(28), display: 'inline-block', background: t.c.accent, color: t.c.onAccent, borderRadius: 999, padding: `${t.px(10)}px ${t.px(32)}px`, ...t.text('caption') }}>signal</div>
     </div>
   );
