@@ -4,6 +4,8 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+- video tokens: new `layout` group (stat column, hero-number cap height, card gap, leader length, reflow time, dead-hold limit, stages a minute, scene pads, narration words a minute), the numbers behind video-platform standard v1.1 §8. Additive; no visual change.
+
 ## video 0.3.0 (2026-12-12)
 
 @studio/video-core 0.3.0.

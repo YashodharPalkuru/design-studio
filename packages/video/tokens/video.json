@@ -82,5 +82,17 @@
     "box-radius": 8,
     "bottom": 0.1
   },
+  "layout": {
+    "$description": "Layout grammar (video-platform standard v1.1, docs/standard.md §8). Fractions of the frame unless px or ms (1080p reference).",
+    "stat-column": { "x": 0.552, "top": 0.37, "$description": "Every kicker + number card shares this x and top; clamp to title-safe." },
+    "hero-number": { "cap-min": 0.14, "cap-max": 0.17, "$description": "Cap height of a stat number as a share of frame height." },
+    "card-gap": { "min": 60, "$description": "px between a text card and the object it describes. No text on objects." },
+    "leader": { "max": 240, "$description": "px. A leader ends on its object, draws with its label, never crosses another object." },
+    "reflow": { "min": 600, "max": 1200, "$description": "ms. A lone object sits centred; one eased camera move makes room when a partner arrives." },
+    "hold": { "max-dead": 2000, "$description": "ms with nothing new on screen." },
+    "stages-per-minute": { "max": 5, "$description": "One stage per idea, built in place; new pieces join, the stage does not re-compose." },
+    "scene-pad": { "before": 120, "after": 280, "$description": "ms of silence around each scene's speech." },
+    "narration-wpm": { "max": 160, "$description": "Words per minute of speech; faster and pictures change before they are read." }
+  },
   "dot-matrix-families": ["Doto"]
 }
