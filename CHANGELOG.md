@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.4.0 (2026-12-13)
+
+@studio/video-core 0.4.0.
+
+Also released: @studio/video-geo 0.4.0, @studio/video-math 0.4.0 (they peer on the exact core version).
+
+### Added
+- grounds (paper, ink, blueprint, deep, accent, photo, light; dark aliases ink) with textures, per-scene ground on VideoProvider, OnCard (white cards on the accent ground); media components Photo, Cutout, Broll, Gif, Credit with treatments (mono, duotone, accent, print, invert); layouts MediaSplit, FullBleed, PortraitQuote, Callouts, Compare, CardRow, PhotoTimeline, PinBoard. New dependency @remotion/gif 4.0.549.
+
 - video tokens: new `layout` group (stat column, hero-number cap height, card gap, leader length, reflow time, dead-hold limit, stages a minute, scene pads, narration words a minute), the numbers behind video-platform standard v1.1 §8. Additive; no visual change.
 
 ## video 0.3.0 (2026-12-12)
