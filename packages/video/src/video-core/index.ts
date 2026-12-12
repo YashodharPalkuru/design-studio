@@ -21,3 +21,4 @@ export * from './maps/index.ts';
 export * from './captions/index.ts';
 export { Photo, Cutout, Broll, Gif, Credit, useTreatment, mediaSrc, type MediaFrame, type KenBurns } from './media/components.tsx';
 export { treatment, TREATMENTS, duotoneTables, greyMatrix, scrimFor, type Treatment, type TreatmentDef } from './media/treatments.ts';
+export { Media, MediaSplit, FullBleed, PortraitQuote, Callouts, Compare, CardRow, PhotoTimeline, PinBoard, type MediaSpec } from './layouts/index.tsx';
