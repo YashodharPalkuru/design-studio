@@ -23,4 +23,6 @@ export { Photo, Cutout, Broll, Gif, Credit, useTreatment, mediaSrc, type MediaFr
 export { treatment, TREATMENTS, duotoneTables, greyMatrix, scrimFor, type Treatment, type TreatmentDef } from './media/treatments.ts';
 export { Media, MediaSplit, FullBleed, PortraitQuote, Callouts, Compare, CardRow, PhotoTimeline, PinBoard, type MediaSpec } from './layouts/index.tsx';
 export { Annotate, HandLabel, Puppet, Headline, Grade, headlineWords, LOOKS, PUPPET_ENTERS, type Look, type PuppetEnter } from './rich/components.tsx';
-export { handPaths, roughEllipse, roughLine, smooth, rng, seedOf, boil, tornEdge, pathWeight, HAND_KINDS, type HandKind, type RBox } from './rich/hand.ts';
+export { handPaths, roughEllipse, roughLine, smooth, monotone, rng, seedOf, boil, tornEdge, pathWeight, HAND_KINDS, type HandKind, type RBox } from './rich/hand.ts';
+export { Parallax, LineChart, Pictogram, type ParallaxLayer, type LinePoint } from './rich/scene.tsx';
+export { parallaxLayer, depthBlur, niceTicks, plotPoints, pictogramCells, CAMERA_MOVES, type CameraMove } from './rich/depth.ts';

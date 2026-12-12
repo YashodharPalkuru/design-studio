@@ -124,3 +124,21 @@ export function tornEdge(n: number, seed: number): number[] {
   const r = rng(seed); let v = 0;
   return Array.from({ length: n + 1 }, () => { v = v * 0.55 + (r() - 0.5) * 1.1; return Math.max(-1, Math.min(1, v)); });
 }
+
+/**
+ * Smooth path through chart points that never overshoots (monotone cubic, Fritsch-Carlson): a curve between two
+ * values stays between them, so a line near zero cannot dip below the axis the way a plain spline does.
+ * Points must be in increasing x.
+ */
+export function monotone(pts: Pt[]): string {
+  const n = pts.length; if (n < 2) return '';
+  if (n === 2) return `M ${f(pts[0][0])} ${f(pts[0][1])} L ${f(pts[1][0])} ${f(pts[1][1])}`;
+  const dx: number[] = [], sl: number[] = [];
+  for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); sl.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1)); }
+  const m: number[] = [sl[0]];
+  for (let i = 1; i < n - 1; i++) m.push(sl[i - 1] * sl[i] <= 0 ? 0 : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / sl[i - 1] + (dx[i] + 2 * dx[i - 1]) / sl[i]));
+  m.push(sl[n - 2]);
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n - 1; i++) d += ` C ${f(pts[i][0] + dx[i] / 3)} ${f(pts[i][1] + (m[i] * dx[i]) / 3)} ${f(pts[i + 1][0] - dx[i] / 3)} ${f(pts[i + 1][1] - (m[i + 1] * dx[i]) / 3)} ${f(pts[i + 1][0])} ${f(pts[i + 1][1])}`;
+  return d;
+}

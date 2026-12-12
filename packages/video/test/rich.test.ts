@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HAND_KINDS, handPaths, rng, seedOf, boil, tornEdge, pathWeight, roughEllipse } from '../src/video-core/rich/hand.ts';
+import { monotone } from '../src/video-core/rich/hand.ts';
+import { parallaxLayer, depthBlur, niceTicks, plotPoints, pictogramCells, CAMERA_MOVES } from '../src/video-core/rich/depth.ts';
 import { transitionFrame, TRANSITION_SPEC, halfFrames } from '../src/video-core/motion/transitions.ts';
 import { fontFiles } from '../src/video-core/fonts.ts';
 import { fontStacks } from '../src/video-core/theme.ts';
@@ -67,4 +69,25 @@ test('accent serif ships upright + italic and is in the font stacks', () => {
   assert.match(fontStacks('en').serif, /^'Instrument Serif', serif$/);
   assert.match(fontStacks('hi').serif, /Noto Sans Devanagari/);
   assert.match(fontStacks('en', { serif: 'Fraunces' }).serif, /^'Fraunces'/);
+});
+
+test('parallax: near layers move more than far ones, far layers still move, nothing shows the frame edge', () => {
+  for (const move of CAMERA_MOVES) {
+    const far0 = parallaxLayer(0, 0, move), far1 = parallaxLayer(0, 1, move), near0 = parallaxLayer(1, 0, move), near1 = parallaxLayer(1, 1, move);
+    const travel = (a: typeof far0, b: typeof far0) => Math.abs(a.tx - b.tx) + Math.abs(a.ty - b.ty) + Math.abs(a.scale - b.scale);
+    assert.ok(travel(near0, near1) > travel(far0, far1) * 3, move); assert.ok(travel(far0, far1) > 0, move);
+    for (const p of [0, 0.5, 1]) for (const d of [0, 0.5, 1]) { const l = parallaxLayer(d, p, move); assert.ok((l.scale - 1) / 2 >= Math.abs(l.tx) - 1e-9 && (l.scale - 1) / 2 >= Math.abs(l.ty) - 1e-9, `${move} covers the frame`); }
+  }
+  assert.ok(depthBlur(0) > depthBlur(0.2)); assert.equal(depthBlur(0.5), 0);
+});
+
+test('chart maths: round ticks, points inside the plot, a monotone line never overshoots', () => {
+  assert.deepEqual(niceTicks(0, 100), [0, 20, 40, 60, 80, 100]); assert.deepEqual(niceTicks(0, 7), [0, 2, 4, 6]);
+  const vals = [{ x: 1971, y: 2 }, { x: 1980, y: 30 }, { x: 1990, y: 1200 }, { x: 2000, y: 42000 }, { x: 2020, y: 110000 }];
+  const { pts, ticks } = plotPoints(vals, 1000, 500);
+  for (const [x, y] of pts) assert.ok(x >= 0 && x <= 1000 && y >= 0 && y <= 500);
+  assert.equal(ticks[0].y, 500);
+  const ys = monotone(pts).match(/-?\d+(\.\d+)?/g)!.map(Number).filter((_, i) => i % 2 === 1);
+  assert.ok(Math.max(...ys) <= 500.05, 'never below the axis'); assert.ok(Math.min(...ys) >= Math.min(...pts.map((p) => p[1])) - 0.05);
+  const cells = pictogramCells(20, 7, 10); assert.equal(cells.filter((c) => c.on).length, 7); assert.deepEqual([cells[19].col, cells[19].row], [9, 1]);
 });

@@ -12,7 +12,7 @@ const browserExecutable = process.env.REMOTION_BROWSER || undefined;
 execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' });
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
 const out = join(pkg, 'out/showcase/rich'); mkdirSync(out, { recursive: true });
-const FRAMES = { notes: [30, 85], puppets: [12, 24, 85], headline: [14, 60], 'grade-sepia': [10], 'grade-cool': [10], whip: [16, 18, 21, 23], push: [15, 24], tear: [10, 16, 24, 30] };
+const FRAMES = { parallax: [0, 89], line: [30, 85], picto: [10, 85], notes: [30, 85], puppets: [12, 24, 85], headline: [14, 60], 'grade-sepia': [10], 'grade-cool': [10], whip: [16, 18, 21, 23], push: [15, 24], tear: [10, 16, 24, 30] };
 const want = process.argv.slice(2);
 for (const [demo, frames] of Object.entries(FRAMES)) {
   if (want.length && !want.includes(demo)) continue;

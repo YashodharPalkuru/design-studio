@@ -9,6 +9,7 @@ import { Photo, Cutout } from '../../video-core/media/components.tsx';
 import { FullBleed, MediaSplit } from '../../video-core/layouts/index.tsx';
 import { SceneTransition } from '../../video-core/motion/SceneTransition.tsx';
 import { Annotate, HandLabel, Puppet, Headline, Grade } from '../../video-core/rich/components.tsx';
+import { Parallax, LineChart, Pictogram } from '../../video-core/rich/scene.tsx';
 import type { GroundName } from '../../video-core/grounds.ts';
 import type { TransitionName } from '../../video-core/motion/transitions.ts';
 
@@ -54,6 +55,25 @@ const grade = (look: 'sepia' | 'warm' | 'cool' | 'noir') => (
   </Scene>
 );
 
+const parallax = (
+  <Scene ground="photo">
+    <Parallax move="push" amount={0.14} scrim={0.6} layers={[{ src: P + 'sample-photo.jpg', treatment: 'duotone' }, { src: P + 'sample-object.jpg', depth: 0.55, box: { x: 1050, y: 330, w: 760, h: 560 }, treatment: 'mono' }, { src: P + 'sample-portrait.png', depth: 1, box: { x: 120, y: 300, w: 620, h: 820 }, treatment: 'mono' }]} />
+    <Headline text="He built it in a *shed*" at={200} box={{ x: 760, y: 900, w: 1000, h: 140 }} size={96} tone="paper" />
+  </Scene>
+);
+const line = (
+  <Scene ground="paper">
+    <LineChart at={0} title="Transistors on one chip" box={{ x: 150, y: 150, w: 1620, h: 760 }} points={[{ x: 1971, y: 2.3 }, { x: 1980, y: 30 }, { x: 1990, y: 1200 }, { x: 2000, y: 42000, label: '2000', highlight: true }, { x: 2010, y: 60000 }, { x: 2020, y: 110000 }]} unit="k" />
+    <Annotate kind="arrow" box={{ x: 880, y: 465, w: 130, h: 50 }} at={1700} />
+    <HandLabel x={520} y={360} at={1800} size={64}>this is where it<br />stopped being cheap</HandLabel>
+  </Scene>
+);
+const picto = (
+  <Scene ground="ink">
+    <Pictogram at={0} title="Out of every 10 phones" total={10} filled={7} caption="7 use a chip designed by one company" box={{ x: 240, y: 260, w: 1440, h: 560 }} />
+  </Scene>
+);
+
 const A = <Scene ground="paper"><MediaSplit at={-5000} media={{ src: P + 'sample-photo.jpg' }} kicker="Scene A" title="A tower on a hill, 1958" accent="1958" body="The outgoing scene." /></Scene>;
 const B = <Scene ground="ink"><Title at={-5000} text="Scene B arrives" kicker="Next" /></Scene>;
 /** Out half over the first frames (the scene is `out` frames long), in half after: shows both sides of one cut. */
@@ -73,6 +93,9 @@ export function RichSheet({ demo = 'notes' }: { demo?: string }) {
   if (demo === 'notes') return notes;
   if (demo === 'puppets') return puppets;
   if (demo === 'headline') return headline;
+  if (demo === 'parallax') return parallax;
+  if (demo === 'line') return line;
+  if (demo === 'picto') return picto;
   if (demo.startsWith('grade-')) return grade(demo.slice(6) as 'sepia');
   return <Cut name={demo as TransitionName} />;
 }
