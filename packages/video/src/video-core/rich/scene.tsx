@@ -55,7 +55,7 @@ export type LinePoint = { x: number; y: number; label?: string; highlight?: bool
 /** A line chart that draws on from the left. `xLabels` are shown under the first and last point unless points carry labels. */
 export function LineChart({ points, title, unit = '', at, box, yFrom, format = (v: number) => v.toLocaleString('en-US'), area = true }: { points: LinePoint[]; title?: string; unit?: string; at?: At; box?: Box; yFrom?: number; format?: (v: number) => string; area?: boolean }) {
   const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 220, h: 640 });
-  const head = title ? t.px(84) : 0; const left = t.px(150), bottom = t.px(70), right = t.px(60);
+  const head = title ? t.px(84) : 0; const left = t.px(170), bottom = t.px(76), right = t.px(60);
   const w = b.w - left - right, h = b.h - head - bottom;
   const { pts, ticks } = React.useMemo(() => plotPoints(points, w, h, yFrom), [points, w, h, yFrom]);
   const p = useProgress(start + t.ms(200), 1400, 'standard'); const ttl = useProgress(start, tokens.motion.duration.base);
@@ -64,14 +64,14 @@ export function LineChart({ points, title, unit = '', at, box, yFrom, format = (
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h }}>
-      {title && <div style={{ ...t.text('label'), color: t.c.ink2, opacity: ttl, height: head }}>{title}</div>}
+      {title && <div style={{ ...t.text('label'), color: t.c.ink2, opacity: ttl, height: head, paddingLeft: left }}>{title}</div>}
       <svg width={b.w} height={b.h - head} style={{ position: 'absolute', left: 0, top: head, overflow: 'visible' }}>
         <defs><clipPath id={`lc${id}`}><rect x={0} y={-t.px(20)} width={w * p} height={h + t.px(40)} /></clipPath></defs>
         <g transform={`translate(${left}, 0)`}>
           {ticks.map((k) => (
             <g key={k.value} opacity={ttl}>
               <line x1={0} x2={w} y1={k.y} y2={k.y} stroke={t.c.line} strokeWidth={Math.max(1, t.px(tokens.stroke.hair))} />
-              <text x={-t.px(20)} y={k.y} textAnchor="end" dominantBaseline="middle" fill={t.c.ink3} style={{ ...t.text('label', { latin: true }), fontSize: t.px(30) }}>{format(k.value)}{unit}</text>
+              <text x={-t.px(20)} y={k.y} textAnchor="end" dominantBaseline="middle" fill={t.c.ink} opacity={0.78} style={{ ...t.text('label', { latin: true }), fontSize: t.px(36) }}>{format(k.value)}{unit}</text>
             </g>
           ))}
           <g clipPath={`url(#lc${id})`}>
@@ -79,13 +79,18 @@ export function LineChart({ points, title, unit = '', at, box, yFrom, format = (
             <path d={d} fill="none" stroke={t.c.ink} strokeWidth={t.px(tokens.stroke.bold)} strokeLinecap="round" strokeLinejoin="round" />
           </g>
           {points.map((pt, i) => (pt.label || i === 0 || i === points.length - 1) && (
-            <text key={i} x={pts[i][0]} y={h + t.px(48)} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'} fill={pt.highlight ? t.c.accentText : t.c.ink2} opacity={ttl} style={{ ...t.text('label', { latin: true }), fontSize: t.px(30) }}>{pt.label ?? pt.x}</text>
+            <text key={i} x={pts[i][0]} y={h + t.px(52)} textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'} fill={pt.highlight ? t.c.accentText : t.c.ink2} opacity={ttl} style={{ ...t.text('label', { latin: true }), fontSize: t.px(34) }}>{pt.label ?? pt.x}</text>
           ))}
+          {p >= 1 && <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r={t.px(9)} fill={t.c.ink} />}
           {hi >= 0 && dot > 0 && (
             <g opacity={dot}>
-              <line x1={pts[hi][0]} x2={pts[hi][0]} y1={pts[hi][1]} y2={h} stroke={t.c.accent} strokeWidth={t.px(tokens.stroke.thin)} strokeDasharray={`${t.px(6)} ${t.px(8)}`} />
-              <circle cx={pts[hi][0]} cy={pts[hi][1]} r={t.px(14) * (0.6 + 0.4 * dot)} fill={t.c.accent} stroke={t.c.bg} strokeWidth={t.px(4)} />
-              <text x={pts[hi][0]} y={pts[hi][1] - t.px(34)} textAnchor="middle" fill={t.c.accentText} style={{ ...t.text('h3'), fontSize: t.px(46) }}>{format(points[hi].y)}{unit}</text>
+              <line x1={pts[hi][0]} x2={pts[hi][0]} y1={pts[hi][1]} y2={h} stroke={t.c.accentText} strokeWidth={t.px(tokens.stroke.thin)} strokeDasharray={`${t.px(6)} ${t.px(8)}`} />
+              <circle cx={pts[hi][0]} cy={pts[hi][1]} r={t.px(14) * (0.6 + 0.4 * dot)} fill={t.c.accentText} stroke={t.c.bg} strokeWidth={t.px(4)} />
+              {(() => {
+                // The value sits on the open side of the line: up-left of a rising line, up-right of a falling one, so it never crosses the stroke.
+                const prev = pts[Math.max(0, hi - 1)], next = pts[Math.min(pts.length - 1, hi + 1)]; const rising = next[1] < prev[1]; const edge = hi === 0 ? 1 : hi === pts.length - 1 ? -1 : rising ? -1 : 1;
+                return <text x={pts[hi][0] + edge * t.px(26)} y={pts[hi][1] - t.px(30)} textAnchor={edge < 0 ? 'end' : 'start'} fill={t.c.accentText} stroke={t.c.bg} strokeWidth={t.px(10)} paintOrder="stroke" strokeLinejoin="round" style={{ ...t.text('h3'), fontSize: t.px(56) }}>{format(points[hi].y)}{unit}</text>;
+              })()}
             </g>
           )}
         </g>
@@ -107,19 +112,19 @@ export function Pictogram({ icon = 'person' as IconName, total = 10, filled, per
   const ttl = useProgress(start, tokens.motion.duration.base); const cap = useProgress(fillStart + filled * step, tokens.motion.duration.slow);
   return (
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h }}>
-      {title && <div style={{ ...t.text('label'), color: t.c.ink2, opacity: ttl, height: head }}>{title}</div>}
+      {title && <div style={{ ...t.text('label'), color: t.c.ink2, opacity: ttl, height: head, position: 'absolute', left: (b.w - gridW) / 2 + size * 0.08, top: gridTop - head }}>{title}</div>}
       <div style={{ position: 'absolute', left: (b.w - gridW) / 2, top: gridTop, width: gridW, height: size * rows }}>
         {cells.map((c, i) => {
           const inP = t.ease.enter(Math.min(1, Math.max(0, (frame - (start + i * step)) / t.ms(tokens.motion.duration.fast))));
           const on = c.on && frame >= fillStart + i * step;
           return (
-            <div key={i} style={{ position: 'absolute', left: c.col * size, top: c.row * size, width: size, height: size, display: 'grid', placeItems: 'center', opacity: inP * (frame < fillStart || c.on ? 1 : 0.38), transform: `scale(${(0.6 + 0.4 * inP) * (on ? 1.06 : 1)})` }}>
+            <div key={i} style={{ position: 'absolute', left: c.col * size, top: c.row * size, width: size, height: size, display: 'grid', placeItems: 'center', opacity: inP * (frame < fillStart || c.on ? 1 : 0.45), transform: `scale(${0.6 + 0.4 * inP})` }}>
               <Icon name={icon} size={(size * 0.9) / t.s} tone={on ? 'accent' : 'ink'} accent={on} draw={false} at={-99999} inline />
             </div>
           );
         })}
       </div>
-      {caption && <div style={{ position: 'absolute', left: 0, right: 0, top: gridTop + size * rows + t.px(28), textAlign: 'center', ...t.text('h3'), color: t.c.ink, opacity: cap, transform: `translateY(${(1 - cap) * t.px(16)}px)` }}>{caption}</div>}
+      {caption && <div style={{ position: 'absolute', left: (b.w - gridW) / 2 + size * 0.08, width: gridW, top: gridTop + size * rows + t.px(28), textAlign: 'left', ...t.text('h3'), color: t.c.ink, opacity: cap, transform: `translateY(${(1 - cap) * t.px(16)}px)` }}>{(() => { const m = /^(\d[\d.,]*)(\s.*)$/.exec(caption); return m ? <><span style={{ fontFamily: t.font.serif, fontStyle: t.latin ? 'italic' : 'normal', fontSize: '1.7em', lineHeight: 0.8, color: t.c.accentText, marginRight: '0.1em' }}>{m[1]}</span>{m[2]}</> : caption; })()}</div>}
     </div>
   );
 }

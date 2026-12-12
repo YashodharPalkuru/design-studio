@@ -52,6 +52,8 @@ export const family = {
   mono: 'Space Mono',
   /** Accent serif for kinetic headlines and hand-labels (italic). Video only; never body text. */
   serif: 'Instrument Serif',
+  /** Marker handwriting for notes beside a drawn mark (HandLabel). Video only; a few words at a time. */
+  hand: 'Caveat',
   /** Big numbers. Space Grotesk matches Monodot's display face. 'doto' = the dot-matrix option. */
   number: { doto: 'Doto', grotesk: 'Space Grotesk' },
   script: { hi: 'Noto Sans Devanagari', te: 'Noto Sans Telugu' },

@@ -53,7 +53,7 @@ function useKenBurns(kb: KenBurns, start: number): React.CSSProperties {
 export type MediaFrame = 'none' | 'card' | 'sticker' | 'bleed';
 
 function frameStyle(frame: MediaFrame, t: ReturnType<typeof useVideo>, rotate: number, cardSurface: string): React.CSSProperties {
-  if (frame === 'card') return { background: cardSurface, padding: t.px(14), borderRadius: t.px(tokens.radius.md), boxShadow: t.shadow.float };
+  if (frame === 'card') return { background: cardSurface, padding: t.px(14), borderRadius: t.px(4), boxShadow: `0 ${t.px(3)}px ${t.px(6)}px rgba(0,0,0,0.18), 0 ${t.px(14)}px ${t.px(28)}px rgba(0,0,0,0.16)` };
   if (frame === 'sticker') return { background: '#FFFFFF', padding: t.px(12), borderRadius: t.px(6), boxShadow: '0 18px 40px rgba(0,0,0,0.28)', transform: `rotate(${rotate}deg)` };
   return {};
 }
@@ -86,7 +86,7 @@ function MediaShell({ box, frame = 'none', rotate = 0, credit, at, children, def
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, ...enter }}>
       {defs}
       <div style={{ position: 'relative', width: '100%', height: '100%', boxSizing: 'border-box', ...frameStyle(frame, t, rotate, card.surface) }}>
-        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: frame === 'card' ? t.px(tokens.radius.sm) : frame === 'sticker' ? t.px(2) : 0 }}>
+        <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: frame === 'card' || frame === 'sticker' ? t.px(2) : 0 }}>
           {children}
           {credit && <Credit text={credit} />}
         </div>
@@ -107,19 +107,31 @@ function PhotoInner({ src, treatment: tr = 'mono', frame = 'card', credit, at, b
 
 /**
  * A cut-out object or portrait (transparent PNG) with a sticker border and a soft drop shadow. The border follows the
- * shape (stacked zero-blur drop-shadows), so no mask file is needed.
+ * shape (an SVG filter grows the alpha), so no mask file is needed.
  */
 function CutoutInner({ src, treatment: tr = 'mono', border = 10, shadow = true, at, box, rotate = 0, alt = '' }: { src: string; treatment?: Treatment; border?: number; shadow?: boolean; at?: At; box?: Box; rotate?: number; alt?: string }) {
   const t = useVideo(); const start = useStart(at, 0); const b = useBox(box);
   const { filter, defs } = useTreatment(tr); const s = useSpring(start, 'pop');
   const w = t.px(border); const edge = '#FFFFFF';
-  const ring = border > 0 ? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `drop-shadow(${(Math.cos((a * Math.PI) / 180) * w).toFixed(1)}px ${(Math.sin((a * Math.PI) / 180) * w).toFixed(1)}px 0 ${edge})`).join(' ') : '';
+  const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const ring = border > 0 ? `url(#cut${id})` : '';
   const drop = shadow ? ` drop-shadow(0 ${t.px(14)}px ${t.px(22)}px rgba(0,0,0,0.3))` : '';
   return (
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, opacity: Math.min(1, s * 1.5), transform: `scale(${0.8 + 0.2 * s}) rotate(${rotate}deg)` }}>
       {defs}
-      {/* Treatment on the image; border and shadow on the wrapper so they stay white and soft. 8 directions: 16 made the
-          render time out in headless Chrome. */}
+      {/* Treatment on the image; border and shadow on the wrapper so they stay white and soft. The border is the shape's
+          alpha grown by `border`, then blurred and re-thresholded so curves and corners come out smooth (one filter pass). */}
+      {border > 0 && (
+        <svg width={0} height={0} style={{ position: 'absolute' }}>
+          <filter id={`cut${id}`} x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius={(w * 0.85).toFixed(1)} result="grow" />
+            <feGaussianBlur in="grow" stdDeviation={(w * 0.35).toFixed(1)} result="soft" />
+            <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="8" intercept="-3.5" /></feComponentTransfer>
+            <feFlood floodColor={edge} /><feComposite in2="edge" operator="in" result="ring" />
+            <feMerge><feMergeNode in="ring" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </svg>
+      )}
       <div style={{ width: '100%', height: '100%', filter: (ring + drop).trim() || undefined }}>
         <Img src={mediaSrc(src)} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'contain', filter }} />
       </div>

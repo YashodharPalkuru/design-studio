@@ -24,6 +24,7 @@
     "build:lib": "node scripts/build-lib.mjs"
   },
   "dependencies": {
+    "@fontsource/caveat": "5.3.1",
     "@fontsource/doto": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
     "@fontsource/inter": "5.3.1",
