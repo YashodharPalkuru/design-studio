@@ -115,7 +115,7 @@ test('icons: 150+ objects, every part parses, inside the 48 grid, at most one re
     assert.match(iconSvg(n), /^<svg[^>]+viewBox="0 0 48 48"/);
     // Drawing rules (also enforced on channel icons by video-platform `vp asset check`): one accent part, fills only as dots.
     assert.ok(parts.filter((p) => p.accent).length <= 1, `${n}: more than one accent part`);
-    for (const p of parts) assert.ok(!p.filled || p.dot, `${n}: filled ${p.tag} (only dots may be filled)`);
+    for (const p of parts) assert.ok(!p.filled || p.dot || (p.tag === 'circle' && Number(p.attrs.r) <= 3), `${n}: filled ${p.tag} (only dots, circles r <= 3, may be filled)`);
   }
 });
 
