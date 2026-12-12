@@ -18,6 +18,7 @@
     "preview:numbers": "node scripts/preview-numbers.mjs",
     "preview:grounds": "node scripts/preview-grounds.mjs",
     "preview:media": "node scripts/preview-media.mjs",
+    "preview:layouts": "node scripts/preview-layouts.mjs",
     "icons:export": "node scripts/export-icons.mjs",
     "build:lib": "node scripts/build-lib.mjs"
   },
