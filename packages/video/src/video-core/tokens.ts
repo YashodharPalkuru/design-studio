@@ -24,7 +24,7 @@ export const color = {
     accentText: '#D02A06',
     accentSoft: '#FDEFEC',
     onAccent: '#FFFFFF',
-    dot: 'rgba(0,0,0,0.10)',
+    dot: 'rgba(0,0,0,0.13)', // survives YouTube compression (design audit 12 Dec)
   },
   dark: {
     // Video-softened Monodot dark: near-black ground, off-white ink (pure #000/#FFF smears on OLED + YouTube compression).
@@ -40,7 +40,7 @@ export const color = {
     accentText: '#FF5438',
     accentSoft: '#2A0F0B',
     onAccent: '#FFFFFF',
-    dot: 'rgba(232,232,232,0.10)',
+    dot: 'rgba(232,232,232,0.12)',
   },
 } as const;
 
@@ -127,7 +127,7 @@ export const stroke = { hair: 2, thin: 6, base: 8, bold: 10 } as const;
 
 /** Flat system: shadows are a 1-step lift only, never glow. Dark mode uses a border instead. */
 export const shadow = {
-  light: { none: 'none', lift: '0 2px 0 rgba(0,0,0,0.06), 0 0 0 2px #DEDEDE', float: '0 16px 48px rgba(0,0,0,0.10)' },
+  light: { none: 'none', lift: '0 2px 0 rgba(0,0,0,0.06), 0 0 0 2px #DEDEDE', float: '0 0 0 2px rgba(0,0,0,0.07), 0 16px 48px rgba(0,0,0,0.10)' },
   dark: { none: 'none', lift: '0 0 0 2px #262626', float: '0 0 0 2px #333333, 0 16px 48px rgba(0,0,0,0.6)' },
 } as const;
 

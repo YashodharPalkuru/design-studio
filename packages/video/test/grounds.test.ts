@@ -59,9 +59,9 @@ test('the red is the same red everywhere it is the signal', () => {
 
 test('theme: ground sets mode, palette and texture; brand colours sit under the ground keys', () => {
   const t = buildTheme({ ground: 'paper' });
-  assert.equal(t.mode, 'light'); assert.equal(t.c.bg, '#F3EFE7'); assert.equal(t.texture, 'dots'); assert.equal(t.ground, 'paper');
+  assert.equal(t.mode, 'light'); assert.equal(t.c.bg, '#F8EFDC'); assert.equal(t.texture, 'dots'); assert.equal(t.ground, 'paper');
   const b = buildTheme({ ground: 'blueprint', colors: { accent: '#123456', bg: '#000000' } });
-  assert.equal(b.mode, 'dark'); assert.equal(b.c.accent, '#123456'); assert.equal(b.c.bg, '#14171C'); assert.equal(b.texture, 'grid');
+  assert.equal(b.mode, 'dark'); assert.equal(b.c.accent, '#123456'); assert.equal(b.c.bg, '#0E1A2B'); assert.equal(b.texture, 'grid');
   const plain = buildTheme({ mode: 'dark' });
   assert.equal(plain.ground, undefined); assert.equal(plain.c.bg, tokens.color.dark.bg); assert.equal(plain.texture, 'dots');
   assert.equal(groundMode('deep'), 'dark'); assert.equal(groundMode('nope'), undefined);
@@ -77,4 +77,11 @@ test('cards: the red field gets white cards with dark text; other grounds keep t
   assert.equal(card.surface, '#FFFFFF');
   assert.ok(contrast(card.ink, card.surface) >= 7 && contrast(card.accentText, card.surface) >= 4.5);
   for (const name of GROUND_NAMES) if (name !== 'accent') assert.equal(cardGround(name), name);
+});
+
+test('aliases: dark is ink (one look, one name in sheets and the variety gate)', () => {
+  assert.ok(!GROUND_NAMES.includes('dark' as never));
+  assert.deepEqual(resolveGround('dark').colors, resolveGround('ink').colors);
+  assert.equal(groundMode('dark'), 'dark');
+  assert.equal(buildTheme({ ground: 'dark' }).c.bg, resolveGround('ink').colors.bg);
 });

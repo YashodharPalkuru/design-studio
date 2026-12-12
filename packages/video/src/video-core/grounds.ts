@@ -20,7 +20,7 @@ export type GroundDef = {
   /** Default texture for this ground. */
   texture: Texture;
   /** Ground for cards (<OnCard>) on this ground. Unset = same ground. The red field uses white cards with dark text. */
-  card?: 'light' | 'dark' | 'paper' | 'ink' | 'blueprint' | 'deep' | 'photo';
+  card?: 'light' | 'paper' | 'ink' | 'blueprint' | 'deep' | 'photo';
   /** Overrides of the base palette (GROUND_KEYS only, plus ACCENT_GROUND_KEYS on `accent`). */
   colors?: Partial<ColorSet>;
   /** When to use it: one line for the visuals skill. */
@@ -29,11 +29,10 @@ export type GroundDef = {
 
 export const grounds = {
   light: { base: 'light', texture: 'dots', use: 'Default light ground (Monodot off-white). Calm explanation.' },
-  dark: { base: 'dark', texture: 'dots', use: 'Default dark ground (near-black). Same role as ink; kept for old storyboards.' },
   paper: {
     base: 'light', texture: 'dots',
-    colors: { bg: '#F3EFE7', surface: '#FFFDF8', surface2: '#E8E3D9', line: '#D9D2C4', lineStrong: '#888173', dot: 'rgba(70,50,20,0.16)' },
-    use: 'Warm paper. Main teaching ground: words, cards, diagrams, treated photos and cutouts.',
+    colors: { bg: '#F8EFDC', surface: '#FFFFFF', surface2: '#F0E6D0', line: '#E3D7BF', lineStrong: '#857A64', dot: 'rgba(90,60,20,0.2)' },
+    use: 'Warm cream paper (clearly warmer than light). Main teaching ground: words, cards, diagrams, treated photos and cutouts.',
   },
   ink: { base: 'dark', texture: 'dots', use: 'Near-black. Hooks, tension, space and night scenes, big numbers.' },
   accent: {
@@ -47,8 +46,8 @@ export const grounds = {
   },
   blueprint: {
     base: 'dark', texture: 'grid',
-    colors: { bg: '#14171C', surface: '#1C2027', surface2: '#1F232A', line: '#2A303A', lineStrong: '#646E7D', dot: 'rgba(150,170,200,0.14)' },
-    use: 'Engineering grid. Mechanisms, cutaways, measurements, how a part is built.',
+    colors: { bg: '#0E1A2B', surface: '#14233A', surface2: '#132236', line: '#22385A', lineStrong: '#5F7899', dot: 'rgba(140,180,230,0.16)' },
+    use: 'Navy engineering grid. Mechanisms, cutaways, measurements, how a part is built.',
   },
   deep: {
     base: 'dark', texture: 'circuit',
@@ -58,19 +57,26 @@ export const grounds = {
   photo: { base: 'dark', texture: 'none', use: 'The scene fills the frame with treated media (photo, b-roll, map). Colours are the dark palette for overlays.' },
 } as const satisfies Record<string, GroundDef>;
 
-export type GroundName = keyof typeof grounds;
-export const GROUND_NAMES = Object.keys(grounds) as GroundName[];
+/** Old names that draw the same ground. `dark` was pixel-identical to `ink` (design audit 12 Dec): one ground, two names. */
+export const GROUND_ALIASES = { dark: 'ink' } as const;
+type Alias = keyof typeof GROUND_ALIASES;
 
-export const isGround = (g: unknown): g is GroundName => typeof g === 'string' && g in grounds;
+export type GroundName = keyof typeof grounds | Alias;
+/** Distinct grounds (aliases left out), for sheets, tests and the variety gate. */
+export const GROUND_NAMES = Object.keys(grounds) as Array<keyof typeof grounds>;
+
+export const isGround = (g: unknown): g is GroundName => typeof g === 'string' && (g in grounds || g in GROUND_ALIASES);
+/** The ground an alias stands for (`dark` -> `ink`); other names unchanged. */
+export const canonicalGround = <T extends string>(g: T): T | 'ink' => ((GROUND_ALIASES as Record<string, string>)[g] ?? g) as T | 'ink';
 
 /** Palette for a ground: base mode colours, then brand colours, then the ground's own keys. */
 export function resolveGround(name: GroundName, brand?: Partial<ColorSet>): { mode: Mode; texture: Texture; colors: ColorSet; card?: GroundName } {
-  const g: GroundDef = grounds[name];
+  const g: GroundDef = grounds[canonicalGround(name) as keyof typeof grounds];
   return { mode: g.base, texture: g.texture, colors: { ...color[g.base], ...brand, ...g.colors } as ColorSet, card: g.card };
 }
 
 /** Ground a card sits in on this ground (itself unless the ground says otherwise). */
-export const cardGround = (name: GroundName): GroundName => (grounds[name] as GroundDef).card ?? name;
+export const cardGround = (name: GroundName): GroundName => (grounds[canonicalGround(name) as keyof typeof grounds] as GroundDef).card ?? name;
 
 /** light/dark of a ground, for renderers that only know two themes. */
-export const groundMode = (name: string): Mode | undefined => (isGround(name) ? grounds[name].base : undefined);
+export const groundMode = (name: string): Mode | undefined => (isGround(name) ? grounds[canonicalGround(name) as keyof typeof grounds].base : undefined);

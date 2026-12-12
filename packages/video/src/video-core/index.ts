@@ -5,7 +5,7 @@
 export { default as tokens } from './tokens.ts';
 export { scriptLang, scriptOf, registerScript, color, family, numberFace, script, type, space, radius, stroke, shadow, motion } from './tokens.ts';
 export type { Mode, Lang, ScriptLang, BuiltInScript, ScriptProfile, ColorSet, TypeName, EaseName, SpringName } from './tokens.ts';
-export { grounds, GROUND_NAMES, GROUND_KEYS, ACCENT_GROUND_KEYS, isGround, resolveGround, groundMode, cardGround, type GroundName, type GroundDef, type Texture } from './grounds.ts';
+export { grounds, GROUND_NAMES, GROUND_KEYS, ACCENT_GROUND_KEYS, isGround, resolveGround, groundMode, cardGround, canonicalGround, GROUND_ALIASES, type GroundName, type GroundDef, type Texture } from './grounds.ts';
 export { buildTheme, fontStacks, type VideoTheme, type TextStyle, type FontFamilies } from './theme.ts';
 export { VideoProvider, OnCard, useCardColors, useVideo, useStart, useProgress, useSpring, useEnter, type At } from './context.tsx';
 export { loadFonts, fontFiles, FONT_DIR, type FontFile } from './fonts.ts';
