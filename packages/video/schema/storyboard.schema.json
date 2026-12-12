@@ -811,7 +811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -1608,7 +1611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -2405,7 +2411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -3202,7 +3211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -3999,7 +4011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -4796,7 +4811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -5593,7 +5611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -6390,7 +6411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -7187,7 +7211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -7984,7 +8011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -8781,7 +8811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -9578,7 +9611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -10375,7 +10411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -11172,7 +11211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -11969,7 +12011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -12766,7 +12811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -13563,7 +13611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -14360,7 +14411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -15157,7 +15211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -15954,7 +16011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -16751,7 +16811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -17548,7 +17611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -18345,7 +18411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -19142,7 +19211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -19939,7 +20011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -20736,7 +20811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -21533,7 +21611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -22330,7 +22411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -23127,7 +23211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -23924,7 +24011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -24721,7 +24811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -25518,7 +25611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -26315,7 +26411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -27112,7 +27211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -27909,7 +28011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -28706,7 +28811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -29503,7 +29611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -30300,7 +30411,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -31097,7 +31211,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -31894,7 +32011,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -32691,7 +32811,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
@@ -33488,7 +33611,10 @@
            "iris",
            "lineWipe",
            "pan",
-           "zoomThrough"
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
           ]
          }
         }
