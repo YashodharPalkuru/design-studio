@@ -7,8 +7,8 @@ Property names match React prop names, so a designer's `variant=primary, size=sm
 | | Count |
 |---|---|
 | Component sets | 48 |
-| Variants in total (variant properties × state) | 327 |
-| Sets over 60 variants (split or move states to interactive components) | none |
+| Variants in total (variant properties × state) | 343 |
+| Sets over 60 variants (split or move states to interactive components) | Button |
 
 Legend: **Variant** = Figma variant property (values). **state** = variant property built from the state matrix. **Bool** = boolean component property (shows/hides a layer). **Text** = text property. **Swap** = instance-swap property (preferred values: the Icon set). **Slot** = nested instance swap of any component. **List** = repeat a child component (`<Set>/Item`).
 
@@ -16,7 +16,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 
 | Done | Component set | Variant properties | state | Bool | Text | Swap / Slot / List | Variants |
 |---|---|---|---|---|---|---|---|
-| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost / danger<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 60 |
+| [ ] | **Button** | `variant`: primary / secondary / inverse / ghost / danger / success<br>`size`: md / sm | default / hover / pressed / focus / disabled / loading | – | `label` | Swap `icon` | 72 |
 | [ ] | **IconButton** | `variant`: ghost / primary<br>`size`: md / sm | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 20 |
 | [ ] | **Link** | – | default | `external` | `label` | – | 1 |
 | [ ] | **Chip** | `selected`: false / true | default / hover / pressed / focus / disabled | – | `label` | Swap `icon` | 10 |
@@ -55,7 +55,7 @@ Legend: **Variant** = Figma variant property (values). **state** = variant prope
 |---|---|---|---|---|---|---|---|
 | [ ] | **Text** | `variant`: display-xl / display-l / display-m / headline-l / headline-m / title / heading / body / body-s / label / caption<br>`tone`: default / secondary | default | – | `label` | – | 22 |
 | [ ] | **Icon** | `size`: md / sm | default | – | `label` | Swap `icon` | 2 |
-| [ ] | **Badge** | `variant`: neutral / outline / accent / inverse | default | `dot` | `label` | – | 4 |
+| [ ] | **Badge** | `variant`: neutral / outline / accent / inverse / success / warning / info / danger | default | `dot` | `label` | – | 8 |
 | [ ] | **Avatar** | `content`: initials / photo<br>`size`: sm / md / lg | default | – | `initials` | – | 6 |
 | [ ] | **Divider** | `orientation`: horizontal / vertical | default | – | `label` | – | 2 |
 | [ ] | **Card** | – | default | `live`, `raised` | `label` | Slot `children` | 1 |
