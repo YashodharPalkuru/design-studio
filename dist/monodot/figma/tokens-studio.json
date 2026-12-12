@@ -232,6 +232,60 @@
           "value": "#2A0F0B",
           "type": "color"
         }
+      },
+      "green": {
+        "50": {
+          "value": "#E4F4EA",
+          "type": "color"
+        },
+        "400": {
+          "value": "#34C46E",
+          "type": "color"
+        },
+        "600": {
+          "value": "#13773F",
+          "type": "color"
+        },
+        "950": {
+          "value": "#0A2415",
+          "type": "color"
+        }
+      },
+      "amber": {
+        "50": {
+          "value": "#FBF1D9",
+          "type": "color"
+        },
+        "400": {
+          "value": "#F2B23A",
+          "type": "color"
+        },
+        "700": {
+          "value": "#8A5800",
+          "type": "color"
+        },
+        "950": {
+          "value": "#2B1F06",
+          "type": "color"
+        }
+      },
+      "blue": {
+        "50": {
+          "value": "#E6F0FC",
+          "type": "color"
+        },
+        "400": {
+          "value": "#5AA6FF",
+          "type": "color"
+        },
+        "600": {
+          "value": "#1D5FB3",
+          "type": "color"
+        },
+        "950": {
+          "value": "#0B1B30",
+          "type": "color"
+        }
       }
     }
   },
@@ -820,6 +874,71 @@
         "value": "#000000A3",
         "type": "color"
       },
+      "success": {
+        "value": "{color.green.400}",
+        "type": "color",
+        "description": "Status: success. Fill for solid badges/buttons; pair with on-success."
+      },
+      "success-text": {
+        "value": "{color.green.400}",
+        "type": "color"
+      },
+      "success-soft": {
+        "value": "{color.green.950}",
+        "type": "color"
+      },
+      "on-success": {
+        "value": "{color.neutral.1000}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.amber.400}",
+        "type": "color"
+      },
+      "warning-text": {
+        "value": "{color.amber.400}",
+        "type": "color"
+      },
+      "warning-soft": {
+        "value": "{color.amber.950}",
+        "type": "color"
+      },
+      "on-warning": {
+        "value": "{color.neutral.1000}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.blue.400}",
+        "type": "color"
+      },
+      "info-text": {
+        "value": "{color.blue.400}",
+        "type": "color"
+      },
+      "info-soft": {
+        "value": "{color.blue.950}",
+        "type": "color"
+      },
+      "on-info": {
+        "value": "{color.neutral.1000}",
+        "type": "color"
+      },
+      "danger": {
+        "value": "{color.red.500}",
+        "type": "color"
+      },
+      "danger-text": {
+        "value": "{color.red.400}",
+        "type": "color"
+      },
+      "danger-soft": {
+        "value": "{color.red.950}",
+        "type": "color"
+      },
+      "on-danger": {
+        "value": "{color.neutral.0}",
+        "type": "color"
+      },
       "chart": {
         "mono": {
           "1": {
@@ -1080,6 +1199,71 @@
       },
       "scrim": {
         "value": "#00000066",
+        "type": "color"
+      },
+      "success": {
+        "value": "{color.green.600}",
+        "type": "color",
+        "description": "Status: success. Fill for solid badges/buttons; pair with on-success."
+      },
+      "success-text": {
+        "value": "{color.green.600}",
+        "type": "color"
+      },
+      "success-soft": {
+        "value": "{color.green.50}",
+        "type": "color"
+      },
+      "on-success": {
+        "value": "{color.neutral.0}",
+        "type": "color"
+      },
+      "warning": {
+        "value": "{color.amber.700}",
+        "type": "color"
+      },
+      "warning-text": {
+        "value": "{color.amber.700}",
+        "type": "color"
+      },
+      "warning-soft": {
+        "value": "{color.amber.50}",
+        "type": "color"
+      },
+      "on-warning": {
+        "value": "{color.neutral.0}",
+        "type": "color"
+      },
+      "info": {
+        "value": "{color.blue.600}",
+        "type": "color"
+      },
+      "info-text": {
+        "value": "{color.blue.600}",
+        "type": "color"
+      },
+      "info-soft": {
+        "value": "{color.blue.50}",
+        "type": "color"
+      },
+      "on-info": {
+        "value": "{color.neutral.0}",
+        "type": "color"
+      },
+      "danger": {
+        "value": "{color.red.500}",
+        "type": "color"
+      },
+      "danger-text": {
+        "value": "{color.red.500}",
+        "type": "color"
+      },
+      "danger-soft": {
+        "value": "{color.red.50}",
+        "type": "color"
+      },
+      "on-danger": {
+        "value": "{color.neutral.0}",
         "type": "color"
       },
       "chart": {

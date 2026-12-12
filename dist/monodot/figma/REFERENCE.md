@@ -59,6 +59,22 @@ Not a Figma variable type. Create effect styles with these names (one set per mo
 | color/on-inverse | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
 | color/focus | color/red/400 → #FF5438 | color/red/500 → #D02A06 |
 | color/scrim | #000000A3 | #00000066 |
+| color/success | color/green/400 → #34C46E | color/green/600 → #13773F |
+| color/success-text | color/green/400 → #34C46E | color/green/600 → #13773F |
+| color/success-soft | color/green/950 → #0A2415 | color/green/50 → #E4F4EA |
+| color/on-success | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
+| color/warning | color/amber/400 → #F2B23A | color/amber/700 → #8A5800 |
+| color/warning-text | color/amber/400 → #F2B23A | color/amber/700 → #8A5800 |
+| color/warning-soft | color/amber/950 → #2B1F06 | color/amber/50 → #FBF1D9 |
+| color/on-warning | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
+| color/info | color/blue/400 → #5AA6FF | color/blue/600 → #1D5FB3 |
+| color/info-text | color/blue/400 → #5AA6FF | color/blue/600 → #1D5FB3 |
+| color/info-soft | color/blue/950 → #0B1B30 | color/blue/50 → #E6F0FC |
+| color/on-info | color/neutral/1000 → #000000 | color/neutral/0 → #FFFFFF |
+| color/danger | color/red/500 → #D02A06 | color/red/500 → #D02A06 |
+| color/danger-text | color/red/400 → #FF5438 | color/red/500 → #D02A06 |
+| color/danger-soft | color/red/950 → #2A0F0B | color/red/50 → #FDEFEC |
+| color/on-danger | color/neutral/0 → #FFFFFF | color/neutral/0 → #FFFFFF |
 | color/chart/mono/1 | color/neutral/0 → #FFFFFF | color/neutral/1000 → #000000 |
 | color/chart/mono/2 | color/neutral/400 → #A6A6A6 | #404040 |
 | color/chart/mono/3 | color/neutral/600 → #6E6E6E | color/neutral/450 → #8C8C8C |

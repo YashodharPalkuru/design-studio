@@ -111,6 +111,8 @@ test('Stack gap outside the space scale falls back to step 4', () => {
 test('API names: Alert neutral, Button danger, Accordion open, IconButton title', () => {
   assert.match(html(h(M.Alert, { variant: 'neutral' }, 'x')), /role="status"/);
   assert.match(html(h(M.Button, { variant: 'danger' }, 'Delete')), /class="md-btn md-btn-danger"/);
+  assert.match(html(h(M.Button, { variant: 'success' }, 'Approve')), /class="md-btn md-btn-success"/);
+  for (const v of ['success', 'warning', 'info', 'danger']) assert.match(html(h(M.Badge, { variant: v, dot: true }, v)), new RegExp(`md-badge md-badge-${v}`));
   const acc = html(h(M.Accordion, { open: ['b'], items: [{ id: 'a', title: 'A', content: 'x' }, { id: 'b', title: 'B', content: 'y' }] }));
   assert.equal((acc.match(/aria-expanded="true"/g) || []).length, 1);
   assert.match(html(h(M.IconButton, { icon: 'x', label: 'Close' })), /title="Close"/);

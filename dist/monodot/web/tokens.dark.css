@@ -171,6 +171,18 @@
   --red-400: #ff5438;
   --red-500: #d02a06;
   --red-950: #2a0f0b;
+  --green-50: #e4f4ea;
+  --green-400: #34c46e;
+  --green-600: #13773f;
+  --green-950: #0a2415;
+  --amber-50: #fbf1d9;
+  --amber-400: #f2b23a;
+  --amber-700: #8a5800;
+  --amber-950: #2b1f06;
+  --blue-50: #e6f0fc;
+  --blue-400: #5aa6ff;
+  --blue-600: #1d5fb3;
+  --blue-950: #0b1b30;
   --bg: #000000;
   --surface: #111111;
   --surface-2: #1e1e1e;
@@ -187,6 +199,22 @@
   --on-inverse: #000000;
   --focus: #ff5438;
   --scrim: rgba(0, 0, 0, 0.64);
+  --success: #34c46e; /** Status: success. Fill for solid badges/buttons; pair with on-success. */
+  --success-text: #34c46e;
+  --success-soft: #0a2415;
+  --on-success: #000000;
+  --warning: #f2b23a;
+  --warning-text: #f2b23a;
+  --warning-soft: #2b1f06;
+  --on-warning: #000000;
+  --info: #5aa6ff;
+  --info-text: #5aa6ff;
+  --info-soft: #0b1b30;
+  --on-info: #000000;
+  --danger: #d02a06;
+  --danger-text: #ff5438;
+  --danger-soft: #2a0f0b;
+  --on-danger: #ffffff;
   --chart-mono-1: #ffffff; /** Monochrome series 1 (default). Max 3 mono series. */
   --chart-mono-2: #a6a6a6;
   --chart-mono-3: #6e6e6e;

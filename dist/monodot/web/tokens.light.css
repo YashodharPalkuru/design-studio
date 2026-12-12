@@ -50,6 +50,18 @@
   --component-error-summary-border: #d02a06; /** Errors may use red (red budget). */
   --component-selection-bar-color: #000000;
   --component-skeleton-bg: #dedede; /** Line, not surface-2: surface-2 is 1.09:1 on the light page. */
+  --green-50: #e4f4ea;
+  --green-400: #34c46e;
+  --green-600: #13773f;
+  --green-950: #0a2415;
+  --amber-50: #fbf1d9;
+  --amber-400: #f2b23a;
+  --amber-700: #8a5800;
+  --amber-950: #2b1f06;
+  --blue-50: #e6f0fc;
+  --blue-400: #5aa6ff;
+  --blue-600: #1d5fb3;
+  --blue-950: #0b1b30;
   --bg: #f2f2f2;
   --surface: #ffffff;
   --surface-2: #e8e8e8;
@@ -66,6 +78,22 @@
   --on-inverse: #ffffff;
   --focus: #d02a06;
   --scrim: rgba(0, 0, 0, 0.4);
+  --success: #13773f; /** Status: success. Fill for solid badges/buttons; pair with on-success. */
+  --success-text: #13773f;
+  --success-soft: #e4f4ea;
+  --on-success: #ffffff;
+  --warning: #8a5800;
+  --warning-text: #8a5800;
+  --warning-soft: #fbf1d9;
+  --on-warning: #ffffff;
+  --info: #1d5fb3;
+  --info-text: #1d5fb3;
+  --info-soft: #e6f0fc;
+  --on-info: #ffffff;
+  --danger: #d02a06;
+  --danger-text: #d02a06;
+  --danger-soft: #fdefec;
+  --on-danger: #ffffff;
   --chart-mono-1: #000000; /** Monochrome series 1 (default). Max 3 mono series. */
   --chart-mono-2: #404040;
   --chart-mono-3: #8c8c8c;

@@ -5,6 +5,7 @@ const PAIRS = [ // [fg, bg, min, optional] — optional pairs are checked only w
   ['ink-2', 'bg', 4.5], ['ink-2', 'surface', 4.5], ['ink-2', 'surface-2', 4.5],
   ['accent-text', 'bg', 4.5], ['accent-text', 'surface', 4.5], ['accent-text', 'accent-soft', 4.5],
   ['on-accent', 'accent', 4.5], ['on-inverse', 'inverse', 4.5],
+  ...['success', 'warning', 'info'].flatMap((k) => [[`${k}-text`, 'bg', 4.5, true], [`${k}-text`, 'surface', 4.5, true], [`${k}-text`, 'surface-2', 4.5, true], [`${k}-text`, `${k}-soft`, 4.5, true], [`on-${k}`, k, 4.5, true]]),
   ['danger-text', 'bg', 4.5, true], ['danger-text', 'surface', 4.5, true], ['danger-text', 'danger-soft', 4.5, true],
   ['line-strong', 'bg', 3], ['line-strong', 'surface', 3], ['focus', 'bg', 3], ['focus', 'surface', 3],
   // Range tracks show the whole extent of a slider/progress (WCAG 1.4.11). 'own': checked for brands in TRACK_CHECKED only.

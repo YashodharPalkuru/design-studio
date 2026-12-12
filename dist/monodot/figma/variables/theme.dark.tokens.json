@@ -298,6 +298,311 @@
         "hex": "#000000"
       }
     },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.203922,
+          0.768627,
+          0.431373
+        ],
+        "alpha": 1,
+        "hex": "#34C46E"
+      },
+      "$description": "Status: success. Fill for solid badges/buttons; pair with on-success.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/green/400"
+        }
+      }
+    },
+    "success-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.203922,
+          0.768627,
+          0.431373
+        ],
+        "alpha": 1,
+        "hex": "#34C46E"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/green/400"
+        }
+      }
+    },
+    "success-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.039216,
+          0.141176,
+          0.082353
+        ],
+        "alpha": 1,
+        "hex": "#0A2415"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/green/950"
+        }
+      }
+    },
+    "on-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.94902,
+          0.698039,
+          0.227451
+        ],
+        "alpha": 1,
+        "hex": "#F2B23A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/amber/400"
+        }
+      }
+    },
+    "warning-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.94902,
+          0.698039,
+          0.227451
+        ],
+        "alpha": 1,
+        "hex": "#F2B23A"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/amber/400"
+        }
+      }
+    },
+    "warning-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.168627,
+          0.121569,
+          0.023529
+        ],
+        "alpha": 1,
+        "hex": "#2B1F06"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/amber/950"
+        }
+      }
+    },
+    "on-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.352941,
+          0.65098,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#5AA6FF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/blue/400"
+        }
+      }
+    },
+    "info-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.352941,
+          0.65098,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#5AA6FF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/blue/400"
+        }
+      }
+    },
+    "info-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.043137,
+          0.105882,
+          0.188235
+        ],
+        "alpha": 1,
+        "hex": "#0B1B30"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/blue/950"
+        }
+      }
+    },
+    "on-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/1000"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.815686,
+          0.164706,
+          0.023529
+        ],
+        "alpha": 1,
+        "hex": "#D02A06"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/500"
+        }
+      }
+    },
+    "danger-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.329412,
+          0.219608
+        ],
+        "alpha": 1,
+        "hex": "#FF5438"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/400"
+        }
+      }
+    },
+    "danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.164706,
+          0.058824,
+          0.043137
+        ],
+        "alpha": 1,
+        "hex": "#2A0F0B"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/red/950"
+        }
+      }
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Monodot Primitives",
+          "targetVariableName": "color/neutral/0"
+        }
+      }
+    },
     "chart": {
       "mono": {
         "1": {

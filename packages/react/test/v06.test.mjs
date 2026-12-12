@@ -200,7 +200,8 @@ test('iOS Dynamic Type opt-in rule exists inside the iOS-only @supports block', 
 });
 
 test('S20/S10: no undefined --danger-* tokens; card value fallbacks match the tokens; skeleton uses its token', () => {
-  assert.doesNotMatch(css, /--danger-(text|soft)/);
+  // Status tokens (--danger-*, --success-* ...) are used only with a fallback, so brands without them still render.
+  for (const m of css.matchAll(/var\(--(danger|success|warning|info)(-text|-soft)?(?=[,)])(.)/g)) assert.equal(m[3], ',', `var(--${m[1]}${m[2] || ''}) needs a fallback`);
   assert.match(css, /--component-card-value-tracking, -0\.02\)/); assert.match(css, /--component-card-value-tabular, 1\)/);
   assert.match(css, /\.md-skeleton \{[^}]*var\(--component-skeleton-bg\)/);
 });

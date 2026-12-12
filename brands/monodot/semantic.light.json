@@ -49,6 +49,55 @@
     },
     "scrim": {
       "$value": "#00000066"
+    },
+    "success": {
+      "$value": "{color.green.600}",
+      "$description": "Status: success. Fill for solid badges/buttons; pair with on-success."
+    },
+    "success-text": {
+      "$value": "{color.green.600}"
+    },
+    "success-soft": {
+      "$value": "{color.green.50}"
+    },
+    "on-success": {
+      "$value": "{color.neutral.0}"
+    },
+    "warning": {
+      "$value": "{color.amber.700}"
+    },
+    "warning-text": {
+      "$value": "{color.amber.700}"
+    },
+    "warning-soft": {
+      "$value": "{color.amber.50}"
+    },
+    "on-warning": {
+      "$value": "{color.neutral.0}"
+    },
+    "info": {
+      "$value": "{color.blue.600}"
+    },
+    "info-text": {
+      "$value": "{color.blue.600}"
+    },
+    "info-soft": {
+      "$value": "{color.blue.50}"
+    },
+    "on-info": {
+      "$value": "{color.neutral.0}"
+    },
+    "danger": {
+      "$value": "{color.red.500}"
+    },
+    "danger-text": {
+      "$value": "{color.red.500}"
+    },
+    "danger-soft": {
+      "$value": "{color.red.50}"
+    },
+    "on-danger": {
+      "$value": "{color.neutral.0}"
     }
   },
   "shadow": {

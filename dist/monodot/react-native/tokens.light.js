@@ -245,6 +245,24 @@ export const tokens = {
       "500": "#d02a06",
       "950": "#2a0f0b"
     },
+    "green": {
+      "50": "#e4f4ea",
+      "400": "#34c46e",
+      "600": "#13773f",
+      "950": "#0a2415"
+    },
+    "amber": {
+      "50": "#fbf1d9",
+      "400": "#f2b23a",
+      "700": "#8a5800",
+      "950": "#2b1f06"
+    },
+    "blue": {
+      "50": "#e6f0fc",
+      "400": "#5aa6ff",
+      "600": "#1d5fb3",
+      "950": "#0b1b30"
+    },
     "bg": "#f2f2f2",
     "surface": "#ffffff",
     "surface-2": "#e8e8e8",
@@ -261,6 +279,22 @@ export const tokens = {
     "on-inverse": "#ffffff",
     "focus": "#d02a06",
     "scrim": "#00000066",
+    "success": "#13773f",
+    "success-text": "#13773f",
+    "success-soft": "#e4f4ea",
+    "on-success": "#ffffff",
+    "warning": "#8a5800",
+    "warning-text": "#8a5800",
+    "warning-soft": "#fbf1d9",
+    "on-warning": "#ffffff",
+    "info": "#1d5fb3",
+    "info-text": "#1d5fb3",
+    "info-soft": "#e6f0fc",
+    "on-info": "#ffffff",
+    "danger": "#d02a06",
+    "danger-text": "#d02a06",
+    "danger-soft": "#fdefec",
+    "on-danger": "#ffffff",
     "chart": {
       "mono": {
         "1": "#000000",
