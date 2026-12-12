@@ -4,12 +4,13 @@ import { continueRender, delayRender } from 'remotion';
 import { VideoProvider, OnCard, useVideo } from '../../video-core/context.tsx';
 import { loadFonts } from '../../video-core/fonts.ts';
 import { Ground } from '../../video-core/components/basics.tsx';
+import { Photo } from '../../video-core/media/components.tsx';
 import { grounds, canonicalGround, type GroundName } from '../../video-core/grounds.ts';
 
 export function GroundSheet({ ground = 'paper' }: { ground?: GroundName }) {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
-  return <VideoProvider ground={ground} lang="en"><Ground drift={false} grain={ground === 'paper'} /><Body /></VideoProvider>;
+  return <VideoProvider ground={ground} lang="en"><Ground drift={false} grain={ground === 'paper'} />{ground === 'photo' && <PhotoBack />}<Body /></VideoProvider>;
 }
 
 function Body() {
@@ -36,5 +37,16 @@ function Card({ g }: { g: GroundName }) {
       <div style={{ ...t.text('body'), color: t.c.ink2, marginTop: t.px(16), display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{(grounds[canonicalGround(g) as keyof typeof grounds] as { use: string }).use}</div>
       <div style={{ marginTop: t.px(28), display: 'inline-block', background: t.c.accent, color: t.c.onAccent, borderRadius: 999, padding: `${t.px(10)}px ${t.px(32)}px`, ...t.text('caption') }}>signal</div>
     </div>
+  );
+}
+
+/** The photo ground is a treated full-bleed image with a scrim on the text side. */
+function PhotoBack() {
+  const t = useVideo();
+  return (
+    <>
+      <Photo at={-5000} src="showcase/media/sample-photo.jpg" treatment="mono" frame="bleed" kenBurns={false} />
+      <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${t.c.bg}E6 0%, ${t.c.bg}99 45%, ${t.c.bg}00 75%)` }} />
+    </>
   );
 }
