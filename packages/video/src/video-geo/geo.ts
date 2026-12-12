@@ -51,3 +51,38 @@ export function latLngToVec(lat: number, lng: number, r = 1) {
   const phi = ((lng + 180) / 360) * 2 * Math.PI, theta = (90 - lat) * DEG;
   return new THREE.Vector3(-Math.cos(phi) * Math.sin(theta) * r, Math.cos(theta) * r, Math.sin(phi) * Math.sin(theta) * r);
 }
+
+/** Paper-ground street map: warm off-white land, grey roads, ink water. Pairs with the `paper` ground. */
+export const MONO_PAPER_MAP: MapPalette = { bg: '#F8EFDC', park: '#EFE6D0', landcover: '#F3EAD6', water: '#D9CFB8', building: '#EDE3CC', buildingLine: '#D9CDB2', roadMinor: '#FFFFFF', roadMid: '#FFFFFF', roadMajor: '#B9AE96', rail: '#A89D86' };
+
+const TILE = 512;
+/** Web-mercator world position (0..1 on both axes) of a [lng, lat]. */
+export const mercator = ([lng, lat]: [number, number]): [number, number] => {
+  const s = Math.sin(Math.max(-85.0511, Math.min(85.0511, lat)) * DEG);
+  return [lng / 360 + 0.5, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)];
+};
+const unmercator = ([x, y]: [number, number]): [number, number] => [(x - 0.5) * 360, (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI];
+
+/**
+ * Camera for a zoom-in (or out) between two views at progress p (0..1, already eased). Zoom changes linearly (that is
+ * a steady perceived speed); the centre moves in screen space, so the target glides to the middle instead of rushing
+ * there in the first frames (a plain lng/lat lerp does that when the zoom range is large).
+ */
+export function flyCamera(from: { center: [number, number]; zoom: number }, to: { center: [number, number]; zoom: number }, p: number) {
+  const zoom = from.zoom + (to.zoom - from.zoom) * p; const a = mercator(from.center), b = mercator(to.center);
+  const k0 = 2 ** from.zoom, k1 = 2 ** to.zoom, k = 2 ** zoom;
+  // Offset of the target from the centre in screen units shrinks linearly: 1 at the start, 0 at the end.
+  const w = k1 === k0 ? p : 1 - ((1 - p) * k0) / k;
+  return { center: unmercator([a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w]), zoom };
+}
+
+/** Screen position (px from the map box's top-left) of a [lng, lat] for a north-up, unpitched camera. */
+export function projectToScreen(lngLat: [number, number], camera: { center: [number, number]; zoom: number }, width: number, height: number): [number, number] {
+  const scale = TILE * 2 ** camera.zoom; const c = mercator(camera.center), m = mercator(lngLat);
+  return [width / 2 + (m[0] - c[0]) * scale, height / 2 + (m[1] - c[1]) * scale];
+}
+
+/** Turntable angle (radians) at a frame: `turns` full turns over the scene, starting at `from` degrees. Linear: a turntable does not ease. */
+export const turntable = (frame: number, total: number, turns = 0.5, from = -30) => from * DEG + (frame / Math.max(1, total - 1)) * turns * 2 * Math.PI;
+/** Camera distance that fits a sphere of radius r in a vertical field of view (degrees) with `margin` (1.2 = 20% air). */
+export const fitDistance = (r: number, fov = 30, margin = 1.25) => (r * margin) / Math.sin((fov * DEG) / 2);

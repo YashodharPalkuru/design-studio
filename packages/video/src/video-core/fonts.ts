@@ -8,7 +8,7 @@ const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U
 const TELUGU = 'U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC';
 const DEVANAGARI = 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09';
 
-export type FontFile = { family: string; weight: number | string; pkg: string; file: string; unicodeRange: string; from?: string };
+export type FontFile = { family: string; weight: number | string; pkg: string; file: string; unicodeRange: string; from?: string; style?: 'italic' };
 
 const faces: Array<[family: string, pkg: string, slug: string, weights: number[], subsets: Array<[string, string]>]> = [
   ['Inter', 'inter', 'inter', [400, 500, 600, 700], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
@@ -25,7 +25,12 @@ const PATCHED: FontFile[] = [
   { family: 'Space Grotesk', weight: '300 700', pkg: 'monodot', file: 'space-grotesk-latin-ext-wght-normal.woff2', unicodeRange: LATIN_EXT, from: '../react/fonts/space-grotesk-latin-ext-wght-normal.woff2' },
 ];
 
-export const fontFiles: FontFile[] = [...faces.flatMap(([family, pkg, slug, weights, subsets]) =>
+// Accent serif (Headline, HandLabel): one weight, upright + italic.
+const SERIF: FontFile[] = (['normal', 'italic'] as const).flatMap((st) => ([['latin', LATIN], ['latin-ext', LATIN_EXT]] as const).map(([sub, unicodeRange]) => ({
+  family: 'Instrument Serif', weight: 400, pkg: 'instrument-serif', file: `instrument-serif-${sub}-400-${st}.woff2`, unicodeRange, ...(st === 'italic' ? { style: 'italic' as const } : {}),
+})));
+
+export const fontFiles: FontFile[] = [...SERIF, ...faces.flatMap(([family, pkg, slug, weights, subsets]) =>
   weights.flatMap((weight) => subsets.map(([sub, unicodeRange]) => ({ family, weight, pkg, file: `${slug}-${sub}-${weight}-normal.woff2`, unicodeRange })))), ...PATCHED];
 
 /** Default folder under public/ that holds the font files (what `copyFonts()` from '@studio/video-core/node' writes).
@@ -38,7 +43,7 @@ export function loadFonts({ dir = FONT_DIR }: { dir?: string } = {}): Promise<un
   if (loading) return loading;
   const base = dir.replace(/\/$/, '');
   loading = Promise.all([import('@remotion/fonts'), import('remotion')]).then(([{ loadFont }, { staticFile }]) =>
-    Promise.all(fontFiles.map((f) => loadFont({ family: f.family, url: staticFile(`${base}/${f.file}`), weight: String(f.weight), unicodeRange: f.unicodeRange, format: 'woff2' }))));
+    Promise.all(fontFiles.map((f) => loadFont({ family: f.family, url: staticFile(`${base}/${f.file}`), weight: String(f.weight), ...(f.style ? { style: f.style } : {}), unicodeRange: f.unicodeRange, format: 'woff2' }))));
   return loading;
 }
 

@@ -6,7 +6,7 @@
 // Timing and curves come from tokens.ts (motion.duration / motion.ease). Style: calm, flat, graphic.
 import tokens, { type EaseName } from '../tokens.ts';
 
-export const TRANSITIONS = ['fade', 'cut', 'dotWipe', 'iris', 'lineWipe', 'pan', 'zoomThrough'] as const;
+export const TRANSITIONS = ['fade', 'cut', 'dotWipe', 'iris', 'lineWipe', 'pan', 'zoomThrough', 'whip', 'push', 'tear'] as const;
 export type TransitionName = (typeof TRANSITIONS)[number];
 export type Phase = 'out' | 'in';
 
@@ -21,6 +21,9 @@ export const TRANSITION_SPEC: Record<TransitionName, Spec> = {
   lineWipe: { half: d.base + 50, out: 'draw', in: 'draw', about: 'A red line sweeps left to right, clearing the frame; a second sweep lays down the next scene.' },
   pan: { half: d.base + 50, out: 'exit', in: 'enter', about: 'Camera pans right along the ground. Next step in a sequence (timeline, pipeline).' },
   zoomThrough: { half: d.base, out: 'exit', in: 'enter', about: 'Push through the frame into the next scene. Going one level deeper.' },
+  whip: { half: 200, out: 'exit', in: 'enter', about: 'Whip pan with motion blur: the frame streaks left and the next one lands. "Meanwhile", a jump in place or time.' },
+  push: { half: d.base, out: 'standard', in: 'standard', about: 'The next scene pushes the old one up and out, like the next sheet of paper. Next item in a list or stack.' },
+  tear: { half: 520, out: 'draw', in: 'draw', about: 'A torn sheet of paper is pulled across the frame and away. Chapter change on paper grounds; history.' },
 };
 
 /** What a scene looks like at progress p (0..1, already eased) of one half. */
@@ -29,10 +32,14 @@ export type TransitionFrame = {
   /** Translate as a fraction of frame width. */
   tx: number;
   scale: number;
+  /** Translate as a fraction of frame height. */
+  ty?: number;
+  /** Horizontal motion blur, as a fraction of frame width (whip). */
+  blur?: number;
   /** CSS clip-path for the scene content, if any. Uses % so it works at any size. */
   clip?: string;
   /** Overlay drawn above the content. amount 0..1; position along x (0..1) for the line. */
-  cover?: { kind: 'dots'; amount: number } | { kind: 'dot'; r: number } | { kind: 'line'; x: number };
+  cover?: { kind: 'dots'; amount: number } | { kind: 'dot'; r: number } | { kind: 'line'; x: number } | { kind: 'tear'; x: number };
 };
 
 const IDENTITY: TransitionFrame = { opacity: 1, tx: 0, scale: 1 };
@@ -63,6 +70,12 @@ export function transitionFrame(name: TransitionName, phase: Phase, p: number): 
       return { ...IDENTITY, clip, cover: x > 0 && x < 1 ? { kind: 'line', x } : undefined };
     }
     case 'pan': return { ...IDENTITY, opacity: 1 - k, tx: (phase === 'out' ? -0.22 * k : 0.22 * k) + 0 };
+    // Whip: no fade (the blur hides the cut); the old frame streaks left, the new one arrives from the right.
+    case 'whip': return { ...IDENTITY, tx: k === 0 ? 0 : phase === 'out' ? -1.05 * k : 1.05 * k, blur: 0.06 * Math.sin(Math.PI * Math.min(1, k * 1.15)) + 0.02 * k };
+    case 'push': return { ...IDENTITY, ty: k === 0 ? 0 : phase === 'out' ? -0.5 * k : 0.5 * k, opacity: phase === 'out' ? 1 - k * k : 1 - k };
+    // Tear: the sheet's leading edge travels from off the left (x = -0.15) to past the right (1.15) on the way out and
+    // covers the frame at the cut; on the way in its trailing edge follows, uncovering the next scene.
+    case 'tear': return { ...IDENTITY, cover: { kind: 'tear', x: phase === 'out' ? -0.15 + 1.3 * p : 1.15 + 1.3 * p } };
     case 'zoomThrough': return { ...IDENTITY, opacity: 1 - k, scale: phase === 'out' ? 1 + 0.6 * k : 1 - 0.12 * k };
   }
 }

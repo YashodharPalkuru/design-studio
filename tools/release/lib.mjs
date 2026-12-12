@@ -25,7 +25,8 @@ export const PACKAGES = {
     changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
   },
   '@studio/video-core': {
-    dir: 'packages/video/dist/video-core', // staged by the build below (one source tree, two packages)
+    dir: 'packages/video/dist/video-core',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages // staged by the build below (one source tree, two packages)
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video', // smoke test resolves remotion/react from the video workspace
     required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/node.mjs', 'assets/fonts/video-core/inter-latin-400-normal.woff2'],
@@ -37,6 +38,7 @@ export const PACKAGES = {
   },
   '@studio/video-math': {
     dir: 'packages/video/dist/video-math',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video',
     required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/tex.js'],
@@ -46,6 +48,7 @@ export const PACKAGES = {
   },
   '@studio/video-geo': {
     dir: 'packages/video/dist/video-geo',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video', // three, @react-three/fiber, @remotion/three, maplibre-gl are peers
     required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/geo.js'],

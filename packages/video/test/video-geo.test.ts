@@ -44,3 +44,25 @@ test('mapStyle: colors override one layer, the rest keep the default palette', a
   assert.equal((s.layers.find((l) => l.id === 'water')!.paint as any)['fill-color'], '#0A2540');
   assert.equal((s.layers.find((l) => l.id === 'bg')!.paint as any)['background-color'], MONO_DARK_MAP.bg);
 });
+
+test('map zoom: camera starts and ends exact, target glides to the centre at a steady screen speed, pins stay on their place', async () => {
+  const { flyCamera, projectToScreen, mercator, MONO_PAPER_MAP, MONO_DARK_MAP } = await import('../src/video-geo/geo.ts');
+  const from = { center: [78.9, 22.0] as [number, number], zoom: 3.5 }, to = { center: [78.4867, 17.385] as [number, number], zoom: 12 };
+  const a = flyCamera(from, to, 0), b = flyCamera(from, to, 1);
+  assert.ok(Math.abs(a.center[0] - 78.9) < 1e-6 && Math.abs(a.center[1] - 22) < 1e-6 && a.zoom === 3.5);
+  assert.ok(Math.abs(b.center[0] - 78.4867) < 1e-6 && Math.abs(b.center[1] - 17.385) < 1e-6 && b.zoom === 12);
+  // Target's distance from the screen centre falls linearly: half way through the move it is half as far.
+  const dist = (p: number) => { const c = flyCamera(from, to, p); const [x, y] = projectToScreen(to.center, c, 1920, 1080); return Math.hypot(x - 960, y - 540); };
+  assert.ok(Math.abs(dist(0.5) / dist(0) - 0.5) < 0.01, String(dist(0.5) / dist(0)));
+  for (let i = 0; i < 10; i++) assert.ok(dist((i + 1) / 10) < dist(i / 10) + 1e-6);
+  assert.deepEqual(projectToScreen(to.center, b, 1920, 1080).map(Math.round), [960, 540]);
+  assert.deepEqual(mercator([0, 0]), [0.5, 0.5]);
+  assert.deepEqual(Object.keys(MONO_PAPER_MAP).sort(), Object.keys(MONO_DARK_MAP).sort());
+});
+
+test('3d object: turntable is linear over the scene, camera distance fits the object', async () => {
+  const { turntable, fitDistance } = await import('../src/video-geo/geo.ts');
+  const a0 = turntable(0, 91, 0.5, -30), a1 = turntable(90, 91, 0.5, -30), mid = turntable(45, 91, 0.5, -30);
+  assert.ok(Math.abs(a0 - (-30 * Math.PI) / 180) < 1e-9); assert.ok(Math.abs(a1 - a0 - Math.PI) < 1e-9); assert.ok(Math.abs(mid - (a0 + a1) / 2) < 1e-9);
+  assert.ok(fitDistance(2) > fitDistance(1)); assert.ok(Math.abs(fitDistance(1, 30, 1) - 1 / Math.sin((15 * Math.PI) / 180)) < 1e-9);
+});
