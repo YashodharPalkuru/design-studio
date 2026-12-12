@@ -99,3 +99,16 @@ test('registerIcons: channel icons join the kit; kit names are protected; wide b
   registerIcons({ gear: { parts: ['c 24 24 10'] } }, { override: true });
   assert.deepEqual(getIcon('gear')!.parts, ['c 24 24 10']);
 });
+
+test('vertical safe area: below the Shorts top zone, above the burned-in caption band', async () => {
+  const { captionBox, captionPalette } = await import('../src/video-core/captions/style.ts');
+  for (const [w, h] of [[1080, 1920], [720, 1280]]) {
+    const s = buildTheme({ width: w, height: h }).safe; const cap = captionBox('vertical', w, h);
+    assert.ok(s.y >= h * 0.15, `top ${s.y} clears the top 15%`);
+    assert.ok(s.y + s.h <= cap.bottom - (76 * 1.25 * 2) * (w / 1080), 'content ends above two caption lines');
+    assert.ok(s.x >= w * 0.09 && s.x + s.w <= w - w * 0.09, 'sides 9%');
+  }
+  assert.deepEqual(buildTheme({}).safe, { x: tokens.grid.margin, y: 96, w: 1920 - 2 * tokens.grid.margin, h: 1080 - 192 }, 'landscape unchanged');
+  assert.equal(captionPalette('light', { accent: '#1F7A8C' }).pill, '#1F7A8C', 'brand accent on the karaoke pill');
+  assert.equal(captionPalette('light').pill, tokens.color.light.accent);
+});

@@ -9,7 +9,7 @@ export type Lane = { label: string; items: Array<{ label: string; span?: number;
 
 /** Swim lanes: lane rules draw in, blocks slide along their lane (left → right) in sequence. */
 export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box }) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 240, h: 600 });
   const labelW = t.px(300); const laneH = b.h / lanes.length; const blockH = Math.min(laneH * 0.56, t.px(96));
   const unit = (b.w - labelW) / Math.max(...lanes.map((l) => l.items.reduce((s, i) => s + (i.span ?? 1), 0)));
   const rule = useProgress(start, tokens.motion.duration.draw, 'draw');
@@ -42,7 +42,7 @@ function LaneBlock({ it, left, width, top, h, start }: { it: Lane['items'][numbe
 
 /** Ranked rows: index, label, value; rise in one by one; highlight row in red. */
 export function Rows({ rows, title, at, box }: { rows: Array<{ label: string; value?: string; highlight?: boolean; cue?: string }>; title?: string; at?: At; box?: Box }) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 200, h: 680 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 200, h: 680 });
   const head = title ? t.px(90) : 0; const rowH = (b.h - head) / rows.length;
   const tp = useProgress(start, tokens.motion.duration.base);
   return (

@@ -14,7 +14,7 @@ export function Captions({ words, style: name = 'karaoke' }: { words: Word[]; st
   const pages = useMemo(() => paginate(words, pageOptions(name, t.lang, format, t.width, t.height)), [words, name, t.lang, format, t.width, t.height]);
   const page = pages.find((p) => sec >= p.start && sec < p.end);
   if (!page) return null;
-  const pal = captionPalette(t.mode); const box = captionBox(format, t.width, t.height);
+  const pal = captionPalette(t.mode, t.colors); const box = captionBox(format, t.width, t.height);
   const size = fontPx(name, t.lang, t.s); const sc = scriptOf(t.lang);
   const lh = t.latin ? 1.25 : sc.bodyLineHeight;
   const k = activeIndex(page, sec);

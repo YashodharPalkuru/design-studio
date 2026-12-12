@@ -17,7 +17,7 @@ export type TimelineEvent = { at: number; year?: string; label: string; sub?: st
  */
 export function Timeline({ events, from, to, tickStep, title, at, box }: { events: TimelineEvent[]; from?: number; to?: number; tickStep?: number; title?: string; at?: At; box?: Box }) {
   const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 100);
-  const b = useBox(box ?? { y: 260, h: 560 });
+  const b = useBox(box, { y: 260, h: 560 });
   const vals = events.map((e) => e.at);
   const span = Math.max(...vals) - Math.min(...vals) || 1;
   const lo = from ?? Math.floor(Math.min(...vals) - span * 0.06);
