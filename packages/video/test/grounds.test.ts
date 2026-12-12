@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import tokens from '../src/video-core/tokens.ts';
-import { grounds, GROUND_KEYS, ACCENT_GROUND_KEYS, GROUND_NAMES, resolveGround, groundMode } from '../src/video-core/grounds.ts';
+import { grounds, GROUND_KEYS, ACCENT_GROUND_KEYS, GROUND_NAMES, resolveGround, groundMode, cardGround } from '../src/video-core/grounds.ts';
 import { buildTheme } from '../src/video-core/theme.ts';
 import { contrast, parseHex, toHex } from '../src/core/color.js';
 
@@ -69,4 +69,12 @@ test('theme: ground sets mode, palette and texture; brand colours sit under the 
 
 test('every ground has a use-when line for the visuals skill', () => {
   for (const name of GROUND_NAMES) assert.ok((grounds[name] as { use: string }).use.length > 20, name);
+});
+
+test('cards: the red field gets white cards with dark text; other grounds keep their own', () => {
+  assert.equal(cardGround('accent'), 'light');
+  const card = resolveGround(cardGround('accent')).colors;
+  assert.equal(card.surface, '#FFFFFF');
+  assert.ok(contrast(card.ink, card.surface) >= 7 && contrast(card.accentText, card.surface) >= 4.5);
+  for (const name of GROUND_NAMES) if (name !== 'accent') assert.equal(cardGround(name), name);
 });

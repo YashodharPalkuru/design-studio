@@ -5,7 +5,7 @@
 // `Cite` is the in-video tag ("SOURCE · INTEL") shown next to a hero number or chart.
 import React from 'react';
 import tokens from '../tokens.ts';
-import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, OnCard, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from './layout.tsx';
 
 export type SourceItem = { publisher: string; title: string; url?: string; quote?: string; type?: 'primary' | 'secondary' | 'tertiary' };
@@ -48,7 +48,7 @@ function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h }}>
       <div style={{ height: headH, display: 'flex', alignItems: 'flex-start' }}><Head title={title} count={items.length} start={start} /></div>
       {docs.map((it, i) => (
-        <Doc key={i} it={it} left={i * (cardW + gap)} top={headH} w={cardW} h={cardH} tilt={tilt[i] ?? 0} start={start + t.ms(250) + i * t.ms(300)} />
+        <OnCard key={i}><Doc it={it} left={i * (cardW + gap)} top={headH} w={cardW} h={cardH} tilt={tilt[i] ?? 0} start={start + t.ms(250) + i * t.ms(300)} /></OnCard>
       ))}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: footH, display: 'flex', alignItems: 'flex-end', gap: t.space(4), opacity: fp }}>
         {rest.length > 0 && <span style={{ ...t.text('labelS', { latin: true }), color: t.c.ink2, flex: 'none' }}>+{rest.length} {more}</span>}

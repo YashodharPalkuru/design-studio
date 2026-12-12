@@ -19,6 +19,8 @@ export type GroundDef = {
   base: Mode;
   /** Default texture for this ground. */
   texture: Texture;
+  /** Ground for cards (<OnCard>) on this ground. Unset = same ground. The red field uses white cards with dark text. */
+  card?: 'light' | 'dark' | 'paper' | 'ink' | 'blueprint' | 'deep' | 'photo';
   /** Overrides of the base palette (GROUND_KEYS only, plus ACCENT_GROUND_KEYS on `accent`). */
   colors?: Partial<ColorSet>;
   /** When to use it: one line for the visuals skill. */
@@ -35,7 +37,7 @@ export const grounds = {
   },
   ink: { base: 'dark', texture: 'dots', use: 'Near-black. Hooks, tension, space and night scenes, big numbers.' },
   accent: {
-    base: 'dark', texture: 'none',
+    base: 'dark', texture: 'none', card: 'light',
     colors: {
       // Red has a narrow readable band: white needs L <= 0.18, black needs L >= 0.13. Cards stay inside it.
       bg: '#D02A06', surface: '#D42E0A', surface2: '#C62805', line: '#E0573A', lineStrong: '#FFD6CB', dot: 'rgba(255,255,255,0.16)',
@@ -62,10 +64,13 @@ export const GROUND_NAMES = Object.keys(grounds) as GroundName[];
 export const isGround = (g: unknown): g is GroundName => typeof g === 'string' && g in grounds;
 
 /** Palette for a ground: base mode colours, then brand colours, then the ground's own keys. */
-export function resolveGround(name: GroundName, brand?: Partial<ColorSet>): { mode: Mode; texture: Texture; colors: ColorSet } {
+export function resolveGround(name: GroundName, brand?: Partial<ColorSet>): { mode: Mode; texture: Texture; colors: ColorSet; card?: GroundName } {
   const g: GroundDef = grounds[name];
-  return { mode: g.base, texture: g.texture, colors: { ...color[g.base], ...brand, ...g.colors } as ColorSet };
+  return { mode: g.base, texture: g.texture, colors: { ...color[g.base], ...brand, ...g.colors } as ColorSet, card: g.card };
 }
+
+/** Ground a card sits in on this ground (itself unless the ground says otherwise). */
+export const cardGround = (name: GroundName): GroundName => (grounds[name] as GroundDef).card ?? name;
 
 /** light/dark of a ground, for renderers that only know two themes. */
 export const groundMode = (name: string): Mode | undefined => (isGround(name) ? grounds[name].base : undefined);
