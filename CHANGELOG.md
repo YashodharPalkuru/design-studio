@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.7.0 (2026-12-13)
+
+@studio/video-core 0.7.0.
+
+Also released: @studio/video-geo 0.7.0, @studio/video-math 0.7.0.
+
+### Removed
+- (video-core, video-geo, video-math) video light/dark mode. VideoProvider and buildTheme take a ground only (default light); the mode prop is gone. Channel kits that passed mode="dark" pass ground="ink". Showcase stories and demos use ground; preview scripts render one set.
+
 ## video 0.6.0 (2026-12-13)
 
 @studio/video-core 0.6.0.
