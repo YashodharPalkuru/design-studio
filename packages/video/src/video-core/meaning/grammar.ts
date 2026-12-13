@@ -25,7 +25,7 @@ export const GRAMMAR: Record<Meaning, { lead: number; settle: number; use: strin
   hold: { lead: 0.4, settle: 0.35, use: 'holds, survives, still works', motion: 'strains like break, then firms up instead of breaking' },
   stall: { lead: 0.6, settle: 0.6, use: 'is too slow, too high, cannot', motion: 'pushes toward the goal, gives out on the word, slides back' },
   cause: { lead: 0.35, settle: 0.45, use: 'so, because, makes, leads to', motion: 'the cause moves first; the effect follows 0.18 s later' },
-  point: { lead: 0.15, settle: 0.3, use: 'names one part (this one)', motion: 'the part lifts a little and gets a short mark' },
+  point: { lead: 0.15, settle: 0.3, use: 'names one part (this one)', motion: 'the part lifts and swells a little and gets a short mark' },
 };
 
 /** A spoken word (seconds from the start of the scene's audio). */
@@ -238,6 +238,8 @@ function actKeys(a: PlannedAct, id: string, get: Get, put: Put) {
       break;
     case 'point':
       put(id, 'lift', [{ t: h - lead, v: get(id, 'lift') }, { t: h + 0.1, v: big, e: 'out' }, { t: h + 0.9, v: 0, e: 'inOut' }]);
+      // a short swell with the lift, so pointing reads on a phone (lift and a thin mark alone were 0.2% of the frame)
+      put(id, 'click', [{ t: h - lead, v: get(id, 'click') }, { t: h + 0.1, v: 1.6 * big, e: 'out' }, { t: h + 0.6, v: 0, e: 'inOut' }]);
       put(id, 'mark', [{ t: h - 0.05, v: 0 }, { t: h + g.settle, v: 1, e: 'out' }, { t: h + 1.1, v: 1 }, { t: h + 1.4, v: 0, e: 'in' }]);
       break;
   }

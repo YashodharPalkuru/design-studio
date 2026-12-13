@@ -237,7 +237,14 @@ function Wire({ m, p }: DrawArgs) {
 
 function Counter({ m, p }: DrawArgs) {
   const v = useVideo();
-  return <text x={0} y={0} textAnchor="middle" fontFamily={v.font.number} fontSize={84 * (m.size ?? 1)} fontWeight={700} fill={m.tone === 'accent' ? v.c.accentText : v.c.ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{Math.round(p.n ?? 0).toLocaleString('en-US')}{m.unit ? <tspan fontSize={44} fontFamily={v.font.mono} fill={v.c.lineStrong}>{` ${m.unit}`}</tspan> : null}</text>;
+  const k = m.size ?? 1, w = 150 * k;
+  // point: the number gets the same short accent underline as notes and padlocks (it had none, so point did not show)
+  return (
+    <g>
+      <text x={0} y={0} textAnchor="middle" fontFamily={v.font.number} fontSize={84 * k} fontWeight={700} fill={m.tone === 'accent' ? v.c.accentText : v.c.ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{Math.round(p.n ?? 0).toLocaleString('en-US')}{m.unit ? <tspan fontSize={44} fontFamily={v.font.mono} fill={v.c.lineStrong}>{` ${m.unit}`}</tspan> : null}</text>
+      {(p.mark ?? 0) > 0 && <path d={`M ${-w} ${26 * k} q ${w} ${12 * k} ${2 * w} ${-5 * k}`} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(p.mark)} fill="none" stroke={v.c.accentText} strokeWidth={9 * k} strokeLinecap="round" />}
+    </g>
+  );
 }
 
 function Win({ m }: DrawArgs) {
