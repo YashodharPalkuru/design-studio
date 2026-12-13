@@ -1,3 +1,4 @@
+import type { GroundName } from '../../video-core/grounds.ts';
 // Contact sheet: every icon in the library, grouped by category. Still composition ShowcaseIcons.
 import React, { useEffect, useState } from 'react';
 import { continueRender, delayRender } from 'remotion';
@@ -7,10 +8,10 @@ import { Ground } from '../../video-core/components/basics.tsx';
 import { CATEGORIES, ICONS } from '../../video-core/icons/library.ts';
 import { Icon } from '../../video-core/icons/Icon.tsx';
 
-export function IconSheet({ mode = 'light', page = 0 }: { mode?: 'light' | 'dark'; page?: number }) {
+export function IconSheet({ ground = 'light', page = 0 }: { ground?: GroundName; page?: number }) {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
-  return <VideoProvider mode={mode} lang="en"><Ground drift={false} /><Body page={page} /></VideoProvider>;
+  return <VideoProvider ground={ground} lang="en"><Ground drift={false} /><Body page={page} /></VideoProvider>;
 }
 
 const PAGES: (typeof CATEGORIES[number])[][] = [['electronics', 'computing'], ['mechanical', 'civil'], ['energy', 'transport', 'science'], ['data']];
@@ -26,7 +27,7 @@ function Body({ page }: { page: number }) {
   });
   return (
     <>
-      <div style={{ position: 'absolute', left: t.px(70), top: t.px(36), ...t.text('labelS'), color: t.c.ink2 }}>Icons · {total} · 48 grid · stroke 3 · one red part · {page + 1}/{PAGES.length} · {t.mode}</div>
+      <div style={{ position: 'absolute', left: t.px(70), top: t.px(36), ...t.text('labelS'), color: t.c.ink2 }}>Icons · {total} · 48 grid · stroke 3 · one red part · {page + 1}/{PAGES.length} · {t.ground}</div>
       {blocks.map(({ cat, names, top }) => (
         <React.Fragment key={cat}>
           <div style={{ position: 'absolute', left: t.px(x0), top: t.px(top), ...t.text('labelS'), fontSize: t.px(24), color: t.c.accentText }}>{cat} · {names.length}</div>

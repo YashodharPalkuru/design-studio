@@ -62,8 +62,10 @@ test('theme: ground sets mode, palette and texture; brand colours sit under the 
   assert.equal(t.mode, 'light'); assert.equal(t.c.bg, '#F8EFDC'); assert.equal(t.texture, 'dots'); assert.equal(t.ground, 'paper');
   const b = buildTheme({ ground: 'blueprint', colors: { accent: '#123456', bg: '#000000' } });
   assert.equal(b.mode, 'dark'); assert.equal(b.c.accent, '#123456'); assert.equal(b.c.bg, '#0E1A2B'); assert.equal(b.texture, 'grid');
-  const plain = buildTheme({ mode: 'dark' });
-  assert.equal(plain.ground, undefined); assert.equal(plain.c.bg, tokens.color.dark.bg); assert.equal(plain.texture, 'dots');
+  // No light/dark mode: without a ground the theme is the light ground; ink is the dark palette.
+  const plain = buildTheme({});
+  assert.equal(plain.ground, 'light'); assert.equal(plain.mode, 'light'); assert.equal(plain.c.bg, tokens.color.light.bg); assert.equal(plain.texture, 'dots');
+  assert.equal(buildTheme({ ground: 'ink' }).c.bg, tokens.color.dark.bg);
   assert.equal(groundMode('deep'), 'dark'); assert.equal(groundMode('nope'), undefined);
 });
 

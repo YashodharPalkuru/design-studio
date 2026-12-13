@@ -1,3 +1,4 @@
+import type { GroundName } from '../../video-core/grounds.ts';
 // 20 s prototype: solve 2x + 3 = 11 step by step, then pan to the graph and find the same answer there.
 // Review composition (ShowcaseMathDemo). Original Monodot look.
 import React, { useEffect, useState } from 'react';
@@ -32,10 +33,10 @@ function useFontsReady() {
   useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
 }
 
-export function MathDemo({ mode = 'dark' }: { mode?: 'light' | 'dark' }) {
+export function MathDemo({ ground = 'ink' }: { ground?: GroundName }) {
   useFontsReady();
   return (
-    <VideoProvider mode={mode} lang="en">
+    <VideoProvider ground={ground} lang="en">
       <Ground variant="plain" />
       <Camera keys={[
         { at: 0, x: 960, y: 540 },

@@ -8,7 +8,7 @@
   },
   "fps": 30,
   "format": "landscape",
-  "mode": "dark",
+  "ground": "ink",
   "scenes": [
     {
       "id": "solve",

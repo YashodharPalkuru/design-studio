@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { TRANSITIONS } from '../../video-core/motion/transitions.ts';
 import { CAPTION_STYLES } from '../../video-core/captions/style.ts';
 import { ICON_NAMES } from '../../video-core/icons/library.ts';
+import { GROUND_NAMES } from '../../video-core/grounds.ts';
 import { WAVES } from '../../video-core/diagrams/math.ts';
 import { numberMapProps } from './number-map-schema.ts';
 import { mathProps } from './math-schema.ts';
@@ -120,7 +121,7 @@ export const Story = z.object({
   title: L,
   fps: z.number().int().default(30),
   format: z.enum(['landscape', 'vertical']).default('landscape'),
-  mode: z.enum(['light', 'dark']).default('light'),
+  ground: z.enum(GROUND_NAMES as unknown as [string, ...string[]]).default('light').describe('Ground of every scene (video-core grounds). Videos have no light/dark mode.'),
   voice: z.object({ en: z.string().optional(), hi: z.string().optional(), te: z.string().optional() }).default({}).describe('Timing JSON per language, path in public/ (see voice.ts)'),
   scenes: z.array(Scene).min(1),
 }).superRefine((s, ctx) => {

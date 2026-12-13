@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { buildTheme } from '../src/video-core/theme.ts';
 import tokens from '../src/video-core/tokens.ts';
 
-test('buildTheme: colors override the mode palette, the rest stays', () => {
-  const t = buildTheme({ mode: 'dark', colors: { bg: '#000000', ink: '#FFFFFF' } });
+test('buildTheme: colors override the ground palette, the rest stays', () => {
+  const t = buildTheme({ ground: 'ink', colors: { bg: '#000000', ink: '#FFFFFF' } });
   assert.equal(t.c.bg, '#000000');
   assert.equal(t.c.ink, '#FFFFFF');
   assert.equal(t.c.accent, tokens.color.dark.accent);
-  assert.equal(buildTheme({ mode: 'dark' }).c.bg, tokens.color.dark.bg);
+  assert.equal(buildTheme({ ground: 'ink' }).c.bg, tokens.color.dark.bg);
 });
 
 test('0.2: Bit* aliases and avatar tokens are gone', async () => {

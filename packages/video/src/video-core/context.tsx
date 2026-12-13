@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import tokens, { type Lang, type Mode, type SpringName } from './tokens.ts';
+import tokens, { type Lang, type SpringName } from './tokens.ts';
 import { buildTheme, type FontFamilies, type VideoTheme } from './theme.ts';
 import type { ColorSet } from './tokens.ts';
 import { cardGround, type GroundName } from './grounds.ts';
@@ -8,14 +8,14 @@ import { cardGround, type GroundName } from './grounds.ts';
 type Ctx = VideoTheme & { colors?: Partial<ColorSet>; fonts?: FontFamilies; cues: Record<string, number>; words: Array<{ start: number; end: number }> };
 const VideoCtx = createContext<Ctx | null>(null);
 
-/** Theme for every kit component. ground = the scene's background (grounds.ts; sets mode, inherited). colors / fonts = brand palette and font-family overrides (inherited by nested providers). cues = frame (relative to scene start) of each voice cue in this scene; words = spoken word times (s) for lip flap. */
-export function VideoProvider({ mode = 'light', ground, lang = 'en', colors, fonts, cues = {}, words, children }: { mode?: Mode; ground?: GroundName; lang?: Lang; colors?: Partial<ColorSet>; fonts?: FontFamilies; cues?: Record<string, number>; words?: Array<{ start: number; end: number }>; children: React.ReactNode }) {
+/** Theme for every kit component. ground = the scene's background (grounds.ts; inherited, default `light`). There is no light/dark mode prop: pick a ground. colors / fonts = brand palette and font-family overrides (inherited by nested providers). cues = frame (relative to scene start) of each voice cue in this scene; words = spoken word times (s) for lip flap. */
+export function VideoProvider({ ground, lang = 'en', colors, fonts, cues = {}, words, children }: { ground?: GroundName; lang?: Lang; colors?: Partial<ColorSet>; fonts?: FontFamilies; cues?: Record<string, number>; words?: Array<{ start: number; end: number }>; children: React.ReactNode }) {
   const { width, height, fps } = useVideoConfig();
   const parent = useContext(VideoCtx);
   const pal = colors ?? parent?.colors;
   const fam = fonts ?? parent?.fonts;
   const gr = ground ?? parent?.ground;
-  const value = useMemo(() => ({ ...buildTheme({ mode, lang, width, height, fps, colors: pal, fonts: fam, ground: gr }), colors: pal, fonts: fam, cues: { ...(parent?.cues || {}), ...cues }, words: words ?? parent?.words ?? [] }), [mode, gr, lang, width, height, fps, pal, fam, cues, words, parent]);
+  const value = useMemo(() => ({ ...buildTheme({ lang, width, height, fps, colors: pal, fonts: fam, ground: gr }), colors: pal, fonts: fam, cues: { ...(parent?.cues || {}), ...cues }, words: words ?? parent?.words ?? [] }), [gr, lang, width, height, fps, pal, fam, cues, words, parent]);
   return <VideoCtx.Provider value={value}>{children}</VideoCtx.Provider>;
 }
 
@@ -26,14 +26,14 @@ export function VideoProvider({ mode = 'light', ground, lang = 'en', colors, fon
  */
 export function OnCard({ children }: { children: React.ReactNode }) {
   const t = useVideo();
-  if (!t.ground || cardGround(t.ground) === t.ground) return <>{children}</>;
+  if (cardGround(t.ground) === t.ground) return <>{children}</>;
   return <VideoProvider ground={cardGround(t.ground)} lang={t.lang}>{children}</VideoProvider>;
 }
 
 /** Card palette for the current ground: the colours <OnCard> gives its children. */
 export function useCardColors(): ColorSet {
   const t = useVideo();
-  return !t.ground || cardGround(t.ground) === t.ground ? t.c : buildTheme({ ground: cardGround(t.ground), colors: t.colors }).c;
+  return cardGround(t.ground) === t.ground ? t.c : buildTheme({ ground: cardGround(t.ground), colors: t.colors }).c;
 }
 
 export function useVideo(): Ctx {

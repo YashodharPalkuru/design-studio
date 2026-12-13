@@ -39,15 +39,15 @@ export function Root() {
       <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
       <Composition id="ShowcaseRich" component={RichSheet} width={1920} height={1080} fps={30} durationInFrames={RICH_FRAMES} defaultProps={{ demo: 'notes' }} />
-      <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ mode: 'light', page: 0 }} />
-      <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{ mode: 'light' }} />
+      <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ page: 0 }} />
+      <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{}} />
       <Composition id="ShowcaseTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
       {/* video-core motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
       {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
-      <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ mode: 'dark' }} />
-      <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
-      <Composition id="ShowcaseCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
-      <Composition id="ShowcaseCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />
+      <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
+      <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{}} />
+      <Composition id="ShowcaseCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', scenes: 2, guides: false }} />
+      <Composition id="ShowcaseCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', scenes: 2, guides: false }} />
     </>
   );
 }

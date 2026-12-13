@@ -1,3 +1,4 @@
+import type { GroundName } from '../video-core/grounds.ts';
 // Renders a storyboard in one language. calculateMetadata loads that language's voice timing,
 // so scene lengths (and the whole video) follow the narration.
 import React, { useEffect, useState } from 'react';
@@ -19,7 +20,7 @@ import { buildPlan, type Plan, type ScenePlan } from './storyboard/plan.ts';
 import { SceneTransition, type TransitionName } from '../video-core/motion/index.ts';
 import { Captions, defaultStyle } from '../video-core/captions/index.ts';
 
-export type StoryProps = { story: unknown; lang: LangT; mode?: 'light' | 'dark'; voice?: 'auto' | 'estimate'; plan?: Plan };
+export type StoryProps = { story: unknown; lang: LangT; ground?: GroundName; voice?: 'auto' | 'estimate'; plan?: Plan };
 
 const REGISTRY: Record<ComponentName, React.ComponentType<any>> = {
   Title: K.Title, BigNumber: K.BigNumber, LowerThird: K.LowerThird, Chip: K.Chip, Arrow: K.Arrow, Timeline: K.Timeline,
@@ -51,19 +52,19 @@ function useFontsReady() {
   useEffect(() => { loadFonts().then(() => continueRender(h), (e) => { console.error(e); continueRender(h); }); }, [h]);
 }
 
-export function StoryVideo({ story: raw, lang = 'en', mode, plan }: StoryProps) {
+export function StoryVideo({ story: raw, lang = 'en', ground, plan }: StoryProps) {
   useFontsReady();
   const story = raw as StoryT;
   if (!plan) throw new Error('StoryVideo needs calculateStoryMetadata');
-  const m = mode ?? story.mode;
+  const g = ground ?? story.ground as GroundName;
   return (
-    <VideoProvider mode={m} lang={lang}>
+    <VideoProvider ground={g} lang={lang}>
       <K.Ground />
       {story.scenes.map((sc, i) => {
         const p = plan.scenes[i];
         return (
           <Sequence key={sc.id} from={p.from} durationInFrames={p.duration} name={`${i + 1}. ${sc.id} (${sc.component})`}>
-            <VideoProvider mode={m} lang={lang} cues={p.cues} words={p.words}>
+            <VideoProvider ground={g} lang={lang} cues={p.cues} words={p.words}>
               <SceneView scene={sc} plan={p} lang={lang} prev={story.scenes[i - 1]?.motion.transition} format={story.format} />
             </VideoProvider>
           </Sequence>

@@ -8,7 +8,7 @@
  },
  "fps": 30,
  "format": "landscape",
- "mode": "light",
+ "ground": "light",
  "scenes": [
   {
    "id": "intro",

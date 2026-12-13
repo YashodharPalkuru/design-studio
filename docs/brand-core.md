@@ -43,5 +43,6 @@ A layer may **add**, never **redefine** core. Tests enforce it.
 ## Grounds
 
 See `packages/video/src/video-core/grounds.ts` for colours and a "use when" line each:
-`light`, `dark` (plain modes), `paper`, `ink`, `accent`, `blueprint`, `deep`, `photo`.
+`light`, `paper`, `ink`, `accent`, `blueprint`, `deep`, `photo`. Videos have no light/dark mode: each scene picks a
+ground, and the light or dark palette underneath is the ground's own (`base`). The old name `dark` still reads as `ink`.
 `npm run preview:grounds` in `packages/video` renders one still per ground.

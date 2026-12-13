@@ -55,7 +55,7 @@ npm test && npm run typecheck && npm run showcase:schema -- --check
 | In a scene | `{"component": "Icon", "props": {"name": "gear", "x": 960, "y": 540, "size": 200}}`: strokes draw in, dots fade in. `tone` ink/muted/accent/inverse, `accent: false` drops the red. |
 | Inside parts | Diagram nodes (`icon`), Circuit/Pipes parts, Cutaway, Split, ZoomIn take icon names. The schema rejects unknown names. |
 | Outside video | `node scripts/export-icons.mjs` → `out/showcase/icons/<category>/<name>.svg` + `sprite.svg` (ink = currentColor). |
-| Review | Still `ShowcaseIcons` (props `page` 0–3, `mode`). |
+| Review | Still `ShowcaseIcons` (props `page` 0–3, `ground`). |
 
 ## Diagram parts (`src/video-core/diagrams/parts.tsx`)
 
@@ -114,7 +114,7 @@ Code: `packages/video/src/video-core/motion/` and `packages/video/src/video-core
 
 ```bash
 cd packages/video
-npm run preview:motion                 # out/showcase/motion/: reel mp4, transition stills light+dark, caption stills (3 styles × en/hi/te × light/dark), Shorts mp4s, .srt/.vtt
+npm run preview:motion                 # out/showcase/motion/: reel mp4, transition stills, caption stills (3 styles × en/hi/te), Shorts mp4s, .srt/.vtt
 npm run preview:motion -- --stills-only
 npm run studio                     # ShowcaseMotion, ShowcaseCaptionsShort, ShowcaseCaptionsLandscape
 ```
@@ -159,11 +159,11 @@ Plus `Stagger` (gives children `at` = start + i × 90 ms). Every move takes `at`
 |---|---|
 | `test/motion-captions.test.ts` (14): every transition untouched away from the cut and fully hidden at it; whole frames at 30/60 fps; dot cover has no gaps; move curves; schema accepts/rejects; safe-zone maths vs docs/video.md; contrast pairs both modes; type floors; grapheme counting; pagination, line fit for the demo in en/hi/te × 3 styles; SRT export, no overlaps, ends inside video | Real phone / YouTube Shorts player (UI overlay positions are secondary-source, see docs/video.md) |
 | `tsc` strict, `showcase:schema --check`, full `npm test` | Highlight timing against a real TTS voice (estimate only) |
-| Renders: reel (15 s, light), transition stills light + dark, caption stills 3 styles × en/hi/te × light/dark, karaoke Shorts en + te | Hindi/Telugu line breaks by a native reader; motion side by side with the reference channel |
+| Renders: reel (15 s, light ground), transition stills, caption stills 3 styles × en/hi/te, karaoke Shorts en + te | Hindi/Telugu line breaks by a native reader; motion side by side with the reference channel |
 
 ## Numbers and maps
 
-Five storyboard components for money, counts, units, scale and geography. Code: `src/video-core/data-viz/` (format, units, components, schema entries) and `src/video-core/maps/` (data, projection, `Map` component). Preview story: `src/showcase/stories/numbers-maps.json`. Stills: `node scripts/preview-numbers.mjs --lang en,te --mode light,dark` → `out/showcase/numbers/`.
+Five storyboard components for money, counts, units, scale and geography. Code: `src/video-core/data-viz/` (format, units, components, schema entries) and `src/video-core/maps/` (data, projection, `Map` component). Preview story: `src/showcase/stories/numbers-maps.json`. Stills: `node scripts/preview-numbers.mjs --lang en,te [--ground light,ink]` → `out/showcase/numbers/`.
 
 ![Number and map pieces, English, light](images/numbers/stills-en-light.png)
 ![Number and map pieces, Telugu, dark](images/numbers/stills-te-dark.png)
@@ -204,7 +204,7 @@ Rebuild the map data (only when changing source or simplification): `pip install
 |---|---|
 | 11 new unit tests: grouping + parity with Monodot `india.js`, compact words en/hi/te, signs and locking, unit factors, schema accept/reject, both maps complete with 3-language names, Aksai Chin and Gilgit inside Ladakh, projection = build script, markers inside their state, ₹ font wiring | Native review of Hindi/Telugu unit words and state names (drafted by me) |
 | `tsc` strict; existing demo story still validates; JSON Schema regenerated | Hindi render (schema-checked only); real phones and YouTube player |
-| Stills en + te × light + dark for all nine preview scenes; preview video en + te (estimated timing, no voice) | Legal review of the India map; Survey of India data itself |
+| Stills en + te for all nine preview scenes; preview video en + te (estimated timing, no voice) | Legal review of the India map; Survey of India data itself |
 
 ## Maths animation
 

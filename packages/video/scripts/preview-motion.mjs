@@ -1,6 +1,6 @@
 // Review renders for video-core motion presets + caption styles, and .srt/.vtt from the storyboard voice timing.
 //   node scripts/preview-motion.mjs [--stills-only] [--lang en,hi,te]
-// Out: out/showcase/motion/ (reel mp4, transition stills light+dark, caption stills per style x lang, Shorts mp4s, srt/vtt).
+// Out: out/showcase/motion/ (reel mp4, transition stills, caption stills per style x lang, Shorts mp4s, srt/vtt).
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
@@ -42,30 +42,30 @@ const still = async (id, inputProps, frame, file) => {
 
 // 2. Motion reel: a still in the middle of each transition (out half and in half) + mid-scene.
 const F = 75;
-for (const mode of ['light', 'dark']) {
+{
   const names = ['dotWipe', 'iris', 'lineWipe', 'pan', 'zoomThrough'];
   for (let i = 0; i < names.length; i++) {
-    await still('ShowcaseMotion', { mode }, (i + 1) * F - 7, `reel-${mode}-${i + 1}-${names[i]}-out.png`);
-    await still('ShowcaseMotion', { mode }, (i + 1) * F + 4, `reel-${mode}-${i + 1}-${names[i]}-in.png`);
+    await still('ShowcaseMotion', {}, (i + 1) * F - 7, `reel-${i + 1}-${names[i]}-out.png`);
+    await still('ShowcaseMotion', {}, (i + 1) * F + 4, `reel-${i + 1}-${names[i]}-in.png`);
   }
-  for (let i = 0; i < 6; i++) await still('ShowcaseMotion', { mode }, i * F + 50, `reel-${mode}-scene${i + 1}.png`);
+  for (let i = 0; i < 6; i++) await still('ShowcaseMotion', {}, i * F + 50, `reel-scene${i + 1}.png`);
 }
 if (!stillsOnly) {
-  const composition = await selectComposition({ serveUrl, id: 'ShowcaseMotion', inputProps: { mode: 'light' }, browserExecutable });
-  await renderMedia({ composition, serveUrl, inputProps: composition.props, codec: 'h264', crf: 18, outputLocation: join(out, 'motion-reel-light.mp4'), browserExecutable, concurrency: Number(process.env.CONCURRENCY || 4) });
+  const composition = await selectComposition({ serveUrl, id: 'ShowcaseMotion', inputProps: {}, browserExecutable });
+  await renderMedia({ composition, serveUrl, inputProps: composition.props, codec: 'h264', crf: 18, outputLocation: join(out, 'motion-reel.mp4'), browserExecutable, concurrency: Number(process.env.CONCURRENCY || 4) });
 }
 
 // 3. Captions: each style x language, a frame mid-way through the first page that has a word lit.
 for (const lang of langs) for (const [id, style] of [['ShowcaseCaptionsShort', 'karaoke'], ['ShowcaseCaptionsShort', 'build'], ['ShowcaseCaptionsLandscape', 'standard']]) {
-  for (const mode of ['light', 'dark']) {
-    const props = { story, lang, style, mode, scenes: 2, guides: id === 'ShowcaseCaptionsShort' };
+  {
+    const props = { story, lang, style, scenes: 2, guides: id === 'ShowcaseCaptionsShort' };
     const c = await selectComposition({ serveUrl, id, inputProps: props, browserExecutable });
     const s = c.props.plan.scenes[1]; const w = s.words[Math.min(3, s.words.length - 1)];
-    await still(id, props, s.from + Math.round(((w.start + w.end) / 2) * 30), `captions-${style}-${lang}-${mode}.png`);
+    await still(id, props, s.from + Math.round(((w.start + w.end) / 2) * 30), `captions-${style}-${lang}.png`);
   }
 }
 if (!stillsOnly) for (const lang of langs.filter((l) => l !== 'hi')) {
-  const props = { story, lang, style: 'karaoke', mode: 'light', scenes: 3, guides: false };
+  const props = { story, lang, style: 'karaoke', scenes: 3, guides: false };
   const composition = await selectComposition({ serveUrl, id: 'ShowcaseCaptionsShort', inputProps: props, browserExecutable });
   await renderMedia({ composition, serveUrl, inputProps: composition.props, codec: 'h264', crf: 18, outputLocation: join(out, `captions-karaoke-${lang}.mp4`), browserExecutable, concurrency: Number(process.env.CONCURRENCY || 4) });
 }
