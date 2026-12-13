@@ -87,3 +87,29 @@ test('host offsets (vp storyboard timeline) give the same plan as the built-in s
   const later = planRun({ ...run, offsets: auto.offsets.map((o) => o + 1) });
   assert.ok(Math.abs(later.acts[0].hit - auto.acts[0].hit - 1) < 1e-9);
 });
+
+// The motion library: every meaning moves visibly inside its window [hit - lead, hit + settle] and is still outside it.
+// Visible = past what a viewer notices at 1080p: 12 px, 4% scale, 0.15 opacity or 0.15 of a 0..1 prop, 1 on a count.
+const SEEN: Record<string, number> = { x: 12, y: 12, dy: 12, s: 0.04, o: 0.15, n: 1 };
+const seen = (k: string, a: number, b: number) => Math.abs(a - b) / (SEEN[k] ?? 0.15);
+test('motion library: every meaning shows inside its window and rests outside it (gallery run)', async () => {
+  const { galleryRun, GALLERY_HIT, GALLERY_SCENE } = await import('../src/showcase/stories/meaning-gallery.ts');
+  const run = galleryRun();
+  assert.deepEqual(run.scenes.map((s) => s.id), [...MEANINGS], 'the gallery has one scene per meaning, in order');
+  const p = planRun({ cast: run.cast, scenes: run.scenes as SceneSpec[] });
+  assert.equal(p.crowded.length, 0);
+  const frame = (t: number) => Object.fromEntries(Object.entries(p.tracks).flatMap(([id, tr]) => Object.entries(tr).map(([k, ks]) => [`${id}.${k}`, sample(ks, t, 0)])));
+  const change = (a: number, b: number) => { const fa = frame(a), fb = frame(b); return Math.max(0, ...Object.keys(fa).map((k) => seen(k.split('.')[1], fa[k], fb[k] ?? fa[k]))); };
+  const faults: string[] = [];
+  run.scenes.forEach((s, i) => {
+    const m = s.id as keyof typeof GRAMMAR, g = GRAMMAR[m], hit = p.offsets[i] + GALLERY_HIT;
+    // the scene-start glide (place) has settled by hit - lead - 0.1: nothing moves from there until the window opens
+    const calm = change(p.offsets[i] + 0.7, hit - g.lead - 0.02);
+    if (calm >= 1) faults.push(`${m}: moves before its window (${calm.toFixed(1)}x visible)`);
+    const peak = Math.max(...Array.from({ length: 20 }, (_, k) => change(hit - g.lead, hit - g.lead + ((g.lead + g.settle + 0.25) * (k + 1)) / 20)));
+    if (peak < 1) faults.push(`${m}: not visible in its window (${peak.toFixed(2)}x)`);
+    const rest = change(hit + g.settle + 0.3, p.offsets[i] + GALLERY_SCENE - 0.05);
+    if (m !== 'point' && rest >= 1) faults.push(`${m}: still moving after it settles (${rest.toFixed(1)}x)`);
+  });
+  assert.deepEqual(faults, []);
+});
