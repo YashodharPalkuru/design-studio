@@ -9,7 +9,12 @@ import { planRun, sample, sceneOffsets, PROP_DEFAULTS, type Props, type SceneSpe
 import { Actor, type CastMember } from './actors.tsx';
 
 export type StageScene = SceneSpec & { ground?: GroundName; audio?: string };
-export type StageProps = { cast: Record<string, CastMember>; scenes: StageScene[]; pad?: { before: number; after: number } };
+export type StageProps = { cast: Record<string, CastMember>; scenes: StageScene[]; pad?: { before: number; after: number };
+  /** Host timeline: each scene's voice start (s from the run start). With `scene`, this component draws only that
+   * scene (frame 0 = its start, as a Sequence in vp's renderer); the cast keeps its state from the scenes before. */
+  offsets?: number[]; scene?: number;
+  /** Seconds from this component's frame 0 to its scene's voice start (vp scene lead-in). */
+  lead?: number };
 
 /** Frames for a stage (Composition durationInFrames). */
 export const stageFrames = (scenes: { duration: number }[], fps: number, pad?: { before: number; after: number }) => Math.ceil(sceneOffsets(scenes.map((s) => s.duration), pad).total * fps);
@@ -19,9 +24,11 @@ export const planStage = (p: StageProps) => planRun(p);
 
 export function MeaningStage(props: StageProps) {
   const { fps } = useVideoConfig(); const frame = useCurrentFrame();
-  const plan = useMemo(() => planStage(props), [props]);
-  const t = frame / fps;
-  let i = 0; while (i < plan.offsets.length - 1 && t >= plan.offsets[i + 1] - (props.pad?.before ?? 0.12)) i++;
+  const plan = useMemo(() => planStage(props), [props.cast, props.scenes, props.offsets, props.pad]);
+  const one = props.scene !== undefined;
+  const t = one ? plan.offsets[props.scene!] - (props.lead ?? 0) + frame / fps : frame / fps;
+  let i = one ? props.scene! : 0;
+  if (!one) while (i < plan.offsets.length - 1 && t >= plan.offsets[i + 1] - (props.pad?.before ?? 0.12)) i++;
   const ground = props.scenes[i].ground ?? 'paper';
   const now: Record<string, Props> = {};
   for (const [id, m] of Object.entries(props.cast)) {
@@ -34,7 +41,7 @@ export function MeaningStage(props: StageProps) {
     <VideoProvider ground={ground} lang="en">
       <Ground drift={false} />
       <StageSvg>{order.map(([id, m]) => <Actor key={id} id={id} m={m} p={now[id]} t={t} all={now} />)}</StageSvg>
-      {props.scenes.map((s, k) => s.audio ? (
+      {!one && props.scenes.map((s, k) => s.audio ? (
         <Sequence key={s.id} from={Math.round(plan.offsets[k] * fps)} durationInFrames={Math.ceil(s.duration * fps) + 1}><Audio src={s.audio} /></Sequence>
       ) : null)}
     </VideoProvider>
@@ -48,4 +55,13 @@ function StageSvg({ children }: { children: React.ReactNode }) {
       <svg width={v.width} height={v.height} viewBox={`0 0 ${v.width / v.s} ${v.height / v.s}`} style={{ position: 'absolute', inset: 0 }}>{children}</svg>
     </AbsoluteFill>
   );
+}
+
+/**
+ * The storyboard scene component for meaning-driven motion. Register it in a channel registry (e.g. as "Stage");
+ * vp's plan gives every scene with `acts` a `stage` prop = its whole run + its own index (video-platform
+ * src/engine/stage.ts), so the cast carries across the cuts while vp renders scene by scene.
+ */
+export function MeaningScene({ stage }: { stage: StageProps & { scene: number; lead: number } }) {
+  return <MeaningStage {...stage} />;
 }

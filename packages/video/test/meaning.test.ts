@@ -78,3 +78,12 @@ test('the quantum prototype plans cleanly: every cue resolves, nothing crowded',
     assert.ok(p.total > 17 && p.total < 20);
   }
 });
+
+test('host offsets (vp storyboard timeline) give the same plan as the built-in spacing', () => {
+  const run = story.wall as unknown as Parameters<typeof planRun>[0];
+  const auto = planRun(run);
+  const given = planRun({ ...run, offsets: auto.offsets });
+  assert.deepEqual(given.acts.map((a) => a.hit), auto.acts.map((a) => a.hit));
+  const later = planRun({ ...run, offsets: auto.offsets.map((o) => o + 1) });
+  assert.ok(Math.abs(later.acts[0].hit - auto.acts[0].hit - 1) < 1e-9);
+});
