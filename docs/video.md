@@ -103,6 +103,31 @@ Rules:
 3. Code types on at 40 characters a second, and always finishes within 3.5 s so viewers have time to read it.
 4. At 24 fps, avoid moves faster than 6 frames over large distances (they judder). Prefer 30 fps for screen recordings and 60 fps for scrolling code.
 
+### Meaning-driven motion (video-core `meaning/`, prototype)
+
+Motion comes from what the line says, not from a list of motion types. A run of scenes casts its objects once
+(`cast`: a padlock, a wall, a key) and each scene lists `acts`: `{at, means, actor, to}`. `at` is a voice marker
+(`@lock`), a spoken word (`~break`, `~you#2`, `~holds-0.2`) or seconds. The grammar turns each act into keyframes:
+
+| Means | When the line... | Motion |
+|---|---|---|
+| reveal / hide | introduces or drops a thing | fades up from small and low / fades and sinks |
+| grow / shrink | says more, bigger / less | small dip, swells past the target, settles |
+| count | says a number | ticks to it, slowing at the end |
+| become | says a thing changes | parts morph in a short left-to-right wave |
+| travel | sends, moves, goes | eases out of rest, arrives on the word |
+| join | adds, both, together | slides in and clicks |
+| break / hold | breaks / still holds | strains (shake builds), snaps apart / firms up |
+| stall | is too slow, too high | pushes toward the goal, gives out on the word, slides back |
+| cause | so, because, makes | the cause moves first, the effect 0.18 s later |
+| point | names one part | lifts a little and gets a short mark |
+
+Rules: the hit is the start of the stressed word; one act in focus at a time (an act that overlaps the one before by
+more than 0.15 s plays at half size and is reported, unless marked `ambient`); objects carry across scene cuts with a
+0.7 s glide (`place`), never a cut and redraw; nothing moves on a timer. `MeaningStage` renders a run; `planRun` is
+the pure planner (tests, storyboard checks). Review: `ShowcaseMeaning` (`npm run preview:meaning -- video wall|lock`),
+four quantum scenes from the bit-explorer-studio draft. Voice files are local only (`public/showcase/meaning-local/`).
+
 ## Components
 
 | Component | Purpose | Key props |
