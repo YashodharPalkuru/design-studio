@@ -4,6 +4,19 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.8.0 (2026-12-14)
+
+@studio/video-core 0.8.0.
+
+Also released: @studio/video-math 0.8.0, @studio/video-geo 0.8.0.
+
+### Added
+- meaning-driven motion (video-core/meaning): scenes say what each line does (grow, break, join, hold, stall, cause...), the grammar turns it into keyframes that wind up, land on the spoken word and settle; one focus at a time; one cast carried across scene cuts (MeaningStage, padlock/steps/dot/bar/note/link/wire/counter actors). Prototype on four quantum scenes: ShowcaseMeaning, npm run preview:meaning.
+
+### Changed
+- video-core meaning: real images as actors (`photo` print card, `cutout` sticker edge) that tear on `break`, underline on `point`, and hand over on `become`. Showcase run `media`.
+- video-core meaning: `MeaningScene` storyboard component (takes vp's `stage` prop: the whole run + this scene's index) and `planRun({offsets})` for a host timeline, so the cast carries across scenes rendered one by one.
+
 ## video 0.7.0 (2026-12-13)
 
 @studio/video-core 0.7.0.
