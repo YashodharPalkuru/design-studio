@@ -9,7 +9,7 @@ import type { CastMember } from '../../video-core/meaning/actors.tsx';
 import story from '../stories/meaning-quantum.json';
 
 type Run = { cast: Record<string, CastMember>; scenes: StageScene[] };
-export const MEANING_RUNS = { wall: story.wall as unknown as Run, lock: story.lock as unknown as Run };
+export const MEANING_RUNS = { wall: story.wall as unknown as Run, lock: story.lock as unknown as Run, media: (story as any).media as Run };
 export const meaningFrames = (run: keyof typeof MEANING_RUNS, fps = 30) => stageFrames(MEANING_RUNS[run].scenes, fps);
 
 export function MeaningDemo({ run = 'wall', voice = true }: { run?: keyof typeof MEANING_RUNS; voice?: boolean }) {

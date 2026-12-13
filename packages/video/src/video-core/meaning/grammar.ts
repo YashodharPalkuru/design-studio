@@ -254,8 +254,12 @@ export function sceneOffsets(durations: number[], pad = { before: 0.12, after: 0
 export const tremor = (t: number, amp: number, px = 7) => (amp <= 0 ? 0 : Math.sin(t * 71) * Math.cos(t * 23) * px * amp);
 
 /** Everything a stage needs, planned once: scene offsets, act timing, crowding report and keyframes. */
-export function planRun({ cast, scenes, pad }: { cast: Record<string, { props: Props }>; scenes: SceneSpec[]; pad?: { before: number; after: number } }) {
-  const { offsets, total } = sceneOffsets(scenes.map((s) => s.duration), pad);
+/** Plan a run. `offsets` = when each scene's voice starts (s from the run start), for a host timeline (vp's storyboard
+ * renderer) that places scenes itself; without it scenes follow each other with `pad`. */
+export function planRun({ cast, scenes, pad, offsets: given }: { cast: Record<string, { props: Props }>; scenes: SceneSpec[]; pad?: { before: number; after: number }; offsets?: number[] }) {
+  const auto = sceneOffsets(scenes.map((s) => s.duration), pad);
+  const offsets = given ?? auto.offsets;
+  const total = given ? Math.max(...scenes.map((s, i) => given[i] + s.duration)) : auto.total;
   const start = Object.fromEntries(Object.entries(cast).map(([id, m]) => [id, { o: 0, ...m.props }]));
   const { acts, crowded } = planActs(scenes, offsets);
   const tracks = buildTracks(start, scenes, offsets, acts);

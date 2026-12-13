@@ -1,1078 +1,1215 @@
 {
- "source": "quantum-breaks-encryption (bit-explorer-studio), en draft voice word timings, 13 Dec 2026. Review prototype only.",
- "wall": {
-  "cast": {
-   "wall": {
-    "kind": "steps",
-    "props": {
-     "height": 0,
-     "ramp": 0,
-     "len": 1,
-     "rise": 1,
-     "ground": 0
+  "source": "quantum-breaks-encryption (bit-explorer-studio), en draft voice word timings, 13 Dec 2026. Review prototype only.",
+  "wall": {
+    "cast": {
+      "wall": {
+        "kind": "steps",
+        "props": {
+          "height": 0,
+          "ramp": 0,
+          "len": 1,
+          "rise": 1,
+          "ground": 0
+        },
+        "geo": {
+          "x0": 400,
+          "base": 880,
+          "w": 860,
+          "h": 560,
+          "rampRise": 150,
+          "n": 12
+        }
+      },
+      "lock": {
+        "kind": "padlock",
+        "props": {
+          "x": 1224.1666666666667,
+          "y": 789
+        },
+        "tone": "ink",
+        "size": 1.3
+      },
+      "climber": {
+        "kind": "dot",
+        "props": {
+          "x": 250,
+          "y": 880,
+          "q": 0
+        },
+        "text": "un-mixing",
+        "z": 2,
+        "size": 1.3
+      },
+      "ordinary": {
+        "kind": "note",
+        "props": {
+          "x": 760,
+          "y": 330
+        },
+        "text": "ordinary computer",
+        "tone": "ink",
+        "size": 1.3
+      },
+      "quantum": {
+        "kind": "note",
+        "props": {
+          "x": 760,
+          "y": 330
+        },
+        "text": "quantum computer",
+        "size": 1.3
+      },
+      "key": {
+        "kind": "bar",
+        "props": {
+          "x": 400,
+          "y": 960,
+          "v": 200
+        },
+        "text": "key length",
+        "tone": "ink"
+      }
     },
-    "geo": {
-     "x0": 400,
-     "base": 880,
-     "w": 860,
-     "h": 560,
-     "rampRise": 150,
-     "n": 12
-    }
-   },
-   "lock": {
-    "kind": "padlock",
-    "props": {
-     "x": 1224.1666666666667,
-     "y": 789
-    },
-    "tone": "ink",
-    "size": 1.3
-   },
-   "climber": {
-    "kind": "dot",
-    "props": {
-     "x": 250,
-     "y": 880,
-     "q": 0
-    },
-    "text": "un-mixing",
-    "z": 2,
-    "size": 1.3
-   },
-   "ordinary": {
-    "kind": "note",
-    "props": {
-     "x": 760,
-     "y": 330
-    },
-    "text": "ordinary computer",
-    "tone": "ink",
-    "size": 1.3
-   },
-   "quantum": {
-    "kind": "note",
-    "props": {
-     "x": 760,
-     "y": 330
-    },
-    "text": "quantum computer",
-    "size": 1.3
-   },
-   "key": {
-    "kind": "bar",
-    "props": {
-     "x": 400,
-     "y": 960,
-     "v": 200
-    },
-    "text": "key length",
-    "tone": "ink"
-   }
+    "scenes": [
+      {
+        "id": "mech-05",
+        "ground": "paper",
+        "duration": 7.612,
+        "markers": {
+          "pic": 0.36,
+          "wall": 3.143,
+          "high": 6.535
+        },
+        "words": [
+          {
+            "text": "One",
+            "start": 0,
+            "end": 0.36
+          },
+          {
+            "text": "picture",
+            "start": 0.36,
+            "end": 0.898
+          },
+          {
+            "text": "is",
+            "start": 0.898,
+            "end": 1.078
+          },
+          {
+            "text": "enough.",
+            "start": 1.078,
+            "end": 1.437
+          },
+          {
+            "text": "Think",
+            "start": 1.712,
+            "end": 1.916
+          },
+          {
+            "text": "of",
+            "start": 1.916,
+            "end": 2.12
+          },
+          {
+            "text": "un-mixing",
+            "start": 2.12,
+            "end": 2.734
+          },
+          {
+            "text": "as",
+            "start": 2.734,
+            "end": 2.938
+          },
+          {
+            "text": "a",
+            "start": 2.938,
+            "end": 3.143
+          },
+          {
+            "text": "wall.",
+            "start": 3.143,
+            "end": 3.347
+          },
+          {
+            "text": "For",
+            "start": 3.658,
+            "end": 3.91
+          },
+          {
+            "text": "an",
+            "start": 3.91,
+            "end": 4.162
+          },
+          {
+            "text": "ordinary",
+            "start": 4.162,
+            "end": 5.17
+          },
+          {
+            "text": "computer,",
+            "start": 5.17,
+            "end": 5.925
+          },
+          {
+            "text": "that",
+            "start": 5.925,
+            "end": 6.128
+          },
+          {
+            "text": "wall",
+            "start": 6.128,
+            "end": 6.331
+          },
+          {
+            "text": "is",
+            "start": 6.331,
+            "end": 6.535
+          },
+          {
+            "text": "too",
+            "start": 6.535,
+            "end": 6.738
+          },
+          {
+            "text": "high",
+            "start": 6.738,
+            "end": 6.942
+          },
+          {
+            "text": "to",
+            "start": 6.942,
+            "end": 7.144
+          },
+          {
+            "text": "climb.",
+            "start": 7.144,
+            "end": 7.347
+          }
+        ],
+        "acts": [
+          {
+            "at": "@pic",
+            "means": "reveal",
+            "actor": [
+              "wall",
+              "lock"
+            ],
+            "toBy": {
+              "wall": {
+                "ground": 1
+              }
+            },
+            "what": "the ground line draws and the lock lands at its end"
+          },
+          {
+            "at": "~un-mixing",
+            "means": "reveal",
+            "actor": "climber",
+            "what": "un-mixing appears: the one who wants the lock"
+          },
+          {
+            "at": "@wall",
+            "means": "grow",
+            "actor": [
+              "wall",
+              "lock"
+            ],
+            "toBy": {
+              "wall": {
+                "height": 1
+              },
+              "lock": {
+                "y": 229
+              }
+            },
+            "what": "a wall rises on 'wall' and lifts the lock out of reach"
+          },
+          {
+            "at": "~ordinary",
+            "means": "reveal",
+            "actor": "ordinary",
+            "ambient": true
+          },
+          {
+            "at": "~computer",
+            "means": "travel",
+            "actor": "climber",
+            "to": {
+              "x": 1166.3333333333333
+            },
+            "what": "walks to the foot of the wall"
+          },
+          {
+            "at": "@high",
+            "means": "stall",
+            "actor": "climber",
+            "to": {
+              "y": 320
+            },
+            "what": "climbs, gives out on 'high', slides back"
+          }
+        ],
+        "audio": "showcase/meaning-local/mech-05.wav"
+      },
+      {
+        "id": "mech-06",
+        "ground": "paper",
+        "duration": 10.675,
+        "markers": {
+          "ramp": 0.853,
+          "gently": 5.025,
+          "longer": 6.404,
+          "bigger": 7.513,
+          "nosave": 9.249
+        },
+        "words": [
+          {
+            "text": "Shor's",
+            "start": 0,
+            "end": 0.285
+          },
+          {
+            "text": "method",
+            "start": 0.285,
+            "end": 0.853
+          },
+          {
+            "text": "changes",
+            "start": 0.853,
+            "end": 1.422
+          },
+          {
+            "text": "the",
+            "start": 1.422,
+            "end": 1.706
+          },
+          {
+            "text": "climb.",
+            "start": 1.706,
+            "end": 1.991
+          },
+          {
+            "text": "On",
+            "start": 2.28,
+            "end": 2.474
+          },
+          {
+            "text": "a",
+            "start": 2.474,
+            "end": 2.667
+          },
+          {
+            "text": "quantum",
+            "start": 2.667,
+            "end": 3.054
+          },
+          {
+            "text": "computer,",
+            "start": 3.054,
+            "end": 3.636
+          },
+          {
+            "text": "the",
+            "start": 3.876,
+            "end": 4.105
+          },
+          {
+            "text": "steps",
+            "start": 4.105,
+            "end": 4.335
+          },
+          {
+            "text": "grow",
+            "start": 4.335,
+            "end": 4.565
+          },
+          {
+            "text": "only",
+            "start": 4.565,
+            "end": 5.025
+          },
+          {
+            "text": "gently",
+            "start": 5.025,
+            "end": 5.485
+          },
+          {
+            "text": "as",
+            "start": 5.485,
+            "end": 5.714
+          },
+          {
+            "text": "the",
+            "start": 5.714,
+            "end": 5.944
+          },
+          {
+            "text": "key",
+            "start": 5.944,
+            "end": 6.174
+          },
+          {
+            "text": "gets",
+            "start": 6.174,
+            "end": 6.404
+          },
+          {
+            "text": "longer.",
+            "start": 6.404,
+            "end": 6.864
+          },
+          {
+            "text": "So",
+            "start": 7.127,
+            "end": 7.32
+          },
+          {
+            "text": "a",
+            "start": 7.32,
+            "end": 7.513
+          },
+          {
+            "text": "bigger",
+            "start": 7.513,
+            "end": 7.898
+          },
+          {
+            "text": "key",
+            "start": 7.898,
+            "end": 8.091
+          },
+          {
+            "text": "of",
+            "start": 8.091,
+            "end": 8.284
+          },
+          {
+            "text": "the",
+            "start": 8.284,
+            "end": 8.478
+          },
+          {
+            "text": "same",
+            "start": 8.478,
+            "end": 8.864
+          },
+          {
+            "text": "kind",
+            "start": 8.864,
+            "end": 9.056
+          },
+          {
+            "text": "does",
+            "start": 9.056,
+            "end": 9.249
+          },
+          {
+            "text": "not",
+            "start": 9.249,
+            "end": 9.442
+          },
+          {
+            "text": "save",
+            "start": 9.442,
+            "end": 9.829
+          },
+          {
+            "text": "the",
+            "start": 9.829,
+            "end": 10.022
+          },
+          {
+            "text": "old",
+            "start": 10.022,
+            "end": 10.214
+          },
+          {
+            "text": "lock.",
+            "start": 10.214,
+            "end": 10.407
+          }
+        ],
+        "acts": [
+          {
+            "at": "@ramp",
+            "means": "become",
+            "actor": [
+              "wall",
+              "lock"
+            ],
+            "toBy": {
+              "wall": {
+                "ramp": 1
+              },
+              "lock": {
+                "x": 1224.1666666666665,
+                "y": 639
+              }
+            },
+            "what": "the wall folds into a gentle ramp; the lock comes down within reach"
+          },
+          {
+            "at": "~quantum",
+            "means": "become",
+            "actor": "climber",
+            "to": {
+              "q": 1
+            },
+            "what": "the climber turns quantum (orbit rings)"
+          },
+          {
+            "at": "~quantum",
+            "means": "reveal",
+            "actor": "quantum",
+            "ambient": true
+          },
+          {
+            "at": "@gently",
+            "means": "travel",
+            "actor": "climber",
+            "to": {
+              "x": 1000,
+              "y": 775.3488372093024
+            },
+            "what": "climbs the ramp with ease"
+          },
+          {
+            "at": "~key",
+            "means": "reveal",
+            "actor": "key",
+            "ambient": true,
+            "what": "the key, under the ramp"
+          },
+          {
+            "at": "@longer",
+            "means": "cause",
+            "actor": "key",
+            "to": {
+              "v": 440
+            },
+            "effect": [
+              {
+                "actor": "wall",
+                "to": {
+                  "len": 1.12,
+                  "rise": 1.12
+                }
+              },
+              {
+                "actor": "lock",
+                "to": {
+                  "x": 1323.0666666666666,
+                  "y": 621.0
+                }
+              }
+            ],
+            "what": "key grows a lot; ramp and lock move only a little"
+          },
+          {
+            "at": "@bigger",
+            "means": "cause",
+            "actor": "key",
+            "to": {
+              "v": 720
+            },
+            "effect": [
+              {
+                "actor": "wall",
+                "to": {
+                  "len": 1.22,
+                  "rise": 1.25
+                }
+              },
+              {
+                "actor": "lock",
+                "to": {
+                  "x": 1405.4833333333336,
+                  "y": 601.5
+                }
+              }
+            ],
+            "what": "bigger key; still a gentle ramp"
+          },
+          {
+            "at": "~same",
+            "means": "travel",
+            "actor": "climber",
+            "to": {
+              "x": 1255.4833333333336,
+              "y": 727.1186380099123
+            },
+            "what": "reaches the lock"
+          },
+          {
+            "at": "~not",
+            "means": "break",
+            "actor": "lock",
+            "what": "the old lock breaks on 'not save'"
+          }
+        ],
+        "exit": [
+          "ordinary"
+        ],
+        "audio": "showcase/meaning-local/mech-06.wav"
+      }
+    ]
   },
-  "scenes": [
-   {
-    "id": "mech-05",
-    "ground": "paper",
-    "duration": 7.612,
-    "markers": {
-     "pic": 0.36,
-     "wall": 3.143,
-     "high": 6.535
-    },
-    "words": [
-     {
-      "text": "One",
-      "start": 0,
-      "end": 0.36
-     },
-     {
-      "text": "picture",
-      "start": 0.36,
-      "end": 0.898
-     },
-     {
-      "text": "is",
-      "start": 0.898,
-      "end": 1.078
-     },
-     {
-      "text": "enough.",
-      "start": 1.078,
-      "end": 1.437
-     },
-     {
-      "text": "Think",
-      "start": 1.712,
-      "end": 1.916
-     },
-     {
-      "text": "of",
-      "start": 1.916,
-      "end": 2.12
-     },
-     {
-      "text": "un-mixing",
-      "start": 2.12,
-      "end": 2.734
-     },
-     {
-      "text": "as",
-      "start": 2.734,
-      "end": 2.938
-     },
-     {
-      "text": "a",
-      "start": 2.938,
-      "end": 3.143
-     },
-     {
-      "text": "wall.",
-      "start": 3.143,
-      "end": 3.347
-     },
-     {
-      "text": "For",
-      "start": 3.658,
-      "end": 3.91
-     },
-     {
-      "text": "an",
-      "start": 3.91,
-      "end": 4.162
-     },
-     {
-      "text": "ordinary",
-      "start": 4.162,
-      "end": 5.17
-     },
-     {
-      "text": "computer,",
-      "start": 5.17,
-      "end": 5.925
-     },
-     {
-      "text": "that",
-      "start": 5.925,
-      "end": 6.128
-     },
-     {
-      "text": "wall",
-      "start": 6.128,
-      "end": 6.331
-     },
-     {
-      "text": "is",
-      "start": 6.331,
-      "end": 6.535
-     },
-     {
-      "text": "too",
-      "start": 6.535,
-      "end": 6.738
-     },
-     {
-      "text": "high",
-      "start": 6.738,
-      "end": 6.942
-     },
-     {
-      "text": "to",
-      "start": 6.942,
-      "end": 7.144
-     },
-     {
-      "text": "climb.",
-      "start": 7.144,
-      "end": 7.347
-     }
-    ],
-    "acts": [
-     {
-      "at": "@pic",
-      "means": "reveal",
-      "actor": [
-       "wall",
-       "lock"
-      ],
-      "toBy": {
-       "wall": {
-        "ground": 1
-       }
+  "lock": {
+    "cast": {
+      "old": {
+        "kind": "padlock",
+        "props": {
+          "x": 960,
+          "y": 520
+        },
+        "tone": "ink",
+        "size": 1.5
       },
-      "what": "the ground line draws and the lock lands at its end"
-     },
-     {
-      "at": "~un-mixing",
-      "means": "reveal",
-      "actor": "climber",
-      "what": "un-mixing appears: the one who wants the lock"
-     },
-     {
-      "at": "@wall",
-      "means": "grow",
-      "actor": [
-       "wall",
-       "lock"
-      ],
-      "toBy": {
-       "wall": {
-        "height": 1
-       },
-       "lock": {
-        "y": 229
-       }
+      "new": {
+        "kind": "padlock",
+        "props": {
+          "x": 2200,
+          "y": 520
+        },
+        "tone": "accent",
+        "size": 1.5
       },
-      "what": "a wall rises on 'wall' and lifts the lock out of reach"
-     },
-     {
-      "at": "~ordinary",
-      "means": "reveal",
-      "actor": "ordinary",
-      "ambient": true
-     },
-     {
-      "at": "~computer",
-      "means": "travel",
-      "actor": "climber",
-      "to": {
-       "x": 1166.3333333333333
+      "link": {
+        "kind": "link",
+        "props": {
+          "draw": 0,
+          "o": 1
+        },
+        "between": [
+          "old",
+          "new"
+        ],
+        "z": 3
       },
-      "what": "walks to the foot of the wall"
-     },
-     {
-      "at": "@high",
-      "means": "stall",
-      "actor": "climber",
-      "to": {
-       "y": 320
+      "unproven": {
+        "kind": "note",
+        "props": {
+          "x": 1420,
+          "y": 270
+        },
+        "text": "no proof yet",
+        "size": 1.2
       },
-      "what": "climbs, gives out on 'high', slides back"
-     }
-    ],
-    "audio": "showcase/meaning-local/mech-05.wav"
-   },
-   {
-    "id": "mech-06",
-    "ground": "paper",
-    "duration": 10.675,
-    "markers": {
-     "ramp": 0.853,
-     "gently": 5.025,
-     "longer": 6.404,
-     "bigger": 7.513,
-     "nosave": 9.249
-    },
-    "words": [
-     {
-      "text": "Shor's",
-      "start": 0,
-      "end": 0.285
-     },
-     {
-      "text": "method",
-      "start": 0.285,
-      "end": 0.853
-     },
-     {
-      "text": "changes",
-      "start": 0.853,
-      "end": 1.422
-     },
-     {
-      "text": "the",
-      "start": 1.422,
-      "end": 1.706
-     },
-     {
-      "text": "climb.",
-      "start": 1.706,
-      "end": 1.991
-     },
-     {
-      "text": "On",
-      "start": 2.28,
-      "end": 2.474
-     },
-     {
-      "text": "a",
-      "start": 2.474,
-      "end": 2.667
-     },
-     {
-      "text": "quantum",
-      "start": 2.667,
-      "end": 3.054
-     },
-     {
-      "text": "computer,",
-      "start": 3.054,
-      "end": 3.636
-     },
-     {
-      "text": "the",
-      "start": 3.876,
-      "end": 4.105
-     },
-     {
-      "text": "steps",
-      "start": 4.105,
-      "end": 4.335
-     },
-     {
-      "text": "grow",
-      "start": 4.335,
-      "end": 4.565
-     },
-     {
-      "text": "only",
-      "start": 4.565,
-      "end": 5.025
-     },
-     {
-      "text": "gently",
-      "start": 5.025,
-      "end": 5.485
-     },
-     {
-      "text": "as",
-      "start": 5.485,
-      "end": 5.714
-     },
-     {
-      "text": "the",
-      "start": 5.714,
-      "end": 5.944
-     },
-     {
-      "text": "key",
-      "start": 5.944,
-      "end": 6.174
-     },
-     {
-      "text": "gets",
-      "start": 6.174,
-      "end": 6.404
-     },
-     {
-      "text": "longer.",
-      "start": 6.404,
-      "end": 6.864
-     },
-     {
-      "text": "So",
-      "start": 7.127,
-      "end": 7.32
-     },
-     {
-      "text": "a",
-      "start": 7.32,
-      "end": 7.513
-     },
-     {
-      "text": "bigger",
-      "start": 7.513,
-      "end": 7.898
-     },
-     {
-      "text": "key",
-      "start": 7.898,
-      "end": 8.091
-     },
-     {
-      "text": "of",
-      "start": 8.091,
-      "end": 8.284
-     },
-     {
-      "text": "the",
-      "start": 8.284,
-      "end": 8.478
-     },
-     {
-      "text": "same",
-      "start": 8.478,
-      "end": 8.864
-     },
-     {
-      "text": "kind",
-      "start": 8.864,
-      "end": 9.056
-     },
-     {
-      "text": "does",
-      "start": 9.056,
-      "end": 9.249
-     },
-     {
-      "text": "not",
-      "start": 9.249,
-      "end": 9.442
-     },
-     {
-      "text": "save",
-      "start": 9.442,
-      "end": 9.829
-     },
-     {
-      "text": "the",
-      "start": 9.829,
-      "end": 10.022
-     },
-     {
-      "text": "old",
-      "start": 10.022,
-      "end": 10.214
-     },
-     {
-      "text": "lock.",
-      "start": 10.214,
-      "end": 10.407
-     }
-    ],
-    "acts": [
-     {
-      "at": "@ramp",
-      "means": "become",
-      "actor": [
-       "wall",
-       "lock"
-      ],
-      "toBy": {
-       "wall": {
-        "ramp": 1
-       },
-       "lock": {
-        "x": 1224.1666666666665,
-        "y": 639
-       }
+      "win": {
+        "kind": "window",
+        "props": {
+          "x": 200,
+          "y": 540,
+          "s": 1.5
+        },
+        "text": "browser"
       },
-      "what": "the wall folds into a gentle ramp; the lock comes down within reach"
-     },
-     {
-      "at": "~quantum",
-      "means": "become",
-      "actor": "climber",
-      "to": {
-       "q": 1
+      "server": {
+        "kind": "server",
+        "props": {
+          "x": 1760,
+          "y": 540,
+          "s": 1.5
+        },
+        "text": "website"
       },
-      "what": "the climber turns quantum (orbit rings)"
-     },
-     {
-      "at": "~quantum",
-      "means": "reveal",
-      "actor": "quantum",
-      "ambient": true
-     },
-     {
-      "at": "@gently",
-      "means": "travel",
-      "actor": "climber",
-      "to": {
-       "x": 1000,
-       "y": 775.3488372093024
-      },
-      "what": "climbs the ramp with ease"
-     },
-     {
-      "at": "~key",
-      "means": "reveal",
-      "actor": "key",
-      "ambient": true,
-      "what": "the key, under the ramp"
-     },
-     {
-      "at": "@longer",
-      "means": "cause",
-      "actor": "key",
-      "to": {
-       "v": 440
-      },
-      "effect": [
-       {
-        "actor": "wall",
-        "to": {
-         "len": 1.12,
-         "rise": 1.12
+      "wire": {
+        "kind": "wire",
+        "props": {
+          "draw": 0
+        },
+        "geo": {
+          "x0": 360,
+          "base": 700,
+          "w": 1220,
+          "h": 0,
+          "rampRise": 0
         }
-       },
-       {
-        "actor": "lock",
-        "to": {
-         "x": 1323.0666666666666,
-         "y": 621.0
-        }
-       }
-      ],
-      "what": "key grows a lot; ramp and lock move only a little"
-     },
-     {
-      "at": "@bigger",
-      "means": "cause",
-      "actor": "key",
-      "to": {
-       "v": 720
       },
-      "effect": [
-       {
-        "actor": "wall",
-        "to": {
-         "len": 1.22,
-         "rise": 1.25
-        }
-       },
-       {
-        "actor": "lock",
-        "to": {
-         "x": 1405.4833333333336,
-         "y": 601.5
-        }
-       }
-      ],
-      "what": "bigger key; still a gentle ramp"
-     },
-     {
-      "at": "~same",
-      "means": "travel",
-      "actor": "climber",
-      "to": {
-       "x": 1255.4833333333336,
-       "y": 727.1186380099123
+      "bytes": {
+        "kind": "counter",
+        "props": {
+          "x": 960,
+          "y": 900,
+          "n": 0
+        },
+        "unit": "bytes",
+        "size": 1.2
       },
-      "what": "reaches the lock"
-     },
-     {
-      "at": "~not",
-      "means": "break",
-      "actor": "lock",
-      "what": "the old lock breaks on 'not save'"
-     }
-    ],
-    "exit": [
-     "ordinary"
-    ],
-    "audio": "showcase/meaning-local/mech-06.wav"
-   }
-  ]
- },
- "lock": {
-  "cast": {
-   "old": {
-    "kind": "padlock",
-    "props": {
-     "x": 960,
-     "y": 520
+      "hybrid": {
+        "kind": "note",
+        "props": {
+          "x": 960,
+          "y": 230
+        },
+        "text": "hybrid",
+        "size": 1.3
+      }
     },
-    "tone": "ink",
-    "size": 1.5
-   },
-   "new": {
-    "kind": "padlock",
-    "props": {
-     "x": 2200,
-     "y": 520
-    },
-    "tone": "accent",
-    "size": 1.5
-   },
-   "link": {
-    "kind": "link",
-    "props": {
-     "draw": 0,
-     "o": 1
-    },
-    "between": [
-     "old",
-     "new"
-    ],
-    "z": 3
-   },
-   "unproven": {
-    "kind": "note",
-    "props": {
-     "x": 1420,
-     "y": 270
-    },
-    "text": "no proof yet",
-    "size": 1.2
-   },
-   "win": {
-    "kind": "window",
-    "props": {
-     "x": 200,
-     "y": 540,
-     "s": 1.5
-    },
-    "text": "browser"
-   },
-   "server": {
-    "kind": "server",
-    "props": {
-     "x": 1760,
-     "y": 540,
-     "s": 1.5
-    },
-    "text": "website"
-   },
-   "wire": {
-    "kind": "wire",
-    "props": {
-     "draw": 0
-    },
-    "geo": {
-     "x0": 360,
-     "base": 700,
-     "w": 1220,
-     "h": 0,
-     "rampRise": 0
-    }
-   },
-   "bytes": {
-    "kind": "counter",
-    "props": {
-     "x": 960,
-     "y": 900,
-     "n": 0
-    },
-    "unit": "bytes",
-    "size": 1.2
-   },
-   "hybrid": {
-    "kind": "note",
-    "props": {
-     "x": 960,
-     "y": 230
-    },
-    "text": "hybrid",
-    "size": 1.3
-   }
+    "scenes": [
+      {
+        "id": "mech-21",
+        "ground": "ink",
+        "duration": 6.963,
+        "markers": {
+          "swap": 1.5,
+          "unproven": 3.741,
+          "replace": 5.31,
+          "add": 6.456
+        },
+        "words": [
+          {
+            "text": "Step",
+            "start": 0,
+            "end": 0.263
+          },
+          {
+            "text": "five.",
+            "start": 0.263,
+            "end": 0.79
+          },
+          {
+            "text": "The",
+            "start": 1.13,
+            "end": 1.5
+          },
+          {
+            "text": "swap.",
+            "start": 1.5,
+            "end": 1.871
+          },
+          {
+            "text": "What",
+            "start": 2.132,
+            "end": 2.31
+          },
+          {
+            "text": "do",
+            "start": 2.31,
+            "end": 2.489
+          },
+          {
+            "text": "you",
+            "start": 2.489,
+            "end": 2.668
+          },
+          {
+            "text": "do",
+            "start": 2.668,
+            "end": 2.847
+          },
+          {
+            "text": "with",
+            "start": 2.847,
+            "end": 3.025
+          },
+          {
+            "text": "a",
+            "start": 3.025,
+            "end": 3.204
+          },
+          {
+            "text": "lock",
+            "start": 3.204,
+            "end": 3.383
+          },
+          {
+            "text": "that",
+            "start": 3.383,
+            "end": 3.562
+          },
+          {
+            "text": "is",
+            "start": 3.562,
+            "end": 3.741
+          },
+          {
+            "text": "new",
+            "start": 3.741,
+            "end": 3.919
+          },
+          {
+            "text": "and",
+            "start": 3.919,
+            "end": 4.098
+          },
+          {
+            "text": "unproven?",
+            "start": 4.098,
+            "end": 4.634
+          },
+          {
+            "text": "You",
+            "start": 4.894,
+            "end": 5.103
+          },
+          {
+            "text": "don't",
+            "start": 5.103,
+            "end": 5.31
+          },
+          {
+            "text": "replace.",
+            "start": 5.31,
+            "end": 5.934
+          },
+          {
+            "text": "You",
+            "start": 6.2,
+            "end": 6.456
+          },
+          {
+            "text": "add.",
+            "start": 6.456,
+            "end": 6.712
+          }
+        ],
+        "acts": [
+          {
+            "at": "~five",
+            "means": "reveal",
+            "actor": "old",
+            "what": "today's lock"
+          },
+          {
+            "at": "@swap",
+            "means": "travel",
+            "actor": "new",
+            "to": {
+              "x": 1400,
+              "o": 1
+            },
+            "what": "a new lock slides in"
+          },
+          {
+            "at": "@unproven",
+            "means": "become",
+            "actor": "new",
+            "to": {
+              "dashed": 1
+            },
+            "what": "the new lock turns to an outline: unproven"
+          },
+          {
+            "at": "~unproven",
+            "means": "reveal",
+            "actor": "unproven",
+            "ambient": true
+          },
+          {
+            "at": "~you#2",
+            "means": "travel",
+            "actor": [
+              "new",
+              "old"
+            ],
+            "toBy": {
+              "new": {
+                "x": 960
+              },
+              "old": {
+                "x": 560,
+                "o": 0.3
+              }
+            },
+            "what": "the swap: new takes the old one's place, old fades out"
+          },
+          {
+            "at": "@add",
+            "means": "join",
+            "actor": [
+              "old",
+              "new",
+              "link"
+            ],
+            "toBy": {
+              "old": {
+                "x": 790,
+                "o": 1
+              },
+              "new": {
+                "x": 1130
+              },
+              "link": {
+                "draw": 1
+              }
+            },
+            "what": "no: the old one comes back and both click together under one ring"
+          }
+        ],
+        "audio": "showcase/meaning-local/mech-21.wav"
+      },
+      {
+        "id": "mech-22",
+        "ground": "ink",
+        "duration": 10.674,
+        "markers": {
+          "both": 1.142,
+          "b1216": 3.675,
+          "hold": 8.09
+        },
+        "words": [
+          {
+            "text": "Your",
+            "start": 0,
+            "end": 0.286
+          },
+          {
+            "text": "browser",
+            "start": 0.286,
+            "end": 0.857
+          },
+          {
+            "text": "sends",
+            "start": 0.857,
+            "end": 1.142
+          },
+          {
+            "text": "both:",
+            "start": 1.142,
+            "end": 1.428
+          },
+          {
+            "text": "the",
+            "start": 1.692,
+            "end": 1.906
+          },
+          {
+            "text": "old",
+            "start": 1.906,
+            "end": 2.119
+          },
+          {
+            "text": "share",
+            "start": 2.119,
+            "end": 2.547
+          },
+          {
+            "text": "and",
+            "start": 2.547,
+            "end": 2.76
+          },
+          {
+            "text": "the",
+            "start": 2.76,
+            "end": 2.974
+          },
+          {
+            "text": "new",
+            "start": 2.974,
+            "end": 3.188
+          },
+          {
+            "text": "key,",
+            "start": 3.188,
+            "end": 3.402
+          },
+          {
+            "text": "1,216",
+            "start": 3.675,
+            "end": 5.098
+          },
+          {
+            "text": "bytes",
+            "start": 5.098,
+            "end": 5.572
+          },
+          {
+            "text": "together.",
+            "start": 5.572,
+            "end": 6.283
+          },
+          {
+            "text": "Break",
+            "start": 6.576,
+            "end": 6.868
+          },
+          {
+            "text": "one,",
+            "start": 6.868,
+            "end": 7.452
+          },
+          {
+            "text": "and",
+            "start": 7.714,
+            "end": 7.902
+          },
+          {
+            "text": "the",
+            "start": 7.902,
+            "end": 8.09
+          },
+          {
+            "text": "other",
+            "start": 8.09,
+            "end": 8.465
+          },
+          {
+            "text": "still",
+            "start": 8.465,
+            "end": 8.653
+          },
+          {
+            "text": "holds.",
+            "start": 8.653,
+            "end": 8.841
+          },
+          {
+            "text": "This",
+            "start": 9.1,
+            "end": 9.319
+          },
+          {
+            "text": "is",
+            "start": 9.319,
+            "end": 9.538
+          },
+          {
+            "text": "called",
+            "start": 9.538,
+            "end": 9.974
+          },
+          {
+            "text": "hybrid.",
+            "start": 9.974,
+            "end": 10.411
+          }
+        ],
+        "acts": [
+          {
+            "at": "~browser",
+            "means": "reveal",
+            "actor": [
+              "win",
+              "server",
+              "wire"
+            ],
+            "toBy": {
+              "wire": {
+                "draw": 1
+              }
+            },
+            "what": "browser, wire, website"
+          },
+          {
+            "at": "@both",
+            "means": "travel",
+            "actor": [
+              "old",
+              "new"
+            ],
+            "toBy": {
+              "old": {
+                "x": 1130
+              },
+              "new": {
+                "x": 1400
+              }
+            },
+            "what": "the pair travels to the website on 'sends both'"
+          },
+          {
+            "at": "~old",
+            "means": "point",
+            "actor": "old",
+            "ambient": true
+          },
+          {
+            "at": "~new#1",
+            "means": "point",
+            "actor": "new",
+            "ambient": true
+          },
+          {
+            "at": "~key",
+            "means": "reveal",
+            "actor": "bytes",
+            "ambient": true
+          },
+          {
+            "at": "@b1216",
+            "means": "count",
+            "actor": "bytes",
+            "to": {
+              "n": 1216
+            },
+            "what": "1,216 bytes ticks up"
+          },
+          {
+            "at": "~break",
+            "means": "break",
+            "actor": "old",
+            "what": "the old lock cracks and falls apart"
+          },
+          {
+            "at": "~other",
+            "means": "hold",
+            "actor": "new",
+            "to": {
+              "dashed": 0
+            },
+            "what": "the new lock strains, holds, and turns solid"
+          },
+          {
+            "at": "~called",
+            "means": "reveal",
+            "actor": "hybrid",
+            "what": "note: hybrid"
+          }
+        ],
+        "exit": [
+          "unproven"
+        ],
+        "audio": "showcase/meaning-local/mech-22.wav",
+        "place": {
+          "old": {
+            "x": 560,
+            "s": 0.8
+          },
+          "new": {
+            "x": 830,
+            "s": 0.8
+          }
+        }
+      }
+    ]
   },
-  "scenes": [
-   {
-    "id": "mech-21",
-    "ground": "ink",
-    "duration": 6.963,
-    "markers": {
-     "swap": 1.5,
-     "unproven": 3.741,
-     "replace": 5.31,
-     "add": 6.456
+  "media": {
+    "cast": {
+      "chip": {
+        "kind": "photo",
+        "props": {
+          "x": 760,
+          "y": 520
+        },
+        "media": {
+          "src": "showcase/media/sample-photo.jpg",
+          "w": 640,
+          "h": 420,
+          "treatment": "mono"
+        },
+        "rotate": -2
+      },
+      "obj": {
+        "kind": "cutout",
+        "props": {
+          "x": 1480,
+          "y": 560
+        },
+        "media": {
+          "src": "showcase/media/sample-cutout.png",
+          "w": 420,
+          "h": 420,
+          "treatment": "none"
+        }
+      },
+      "lock": {
+        "kind": "padlock",
+        "props": {
+          "x": 1480,
+          "y": 560
+        },
+        "tone": "accent",
+        "size": 1.3
+      },
+      "say": {
+        "kind": "note",
+        "props": {
+          "x": 760,
+          "y": 860
+        },
+        "text": "the real thing",
+        "size": 1.2
+      }
     },
-    "words": [
-     {
-      "text": "Step",
-      "start": 0,
-      "end": 0.263
-     },
-     {
-      "text": "five.",
-      "start": 0.263,
-      "end": 0.79
-     },
-     {
-      "text": "The",
-      "start": 1.13,
-      "end": 1.5
-     },
-     {
-      "text": "swap.",
-      "start": 1.5,
-      "end": 1.871
-     },
-     {
-      "text": "What",
-      "start": 2.132,
-      "end": 2.31
-     },
-     {
-      "text": "do",
-      "start": 2.31,
-      "end": 2.489
-     },
-     {
-      "text": "you",
-      "start": 2.489,
-      "end": 2.668
-     },
-     {
-      "text": "do",
-      "start": 2.668,
-      "end": 2.847
-     },
-     {
-      "text": "with",
-      "start": 2.847,
-      "end": 3.025
-     },
-     {
-      "text": "a",
-      "start": 3.025,
-      "end": 3.204
-     },
-     {
-      "text": "lock",
-      "start": 3.204,
-      "end": 3.383
-     },
-     {
-      "text": "that",
-      "start": 3.383,
-      "end": 3.562
-     },
-     {
-      "text": "is",
-      "start": 3.562,
-      "end": 3.741
-     },
-     {
-      "text": "new",
-      "start": 3.741,
-      "end": 3.919
-     },
-     {
-      "text": "and",
-      "start": 3.919,
-      "end": 4.098
-     },
-     {
-      "text": "unproven?",
-      "start": 4.098,
-      "end": 4.634
-     },
-     {
-      "text": "You",
-      "start": 4.894,
-      "end": 5.103
-     },
-     {
-      "text": "don't",
-      "start": 5.103,
-      "end": 5.31
-     },
-     {
-      "text": "replace.",
-      "start": 5.31,
-      "end": 5.934
-     },
-     {
-      "text": "You",
-      "start": 6.2,
-      "end": 6.456
-     },
-     {
-      "text": "add.",
-      "start": 6.456,
-      "end": 6.712
-     }
-    ],
-    "acts": [
-     {
-      "at": "~five",
-      "means": "reveal",
-      "actor": "old",
-      "what": "today's lock"
-     },
-     {
-      "at": "@swap",
-      "means": "travel",
-      "actor": "new",
-      "to": {
-       "x": 1400,
-       "o": 1
+    "scenes": [
+      {
+        "id": "media-01",
+        "ground": "paper",
+        "duration": 6,
+        "markers": {},
+        "words": [],
+        "acts": [
+          {
+            "at": 0.3,
+            "means": "reveal",
+            "actor": "chip",
+            "what": "a real photo lands on the table"
+          },
+          {
+            "at": 1.4,
+            "means": "point",
+            "actor": "chip",
+            "what": "pointed at"
+          },
+          {
+            "at": 1.6,
+            "means": "reveal",
+            "actor": "say",
+            "ambient": true
+          },
+          {
+            "at": 2.6,
+            "means": "reveal",
+            "actor": "obj",
+            "what": "a cutout object arrives"
+          },
+          {
+            "at": 3.8,
+            "means": "break",
+            "actor": "chip",
+            "what": "the photo tears in two"
+          },
+          {
+            "at": 5.0,
+            "means": "travel",
+            "actor": "obj",
+            "to": {
+              "x": 1300
+            },
+            "what": "the cutout slides over"
+          }
+        ]
       },
-      "what": "a new lock slides in"
-     },
-     {
-      "at": "@unproven",
-      "means": "become",
-      "actor": "new",
-      "to": {
-       "dashed": 1
-      },
-      "what": "the new lock turns to an outline: unproven"
-     },
-     {
-      "at": "~unproven",
-      "means": "reveal",
-      "actor": "unproven",
-      "ambient": true
-     },
-     {
-      "at": "~you#2",
-      "means": "travel",
-      "actor": [
-       "new",
-       "old"
-      ],
-      "toBy": {
-       "new": {
-        "x": 960
-       },
-       "old": {
-        "x": 560,
-        "o": 0.3
-       }
-      },
-      "what": "the swap: new takes the old one's place, old fades out"
-     },
-     {
-      "at": "@add",
-      "means": "join",
-      "actor": [
-       "old",
-       "new",
-       "link"
-      ],
-      "toBy": {
-       "old": {
-        "x": 790,
-        "o": 1
-       },
-       "new": {
-        "x": 1130
-       },
-       "link": {
-        "draw": 1
-       }
-      },
-      "what": "no: the old one comes back and both click together under one ring"
-     }
-    ],
-    "audio": "showcase/meaning-local/mech-21.wav"
-   },
-   {
-    "id": "mech-22",
-    "ground": "ink",
-    "duration": 10.674,
-    "markers": {
-     "both": 1.142,
-     "b1216": 3.675,
-     "hold": 8.09
-    },
-    "words": [
-     {
-      "text": "Your",
-      "start": 0,
-      "end": 0.286
-     },
-     {
-      "text": "browser",
-      "start": 0.286,
-      "end": 0.857
-     },
-     {
-      "text": "sends",
-      "start": 0.857,
-      "end": 1.142
-     },
-     {
-      "text": "both:",
-      "start": 1.142,
-      "end": 1.428
-     },
-     {
-      "text": "the",
-      "start": 1.692,
-      "end": 1.906
-     },
-     {
-      "text": "old",
-      "start": 1.906,
-      "end": 2.119
-     },
-     {
-      "text": "share",
-      "start": 2.119,
-      "end": 2.547
-     },
-     {
-      "text": "and",
-      "start": 2.547,
-      "end": 2.76
-     },
-     {
-      "text": "the",
-      "start": 2.76,
-      "end": 2.974
-     },
-     {
-      "text": "new",
-      "start": 2.974,
-      "end": 3.188
-     },
-     {
-      "text": "key,",
-      "start": 3.188,
-      "end": 3.402
-     },
-     {
-      "text": "1,216",
-      "start": 3.675,
-      "end": 5.098
-     },
-     {
-      "text": "bytes",
-      "start": 5.098,
-      "end": 5.572
-     },
-     {
-      "text": "together.",
-      "start": 5.572,
-      "end": 6.283
-     },
-     {
-      "text": "Break",
-      "start": 6.576,
-      "end": 6.868
-     },
-     {
-      "text": "one,",
-      "start": 6.868,
-      "end": 7.452
-     },
-     {
-      "text": "and",
-      "start": 7.714,
-      "end": 7.902
-     },
-     {
-      "text": "the",
-      "start": 7.902,
-      "end": 8.09
-     },
-     {
-      "text": "other",
-      "start": 8.09,
-      "end": 8.465
-     },
-     {
-      "text": "still",
-      "start": 8.465,
-      "end": 8.653
-     },
-     {
-      "text": "holds.",
-      "start": 8.653,
-      "end": 8.841
-     },
-     {
-      "text": "This",
-      "start": 9.1,
-      "end": 9.319
-     },
-     {
-      "text": "is",
-      "start": 9.319,
-      "end": 9.538
-     },
-     {
-      "text": "called",
-      "start": 9.538,
-      "end": 9.974
-     },
-     {
-      "text": "hybrid.",
-      "start": 9.974,
-      "end": 10.411
-     }
-    ],
-    "acts": [
-     {
-      "at": "~browser",
-      "means": "reveal",
-      "actor": [
-       "win",
-       "server",
-       "wire"
-      ],
-      "toBy": {
-       "wire": {
-        "draw": 1
-       }
-      },
-      "what": "browser, wire, website"
-     },
-     {
-      "at": "@both",
-      "means": "travel",
-      "actor": [
-       "old",
-       "new"
-      ],
-      "toBy": {
-       "old": {
-        "x": 1130
-       },
-       "new": {
-        "x": 1400
-       }
-      },
-      "what": "the pair travels to the website on 'sends both'"
-     },
-     {
-      "at": "~old",
-      "means": "point",
-      "actor": "old",
-      "ambient": true
-     },
-     {
-      "at": "~new#1",
-      "means": "point",
-      "actor": "new",
-      "ambient": true
-     },
-     {
-      "at": "~key",
-      "means": "reveal",
-      "actor": "bytes",
-      "ambient": true
-     },
-     {
-      "at": "@b1216",
-      "means": "count",
-      "actor": "bytes",
-      "to": {
-       "n": 1216
-      },
-      "what": "1,216 bytes ticks up"
-     },
-     {
-      "at": "~break",
-      "means": "break",
-      "actor": "old",
-      "what": "the old lock cracks and falls apart"
-     },
-     {
-      "at": "~other",
-      "means": "hold",
-      "actor": "new",
-      "to": {
-       "dashed": 0
-      },
-      "what": "the new lock strains, holds, and turns solid"
-     },
-     {
-      "at": "~called",
-      "means": "reveal",
-      "actor": "hybrid",
-      "what": "note: hybrid"
-     }
-    ],
-    "exit": [
-     "unproven"
-    ],
-    "audio": "showcase/meaning-local/mech-22.wav",
-    "place": {
-     "old": {
-      "x": 560,
-      "s": 0.8
-     },
-     "new": {
-      "x": 830,
-      "s": 0.8
-     }
-    }
-   }
-  ]
- }
+      {
+        "id": "media-02",
+        "ground": "paper",
+        "duration": 3.5,
+        "markers": {},
+        "words": [],
+        "place": {
+          "obj": {
+            "x": 1100
+          }
+        },
+        "acts": [
+          {
+            "at": 0.6,
+            "means": "become",
+            "actor": [
+              "obj",
+              "lock"
+            ],
+            "toBy": {
+              "obj": {
+                "o": 0
+              },
+              "lock": {
+                "o": 1,
+                "x": 1100
+              }
+            },
+            "what": "the object becomes the lock"
+          },
+          {
+            "at": 2.2,
+            "means": "hold",
+            "actor": "lock",
+            "what": "it holds"
+          }
+        ]
+      }
+    ]
+  }
 }
