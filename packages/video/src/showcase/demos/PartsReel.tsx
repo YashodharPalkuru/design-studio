@@ -1,3 +1,4 @@
+import type { GroundName } from '../../video-core/grounds.ts';
 // Review reel for the diagram parts: one 4 s segment each. Composition ShowcaseParts.
 import React, { useEffect, useState } from 'react';
 import { Sequence, continueRender, delayRender } from 'remotion';
@@ -12,7 +13,7 @@ export const SEG_FRAMES = 120;
 
 function Title({ text }: { text: string }) {
   const t = useVideo();
-  return <div style={{ position: 'absolute', left: t.px(96), top: t.px(56), ...t.text('labelS'), color: t.c.ink2 }}>{text} · {t.mode}</div>;
+  return <div style={{ position: 'absolute', left: t.px(96), top: t.px(56), ...t.text('labelS'), color: t.c.ink2 }}>{text} · {t.ground}</div>;
 }
 
 function Seg({ name }: { name: (typeof PART_SEGMENTS)[number] }) {
@@ -72,11 +73,11 @@ function Seg({ name }: { name: (typeof PART_SEGMENTS)[number] }) {
   }
 }
 
-export function PartsReel({ mode = 'light' }: { mode?: 'light' | 'dark' }) {
+export function PartsReel({ ground = 'light' }: { ground?: GroundName }) {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
   return (
-    <VideoProvider mode={mode} lang="en">
+    <VideoProvider ground={ground} lang="en">
       <Ground />
       {PART_SEGMENTS.map((s, i) => <Sequence key={s} from={i * SEG_FRAMES} durationInFrames={SEG_FRAMES} name={s}><Seg name={s} /></Sequence>)}
     </VideoProvider>

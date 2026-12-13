@@ -1,3 +1,4 @@
+import type { GroundName } from '../../video-core/grounds.ts';
 // Review reel: every signature move once, each scene handing over with a different transition. Not channel content.
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Sequence, continueRender, delayRender } from 'remotion';
@@ -25,10 +26,10 @@ function useFontsReady() {
   useEffect(() => { loadFonts().then(() => continueRender(h), () => continueRender(h)); }, [h]);
 }
 
-export function MotionReel({ mode = 'light' }: { mode?: 'light' | 'dark' }) {
+export function MotionReel({ ground = 'light' }: { ground?: GroundName }) {
   useFontsReady();
   return (
-    <VideoProvider mode={mode} lang="en">
+    <VideoProvider ground={ground} lang="en">
       <Ground />
       {ORDER.map((s, i) => (
         <Sequence key={s.id} from={i * REEL_SCENE_F} durationInFrames={REEL_SCENE_F} name={`${s.id}: ${s.enter} → ${s.exit}`}>

@@ -27,12 +27,18 @@
     "vertical"
    ]
   },
-  "mode": {
+  "ground": {
    "default": "light",
+   "description": "Ground of every scene (video-core grounds). Videos have no light/dark mode.",
    "type": "string",
    "enum": [
     "light",
-    "dark"
+    "paper",
+    "ink",
+    "accent",
+    "blueprint",
+    "deep",
+    "photo"
    ]
   },
   "voice": {

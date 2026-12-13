@@ -9,9 +9,10 @@ export type TextStyle = {
 };
 
 export type VideoTheme = {
+  /** Light or dark base of the ground (derived, not a choice): components use it for shadows and blend modes. */
   mode: Mode; lang: Lang; width: number;
-  /** The scene's ground (grounds.ts) and its default texture. `undefined` = the plain light/dark mode palette. */
-  ground?: GroundName; texture: Texture; height: number; s: number; vertical: boolean;
+  /** The scene's ground (grounds.ts) and its default texture. Videos choose grounds per scene; there is no video light/dark mode. */
+  ground: GroundName; texture: Texture; height: number; s: number; vertical: boolean;
   /** The language uses Latin metrics (en, es, de... or any script registered with latin: true). */
   latin: boolean;
   c: ColorSet; shadow: (typeof tokens.shadow)[Mode];
@@ -60,11 +61,11 @@ export function verticalSafe(width: number, height: number, px: (n: number) => n
   return { x, y, w: width - 2 * x, h: Math.round(bottom - y) };
 }
 
-/** Theme for one frame size. `colors` overrides the mode's palette, `fonts` the families (a channel's brand). */
-export function buildTheme({ mode: modeIn = 'light', lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts, ground }: { mode?: Mode; lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies; ground?: GroundName }): VideoTheme {
-  // A ground sets the mode and its own background keys; brand colours sit between (grounds.ts).
-  const g = ground ? resolveGround(ground, colors) : null;
-  const mode: Mode = g ? g.mode : modeIn;
+/** Theme for one frame size and ground. `colors` = brand palette, `fonts` = brand families. Default ground: `light`. */
+export function buildTheme({ lang = 'en', width = 1920, height = 1080, fps = 30, colors, fonts, ground = 'light' }: { lang?: Lang; width?: number; height?: number; fps?: number; colors?: Partial<ColorSet>; fonts?: FontFamilies; ground?: GroundName }): VideoTheme {
+  // The ground sets the light/dark base and its own background keys; brand colours sit between (grounds.ts).
+  const g = resolveGround(ground, colors);
+  const mode: Mode = g.mode;
   const vertical = height > width;
   const s = (vertical ? width : height) / 1080;
   const px = (n: number) => Math.round(n * s * 100) / 100;
@@ -86,8 +87,8 @@ export function buildTheme({ mode: modeIn = 'light', lang = 'en', width = 1920, 
   };
   const m = tokens.grid.margin;
   return {
-    mode, ground, texture: g ? g.texture : 'dots', lang, latin: sc.latin, width, height, s, vertical, fps,
-    c: g ? g.colors : { ...tokens.color[mode], ...colors }, shadow: tokens.shadow[mode],
+    mode, ground, texture: g.texture, lang, latin: sc.latin, width, height, s, vertical, fps,
+    c: g.colors, shadow: tokens.shadow[mode],
     px, space: (k) => px(tokens.space[k]), font, text, ease: eases,
     ms: (ms) => (ms === 0 ? 0 : ms < 0 ? Math.round((ms * fps) / 1000) : Math.max(1, Math.round((ms * fps) / 1000))),
     safe: vertical ? verticalSafe(width, height, px) : { x: px(m), y: px(96), w: width - 2 * px(m), h: height - 2 * px(96) },

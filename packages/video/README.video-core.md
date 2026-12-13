@@ -6,7 +6,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 |---|---|
 | `tokens`, `buildTheme`, `VideoProvider`, `useVideo`, `useStart`, `useEnter` | Brand tokens, theme per frame size, provider with voice-cue timing |
 | `loadFonts({ dir })`, `fontFiles`, `FONT_DIR`; `copyFonts()` from `/node` | Fonts (OFL texts shipped in `assets/fonts/video-core/`; default public folder `fonts/video-core` since 0.2; `copyFonts(publicDir, dir)` and `loadFonts({ dir })` take another) |
-| `grounds`, `GROUND_NAMES`, `resolveGround`, `groundMode`, `Ground` | Scene grounds: `light`, `dark`, `paper`, `ink`, `accent`, `blueprint`, `deep`, `photo`, each with a texture (dots, grid, circuit, none) and a "use when" line. `<VideoProvider ground="paper">` sets mode and background colours; `<Ground />` draws the ground's texture (`grain` adds paper noise). A ground never changes the brand core (see docs/brand-core.md) |
+| `grounds`, `GROUND_NAMES`, `resolveGround`, `groundMode`, `Ground` | Scene grounds: `light`, `paper`, `ink`, `accent`, `blueprint`, `deep`, `photo`, each with a texture (dots, grid, circuit, none) and a "use when" line. `<VideoProvider ground="paper">` sets the palette and background (default `light`). Videos have no light/dark mode: the ground is the only colour choice, per scene (old name `dark` still reads as `ink`); `<Ground />` draws the ground's texture (`grain` adds paper noise). A ground never changes the brand core (see docs/brand-core.md) |
 | `OnCard`, `useCardColors`, `cardGround` | Card content palette. On the red `accent` ground cards are white with dark text; elsewhere a card keeps the ground's palette |
 | `Photo`, `Cutout`, `Broll`, `Gif`, `Credit`, `treatment`, `TREATMENTS` | Real media in the brand. Treatments `none`, `mono`, `duotone`, `accent`, `print` (grain), `invert` map every image onto two brand colours. Frames `card`, `sticker`, `bleed`; Ken Burns `in`/`out`/`left`/`right`; credit line on a scrim. Files come from the channel's public/ folder (video-platform `vp media` sources and licences them). Preview: `npm run preview:media` |
 | `MediaSplit`, `FullBleed`, `PortraitQuote`, `Callouts`, `Compare`, `CardRow`, `PhotoTimeline`, `PinBoard`, `Media` | Whole-scene layouts that combine real media and words: image + words, full-bleed with scrim, cutout portrait + quote, numbered pins with leader lines, A vs B, cards with depth, dated thumbnails on an axis, map with photo pins. `Media` picks Photo/Cutout/Broll/Gif from a `MediaSpec`. Preview: `npm run preview:layouts` |
@@ -21,7 +21,7 @@ Channel-agnostic building blocks for Remotion videos, from Design Studio. Publis
 | `Captions`, `paginate`, `planCues` | Burned-in captions and SRT cues |
 
 Brand: `VideoProvider` takes `colors` (palette) and `fonts` (families: `sans`, `mono`, `number`, `script` per language), inherited by nested providers:
-`<VideoProvider mode="dark" colors={{ bg: '#000' }} fonts={{ sans: 'Lexend', script: { ta: 'Noto Sans Tamil' } }}>`. Load extra fonts yourself (`@remotion/fonts`).
+`<VideoProvider ground="ink" colors={{ accent: '#E5301C' }} fonts={{ sans: 'Lexend', script: { ta: 'Noto Sans Tamil' } }}>`. Load extra fonts yourself (`@remotion/fonts`).
 
 ```bash
 npm i @studio/video-core@npm:@<owner>/video-core remotion@4.0.549 @remotion/fonts@4.0.549
