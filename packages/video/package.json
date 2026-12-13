@@ -8,7 +8,7 @@
     "sync": "node scripts/sync-brands.mjs",
     "studio": "npm run sync && remotion studio src/index.jsx",
     "render": "node scripts/render.mjs",
-    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/boundaries.test.mjs test/video-core.test.ts test/video-geo.test.ts test/showcase.test.ts test/math.test.ts test/motion-captions.test.ts test/numbers-maps.test.ts test/grounds.test.ts test/media.test.ts test/rich.test.ts",
+    "test": "node scripts/sync-brands.mjs && node --test test/kit.test.mjs test/boundaries.test.mjs test/video-core.test.ts test/video-geo.test.ts test/showcase.test.ts test/math.test.ts test/motion-captions.test.ts test/numbers-maps.test.ts test/grounds.test.ts test/media.test.ts test/rich.test.ts test/meaning.test.ts",
     "typecheck": "tsc -p .",
     "showcase:schema": "node scripts/showcase-schema.mjs",
     "showcase:voice": "node scripts/showcase-voice.mjs",
@@ -21,7 +21,8 @@
     "preview:rich": "node scripts/preview-rich.mjs",
     "preview:layouts": "node scripts/preview-layouts.mjs",
     "icons:export": "node scripts/export-icons.mjs",
-    "build:lib": "node scripts/build-lib.mjs"
+    "build:lib": "node scripts/build-lib.mjs",
+    "preview:meaning": "node scripts/preview-meaning.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.1",

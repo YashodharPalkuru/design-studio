@@ -28,3 +28,6 @@ export { Parallax, LineChart, Pictogram, type ParallaxLayer, type LinePoint } fr
 export { parallaxLayer, depthBlur, niceTicks, plotPoints, pictogramCells, CAMERA_MOVES, type CameraMove } from './rich/depth.ts';
 export { Character, PointerHand } from './rich/character.tsx';
 export { POSES, POSE_DEFS, POSE_USE, POSE_FACE, EXPRESSIONS, OUTFITS, OUTFIT_TOPICS, PRESENTER_LOOKS, PRESENTER_COLORS, blendPose, blinking, mouthOpen, type PoseName, type Pose, type Expression, type Outfit, type PresenterLook, type HairStyle } from './rich/poses.ts';
+export { MeaningStage, planStage, stageFrames, type StageScene, type StageProps } from './meaning/Stage.tsx';
+export { Actor, type ActorKind, type CastMember } from './meaning/actors.tsx';
+export { MEANINGS, GRAMMAR, MIN_FOCUS_GAP, PROP_DEFAULTS, resolveAt, planActs, buildTracks, planRun, sample, sceneOffsets, ease, tremor, type Meaning, type Act, type SceneSpec, type PlannedAct, type Key, type Tracks, type Props, type Word, type EaseKey } from './meaning/grammar.ts';

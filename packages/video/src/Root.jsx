@@ -13,6 +13,7 @@ import { MediaSheet } from './showcase/demos/MediaSheet.tsx';
 import { LayoutSheet } from './showcase/demos/LayoutSheet.tsx';
 import { RichSheet, RICH_FRAMES } from './showcase/demos/RichSheet.tsx';
 import { PartsReel } from './showcase/demos/PartsReel.tsx';
+import { MeaningDemo, meaningFrames } from './showcase/demos/MeaningDemo.tsx';
 import templates from './showcase/stories/templates.json';
 
 const F = videoTokens.format;
@@ -45,6 +46,8 @@ export function Root() {
       {/* video-core motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
       {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
       <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
+      {/* Meaning-driven motion prototype (review only): --props='{"run":"lock"}' */}
+      <Composition id="ShowcaseMeaning" component={MeaningDemo} width={1920} height={1080} fps={30} durationInFrames={meaningFrames('wall')} calculateMetadata={({ props }) => ({ durationInFrames: meaningFrames(props.run ?? 'wall') })} defaultProps={{ run: 'wall', voice: true }} />
       <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{}} />
       <Composition id="ShowcaseCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', scenes: 2, guides: false }} />
       <Composition id="ShowcaseCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', scenes: 2, guides: false }} />

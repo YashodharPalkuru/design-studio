@@ -14,5 +14,5 @@
     "esModuleInterop": true,
     "types": ["node"]
   },
-  "include": ["src/showcase/**/*", "src/video-core/**/*", "src/video-math/**/*", "src/video-geo/**/*", "test/showcase.test.ts", "test/math.test.ts", "test/motion-captions.test.ts", "test/numbers-maps.test.ts", "test/video-core.test.ts", "test/video-geo.test.ts"]
+  "include": ["src/showcase/**/*", "src/video-core/**/*", "src/video-math/**/*", "src/video-geo/**/*", "test/showcase.test.ts", "test/math.test.ts", "test/motion-captions.test.ts", "test/numbers-maps.test.ts", "test/video-core.test.ts", "test/video-geo.test.ts", "test/meaning.test.ts"]
 }
