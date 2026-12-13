@@ -10,14 +10,24 @@
 //   wire      a line between two points (draw 0..1)
 //   counter   a number that ticks (n), with a unit
 //   window    a browser window outline;  server  a small server stack
+//   photo     a real image on a white print card (media.src from the Media step's shots); crack tears it, split pulls the
+//             two torn halves apart, lift/mark point at it
+//   cutout    a real image cut out along its own shape with a white sticker edge; crack/split/point as photo
 import React from 'react';
+import { Img } from 'remotion';
 import { useVideo } from '../context.tsx';
+import { mediaSrc, useTreatment } from '../media/components.tsx';
+import type { Treatment } from '../media/treatments.ts';
 import { tremor, type Props } from './grammar.ts';
 
-export type ActorKind = 'padlock' | 'steps' | 'dot' | 'bar' | 'note' | 'link' | 'wire' | 'counter' | 'window' | 'server';
+export type ActorKind = 'padlock' | 'steps' | 'dot' | 'bar' | 'note' | 'link' | 'wire' | 'counter' | 'window' | 'server' | 'photo' | 'cutout';
+/** A real image for photo/cutout: path under public/ (or a URL), its box in 1080-reference px, and the look applied to it. */
+export type CastMedia = { src: string; w: number; h: number; treatment?: Treatment; alt?: string; credit?: string; focus?: [number, number] };
 export type CastMember = { kind: ActorKind; props: Props; text?: string; tone?: 'ink' | 'accent' | 'muted'; size?: number; unit?: string; between?: [string, string]; rotate?: number; z?: number;
   /** steps: geometry (x0 = left of the run, base = ground line y, w = run width, h = wall height, rampRise = ramp top height). */
-  geo?: { x0: number; base: number; w: number; h: number; rampRise: number; n?: number } };
+  geo?: { x0: number; base: number; w: number; h: number; rampRise: number; n?: number };
+  /** photo / cutout: the image. */
+  media?: CastMedia };
 
 type DrawArgs = { id: string; m: CastMember; p: Props; t: number; all: Record<string, Props> };
 
@@ -47,7 +57,75 @@ const DRAW: Record<ActorKind, (a: DrawArgs) => React.ReactNode> = {
   counter: (a) => <Counter {...a} />,
   window: (a) => <Win {...a} />,
   server: (a) => <Server {...a} />,
+  photo: (a) => <Picture {...a} />,
+  cutout: (a) => <Picture {...a} />,
 };
+
+// A torn edge down the middle of a w x h box: seeded jitter so the same actor always tears the same way.
+const tearPath = (w: number, h: number, seed: number) => {
+  const n = 14; const pts: string[] = [];
+  for (let i = 0; i <= n; i++) {
+    const r = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453; const j = (r - Math.floor(r) - 0.5) * w * 0.09;
+    pts.push(`${(i === 0 || i === n ? 0 : j).toFixed(1)} ${(-h / 2 + (h * i) / n).toFixed(1)}`);
+  }
+  return pts;
+};
+const seedOf = (id: string) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+
+/**
+ * A real image as an actor. photo = white print card with a soft shadow; cutout = the image's own shape with a white
+ * sticker edge (alpha grown by an SVG filter, as Cutout in media/). The image is a Remotion <Img> inside a foreignObject
+ * so the render waits for it to load. crack draws a torn line, split pulls the halves apart along it.
+ */
+function Picture({ id, m, p }: DrawArgs) {
+  const v = useVideo(); const md = m.media!; const k = m.size ?? 1;
+  const cut = m.kind === 'cutout';
+  const W = md.w * k, H = md.h * k, pad = cut ? 0 : 14 * k;
+  const crack = clamp(p.crack ?? 0), split = clamp(p.split ?? 0);
+  const { filter, defs } = useTreatment(md.treatment ?? (cut ? 'none' : 'mono'));
+  const uid = `pic${id.replace(/[^a-zA-Z0-9]/g, '')}`;
+  const tear = tearPath(W + 2 * pad, H + 2 * pad, seedOf(id));
+  const edge = (side: -1 | 1) => `M ${side * (W + 2 * pad)} ${-H} L ${tear.map((q) => q).join(' L ')} L ${side * (W + 2 * pad)} ${H} Z`;
+  const [fx, fy] = md.focus ?? [0.5, 0.5];
+  const image = (
+    <foreignObject x={-W / 2} y={-H / 2} width={W} height={H}>
+      <Img src={mediaSrc(md.src)} alt={md.alt ?? ''} style={{ width: '100%', height: '100%', objectFit: cut ? 'contain' : 'cover', objectPosition: `${fx * 100}% ${fy * 100}%`, filter, display: 'block' }} />
+    </foreignObject>
+  );
+  const card = (
+    <g filter={cut ? `url(#${uid}s)` : `url(#${uid}d)`}>
+      {!cut && <rect x={-W / 2 - pad} y={-H / 2 - pad} width={W + 2 * pad} height={H + 2 * pad} rx={4 * k} fill="#FFFFFF" />}
+      {image}
+    </g>
+  );
+  const half = (side: -1 | 1) => (
+    <g transform={`translate(${side * split * 60 * k} ${split * split * 30 * k}) rotate(${side * split * 7})`}>
+      <g clipPath={`url(#${uid}${side > 0 ? 'r' : 'l'})`}>{card}</g>
+    </g>
+  );
+  const sw = 10 * k * (cut ? 0.8 : 0.6);
+  return (
+    <g>
+      {defs}
+      <defs>
+        <filter id={`${uid}d`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx={0} dy={12 * k} stdDeviation={14 * k} floodColor="#000" floodOpacity={0.28} /></filter>
+        <filter id={`${uid}s`} x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius={(sw * 0.85).toFixed(1)} result="grow" />
+          <feGaussianBlur in="grow" stdDeviation={(sw * 0.35).toFixed(1)} result="soft" />
+          <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope={8} intercept={-3.5} /></feComponentTransfer>
+          <feFlood floodColor="#FFFFFF" /><feComposite in2="edge" operator="in" result="ring" />
+          <feDropShadow in="ring" dx={0} dy={10 * k} stdDeviation={12 * k} floodColor="#000" floodOpacity={0.25} result="ringS" />
+          <feMerge><feMergeNode in="ringS" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <clipPath id={`${uid}l`}><path d={edge(-1)} /></clipPath>
+        <clipPath id={`${uid}r`}><path d={edge(1)} /></clipPath>
+      </defs>
+      {split > 0 ? <>{half(-1)}{half(1)}</> : card}
+      {crack > 0 && split < 0.05 && <path d={`M ${tear.join(' L ')}`} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - crack} fill="none" stroke={v.c.bg} strokeWidth={7 * k} strokeLinejoin="round" />}
+      {(p.mark ?? 0) > 0 && <path d={`M ${-W / 2} ${H / 2 + pad + 30 * k} q ${W / 2} ${12 * k} ${W} ${-5 * k}`} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(p.mark)} fill="none" stroke={v.c.accentText} strokeWidth={9 * k} strokeLinecap="round" />}
+    </g>
+  );
+}
 
 function Padlock({ id, m, p }: DrawArgs) {
   const v = useVideo(); const col = useInk(m.tone); const k = (m.size ?? 1);

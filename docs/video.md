@@ -128,6 +128,8 @@ more than 0.15 s plays at half size and is reported, unless marked `ambient`); o
 the pure planner (tests, storyboard checks). Review: `ShowcaseMeaning` (`npm run preview:meaning -- video wall|lock`),
 four quantum scenes from the bit-explorer-studio draft. Voice files are local only (`public/showcase/meaning-local/`).
 
+Real images are actors too: `kind: 'photo'` (a print card) or `'cutout'` (white sticker edge) with `media: {src, w, h, treatment?, focus?}`, `src` from the Media step's picks. `break` tears a photo along a seeded torn edge and pulls the halves apart; `point` underlines it; `become` hands over to a drawn actor (a cutout that turns into the lock). Preview: `npm run preview:meaning -- stills media`.
+
 ## Components
 
 | Component | Purpose | Key props |
