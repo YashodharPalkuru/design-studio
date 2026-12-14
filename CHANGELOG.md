@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.9.0 (2026-12-14)
+
+@studio/video-core 0.9.0.
+
+Also released: @studio/video-math 0.9.0, @studio/video-geo 0.9.0.
+
+### Added
+- motion library gallery (meaning), per-move timing test and render test; Fixed: point now reads on screen
+
 ## video 0.8.0 (2026-12-14)
 
 @studio/video-core 0.8.0.
