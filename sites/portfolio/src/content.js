@@ -22,12 +22,13 @@ export const links = [
 
 // Hero session log: the video platform (personal project), told as an agent session.
 export const runLog = [
-  { k: 'cmd', t: 'vp make how-gps-works' },
-  { k: 'in', t: 'validate: storyboard against the schema' },
-  { k: 'in', t: 'check: every number has a sourced claim' },
-  { k: 'in', t: 'voice: en · hi · te, word timings' },
-  { k: 'ok', t: 'render: pace and framing meet the standard' },
-  { k: 'ok', t: 'built with Claude Code agents, reviewed by me' },
+  { k: 'cmd', t: 'vp studio · "explain how GPS works"' },
+  { k: 'in', t: 'research → script: story gate passed' },
+  { k: 'in', t: 'fact check: every number has a source' },
+  { k: 'in', t: 'visuals + voice: en · hi · te' },
+  { k: 'ok', t: 'watch gate: 3 blind AI reviewers per clip' },
+  { k: 'ok', t: 'qa passed · every rupee in the ledger' },
+  { k: 'ok', t: 'agents do the work, I make the calls' },
 ];
 
 export const stats = [
@@ -98,13 +99,14 @@ export const side = [
   {
     id: 'video',
     tag: 'Platform',
-    title: 'Video platform',
-    lede: 'From topic research to post-publish analytics: one agentic pipeline that builds every step of a video, for any channel.',
+    title: 'Video studio',
+    lede: 'Say what a video should explain. Agents research, script, design, voice, review, publish and read the analytics. I make the taste calls.',
     points: [
-      'Agents pick topics, research, script, plan visuals, publish and read the analytics. I review at the gates.',
-      'Hindi, Telugu and English voices from five speech providers.',
-      'Every number on screen needs a source and a person’s sign-off.',
-      'Ships its own Claude skills as a Claude Code plugin.',
+      'Chat-first app: each video is one Claude Code session that stops only for my pick, with three options and a recommendation.',
+      'Multi-agent: each step can run on Claude Code, OpenAI Codex or Gemini, priced per run in one cost ledger.',
+      'Every render is watched by a blind panel of 3 AI reviewers, then auto QA checks frames, sound, captions and text.',
+      'Paid voice and YouTube uploads run only on my click. Works from my phone as an app.',
+      'English, Hindi and Telugu. Cuts vertical Shorts from the long video.',
     ],
   },
 ];
