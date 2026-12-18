@@ -1,0 +1,16 @@
+// Scene metadata (no JSX, so node scripts can read it): what each scene fits, its intents and length.
+export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string };
+export const SCENE_CATALOG: SceneMeta[] = [
+  { family: 'titles', style: 'secret-agent', id: 'iris-title', title: 'Iris title', fits: 'the opening title or a big reveal', intents: ['section', 'reveal'], seconds: 4.5 },
+  { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 },
+  { family: 'titles', style: 'swiss-grid', id: 'grid-chapter', title: 'Grid chapter card', fits: 'a new chapter', intents: ['section'], seconds: 3.5 },
+  { family: 'titles', style: 'swiss-grid', id: 'big-number', title: 'Big number', fits: 'one number that matters', intents: ['count', 'punchline'], seconds: 3.5 },
+  { family: 'titles', style: 'word-flash', id: 'word-cuts', title: 'Word cuts', fits: 'a hook or punchline said fast', intents: ['punchline'], seconds: 3 },
+  { family: 'titles', style: 'word-flash', id: 'word-stack', title: 'Word stack', fits: 'a short statement to land', intents: ['punchline', 'breath'], seconds: 3 },
+  { family: 'titles', style: 'silhouette-beat', id: 'silhouette-walk', title: 'Silhouette walk', fits: 'an opener on music, people moving', intents: ['establish', 'section'], seconds: 4 },
+  { family: 'titles', style: 'silhouette-beat', id: 'silhouette-count', title: 'Silhouette count', fits: 'counting things on the beat', intents: ['count'], seconds: 3.5 },
+  { family: 'titles', style: 'print-scroll', id: 'paper-scroll', title: 'Paper scroll', fits: 'a chain of steps in one move', intents: ['cause', 'context'], seconds: 6 },
+  { family: 'titles', style: 'print-scroll', id: 'press-reveal', title: 'Press reveal', fits: 'a key sentence to remember', intents: ['punchline', 'breath'], seconds: 4 },
+  { family: 'titles', style: 'neon-sign', id: 'neon-title', title: 'Neon title', fits: 'a title with night mood', intents: ['section', 'establish'], seconds: 3.5 },
+  { family: 'titles', style: 'neon-sign', id: 'neon-wires', title: 'Neon wires', fits: 'three things connected', intents: ['cause'], seconds: 4 },
+];

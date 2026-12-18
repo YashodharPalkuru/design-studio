@@ -23,7 +23,8 @@
     "icons:export": "node scripts/export-icons.mjs",
     "build:lib": "node scripts/build-lib.mjs",
     "preview:meaning": "node scripts/preview-meaning.mjs",
-    "check:motion": "node scripts/motion-gallery-check.mjs"
+    "check:motion": "node scripts/motion-gallery-check.mjs",
+    "preview:styles": "node scripts/preview-styles.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.1",

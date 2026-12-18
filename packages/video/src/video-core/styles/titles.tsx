@@ -1,0 +1,319 @@
+// Titles family: openers, chapter cards, punchlines. Type and shape on a beat.
+//   Secret Agent Titles  iris rings close to a keyhole; dossier card with a stamp
+//   Swiss Grid           strict grid, rules slide in, one red block; a big number that counts
+//   Word Flash           words cut on the beat, black/white inverts; words stack to fill the frame
+//   Silhouette Beat      flat silhouettes step across colour bands on the beat; silhouettes count up
+//   Print Scroll         one long take across a printed sheet; letterpress words stamp in
+//   Neon Sign            neon letters flicker on; neon icons wired together
+import React from 'react';
+import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+
+const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
+
+// ------------------------------------------------------------------ Secret Agent Titles
+export const SECRET_AGENT: Look = { id: 'secret-agent', title: 'Secret Agent Titles', fonts: { display: GROT, text: INTER, mono: MONO },
+  palette: { ground: '#101418', ground2: '#1c2430', ink: '#f2ece0', paper: '#e9dfc9', accent: '#e0402a', dim: '#5b6675' }, feel: { ease: 'out', maxSpeed: 0.4 } };
+
+const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLDER', sub = 'EPISODE 2' }) => {
+  const t = useT(at), p = usePalette(SECRET_AGENT, palette);
+  // rings close in steps on the beat (0.5 s), then the keyhole opens onto the title
+  const rings = [0, 1, 2, 3, 4].map((i) => {
+    const close = ramp(t, 0.2 + i * 0.32, 0.45, back);
+    return 1300 - i * 190 - close * (620 - i * 40);
+  });
+  const open = ramp(t, 2.0, 0.6, inOut), letters = ramp(t, 2.3, 1.2);
+  const shown = Math.round(title.length * letters);
+  return (
+    <Stage bg={p.ground}>
+      <defs><clipPath id="sa-key"><circle cx={W / 2} cy={H / 2 - 60} r={lerp(90, 1300, open)} /><path d={`M ${W / 2 - lerp(55, 900, open)} ${H / 2 - 20} L ${W / 2 + lerp(55, 900, open)} ${H / 2 - 20} L ${W / 2 + lerp(90, 1200, open)} ${H / 2 + lerp(190, 900, open)} L ${W / 2 - lerp(90, 1200, open)} ${H / 2 + lerp(190, 900, open)} Z`} /></clipPath></defs>
+      {rings.map((r, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.max(0, r)} fill="none" stroke={i === 4 ? p.accent : p.ink} strokeWidth={i === 4 ? 14 : 8} opacity={1 - open} />)}
+      <g clipPath="url(#sa-key)">
+        <rect width={W} height={H} fill={p.accent} />
+        <rect x={0} y={H * 0.62} width={W} height={H * 0.38} fill={p.ground} opacity={0.9} />
+        <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={168} letterSpacing={18} fill={p.ink}>{title.slice(0, shown)}</text>
+        <text x={W / 2} y={H * 0.76} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={14} fill={p.ink} opacity={ramp(t, 3.2, 0.4)}>{sub}</text>
+      </g>
+      <Grain id="sa-g" seed={Math.floor(t * 12)} op={0.18} />
+    </Stage>
+  );
+};
+
+const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: GPS', items = ['ORIGIN: 1973, US NAVY', 'SATELLITES: 31 ACTIVE', 'ACCURACY: ~5 M'], label = 'CLASSIFIED' }) => {
+  const t = useT(at), p = usePalette(SECRET_AGENT, palette);
+  const slide = ramp(t, 0, 0.7, back), stamp = ramp(t, 2.6, 0.18, easeOut);
+  const push = 1 + 0.04 * inOut(t / 5);
+  return (
+    <Stage bg={p.ground}>
+      <Cam zoom={push}>
+        <g transform={`translate(${lerp(-1200, 0, slide)} 0) rotate(${lerp(-8, -2, slide)} ${W / 2} ${H / 2})`}>
+          <rect x={430} y={150} width={1060} height={780} fill="#000" opacity={0.4} transform="translate(18 22)" />
+          <rect x={430} y={150} width={1060} height={780} fill={p.paper} />
+          <rect x={430} y={150} width={1060} height={90} fill={p.ground2} />
+          <text x={470} y={210} fontFamily={MONO} fontWeight={700} fontSize={36} fill={p.paper} letterSpacing={6}>FILE 0417</text>
+          <rect x={470} y={290} width={260} height={320} fill={p.ground2} />
+          {/* a silhouette instead of a face */}
+          <g fill={p.ground}><circle cx={600} cy={400} r={62} /><path d="M 500 600 Q 600 450 700 600 Z" /></g>
+          <text x={780} y={330} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ground}>{typed(title, t, 0.8, 22)}</text>
+          {items.map((it, i) => <text key={i} x={780} y={420 + i * 70} fontFamily={MONO} fontSize={36} fill={p.ground}>{typed(it, t, 1.3 + i * 0.45, 30)}</text>)}
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={470} y={680 + i * 52} width={lerp(0, 900 - i * 140, ramp(t, 1.6 + i * 0.15, 0.4))} height={26} fill={p.ground} opacity={0.85} />)}
+          {stamp > 0 && <g transform={`translate(1180 760) rotate(-14) scale(${lerp(2.2, 1, stamp)})`} opacity={stamp * 0.92}>
+            <rect x={-300} y={-62} width={600} height={124} fill="none" stroke={p.accent} strokeWidth={10} />
+            <text textAnchor="middle" y={22} fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={6} textLength={540} lengthAdjust="spacingAndGlyphs" fill={p.accent}>{label}</text>
+          </g>}
+        </g>
+      </Cam>
+      <Vignette id="sa-v" op={0.7} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Swiss Grid
+export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Swiss Grid', fonts: { display: GROT, text: INTER, mono: MONO },
+  palette: { ground: '#f4f2ee', ground2: '#e6e2da', ink: '#111111', paper: '#ffffff', accent: '#e3241b', dim: '#9a968e' }, feel: { ease: 'out', maxSpeed: 0.6 } };
+
+const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the signal\nfinds you', label = '02', sub = 'CHAPTER' }) => {
+  const t = useT(at), p = usePalette(SWISS_GRID, palette);
+  const cols = 12, gw = W / cols;
+  const lines = title.split('\n');
+  return (
+    <Stage bg={p.ground}>
+      {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.03, 0.5)} stroke={p.ground2} strokeWidth={2} />)}
+      <rect x={0} y={0} width={gw * 4 * ramp(t, 0.25, 0.45)} height={H} fill={p.accent} />
+      <text x={gw * 0.5} y={H * 0.42} fontFamily={GROT} fontWeight={700} fontSize={340} fill={p.paper} opacity={ramp(t, 0.55, 0.3)} transform={`translate(0 ${lerp(60, 0, ramp(t, 0.55, 0.4))})`}>{label}</text>
+      <text x={gw * 0.55} y={H * 0.53} fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={10} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{sub}</text>
+      <line x1={gw * 5} x2={gw * 5 + gw * 6.5 * ramp(t, 0.9, 0.5)} y1={H * 0.3} y2={H * 0.3} stroke={p.ink} strokeWidth={10} />
+      {lines.map((l, i) => (
+        <g key={i} clipPath={`inset(0)`}>
+          <text x={gw * 5} y={H * 0.3 + 150 + i * 130} fontFamily={GROT} fontWeight={700} fontSize={118} letterSpacing={-3} fill={p.ink}
+            opacity={ramp(t, 1.1 + i * 0.15, 0.25)} transform={`translate(${lerp(80, 0, ramp(t, 1.1 + i * 0.15, 0.45))} 0)`}>{l}</text>
+        </g>
+      ))}
+      <rect x={gw * 11} y={H * 0.84} width={gw * 0.6} height={gw * 0.6 * ramp(t, 1.6, 0.3, back)} fill={p.ink} />
+    </Stage>
+  );
+};
+
+const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [20200], label = 'km', title = 'Height of a GPS satellite' }) => {
+  const t = useT(at), p = usePalette(SWISS_GRID, palette);
+  const v = values[0] ?? 0, n = Math.round(v * ramp(t, 0.3, 1.6, inOut));
+  const gw = W / 12;
+  return (
+    <Stage bg={p.ink}>
+      {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 40 - 300 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : '#222'} />)}
+      <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={300} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US')}</text>
+      <text x={gw * 0.7} y={H * 0.5 + 110} fontFamily={MONO} fontWeight={700} fontSize={64} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
+      <line x1={gw * 0.6} x2={gw * 0.6 + gw * 9 * ramp(t, 0.1, 0.6)} y1={H * 0.2} y2={H * 0.2} stroke={p.paper} strokeWidth={6} />
+      <text x={gw * 0.6} y={H * 0.2 - 30} fontFamily={INTER} fontWeight={600} fontSize={44} fill={p.paper} opacity={ramp(t, 0.4, 0.3)}>{title}</text>
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Word Flash
+export const WORD_FLASH: Look = { id: 'word-flash', title: 'Word Flash', fonts: { display: GROT, text: INTER, mono: MONO },
+  palette: { ground: '#000000', ground2: '#ffffff', ink: '#ffffff', paper: '#000000', accent: '#ffd21f', dim: '#666666' }, feel: { ease: 'stepped', maxSpeed: 2 } };
+
+const WordCuts: React.FC<SceneProps> = ({ palette, at = 0, items = ['YOUR', 'PHONE', 'KNOWS', 'WHERE', 'YOU', 'ARE.'], values = [0.42] }) => {
+  const t = useT(at), p = usePalette(WORD_FLASH, palette);
+  const beat = values[0] ?? 0.42, i = Math.min(items.length - 1, Math.floor(Math.max(0, t) / beat));
+  const inv = i % 2 === 1, last = i === items.length - 1;
+  const u = (Math.max(0, t) % beat) / beat;
+  const w = items[i];
+  const size = Math.min(560, 1700 / Math.max(2, w.length) * 1.6);
+  return (
+    <Stage bg={last ? p.accent : inv ? p.ground2 : p.ground}>
+      <text x={W / 2} y={H / 2} textAnchor="middle" dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={size * (last ? 1 + 0.04 * easeOut(t - i * beat) : 1.04 - 0.04 * u)}
+        letterSpacing={-size * 0.04} fill={last ? p.paper : inv ? p.paper : p.ink}>{w}</text>
+    </Stage>
+  );
+};
+
+const WordStack: React.FC<SceneProps> = ({ palette, at = 0, items = ['FOUR', 'CLOCKS.', 'ONE', 'ANSWER.'] }) => {
+  const t = useT(at), p = usePalette(WORD_FLASH, palette);
+  const rowH = H / items.length;
+  return (
+    <Stage bg={p.ground}>
+      {items.map((w, i) => {
+        const on = ramp(t, 0.15 + i * 0.4, 0.12, easeOut);
+        const hot = i === items.length - 1;
+        return (
+          <g key={i} opacity={on}>
+            {hot && <rect x={0} y={i * rowH} width={W * on} height={rowH} fill={p.accent} />}
+            <text x={40} y={(i + 0.5) * rowH} dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={rowH * 0.86} letterSpacing={-rowH * 0.03}
+              textLength={W - 80} lengthAdjust="spacingAndGlyphs" fill={hot ? p.paper : p.ink}>{w}</text>
+          </g>
+        );
+      })}
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Silhouette Beat
+export const SILHOUETTE_BEAT: Look = { id: 'silhouette-beat', title: 'Silhouette Beat', fonts: { display: GROT, text: INTER, mono: MONO },
+  palette: { ground: '#f3b53c', ground2: '#e2573b', ink: '#141414', paper: '#fbf3e4', accent: '#2f6fd6', dim: '#a5682c' }, feel: { ease: 'stepped', maxSpeed: 0.5 } };
+
+const Walker: React.FC<{ x: number; y: number; s: number; phase: number; fill: string }> = ({ x, y, s, phase, fill }) => {
+  const a = Math.sin(phase) * 28, b = -a;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill={fill} stroke={fill} strokeLinecap="round">
+      <circle cx={0} cy={-210} r={34} />
+      <path d="M -36 -170 L 36 -170 L 30 -60 L -30 -60 Z" />
+      <line x1={-14} y1={-64} x2={-14 + Math.sin((a * Math.PI) / 180) * 120} y2={40} strokeWidth={26} />
+      <line x1={14} y1={-64} x2={14 + Math.sin((b * Math.PI) / 180) * 120} y2={40} strokeWidth={26} />
+      <line x1={-30} y1={-160} x2={-30 + Math.sin((b * Math.PI) / 180) * 90} y2={-70} strokeWidth={20} />
+      <line x1={30} y1={-160} x2={30 + Math.sin((a * Math.PI) / 180) * 90} y2={-70} strokeWidth={20} />
+    </g>
+  );
+};
+
+const SilhouetteWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'EVERY STEP IS A SIGNAL', values = [0.5] }) => {
+  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette);
+  const beat = values[0] ?? 0.5, st = stepped(Math.max(0, t), 1 / beat);
+  const bands = [p.ground, p.ground2, p.accent];
+  return (
+    <Stage bg={p.ground}>
+      {bands.map((c, i) => <rect key={i} x={0} y={H * (0.5 + i * 0.17)} width={W} height={H * 0.17 + 2} fill={c} />)}
+      <circle cx={W * 0.78} cy={H * 0.32} r={170} fill={p.paper} opacity={0.9} />
+      {[0, 1, 2].map((k) => <Walker key={k} x={((st * 160 + k * 640) % (W + 400)) - 200} y={H * 0.67 + k * 0} s={1.4 - k * 0.15} phase={st * Math.PI + k} fill={p.ink} />)}
+      <text x={80} y={H * 0.2} fontFamily={GROT} fontWeight={700} fontSize={96} letterSpacing={6} fill={p.ink}>{title.slice(0, Math.round(title.length * clamp(st / 2.5)))}</text>
+    </Stage>
+  );
+};
+
+const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0.45], title = 'SATELLITES NEEDED' }) => {
+  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette);
+  const n = values[0] ?? 4, beat = values[1] ?? 0.45, shown = Math.min(n, Math.floor(Math.max(0, t - 0.3) / beat) + 1);
+  return (
+    <Stage bg={p.ground2}>
+      <rect x={0} y={H * 0.72} width={W} height={H * 0.28} fill={p.ink} />
+      {Array.from({ length: n }, (_, i) => {
+        const on = i < shown ? ramp(t, 0.3 + i * beat, 0.18, back) : 0;
+        const gap = Math.min(460, 1700 / n), x = W / 2 + (i - (n - 1) / 2) * gap, sc = (gap / 380) * on;
+        return <g key={i} transform={`translate(${x} ${H * 0.42}) scale(${sc})`} fill={p.ink}>
+          <rect x={-40} y={-40} width={80} height={80} /><rect x={-170} y={-22} width={110} height={44} /><rect x={60} y={-22} width={110} height={44} /><rect x={-6} y={40} width={12} height={50} />
+        </g>;
+      })}
+      <text x={W / 2} y={H * 0.86} textAnchor="middle" dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={110} fill={p.ground}>{shown}</text>
+      <text x={W / 2} y={H * 0.16} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={10} fill={p.ink} opacity={ramp(t, 0.1, 0.3)}>{title}</text>
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Print Scroll
+export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Print Scroll', fonts: { display: SERIF, text: INTER, mono: MONO },
+  palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#1d1a16', paper: '#f7f0df', accent: '#c4412b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
+
+const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock in orbit', 'A signal at light speed', 'A delay you can measure', 'A position, to metres'] }) => {
+  const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
+  const gap = 1900, span = gap * (items.length - 1);
+  const x = lerp(0, span, inOut(clamp((t - 0.2) / (items.length * 1.4))));
+  return (
+    <Stage bg={p.ground}>
+      <defs><pattern id="ps-dot" width={10} height={10} patternUnits="userSpaceOnUse"><circle cx={5} cy={5} r={2.4} fill={p.ink} /></pattern></defs>
+      <Cam cx={W / 2 + x} cy={H / 2} zoom={1}>
+        <rect x={-200} y={70} width={span + W + 400} height={H - 140} fill={p.paper} />
+        <line x1={-200} x2={span + W + 200} y1={H - 150} y2={H - 150} stroke={p.ink} strokeWidth={3} />
+        <line x1={-200} x2={span + W + 200} y1={150} y2={150} stroke={p.ink} strokeWidth={3} />
+        {items.map((it, i) => {
+          const cx = W / 2 + i * gap;
+          return (
+            <g key={i}>
+              <circle cx={cx - 420} cy={H / 2} r={300} fill="url(#ps-dot)" opacity={0.5} />
+              <circle cx={cx - 420} cy={H / 2} r={300} fill="none" stroke={p.ink} strokeWidth={5} />
+              <path d={`M ${cx - 620} ${H / 2 + 40} Q ${cx - 420} ${H / 2 - 260} ${cx - 220} ${H / 2 + 40}`} stroke={p.accent} strokeWidth={14} fill="none" />
+              <text x={cx} y={H / 2 - 110} fontFamily={MONO} fontSize={40} fill={p.accent}>{`0${i + 1}`}</text>
+              <text x={cx} y={H / 2 + 10} fontFamily={SERIF} fontSize={120} fill={p.ink}>{it.split(' ').slice(0, 2).join(' ')}</text>
+              <text x={cx} y={H / 2 + 140} fontFamily={SERIF} fontSize={120} fill={p.ink}>{it.split(' ').slice(2).join(' ')}</text>
+              {i < items.length - 1 && <line x1={cx + 700} x2={cx + 1150} y1={H / 2} y2={H / 2} stroke={p.ink} strokeWidth={5} strokeDasharray="4 18" strokeLinecap="round" />}
+            </g>
+          );
+        })}
+      </Cam>
+      <Grain id="ps-g" seed={3} op={0.1} freq={0.6} />
+    </Stage>
+  );
+};
+
+const PressReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Time is the measurement', sub = 'Position is the answer' }) => {
+  const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
+  const words = title.split(' ');
+  const done = 0.3 + words.length * 0.35;
+  return (
+    <Stage bg={p.paper}>
+      <defs><filter id="pr-ink"><feTurbulence type="fractalNoise" baseFrequency={0.04} numOctaves={2} seed={7} /><feDisplacementMap in="SourceGraphic" scale={6} /></filter></defs>
+      <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={SERIF} fontSize={150} fill={p.ink} filter="url(#pr-ink)">
+        {words.map((w, i) => <tspan key={i} opacity={ramp(t, 0.3 + i * 0.35, 0.12)}>{w}{i < words.length - 1 ? ' ' : ''}</tspan>)}
+      </text>
+      <rect x={W / 2 - 300} y={H * 0.56} width={600 * ramp(t, done, 0.4)} height={10} fill={p.accent} />
+      <text x={W / 2} y={H * 0.68} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={72} fill={p.dim} opacity={ramp(t, done + 0.4, 0.5)}>{sub}</text>
+      <Grain id="pr-g" seed={5} op={0.14} freq={0.7} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Neon Sign
+export const NEON_SIGN: Look = { id: 'neon-sign', title: 'Neon Sign', fonts: { display: GROT, text: INTER, mono: MONO },
+  palette: { ground: '#0b0a12', ground2: '#17141f', ink: '#ff3fa4', paper: '#3ff0ff', accent: '#ffd23f', dim: '#3a3348' }, feel: { ease: 'stepped', maxSpeed: 0.3 } };
+
+/** Neon flicker: mostly on, a few dropouts in the first second after it lights. */
+const flick = (t: number, at: number, seed: number) => {
+  const u = t - at; if (u < 0) return 0; if (u > 1.1) return 1;
+  return rnd(Math.floor(u * 24) + seed) > 0.35 + 0.4 * (1 - u) ? 1 : 0.15;
+};
+const Glow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
+  <defs><filter id={id} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={10} result="b1" /><feGaussianBlur stdDeviation={28} result="b2" /><feFlood floodColor={color} /><feComposite in2="b2" operator="in" result="c" /><feMerge><feMergeNode in="c" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+);
+
+const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
+  const t = useT(at), p = usePalette(NEON_SIGN, palette);
+  const a = flick(t, 0.3, 1), b = flick(t, 1.1, 9);
+  return (
+    <Stage bg={p.ground}>
+      <Glow id="ns-a" color={p.ink} /><Glow id="ns-b" color={p.paper} />
+      <defs><pattern id="ns-brick" width={120} height={60} patternUnits="userSpaceOnUse"><rect width={120} height={60} fill={p.ground} /><path d="M 0 0 H 120 M 0 30 H 120 M 60 0 V 30 M 0 30 V 60" stroke={p.ground2} strokeWidth={4} /></pattern></defs>
+      <rect width={W} height={H} fill="url(#ns-brick)" />
+      <ellipse cx={W / 2} cy={H * 0.45} rx={900 * a} ry={300} fill={p.ink} opacity={0.08 * a} />
+      <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={170} letterSpacing={14} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{title}</text>
+      <text x={W / 2} y={H * 0.66} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={72} fill="none" stroke={b > 0.5 ? '#d6fdff' : p.dim} strokeWidth={4} filter={b > 0.5 ? 'url(#ns-b)' : undefined}>{sub}</text>
+    </Stage>
+  );
+};
+
+const NeonWires: React.FC<SceneProps> = ({ palette, at = 0, items = ['PHONE', 'TOWER', 'CLOUD'] }) => {
+  const t = useT(at), p = usePalette(NEON_SIGN, palette);
+  const xs = items.map((_, i) => W * (0.2 + (0.6 * i) / Math.max(1, items.length - 1)));
+  const cols = [p.paper, p.ink, p.accent];
+  return (
+    <Stage bg={p.ground}>
+      <Glow id="nw-0" color={cols[0]} /><Glow id="nw-1" color={cols[1]} /><Glow id="nw-2" color={cols[2]} />
+      {xs.slice(0, -1).map((x, i) => {
+        const u = ramp(t, 0.8 + i * 0.7, 0.6, inOut), x2 = lerp(x + 140, xs[i + 1] - 140, u);
+        const pulse = (t * 0.8 + i * 0.3) % 1;
+        return <g key={i}><line x1={x + 140} x2={x2} y1={H / 2} y2={H / 2} stroke="#fff6d6" strokeWidth={6} filter="url(#nw-2)" />
+          {u >= 1 && <circle cx={lerp(x + 140, xs[i + 1] - 140, pulse)} cy={H / 2} r={12} fill="#fff" filter="url(#nw-2)" />}</g>;
+      })}
+      {items.map((it, i) => {
+        const on = flick(t, 0.1 + i * 0.5, i * 5);
+        return <g key={i} filter={on > 0.5 ? `url(#nw-${i % 3})` : undefined} stroke={on > 0.5 ? '#ffffff' : p.dim} strokeWidth={6} fill="none">
+          <rect x={xs[i] - 130} y={H / 2 - 130} width={260} height={260} rx={40} />
+          <text x={xs[i]} y={H / 2 + 230} textAnchor="middle" fontFamily={GROT} fontSize={56} strokeWidth={3} letterSpacing={8}>{it}</text>
+        </g>;
+      })}
+    </Stage>
+  );
+};
+
+export const TITLE_LOOKS = [SECRET_AGENT, SWISS_GRID, WORD_FLASH, SILHOUETTE_BEAT, PRINT_SCROLL, NEON_SIGN];
+export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'secret-agent/iris-title': IrisTitle,
+  'secret-agent/dossier': Dossier,
+  'swiss-grid/grid-chapter': GridChapter,
+  'swiss-grid/big-number': BigNumber,
+  'word-flash/word-cuts': WordCuts,
+  'word-flash/word-stack': WordStack,
+  'silhouette-beat/silhouette-walk': SilhouetteWalk,
+  'silhouette-beat/silhouette-count': SilhouetteCount,
+  'print-scroll/paper-scroll': PaperScroll,
+  'print-scroll/press-reveal': PressReveal,
+  'neon-sign/neon-title': NeonTitle,
+  'neon-sign/neon-wires': NeonWires,
+};
