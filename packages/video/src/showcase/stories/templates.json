@@ -1,0 +1,369 @@
+{
+ "$schema": "../../../schema/storyboard.schema.json",
+ "id": "templates-solar",
+ "title": {
+  "en": "How solar panels make electricity",
+  "hi": "सोलर पैनल बिजली कैसे बनाते हैं",
+  "te": "సోలార్ ప్యానెల్స్ కరెంట్ ఎలా తయారు చేస్తాయి"
+ },
+ "fps": 30,
+ "format": "landscape",
+ "ground": "light",
+ "scenes": [
+  {
+   "id": "cold-open",
+   "component": "ColdOpen",
+   "narration": {
+    "en": "Every minute, the sun drops more {{power}}energy on Earth than we use in a year.",
+    "hi": "हर मिनट सूरज धरती पर {{power}}इतनी ऊर्जा डालता है जितनी हम एक साल में इस्तेमाल करते हैं।",
+    "te": "ప్రతి నిమిషం సూర్యుడు భూమిపై {{power}}మనం ఏడాదిలో వాడే దానికంటే ఎక్కువ శక్తిని పంపుతాడు."
+   },
+   "text": {
+    "en": "Sunlight into electricity",
+    "hi": "धूप से बिजली",
+    "te": "ఎండ నుంచి కరెంట్"
+   },
+   "props": {
+    "kicker": {
+     "en": "How solar works",
+     "hi": "सोलर कैसे काम करता है",
+     "te": "సోలార్ ఎలా పనిచేస్తుంది"
+    },
+    "accent": {
+     "en": "electricity",
+     "hi": "बिजली",
+     "te": "కరెంట్"
+    },
+    "icon": "sun"
+   },
+   "motion": {
+    "camera": "static"
+   }
+  },
+  {
+   "id": "hook",
+   "component": "Hook",
+   "narration": {
+    "en": "A flat panel with no moving parts powers a house. {{p1}}What happens inside? {{p2}}Why is it blue? {{p3}}And why does it slow down in the heat?",
+    "hi": "बिना हिलने वाले पुर्ज़ों का एक पैनल घर चलाता है। {{p1}}अंदर क्या होता है? {{p2}}यह नीला क्यों है? {{p3}}और गर्मी में यह धीमा क्यों हो जाता है?",
+    "te": "కదిలే భాగాలు లేని ఒక ప్యానెల్ ఇంటిని నడుపుతుంది. {{p1}}లోపల ఏం జరుగుతుంది? {{p2}}అది నీలంగా ఎందుకు ఉంటుంది? {{p3}}వేడిలో ఎందుకు నెమ్మదిస్తుంది?"
+   },
+   "text": {
+    "en": "How does a flat panel power a house?",
+    "hi": "एक सपाट पैनल घर कैसे चलाता है?",
+    "te": "ఒక చదునైన ప్యానెల్ ఇంటిని ఎలా నడుపుతుంది?"
+   },
+   "props": {
+    "accent": {
+     "en": "flat panel",
+     "hi": "सपाट पैनल",
+     "te": "చదునైన ప్యానెల్"
+    },
+    "icon": "solarPanel",
+    "promises": [
+     {
+      "text": {
+       "en": "What happens inside a cell",
+       "hi": "सेल के अंदर क्या होता है",
+       "te": "సెల్ లోపల ఏం జరుగుతుంది"
+      },
+      "cue": "p1"
+     },
+     {
+      "text": {
+       "en": "Why panels look blue",
+       "hi": "पैनल नीले क्यों दिखते हैं",
+       "te": "ప్యానెల్స్ నీలంగా ఎందుకు"
+      },
+      "cue": "p2"
+     },
+     {
+      "text": {
+       "en": "Why heat costs power",
+       "hi": "गर्मी से बिजली क्यों घटती है",
+       "te": "వేడి వల్ల కరెంట్ ఎందుకు తగ్గుతుంది"
+      },
+      "cue": "p3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "component": "Steps",
+   "narration": {
+    "en": "Light {{s1}}hits the silicon. It {{s2}}knocks electrons loose. The wires {{s3}}carry them out as current.",
+    "hi": "रोशनी {{s1}}सिलिकॉन से टकराती है। वह {{s2}}इलेक्ट्रॉन को आज़ाद करती है। तार उन्हें {{s3}}करंट बनाकर बाहर ले जाते हैं।",
+    "te": "వెలుతురు {{s1}}సిలికాన్‌ను తాకుతుంది. అది {{s2}}ఎలక్ట్రాన్లను విడిపిస్తుంది. తీగలు వాటిని {{s3}}కరెంట్‌గా బయటకు తీసుకెళ్తాయి."
+   },
+   "text": {
+    "en": "How a solar cell works",
+    "hi": "सोलर सेल कैसे काम करता है",
+    "te": "సోలార్ సెల్ ఎలా పనిచేస్తుంది"
+   },
+   "props": {
+    "steps": [
+     {
+      "icon": "sun",
+      "label": {
+       "en": "Light hits",
+       "hi": "रोशनी पड़ती है",
+       "te": "వెలుతురు తాకుతుంది"
+      },
+      "sub": {
+       "en": "Photons reach the silicon",
+       "hi": "फ़ोटॉन सिलिकॉन तक",
+       "te": "ఫోటాన్లు సిలికాన్‌కు"
+      },
+      "cue": "s1"
+     },
+     {
+      "icon": "atom",
+      "label": {
+       "en": "Electrons move",
+       "hi": "इलेक्ट्रॉन चलते हैं",
+       "te": "ఎలక్ట్రాన్లు కదులుతాయి"
+      },
+      "sub": {
+       "en": "Freed from their atoms",
+       "hi": "परमाणु से आज़ाद",
+       "te": "అణువుల నుంచి విడుదల"
+      },
+      "cue": "s2"
+     },
+     {
+      "icon": "plug",
+      "label": {
+       "en": "Current flows",
+       "hi": "करंट बहता है",
+       "te": "కరెంట్ ప్రవహిస్తుంది"
+      },
+      "sub": {
+       "en": "Out through the wires",
+       "hi": "तारों से बाहर",
+       "te": "తీగల ద్వారా బయటకు"
+      },
+      "cue": "s3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "myth",
+   "component": "MythFact",
+   "narration": {
+    "en": "Many think panels need heat. {{reveal}}In fact, they need light. Heat actually lowers their output.",
+    "hi": "कई लोग सोचते हैं पैनल को गर्मी चाहिए। {{reveal}}असल में उन्हें रोशनी चाहिए। गर्मी तो उनकी बिजली घटाती है।",
+    "te": "ప్యానెల్స్‌కు వేడి కావాలని చాలామంది అనుకుంటారు. {{reveal}}నిజానికి వాటికి వెలుతురు కావాలి. వేడి వాటి ఉత్పత్తిని తగ్గిస్తుంది."
+   },
+   "props": {
+    "myth": {
+     "en": "Solar panels run on heat",
+     "hi": "सोलर पैनल गर्मी से चलते हैं",
+     "te": "సోలార్ ప్యానెల్స్ వేడితో పనిచేస్తాయి"
+    },
+    "fact": {
+     "en": "They run on light. Heat lowers output.",
+     "hi": "वे रोशनी से चलते हैं। गर्मी बिजली घटाती है।",
+     "te": "అవి వెలుతురుతో పనిచేస్తాయి. వేడి ఉత్పత్తిని తగ్గిస్తుంది."
+    },
+    "icon": "thermometer",
+    "reveal": "reveal"
+   }
+  },
+  {
+   "id": "timeline",
+   "component": "Timeline",
+   "narration": {
+    "en": "The effect was seen in {{t1839}}1839. The first practical cell came in {{t1954}}1954.",
+    "hi": "यह असर {{t1839}}1839 में दिखा। पहला काम का सेल {{t1954}}1954 में बना।",
+    "te": "ఈ ప్రభావం {{t1839}}1839లో కనిపించింది. మొదటి ఉపయోగకరమైన సెల్ {{t1954}}1954లో వచ్చింది."
+   },
+   "text": {
+    "en": "From lab to rooftop",
+    "hi": "लैब से छत तक",
+    "te": "ల్యాబ్ నుంచి పైకప్పు వరకు"
+   },
+   "props": {
+    "from": 1830,
+    "to": 2030,
+    "tickStep": 20,
+    "events": [
+     {
+      "at": 1839,
+      "label": {
+       "en": "Effect seen",
+       "hi": "असर दिखा",
+       "te": "ప్రభావం కనిపించింది"
+      },
+      "cue": "t1839"
+     },
+     {
+      "at": 1954,
+      "label": {
+       "en": "First practical cell",
+       "hi": "पहला काम का सेल",
+       "te": "మొదటి ఉపయోగకర సెల్"
+      },
+      "highlight": true,
+      "cue": "t1954"
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare",
+   "component": "Compare",
+   "narration": {
+    "en": "Compare rooftop solar with a diesel generator. Solar has {{r1}}no fuel cost, {{r2}}no noise, but {{r3}}it needs sunlight.",
+    "hi": "छत के सोलर की तुलना डीज़ल जनरेटर से करें। सोलर में {{r1}}ईंधन खर्च नहीं, {{r2}}शोर नहीं, पर {{r3}}धूप चाहिए।",
+    "te": "పైకప్పు సోలార్‌ను డీజిల్ జనరేటర్‌తో పోల్చండి. సోలార్‌కు {{r1}}ఇంధన ఖర్చు లేదు, {{r2}}శబ్దం లేదు, కానీ {{r3}}ఎండ కావాలి."
+   },
+   "props": {
+    "a": {
+     "title": {
+      "en": "Rooftop solar",
+      "hi": "छत पर सोलर",
+      "te": "పైకప్పు సోలార్"
+     },
+     "icon": "solarPanel"
+    },
+    "b": {
+     "title": {
+      "en": "Diesel generator",
+      "hi": "डीज़ल जनरेटर",
+      "te": "డీజిల్ జనరేటర్"
+     },
+     "icon": "engine"
+    },
+    "rows": [
+     {
+      "label": {
+       "en": "Fuel cost",
+       "hi": "ईंधन खर्च",
+       "te": "ఇంధన ఖర్చు"
+      },
+      "a": {
+       "en": "None",
+       "hi": "शून्य",
+       "te": "లేదు"
+      },
+      "b": {
+       "en": "Every hour",
+       "hi": "हर घंटे",
+       "te": "ప్రతి గంట"
+      },
+      "win": "a",
+      "cue": "r1"
+     },
+     {
+      "label": {
+       "en": "Noise",
+       "hi": "शोर",
+       "te": "శబ్దం"
+      },
+      "a": {
+       "en": "Silent",
+       "hi": "शांत",
+       "te": "నిశ్శబ్దం"
+      },
+      "b": {
+       "en": "Loud",
+       "hi": "तेज़",
+       "te": "ఎక్కువ"
+      },
+      "win": "a",
+      "cue": "r2"
+     },
+     {
+      "label": {
+       "en": "Works at night",
+       "hi": "रात में",
+       "te": "రాత్రి పనిచేస్తుందా"
+      },
+      "a": {
+       "en": "Needs battery",
+       "hi": "बैटरी चाहिए",
+       "te": "బ్యాటరీ కావాలి"
+      },
+      "b": {
+       "en": "Yes",
+       "hi": "हाँ",
+       "te": "అవును"
+      },
+      "win": "b",
+      "cue": "r3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "component": "Recap",
+   "narration": {
+    "en": "So: {{k1}}light frees electrons, {{k2}}wires collect them, and {{k3}}cooler panels make more power.",
+    "hi": "तो: {{k1}}रोशनी इलेक्ट्रॉन आज़ाद करती है, {{k2}}तार उन्हें इकट्ठा करते हैं, और {{k3}}ठंडे पैनल ज़्यादा बिजली देते हैं।",
+    "te": "అంటే: {{k1}}వెలుతురు ఎలక్ట్రాన్లను విడిపిస్తుంది, {{k2}}తీగలు వాటిని సేకరిస్తాయి, {{k3}}చల్లని ప్యానెల్స్ ఎక్కువ కరెంట్ ఇస్తాయి."
+   },
+   "props": {
+    "points": [
+     {
+      "text": {
+       "en": "Light frees electrons",
+       "hi": "रोशनी इलेक्ट्रॉन आज़ाद करती है",
+       "te": "వెలుతురు ఎలక్ట్రాన్లను విడిపిస్తుంది"
+      },
+      "icon": "sun",
+      "cue": "k1"
+     },
+     {
+      "text": {
+       "en": "Wires collect them as current",
+       "hi": "तार उन्हें करंट बनाते हैं",
+       "te": "తీగలు వాటిని కరెంట్‌గా సేకరిస్తాయి"
+      },
+      "icon": "cable",
+      "cue": "k2"
+     },
+     {
+      "text": {
+       "en": "Cooler panels make more power",
+       "hi": "ठंडे पैनल ज़्यादा बिजली देते हैं",
+       "te": "చల్లని ప్యానెల్స్ ఎక్కువ కరెంట్ ఇస్తాయి"
+      },
+      "icon": "thermometer",
+      "cue": "k3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "component": "Outro",
+   "narration": {
+    "en": "Next, we follow that current all the way to your phone charger. See you there.",
+    "hi": "आगे, हम उस करंट को आपके फ़ोन चार्जर तक ले चलेंगे। वहीं मिलते हैं।",
+    "te": "తర్వాత, ఆ కరెంట్‌ను మీ ఫోన్ ఛార్జర్ వరకు అనుసరిద్దాం. అక్కడ కలుద్దాం."
+   },
+   "text": {
+    "en": "Keep exploring how things work",
+    "hi": "चीज़ें कैसे काम करती हैं, खोजते रहिए",
+    "te": "విషయాలు ఎలా పనిచేస్తాయో తెలుసుకుంటూ ఉండండి"
+   },
+   "props": {
+    "accent": {
+     "en": "exploring",
+     "hi": "खोजते",
+     "te": "తెలుసుకుంటూ"
+    },
+    "next": {
+     "en": "How a phone charger works",
+     "hi": "फ़ोन चार्जर कैसे काम करता है",
+     "te": "ఫోన్ ఛార్జర్ ఎలా పనిచేస్తుంది"
+    },
+    "guides": true
+   },
+   "duration": 12
+  }
+ ]
+}

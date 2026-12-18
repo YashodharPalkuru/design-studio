@@ -25,17 +25,20 @@ export const PACKAGES = {
     changelog: (v) => new RegExp(`(React Native package|@studio/monodot-react-native) ${esc(v)}\\b`),
   },
   '@studio/video-core': {
-    dir: 'packages/video/dist/video-core', // staged by the build below (one source tree, two packages)
+    dir: 'packages/video/dist/video-core',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages // staged by the build below (one source tree, two packages)
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video', // smoke test resolves remotion/react from the video workspace
-    required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/node.mjs', 'assets/fonts/bit/inter-latin-400-normal.woff2'],
+    required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/video-core/styles/index.js', 'lib/node.mjs', 'assets/fonts/video-core/inter-latin-400-normal.woff2'],
     smoke: true,
-    maxKB: 1700,
-    dependencies: {}, // fonts are bundled; remotion, @remotion/fonts, react are peers
+    maxKB: 1900, // 0.11.0: + style library (24 styles, 48 scenes, ~56 KB world outline) ~ +190 KB
+    // fonts are bundled; remotion, @remotion/fonts, react are peers. @remotion/gif draws <Gif> (same pin as packages/video).
+    dependencies: { '@remotion/gif': '4.0.549' },
     changelog: (v) => new RegExp(`@studio/video-core\x60? ${esc(v)}\\b`),
   },
   '@studio/video-math': {
     dir: 'packages/video/dist/video-math',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video',
     required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/tex.js'],
@@ -45,6 +48,7 @@ export const PACKAGES = {
   },
   '@studio/video-geo': {
     dir: 'packages/video/dist/video-geo',
+    versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
     peersFrom: 'packages/video', // three, @react-three/fiber, @remotion/three, maplibre-gl are peers
     required: ['package.json', 'README.md', 'lib/index.js', 'lib/index.d.ts', 'lib/geo.js'],

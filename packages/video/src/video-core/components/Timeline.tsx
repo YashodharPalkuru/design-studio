@@ -17,7 +17,7 @@ export type TimelineEvent = { at: number; year?: string; label: string; sub?: st
  */
 export function Timeline({ events, from, to, tickStep, title, at, box }: { events: TimelineEvent[]; from?: number; to?: number; tickStep?: number; title?: string; at?: At; box?: Box }) {
   const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 100);
-  const b = useBox(box ?? { y: 260, h: 560 });
+  const b = useBox(box, { y: 260, h: 560 });
   const vals = events.map((e) => e.at);
   const span = Math.max(...vals) - Math.min(...vals) || 1;
   const lo = from ?? Math.floor(Math.min(...vals) - span * 0.06);
@@ -87,7 +87,7 @@ function TimelineMark({ e, i, level, x, axisY, b, start, frame }: { e: TimelineE
         display: 'flex', flexDirection: above ? 'column-reverse' : 'column', alignItems: 'center', gap: t.space(1),
       }}>
         <div style={{ ...t.text('label', { latin: true }), color: e.highlight ? t.c.accentText : t.c.ink2 }}>{e.year ?? e.at}</div>
-        <div style={{ ...t.text('h3'), fontSize: t.px(50 * (t.lang === 'en' ? 1 : 0.9)), color: t.c.ink }}>{e.label}</div>
+        <div style={{ ...t.text('h3'), fontSize: t.px(50 * (t.latin ? 1 : 0.9)), color: t.c.ink }}>{e.label}</div>
         {e.sub && <div style={{ ...t.text('labelS'), color: t.c.ink2 }}>{e.sub}</div>}
       </div>
     </>

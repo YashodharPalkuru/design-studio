@@ -1,11 +1,11 @@
-// Sources: the claims sheet made visible. Props come from `npm run bit:facts -- sources`.
+// Sources: the claims sheet made visible. Props come from the claims sheet (video-platform `vp facts sources`).
 //   variant 'evidence' (default): up to 3 source documents laid on the ground, the supporting sentence highlighted in red.
 //   variant 'index': big source count + sources grouped by publisher. Calm, fits any length.
 //   variant 'list': numbered list (v1). Compact fallback.
 // `Cite` is the in-video tag ("SOURCE · INTEL") shown next to a hero number or chart.
 import React from 'react';
 import tokens from '../tokens.ts';
-import { useVideo, useProgress, useSpring, useStart, type At } from '../context.tsx';
+import { useVideo, useProgress, useSpring, useStart, OnCard, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from './layout.tsx';
 
 export type SourceItem = { publisher: string; title: string; url?: string; quote?: string; type?: 'primary' | 'secondary' | 'tertiary' };
@@ -36,7 +36,7 @@ function Head({ title, count, start }: { title: string; count: number; start: nu
 
 /* ---------- evidence: documents with the supporting sentence highlighted ---------- */
 function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 110, h: 880 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 110, h: 880 });
   // Sources with a quote first, then primary; at most 3 documents, the rest are named in the footer.
   const ranked = [...items].sort((a, c) => score(c) - score(a));
   const docs = ranked.slice(0, Math.min(3, items.length)); const rest = ranked.slice(docs.length);
@@ -48,7 +48,7 @@ function SourcesEvidence({ title = 'Sources', note, more = 'more sources', items
     <div style={{ position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h }}>
       <div style={{ height: headH, display: 'flex', alignItems: 'flex-start' }}><Head title={title} count={items.length} start={start} /></div>
       {docs.map((it, i) => (
-        <Doc key={i} it={it} left={i * (cardW + gap)} top={headH} w={cardW} h={cardH} tilt={tilt[i] ?? 0} start={start + t.ms(250) + i * t.ms(300)} />
+        <OnCard key={i}><Doc it={it} left={i * (cardW + gap)} top={headH} w={cardW} h={cardH} tilt={tilt[i] ?? 0} start={start + t.ms(250) + i * t.ms(300)} /></OnCard>
       ))}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: footH, display: 'flex', alignItems: 'flex-end', gap: t.space(4), opacity: fp }}>
         {rest.length > 0 && <span style={{ ...t.text('labelS', { latin: true }), color: t.c.ink2, flex: 'none' }}>+{rest.length} {more}</span>}
@@ -95,7 +95,7 @@ function Doc({ it, left, top, w, h, tilt, start }: { it: SourceItem; left: numbe
 
 /* ---------- index: big count + publishers ---------- */
 function SourcesIndex({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 170, h: 760 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 170, h: 760 });
   const groups = [...items.reduce((m, it) => m.set(it.publisher, [...(m.get(it.publisher) ?? []), it]), new Map<string, SourceItem[]>())];
   const leftW = t.px(560); const rightX = leftW + t.px(120); const rightW = b.w - rightX;
   const rowH = Math.min(b.h / groups.length, t.px(170));
@@ -140,7 +140,7 @@ function IndexRow({ pub, list, left, top, w, h, start }: { pub: string; list: So
 
 /* ---------- list: v1 numbered list ---------- */
 function SourcesList({ title = 'Sources', note, items, at, box }: Common) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 150, h: 800 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 150, h: 800 });
   const head = t.px(120); const foot = note ? t.px(72) : 0;
   const cols = items.length > 5 ? 2 : 1; const perCol = Math.ceil(items.length / cols);
   const gap = t.space(8); const colW = (b.w - gap * (cols - 1)) / cols;

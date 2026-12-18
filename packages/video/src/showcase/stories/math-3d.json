@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../schema/storyboard.schema.json",
+  "id": "math-3d-demo",
+  "title": {
+    "en": "Maths in motion",
+    "hi": "गति में गणित",
+    "te": "కదలికలో గణితం"
+  },
+  "fps": 30,
+  "format": "landscape",
+  "ground": "ink",
+  "scenes": [
+    {
+      "id": "wave",
+      "component": "Graph",
+      "text": {
+        "en": "Ticks on π",
+        "hi": "π पर निशान",
+        "te": "π వద్ద గుర్తులు"
+      },
+      "narration": {
+        "en": "The wave crosses the axis at every multiple of pi over three.",
+        "hi": "लहर π बटा तीन के हर गुणज पर अक्ष को काटती है।",
+        "te": "తరంగం π బై మూడు ప్రతి గుణిజం వద్ద అక్షాన్ని దాటుతుంది."
+      },
+      "props": {
+        "x": [
+          0,
+          12.566370614359172
+        ],
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "box": {
+          "x": 160,
+          "y": 260,
+          "w": 1600,
+          "h": 620
+        },
+        "xStep": "pi",
+        "yStep": 1,
+        "at": 0,
+        "plots": [
+          {
+            "fn": "sin(3*x)",
+            "tone": "v2",
+            "at": 600,
+            "ms": 1600
+          }
+        ]
+      },
+      "duration": 6
+    },
+    {
+      "id": "warp",
+      "component": "WarpGrid",
+      "text": {
+        "en": "Bending the plane",
+        "hi": "समतल को मोड़ना",
+        "te": "సమతలాన్ని వంచడం"
+      },
+      "narration": {
+        "en": "A matrix slants the grid. A curved map bends every line.",
+        "hi": "मैट्रिक्स ग्रिड को तिरछा करता है। वक्र मैप हर रेखा को मोड़ता है।",
+        "te": "మ్యాట్రిక్స్ గ్రిడ్‌ను వాలుగా చేస్తుంది. వక్ర మ్యాప్ ప్రతి రేఖను వంచుతుంది."
+      },
+      "props": {
+        "unit": 90,
+        "at": 0,
+        "steps": [
+          {
+            "m": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "at": 1800,
+            "ms": 2000
+          },
+          {
+            "fx": "x + 0.9*sin(y)",
+            "fy": "y + 0.9*sin(x)",
+            "at": 4200,
+            "ms": 2500
+          }
+        ],
+        "shapes": [
+          {
+            "circle": {
+              "cx": 0,
+              "cy": 0,
+              "r": 2
+            },
+            "tone": "v1",
+            "at": 1200
+          }
+        ],
+        "label": [
+          {
+            "tex": "A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}",
+            "at": 1500
+          },
+          {
+            "tex": "f(x,y)=(x+\\sin y,\\;y+\\sin x)",
+            "at": 4200
+          }
+        ]
+      },
+      "duration": 8
+    },
+    {
+      "id": "surface",
+      "component": "Surface3D",
+      "text": {
+        "en": "A surface in 3D",
+        "hi": "3D में सतह",
+        "te": "3Dలో ఉపరితలం"
+      },
+      "narration": {
+        "en": "Height rises and falls with sine x times cosine y.",
+        "hi": "ऊँचाई sin x गुणा cos y के साथ ऊपर-नीचे होती है।",
+        "te": "ఎత్తు sin x గుణకారం cos y తో పెరుగుతుంది, తగ్గుతుంది."
+      },
+      "props": {
+        "fn": "0.9*sin(x)*cos(y)",
+        "at": 800,
+        "ms": 2000,
+        "label": "z=\\sin x\\,\\cos y",
+        "camera": {
+          "phi": 65,
+          "theta": [
+            -60,
+            50
+          ],
+          "distance": 11
+        }
+      },
+      "duration": 8
+    },
+    {
+      "id": "physics",
+      "component": "Physics",
+      "text": {
+        "en": "Real physics",
+        "hi": "असली भौतिकी",
+        "te": "నిజమైన భౌతికశాస్త్రం"
+      },
+      "narration": {
+        "en": "The ball rolls down and knocks the whole row over.",
+        "hi": "गेंद लुढ़कती है और पूरी कतार गिरा देती है।",
+        "te": "బంతి దొర్లి మొత్తం వరుసను పడగొడుతుంది."
+      },
+      "props": {
+        "at": 0,
+        "bodies": [
+          {
+            "id": "ramp",
+            "shape": "box",
+            "size": [
+              4.2,
+              0.2,
+              1.4
+            ],
+            "pos": [
+              -3.1,
+              1.05,
+              0
+            ],
+            "rot": [
+              0,
+              0,
+              -24
+            ],
+            "fixed": true
+          },
+          {
+            "id": "ball",
+            "shape": "ball",
+            "size": [
+              0.35
+            ],
+            "pos": [
+              -4.7,
+              2.3,
+              0
+            ],
+            "density": 4
+          },
+          {
+            "id": "d0",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              0.4,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d1",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              1.02,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d2",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              1.6400000000000001,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d3",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              2.26,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d4",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              2.88,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d5",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              3.5,
+              0.65,
+              0
+            ]
+          },
+          {
+            "id": "d6",
+            "shape": "box",
+            "size": [
+              0.22,
+              1.3,
+              0.7
+            ],
+            "pos": [
+              4.12,
+              0.65,
+              0
+            ]
+          }
+        ],
+        "accent": [
+          "d6"
+        ],
+        "tones": {
+          "ball": "v1"
+        },
+        "camera": {
+          "pos": [
+            1.2,
+            3.6,
+            11
+          ],
+          "look": [
+            0.6,
+            0.6,
+            0
+          ],
+          "to": [
+            2.6,
+            3.0,
+            10.5
+          ],
+          "fov": 38
+        }
+      },
+      "duration": 8
+    }
+  ]
+}

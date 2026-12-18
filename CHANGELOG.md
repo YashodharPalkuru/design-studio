@@ -4,6 +4,138 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.12.0 (2026-12-19)
+
+@studio/video-core 0.12.0.
+
+Also released: @studio/video-math 0.12.0, @studio/video-geo 0.12.0.
+
+### Changed
+- Style library finish: every scene gets its style's finish (grain, paper, key light, glow, living camera); StyleSequence joins scenes with push-through, match cut, whip or dissolve and lists sound cues (scene hits + joins); hero slot draws a real or generated picture in the style's treatment; detailed chip die, board parts and a terminal on a desk; circuit-board, hologram-hud and dark-documentary renamed circuit-flow, holo-spec and dark-report (old names still resolve); look titles match the platform's style names.
+
+## video 0.11.0 (2026-12-19)
+
+@studio/video-core 0.11.0.
+
+Also released: @studio/video-math 0.11.0, @studio/video-geo 0.11.0.
+
+### Added
+- style library @studio/video-core/styles: 24 styles, 50 scenes (2 or more per style; Orbit View imagery-dive plays real imagery you pass in), StyleScene, SCENE_CATALOG, sceneOf; preview:styles
+
+## video 0.10.0 (2026-12-19)
+
+@studio/video-math 0.10.0.
+
+Also released: @studio/video-geo 0.10.0, @studio/video-core 0.10.0.
+
+### Changed
+- (video-math, video-geo) video-math: `Axes` `xStep`/`yStep` (pi ticks with reduced TeX labels), `WarpGrid` (a plane bent by matrices or x/y formulas, with a ghost grid). video-geo: `Surface3D` (height-shaded surface, arrowed axes, orbiting camera) and `PhysicsScene` / `simulate` (Rapier, simulated ahead, frame-exact).
+
+## video 0.9.0 (2026-12-14)
+
+@studio/video-core 0.9.0.
+
+Also released: @studio/video-math 0.9.0, @studio/video-geo 0.9.0.
+
+### Added
+- motion library gallery (meaning), per-move timing test and render test; Fixed: point now reads on screen
+
+## video 0.8.0 (2026-12-14)
+
+@studio/video-core 0.8.0.
+
+Also released: @studio/video-math 0.8.0, @studio/video-geo 0.8.0.
+
+### Added
+- meaning-driven motion (video-core/meaning): scenes say what each line does (grow, break, join, hold, stall, cause...), the grammar turns it into keyframes that wind up, land on the spoken word and settle; one focus at a time; one cast carried across scene cuts (MeaningStage, padlock/steps/dot/bar/note/link/wire/counter actors). Prototype on four quantum scenes: ShowcaseMeaning, npm run preview:meaning.
+
+### Changed
+- video-core meaning: real images as actors (`photo` print card, `cutout` sticker edge) that tear on `break`, underline on `point`, and hand over on `become`. Showcase run `media`.
+- video-core meaning: `MeaningScene` storyboard component (takes vp's `stage` prop: the whole run + this scene's index) and `planRun({offsets})` for a host timeline, so the cast carries across scenes rendered one by one.
+
+## video 0.7.0 (2026-12-13)
+
+@studio/video-core 0.7.0.
+
+Also released: @studio/video-geo 0.7.0, @studio/video-math 0.7.0.
+
+### Removed
+- (video-core, video-geo, video-math) video light/dark mode. VideoProvider and buildTheme take a ground only (default light); the mode prop is gone. Channel kits that passed mode="dark" pass ground="ink". Showcase stories and demos use ground; preview scripts render one set.
+
+## video 0.6.0 (2026-12-13)
+
+@studio/video-core 0.6.0.
+
+Also released: @studio/video-geo 0.6.0, @studio/video-math 0.6.0.
+
+### Changed
+- Character is now the full presenter figure (12 poses, 6 expressions, 5 outfits, looks, lip flap, PointerHand) in place of the line figure: pose names changed, costume becomes outfit. Design-audit fixes: HandLabel uses a handwriting face (Caveat, theme.font.hand), marks and notes use one red per ground, Grade can wrap media so type keeps its colour, LineChart value label never crosses the line and ticks are larger, Pictogram icons one size with the number leading the caption, Cutout border is smooth, card frame reads as a print, push is a real push, tear has a fibre edge, Object3D gear teeth and shading.
+- (video-geo) Object3D: regular gear teeth, paper-toned shading on dark grounds, contact shadow.
+- (video-math) Version kept in step with video-core.
+
+## video 0.5.0 (2026-12-13)
+
+@studio/video-core 0.5.0.
+
+Also released: @studio/video-geo 0.5.0, @studio/video-math 0.5.0.
+
+### Added
+- Character (8 poses, 7 costumes, speech bubble, sprite mode for a channel's own art).
+- hand-made layer (Annotate marker marks, HandLabel, Puppet cutout moves with stop-motion wobble, Headline with accent serif italic, Grade film looks), transitions whip, push and tear, accent serif font Instrument Serif (theme.font.serif, fonts.serif override).
+- (video-geo) MapZoom (continuous zoom between two map views with pins), MONO_PAPER_MAP palette, flyCamera, projectToScreen, mercator.
+- (video-geo) Object3D (glb model or primitive on a turntable, flat faces + ink edges), turntable, fitDistance.
+- Parallax (2.5D layers), LineChart (monotone line), Pictogram.
+
+## video 0.4.0 (2026-12-13)
+
+@studio/video-core 0.4.0.
+
+Also released: @studio/video-geo 0.4.0, @studio/video-math 0.4.0 (they peer on the exact core version).
+
+### Added
+- grounds (paper, ink, blueprint, deep, accent, photo, light; dark aliases ink) with textures, per-scene ground on VideoProvider, OnCard (white cards on the accent ground); media components Photo, Cutout, Broll, Gif, Credit with treatments (mono, duotone, accent, print, invert); layouts MediaSplit, FullBleed, PortraitQuote, Callouts, Compare, CardRow, PhotoTimeline, PinBoard. New dependency @remotion/gif 4.0.549.
+
+- video tokens: new `layout` group (stat column, hero-number cap height, card gap, leader length, reflow time, dead-hold limit, stages a minute, scene pads, narration words a minute), the numbers behind video-platform standard v1.1 §8. Additive; no visual change.
+
+## video 0.3.0 (2026-12-12)
+
+@studio/video-core 0.3.0.
+
+Also released: @studio/video-geo 0.3.0, @studio/video-math 0.3.0.
+
+### Added
+- (video-core, video-geo, video-math) registerIcons() lets a channel add its own line-art icons (from vp asset's assets/index.json); vertical (9:16) frames keep content clear of the Shorts UI (top 15%, sides 9%, above the caption band) via useBox().
+
+- video-core, video-geo: no first-channel traces left in comments (owner name, reference channel, old test names); video-geo package description no longer lists the moved GPS scenes; README notes that the Earth texture is not in the package and that the India map uses the official outline. No code change.
+
+## video 0.2.0 (2026-12-12)
+
+@studio/video-core 0.2.0, @studio/video-math 0.2.0, @studio/video-geo 0.2.0. The kit no longer carries anything of one channel: channel content lives in the channel's repo.
+
+### Changed (breaking)
+- video-core: removed the deprecated `BitProvider`, `useBit`, `loadBitFonts`, `buildBitTheme`, `BitTheme` (use `VideoProvider`, `useVideo`, `loadFonts`, `buildTheme`, `VideoTheme`) and the presenter `avatar` tokens (`tokens.avatar`; the presenter belongs to its channel).
+- video-core: fonts live in `fonts/video-core/` (was `fonts/bit/`) in the package and in your `public/` folder. `copyFonts('public')` + `loadFonts()` keep working together; pass `dir` to both for another folder.
+- video-core: languages that are not built in or registered (es, de, pt...) now use Latin sizes in Timeline, Diagram, BarChart, RegionMap, the list/stack parts and captions (before: the Indic-tuned smaller sizes). Counter grouping uses the language's own locale (Indian grouping only for Indic languages). en, hi, te unchanged.
+- video-geo: the GPS scenes moved to the channel that uses them: `Constellation`, `EarthZoom`, `GpsSatellite`, `SatMarker`, `satPos`, `visibleSats`, `ORBIT`, `GPS_ORBIT_R`, `zoomDist` are gone. `monodotMapStyle` removed (use `mapStyle()`).
+- video-math: version follows the core (peer `@studio/video-core` 0.2.0); no API change.
+
+### Added
+- `VideoProvider` / `buildTheme` take `fonts` (`sans`, `mono`, `number`, `script` per language) next to `colors`, so a channel can use its own typefaces. Defaults unchanged.
+- Money in any ISO 4217 currency (`Currency` widened, `CURRENCY_SYMBOL`, `currencySymbol`); `UnitConvert` rate may set `base` (default USD, so `$1 = ₹92.74` is unchanged). Indian digit grouping is the default only for Indic languages (`INDIAN_GROUPING_LANGS`), not for every non-English language; unknown languages fall back to English unit words instead of crashing. `convertValue`, `rateLine` moved to pure `data-viz/money.ts` and are exported.
+- `registerMap()` adds region maps beyond India and US; `MapData.id` and region names are open (`name.en` required).
+- `loadFonts({ dir })`, `FONT_DIR` and `copyFonts(publicDir, dir)` from `/node`.
+- video-geo: `mapStyle({ tiles, colors })`, `MONO_DARK_MAP`, `MapPalette`; `MapPhone mapColors`, `MonoMap colors`.
+- `iconSvg` accent defaults to the token accent (same value).
+- Script registry: `registerScript(lang, profile)`, `scriptOf(lang)`, `ScriptProfile` (font family, size and line-height tuning, caption advance and reading speed). en/hi/te are built in; any other script (Tamil, Arabic...) can be added by a channel. `theme.latin` tells components whether to use Latin metrics.
+- video-geo: `Earth`, `SpaceLights`, `CameraRig`, `SpaceCopy`, `Segment` exported, to build your own space scenes around `Globe`.
+
+### Changed (video workspace)
+- `packages/video/src/bit/` is now `src/showcase/`: review demos for video-core/math/geo only. Bit Explorer channel content moved to the `bit-explorer-studio` repo (presenter avatar, channel art, sound pack, Remotion thumbnails, script templates, fact-check, demo claims). The storyboard runner, demo stories and scene templates stay as the showcase; the Outro mark is now a neutral placeholder.
+- Scripts renamed: `bit:schema/voice/render` → `showcase:*`, `bit:motion/math` → `preview:*`, new `preview:numbers`, `icons:export`; `scripts/bit-maps/` → `scripts/maps/`. Removed `bit:avatars`, `bit:branding`, `bit:audio`, `bit:loudnorm`, `bit:thumbs`, `bit:facts`, `bit:check` (video-platform `vp check`, `vp facts`, `vp master` replace the last three).
+- Tests renamed (`showcase`, `math`, `motion-captions`, `numbers-maps`); CI also runs `video-geo.test.ts`; `test/boundaries.test.mjs` now fails on channel names anywhere in `src/` or `scripts/`.
+- `docs/bit-explorer.md` → `docs/video-showcase.md` (generic sections only).
+- Renders unchanged for en, hi and te: 9 showcase compositions, Telugu/Hindi demo and template stills, 18 number/map stills identical to 0.1.0.
+
 ## 0.7.0 (2026-12-12)
 
 Also released: @studio/monodot-react-native 0.4.0, @studio/video-core 0.1.0, @studio/video-math 0.1.0, @studio/video-geo 0.1.0.

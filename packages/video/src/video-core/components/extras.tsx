@@ -9,7 +9,7 @@ export type Lane = { label: string; items: Array<{ label: string; span?: number;
 
 /** Swim lanes: lane rules draw in, blocks slide along their lane (left → right) in sequence. */
 export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box }) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 240, h: 600 });
   const labelW = t.px(300); const laneH = b.h / lanes.length; const blockH = Math.min(laneH * 0.56, t.px(96));
   const unit = (b.w - labelW) / Math.max(...lanes.map((l) => l.items.reduce((s, i) => s + (i.span ?? 1), 0)));
   const rule = useProgress(start, tokens.motion.duration.draw, 'draw');
@@ -36,13 +36,13 @@ export function Lanes({ lanes, at, box }: { lanes: Lane[]; at?: At; box?: Box })
 function LaneBlock({ it, left, width, top, h, start }: { it: Lane['items'][number]; left: number; width: number; top: number; h: number; start: number }) {
   const t = useVideo(); const p = useProgress(start, tokens.motion.duration.slow, 'enter');
   return (
-    <div style={{ position: 'absolute', left: left - (1 - p) * t.px(80), top, width, height: h, opacity: p, borderRadius: t.px(tokens.radius.sm), background: it.highlight ? t.c.accent : t.c.surface, border: `${t.px(tokens.stroke.thin)}px solid ${it.highlight ? t.c.accent : t.c.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...t.text('h3'), fontSize: t.px(t.lang === 'en' ? 40 : 36), color: it.highlight ? t.c.onAccent : t.c.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{it.label}</div>
+    <div style={{ position: 'absolute', left: left - (1 - p) * t.px(80), top, width, height: h, opacity: p, borderRadius: t.px(tokens.radius.sm), background: it.highlight ? t.c.accent : t.c.surface, border: `${t.px(tokens.stroke.thin)}px solid ${it.highlight ? t.c.accent : t.c.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', ...t.text('h3'), fontSize: t.px(t.latin ? 40 : 36), color: it.highlight ? t.c.onAccent : t.c.ink, whiteSpace: 'nowrap', overflow: 'hidden' }}>{it.label}</div>
   );
 }
 
 /** Ranked rows: index, label, value; rise in one by one; highlight row in red. */
 export function Rows({ rows, title, at, box }: { rows: Array<{ label: string; value?: string; highlight?: boolean; cue?: string }>; title?: string; at?: At; box?: Box }) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 200, h: 680 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 200, h: 680 });
   const head = title ? t.px(90) : 0; const rowH = (b.h - head) / rows.length;
   const tp = useProgress(start, tokens.motion.duration.base);
   return (
@@ -59,7 +59,7 @@ function Row({ r, i, top, h, start }: { r: { label: string; value?: string; high
     <div style={{ position: 'absolute', top, left: 0, right: 0, height: h, display: 'flex', alignItems: 'center', gap: t.space(5) }}>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: Math.max(1, t.px(2)), background: t.c.line, transform: `scaleX(${line})`, transformOrigin: 'left' }} />
       <div style={{ ...t.text('label', { latin: true }), color: r.highlight ? t.c.accentText : t.c.ink3, width: t.px(80), opacity: p }}>{String(i + 1).padStart(2, '0')}</div>
-      <div style={{ ...t.text('h2'), fontSize: t.px(t.lang === 'en' ? 64 : 56), color: col, flex: 1, opacity: p, transform: `translateY(${(1 - p) * t.px(tokens.motion.rise)}px)` }}>{r.label}</div>
+      <div style={{ ...t.text('h2'), fontSize: t.px(t.latin ? 64 : 56), color: col, flex: 1, opacity: p, transform: `translateY(${(1 - p) * t.px(tokens.motion.rise)}px)` }}>{r.label}</div>
       {r.value && <div style={{ ...t.text('label', { latin: true }), fontSize: t.px(44), color: col, opacity: p }}>{r.value}</div>}
     </div>
   );

@@ -1,11 +1,11 @@
-// Shared glue for the GPS scenes: a 1920x1080 reference stage, start-frame resolution, number style and a kicker.
+// Shared glue for the geo scenes: a 1920x1080 reference stage, start-frame resolution, number style and a kicker.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { useVideo, useEnter, type At, tokens } from '../video-core/index.ts';
 import { Ground } from '../video-core/index.ts';
 
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-/** Layout box of every GPS scene: 1920x1080 reference px, scaled to the frame (16:9 only). */
+/** Layout box of every geo scene: 1920x1080 reference px, scaled to the frame (16:9 only). */
 export const STAGE = { w: 1920, h: 1080, margin: 120 } as const;
 
 /** Start frame of a cue: a voice cue id (string) or a delay in ms (number); `fallback` (frames) when unset. */

@@ -1,10 +1,11 @@
 // Number formatting in en / hi / te. Pure (no React, no Intl): same output in Node, Chrome and the render.
 // Grouping: 'indian' = 12,34,567 (lakh/crore), 'western' = 1,234,567. Digits stay Latin in every language (as BigNumber).
-// Indian grouping mirrors packages/react/src/india.js (groupIndian, formatCompactINR); test/bit-numbers.test.ts checks parity.
+// Indian grouping mirrors packages/react/src/india.js (groupIndian, formatCompactINR); test/numbers-maps.test.ts checks parity.
 import type { Lang } from '../tokens.ts';
 
 export type NumSystem = 'indian' | 'western';
-export type Currency = 'INR' | 'USD';
+/** ISO 4217 code. Symbols below for the common ones; any other code prints as "CHF 12". */
+export type Currency = 'INR' | 'USD' | 'EUR' | 'GBP' | 'JPY' | (string & {});
 export type UnitStyle = 'short' | 'long';
 /** Compact unit key. '' = no unit (number shown in full). */
 export type UnitKey = '' | 'thousand' | 'lakh' | 'crore' | 'lakhCrore' | 'million' | 'billion' | 'trillion';
@@ -30,7 +31,10 @@ export type FormatOpts = {
 
 export type Formatted = { text: string; sign: string; currency: string; number: string; unit: string; unitKey: UnitKey };
 
-const SYMBOL: Record<Currency, string> = { INR: '₹', USD: '$' };
+export const CURRENCY_SYMBOL: Record<string, string> = { INR: '₹', USD: '$', EUR: '€', GBP: '£', JPY: '¥', CNY: '¥', AUD: 'A$', CAD: 'C$', SGD: 'S$', HKD: 'HK$', NZD: 'NZ$' };
+export const currencySymbol = (code: string) => CURRENCY_SYMBOL[code] ?? `${code} `;
+/** Languages that group digits the Indian way (12,34,567) by default. Others group in threes. */
+export const INDIAN_GROUPING_LANGS = new Set(['hi', 'te', 'mr', 'gu', 'bn', 'ta', 'kn', 'ml', 'pa', 'or']);
 const MINUS = '−';
 const STEPS: Record<NumSystem, Array<[UnitKey, number]>> = {
   indian: [['lakhCrore', 1e12], ['crore', 1e7], ['lakh', 1e5]],
@@ -41,7 +45,7 @@ const FULL_BELOW: Record<NumSystem, number> = { indian: 1e5, western: 1e4 };
 export const UNIT_VALUE: Record<Exclude<UnitKey, ''>, number> = { thousand: 1e3, lakh: 1e5, crore: 1e7, lakhCrore: 1e12, million: 1e6, billion: 1e9, trillion: 1e12 };
 
 /** Unit words. one = form used when the number is exactly 1 (Telugu inflects; Hindi does not). hi/te need native review. */
-const WORDS: Record<Lang, Record<Exclude<UnitKey, ''>, { short?: string; long: string; one?: string }>> = {
+const WORDS: Record<string, Record<Exclude<UnitKey, ''>, { short?: string; long: string; one?: string }>> = {
   en: {
     thousand: { short: 'K', long: 'thousand' }, million: { short: 'M', long: 'million' }, billion: { short: 'B', long: 'billion' }, trillion: { short: 'T', long: 'trillion' },
     lakh: { short: 'L', long: 'lakh' }, crore: { short: 'Cr', long: 'crore' }, lakhCrore: { short: 'L Cr', long: 'lakh crore' },
@@ -58,8 +62,8 @@ const WORDS: Record<Lang, Record<Exclude<UnitKey, ''>, { short?: string; long: s
 
 export function defaultSystem(lang: Lang = 'en', currency?: Currency): NumSystem {
   if (currency === 'INR') return 'indian';
-  if (currency === 'USD') return 'western';
-  return lang === 'en' ? 'western' : 'indian';
+  if (currency) return 'western';
+  return INDIAN_GROUPING_LANGS.has(lang) ? 'indian' : 'western';
 }
 
 /** "1234567" → "12,34,567" (indian) or "1,234,567" (western). Integer digit strings only. */
@@ -100,10 +104,10 @@ export function formatParts(n: number, opts: FormatOpts = {}): Formatted {
   const num = digits(Math.abs(scaled), system, decimals, opts.fixed ?? false);
   const isZero = Number(num.replace(/,/g, '')) === 0;
   const sign = n < 0 && !isZero ? MINUS : opts.sign && n > 0 && !isZero ? '+' : '';
-  const currency = opts.currency ? SYMBOL[opts.currency] + (opts.hairSpace && opts.currency === 'INR' ? ' ' : '') : '';
+  const currency = opts.currency ? currencySymbol(opts.currency) + (opts.hairSpace && opts.currency === 'INR' ? ' ' : '') : '';
   let unit = '';
   if (unitKey) {
-    const w = WORDS[lang][unitKey];
+    const w = (WORDS[lang] ?? WORDS.en)[unitKey];
     const style: UnitStyle = opts.compact === 'long' || opts.compact === 'short' ? opts.compact : lang === 'en' ? 'short' : 'long';
     unit = style === 'short' && w.short ? w.short : num === '1' && w.one ? w.one : w.long;
   }

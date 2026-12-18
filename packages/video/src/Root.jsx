@@ -2,19 +2,22 @@ import React from 'react';
 import { Composition, Still } from 'remotion';
 import { videoTokens } from './generated/video-tokens.js';
 import { SafeZones, SampleShort, SampleSquare, SampleVideo, ThumbnailStill } from './compositions/samples.jsx';
-import { AvatarReel, AvatarSheet, StoryVideo, calculateStoryMetadata } from './bit/StoryVideo.tsx';
-import demo from './bit/stories/demo.json';
-import { MotionReel, REEL_FRAMES } from './bit/demos/MotionReel.tsx';
-import { MathDemo, MATH_DEMO_FRAMES } from './bit/demos/MathDemo.tsx';
-import { CaptionPreview, calculateCaptionPreview } from './bit/demos/CaptionsPreview.tsx';
-import { IconSheet } from './bit/demos/IconSheet.tsx';
-import { PartsReel } from './bit/demos/PartsReel.tsx';
-import { Banner, EndScreen, PlaylistCover, ShortsCover } from './bit/branding/Branding.tsx';
-import { ProfileConcept } from './bit/branding/ProfileConcepts.tsx';
-import { BANNER, END_SCREEN, PLAYLIST, PROFILE, SHORTS, WATERMARK } from './bit/branding/specs.ts';
-import { ThumbnailStill as BitThumbnail } from './bit/thumbs/Thumbnail.tsx';
-import thumbs from './bit/stories/thumbs.json';
-import templates from './bit/stories/templates.json';
+import { StoryVideo, calculateStoryMetadata } from './showcase/StoryVideo.tsx';
+import demo from './showcase/stories/demo.json';
+import { MotionReel, REEL_FRAMES } from './showcase/demos/MotionReel.tsx';
+import { MathDemo, MATH_DEMO_FRAMES } from './showcase/demos/MathDemo.tsx';
+import { CaptionPreview, calculateCaptionPreview } from './showcase/demos/CaptionsPreview.tsx';
+import { IconSheet } from './showcase/demos/IconSheet.tsx';
+import { GroundSheet } from './showcase/demos/GroundSheet.tsx';
+import { MediaSheet } from './showcase/demos/MediaSheet.tsx';
+import { LayoutSheet } from './showcase/demos/LayoutSheet.tsx';
+import { RichSheet, RICH_FRAMES } from './showcase/demos/RichSheet.tsx';
+import { StyleSheet, STYLE_FRAMES } from './showcase/demos/StyleSheet.tsx';
+import { StyleReel, REEL_FRAMES, FLAT_FRAMES } from './showcase/demos/StyleReel.tsx';
+import { PartsReel } from './showcase/demos/PartsReel.tsx';
+import { MeaningDemo, meaningFrames } from './showcase/demos/MeaningDemo.tsx';
+import templates from './showcase/stories/templates.json';
+import math3d from './showcase/stories/math-3d.json';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -34,29 +37,27 @@ export function Root() {
       {['landscape-1080', 'vertical', 'square', 'thumbnail'].map((f) => (
         <Still key={f} id={`Safe-${f}`} component={SafeZones} width={F[f].width} height={F[f].height} defaultProps={{ ...brandProps, format: f }} />
       ))}
-      {/* Bit Explorer channel kit: storyboard-driven, voice-synced. --props='{"lang":"te"}' */}
-      <Composition id="BitDemo" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: demo, lang: 'en', voice: 'auto' }} />
-      <Still id="BitAvatars" component={AvatarSheet} width={1920} height={1080} defaultProps={{ mode: 'light', sheet: 'poses', look: 'bit' }} />
-      <Still id="BitIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ mode: 'light', page: 0 }} />
-      <Composition id="BitParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{ mode: 'light' }} />
-      <Composition id="BitTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
-      {/* Thumbnails: a short composition so entry springs settle; render the last frame at scale 2 (3840 x 2160). */}
-      <Composition id="BitThumb" component={BitThumbnail} width={1920} height={1080} fps={30} durationInFrames={60} defaultProps={{ thumb: thumbs.thumbs[0], lang: 'en', variant: 'A', guides: false }} />
-      <Composition id="BitAvatarReel" component={AvatarReel} width={1920} height={1080} fps={30} durationInFrames={360} defaultProps={{ mode: 'light', outfit: 'casual', look: 'bit' }} />
-      {/* @BitExplorer channel art (src/bit/branding). Render all: npm run bit:branding */}
-      <Still id="BitBanner" component={Banner} width={BANNER.width} height={BANNER.height} defaultProps={{ mode: 'light', guides: false }} />
-      <Still id="BitProfile" component={ProfileConcept} width={PROFILE.width} height={PROFILE.height} defaultProps={{ concept: 'wow' }} />
-      <Still id="BitProfileConcept" component={ProfileConcept} width={PROFILE.width} height={PROFILE.height} defaultProps={{ concept: 'classic' }} />
-      <Still id="BitWatermark" component={ProfileConcept} width={WATERMARK.width} height={WATERMARK.height} defaultProps={{ concept: 'wow' }} />
-      <Composition id="BitEndScreen" component={EndScreen} width={END_SCREEN.width} height={END_SCREEN.height} fps={30} durationInFrames={END_SCREEN.seconds * 30} defaultProps={{ mode: 'light', guides: false }} />
-      <Still id="BitPlaylistCover" component={PlaylistCover} width={PLAYLIST.width} height={PLAYLIST.height} defaultProps={{ mode: 'light' }} />
-      <Still id="BitShortsCover" component={ShortsCover} width={SHORTS.width} height={SHORTS.height} defaultProps={{ mode: 'light', guides: false }} />
-      {/* Bit Explorer motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
+      {/* video-core showcase (review only, not channel content): storyboard-driven, voice-synced. --props='{"lang":"te"}' */}
+      <Composition id="ShowcaseDemo" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: demo, lang: 'en', voice: 'auto' }} />
+      <Still id="ShowcaseGround" component={GroundSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
+      <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
+      <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
+      <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter' }} />
+      <Composition id="ShowcaseStyleReel" component={StyleReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ flat: false }} calculateMetadata={({ props }) => ({ durationInFrames: props.flat ? FLAT_FRAMES : REEL_FRAMES })} />
+      <Composition id="ShowcaseRich" component={RichSheet} width={1920} height={1080} fps={30} durationInFrames={RICH_FRAMES} defaultProps={{ demo: 'notes' }} />
+      <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ page: 0 }} />
+      <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{}} />
+      <Composition id="ShowcaseTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
+      {/* Maths pieces added 18 Dec: pi ticks, warp grid, 3D surface, physics (review only). */}
+      <Composition id="ShowcaseMath3D" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: math3d, lang: 'en', voice: 'auto' }} />
+      {/* video-core motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
       {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
-      <Composition id="BitMathDemo" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ mode: 'dark' }} />
-      <Composition id="BitMotionReel" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ mode: 'light' }} />
-      <Composition id="BitCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', mode: 'light', scenes: 2, guides: false }} />
-      <Composition id="BitCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', mode: 'light', scenes: 2, guides: false }} />
+      <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
+      {/* Meaning-driven motion prototype (review only): --props='{"run":"lock"}' */}
+      <Composition id="ShowcaseMeaning" component={MeaningDemo} width={1920} height={1080} fps={30} durationInFrames={meaningFrames('wall')} calculateMetadata={({ props }) => ({ durationInFrames: meaningFrames(props.run ?? 'wall') })} defaultProps={{ run: 'wall', voice: true }} />
+      <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{}} />
+      <Composition id="ShowcaseCaptionsShort" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1080} height={1920} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'karaoke', scenes: 2, guides: false }} />
+      <Composition id="ShowcaseCaptionsLandscape" component={CaptionPreview} calculateMetadata={calculateCaptionPreview} width={1920} height={1080} fps={30} durationInFrames={300} defaultProps={{ story: demo, lang: 'en', style: 'standard', scenes: 2, guides: false }} />
     </>
   );
 }

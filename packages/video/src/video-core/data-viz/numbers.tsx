@@ -1,13 +1,15 @@
-// Number pieces: Counter (₹ / $ / plain count-up), BigReveal (slot-roll reveal), UnitConvert, ScaleLadder.
+// Number pieces: Counter (money in any currency / plain count-up), BigReveal (slot-roll reveal), UnitConvert, ScaleLadder.
 // Numbers use Space Grotesk (tokens numberFace) with Monodot's patched ₹. Unit words (lakh, करोड़, కోట్లు) use the script face.
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import tokens, { scriptLang, type TypeName } from '../tokens.ts';
+import tokens, { scriptLang, type Lang, type TypeName } from '../tokens.ts';
 import { useVideo, useEnter, useProgress, useStart, type At } from '../context.tsx';
 import { Positioned, useBox, type Box } from '../components/layout.tsx';
 import { DrawnArrow } from '../components/Arrow.tsx';
 import { formatParts, type Currency, type FormatOpts, type NumSystem, type UnitStyle } from './format.ts';
-import { convert, rateOf, sigDecimals, unitLabel } from './units.ts';
+import { sigDecimals, unitLabel } from './units.ts';
+import { convertValue, isMoney, rateLine, type Rate } from './money.ts';
+export { convertValue, rateLine, type Rate } from './money.ts';
 
 type NumOpts = { currency?: Currency; compact?: boolean | UnitStyle; system?: NumSystem; decimals?: number };
 
@@ -109,23 +111,11 @@ function RollDigit({ digit, start, ms }: { digit: number; start: number; ms: num
   );
 }
 
-export type UnitConvertProps = { value: number; from: string; to: string | string[]; rate?: { value: number; asOf: string; source?: string }; decimals?: number; compact?: boolean | UnitStyle; showRate?: boolean; label?: string; at?: At; box?: Box };
-
-const isMoney = (u: string): u is Currency => u === 'INR' || u === 'USD';
-/** Currency uses `rate` (₹ per $1, with its date). Everything else uses units.ts. */
-export function convertValue(value: number, from: string, to: string, rate?: { value: number }) {
-  if (isMoney(from) || isMoney(to)) {
-    if (from === to) return value;
-    if (!(isMoney(from) && isMoney(to))) throw new Error(`Cannot convert ${from} to ${to}`);
-    if (!rate) throw new Error('Currency conversion needs rate (₹ per $1) with its date');
-    return from === 'USD' ? value * rate.value : value / rate.value;
-  }
-  return convert(value, from, to);
-}
+export type UnitConvertProps = { value: number; from: string; to: string | string[]; rate?: Rate; decimals?: number; compact?: boolean | UnitStyle; showRate?: boolean; label?: string; at?: At; box?: Box };
 
 /** "5 mi → 8.047 km": source on the left, arrow draws, each target counts up in turn. Rate line underneath (with date for money). */
 export function UnitConvert({ value, from, to, rate, decimals, compact, showRate = true, label, at, box }: UnitConvertProps) {
-  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box ?? { y: 240, h: 600 });
+  const t = useVideo(); const start = useStart(at, 100); const b = useBox(box, { y: 240, h: 600 });
   const targets = Array.isArray(to) ? to : [to];
   const fmt = (v: number, u: string, d?: number) => {
     const money = isMoney(u);
@@ -172,18 +162,6 @@ function Target({ v, u, opts, x, y, w, h, start, first, unitStyle }: { v: number
   );
 }
 
-/** "1 mi = 1.609 km" / "$1 = ₹92.74 · 10 Dec 2026 · Wise". Temperature gets its formula instead. */
-export function rateLine(from: string, to: string, lang: 'en' | 'hi' | 'te', rate?: { value: number; asOf: string; source?: string }) {
-  if (isMoney(from) || isMoney(to)) {
-    if (!rate) return '';
-    return [`$1 = ${formatParts(rate.value, { lang, currency: 'INR', decimals: 2 }).text}`, rate.asOf, rate.source].filter(Boolean).join(' · ');
-  }
-  if (from === 'C' && to === 'F') return '°F = °C × 9/5 + 32';
-  if (from === 'F' && to === 'C') return '°C = (°F − 32) × 5/9';
-  const r = rateOf(from, to);
-  if (r == null) return '';
-  return `1 ${unitLabel(from).replace(/s$/, '')} = ${formatParts(r, { lang, decimals: Math.min(sigDecimals(r), 6) }).text} ${unitLabel(to)}`;
-}
 
 export type LadderStep = { label: string; value: number; display?: string; sub?: string; highlight?: boolean; cue?: string };
 export type ScaleLadderProps = { steps: LadderStep[]; kind?: 'size' | 'time' | 'cost'; layout?: 'stairs' | 'squares'; unit?: string; currency?: Currency; ratios?: boolean; title?: string; stepMs?: number; at?: At; box?: Box };
@@ -202,18 +180,18 @@ function useStepStarts(steps: LadderStep[], start: number, stepMs: number) {
   return out;
 }
 
-function stepText(s: LadderStep, lang: 'en' | 'hi' | 'te', unit?: string, currency?: Currency) {
+function stepText(s: LadderStep, lang: Lang, unit?: string, currency?: Currency) {
   if (s.display) return s.display;
   const f = formatParts(s.value, { lang, currency, compact: true });
   return f.text + (unit ? ` ${unit}` : '');
 }
 
-function ratioText(a: number, b: number, lang: 'en' | 'hi' | 'te') {
+function ratioText(a: number, b: number, lang: Lang) {
   const r = b / a; return `×${formatParts(r, { lang, compact: r >= 1e5, decimals: r < 10 ? 1 : 0 }).text}`;
 }
 
 function Stairs({ steps, unit, currency, ratios = true, title, stepMs = 1200, at, box }: ScaleLadderProps) {
-  const t = useVideo(); const start = useStart(at, 200); const b = useBox(box ?? { y: 200, h: 700 });
+  const t = useVideo(); const start = useStart(at, 200); const b = useBox(box, { y: 200, h: 700 });
   const starts = useStepStarts(steps, start, stepMs);
   const logs = steps.map((s) => Math.log10(Math.max(s.value, 1e-300)));
   const lo = Math.min(...logs), hi = Math.max(...logs);
@@ -249,7 +227,7 @@ function Stair({ s, x, w, base, h, start, text, ratio }: { s: LadderStep; i: num
 }
 
 function Squares({ steps, unit, currency, title, stepMs = 1600, at, box }: ScaleLadderProps) {
-  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box ?? { y: 160, h: 760 });
+  const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at, 200); const b = useBox(box, { y: 160, h: 760 });
   const starts = useStepStarts(steps, start, stepMs);
   const sides = steps.map((s) => Math.sqrt(Math.max(s.value, 0))); // area-true: side ∝ √value
   // Zoom: the view fits the largest square landed so far; eases between steps.

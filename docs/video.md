@@ -12,7 +12,7 @@ npm test                            # contrast, safe zones, type floors, frame m
 
 `npm run sync` (run by studio, render and test) reads `dist/<brand>/react-native/tokens.*.js`, `brands/<brand>/video.json` and the brand's self-hosted fonts. Build tokens first (`npm run build` at the root). New brands work with no code change; add `brands/<brand>/video.json` only to tune them.
 
-Channel kits built on this: [Bit Explorer](bit-explorer.md) (storyboard JSON in en/hi/te, voice-synced).
+Published pieces: `@studio/video-core`, `video-math`, `video-geo`; review demos in [video-showcase.md](video-showcase.md). Channels (storyboards, voice, brand, avatar, sound) live in their own repos and use [video-platform](https://github.com/yashodharpalkuru/video-platform).
 
 ## Licence: Remotion
 
@@ -102,6 +102,33 @@ Rules:
 2. On-screen text holds for at least 1.5 s plus 0.3 s per word.
 3. Code types on at 40 characters a second, and always finishes within 3.5 s so viewers have time to read it.
 4. At 24 fps, avoid moves faster than 6 frames over large distances (they judder). Prefer 30 fps for screen recordings and 60 fps for scrolling code.
+
+### Meaning-driven motion (video-core `meaning/`, prototype)
+
+Motion comes from what the line says, not from a list of motion types. A run of scenes casts its objects once
+(`cast`: a padlock, a wall, a key) and each scene lists `acts`: `{at, means, actor, to}`. `at` is a voice marker
+(`@lock`), a spoken word (`~break`, `~you#2`, `~holds-0.2`) or seconds. The grammar turns each act into keyframes:
+
+| Means | When the line... | Motion |
+|---|---|---|
+| reveal / hide | introduces or drops a thing | fades up from small and low / fades and sinks |
+| grow / shrink | says more, bigger / less | small dip, swells past the target, settles |
+| count | says a number | ticks to it, slowing at the end |
+| become | says a thing changes | parts morph in a short left-to-right wave |
+| travel | sends, moves, goes | eases out of rest, arrives on the word |
+| join | adds, both, together | slides in and clicks |
+| break / hold | breaks / still holds | strains (shake builds), snaps apart / firms up |
+| stall | is too slow, too high | pushes toward the goal, gives out on the word, slides back |
+| cause | so, because, makes | the cause moves first, the effect 0.18 s later |
+| point | names one part | lifts a little and gets a short mark |
+
+Rules: the hit is the start of the stressed word; one act in focus at a time (an act that overlaps the one before by
+more than 0.15 s plays at half size and is reported, unless marked `ambient`); objects carry across scene cuts with a
+0.7 s glide (`place`), never a cut and redraw; nothing moves on a timer. `MeaningStage` renders a run; `planRun` is
+the pure planner (tests, storyboard checks). Review: `ShowcaseMeaning` (`npm run preview:meaning -- video wall|lock`),
+four quantum scenes from the bit-explorer-studio draft. Voice files are local only (`public/showcase/meaning-local/`).
+
+Real images are actors too: `kind: 'photo'` (a print card) or `'cutout'` (white sticker edge) with `media: {src, w, h, treatment?, focus?}`, `src` from the Media step's picks. `break` tears a photo along a seeded torn edge and pulls the halves apart; `point` underlines it; `become` hands over to a drawn actor (a cutout that turns into the lock). Preview: `npm run preview:meaning -- stills media`.
 
 ## Components
 
