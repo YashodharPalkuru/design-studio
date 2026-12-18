@@ -21,6 +21,7 @@ const GRAIN = GRAIN_TILE(0.85), PAPER = GRAIN_TILE(0.035);
 
 /** Per style. Styles that print or film get grain and paper; screen styles get glow; every style gets a living camera. */
 export const FINISH: Record<string, Finish> = {
+  'comic': { grain: 0.12, paper: 0.14, vignette: 0.4, drift: 0.5, light: { x: 0.28, y: 0.18, color: '#fff1cf', op: 0.3 } },
   'secret-agent': { grain: 0.1, paper: 0.18, vignette: 0.45, drift: 0.6, light: { x: 0.35, y: 0.2, color: '#fff3d6', op: 0.25 } },
   'swiss-grid': { grain: 0.05, paper: 0.08, drift: 0.4, light: { x: 0.2, y: 0.1, color: '#ffffff', op: 0.15 } },
   'word-flash': { grain: 0.08, drift: 0.5, vignette: 0.25 },

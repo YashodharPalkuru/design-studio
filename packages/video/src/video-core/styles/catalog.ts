@@ -63,3 +63,9 @@ SCENE_CATALOG.push(
 
 /** Library styles renamed after 0.11.0; their old names still resolve in sceneOf. */
 export const STYLE_ALIASES: Record<string, string> = { 'hologram-hud': 'holo-spec', 'circuit-board': 'circuit-flow', 'dark-documentary': 'dark-report' };
+SCENE_CATALOG.push(
+  { family: 'worlds', style: 'comic', id: 'reading-row', title: 'Reading row', fits: 'a question, the thing, the answer: a cause and its effect in three panels', intents: ['cause', 'context'], seconds: 5.5, hits: [0.2, 1.9, 3.5, 4.05] },
+  { family: 'worlds', style: 'comic', id: 'big-word', title: 'Big word', fits: 'a single key word or number said aloud', intents: ['punchline', 'focus'], seconds: 4.5, hits: [1.1] },
+  { family: 'worlds', style: 'comic', id: 'side-by-side', title: 'Side by side', fits: 'two things to compare', intents: ['compare'], seconds: 4.5, hits: [0.1, 0.6, 2.2] },
+  { family: 'worlds', style: 'comic', id: 'ink-count', title: 'Ink count', fits: 'a small count said aloud (up to about six)', intents: ['count'], seconds: 4.5, hits: [0.5, 1.05, 1.6, 2.15, 2.7] },
+);
