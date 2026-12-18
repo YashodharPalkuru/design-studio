@@ -13,6 +13,8 @@ const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-seri
 export const COMIC: Look = { id: 'comic', title: 'Comic Explainer', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#0b101c', ground2: '#1a2438', ink: '#15100c', paper: '#f3ead6', accent: '#d4553f', dim: '#e2d3b0' }, feel: { ease: 'overshoot', maxSpeed: 0.25 } };
 const NAVY = '#2b3b5e', SKY = '#cfdbe6', WARM = '#f6c66b';
+/** The presenter's colours on an inked page: warm skin, a navy jumper, ink lines. */
+const INKED = { skin: '#e9b98f', body: '#2b3b5e', pants: '#1a2438', hair: '#15100c', line: '#15100c', shoe: '#15100c', coat: '#fffaf0' };
 
 // ---------------------------------------------------------------- page, panels, lettering
 
@@ -176,19 +178,80 @@ const Prop: React.FC<{ kind: string; x: number; y: number; s?: number; glow?: nu
 
 /** The presenter inside a panel: box in panel px. */
 const Actor: React.FC<{ x: number; y: number; h: number; pose: PoseName; expression?: Expression; facing?: 'left' | 'right'; outfit?: 'casual' | 'lab' }> = ({ x, y, h, pose, expression, facing = 'right', outfit = 'casual' }) => (
-  <Character pose={pose} expression={expression} facing={facing} outfit={outfit} badge={false} at={-5000} box={{ x: x - h * 0.25, y, w: h * 0.5, h }} />
+  <Character pose={pose} expression={expression} facing={facing} outfit={outfit} badge={false} at={-5000} ink tint={INKED} box={{ x: x - h * 0.25, y, w: h * 0.5, h }} />
 );
 
 /** A sky-and-floor backdrop for a panel, so no panel is an empty field. */
-const Room: React.FC<{ w: number; h: number; p: Palette; floor?: number; tone?: string }> = ({ w, h, p, floor = 0.78, tone = SKY }) => (
-  <>
-    <rect width={w} height={h} fill={tone} />
-    <rect width={w} height={h * floor} fill="url(#cx-sky)" opacity={0.45} />
-    <rect y={h * floor} width={w} height={h * (1 - floor)} fill={p.dim} />
-    <path d={`M 0 ${h * floor} L ${w} ${h * floor}`} stroke={p.ink} strokeWidth={6} />
-    <rect y={h * floor} width={w} height={h * (1 - floor)} fill="url(#cx-ink)" opacity={0.18} />
-  </>
-);
+const Room: React.FC<{ w: number; h: number; p: Palette; floor?: number; tone?: string; window?: number; shelf?: number; socket?: number }> = ({ w, h, p, floor = 0.78, tone = SKY, window: win, shelf, socket }) => {
+  const fy = h * floor, L = { stroke: p.ink, strokeWidth: 6, strokeLinejoin: 'round' as const };
+  return (
+    <>
+      <rect width={w} height={h} fill={tone} />
+      <rect width={w} height={fy} fill="url(#cx-sky)" opacity={0.4} />
+      {/* skirting board and floorboards */}
+      <rect y={fy - 22} width={w} height={22} fill={p.paper} {...L} strokeWidth={4} />
+      <rect y={fy} width={w} height={h - fy} fill={p.dim} />
+      {Array.from({ length: 7 }, (_, i) => <path key={i} d={`M ${(i + 0.5) * w / 6 - 60} ${h} L ${(i + 0.5) * w / 6 - 10} ${fy}`} stroke={p.ink} strokeWidth={3} opacity={0.35} />)}
+      <rect y={fy} width={w} height={h - fy} fill="url(#cx-ink)" opacity={0.16} />
+      <path d={`M 0 ${fy} L ${w} ${fy}`} stroke={p.ink} strokeWidth={6} />
+      {win !== undefined && <g transform={`translate(${win} ${h * 0.12})`}>
+        <rect x={10} y={10} width={200} height={230} fill={p.ink} />
+        <rect width={200} height={230} fill="#9fc7e6" {...L} />
+        <rect width={200} height={230} fill="url(#cx-sky)" opacity={0.5} />
+        <path d="M 30 70 q 20 -26 46 -8 q 20 -20 40 4 q 22 2 14 22 l -96 0 q -16 -6 -4 -18 Z" fill="#fffaf0" stroke={p.ink} strokeWidth={4} />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={14 + i * 46} y={150 - (i % 2) * 40} width={34} height={80 + (i % 2) * 40} fill="#5d7396" stroke={p.ink} strokeWidth={3} />)}
+        <path d="M 100 0 L 100 230 M 0 115 L 200 115" stroke={p.ink} strokeWidth={8} />
+        <rect x={-14} y={226} width={228} height={18} fill={p.paper} {...L} strokeWidth={4} />
+      </g>}
+      {shelf !== undefined && <g transform={`translate(${shelf} ${h * 0.2})`}>
+        <rect y={60} width={190} height={16} fill="#a8774f" {...L} strokeWidth={4} />
+        {[[8, 18, '#d4553f'], [30, 12, '#2b3b5e'], [46, 22, '#f6c66b'], [72, 14, '#3c4d72']].map(([x, wd, c], i) => <rect key={i} x={x as number} y={i % 2 ? 6 : 0} width={wd as number} height={i % 2 ? 54 : 60} fill={c as string} stroke={p.ink} strokeWidth={3} />)}
+        <path d="M 120 60 q 10 -40 30 -40 q 20 0 26 40 Z" fill="#7fb07a" stroke={p.ink} strokeWidth={3} />
+      </g>}
+      {socket !== undefined && <g transform={`translate(${socket} ${fy - 120})`}>
+        <rect x={-34} y={-44} width={68} height={88} rx={8} fill="#fffaf0" {...L} strokeWidth={5} />
+        <circle cx={-12} cy={-6} r={6} fill={p.ink} /><circle cx={12} cy={-6} r={6} fill={p.ink} /><rect x={-4} y={14} width={8} height={14} fill={p.ink} />
+      </g>}
+    </>
+  );
+};
+
+/** A charging cable from a wall socket to a phone, with current running along it while `flow` > 0. */
+const Cable: React.FC<{ from: [number, number]; to: [number, number]; t: number; flow: number; p: Palette }> = ({ from, to, t, flow, p }) => {
+  const mx = (from[0] + to[0]) / 2, my = Math.max(from[1], to[1]) + 80, d = `M ${from[0]} ${from[1]} Q ${mx} ${my} ${to[0]} ${to[1]}`;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={p.ink} strokeWidth={14} strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#fffaf0" strokeWidth={6} strokeLinecap="round" />
+      {flow > 0 && <path d={d} fill="none" stroke={WARM} strokeWidth={8} strokeLinecap="round" strokeDasharray="10 26" strokeDashoffset={-t * 90} opacity={flow} />}
+    </g>
+  );
+};
+
+/** The phone opened up: its battery inside fills as power runs in, the cell warms. */
+const PhoneXray: React.FC<{ x: number; y: number; s: number; fill: number; heat: number; t: number; p: Palette }> = ({ x, y, s, fill, heat, t, p }) => {
+  const L = { stroke: p.ink, strokeWidth: 7, strokeLinejoin: 'round' as const };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={205} rx={150} ry={20} fill="#000" opacity={0.3} />
+      <rect x={-110} y={-190} width={220} height={380} rx={34} fill={NAVY} {...L} />
+      <rect x={-92} y={-170} width={184} height={340} rx={20} fill="#1a2438" stroke="#8fa3c4" strokeWidth={3} strokeDasharray="10 8" />
+      {/* board strip with chips across the top */}
+      <rect x={-80} y={-158} width={160} height={70} rx={6} fill="#2f6b4f" {...L} strokeWidth={4} />
+      {[[-62, -146, 36, 26], [-16, -150, 50, 38], [44, -140, 24, 20]].map(([a, b, c, d], i) => <rect key={i} x={a} y={b} width={c} height={d} fill="#15100c" stroke="#8fa3c4" strokeWidth={2} />)}
+      {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${-74 + i * 28} -96 l 0 -8`} stroke={WARM} strokeWidth={3} />)}
+      {/* the battery cell */}
+      <rect x={-72} y={-70} width={144} height={220} rx={12} fill="#e2d3b0" {...L} strokeWidth={5} />
+      <rect x={-60} y={138 - 196 * clamp(fill)} width={120} height={196 * clamp(fill)} rx={6} fill={heat > 0.4 ? p.accent : '#7fbf6a'} />
+      <rect x={-60} y={-58} width={120} height={196} rx={6} fill="url(#cx-ink)" opacity={0.15} />
+      <path d="M 10 -30 L -22 40 L 4 40 L -12 104 L 30 20 L 2 20 Z" fill={WARM} {...L} strokeWidth={4} />
+      <text x={0} y={-82} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={26} fill="#fffaf0">{Math.round(clamp(fill) * 100)}%</text>
+      {/* port and incoming charge */}
+      <rect x={-26} y={176} width={52} height={14} rx={5} fill="#8fa3c4" stroke={p.ink} strokeWidth={4} />
+      {heat > 0 && Array.from({ length: 4 }, (_, i) => <path key={i} d={`M ${-90 + i * 60} ${-215 - ((t * 60 + i * 20) % 40)} q 14 -22 0 -44 q -14 -22 0 -44`} fill="none" stroke={p.accent} strokeWidth={8} strokeLinecap="round" opacity={heat * 0.8} />)}
+    </g>
+  );
+};
 
 // ---------------------------------------------------------------- scenes
 
@@ -205,10 +268,12 @@ const ReadingRow: React.FC<SceneProps> = ({ palette, at = 0, title = 'HOT!', sub
   return (
     <Page p={p} cx={lerp(cx, W / 2, inOut(end))} cy={lerp(Y + PH / 2, H / 2, inOut(end))} zoom={lerp(zoom, 1, inOut(end))}>
       <Panel x={X[0]} y={Y} w={PW} h={PH} on={beats[0] - 0.2} t={t} p={p}
-        art={<Room w={PW} h={PH} p={p} />}
-        cast={<Actor x={PW * 0.42} y={PH * 0.3} h={PH * 0.6} pose="think" expression="curious" />}
+        art={<Room w={PW} h={PH} p={p} window={300} socket={470} />}
+        cast={<Actor x={PW * 0.34} y={PH * 0.3} h={PH * 0.6} pose="think" expression="curious" />}
         over={<>
-          <Prop kind={label} x={PW * 0.8} y={PH * 0.66} s={0.42} p={p} glow={0} />
+          <Cable from={[470, PH * 0.78 - 106]} to={[PW * 0.76, PH * 0.7 + 70]} t={t} flow={clamp((t - beats[0] - 0.5) / 0.4)} p={p} />
+          <Prop kind={label} x={PW * 0.76} y={PH * 0.7} s={0.36} p={p} glow={clamp((t - beats[0] - 0.6) / 0.3)} />
+          <Letter x={PW * 0.66} y={PH * 0.52} text="ZZT" size={40} u={(t - beats[0] - 0.7) / 0.25} fill={WARM} ink={p.ink} rot={-12} />
           <Caption x={18} y={18} text={items[0]} u={(t - beats[0]) / 1.2} p={p} size={36} max={500} />
           <Balloon x={PW * 0.48} y={PH * 0.25} text={sub} tx={PW * 0.4} ty={PH * 0.33} u={(t - beats[0] - 0.7) / 0.35} p={p} size={38} />
         </>} />
@@ -216,12 +281,14 @@ const ReadingRow: React.FC<SceneProps> = ({ palette, at = 0, title = 'HOT!', sub
         art={<><rect width={PW} height={PH} fill="#1c2742" /><rect width={PW} height={PH} fill="url(#cx-page)" opacity={0.6} />
           <Rays cx={PW / 2} cy={PH * 0.52} r0={220} r1={700} u={(t - beats[1]) / 0.4} ink="#3c4d72" /></>}
         over={<>
-          <Prop kind={label} x={PW / 2} y={PH * 0.52} s={1.05} p={p} glow={clamp((t - beats[1] - 0.3) / 0.6)} heat={clamp((t - beats[1] - 1) / 0.5) * 0.6} />
-          {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3) % 1; return t > beats[1] + 0.2 && <path key={i} d={`M ${PW / 2 - 18} ${PH - 60 - v * 200} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
+          {label === 'phone'
+            ? <PhoneXray x={PW / 2 - 9} y={PH * 0.56} s={1.15} fill={0.15 + 0.75 * clamp((t - beats[1] - 0.2) / 1.4)} heat={clamp((t - beats[1] - 0.9) / 0.5)} t={t} p={p} />
+            : <Prop kind={label} x={PW / 2} y={PH * 0.52} s={1.05} p={p} glow={clamp((t - beats[1] - 0.3) / 0.6)} heat={clamp((t - beats[1] - 1) / 0.5) * 0.6} />}
+          {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3) % 1; return t > beats[1] + 0.2 && <path key={i} d={`M ${PW / 2 - 27} ${PH - 30 - v * 60} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
           <Caption x={18} y={18} text={items[1]} u={(t - beats[1]) / 1.2} p={p} size={36} max={500} />
         </>} />
       <Panel x={X[2]} y={Y} w={PW} h={PH} on={beats[2] - 0.25} t={t} p={p}
-        art={<><Room w={PW} h={PH} p={p} tone="#f2c9a8" /><Rays cx={PW / 2} cy={PH * 0.42} r0={180} r1={650} u={(t - beats[2] - 0.2) / 0.3} ink={p.accent} /></>}
+        art={<><Room w={PW} h={PH} p={p} tone="#f2c9a8" shelf={320} /><Rays cx={PW / 2} cy={PH * 0.42} r0={180} r1={650} u={(t - beats[2] - 0.2) / 0.3} ink={p.accent} /></>}
         cast={<Actor x={PW * 0.5} y={PH * 0.34} h={PH * 0.58} pose="wow" expression="surprised" facing="left" />}
         over={<>
           <Prop kind={label} x={PW * 0.22} y={PH * 0.72} s={0.36} p={p} glow={1} heat={1} />
@@ -241,7 +308,7 @@ const BigWord: React.FC<SceneProps> = ({ palette, at = 0, title = '1 BILLION', s
   return (
     <Page p={p} zoom={zoom} cx={W / 2 + 20} cy={H / 2}>
       <Panel x={70} y={60} w={1780} h={960} on={-1} t={t} p={p}
-        art={<><Room w={1780} h={960} p={p} floor={0.82} tone="#f6e3c4" /><Rays cx={1150} cy={390} r0={260} r1={1300} u={(t - land) / 0.25} ink={p.ink} /></>}
+        art={<><Room w={1780} h={960} p={p} floor={0.82} tone="#f6e3c4" window={1500} shelf={60} /><Rays cx={1150} cy={390} r0={260} r1={1300} u={(t - land) / 0.25} ink={p.ink} /></>}
         cast={<Actor x={330} y={250} h={640} pose="point" expression="grin" outfit="lab" />}
         over={<>
           <Prop kind={label} x={640} y={660} s={0.55} p={p} glow={clamp((t - land) / 0.3)} />
@@ -285,7 +352,7 @@ const InkCount: React.FC<SceneProps> = ({ palette, at = 0, title = '4 STEPS', it
   return (
     <Page p={p} zoom={1.03}>
       <Panel x={90} y={70} w={1740} h={940} on={-1} t={t} p={p}
-        art={<><Room w={1740} h={940} p={p} floor={0.86} tone="#f3e6cf" /></>}
+        art={<><Room w={1740} h={940} p={p} floor={0.86} tone="#f3e6cf" shelf={1240} /></>}
         cast={<Actor x={1500} y={290} h={580} pose={t > done ? 'thumbsUp' : 'explain'} expression={t > done ? 'grin' : 'smile'} facing="left" />}
         over={<>
           {list.map((s, i) => {
