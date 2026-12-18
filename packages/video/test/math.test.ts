@@ -103,3 +103,39 @@ test('maths demo storyboard validates; bad formula is caught', () => {
   const bad = structuredClone(story); bad.scenes[1].props.plots[0].fn = '2*x +';
   assert.equal(Story.safeParse(bad).success, false);
 });
+
+test('maths 3D demo storyboard (π ticks, warp, surface, physics) validates; bad xy formula is caught', () => {
+  const story = JSON.parse(readFileSync(new URL('../src/showcase/stories/math-3d.json', import.meta.url), 'utf8'));
+  const r = Story.safeParse(story); assert.ok(r.success, r.success ? '' : JSON.stringify(r.error.issues.slice(0, 3)));
+  const bad = structuredClone(story); bad.scenes[1].props.steps[1].fx = 'x + sin(';
+  assert.equal(Story.safeParse(bad).success, false);
+});
+
+import { axisTicks, piTex, stepTicks } from '../src/video-math/plot.ts';
+import { warpAt, matMap, warpPoints } from '../src/video-math/warp.ts';
+import { fn2Of, checkExpr2 } from '../src/video-math/expr.ts';
+
+test('π ticks: labels reduce and land on multiples of π/2', () => {
+  assert.equal(piTex(1, 1), '\\pi'); assert.equal(piTex(2, 2), '\\pi'); assert.equal(piTex(3, 2), '\\frac{3\\pi}{2}'); assert.equal(piTex(-1, 4), '-\\frac{\\pi}{4}'); assert.equal(piTex(0, 3), '0');
+  const t = axisTicks(0, 4 * Math.PI, 'pi', () => []);
+  assert.deepEqual(t.map((k) => k.tex), ['0', '\\pi', '2\\pi', '3\\pi', '4\\pi'], 'the end of a 0..4π axis gets its tick despite float error');
+  assert.equal(axisTicks(-Math.PI, Math.PI, 'pi/2', () => []).length, 5);
+  assert.deepEqual(stepTicks(-1, 1, 0.5), [-1, -0.5, 0, 0.5, 1]);
+  assert.deepEqual(axisTicks(0, 10, undefined, () => [0, 5, 10]).map((k) => k.tex), ['0', '5', '10'], 'no step keeps round-number ticks');
+});
+
+test('warp: steps are absolute maps blended in order', () => {
+  const shear = matMap([1, 1, 0, 1]); const w = (x: number, y: number): [number, number] => [x + Math.sin(y), y];
+  const steps = [{ map: shear, start: 0, dur: 10 }, { map: w, start: 20, dur: 10 }];
+  const lin = (u: number) => u;
+  assert.deepEqual(warpAt(-1, steps, lin)(1, 1), [1, 1], 'before: identity');
+  assert.deepEqual(warpAt(5, steps, lin)(1, 1), [1.5, 1], 'half way to the shear');
+  assert.deepEqual(warpAt(15, steps, lin)(1, 1), [2, 1], 'held at the shear');
+  const end = warpAt(30, steps, lin)(1, 2); assert.ok(Math.abs(end[0] - (1 + Math.sin(2))) < 1e-12, 'second step maps the ORIGINAL point');
+  assert.equal(warpPoints((k) => [k, 0], (x, y) => [x, y], { cx: 100, cy: 50, unit: 10 }, 2), '100.0,50.0 105.0,50.0 110.0,50.0', 'y up into px');
+});
+
+test('formulas in x and y', () => {
+  assert.equal(fn2Of('x + sin(y)')(1, 0), 1); assert.equal(fn2Of('x*y/4')(2, 2), 1);
+  assert.equal(checkExpr2('x + y'), null); assert.match(checkExpr2('x +') ?? '', /x \+/);
+});

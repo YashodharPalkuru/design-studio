@@ -8,21 +8,24 @@ import { smooth, span, thereAndBack } from './rate.ts';
 import { MATH, toneColor, type MathTone } from './colors.ts';
 const SW = (k: keyof typeof MATH.stroke) => tokens.stroke[MATH.stroke[k]];
 import { Tex } from './Equation.tsx';
-import { axesMap, plotPath } from './plot.ts';
+import { axesMap, plotPath, axisTicks, type TickStep } from './plot.ts';
 import { fillReadout } from './expr.ts';
-export { axesMap, plotPath } from './plot.ts';
+export { axesMap, plotPath, axisTicks, piTex, stepTicks, type TickStep } from './plot.ts';
 
 type Map = { sx: (v: number) => number; sy: (v: number) => number; ux: (v: number) => number; uy: (v: number) => number; x: [number, number]; y: [number, number] };
 const AxesCtx = createContext<Map | null>(null);
 export const useAxes = () => { const m = useContext(AxesCtx); if (!m) throw new Error('Put plots inside <Axes>'); return m; };
 
-export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, children }: { x: [number, number]; y: [number, number]; box: { x: number; y: number; w: number; h: number }; at?: At; ms?: number; grid?: boolean; labels?: boolean; children?: React.ReactNode }) {
+export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, xStep, yStep, children }: { x: [number, number]; y: [number, number]; box: { x: number; y: number; w: number; h: number }; at?: At; ms?: number; grid?: boolean; labels?: boolean;
+  /** Tick spacing: a number or 'pi' | 'pi/2' | 'pi/3' | 'pi/4' (labels read π, π/2...). Default: round numbers. */
+  xStep?: TickStep; yStep?: TickStep; children?: React.ReactNode }) {
   const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at);
   const { ux, uy } = axesMap(x, y, box);
   const map: Map = { ux, uy, sx: (v) => t.px(ux(v)), sy: (v) => t.px(uy(v)), x, y };
   const p = span(frame, start, t.ms(ms));
   const X0 = map.sx(Math.max(x[0], Math.min(0, x[1]))), Y0 = map.sy(Math.max(y[0], Math.min(0, y[1])));
-  const tx = ticks(x[0], x[1], 8).values, ty = ticks(y[0], y[1], 6).values;
+  const TX = axisTicks(x[0], x[1], xStep, (a, b) => ticks(a, b, 8).values), TY = axisTicks(y[0], y[1], yStep, (a, b) => ticks(a, b, 6).values);
+  const tx = TX.map((k) => k.v), ty = TY.map((k) => k.v);
   const L = t.px(box.w), H = t.px(box.h);
   const sw = t.px(SW('axis'));
   return (
@@ -42,8 +45,8 @@ export function Axes({ x, y, box, at, ms = 1200, grid = true, labels = true, chi
         </g>
       </svg>
       {labels && p > 0.5 && <>
-        {tx.filter((v) => v !== 0).map((v) => <Tex key={`lx${v}`} tex={String(v)} x={ux(v)} y={uy(Math.max(y[0], Math.min(0, y[1]))) + 48} size={MATH.size.tick} color="ink2" opacity={smooth((p - 0.5) / 0.5)} />)}
-        {ty.filter((v) => v !== 0).map((v) => <Tex key={`ly${v}`} tex={String(v)} x={ux(Math.max(x[0], Math.min(0, x[1]))) - 26} y={uy(v)} size={MATH.size.tick} color="ink2" anchor="right" opacity={smooth((p - 0.5) / 0.5)} />)}
+        {TX.filter((k) => k.v !== 0).map(({ v, tex }) => <Tex key={`lx${v}`} tex={tex} x={ux(v)} y={uy(Math.max(y[0], Math.min(0, y[1]))) + 48} size={MATH.size.tick} color="ink2" opacity={smooth((p - 0.5) / 0.5)} />)}
+        {TY.filter((k) => k.v !== 0).map(({ v, tex }) => <Tex key={`ly${v}`} tex={tex} x={ux(Math.max(x[0], Math.min(0, x[1]))) - 26} y={uy(v)} size={MATH.size.tick} color="ink2" anchor="right" opacity={smooth((p - 0.5) / 0.5)} />)}
       </>}
       {children}
     </AxesCtx.Provider>

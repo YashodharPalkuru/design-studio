@@ -13,3 +13,9 @@ Separate from the core because three.js and MapLibre are large and need GPU-frie
 npm i @studio/video-core@npm:@<owner>/video-core @studio/video-geo@npm:@<owner>/video-geo
 ```
 Wrap components in the core's `VideoProvider`.
+
+## Maths surfaces and physics (18 Dec 2026)
+
+- `Surface3D`: z = f(x, y) as a shaded, height-coloured surface with wire grid and arrowed axes; rises from flat, orbiting camera.
+- `PhysicsScene` / `simulate`: rigid bodies (box, ball, cylinder) that fall, roll, bounce and collide. Simulated up front with Rapier's deterministic build (`@dimforge/rapier3d-deterministic-compat`, Apache-2.0, installed with this package), one fixed step per frame, so every render tab and re-render gets identical frames. react-three-rapier is not used: it steps in real time.
+

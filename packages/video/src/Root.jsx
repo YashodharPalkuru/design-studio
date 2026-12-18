@@ -15,6 +15,7 @@ import { RichSheet, RICH_FRAMES } from './showcase/demos/RichSheet.tsx';
 import { PartsReel } from './showcase/demos/PartsReel.tsx';
 import { MeaningDemo, meaningFrames } from './showcase/demos/MeaningDemo.tsx';
 import templates from './showcase/stories/templates.json';
+import math3d from './showcase/stories/math-3d.json';
 
 const F = videoTokens.format;
 const brandProps = { brand: 'monodot', mode: undefined, guides: false };
@@ -43,6 +44,8 @@ export function Root() {
       <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ page: 0 }} />
       <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{}} />
       <Composition id="ShowcaseTemplates" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: templates, lang: 'en', voice: 'auto' }} />
+      {/* Maths pieces added 18 Dec: pi ticks, warp grid, 3D surface, physics (review only). */}
+      <Composition id="ShowcaseMath3D" component={StoryVideo} calculateMetadata={calculateStoryMetadata} width={1920} height={1080} fps={30} durationInFrames={900} defaultProps={{ story: math3d, lang: 'en', voice: 'auto' }} />
       {/* video-core motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
       {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
       <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
