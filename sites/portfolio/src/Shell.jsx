@@ -61,7 +61,7 @@ export function Shell({ children }) {
         <Container>
           <Divider />
           <Stack direction="row" justify="space-between" wrap gap={3}>
-            <Text variant="caption" tone="secondary">© 2026 {person.name} · <span className="pf-nowrap">Built with Monodot</span></Text>
+            <Text variant="caption" tone="secondary">© 2026 {person.name}<span className="pf-sep" aria-hidden="true"> · </span><span className="pf-nowrap pf-built">Built with Monodot</span></Text>
             <Stack direction="row" gap={4} wrap>
               {feed && <a className="pf-foot-a" href={href('rss.xml')}>RSS</a>}
               <Text variant="caption" tone="secondary">{person.location}</Text>

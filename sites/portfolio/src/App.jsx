@@ -172,7 +172,7 @@ export default function App({ posts = [] }) {
                 <Stack gap={5}>
                   <Stack direction="row" gap={2} align="start" className="pf-eyebrow">
                     <span className="pf-now" role="img" aria-label="Currently" />
-                    <Text variant="label" tone="secondary">{person.eyebrow}</Text>
+                    <Text variant="label" tone="secondary">{person.eyebrow.split(' · ').map((part, i) => <span key={part}>{i ? ' · ' : ''}<span className="pf-nowrap">{part}</span></span>)}</Text>
                   </Stack>
                   <Text variant="headline-l" as="h1" id="hero-h" className="pf-h1">
                     <span className="pf-name">{person.name}<span className="md-visually-hidden">: </span></span>

@@ -142,7 +142,7 @@ export const experience = [
 
 export const awards = [
   { value: '#1', title: 'ADP India Hackathon', body: 'First place in India, then one of 10 teams in the global round.' },
-  { value: '3×', title: 'Best Employee of the Month', body: 'ADP.' },
+  { value: '3×', title: 'Best Employee of the Month', body: 'ADP' },
 ];
 
 export const pillars = [

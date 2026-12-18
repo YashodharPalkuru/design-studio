@@ -207,7 +207,8 @@ html, body { overflow-x: clip; }
 #root > main { flex: 1 0 auto; }
 /* Headings break into even lines; paragraphs avoid a lone last word. */
 .pf-h1, .pf-section-head .md-text-headline-m, .pf-blog-head .md-text-headline-l, .md-text-headline-m { text-wrap: balance; }
-.pf-lede, .pf-lede-s, .pf-prose, .pf-points li, .pf-run-line span { text-wrap: pretty; }
+.pf-lede, .pf-lede-s, .pf-prose, .pf-points li, .pf-run-line span, .pf-section p, .pf-stat p, .pf-soon { text-wrap: pretty; }
+.md-text-heading { text-wrap: balance; }
 .pf-h1 { max-width: 17ch; }
 .pf-nowrap { white-space: nowrap; }
 /* Hero eyebrow: the dot stays on the first line of the label. */
@@ -234,3 +235,4 @@ html.js .pf-run-line:not(.is-on) { opacity: 0; transform: translateY(var(--space
 .pf-foot-a { display: inline-flex; align-items: center; min-height: var(--space-6); }
 .pf-links .md-link { display: inline-flex; align-items: center; min-height: var(--size-touch-min); }
 .pf-skip:focus-visible, .pf-foot-a:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); border-radius: var(--radius-sm); }
+@media (max-width: 599.98px) { .pf-sep { display: none; } .pf-built { display: block; } }
