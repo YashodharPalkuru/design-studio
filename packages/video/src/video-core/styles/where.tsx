@@ -1,0 +1,330 @@
+// Where family: a place on Earth, a route, a network.
+//   Orbit View  a globe turns to the place, then zooms in steps to street level with a reticle lock; a measured line
+//               between two places with a running distance
+//   Map Story   a route draws across a printed map city by city; regions fill one by one with their values
+//   Metro Map   a transit network grows line by line; a ride along one line, station by station
+import React from 'react';
+import { MAPS } from '../maps/index.ts';
+import { project } from '../maps/projection.ts';
+import { WORLD_LAND } from './data/world-land.ts';
+import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+
+const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
+const RAD = Math.PI / 180;
+
+// ------------------------------------------------------------------ Orbit View
+export const ORBIT_VIEW: Look = { id: 'orbit-view', title: 'Orbit View', fonts: { display: MONO, text: INTER, mono: MONO },
+  palette: { ground: '#070b14', ground2: '#16213a', ink: '#e8eef8', paper: '#f4efe3', accent: '#ff5a3c', dim: '#4d5c7a' }, feel: { ease: 'stepped', maxSpeed: 0.3 } };
+
+/** Orthographic projection centred on (lon0, lat0), globe radius r px: [x, y, visible]. */
+const ortho = (lon0: number, lat0: number, r: number) => {
+  const s0 = Math.sin(lat0 * RAD), c0 = Math.cos(lat0 * RAD);
+  return (lon: number, lat: number): [number, number, boolean] => {
+    const l = (lon - lon0) * RAD, p = lat * RAD, cp = Math.cos(p);
+    const cosc = s0 * Math.sin(p) + c0 * cp * Math.cos(l);
+    return [W / 2 + r * cp * Math.sin(l), H / 2 - r * (c0 * Math.sin(p) - s0 * cp * Math.cos(l)), cosc > 0];
+  };
+};
+/** Land as fill + coast paths. Points on the far side are pushed onto the globe's edge for the fill, so a ring that
+ *  wraps behind the horizon still fills the right area (no chords); the coast line is drawn only where visible. */
+const landPaths = (pr: ReturnType<typeof ortho>, r: number) => WORLD_LAND.map((ring) => {
+  let fill = '', coast = '', pen = false;
+  for (let i = 0; i < ring.length; i += 2) {
+    let [x, y, v] = pr(ring[i], ring[i + 1]);
+    if (!v) { const dx = x - W / 2, dy = y - H / 2, k = r / (Math.hypot(dx, dy) || 1); x = W / 2 + dx * k; y = H / 2 + dy * k; }
+    fill += `${fill ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    if (v) { coast += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; pen = true; } else pen = false;
+  }
+  return { fill: fill && fill + 'Z', coast };
+});
+const Land: React.FC<{ pr: ReturnType<typeof ortho>; r: number; ink: string; op?: number }> = ({ pr, r, ink, op = 1 }) => {
+  const paths = landPaths(pr, r);
+  return <g opacity={op}>
+    <g fill="#22314f" stroke="none">{paths.map((d, i) => d.fill && <path key={i} d={d.fill} />)}</g>
+    <g fill="none" stroke={ink} strokeWidth={2.4} strokeLinejoin="round">{paths.map((d, i) => d.coast && <path key={i} d={d.coast} />)}</g>
+  </g>;
+};
+const fmtLL = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4)}°${v >= 0 ? pos : neg}`;
+const KM_PER_DEG = 111.32;
+const haversine = (a: [number, number], b: [number, number]) => {
+  const [l1, p1] = [a[0] * RAD, a[1] * RAD], [l2, p2] = [b[0] * RAD, b[1] * RAD];
+  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+};
+
+/** A town seen from above: blocks thinning out from the centre, a grid of roads, one marked site. Units are km. */
+const Town: React.FC<{ kpp: number; op: number; p: { ink: string; dim: string; ground2: string } }> = ({ kpp, op, p }) => {
+  if (op <= 0) return null;
+  const P = (x: number, y: number) => [W / 2 + x / kpp, H / 2 + y / kpp];
+  const blocks: React.ReactNode[] = [];
+  for (let i = 0; i < 520; i++) {
+    const r = 14 * Math.pow(rnd(i * 3 + 1), 1.8), a = rnd(i * 3 + 2) * Math.PI * 2;
+    const bx = Math.cos(a) * r, by = Math.sin(a) * r, s = 0.08 + 0.14 * rnd(i);
+    const [X, Y] = P(bx, by), w = s / kpp;
+    if (w < 0.6 || X < -50 || X > W + 50 || Y < -50 || Y > H + 50) continue;
+    blocks.push(<rect key={i} x={X} y={Y} width={w} height={w * (0.6 + rnd(i + 9) * 0.8)} />);
+  }
+  const roads: React.ReactNode[] = [];
+  for (let i = -8; i <= 8; i++) {
+    const [a1, b1] = P(i * 0.9, -20), [a2, b2] = P(i * 0.9 + 1.2, 20), [c1, d1] = P(-20, i * 0.9), [c2, d2] = P(20, i * 0.9 - 0.8);
+    roads.push(<line key={`v${i}`} x1={a1} y1={b1} x2={a2} y2={b2} />, <line key={`h${i}`} x1={c1} y1={d1} x2={c2} y2={d2} />);
+  }
+  const [sx, sy] = P(-0.35, -0.25);
+  return (
+    <g opacity={op}>
+      <g stroke={p.dim} strokeWidth={Math.max(1, 0.03 / kpp)} opacity={0.7}>{roads}</g>
+      <g fill="none" stroke={p.ink} strokeWidth={1.6} opacity={0.5}>{blocks}</g>
+      <rect x={sx} y={sy} width={0.7 / kpp} height={0.5 / kpp} fill={p.ground2} stroke={p.ink} strokeWidth={4} />
+    </g>
+  );
+};
+
+const HudFrame: React.FC<{ p: { ink: string; dim: string; accent: string }; lines: [string, string, string, string]; alert?: string }> = ({ p, lines, alert }) => (
+  <g fontFamily={MONO} fontWeight={700} fill={p.ink}>
+    <path d="M 60 150 V 60 H 150 M 1770 60 H 1860 V 150 M 60 930 V 1020 H 150 M 1860 930 V 1020 H 1770" stroke={p.ink} strokeWidth={6} fill="none" />
+    <text x={92} y={118} fontSize={36}>{lines[0]}</text>
+    <text x={92} y={164} fontSize={30} fill={p.dim}>{lines[1]}</text>
+    <text x={1828} y={118} fontSize={36} textAnchor="end">{lines[2]}</text>
+    <text x={1828} y={164} fontSize={36} textAnchor="end">{lines[3]}</text>
+    {alert && <g><rect x={W / 2 - 190} y={968} width={380} height={56} fill={p.accent} /><text x={W / 2} y={1008} textAnchor="middle" fontSize={34} fill="#fff">{alert}</text></g>}
+  </g>
+);
+
+const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17.44], title = 'HYDERABAD', sub = 'INDIA' }) => {
+  const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
+  const [lon, lat] = [values[0] ?? 0, values[1] ?? 0];
+  // establish: the globe turns to the place; focus: stepped zooms that snap; reveal: the town fades in
+  const turn = ramp(t, 0, 1.6, inOut);
+  const lon0 = lerp(lon - 75, lon, turn), lat0 = lerp(lat - 20, lat, turn);
+  const steps: [number, number][] = [[1.9, 4200], [2.9, 42000], [3.9, 900000]];
+  let logR = Math.log(380), moving = 0;
+  for (const [s, r] of steps) { const u = ramp(t, s, 0.75, inOut); if (u <= 0) break; logR = lerp(logR, Math.log(r), u); if (u < 1) moving = Math.sin(u * Math.PI); }
+  const R = Math.exp(logR), pr = ortho(lon0, lat0, R), kpp = 6371 / R;
+  const landOp = 1 - clamp((R - 30000) / 30000), townOp = clamp((R - 20000) / 60000);
+  const lock = ramp(t, 1.7, 0.35, back), label = ramp(t, 4.8, 0.4);
+  const frameKm = kpp * W;
+  const grat: string[] = [];
+  const step = R < 3000 ? 15 : R < 30000 ? 2 : 0.2;
+  // only the visible part of the grid: half the frame diagonal in degrees, plus a margin (whole globe when zoomed out)
+  const half = Math.min(180, ((Math.hypot(W, H) / 2 / R) * 180) / Math.PI * 1.5 + step);
+  const snap = (v: number) => Math.floor(v / step) * step;
+  const gLo = Math.max(-90, snap(lat0 - half)), gHi = Math.min(90, lat0 + half);
+  const oLo = half >= 180 ? -180 : snap(lon0 - half / Math.max(0.2, Math.cos((lat0 * Math.PI) / 180))), oHi = half >= 180 ? 180 : lon0 + half / Math.max(0.2, Math.cos((lat0 * Math.PI) / 180));
+  const subO = Math.max(step / 4, (oHi - oLo) / 240), subG = Math.max(step / 4, (gHi - gLo) / 240);
+  for (let g = gLo; g <= gHi; g += step) { let d = ''; for (let o = oLo; o <= oHi; o += subO) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
+  for (let o = oLo; o < oHi; o += step) { let d = ''; for (let g = Math.max(-88, gLo); g <= Math.min(88, gHi); g += subG) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
+  const nice = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((v) => v / kpp > 200) ?? 5000;
+  return (
+    <Stage bg={p.ground}>
+      <defs><radialGradient id="ov-atm" cx="50%" cy="50%" r="50%"><stop offset="88%" stopColor={p.ground2} stopOpacity={0} /><stop offset="100%" stopColor="#5b8cff" stopOpacity={0.35} /></radialGradient></defs>
+      {R < 2000 && <circle cx={W / 2} cy={H / 2} r={R * 1.08} fill="url(#ov-atm)" />}
+      <circle cx={W / 2} cy={H / 2} r={Math.min(R, 5e6)} fill={p.ground2} opacity={R < 2000 ? 1 : 0.6} />
+      <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
+      <Land pr={pr} r={R} ink={p.ink} op={landOp} />
+      <Town kpp={kpp} op={townOp} p={p} />
+      {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
+        <circle r={78} />
+        <path d="M -140 0 H -92 M 92 0 H 140 M 0 -140 V -92 M 0 92 V 140" />
+        <path d="M -170 -170 h 52 M -170 -170 v 52 M 170 -170 h -52 M 170 -170 v 52 M -170 170 h 52 M -170 170 v -52 M 170 170 h -52 M 170 170 v -52" />
+        <circle r={9} fill={p.accent} />
+      </g>
+      {label > 0 && <g opacity={label} transform={`translate(${lerp(30, 0, label)} 0)`}>
+        <line x1={1010} y1={470} x2={1150} y2={330} stroke={p.accent} strokeWidth={5} />
+        <rect x={1150} y={230} width={600} height={140} fill={p.accent} />
+        <text x={1180} y={292} fontFamily={MONO} fontWeight={700} fontSize={56} fill="#fff">{title}</text>
+        <text x={1180} y={345} fontFamily={MONO} fontWeight={700} fontSize={34} fill="#fff">{`${sub} · ${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`}</text>
+      </g>}
+      <HudFrame p={p} lines={['ORBIT VIEW', `FRAME ${frameKm >= 10 ? Math.round(frameKm).toLocaleString('en-US') : frameKm.toFixed(1)} KM`, fmtLL(lat0, 'N', 'S'), fmtLL(lon0, 'E', 'W')]} alert={moving > 0.1 ? 'ACQUIRING' : undefined} />
+      <g transform="translate(1828 1000)" fontFamily={MONO} fontWeight={700} fill={p.ink}>
+        <line x1={-nice / kpp} x2={0} y1={-50} y2={-50} stroke={p.ink} strokeWidth={6} />
+        <line x1={-nice / kpp} x2={-nice / kpp} y1={-66} y2={-34} stroke={p.ink} strokeWidth={6} /><line x1={0} x2={0} y1={-66} y2={-34} stroke={p.ink} strokeWidth={6} />
+        <text x={0} y={-2} textAnchor="end" fontSize={32}>{`${nice.toLocaleString('en-US')} KM`}</text>
+      </g>
+    </Stage>
+  );
+};
+
+const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.39, 77.59, 12.97], items = ['HYDERABAD', 'BENGALURU'] }) => {
+  const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
+  const a: [number, number] = [values[0], values[1]], b: [number, number] = [values[2], values[3]];
+  const km = haversine(a, b), cLon = (a[0] + b[0]) / 2, cLat = (a[1] + b[1]) / 2;
+  const R = (6371 / (km * 4.2)) * W * 0.9 * (1 + 0.03 * inOut(t / 6));
+  const pr = ortho(cLon, cLat, R);
+  const [ax, ay] = pr(a[0], a[1]), [bx, by] = pr(b[0], b[1]);
+  const u = ramp(t, 0.8, 2.2, inOut), hx = lerp(ax, bx, u), hy = lerp(ay, by, u);
+  const len = Math.hypot(bx - ax, by - ay), nx = (by - ay) / len, ny = -(bx - ax) / len;
+  const ticks = Math.floor(km / 50);
+  return (
+    <Stage bg={p.ground}>
+      <Land pr={pr} r={R} ink={p.ink} />
+      {Array.from({ length: ticks }, (_, i) => { const f = ((i + 1) * 50) / km; if (f > u) return null; const x = lerp(ax, bx, f), y = lerp(ay, by, f), k = (i + 1) % 2 ? 14 : 26; return <line key={i} x1={x - nx * k} y1={y - ny * k} x2={x + nx * k} y2={y + ny * k} stroke={p.accent} strokeWidth={5} />; })}
+      <line x1={ax} y1={ay} x2={hx} y2={hy} stroke={p.accent} strokeWidth={7} />
+      {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {
+        const on = ramp(t, s as number, 0.3, back);
+        return <g key={i} opacity={clamp(on)}><circle cx={x as number} cy={y as number} r={16 * on} fill={p.accent} /><circle cx={x as number} cy={y as number} r={34 * on} fill="none" stroke={p.ink} strokeWidth={4} />
+          <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{n as string}</text></g>;
+      })}
+      <g opacity={ramp(t, 0.8, 0.3)}><rect x={hx - 380} y={hy - 42} width={330} height={84} fill={p.accent} />
+        <text x={hx - 360} y={hy + 16} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>
+      <HudFrame p={p} lines={['RANGE', 'STRAIGHT LINE', fmtLL(cLat, 'N', 'S'), fmtLL(cLon, 'E', 'W')]} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Map Story
+export const MAP_STORY: Look = { id: 'map-story', title: 'Map Story', fonts: { display: SERIF, text: INTER, mono: MONO },
+  palette: { ground: '#efe7d6', ground2: '#e2d6bd', ink: '#2a2620', paper: '#f8f2e4', accent: '#c8402c', dim: '#a49980' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
+
+const CITIES: Record<string, [number, number]> = { Delhi: [77.21, 28.61], Mumbai: [72.88, 19.08], Hyderabad: [78.48, 17.39], Bengaluru: [77.59, 12.97], Chennai: [80.27, 13.08], Kolkata: [88.36, 22.57], Pune: [73.86, 18.52] };
+
+const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'Hyderabad', 'Bengaluru', 'Chennai'], title = 'The route' }) => {
+  const t = useT(at), p = usePalette(MAP_STORY, palette);
+  const map = MAPS.india, [, , vw, vh] = map.viewBox;
+  const s = (H * 0.92) / vh, ox = W * 0.62 - (vw * s) / 2, oy = H * 0.04;
+  const pts = items.map((c) => { const ll = CITIES[c] ?? [78, 20]; const [x, y] = project(map, ll[0], ll[1]); return [ox + x * s, oy + y * s] as [number, number]; });
+  const legs = pts.length - 1, per = 1.2, u = clamp((t - 0.6) / (legs * per));
+  const k = Math.min(legs - 1, Math.floor(u * legs)), f = u * legs - k;
+  const head = u >= 1 ? pts[legs] : [lerp(pts[k][0], pts[k + 1][0], inOut(f)), lerp(pts[k][1], pts[k + 1][1], inOut(f))];
+  let d = `M ${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= Math.min(legs, k + (u >= 1 ? 1 : 0)); i++) d += ` L ${pts[i][0]} ${pts[i][1]}`; d += ` L ${head[0]} ${head[1]}`;
+  // the camera tracks the head of the route a little
+  const cx = lerp(W / 2, head[0], 0.35), cy = lerp(H / 2, head[1], 0.35);
+  return (
+    <Stage bg={p.ground}>
+      <Cam cx={cx} cy={cy} zoom={1.15 + 0.1 * inOut(t / 6)}>
+        <g transform={`translate(${ox} ${oy}) scale(${s})`}>
+          {map.context.map((c) => <path key={c.id} d={c.d} fill={p.ground2} stroke={p.dim} strokeWidth={1 / s} />)}
+          {map.regions.map((r) => <path key={r.id} d={r.d} fill={p.paper} stroke={p.dim} strokeWidth={1.2 / s * 1.5} />)}
+          {map.outline && <path d={map.outline} fill="none" stroke={p.ink} strokeWidth={2.5 / s * 1.5} />}
+        </g>
+        <path d={d} fill="none" stroke={p.accent} strokeWidth={9} strokeDasharray="22 12" strokeLinecap="round" />
+        {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3, back) : ramp(t, 0.6 + i * per - 0.05, 0.3, back);
+          return <g key={i} opacity={clamp(on)}><circle cx={x} cy={y} r={14 * on} fill={p.ink} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={p.ink} strokeWidth={3} />
+            {(() => { const left = pts.some(([qx, qy], j) => j !== i && qx > x && qx - x < 320 && Math.abs(qy - y) < 70);
+              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink}>{items[i]}</text>; })()}</g>; })}
+        <circle cx={head[0]} cy={head[1]} r={18} fill={p.accent} />
+      </Cam>
+      <text x={90} y={150} fontFamily={SERIF} fontSize={96} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{title}</text>
+      <line x1={90} x2={90 + 360 * ramp(t, 0.2, 0.6)} y1={185} y2={185} stroke={p.accent} strokeWidth={6} />
+      <Grain id="ms-g" seed={2} op={0.1} freq={0.7} />
+    </Stage>
+  );
+};
+
+const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', 'IN-AP', 'IN-KA', 'IN-TN', 'IN-KL'], values = [5, 4, 9, 8, 3], title = 'Southern states', label = 'per state' }) => {
+  const t = useT(at), p = usePalette(MAP_STORY, palette);
+  const map = MAPS.india, [, , vw, vh] = map.viewBox;
+  const s = (H * 0.92) / vh, ox = W * 0.66 - (vw * s) / 2, oy = H * 0.04;
+  const max = Math.max(...values, 1);
+  // focus on the named regions: the camera pushes towards their middle
+  const boxes = items.map((id) => map.regions.find((r) => r.id === id)).filter((r): r is NonNullable<typeof r> => !!r);
+  const mx = boxes.reduce((a, r) => a + r.bbox[0] + r.bbox[2] / 2, 0) / Math.max(1, boxes.length), my = boxes.reduce((a, r) => a + r.bbox[1] + r.bbox[3] / 2, 0) / Math.max(1, boxes.length);
+  const push = ramp(t, 0.2, 1.6, inOut);
+  return (
+    <Stage bg={p.ground}>
+      <Cam cx={lerp(W / 2, ox + mx * s, push)} cy={lerp(H / 2, oy + my * s, push)} zoom={lerp(1, 1.7, push)}>
+        <g transform={`translate(${ox} ${oy}) scale(${s})`}>
+          {map.regions.map((r) => { const i = items.indexOf(r.id); const on = i < 0 ? 0 : ramp(t, 1.2 + i * 0.45, 0.4);
+            return <path key={r.id} d={r.d} fill={i < 0 ? p.paper : `color-mix(in srgb, ${p.accent} ${Math.round(25 + 75 * (values[i] / max) * on)}%, ${p.paper})`} stroke={i < 0 ? p.dim : p.ink} strokeWidth={(i < 0 ? 1 : 2) / s * 1.5} />; })}
+          {boxes.map((r, i) => { const on = ramp(t, 1.4 + i * 0.45, 0.3);
+            return <text key={r.id} x={r.label[0]} y={r.label[1]} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={22 / s * 0.9} fill={p.ink} opacity={on}>{values[i]}</text>; })}
+        </g>
+      </Cam>
+      <g transform="translate(90 150)">
+        <text fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
+        {boxes.map((r, i) => { const on = ramp(t, 1.2 + i * 0.45, 0.4); const y = 110 + i * 92;
+          return <g key={r.id} opacity={on}><rect x={0} y={y} width={360 * (values[i] / max) * on} height={52} fill={p.accent} />
+            <text x={0} y={y - 10} fontFamily={INTER} fontWeight={600} fontSize={32} fill={p.ink}>{`${r.name.en}`}</text>
+            <text x={370 * (values[i] / max) * on + 16} y={y + 40} fontFamily={MONO} fontWeight={700} fontSize={34} fill={p.ink}>{values[i]}</text></g>; })}
+        <text y={150 + boxes.length * 92} fontFamily={INTER} fontStyle="italic" fontSize={28} fill={p.dim}>{label}</text>
+      </g>
+      <Grain id="rf-g" seed={4} op={0.1} freq={0.7} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Metro Map
+export const METRO_MAP: Look = { id: 'metro-map', title: 'Metro Map', fonts: { display: INTER, text: INTER, mono: MONO },
+  palette: { ground: '#f6f5f1', ground2: '#e8e6df', ink: '#1b1b1b', paper: '#ffffff', accent: '#e4312b', dim: '#9b988f' }, feel: { ease: 'in-out', maxSpeed: 0.25 } };
+
+type Stop = { name: string; x: number; y: number; side: 'n' | 'e' | 's' | 'w' };
+type Line = { name: string; color: string; pts: [number, number][]; stops: Stop[] };
+const st = (name: string, x: number, y: number, side: Stop['side'] = 'n'): Stop => ({ name, x, y, side });
+const NETWORK = (p: { accent: string }): Line[] => [
+  { name: 'Red', color: p.accent, pts: [[200, 300], [600, 300], [800, 500], [1300, 500], [1500, 300], [1750, 300]],
+    stops: [st('Source', 200, 300), st('Encode', 450, 300), st('Packet', 800, 500, 'w'), st('Router', 1300, 500, 'e'), st('Edge', 1500, 300), st('Phone', 1750, 300)] },
+  { name: 'Blue', color: '#1d6fd1', pts: [[500, 850], [800, 850], [800, 500], [800, 200]], stops: [st('Sensor', 500, 850, 's'), st('Gateway', 800, 850, 's'), st('Packet', 800, 500, 'w'), st('Cloud', 800, 200, 'e')] },
+  { name: 'Green', color: '#159a55', pts: [[1300, 900], [1300, 500], [1300, 160]], stops: [st('Server', 1300, 900, 'e'), st('Router', 1300, 500, 'e'), st('Backup', 1300, 160, 'e')] },
+];
+const polyLen = (pts: [number, number][]) => pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+const along = (pts: [number, number][], u: number): [number, number] => {
+  const L = polyLen(pts) * clamp(u); let acc = 0;
+  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const f = (L - acc) / s; return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; } acc += s; }
+  return pts[pts.length - 1];
+};
+const partial = (pts: [number, number][], u: number) => {
+  const L = polyLen(pts) * clamp(u); let acc = 0, d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const [x, y] = along(pts, u); return d + ` L ${x} ${y}`; } d += ` L ${pts[i][0]} ${pts[i][1]}`; acc += s; }
+  return d;
+};
+/** Where a stop sits along its line (0..1), by the nearest sampled point. */
+const stopU = (l: Line, s: Stop) => { let best = 0, bd = Infinity; for (let i = 0; i <= 400; i++) { const [x, y] = along(l.pts, i / 400); const d = Math.hypot(x - s.x, y - s.y); if (d < bd) { bd = d; best = i / 400; } } return best; };
+const LABEL: Record<Stop['side'], [number, number, 'middle' | 'start' | 'end']> = { n: [0, -50, 'middle'], s: [0, 74, 'middle'], e: [48, 12, 'start'], w: [-48, 12, 'end'] };
+
+const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a message travels' }) => {
+  const t = useT(at), p = usePalette(METRO_MAP, palette);
+  const net = NETWORK(p);
+  return (
+    <Stage bg={p.ground}>
+      {net.map((l, li) => { const u = ramp(t, 0.3 + li * 0.9, 1.3, inOut); return <path key={li} d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />; })}
+      {net.map((l, li) => l.stops.map((s, si) => {
+        const first = net.findIndex((m) => m.stops.some((q) => q.name === s.name));
+        if (first < li) return null; // an interchange is drawn once, by the first line through it
+        const on = ramp(t, 0.3 + li * 0.9 + stopU(l, s) * 1.3, 0.25, back);
+        const shared = net.some((m, mi) => mi !== li && m.stops.some((q) => q.name === s.name)), [lx, ly, anchor] = LABEL[s.side];
+        return <g key={`${li}-${si}`} opacity={clamp(on)} transform={`translate(${s.x} ${s.y}) scale(${on})`}>
+          <circle r={shared ? 30 : 20} fill={p.paper} stroke={p.ink} strokeWidth={shared ? 9 : 7} />
+          <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={36} fill={p.ink}>{s.name}</text>
+        </g>;
+      }))}
+      <text x={90} y={1000} fontFamily={INTER} fontWeight={700} fontSize={64} fill={p.ink} opacity={ramp(t, 0, 0.4)}>{title}</text>
+    </Stage>
+  );
+};
+
+const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
+  const t = useT(at), p = usePalette(METRO_MAP, palette);
+  const l = NETWORK(p)[0], us = l.stops.map((s) => stopU(l, s)), n = us.length;
+  // dwell at each stop 0.35 s, travel 0.55 s to the next
+  const leg = 0.9, raw = clamp((t - 0.4) / (leg * (n - 1))) * (n - 1), k = Math.min(n - 2, Math.floor(raw)), f = raw - k;
+  const move = clamp((f - 0.35 / leg) / (0.55 / leg));
+  const u = lerp(us[k], us[k + 1], inOut(move)), [hx, hy] = along(l.pts, u);
+  const next = raw >= n - 1 ? l.stops[n - 1].name : l.stops[Math.min(n - 1, k + 1)].name;
+  return (
+    <Stage bg={p.ground}>
+      <Cam cx={lerp(W / 2, hx, 0.8)} cy={lerp(H / 2, hy, 0.8) + 40} zoom={1.5}>
+        <path d={partial(l.pts, 1)} fill="none" stroke={p.ground2} strokeWidth={26} strokeLinejoin="round" />
+        <path d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />
+        {l.stops.map((s, si) => { const passed = us[si] <= u + 1e-3;
+          return <g key={si}><circle cx={s.x} cy={s.y} r={20} fill={p.paper} stroke={passed ? p.ink : p.dim} strokeWidth={7} />
+            <text x={s.x} y={s.y + 64} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={32} fill={passed ? p.ink : p.dim}>{s.name}</text></g>; })}
+        <rect x={hx - 34} y={hy - 18} width={68} height={36} rx={18} fill={p.ink} />
+      </Cam>
+      <rect x={0} y={0} width={W} height={130} fill={p.ink} />
+      <rect x={60} y={33} width={64} height={64} rx={32} fill={l.color} />
+      <text x={150} y={84} fontFamily={INTER} fontWeight={600} fontSize={44} fill={p.paper}>NEXT</text>
+      <text x={290} y={84} fontFamily={INTER} fontWeight={700} fontSize={56} fill={p.paper}>{next}</text>
+    </Stage>
+  );
+};
+
+export const WHERE_LOOKS = [ORBIT_VIEW, MAP_STORY, METRO_MAP];
+export const WHERE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'orbit-view/zoom-to-site': ZoomToSite,
+  'orbit-view/range-line': RangeLine,
+  'map-story/route-draw': RouteDraw,
+  'map-story/region-fill': RegionFill,
+  'metro-map/network-grow': NetworkGrow,
+  'metro-map/line-journey': LineJourney,
+};
+void Grain; void Vignette; void easeOut; void rnd;
