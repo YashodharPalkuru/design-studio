@@ -12,14 +12,15 @@ import { WHERE_LOOKS, WHERE_COMPONENTS } from './where.tsx';
 import { NUMBER_LOOKS, NUMBER_COMPONENTS } from './numbers.tsx';
 import { INSIDE_LOOKS, INSIDE_COMPONENTS } from './inside.tsx';
 import { WORLD_LOOKS, WORLD_COMPONENTS } from './worlds.tsx';
+import { COMIC_LOOKS, COMIC_COMPONENTS } from './comic.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
 export * from './finish.tsx';
 export * from './sequence.tsx';
 
-export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS };
+export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS];
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
