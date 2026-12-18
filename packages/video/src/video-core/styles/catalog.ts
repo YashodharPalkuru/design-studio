@@ -46,3 +46,15 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'dark-documentary', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
   { family: 'inside', style: 'dark-documentary', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
 );
+SCENE_CATALOG.push(
+  { family: 'worlds', style: 'scale-zoom', id: 'scale-ladder', title: 'Scale ladder', fits: 'how big things are, from tiny to huge', intents: ['count', 'reveal', 'establish'], seconds: 6.5 },
+  { family: 'worlds', style: 'scale-zoom', id: 'size-compare', title: 'Size compare', fits: 'a few things side by side, which is bigger', intents: ['compare'], seconds: 4.5 },
+  { family: 'worlds', style: 'history-comic', id: 'panel-strip', title: 'Panel strip', fits: 'three moments of history, told as a comic', intents: ['cause', 'context'], seconds: 5 },
+  { family: 'worlds', style: 'history-comic', id: 'comic-timeline', title: 'Comic timeline', fits: 'dates in order, a timeline', intents: ['context', 'section'], seconds: 6 },
+  { family: 'worlds', style: 'manga-action', id: 'speed-lines-hit', title: 'Speed lines hit', fits: 'the big moment, a punchline with impact', intents: ['punchline', 'reveal'], seconds: 3 },
+  { family: 'worlds', style: 'manga-action', id: 'panel-page', title: 'Panel page', fits: 'a quick build-up in a few beats', intents: ['cause', 'reveal'], seconds: 5.5 },
+  { family: 'worlds', style: 'pixel-diorama', id: 'pixel-walk', title: 'Pixel walk', fits: 'a chapter opener, a journey begins', intents: ['establish', 'section'], seconds: 5.5 },
+  { family: 'worlds', style: 'pixel-diorama', id: 'quest-map', title: 'Quest map', fits: 'stages of a journey on a map', intents: ['context', 'cause'], seconds: 6 },
+  { family: 'worlds', style: 'lowpoly-world', id: 'island-orbit', title: 'Island orbit', fits: 'a small world and its places', intents: ['establish', 'context'], seconds: 5.5 },
+  { family: 'worlds', style: 'lowpoly-world', id: 'tiny-build', title: 'Tiny build', fits: 'something growing, piece by piece', intents: ['count', 'cause'], seconds: 5 },
+);

@@ -8,12 +8,13 @@ import { TITLE_LOOKS, TITLE_COMPONENTS } from './titles.tsx';
 import { WHERE_LOOKS, WHERE_COMPONENTS } from './where.tsx';
 import { NUMBER_LOOKS, NUMBER_COMPONENTS } from './numbers.tsx';
 import { INSIDE_LOOKS, INSIDE_COMPONENTS } from './inside.tsx';
+import { WORLD_LOOKS, WORLD_COMPONENTS } from './worlds.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, type SceneMeta } from './catalog.ts';
 
-export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS };
+export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS];
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS };
 export const sceneOf = (style: string, id: string) => {
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
   const Component = STYLE_COMPONENTS[`${style}/${id}`];
