@@ -1,0 +1,69 @@
+name: Portfolio on GitHub Pages
+
+# Builds sites/portfolio (with the public Monodot docs at /monodot/) and deploys it to GitHub Pages.
+# Site: https://yashodharpalkuru.github.io/design-studio/ unless the repo variable PAGES_SITE_URL is set
+# (set it to https://<your-domain> after adding a custom domain in Settings → Pages).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sites/portfolio/**'
+      - 'packages/react/src/**'
+      - 'brands/**'
+      - 'docs/**'
+      - 'showcase/**'
+      - 'scripts/build-docs.mjs'
+      - 'tools/docs-site/**'
+      - 'CHANGELOG.md'
+      - '.github/workflows/portfolio-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/react/package-lock.json
+            sites/portfolio/package-lock.json
+      - name: Install and build
+        env:
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://yashodharpalkuru.github.io/design-studio' }}
+          VITE_REVIEW: '0'
+          REQUIRE_DOCS: '1'
+        run: |
+          npm ci
+          npm ci --prefix packages/react
+          npm ci --prefix sites/portfolio
+          npm run build
+          npm run artifact
+          DOCS_PUBLIC=1 npm run docs
+          npm --prefix sites/portfolio run build
+          npm --prefix sites/portfolio test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sites/portfolio/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

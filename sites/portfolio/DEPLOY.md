@@ -38,3 +38,10 @@ canonical link back to this site, so search engines credit the original.
 | `npm run build` | Relative links ending in index.html (artifact preview), drafts excluded |
 | `DRAFTS=1 npm run build` | Same, with drafts (noindex) |
 | `SITE_URL=https://<domain> npm run build` | Public build: clean URLs, absolute canonical, feeds and sitemap on that origin |
+
+## GitHub Pages (live now)
+
+`.github/workflows/portfolio-pages.yml` builds and deploys on every push to main that touches the site, the docs or Monodot.
+Site: https://yashodharpalkuru.github.io/design-studio/ . For a custom domain: add it in Settings → Pages, then set the
+repo variable `PAGES_SITE_URL` to `https://<domain>` so canonical URLs, RSS, sitemap and the 404 page use it.
+Pages needs a public repo on the free plan.

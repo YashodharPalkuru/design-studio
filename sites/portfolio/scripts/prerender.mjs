@@ -103,7 +103,8 @@ for (const p of posts) {
 }
 
 // 404: served for any unknown path, so links are root-absolute on a public host.
-page({ out: '404.html', depth: 0, rootOverride: '/', props: { page: 'notfound', data: {} }, title: `Not found · ${site.title}`,
+const basePath = new URL(site.siteUrl).pathname.replace(/\/?$/, '/'); // '/' or a project-site path such as '/design-studio/'
+page({ out: '404.html', depth: 0, rootOverride: basePath, props: { page: 'notfound', data: {} }, title: `Not found · ${site.title}`,
   description: 'This page does not exist.', url: null, jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Not found' } });
 
 // ---- Feeds and crawl files (drafts never go in them)
