@@ -4,6 +4,7 @@
 //   Map Story   a route draws across a printed map city by city; regions fill one by one with their values
 //   Metro Map   a transit network grows line by line; a ride along one line, station by station
 import React from 'react';
+import { AbsoluteFill, Img } from 'remotion';
 import { MAPS } from '../maps/index.ts';
 import { project } from '../maps/projection.ts';
 import { WORLD_LAND } from './data/world-land.ts';
@@ -318,10 +319,61 @@ const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
   );
 };
 
+
+/**
+ * A dive through real imagery: `images` are views of the same place, each 4x closer than the one before and centred
+ * on the same point (e.g. public-domain satellite tiles at 4 zoom levels), shown in greyscale under the HUD. The zoom
+ * is continuous: each view grows 4x, then the next one takes over at the same scale. Without images it draws a
+ * stand-in ground (noise, fields and roads) so the scene still previews.
+ */
+const ImageryDive: React.FC<SceneProps> = ({ palette, at = 0, images = [], values = [78.38, 17.44, 640], title = 'HYDERABAD', sub = 'INDIA', label = 'PASS 2' }) => {
+  const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
+  const [lon, lat, alt0 = 640] = values;
+  const levels = Math.max(2, images.length || 4), per = Math.min(1.6, 3.6 / (levels - 1)), u = clamp((t - 0.3) / per, 0, levels - 1 - 1e-6);
+  const k = Math.floor(u), s = Math.pow(4, u - k), alt = alt0 / Math.pow(4, u);
+  const fadeNext = clamp((u - k - 0.72) / 0.28);
+  const lock = ramp(t, 0.3 + (levels - 1) * per - 0.2, 0.35, back), tag = ramp(t, 0.3 + (levels - 1) * per + 0.2, 0.4);
+  const view = (i: number, scale: number, op: number) => op <= 0 ? null : images[i]
+    ? <AbsoluteFill key={i} style={{ opacity: op }}><Img src={images[i]} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})`, filter: 'grayscale(1) contrast(1.15) brightness(0.9)' }} /></AbsoluteFill>
+    : <AbsoluteFill key={i} style={{ opacity: op }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ transform: `scale(${scale})` }}>
+        <defs><filter id={`dive-n${i}`}><feTurbulence type="fractalNoise" baseFrequency={0.004 * (i + 1)} numOctaves={4} seed={i * 7 + 3} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncA type="linear" slope={0} intercept={1} /></feComponentTransfer></filter></defs>
+        <rect width={W} height={H} filter={`url(#dive-n${i})`} />
+        <g stroke="#000" strokeOpacity={0.35} strokeWidth={3 / (i + 1)} fill="none">
+          {Array.from({ length: 9 }, (_, j) => <path key={j} d={`M ${-100 + rnd(j + i * 31) * 300} ${rnd(j * 3 + i) * H} L ${W + 100} ${rnd(j * 5 + i * 9) * H}`} />)}
+          {Array.from({ length: 14 }, (_, j) => <rect key={`f${j}`} x={rnd(j * 7 + i * 13) * W} y={rnd(j * 11 + i * 17) * H} width={60 + rnd(j + 40) * 160} height={40 + rnd(j + 80) * 120} transform={`rotate(${(rnd(j + 5) - 0.5) * 30})`} />)}
+        </g>
+        <g fill="#fff" opacity={0.5}>{Array.from({ length: 30 * (i + 1) }, (_, j) => <rect key={`b${j}`} x={W / 2 + (rnd(j * 3 + i) - 0.5) * 900 / (i + 1)} y={H / 2 + (rnd(j * 5 + i * 2) - 0.5) * 520 / (i + 1)} width={10 + rnd(j) * 18} height={10 + rnd(j + 9) * 14} />)}</g>
+      </svg></AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ background: '#111' }}>
+      {view(k, s, 1)}
+      {view(k + 1, s / 4, fadeNext)}
+      <Stage bg="transparent">
+        <rect width={W} height={H} fill={p.ground} opacity={0.18} />
+        <g transform={`translate(${W / 2} ${H / 2})`} stroke={p.accent} strokeWidth={5} fill="none">
+          <g transform={`scale(${lerp(2.2, 1, lock)})`} opacity={clamp(lock * 2)}>
+            <path d="M -110 -70 V -110 H -70 M 70 -110 H 110 V -70 M 110 70 V 110 H 70 M -70 110 H -110 V 70" />
+            <circle r={8} fill={p.accent} />
+          </g>
+          {lock < 0.05 && <g opacity={0.8}><line x1={-40} x2={40} /><line y1={-40} y2={40} /></g>}
+        </g>
+        <g opacity={tag} transform={`translate(${W / 2 + 140} ${H / 2 - 40})`} fontFamily={MONO} fontWeight={700}>
+          <rect x={0} y={-50} width={Math.max(title.length, sub.length) * 30 + 60} height={130} fill={p.ground} opacity={0.85} />
+          <text x={28} y={10} fontSize={52} fill={p.ink}>{title}</text>
+          <text x={28} y={58} fontSize={30} fill={p.dim}>{sub}</text>
+        </g>
+        <HudFrame p={p} lines={[`SAT · ${label}`, `ALT ${alt >= 10 ? Math.round(alt) : alt.toFixed(1)} KM`, fmtLL(lat, 'N', 'S'), fmtLL(lon, 'E', 'W')]} alert={lock > 0.9 ? 'TARGET' : 'DESCENDING'} />
+      </Stage>
+      <Stage bg="transparent"><Grain id="dive-grain" seed={Math.floor(t * 15)} op={0.16} /><Vignette id="dive-vig" op={0.55} /></Stage>
+    </AbsoluteFill>
+  );
+};
+
 export const WHERE_LOOKS = [ORBIT_VIEW, MAP_STORY, METRO_MAP];
 export const WHERE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'orbit-view/zoom-to-site': ZoomToSite,
   'orbit-view/range-line': RangeLine,
+  'orbit-view/imagery-dive': ImageryDive,
   'map-story/route-draw': RouteDraw,
   'map-story/region-fill': RegionFill,
   'metro-map/network-grow': NetworkGrow,

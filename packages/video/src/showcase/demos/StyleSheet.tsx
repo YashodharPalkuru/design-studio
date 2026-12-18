@@ -1,6 +1,11 @@
 // One style-library scene per render: composition ShowcaseStyle, prop demo = "<style>/<scene>".
 import React from 'react';
-import { StyleScene } from '../../video-core/styles/index.tsx';
+import { staticFile } from 'remotion';
+import { StyleScene, type SceneProps } from '../../video-core/styles/index.tsx';
 
 export const STYLE_FRAMES = 240;
-export const StyleSheet: React.FC<{ demo: string }> = ({ demo }) => <StyleScene scene={demo} />;
+/** Preview-only inputs for scenes that need real media (credits in public/styles-preview/CREDITS.md). */
+const PREVIEW_PROPS: Record<string, () => SceneProps> = {
+  'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
+};
+export const StyleSheet: React.FC<{ demo: string }> = ({ demo }) => <StyleScene scene={demo} props={PREVIEW_PROPS[demo]?.()} />;

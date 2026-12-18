@@ -19,6 +19,7 @@ SCENE_CATALOG.push(
   { family: 'where', style: 'orbit-view', id: 'range-line', title: 'Range line', fits: 'the distance between two places', intents: ['compare', 'count'], seconds: 4.5 },
   { family: 'where', style: 'map-story', id: 'route-draw', title: 'Route draw', fits: 'a journey or a route through cities', intents: ['cause', 'context'], seconds: 5 },
   { family: 'where', style: 'map-story', id: 'region-fill', title: 'Region fill', fits: 'a number per region, which places lead', intents: ['compare', 'count'], seconds: 5 },
+  { family: 'where', style: 'orbit-view', id: 'imagery-dive', title: 'Imagery dive', fits: 'a real place from orbit down to the street, on real imagery', intents: ['establish', 'focus', 'reveal'], seconds: 5.5 },
   { family: 'where', style: 'metro-map', id: 'network-grow', title: 'Network grow', fits: 'a system of connected parts', intents: ['context', 'cause'], seconds: 4.5 },
   { family: 'where', style: 'metro-map', id: 'line-journey', title: 'Line journey', fits: 'steps in order, one after another', intents: ['cause', 'focus'], seconds: 5.5 },
 );
@@ -44,6 +45,7 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'archive-table', id: 'photo-slide', title: 'Photo slide', fits: 'old photos and records of the past', intents: ['context', 'establish'], seconds: 5.5 },
   { family: 'inside', style: 'archive-table', id: 'document-mark', title: 'Document mark', fits: 'a key line in a real document', intents: ['focus', 'reveal'], seconds: 5 },
   { family: 'inside', style: 'dark-documentary', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
+  { family: 'inside', style: 'dark-documentary', id: 'radar-find', title: 'Radar find', fits: 'searching, then finding the thing that matters', intents: ['reveal', 'focus'], seconds: 5.5 },
   { family: 'inside', style: 'dark-documentary', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
 );
 SCENE_CATALOG.push(
