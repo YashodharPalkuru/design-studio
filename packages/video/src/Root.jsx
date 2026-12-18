@@ -13,6 +13,7 @@ import { MediaSheet } from './showcase/demos/MediaSheet.tsx';
 import { LayoutSheet } from './showcase/demos/LayoutSheet.tsx';
 import { RichSheet, RICH_FRAMES } from './showcase/demos/RichSheet.tsx';
 import { StyleSheet, STYLE_FRAMES } from './showcase/demos/StyleSheet.tsx';
+import { StyleReel, REEL_FRAMES, FLAT_FRAMES } from './showcase/demos/StyleReel.tsx';
 import { PartsReel } from './showcase/demos/PartsReel.tsx';
 import { MeaningDemo, meaningFrames } from './showcase/demos/MeaningDemo.tsx';
 import templates from './showcase/stories/templates.json';
@@ -42,6 +43,7 @@ export function Root() {
       <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
       <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter' }} />
+      <Composition id="ShowcaseStyleReel" component={StyleReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ flat: false }} calculateMetadata={({ props }) => ({ durationInFrames: props.flat ? FLAT_FRAMES : REEL_FRAMES })} />
       <Composition id="ShowcaseRich" component={RichSheet} width={1920} height={1080} fps={30} durationInFrames={RICH_FRAMES} defaultProps={{ demo: 'notes' }} />
       <Still id="ShowcaseIcons" component={IconSheet} width={1920} height={1080} defaultProps={{ page: 0 }} />
       <Composition id="ShowcaseParts" component={PartsReel} width={1920} height={1080} fps={30} durationInFrames={9 * 120} defaultProps={{}} />

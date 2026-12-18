@@ -29,3 +29,26 @@ test('every style has a Look and at least two scenes, with known intents', () =>
     assert.ok(s.seconds >= 2.5 && s.seconds <= 8, `${s.style}/${s.id}: ${s.seconds} s`);
   }
 });
+
+test('every style has a finish, and scene hits fall inside the scene', async () => {
+  const finish = readFileSync(join(dir, 'finish.tsx'), 'utf8');
+  for (const id of lookIds) assert.ok(new RegExp(`^  '${id}': \\{`, 'm').test(finish), `${id}: no finish`);
+  for (const s of SCENE_CATALOG) for (const h of s.hits ?? []) assert.ok(h >= 0 && h < s.seconds, `${s.style}/${s.id}: hit ${h}`);
+});
+
+test('a sequence overlaps shots by their join and lists its sound cues in order', async () => {
+  const { shotStarts, sequenceCues } = await import('../src/video-core/styles/timing.ts');
+  const shots = [{ scene: 'circuit-flow/chip-zoom', seconds: 5, join: 'push' as const }, { scene: 'chart-story/bar-build', seconds: 4, join: 'cut' as const }, { scene: 'word-flash/word-cuts', seconds: 3 }];
+  const { starts, total } = shotStarts(shots);
+  assert.deepEqual(starts.map((x) => +x.toFixed(2)), [0, 4.3, 8.3]);
+  assert.equal(+total.toFixed(2), 11.3);
+  const cues = sequenceCues(shots);
+  assert.ok(cues.some((c) => c.kind === 'whoosh' && Math.abs(c.t - 4.3) < 1e-6));
+  assert.ok(cues.some((c) => c.kind === 'impact' && Math.abs(c.t - 8.3) < 1e-6));
+  assert.deepEqual(cues.map((c) => c.t), [...cues.map((c) => c.t)].sort((a, b) => a - b));
+});
+
+test('renamed library styles still resolve', async () => {
+  const { STYLE_ALIASES } = await import('../src/video-core/styles/catalog.ts');
+  for (const [old, now] of Object.entries(STYLE_ALIASES)) { assert.ok(lookIds.includes(now), `${old} -> ${now}`); assert.ok(!lookIds.includes(old), old); }
+});

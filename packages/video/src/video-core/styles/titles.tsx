@@ -11,7 +11,7 @@ import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, r
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
 
 // ------------------------------------------------------------------ Secret Agent Titles
-export const SECRET_AGENT: Look = { id: 'secret-agent', title: 'Secret Agent Titles', fonts: { display: GROT, text: INTER, mono: MONO },
+export const SECRET_AGENT: Look = { id: 'secret-agent', title: 'Spy Opener', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#101418', ground2: '#1c2430', ink: '#f2ece0', paper: '#e9dfc9', accent: '#e0402a', dim: '#5b6675' }, feel: { ease: 'out', maxSpeed: 0.4 } };
 
 const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLDER', sub = 'EPISODE 2' }) => {
@@ -68,7 +68,7 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
 };
 
 // ------------------------------------------------------------------ Swiss Grid
-export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Swiss Grid', fonts: { display: GROT, text: INTER, mono: MONO },
+export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Bold Grid', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#f4f2ee', ground2: '#e6e2da', ink: '#111111', paper: '#ffffff', accent: '#e3241b', dim: '#9a968e' }, feel: { ease: 'out', maxSpeed: 0.6 } };
 
 const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the signal\nfinds you', label = '02', sub = 'CHAPTER' }) => {
@@ -199,7 +199,7 @@ const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0
 };
 
 // ------------------------------------------------------------------ Print Scroll
-export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Print Scroll', fonts: { display: SERIF, text: INTER, mono: MONO },
+export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#1d1a16', paper: '#f7f0df', accent: '#c4412b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
 
 const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock in orbit', 'A signal at light speed', 'A delay you can measure', 'A position, to metres'] }) => {
