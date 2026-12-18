@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.10.0 (2026-12-19)
+
+@studio/video-math 0.10.0.
+
+Also released: @studio/video-geo 0.10.0, @studio/video-core 0.10.0.
+
+### Changed
+- (video-math, video-geo) video-math: `Axes` `xStep`/`yStep` (pi ticks with reduced TeX labels), `WarpGrid` (a plane bent by matrices or x/y formulas, with a ghost grid). video-geo: `Surface3D` (height-shaded surface, arrowed axes, orbiting camera) and `PhysicsScene` / `simulate` (Rapier, simulated ahead, frame-exact).
+
 ## video 0.9.0 (2026-12-14)
 
 @studio/video-core 0.9.0.
