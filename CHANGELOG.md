@@ -11,7 +11,7 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 Also released: @studio/video-math 0.11.0, @studio/video-geo 0.11.0.
 
 ### Added
-- style library @studio/video-core/styles: 24 styles with 2 scenes each (48), StyleScene, SCENE_CATALOG, sceneOf; preview:styles
+- style library @studio/video-core/styles: 24 styles, 50 scenes (2 or more per style; Orbit View imagery-dive plays real imagery you pass in), StyleScene, SCENE_CATALOG, sceneOf; preview:styles
 
 ## video 0.10.0 (2026-12-19)
 
