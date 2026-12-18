@@ -20,10 +20,10 @@ test('catalog and components match one to one', () => {
   assert.deepEqual([...keys].sort(), [...componentKeys].sort());
 });
 
-test('every style has a Look and two scenes, with known intents', () => {
+test('every style has a Look and at least two scenes, with known intents', () => {
   const styles = [...new Set(SCENE_CATALOG.map((s) => s.style))];
   assert.deepEqual([...styles].sort(), [...lookIds].sort());
-  for (const st of styles) assert.equal(SCENE_CATALOG.filter((s) => s.style === st).length, 2, st);
+  for (const st of styles) assert.ok(SCENE_CATALOG.filter((s) => s.style === st).length >= 2, st);
   for (const s of SCENE_CATALOG) {
     for (const i of s.intents) assert.ok(INTENTS.has(i), `${s.style}/${s.id}: unknown intent ${i}`);
     assert.ok(s.seconds >= 2.5 && s.seconds <= 8, `${s.style}/${s.id}: ${s.seconds} s`);

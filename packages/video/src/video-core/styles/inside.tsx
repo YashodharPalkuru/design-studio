@@ -281,6 +281,55 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
   );
 };
 
+
+/** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
+ *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
+const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 18], title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3' }) => {
+  const t = useT(at), p = usePalette(DARK_DOCUMENTARY, palette);
+  const [brg = 42, rr = 0.62, km = 18] = values;
+  const cx = 760, cy = 560, R = 430, rpm = 110; // degrees a second
+  const sweep = (t * rpm) % 360, turns = (t * rpm) / 360;
+  const pt = (a: number, r: number) => [cx + Math.sin((a * Math.PI) / 180) * r * R, cy - Math.cos((a * Math.PI) / 180) * r * R];
+  const since = (a: number) => ((sweep - a) % 360 + 360) % 360; // degrees since the beam passed bearing a
+  const glow = (a: number, passes = 0) => (turns * 360 >= a + passes * 360 ? Math.exp(-since(a) / 140) : 0);
+  const clutter = Array.from({ length: 26 }, (_, i) => ({ a: rnd(i + 3) * 360, r: 0.15 + rnd(i + 70) * 0.8, s: 4 + rnd(i + 9) * 6 }));
+  const found = turns * 360 >= brg + 360, lockOn = found ? ramp(t, (brg + 360) / rpm, 0.5, back) : 0;
+  const [bx, by] = pt(brg, rr);
+  return (
+    <Stage bg={p.ground}>
+      <defs><radialGradient id="rf-scope"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></radialGradient></defs>
+      <circle cx={cx} cy={cy} r={R} fill="url(#rf-scope)" />
+      <g stroke={p.dim} fill="none" opacity={0.7}>
+        {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={cx} cy={cy} r={R * f} strokeWidth={f === 1 ? 3 : 1.5} />)}
+        <line x1={cx - R} x2={cx + R} y1={cy} y2={cy} strokeWidth={1.2} /><line x1={cx} x2={cx} y1={cy - R} y2={cy + R} strokeWidth={1.2} />
+        {Array.from({ length: 36 }, (_, i) => { const [x1, y1] = pt(i * 10, 1), [x2, y2] = pt(i * 10, i % 9 === 0 ? 1.06 : 1.03); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={2} />; })}
+      </g>
+      {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={p.dim}>{d}</text>; })}
+      {/* the beam and its trail: thin wedges behind it, each fainter */}
+      <g style={{ mixBlendMode: 'screen' }}>{Array.from({ length: 36 }, (_, i) => { const a0 = sweep - i * 2, a1 = a0 - 2.4, [x0, y0] = pt(a0, 1), [x1, y1] = pt(a1, 1);
+        return <polygon key={i} points={`${cx},${cy} ${x0},${y0} ${x1},${y1}`} fill={p.ink} opacity={0.22 * Math.pow(0.9, i)} />; })}</g>
+      {(() => { const [x, y] = pt(sweep, 1); return <line x1={cx} y1={cy} x2={x} y2={y} stroke={p.ink} strokeWidth={3} opacity={0.9} />; })()}
+      {clutter.map((c, i) => { const g = glow(c.a) * 0.55; if (g < 0.02) return null; const [x, y] = pt(c.a, c.r); return <circle key={i} cx={x} cy={y} r={c.s} fill={p.ink} opacity={g} />; })}
+      {(() => { const g = Math.max(glow(brg), found ? 0.55 : 0); return g > 0.02 && <circle cx={bx} cy={by} r={13} fill={found ? p.accent : p.ink} opacity={Math.min(1, g + (found ? 0.4 : 0))} />; })()}
+      {found && <g opacity={clamp(lockOn * 2)}>
+        <rect x={bx - 38 * lerp(2, 1, lockOn)} y={by - 38 * lerp(2, 1, lockOn)} width={76 * lerp(2, 1, lockOn)} height={76 * lerp(2, 1, lockOn)} fill="none" stroke={p.accent} strokeWidth={4} />
+        <line x1={bx + 40} y1={by - 40} x2={1300} y2={300} stroke={p.accent} strokeWidth={2} />
+      </g>}
+      <g fontFamily={MONO}>
+        <text x={1300} y={160} fontSize={30} fill={p.dim}>{label}</text>
+        <g opacity={lockOn}>
+          <text x={1300} y={290} fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
+          <text x={1300} y={350} fontFamily={INTER} fontSize={34} fill={p.dim}>{sub}</text>
+          <text x={1300} y={440} fontSize={36} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
+          <text x={1300} y={492} fontSize={36} fill={p.ink}>{`RNG ${km} KM`}</text>
+        </g>
+      </g>
+      <Grain id="rf-grain" seed={Math.floor(t * 12)} op={0.14} />
+      <Vignette id="rf-vig" op={0.7} />
+    </Stage>
+  );
+};
+
 export const INSIDE_LOOKS = [BLUEPRINT_CUTAWAY, HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_DOCUMENTARY];
 export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
@@ -293,5 +342,6 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'archive-table/document-mark': DocumentMark,
   'dark-documentary/slow-push-quote': SlowPushQuote,
   'dark-documentary/date-stamp': DateStamp,
+  'dark-documentary/radar-find': RadarFind,
 };
 void back;
