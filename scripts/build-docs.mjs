@@ -2,6 +2,11 @@
 // Host on any static host (see docs/hosting.md) or open docs-site/index.html from disk.
 // Usage: npm run docs   (needs: npm run build && npm run artifact first)
 import { readFileSync, writeFileSync, mkdirSync, cpSync, readdirSync, existsSync, rmSync } from 'node:fs';
+// DOCS_PUBLIC=1: the copy served on the public portfolio. Leaves out maintainer and internal Figma guides,
+// drops "private" install wording, and shares the portfolio's theme key ('monodot-theme', following the OS).
+const PUBLIC = process.env.DOCS_PUBLIC === '1';
+const INTERNAL = new Set(['figma-library', 'figma-library-components', 'first-release', 'releasing', 'hosting']);
+const THEME_KEY = PUBLIC ? 'monodot-theme' : 'monodot-docs-theme', THEME_FB = PUBLIC ? 'system' : 'dark';
 import { createRequire } from 'node:module';
 import { readComponentProps, readIconNames, controlFor } from './lib/dts-props.mjs';
 
@@ -18,6 +23,7 @@ cpSync('dist/artifact/bundle.js', OUT + '/assets/bundle.js');
 cpSync('packages/react/node_modules/react/umd/react.production.min.js', OUT + '/assets/react.js');
 cpSync('packages/react/node_modules/react-dom/umd/react-dom.production.min.js', OUT + '/assets/react-dom.js');
 for (const f of ['site.js', 'site.css', 'playground.js', 'fixtures.js']) cpSync(`${TOOLS}/${f}`, `${OUT}/assets/${f}`);
+if (PUBLIC) writeFileSync(`${OUT}/assets/site.js`, readFileSync(`${OUT}/assets/site.js`, 'utf8').replace(/'monodot-docs-theme'/g, `'${THEME_KEY}'`).replace(/\|\| 'dark'/g, `|| '${THEME_FB}'`).replace(/var pref = 'dark'/, `var pref = '${THEME_FB}'`));
 // axe-core (MPL-2.0) for the playground's on-demand accessibility check. Loaded only when the button is pressed.
 const axeDir = require.resolve('axe-core/package.json').replace(/package\.json$/, '');
 cpSync(axeDir + 'axe.min.js', OUT + '/assets/axe.min.js');
@@ -34,7 +40,7 @@ const GUIDES = [
   ['Guides', [['accessibility', 'Accessibility', 'docs/accessibility.md'], ['states', 'States and edge cases', 'docs/states.md'], ['components', 'Component specs', 'docs/components.md'], ['platforms', 'Platform rules', 'docs/platforms.md'], ['typography-indian-scripts', 'Indian scripts', 'docs/typography-indian-scripts.md'], ['india-formatting', 'Indian formatting', 'docs/india-formatting.md'], ['charts', 'Chart colours', 'docs/charts.md'], ['native-libraries', 'Native libraries', 'docs/native-libraries.md'], ['advanced-components', 'Advanced components', 'docs/advanced-components.md'], ['motion', 'Motion', 'docs/motion.md'], ['content-writing', 'Writing (EN/HI)', 'docs/content-writing.md']]],
   ['Design (Figma)', [['figma', 'Figma tokens', 'docs/figma/README.md'], ['figma-component-spec', 'Component rebuild sheet', 'docs/figma/component-spec.md'], ['figma-library', 'Figma library', 'docs/figma/library.md'], ['figma-library-components', 'Figma library checklist', 'docs/figma/library-components.md']]],
   ['Maintainers', [['first-release', 'First release', 'docs/first-release.md'], ['releasing', 'Releasing', 'docs/releasing.md'], ['hosting', 'Hosting the docs', 'docs/hosting.md']]],
-].map(([g, list]) => [g, list.filter(([, , f]) => existsSync(f))]);
+].map(([g, list]) => [g, list.filter(([s, , f]) => existsSync(f) && !(PUBLIC && INTERNAL.has(s)))]).filter(([, list]) => list.length);
 const pageFor = {}; // source path → page url
 for (const [, list] of GUIDES) for (const [s, , f] of list) pageFor[f] = s === 'changelog' ? 'changelog.html' : `g-${s}.html`;
 
@@ -95,7 +101,7 @@ function layout(cur, title, body, { scripts = '', toc = [] } = {}) {
   const tocHtml = toc.length > 2 ? `<aside class="toc" aria-label="On this page"><p>On this page</p>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</aside>` : '';
   return `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Monodot</title>
 <meta name="robots" content="noindex"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/bundle.css"><link rel="stylesheet" href="assets/site.css">
-<script>try{var p=localStorage.getItem('monodot-docs-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script></head>
+<script>try{var p=localStorage.getItem('${THEME_KEY}')||'${THEME_FB}';document.documentElement.setAttribute('data-theme',p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script></head>
 <body class="md-root"><a class="skip" href="#main">Skip to content</a><header class="top"><button type="button" class="menu-btn" aria-expanded="false" aria-label="Menu">Menu</button><span class="top-title">${esc(title)}</span>${themeBtns}</header>
 <div class="app">${nav(cur)}<main id="main" tabindex="-1">${body}</main>${tocHtml}</div>
 <script src="assets/search-index.js"></script><script src="assets/site.js"></script>${scripts}</body></html>`;
@@ -225,7 +231,9 @@ for (const c of comps) {
 
 /* ---------- Guides + changelog ---------- */
 for (const [, list] of GUIDES) for (const [s, t, f] of list) {
-  const r = md(readFileSync(f, 'utf8'), f);
+  let src = readFileSync(f, 'utf8');
+  if (PUBLIC) src = src.replace(/GitHub Packages \(private\)/g, 'GitHub Packages (access on request)').replace(/private package/g, 'package');
+  const r = md(src, f);
   const toc = [...r.html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], text(m[2])]);
   page(s === 'changelog' ? 'changelog.html' : `g-${s}.html`, s, t, s === 'changelog' ? 'Changelog' : 'Guide', r.html, { toc, heads: r.heads });
 }
@@ -268,9 +276,9 @@ page('foundations.html', 'foundations', 'Foundations', 'Page', `<h1>Foundations<
 /* ---------- Overview ---------- */
 const latest = (readFileSync('CHANGELOG.md', 'utf8').match(/^## (\S+) \(([^)]+)\)/m) || []);
 page('index.html', 'index', 'Monodot', 'Page', `<h1>Monodot</h1><p class="lede">A minimal monochrome design system: one red signal, a Space Grotesk display face, dark and light with full parity. ${comps.length} component pages for React (charts included), with React Native, Flutter, SwiftUI and Compose libraries.</p>
-<div class="cards"><a class="tile" href="g-getting-started.html"><b>Getting started</b><span>Install the private package, set up fonts, tokens and theme.</span></a><a class="tile" href="tokens.html"><b>Tokens</b><span>${Object.keys(darkV).length} tokens, both modes, Figma names.</span></a><a class="tile" href="c-Button.html"><b>Components</b><span>Live playground, props, keyboard, states.</span></a><a class="tile" href="changelog.html"><b>Changelog</b><span>Latest: ${esc(latest[1] || '')} (${esc(latest[2] || '')}).</span></a></div>
+<div class="cards"><a class="tile" href="g-getting-started.html"><b>Getting started</b><span>Install${PUBLIC ? '' : ' the private package'}, set up fonts, tokens and theme.</span></a><a class="tile" href="tokens.html"><b>Tokens</b><span>${Object.keys(darkV).length} tokens, both modes, Figma names.</span></a><a class="tile" href="c-Button.html"><b>Components</b><span>Live playground, props, keyboard, states.</span></a><a class="tile" href="changelog.html"><b>Changelog</b><span>Latest: ${esc(latest[1] || '')} (${esc(latest[2] || '')}).</span></a></div>
 <h2 id="components">Components</h2>${Object.entries(groups).map(([g, l]) => `<h3>${esc(g)}</h3><p>${l.map((c) => `<a href="c-${c}.html">${c}</a>`).join(' · ')}</p>`).join('')}
-<h2 id="about">How this site is built</h2><p>Static HTML from the repo by <code>npm run docs</code>: no server, no tracking, no external requests. Search runs in the page. Host it anywhere: <a href="g-hosting.html">Hosting the docs</a>.</p>
+<h2 id="about">How this site is built</h2><p>Static HTML from the repo by <code>npm run docs</code>: no server, no tracking, no external requests. Search runs in the page.${PUBLIC ? '' : ' Host it anywhere: <a href="g-hosting.html">Hosting the docs</a>.'}</p>
 <p>Structure follows well-known design system sites: <a href="https://storybook.js.org/docs/essentials/controls">Storybook</a> (controls playground, a11y panel with axe-core), <a href="https://polaris-react.shopify.com/components">Shopify Polaris</a> (component page: overview, examples, props, accessibility), <a href="https://primer.style/product/components/">GitHub Primer</a> (keyboard tables per component), <a href="https://carbondesignsystem.com/elements/color/tokens/">IBM Carbon</a> (token tables per theme), <a href="https://design-system.service.gov.uk/components/">GOV.UK Design System</a> (plain language, when to use).</p>`, { toc: [['components', 'Components'], ['about', 'How this site is built']] });
 
 writeFileSync(`${OUT}/assets/search-index.js`, `window.__SEARCH=${JSON.stringify(SEARCH).replace(/</g, '\\u003c')};`);
