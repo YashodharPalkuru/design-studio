@@ -1,8 +1,8 @@
 // Scene metadata (no JSX, so node scripts can read it): what each scene fits, its intents and length.
-export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string };
+export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string; /** Seconds into the scene where something lands: a stamp, a click, a label (the sound step puts an effect there). */ hits?: number[] };
 export const SCENE_CATALOG: SceneMeta[] = [
   { family: 'titles', style: 'secret-agent', id: 'iris-title', title: 'Iris title', fits: 'the opening title or a big reveal', intents: ['section', 'reveal'], seconds: 4.5 },
-  { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 },
+  { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 , hits: [3.2] },
   { family: 'titles', style: 'swiss-grid', id: 'grid-chapter', title: 'Grid chapter card', fits: 'a new chapter', intents: ['section'], seconds: 3.5 },
   { family: 'titles', style: 'swiss-grid', id: 'big-number', title: 'Big number', fits: 'one number that matters', intents: ['count', 'punchline'], seconds: 3.5 },
   { family: 'titles', style: 'word-flash', id: 'word-cuts', title: 'Word cuts', fits: 'a hook or punchline said fast', intents: ['punchline'], seconds: 3 },
@@ -24,16 +24,16 @@ SCENE_CATALOG.push(
   { family: 'where', style: 'metro-map', id: 'line-journey', title: 'Line journey', fits: 'steps in order, one after another', intents: ['cause', 'focus'], seconds: 5.5 },
 );
 SCENE_CATALOG.push(
-  { family: 'numbers', style: 'chart-story', id: 'bar-build', title: 'Bar build', fits: 'numbers over time, the one that stands out', intents: ['count', 'compare'], seconds: 4.5 },
-  { family: 'numbers', style: 'chart-story', id: 'line-reveal', title: 'Line reveal', fits: 'a trend and the moment it turned', intents: ['cause', 'reveal'], seconds: 4.5 },
+  { family: 'numbers', style: 'chart-story', id: 'bar-build', title: 'Bar build', fits: 'numbers over time, the one that stands out', intents: ['count', 'compare'], seconds: 4.5 , hits: [0.3, 0.52, 0.74, 0.96, 1.18, 1.4, 2.6] },
+  { family: 'numbers', style: 'chart-story', id: 'line-reveal', title: 'Line reveal', fits: 'a trend and the moment it turned', intents: ['cause', 'reveal'], seconds: 4.5 , hits: [2.0] },
   { family: 'numbers', style: 'scope-maths', id: 'scope-wave', title: 'Scope wave', fits: 'a wave or signal changing', intents: ['focus', 'cause'], seconds: 4.5 },
   { family: 'numbers', style: 'scope-maths', id: 'lissajous', title: 'Lissajous', fits: 'two signals combined, a pattern', intents: ['reveal', 'breath'], seconds: 5 },
-  { family: 'numbers', style: 'hologram-hud', id: 'hud-scan', title: 'HUD scan', fits: 'a device and its key specs', intents: ['focus', 'context'], seconds: 5 },
-  { family: 'numbers', style: 'hologram-hud', id: 'spec-panels', title: 'Spec panels', fits: 'several readings at once', intents: ['count', 'compare'], seconds: 4 },
-  { family: 'numbers', style: 'circuit-board', id: 'trace-flow', title: 'Trace flow', fits: 'data or power flowing into a chip', intents: ['cause', 'establish'], seconds: 4.5 },
-  { family: 'numbers', style: 'circuit-board', id: 'chip-zoom', title: 'Chip zoom', fits: 'the parts of a chip', intents: ['focus', 'reveal'], seconds: 4.5 },
-  { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 },
-  { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 },
+  { family: 'numbers', style: 'holo-spec', id: 'hud-scan', title: 'HUD scan', fits: 'a device and its key specs', intents: ['focus', 'context'], seconds: 5 },
+  { family: 'numbers', style: 'holo-spec', id: 'spec-panels', title: 'Spec panels', fits: 'several readings at once', intents: ['count', 'compare'], seconds: 4 },
+  { family: 'numbers', style: 'circuit-flow', id: 'trace-flow', title: 'Trace flow', fits: 'data or power flowing into a chip', intents: ['cause', 'establish'], seconds: 4.5 , hits: [1.0, 1.5] },
+  { family: 'numbers', style: 'circuit-flow', id: 'chip-zoom', title: 'Chip zoom', fits: 'the parts of a chip', intents: ['focus', 'reveal'], seconds: 4.5 , hits: [0.6, 1.8, 2.1, 2.4, 2.7, 3.0] },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 , hits: [1.6, 2.9, 4.2] },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 , hits: [0.3] },
 );
 SCENE_CATALOG.push(
   { family: 'inside', style: 'blueprint-cutaway', id: 'cutaway-callouts', title: 'Cutaway callouts', fits: 'what is inside a machine, part by part', intents: ['focus', 'reveal'], seconds: 6 },
@@ -44,9 +44,9 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'laser-scan', id: 'scan-measure', title: 'Scan measure', fits: 'a size or distance measured exactly', intents: ['count', 'focus'], seconds: 5 },
   { family: 'inside', style: 'archive-table', id: 'photo-slide', title: 'Photo slide', fits: 'old photos and records of the past', intents: ['context', 'establish'], seconds: 5.5 },
   { family: 'inside', style: 'archive-table', id: 'document-mark', title: 'Document mark', fits: 'a key line in a real document', intents: ['focus', 'reveal'], seconds: 5 },
-  { family: 'inside', style: 'dark-documentary', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
-  { family: 'inside', style: 'dark-documentary', id: 'radar-find', title: 'Radar find', fits: 'searching, then finding the thing that matters', intents: ['reveal', 'focus'], seconds: 5.5 },
-  { family: 'inside', style: 'dark-documentary', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
+  { family: 'inside', style: 'dark-report', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
+  { family: 'inside', style: 'dark-report', id: 'radar-find', title: 'Radar find', fits: 'searching, then finding the thing that matters', intents: ['reveal', 'focus'], seconds: 5.5 },
+  { family: 'inside', style: 'dark-report', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
 );
 SCENE_CATALOG.push(
   { family: 'worlds', style: 'scale-zoom', id: 'size-ladder', title: 'Size ladder', fits: 'how big things are, from tiny to huge', intents: ['count', 'reveal', 'establish'], seconds: 6.5 },
@@ -60,3 +60,6 @@ SCENE_CATALOG.push(
   { family: 'worlds', style: 'lowpoly-world', id: 'island-orbit', title: 'Island orbit', fits: 'a small world and its places', intents: ['establish', 'context'], seconds: 5.5 },
   { family: 'worlds', style: 'lowpoly-world', id: 'tiny-build', title: 'Tiny build', fits: 'something growing, piece by piece', intents: ['count', 'cause'], seconds: 5 },
 );
+
+/** Library styles renamed after 0.11.0; their old names still resolve in sceneOf. */
+export const STYLE_ALIASES: Record<string, string> = { 'hologram-hud': 'holo-spec', 'circuit-board': 'circuit-flow', 'dark-documentary': 'dark-report' };

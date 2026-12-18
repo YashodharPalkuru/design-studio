@@ -14,7 +14,7 @@ const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-seri
 const RAD = Math.PI / 180;
 
 // ------------------------------------------------------------------ Orbit View
-export const ORBIT_VIEW: Look = { id: 'orbit-view', title: 'Orbit View', fonts: { display: MONO, text: INTER, mono: MONO },
+export const ORBIT_VIEW: Look = { id: 'orbit-view', title: 'Satellite Zoom', fonts: { display: MONO, text: INTER, mono: MONO },
   palette: { ground: '#070b14', ground2: '#16213a', ink: '#e8eef8', paper: '#f4efe3', accent: '#ff5a3c', dim: '#4d5c7a' }, feel: { ease: 'stepped', maxSpeed: 0.3 } };
 
 /** Orthographic projection centred on (lon0, lat0), globe radius r px: [x, y, visible]. */
@@ -174,7 +174,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
 };
 
 // ------------------------------------------------------------------ Map Story
-export const MAP_STORY: Look = { id: 'map-story', title: 'Map Story', fonts: { display: SERIF, text: INTER, mono: MONO },
+export const MAP_STORY: Look = { id: 'map-story', title: '3D Map', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe7d6', ground2: '#e2d6bd', ink: '#2a2620', paper: '#f8f2e4', accent: '#c8402c', dim: '#a49980' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
 
 const CITIES: Record<string, [number, number]> = { Delhi: [77.21, 28.61], Mumbai: [72.88, 19.08], Hyderabad: [78.48, 17.39], Bengaluru: [77.59, 12.97], Chennai: [80.27, 13.08], Kolkata: [88.36, 22.57], Pune: [73.86, 18.52] };

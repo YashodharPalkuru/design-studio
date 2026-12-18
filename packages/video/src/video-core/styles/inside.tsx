@@ -3,15 +3,15 @@
 //   Heat Vision        a scene in false colour, hot spots bloom and are read out; cold vs hot side by side
 //   Laser Scan         a point cloud sweeps in, coloured by height; a measured distance between two points
 //   Archive Table      photos slide onto a lit table, a loupe reads a detail; an old document marked in red pencil
-//   Dark Documentary   a slow push on a grainy photo with a quote; a date stamp chapter
+//   Dark Report        a slow push on a grainy photo with a quote; a date stamp chapter
 import React from 'react';
 import { Img } from 'remotion';
-import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif', HAND = '"Caveat", cursive';
 
 // ------------------------------------------------------------------ Blueprint Cutaway
-export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Blueprint Cutaway', fonts: { display: GROT, text: INTER, mono: MONO },
+export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Inside View', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#0e2a4a', ground2: '#143a63', ink: '#e8f1ff', paper: '#ffffff', accent: '#ffb02e', dim: '#3f6a98' }, feel: { ease: 'in-out', maxSpeed: 0.2 } };
 
 const BlueGrid: React.FC<{ p: { ground2: string; dim: string } }> = ({ p }) => (
@@ -19,7 +19,7 @@ const BlueGrid: React.FC<{ p: { ground2: string; dim: string } }> = ({ p }) => (
     {Array.from({ length: 28 }, (_, i) => <line key={`h${i}`} x1={0} x2={W} y1={i * 40} y2={i * 40} stroke={i % 5 ? p.ground2 : p.dim} strokeWidth={i % 5 ? 1 : 1.6} />)}</g>
 );
 
-const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, items = ['Fan', 'Compressor', 'Combustor', 'Turbine', 'Nozzle'], title = 'Jet engine, cut away' }) => {
+const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, items = ['Fan', 'Compressor', 'Combustor', 'Turbine', 'Nozzle'], title = 'Jet engine, cut away', hero }) => {
   const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette);
   const peel = ramp(t, 0.8, 1.2, inOut), cx = 900, cy = 610;
   // engine sections along x, each a part number
@@ -28,7 +28,8 @@ const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, items = ['Fan'
     <Stage bg={p.ground}>
       <BlueGrid p={p} />
       <Cam zoom={1 + 0.06 * inOut(t / 6)} cx={cx + 60}>
-        <g fill="none" stroke={p.ink} strokeWidth={4}>
+        {hero && <HeroImage href={hero} x={330} y={cy - 330} w={1120} h={660} treat="blueprint" light={p.ink} id="ca-hero" opacity={peel} />}
+        <g fill="none" stroke={p.ink} strokeWidth={4} opacity={hero ? 1 - peel : 1}>
           {/* inner parts, shown as the shell peels */}
           {parts.map(([x1, x2, r], i) => <g key={i} opacity={peel}>
             <rect x={x1} y={cy - r * 0.7} width={x2 - x1} height={r * 1.4} rx={10} />
@@ -82,7 +83,7 @@ const IRON = ['#0b0423', '#3a0b5c', '#8a1663', '#d33b2c', '#f2801f', '#fcc934', 
 const iron = (v: number) => { const x = clamp(v) * (IRON.length - 1), i = Math.min(IRON.length - 2, Math.floor(x)); return { a: IRON[i], b: IRON[i + 1], f: x - i }; };
 const ironHex = (v: number) => { const { a, b, f } = iron(v); const h = (s: string, k: number) => parseInt(s.slice(k, k + 2), 16); const c = (k: number) => Math.round(lerp(h(a, k), h(b, k), f)).toString(16).padStart(2, '0'); return `#${c(1)}${c(3)}${c(5)}`; };
 
-const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UNDER LOAD', items = ['CPU', 'BATTERY', 'CHARGER'], values = [92, 41, 58] }) => {
+const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UNDER LOAD', items = ['CPU', 'BATTERY', 'CHARGER'], values = [92, 41, 58], hero }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
   const warm = ramp(t, 0.3, 2.4, inOut);
   const spots: [number, number, number][] = [[880, 470, 0.95], [1180, 620, 0.55], [520, 760, 0.7]];
@@ -91,7 +92,8 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
     <Stage bg={ironHex(0.08)}>
       <defs>{spots.map(([, , v], i) => <radialGradient key={i} id={`hv-${i}`}>{Array.from({ length: band }, (_, k) => <stop key={k} offset={`${(k / (band - 1)) * 100}%`} stopColor={ironHex(v * warm * (1 - k / (band - 1)) + 0.1)} stopOpacity={1 - k / (band - 1)} />)}</radialGradient>)}
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
-      <g filter="url(#hv-blur)">
+      {hero && <HeroImage href={hero} x={300} y={250} w={1320} h={700} treat="thermal" id="hv-hero" />}
+      <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
         <rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
         <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
         <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} />
@@ -129,7 +131,7 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
 };
 
 // ------------------------------------------------------------------ Laser Scan
-export const LASER_SCAN: Look = { id: 'laser-scan', title: 'Laser Scan', fonts: { display: MONO, text: INTER, mono: MONO },
+export const LASER_SCAN: Look = { id: 'laser-scan', title: '3D Scan', fonts: { display: MONO, text: INTER, mono: MONO },
   palette: { ground: '#05070a', ground2: '#11161d', ink: '#e9f0f7', paper: '#ffffff', accent: '#ff4b5c', dim: '#3a4656' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
 
 /** Height colour: low blue -> green -> yellow -> red high. */
@@ -182,7 +184,7 @@ const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [42.6], t
 };
 
 // ------------------------------------------------------------------ Archive Table
-export const ARCHIVE_TABLE: Look = { id: 'archive-table', title: 'Archive Table', fonts: { display: SERIF, text: INTER, mono: MONO },
+export const ARCHIVE_TABLE: Look = { id: 'archive-table', title: 'Archive Desk', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#2a211a', ground2: '#3a2d22', ink: '#2b241c', paper: '#efe4cc', accent: '#c0392b', dim: '#8d7b62' }, feel: { ease: 'out', maxSpeed: 0.2 } };
 
 /** A photo, real if given, else a drawn sepia stand-in (a building and sky). */
@@ -239,12 +241,12 @@ const DocumentMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['Memoran
   );
 };
 
-// ------------------------------------------------------------------ Dark Documentary
-export const DARK_DOCUMENTARY: Look = { id: 'dark-documentary', title: 'Dark Documentary', fonts: { display: SERIF, text: INTER, mono: MONO },
+// ------------------------------------------------------------------ Dark Report
+export const DARK_REPORT: Look = { id: 'dark-report', title: 'Radar Discovery', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#0a0a0b', ground2: '#18181b', ink: '#ece8e1', paper: '#f5f1ea', accent: '#b8322a', dim: '#6b6760' }, feel: { ease: 'in-out', maxSpeed: 0.05 } };
 
 const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], title = '“We did not know what we had built.”', sub = 'an engineer, years later' }) => {
-  const t = useT(at), p = usePalette(DARK_DOCUMENTARY, palette);
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const z = lerp(1.0, 1.12, inOut(t / 7));
   return (
     <Stage bg={p.ground}>
@@ -267,7 +269,7 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
 };
 
 const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two' }) => {
-  const t = useT(at), p = usePalette(DARK_DOCUMENTARY, palette);
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const n = Math.round(lerp(1900, Number(title) || 1947, ramp(t, 0.3, 1.4, inOut)));
   return (
     <Stage bg={p.ground}>
@@ -285,7 +287,7 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 /** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
  *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
 const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 18], title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3' }) => {
-  const t = useT(at), p = usePalette(DARK_DOCUMENTARY, palette);
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const [brg = 42, rr = 0.62, km = 18] = values;
   const cx = 760, cy = 560, R = 430, rpm = 110; // degrees a second
   const sweep = (t * rpm) % 360, turns = (t * rpm) / 360;
@@ -330,7 +332,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
   );
 };
 
-export const INSIDE_LOOKS = [BLUEPRINT_CUTAWAY, HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_DOCUMENTARY];
+export const INSIDE_LOOKS = [BLUEPRINT_CUTAWAY, HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_REPORT];
 export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
   'blueprint-cutaway/spec-sheet': SpecSheet,
@@ -340,8 +342,8 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
   'archive-table/document-mark': DocumentMark,
-  'dark-documentary/slow-push-quote': SlowPushQuote,
-  'dark-documentary/date-stamp': DateStamp,
-  'dark-documentary/radar-find': RadarFind,
+  'dark-report/slow-push-quote': SlowPushQuote,
+  'dark-report/date-stamp': DateStamp,
+  'dark-report/radar-find': RadarFind,
 };
 void back;

@@ -13,7 +13,7 @@ const hexRgb = (h: string) => { const n = parseInt(h.slice(1), 16); return [(n >
 const shade = (h: string, k: number) => { const [r, g, b] = hexRgb(h); const f = (v: number) => Math.round(clamp(v * k, 0, 255)); return `rgb(${f(r)},${f(g)},${f(b)})`; };
 
 // ------------------------------------------------------------------ Scale Zoom
-export const SCALE_ZOOM: Look = { id: 'scale-zoom', title: 'Scale Zoom', fonts: { display: GROT, text: INTER, mono: MONO },
+export const SCALE_ZOOM: Look = { id: 'scale-zoom', title: 'Size Zoom', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#1b1f3b', ground2: '#2a2f57', ink: '#f4f1ea', paper: '#ffffff', accent: '#ffcf5c', dim: '#7d84b8' }, feel: { ease: 'in-out', maxSpeed: 0.3 } };
 
 const FLAT = ['#ff8a65', '#ffcf5c', '#7ed6a5', '#6ec3ff', '#c49bff', '#ff9ec7', '#9fe0d0'];
@@ -103,7 +103,7 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
 };
 
 // ------------------------------------------------------------------ History Comic
-export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'History Comic', fonts: { display: GROT, text: INTER, mono: MONO },
+export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'Cartoon History', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#f3e6c8', ground2: '#e8d3a5', ink: '#1d1a17', paper: '#fffaf0', accent: '#d8432f', dim: '#8a7a5c' }, feel: { ease: 'overshoot', maxSpeed: 0.4 } };
 
 const Halftone: React.FC<{ id: string; color: string; size?: number }> = ({ id, color, size = 14 }) => (
@@ -278,7 +278,7 @@ const PanelPage: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE CHIP WA
 };
 
 // ------------------------------------------------------------------ Pixel Diorama
-export const PIXEL_DIORAMA: Look = { id: 'pixel-diorama', title: 'Pixel Diorama', fonts: { display: MONO, text: MONO, mono: MONO },
+export const PIXEL_DIORAMA: Look = { id: 'pixel-diorama', title: 'Pixel Quest', fonts: { display: MONO, text: MONO, mono: MONO },
   palette: { ground: '#1a1c2c', ground2: '#333c57', ink: '#f4f4f4', paper: '#f4f4f4', accent: '#ffcd75', dim: '#566c86' }, feel: { ease: 'stepped', maxSpeed: 0.3 } };
 
 const PX = 8;
@@ -388,7 +388,7 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
 };
 
 // ------------------------------------------------------------------ Low-poly World
-export const LOWPOLY_WORLD: Look = { id: 'lowpoly-world', title: 'Low-poly World', fonts: { display: GROT, text: INTER, mono: MONO },
+export const LOWPOLY_WORLD: Look = { id: 'lowpoly-world', title: 'Tiny World', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#bfe3f2', ground2: '#e9f6fb', ink: '#24343f', paper: '#ffffff', accent: '#ff7a59', dim: '#7aa3b8' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
 
 type V3 = [number, number, number];

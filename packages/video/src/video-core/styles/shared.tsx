@@ -9,7 +9,8 @@ export type Feel = { ease: 'in-out' | 'out' | 'linear' | 'overshoot' | 'stepped'
 export type Look = { id: string; title: string; palette: Palette; fonts: { display: string; text: string; mono: string }; feel: Feel };
 
 /** Every scene takes these: colours from the host, a start offset (seconds) and its own words. */
-export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string; /** Real pictures (paths or URLs) for styles built on photos; without them the scene draws stand-ins. */ images?: string[] };
+export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string; /** Real pictures (paths or URLs) for styles built on photos; without them the scene draws stand-ins. */ images?: string[];
+  /** The hero object as a real or generated cut-out (PNG with transparency, or a photo): scenes with a hero spot draw it there in the style's treatment instead of their built-in drawing. */ hero?: string };
 
 export const W = 1920, H = 1080;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -62,3 +63,25 @@ export const Vignette: React.FC<{ id: string; op?: number; color?: string }> = (
 
 
 
+
+export type Treat = 'none' | 'mono' | 'duotone' | 'thermal' | 'holo' | 'blueprint';
+const hex = (c: string) => { const n = parseInt(c.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v / 255).toFixed(3)); };
+/**
+ * A real or generated picture placed as a scene's hero, graded to the style so it never looks pasted in:
+ * mono (grey), duotone (dark → light from two palette colours), thermal (black → purple → orange → white),
+ * holo (cyan lines, the light parts only), blueprint (pale lines on the ground). Keep transparency for cut-outs.
+ */
+export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number; h: number; treat?: Treat; dark?: string; light?: string; id: string; opacity?: number; fit?: 'meet' | 'slice' }> = ({ href, x, y, w, h, treat = 'none', dark = '#101010', light = '#f4efe0', id, opacity = 1, fit = 'meet' }) => {
+  const [dr, dg, db] = hex(dark), [lr, lg, lb] = hex(light);
+  const lum = <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />;
+  const filter = treat === 'none' ? null : (
+    <filter id={id} colorInterpolationFilters="sRGB">
+      {lum}
+      {treat === 'duotone' && <feComponentTransfer><feFuncR type="table" tableValues={`${dr} ${lr}`} /><feFuncG type="table" tableValues={`${dg} ${lg}`} /><feFuncB type="table" tableValues={`${db} ${lb}`} /></feComponentTransfer>}
+      {treat === 'thermal' && <feComponentTransfer><feFuncR type="table" tableValues="0.02 0.35 0.85 1 1" /><feFuncG type="table" tableValues="0.0 0.05 0.25 0.65 1" /><feFuncB type="table" tableValues="0.08 0.55 0.35 0.1 0.9" /></feComponentTransfer>}
+      {treat === 'holo' && <><feComponentTransfer><feFuncR type="table" tableValues={`0 ${lr}`} /><feFuncG type="table" tableValues={`0 ${lg}`} /><feFuncB type="table" tableValues={`0 ${lb}`} /><feFuncA type="table" tableValues="0 0.2 0.9 1" /></feComponentTransfer></>}
+      {treat === 'blueprint' && <><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha /><feComponentTransfer><feFuncR type="table" tableValues={`0 ${lr} ${lr}`} /><feFuncG type="table" tableValues={`0 ${lg} ${lg}`} /><feFuncB type="table" tableValues={`0 ${lb} ${lb}`} /></feComponentTransfer></>}
+    </filter>
+  );
+  return <g opacity={opacity}>{filter && <defs>{filter}</defs>}<image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`xMidYMid ${fit}`} filter={filter ? `url(#${id})` : undefined} style={treat === 'holo' || treat === 'blueprint' ? { mixBlendMode: 'screen' } : undefined} /></g>;
+};
