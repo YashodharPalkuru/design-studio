@@ -4,7 +4,7 @@ import { person } from './content.js';
 
 // Where this page sits relative to the site root ('./', '../', '../../') and whether
 // links end in index.html (artifact preview) or not (public host with clean URLs).
-export const SiteCtx = createContext({ root: './', clean: false, page: 'home' });
+export const SiteCtx = createContext({ root: './', clean: false, page: 'home', feed: false });
 export function useHref() {
   const { root, clean } = useContext(SiteCtx);
   return (path = '') => {
@@ -41,14 +41,14 @@ function ThemeButton() {
 
 export function Shell({ children }) {
   const href = useHref();
-  const { page } = useContext(SiteCtx);
+  const { page, feed } = useContext(SiteCtx);
   const onHome = page === 'home';
   return (
     <>
       <a href="#main" className="pf-skip">Skip to content</a>
       <SiteHeader
         label="Sections"
-        brand={<a href={onHome ? '#top' : href('')} className="pf-mark" aria-label={`${person.name}, home`}><span aria-hidden="true">{person.initials}</span></a>}
+        brand={<a href={onHome ? '#top' : href('')} className="pf-mark" aria-label={`${person.initials}, ${person.name}, home`}><span aria-hidden="true">{person.initials}</span></a>}
         links={NAV.map((n) => ({
           label: n.label,
           href: n.path.startsWith('#') ? (onHome ? n.path : href(n.path)) : href(n.path),
@@ -61,9 +61,9 @@ export function Shell({ children }) {
         <Container>
           <Divider />
           <Stack direction="row" justify="space-between" wrap gap={3}>
-            <Text variant="caption" tone="secondary">© 2026 {person.name} · Built with Monodot</Text>
+            <Text variant="caption" tone="secondary">© 2026 {person.name} · <span className="pf-nowrap">Built with Monodot</span></Text>
             <Stack direction="row" gap={4} wrap>
-              <a className="pf-foot-a" href={href('rss.xml')}>RSS</a>
+              {feed && <a className="pf-foot-a" href={href('rss.xml')}>RSS</a>}
               <Text variant="caption" tone="secondary">{person.location}</Text>
             </Stack>
           </Stack>

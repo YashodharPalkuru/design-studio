@@ -23,7 +23,7 @@ export const links = [
 // Hero session log: the video platform (personal project), told as an agent session.
 export const runLog = [
   { k: 'cmd', t: 'vp studio · "explain how GPS works"' },
-  { k: 'in', t: 'research → script: story gate passed' },
+  { k: 'in', t: 'research, script: story gate passed' },
   { k: 'in', t: 'fact check: every number has a source' },
   { k: 'in', t: 'visuals + voice: en · hi · te' },
   { k: 'ok', t: 'watch gate: 3 blind AI reviewers per clip' },
@@ -58,10 +58,10 @@ export const sow = {
   phases: [
     { t: 'Research', b: 'Agents read the external platform’s APIs and docs; I check what they find.' },
     { t: 'Mapping', b: 'Their data model to our vendor-agnostic one, field by field.' },
-    { t: 'Build', b: 'About 30 APIs, generated against the mapping and the spec.' },
+    { t: 'Build', b: 'Every API generated against the mapping and the spec.' },
     { t: 'Test', b: 'Tests for every API; I review every change.' },
   ],
-  note: 'Built and tested in 3 days. Not yet in production.',
+  note: 'Built and tested. Not yet in production.',
 };
 
 export const shift = {

@@ -14,6 +14,7 @@
          Monodot's own themeScript defaults to dark when nothing is saved; this site follows the OS instead.
          Inlined because importing themeScript pulls in React (not usable from vite.config). -->
     <script>
+      document.documentElement.classList.add('js'); // the hero log hides its lines only when JS can show them
       try {
         var t = localStorage.getItem('monodot-theme');
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

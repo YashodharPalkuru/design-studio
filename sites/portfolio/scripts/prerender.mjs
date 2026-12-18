@@ -51,21 +51,28 @@ const posts = readdirSync(postsDir).filter((f) => f.endsWith('.md')).map((f) => 
 const summary = posts.map(({ html, ...rest }) => rest);
 
 // ---- Page writer
-function page({ out, depth, props, title, description, url, type = 'website', jsonLd, extraHead = '' }) {
-  const root = depth ? '../'.repeat(depth) : './';
-  const html = render({ ...props, root, clean });
-  const json = JSON.stringify({ ...props, root, clean }).replace(/</g, '\\u003c');
+const feed = posts.some((p) => !p.draft); // RSS link only once a post is public
+function page({ out, depth, props, title, description, url, type = 'website', jsonLd, extraHead = '', rootOverride }) {
+  const root = rootOverride || (depth ? '../'.repeat(depth) : './');
+  const html = render({ ...props, root, clean, feed });
+  const json = JSON.stringify({ ...props, root, clean, feed }).replace(/</g, '\\u003c');
   const head = [
-    `<link rel="canonical" href="${esc(url)}" />`,
-    `<meta property="og:url" content="${esc(url)}" />`,
+    `<link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />`,
+    url ? `<link rel="canonical" href="${esc(url)}" />` : '<meta name="robots" content="noindex" />',
+    url ? `<meta property="og:url" content="${esc(url)}" />` : '',
     `<meta property="og:site_name" content="${esc(site.title)}" />`,
     `<meta property="og:locale" content="${site.locale}" />`,
-    `<meta name="twitter:card" content="summary" />`,
-    `<link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${site.siteUrl}/rss.xml" />`,
+    `<meta property="og:image" content="${site.siteUrl}/og.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(site.title)}: ${esc(site.tagline)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    feed ? `<link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${site.siteUrl}/rss.xml" />` : '',
     `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
     extraHead,
-  ].join('\n    ');
+  ].filter(Boolean).join('\n    ');
   let doc = template
+    .replace(clean ? /\s*<meta name="claude:search"[^>]*>/ : /(?!)/, '') // preview-tool hint: kept in the preview, not on the public site
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(description)}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
@@ -94,6 +101,10 @@ for (const p of posts) {
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date,
       author: person, mainEntityOfPage: p.canonical, ...(p.youtube ? { video: { '@type': 'VideoObject', name: p.title, embedUrl: `https://www.youtube.com/embed/${p.youtube}`, thumbnailUrl: `https://i.ytimg.com/vi/${p.youtube}/hqdefault.jpg`, uploadDate: p.date, description: p.description } } : {}) } });
 }
+
+// 404: served for any unknown path, so links are root-absolute on a public host.
+page({ out: '404.html', depth: 0, rootOverride: clean ? '/' : './', props: { page: 'notfound', data: {} }, title: `Not found · ${site.title}`,
+  description: 'This page does not exist.', url: null, jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Not found' } });
 
 // ---- Feeds and crawl files (drafts never go in them)
 const pub = posts.filter((p) => !p.draft);

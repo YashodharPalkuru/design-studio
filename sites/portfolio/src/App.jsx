@@ -57,7 +57,7 @@ function RunLog() {
       <ol className="pf-run-lines">
         {runLog.map((l, i) => (
           <li key={l.t} className={`pf-run-line is-${l.k}${i < shown ? ' is-on' : ''}`}>
-            <span className="pf-run-k" aria-hidden="true">{l.k === 'cmd' ? '$' : l.k === 'ok' ? '✓' : '›'}</span>
+            <span className="pf-run-k" aria-hidden="true">{l.k === 'cmd' ? '$' : <Icon name={l.k === 'ok' ? 'check' : 'chevron-right'} size="sm" />}</span>
             <span>{l.t}</span>
           </li>
         ))}
@@ -89,7 +89,7 @@ function BrandDemo() {
           </Stack>
         </Stack>
       </div>
-      <Text variant="caption" tone="secondary">Real components, not a screenshot. Try the toggle.</Text>
+      <Text variant="caption" tone="secondary">Real components, not a screenshot. Try the toggle; the buttons are for show.</Text>
     </div>
   );
 }
@@ -170,7 +170,7 @@ export default function App({ posts = [] }) {
             <Grid className="pf-hero-grid">
               <Col span={4} sm={8} md={7}>
                 <Stack gap={5}>
-                  <Stack direction="row" gap={2} align="center" wrap>
+                  <Stack direction="row" gap={2} align="start" className="pf-eyebrow">
                     <span className="pf-now" role="img" aria-label="Currently" />
                     <Text variant="label" tone="secondary">{person.eyebrow}</Text>
                   </Stack>
@@ -213,7 +213,7 @@ export default function App({ posts = [] }) {
               </li>
             ))}
           </ol>
-          <div className="pf-chips pf-chips-after" aria-label="Stack">
+          <div className="pf-chips pf-chips-after" role="group" aria-label="Stack">
             {platform.stack.map((x) => <Chip key={x} label={x} />)}
           </div>
         </Section>
@@ -299,7 +299,7 @@ export default function App({ posts = [] }) {
         </Section>
 
         <Section id="experience" label="Experience" title="11+ years of production systems">
-          <Grid>
+          <Grid className="pf-exp">
             <Col span={4} sm={8} md={7}>
               <Timeline
                 label="Work history"
@@ -347,7 +347,7 @@ export default function App({ posts = [] }) {
           </Grid>
           {posts.length > 0
             ? <Stack gap={4} className="pf-soon"><PostList posts={posts.slice(0, 3)} /><Link href={href('blog/')} external={false}>All writing</Link></Stack>
-            : <Text variant="body-s" tone="secondary" className="pf-soon">First articles coming soon. Follow on LinkedIn to read them.</Text>}
+            : <Text variant="body-s" tone="secondary" className="pf-soon">First posts coming soon. Follow on LinkedIn to read them.</Text>}
         </Section>
 
         <Section id="contact" label="Contact" title="Taking your team agentic? Let’s talk.">

@@ -58,7 +58,7 @@ jobs:
           npm ci --prefix sites/portfolio
           npm run build
           npm run artifact
-          npm run docs
+          DOCS_PUBLIC=1 npm run docs
           npm --prefix sites/portfolio run build
           npm --prefix sites/portfolio test
       - name: Deploy to Cloudflare Pages

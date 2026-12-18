@@ -200,3 +200,37 @@ html, body { overflow-x: clip; }
 .pf-blog-head .pf-section-head { max-width: 44em; }
 .pf-blog-head .md-text-headline-l { max-width: 18ch; }
 .pf-case-note { margin: var(--space-3) 0 0; }
+
+/* Audit fixes (2026-12-18) */
+/* Footer sits at the bottom on short pages (blog with no posts, 404). */
+#root { min-height: 100dvh; display: flex; flex-direction: column; }
+#root > main { flex: 1 0 auto; }
+/* Headings break into even lines; paragraphs avoid a lone last word. */
+.pf-h1, .pf-section-head .md-text-headline-m, .pf-blog-head .md-text-headline-l, .md-text-headline-m { text-wrap: balance; }
+.pf-lede, .pf-lede-s, .pf-prose, .pf-points li, .pf-run-line span { text-wrap: pretty; }
+.pf-h1 { max-width: 17ch; }
+.pf-nowrap { white-space: nowrap; }
+/* Hero eyebrow: the dot stays on the first line of the label. */
+.pf-eyebrow .pf-now { margin-top: calc((var(--type-label-line-height) - var(--space-2)) / 2); }
+/* Labels rendered as headings keep the label weight. */
+h2.md-text-label, h3.md-text-label, h4.md-text-label { font-weight: var(--type-label-font-weight); }
+/* Run log: lines hide only when JS will reveal them (no-JS shows all). Icons inherit the line colour. */
+.pf-run-line { opacity: 1; transform: none; }
+html.js .pf-run-line:not(.is-on) { opacity: 0; transform: translateY(var(--space-1)); }
+.pf-run-k { color: var(--ink-2); display: inline-flex; align-items: center; height: var(--type-body-s-line-height); }
+.pf-run-line.is-ok .pf-run-k { color: var(--ink); }
+/* Step numbers: AA contrast in both themes. */
+.pf-loop-n, .pf-phase-n { color: var(--ink-2); }
+/* Loop: 3 columns on tablets, 5 on desktop. */
+@media (min-width: 600px) and (max-width: 904.98px) { .pf-loop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Pipeline: the dotted line runs from each dot to the next one. */
+.pf-pipe { --pf-pipe-row: var(--type-body-line-height); }
+.pf-pipe-t { line-height: var(--pf-pipe-row); }
+.pf-pipe li + li::before { content: none; }
+.pf-pipe li:not(:last-child)::after { content: ""; position: absolute; left: 3.5px; top: calc(var(--space-3) + var(--pf-pipe-row) / 2); bottom: calc(-1 * (var(--space-3) + var(--pf-pipe-row) / 2)); border-left: 1px dotted var(--line-strong); }
+/* Experience: room between the timeline and the awards when they stack. */
+.pf-exp { row-gap: var(--space-7); }
+/* Touch targets and focus rings for small links. */
+.pf-foot-a { display: inline-flex; align-items: center; min-height: var(--space-6); }
+.pf-links .md-link { display: inline-flex; align-items: center; min-height: var(--size-touch-min); }
+.pf-skip:focus-visible, .pf-foot-a:focus-visible { outline: var(--component-focus-ring-width) solid var(--component-focus-ring-color); outline-offset: var(--component-focus-ring-offset); border-radius: var(--radius-sm); }
