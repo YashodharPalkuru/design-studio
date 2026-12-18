@@ -9,7 +9,12 @@ import { Camera } from '../../video-math/Camera.tsx';
 import { Morph, type MorphStep } from '../../video-math/Shapes.tsx';
 import { VectorPlane, type PlaneProps } from '../../video-math/VectorPlane.tsx';
 import { AngleMark, Brace, Dimension } from '../../video-math/Marks.tsx';
-import { fnOf } from '../../video-math/expr.ts';
+import { fnOf, fn2Of } from '../../video-math/expr.ts';
+import { WarpGrid, type WarpGridProps } from '../../video-math/WarpGrid.tsx';
+import type { TickStep } from '../../video-math/plot.ts';
+import { VAR_COLORS } from '../../video-math/colors.ts';
+import { Surface3D } from '../../video-geo/surface.tsx';
+import { PhysicsScene, type PhysicsSceneProps } from '../../video-geo/physics.tsx';
 import { smooth, span } from '../../video-math/rate.ts';
 import { MATH, toneColor, type MathTone } from '../../video-math/colors.ts';
 
@@ -50,11 +55,12 @@ export type GraphSceneProps = {
   dots?: Array<{ fn: string; from: number; to: number; at?: At; ms?: number; tone?: MathTone; landTone?: MathTone; readout?: string; decimals?: number; pulseAt?: At }>;
   labels?: Array<{ tex: string; x: number; y: number; tone?: MathTone; anchor?: 'left' | 'center' | 'right'; at?: At }>;
   camera?: Array<{ at: At; ms?: number; x: number; y: number; zoom?: number }>;
+  xStep?: TickStep; yStep?: TickStep;
 };
-export function GraphScene({ x, y, box = { x: 300, y: 170, w: 1320, h: 800 }, at, title, grid, plots = [], lines = [], dots = [], labels = [], camera }: GraphSceneProps) {
+export function GraphScene({ x, y, box = { x: 300, y: 170, w: 1320, h: 800 }, at, title, grid, plots = [], lines = [], dots = [], labels = [], camera, xStep, yStep }: GraphSceneProps) {
   const g = axesMap(x, y, box);
   const body = (
-    <Axes x={x} y={y} box={box} at={at} grid={grid}>
+    <Axes x={x} y={y} box={box} at={at} grid={grid} xStep={xStep} yStep={yStep}>
       {plots.map((p, i) => <React.Fragment key={`p${i}`}>
         <Plot f={fnOf(p.fn)} tone={p.tone} at={p.at} ms={p.ms} domain={p.domain} />
         {p.label && <Tex tex={p.label.tex} x={g.ux(p.label.at) + (p.label.dx ?? 30)} y={g.uy(fnOf(p.fn)(p.label.at)) + (p.label.dy ?? -40)} size={MATH.size.label} color={p.tone ?? 'v2'} anchor="left" at={p.at} />}
@@ -91,5 +97,34 @@ export function PlaneScene(p: PlaneProps & { title?: string; matrixLabel?: boole
 }
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100));
 
-export const MATH_COMPONENTS = { Equation: EquationScene, Graph: GraphScene, Morph: MorphScene, VectorPlane: PlaneScene, Brace, Angle: AngleMark, Dimension } as const;
-export const MATH_TEXT_PROP = { Equation: 'title', Graph: 'title', Morph: 'title', VectorPlane: 'title' } as const;
+/** Formula card top-left: shows the label whose `at` came last (one per warp step). */
+function FormulaCard({ items }: { items: Array<{ tex: string; at: At }> }) {
+  const t = useVideo(); const frame = useCurrentFrame();
+  const starts = items.map((i) => useStart(i.at)); // eslint-disable-line react-hooks/rules-of-hooks -- fixed length
+  let cur = -1; starts.forEach((s, i) => { if (frame >= s) cur = i; });
+  if (cur < 0) return null;
+  // Bottom-left, clear of the kicker; tall enough for a 2x2 matrix.
+  return <div key={cur} style={{ position: 'absolute', left: t.px(48), top: t.px(880), padding: `${t.px(10)}px ${t.px(22)}px`, background: t.c.bg, borderRadius: t.px(tokens.radius.md), opacity: smooth(span(frame, starts[cur], t.ms(400))) }}>
+    <div style={{ width: t.px(1000), height: t.px(150) }} />
+    <Tex tex={items[cur].tex} x={22} y={85} size={MATH.size.label} anchor="left" writeMs={1} />
+  </div>;
+}
+
+export function WarpScene({ label = [], title, ...p }: WarpGridProps & { label?: Array<{ tex: string; at: At }>; title?: string }) {
+  return (<><WarpGrid {...p} /><FormulaCard items={label} /><Kicker text={title} y={70} at={p.at ?? 0} /></>);
+}
+
+export function SurfaceScene({ fn, label, title, ...p }: { fn: string; label?: string; title?: string; x?: [number, number]; y?: [number, number]; resolution?: number; at?: At; ms?: number; camera?: { phi?: number; theta?: [number, number]; distance?: number; fov?: number }; axes?: boolean; wire?: number }) {
+  const t = useVideo();
+  const c = VAR_COLORS[t.mode];
+  return (<><Surface3D f={fn2Of(fn)} colors={[c.v2, c.v3, c.v1]} {...p} />{label && <FormulaCard items={[{ tex: label, at: p.at ?? 0 }]} />}<Kicker text={title} y={70} at={p.at ?? 0} /></>);
+}
+
+export function PhysicsStoryScene({ tones = {}, title, at, ...p }: PhysicsSceneProps & { tones?: Record<string, MathTone>; title?: string; at?: At }) {
+  const t = useVideo();
+  const colors = Object.fromEntries(Object.entries(tones).map(([id, tone]) => [id, toneColor(tone, t.mode, t.c)]));
+  return (<><PhysicsScene colors={colors} {...p} /><Kicker text={title} y={70} at={at ?? 0} /></>);
+}
+
+export const MATH_COMPONENTS = { Equation: EquationScene, Graph: GraphScene, Morph: MorphScene, VectorPlane: PlaneScene, WarpGrid: WarpScene, Surface3D: SurfaceScene, Physics: PhysicsStoryScene, Brace, Angle: AngleMark, Dimension } as const;
+export const MATH_TEXT_PROP = { Equation: 'title', Graph: 'title', Morph: 'title', VectorPlane: 'title', WarpGrid: 'title', Surface3D: 'title', Physics: 'title' } as const;

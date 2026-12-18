@@ -615,6 +615,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -1403,6 +1451,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -2215,6 +2311,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -3003,6 +3147,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -3815,6 +4007,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -4603,6 +4843,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -5415,6 +5703,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -6203,6 +6539,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -7015,6 +7399,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -7803,6 +8235,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -8615,6 +9095,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -9403,6 +9931,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -10215,6 +10791,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -11003,6 +11627,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -11815,6 +12487,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -12603,6 +13323,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -13415,6 +14183,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -14203,6 +15019,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -15015,6 +15879,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -15803,6 +16715,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -16615,6 +17575,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -17403,6 +18411,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -18215,6 +19271,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -19003,6 +20107,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -19815,6 +20967,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -20603,6 +21803,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -21415,6 +22663,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -22203,6 +23499,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -23015,6 +24359,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -23803,6 +25195,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -24615,6 +26055,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -25403,6 +26891,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -26215,6 +27751,2598 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Brace"
+            },
+            "props": {
+             "$ref": "#/$defs/BraceProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Angle"
+            },
+            "props": {
+             "$ref": "#/$defs/AngleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Dimension"
+            },
+            "props": {
+             "$ref": "#/$defs/DimensionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
+       },
+       "component": {
+        "type": "string",
+        "const": "WarpGrid"
+       },
+       "props": {
+        "$ref": "#/$defs/WarpGridProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (explainer skeleton)",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Equation"
+            },
+            "props": {
+             "$ref": "#/$defs/EquationProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Graph"
+            },
+            "props": {
+             "$ref": "#/$defs/GraphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Morph"
+            },
+            "props": {
+             "$ref": "#/$defs/MorphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "VectorPlane"
+            },
+            "props": {
+             "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Brace"
+            },
+            "props": {
+             "$ref": "#/$defs/BraceProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Angle"
+            },
+            "props": {
+             "$ref": "#/$defs/AngleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Dimension"
+            },
+            "props": {
+             "$ref": "#/$defs/DimensionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
+       },
+       "component": {
+        "type": "string",
+        "const": "Surface3D"
+       },
+       "props": {
+        "$ref": "#/$defs/Surface3DProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (explainer skeleton)",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Equation"
+            },
+            "props": {
+             "$ref": "#/$defs/EquationProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Graph"
+            },
+            "props": {
+             "$ref": "#/$defs/GraphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Morph"
+            },
+            "props": {
+             "$ref": "#/$defs/MorphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "VectorPlane"
+            },
+            "props": {
+             "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Brace"
+            },
+            "props": {
+             "$ref": "#/$defs/BraceProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Angle"
+            },
+            "props": {
+             "$ref": "#/$defs/AngleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Dimension"
+            },
+            "props": {
+             "$ref": "#/$defs/DimensionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Counter"
+            },
+            "props": {
+             "$ref": "#/$defs/CounterProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigReveal"
+            },
+            "props": {
+             "$ref": "#/$defs/BigRevealProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "UnitConvert"
+            },
+            "props": {
+             "$ref": "#/$defs/UnitConvertProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ScaleLadder"
+            },
+            "props": {
+             "$ref": "#/$defs/ScaleLadderProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Map"
+            },
+            "props": {
+             "$ref": "#/$defs/MapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Sources"
+            },
+            "props": {
+             "$ref": "#/$defs/SourcesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cite"
+            },
+            "props": {
+             "$ref": "#/$defs/CiteProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          }
+         ]
+        }
+       },
+       "motion": {
+        "default": {
+         "enter": "fade",
+         "exit": "fade",
+         "camera": "push"
+        },
+        "type": "object",
+        "properties": {
+         "enter": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "rise",
+           "cut"
+          ]
+         },
+         "exit": {
+          "default": "fade",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut"
+          ]
+         },
+         "camera": {
+          "default": "push",
+          "description": "slow push-in over the scene",
+          "type": "string",
+          "enum": [
+           "push",
+           "static"
+          ]
+         },
+         "transition": {
+          "description": "Signature transition into the next scene (overrides this exit and the next enter). See docs/video.md",
+          "type": "string",
+          "enum": [
+           "fade",
+           "cut",
+           "dotWipe",
+           "iris",
+           "lineWipe",
+           "pan",
+           "zoomThrough",
+           "whip",
+           "push",
+           "tear"
+          ]
+         }
+        }
+       },
+       "duration": {
+        "description": "Seconds. Minimum length; with voice the scene is at least as long as its narration",
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "captions": {
+        "default": false,
+        "description": "Burn narration in as captions: true = karaoke on vertical, standard on landscape; or a style name. Long videos upload .srt instead",
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string",
+          "enum": [
+           "karaoke",
+           "build",
+           "standard"
+          ]
+         }
+        ]
+       },
+       "component": {
+        "type": "string",
+        "const": "Physics"
+       },
+       "props": {
+        "$ref": "#/$defs/PhysicsProps"
+       }
+      },
+      "required": [
+       "id",
+       "narration",
+       "component",
+       "props"
+      ]
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "section": {
+        "description": "Script beat (explainer skeleton)",
+        "type": "string",
+        "enum": [
+         "cold_open",
+         "primer",
+         "problem",
+         "mechanism",
+         "history",
+         "twist",
+         "big_picture",
+         "close",
+         "sources"
+        ]
+       },
+       "narration": {
+        "description": "Voice-over. Mark sync points inline with {{cueId}}; stripped before TTS and captions.",
+        "$ref": "#/$defs/L"
+       },
+       "text": {
+        "description": "Main on-screen text; becomes the component's text prop (label for BigNumber)",
+        "$ref": "#/$defs/L"
+       },
+       "layers": {
+        "default": [],
+        "description": "Extra components over the main one (LowerThird, Chip, Arrow...)",
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Title"
+            },
+            "props": {
+             "$ref": "#/$defs/TitleProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BigNumber"
+            },
+            "props": {
+             "$ref": "#/$defs/BigNumberProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "LowerThird"
+            },
+            "props": {
+             "$ref": "#/$defs/LowerThirdProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Chip"
+            },
+            "props": {
+             "$ref": "#/$defs/ChipProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Arrow"
+            },
+            "props": {
+             "$ref": "#/$defs/ArrowProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Timeline"
+            },
+            "props": {
+             "$ref": "#/$defs/TimelineProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "BarChart"
+            },
+            "props": {
+             "$ref": "#/$defs/BarChartProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Diagram"
+            },
+            "props": {
+             "$ref": "#/$defs/DiagramProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Lanes"
+            },
+            "props": {
+             "$ref": "#/$defs/LanesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Rows"
+            },
+            "props": {
+             "$ref": "#/$defs/RowsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Breath"
+            },
+            "props": {
+             "$ref": "#/$defs/BreathProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Caption"
+            },
+            "props": {
+             "$ref": "#/$defs/CaptionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Icon"
+            },
+            "props": {
+             "$ref": "#/$defs/IconProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Layers"
+            },
+            "props": {
+             "$ref": "#/$defs/LayersProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "SignalWave"
+            },
+            "props": {
+             "$ref": "#/$defs/SignalWaveProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Circuit"
+            },
+            "props": {
+             "$ref": "#/$defs/CircuitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Pipes"
+            },
+            "props": {
+             "$ref": "#/$defs/PipesProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "CrossSection"
+            },
+            "props": {
+             "$ref": "#/$defs/CrossSectionProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Cutaway"
+            },
+            "props": {
+             "$ref": "#/$defs/CutawayProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Split"
+            },
+            "props": {
+             "$ref": "#/$defs/SplitProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ZoomIn"
+            },
+            "props": {
+             "$ref": "#/$defs/ZoomInProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "ColdOpen"
+            },
+            "props": {
+             "$ref": "#/$defs/ColdOpenProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Hook"
+            },
+            "props": {
+             "$ref": "#/$defs/HookProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Steps"
+            },
+            "props": {
+             "$ref": "#/$defs/StepsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "MythFact"
+            },
+            "props": {
+             "$ref": "#/$defs/MythFactProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Compare"
+            },
+            "props": {
+             "$ref": "#/$defs/CompareProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Recap"
+            },
+            "props": {
+             "$ref": "#/$defs/RecapProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Outro"
+            },
+            "props": {
+             "$ref": "#/$defs/OutroProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Equation"
+            },
+            "props": {
+             "$ref": "#/$defs/EquationProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Graph"
+            },
+            "props": {
+             "$ref": "#/$defs/GraphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Morph"
+            },
+            "props": {
+             "$ref": "#/$defs/MorphProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "VectorPlane"
+            },
+            "props": {
+             "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -27003,6 +31131,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -27815,6 +31991,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -28603,6 +32827,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -29415,6 +33687,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -30203,6 +34523,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -31015,6 +35383,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -31803,6 +36219,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -32615,6 +37079,54 @@
            "properties": {
             "component": {
              "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
              "const": "Brace"
             },
             "props": {
@@ -33403,6 +37915,54 @@
             },
             "props": {
              "$ref": "#/$defs/VectorPlaneProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "WarpGrid"
+            },
+            "props": {
+             "$ref": "#/$defs/WarpGridProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Surface3D"
+            },
+            "props": {
+             "$ref": "#/$defs/Surface3DProps"
+            }
+           },
+           "required": [
+            "component",
+            "props"
+           ]
+          },
+          {
+           "type": "object",
+           "properties": {
+            "component": {
+             "type": "string",
+             "const": "Physics"
+            },
+            "props": {
+             "$ref": "#/$defs/PhysicsProps"
             }
            },
            "required": [
@@ -35507,6 +40067,42 @@
     "grid": {
      "type": "boolean"
     },
+    "xStep": {
+     "description": "tick spacing; pi steps label as π, π/2...",
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "string",
+       "enum": [
+        "pi",
+        "pi/2",
+        "pi/3",
+        "pi/4"
+       ]
+      }
+     ]
+    },
+    "yStep": {
+     "description": "tick spacing; pi steps label as π, π/2...",
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "string",
+       "enum": [
+        "pi",
+        "pi/2",
+        "pi/3",
+        "pi/4"
+       ]
+      }
+     ]
+    },
     "title": {
      "$ref": "#/$defs/Text"
     },
@@ -35927,6 +40523,530 @@
      "$ref": "#/$defs/At"
     }
    }
+  },
+  "WarpGridProps": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "unit": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "range": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9007199254740991
+      },
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9007199254740991
+      }
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "steps": {
+     "description": "absolute maps, blended in order",
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "m": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "number"
+           },
+           {
+            "type": "number"
+           }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[a, b, c, d] = [[a, b], [c, d]]"
+         },
+         "at": {
+          "$ref": "#/$defs/At"
+         },
+         "ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        },
+        "required": [
+         "m"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "fx": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Formula in x and y (mathjs), e.g. \"x + sin(y)\", \"sin(x)*cos(y)\""
+         },
+         "fy": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Formula in x and y (mathjs), e.g. \"x + sin(y)\", \"sin(x)*cos(y)\""
+         },
+         "at": {
+          "$ref": "#/$defs/At"
+         },
+         "ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        },
+        "required": [
+         "fx",
+         "fy"
+        ],
+        "description": "where the ORIGINAL point (x, y) ends up: curved lines"
+       }
+      ]
+     }
+    },
+    "shapes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "circle": {
+        "type": "object",
+        "properties": {
+         "cx": {
+          "type": "number"
+         },
+         "cy": {
+          "type": "number"
+         },
+         "r": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        },
+        "required": [
+         "cx",
+         "cy",
+         "r"
+        ]
+       },
+       "points": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "items": false,
+         "minItems": 2,
+         "maxItems": 2,
+         "description": "[x, y] in data units"
+        }
+       },
+       "closed": {
+        "type": "boolean"
+       },
+       "tone": {
+        "$ref": "#/$defs/MathTone"
+       },
+       "at": {
+        "$ref": "#/$defs/At"
+       }
+      }
+     }
+    },
+    "ghost": {
+     "type": "boolean"
+    },
+    "label": {
+     "description": "formula shown top-left, one per step",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "tex": {
+        "type": "string",
+        "minLength": 1,
+        "description": "TeX (MathJax base + ams), e.g. \"x = \\\\frac{8}{2}\""
+       },
+       "at": {
+        "$ref": "#/$defs/At"
+       }
+      },
+      "required": [
+       "tex"
+      ]
+     }
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   }
+  },
+  "Surface3DProps": {
+   "type": "object",
+   "properties": {
+    "fn": {
+     "type": "string",
+     "minLength": 1,
+     "description": "height z as a formula in x and y, e.g. \"sin(x)*cos(y)\""
+    },
+    "x": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "y": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "resolution": {
+     "type": "integer",
+     "minimum": 4,
+     "maximum": 120
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    },
+    "ms": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "camera": {
+     "type": "object",
+     "properties": {
+      "phi": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 90
+      },
+      "theta": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "distance": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "fov": {
+       "type": "number"
+      }
+     }
+    },
+    "axes": {
+     "type": "boolean"
+    },
+    "wire": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "description": "TeX (MathJax base + ams), e.g. \"x = \\\\frac{8}{2}\""
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    }
+   },
+   "required": [
+    "fn"
+   ]
+  },
+  "PhysicsProps": {
+   "type": "object",
+   "properties": {
+    "gravity": {
+     "type": "array",
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "items": false,
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "floor": {
+     "type": "boolean"
+    },
+    "bodies": {
+     "minItems": 1,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "shape": {
+        "type": "string",
+        "enum": [
+         "box",
+         "ball",
+         "cylinder"
+        ]
+       },
+       "size": {
+        "minItems": 1,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "description": "box [w,h,d], ball [r], cylinder [r,h]; metres"
+       },
+       "pos": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "rot": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "vel": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "spin": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "fixed": {
+        "type": "boolean"
+       },
+       "bounce": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "friction": {
+        "type": "number",
+        "minimum": 0
+       },
+       "density": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "from": {
+        "description": "frame it drops in",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "id",
+       "shape",
+       "size",
+       "pos"
+      ]
+     }
+    },
+    "accent": {
+     "description": "body ids in the accent colour",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tones": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/MathTone"
+     }
+    },
+    "camera": {
+     "type": "object",
+     "properties": {
+      "pos": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "look": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "to": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "items": false,
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "fov": {
+       "type": "number"
+      }
+     }
+    },
+    "title": {
+     "$ref": "#/$defs/Text"
+    },
+    "at": {
+     "$ref": "#/$defs/At"
+    }
+   },
+   "required": [
+    "bodies"
+   ],
+   "description": "frame-exact rigid-body physics (Rapier, deterministic): drops, bounces, collisions, topples"
   },
   "BraceProps": {
    "type": "object",
