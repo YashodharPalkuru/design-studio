@@ -5,12 +5,13 @@ import type React from 'react';
 import type { Look, SceneProps } from './shared.tsx';
 import { SCENE_CATALOG } from './catalog.ts';
 import { TITLE_LOOKS, TITLE_COMPONENTS } from './titles.tsx';
+import { WHERE_LOOKS, WHERE_COMPONENTS } from './where.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, type SceneMeta } from './catalog.ts';
 
-export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS };
+export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS];
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS };
 export const sceneOf = (style: string, id: string) => {
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
   const Component = STYLE_COMPONENTS[`${style}/${id}`];

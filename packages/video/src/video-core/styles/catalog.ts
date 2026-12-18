@@ -14,3 +14,11 @@ export const SCENE_CATALOG: SceneMeta[] = [
   { family: 'titles', style: 'neon-sign', id: 'neon-title', title: 'Neon title', fits: 'a title with night mood', intents: ['section', 'establish'], seconds: 3.5 },
   { family: 'titles', style: 'neon-sign', id: 'neon-wires', title: 'Neon wires', fits: 'three things connected', intents: ['cause'], seconds: 4 },
 ];
+SCENE_CATALOG.push(
+  { family: 'where', style: 'orbit-view', id: 'zoom-to-site', title: 'Zoom to site', fits: 'a place on Earth: where something is', intents: ['establish', 'focus', 'reveal'], seconds: 6 },
+  { family: 'where', style: 'orbit-view', id: 'range-line', title: 'Range line', fits: 'the distance between two places', intents: ['compare', 'count'], seconds: 4.5 },
+  { family: 'where', style: 'map-story', id: 'route-draw', title: 'Route draw', fits: 'a journey or a route through cities', intents: ['cause', 'context'], seconds: 5 },
+  { family: 'where', style: 'map-story', id: 'region-fill', title: 'Region fill', fits: 'a number per region, which places lead', intents: ['compare', 'count'], seconds: 5 },
+  { family: 'where', style: 'metro-map', id: 'network-grow', title: 'Network grow', fits: 'a system of connected parts', intents: ['context', 'cause'], seconds: 4.5 },
+  { family: 'where', style: 'metro-map', id: 'line-journey', title: 'Line journey', fits: 'steps in order, one after another', intents: ['cause', 'focus'], seconds: 5.5 },
+);
