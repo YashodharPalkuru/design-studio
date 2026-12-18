@@ -95,15 +95,15 @@ function BrandDemo() {
 }
 
 const PIPE = [
-  { t: 'Research', d: 'topics ranked on demand and gaps' },
+  { t: 'Ideas', d: 'daily scout, ranked on demand and gaps' },
   { t: 'Script', d: 'one question, a running example, a payoff', gate: true },
   { t: 'Fact check', d: 'every number sourced, signed off', gate: true },
-  { t: 'Visuals', d: 'shots, licensed media, motion' },
-  { t: 'Voice', d: 'en · hi · te, word timings' },
+  { t: 'Visuals', d: '24 styles, shot recipes, licensed media' },
+  { t: 'Voice', d: 'narrator picked by script, en · hi · te' },
   { t: 'Watch', d: '3 blind AI reviewers per clip', gate: true },
   { t: 'QA', d: 'frames, sound, captions, safe area', gate: true },
-  { t: 'Publish', d: 'private upload, Shorts, chapters' },
-  { t: 'Analytics', d: 'views and cost, lessons fed back' },
+  { t: 'Publish', d: 'upload, Shorts, end screen' },
+  { t: 'Channel', d: 'comments, dashboard, lessons fed back' },
 ];
 function Pipeline() {
   return (

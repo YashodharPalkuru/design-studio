@@ -100,13 +100,14 @@ export const side = [
     id: 'video',
     tag: 'Platform',
     title: 'Video studio',
-    lede: 'Say what a video should explain. Agents research, script, design, voice, review, publish and read the analytics. I make the taste calls.',
+    lede: 'From the first idea to running the YouTube channel. Agents research, script, design, voice, review and publish. I make the taste calls.',
     points: [
       'Chat-first app: each video is one Claude Code session that stops only for my pick, with three options and a recommendation.',
-      'Multi-agent: each step can run on Claude Code, OpenAI Codex or Gemini, priced per run in one cost ledger.',
+      'Multi-agent: each step runs on Claude, ChatGPT or Gemini, on a plan or an API key, with every run in one cost ledger.',
+      'A style library of 24 looks and 50 scene templates, 3D included, with cuts timed to the music beat.',
       'Every render is watched by a blind panel of 3 AI reviewers, then auto QA checks frames, sound, captions and text.',
-      'Paid voice and YouTube uploads run only on my click. Works from my phone as an app.',
-      'English, Hindi and Telugu. Cuts vertical Shorts from the long video.',
+      'Runs the channel too: a daily idea scout, a to-do list, comments with translation, and a dashboard with suggestions.',
+      'Paid voice and uploads run only on my click. English, Hindi and Telugu, Shorts included, and it works from my phone.',
     ],
   },
 ];
