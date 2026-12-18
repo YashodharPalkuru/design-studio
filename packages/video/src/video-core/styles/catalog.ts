@@ -47,7 +47,7 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'dark-documentary', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
 );
 SCENE_CATALOG.push(
-  { family: 'worlds', style: 'scale-zoom', id: 'scale-ladder', title: 'Scale ladder', fits: 'how big things are, from tiny to huge', intents: ['count', 'reveal', 'establish'], seconds: 6.5 },
+  { family: 'worlds', style: 'scale-zoom', id: 'size-ladder', title: 'Size ladder', fits: 'how big things are, from tiny to huge', intents: ['count', 'reveal', 'establish'], seconds: 6.5 },
   { family: 'worlds', style: 'scale-zoom', id: 'size-compare', title: 'Size compare', fits: 'a few things side by side, which is bigger', intents: ['compare'], seconds: 4.5 },
   { family: 'worlds', style: 'history-comic', id: 'panel-strip', title: 'Panel strip', fits: 'three moments of history, told as a comic', intents: ['cause', 'context'], seconds: 5 },
   { family: 'worlds', style: 'history-comic', id: 'comic-timeline', title: 'Comic timeline', fits: 'dates in order, a timeline', intents: ['context', 'section'], seconds: 6 },

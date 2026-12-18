@@ -3,7 +3,7 @@
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -25,7 +25,9 @@ for (const s of STYLE_SCENES) {
   const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, browserExecutable });
   if (video) {
     const n = Math.round(Math.min(5, s.seconds + 0.5) * 30);
-    await renderMedia({ composition: { ...composition, durationInFrames: n }, serveUrl, inputProps, codec: 'h264', crf: 22, output: join(out, `${s.style}--${s.id}.mp4`), browserExecutable, chromiumOptions, muted: true });
+    const file = join(out, `${s.style}--${s.id}.mp4`);
+    await renderMedia({ composition: { ...composition, durationInFrames: n }, serveUrl, inputProps, codec: 'h264', crf: 22, outputLocation: file, browserExecutable, chromiumOptions, muted: true });
+    if (!existsSync(file)) throw new Error(`no output: ${file}`);
   } else {
     for (const frame of frames) await renderStill({ composition, serveUrl, inputProps, frame, output: join(out, `${s.style}--${s.id}-${String(frame).padStart(3, '0')}.png`), browserExecutable, chromiumOptions });
   }

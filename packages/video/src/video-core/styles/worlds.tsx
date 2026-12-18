@@ -482,7 +482,7 @@ void easeOut; void SERIF; void HAND; void Grain;
 
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
-  'scale-zoom/scale-ladder': ScaleLadder,
+  'scale-zoom/size-ladder': ScaleLadder,
   'scale-zoom/size-compare': SizeCompare,
   'history-comic/panel-strip': PanelStrip,
   'history-comic/comic-timeline': ComicTimeline,

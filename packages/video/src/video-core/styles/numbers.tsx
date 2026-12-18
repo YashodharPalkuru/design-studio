@@ -142,7 +142,7 @@ const HoloGlow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
   <defs><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={6} result="b" /><feFlood floodColor={color} floodOpacity={0.9} /><feComposite in2="b" operator="in" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
 );
 
-const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'PHONE GPS CHIP', items = ['L1 + L5 BANDS', '4 SYSTEMS', '~30 MW'], label = 'SPEC' }) => {
+const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'PHONE CAMERA CHIP', items = ['50 MP SENSOR', '1/1.3 INCH', '8K VIDEO'], label = 'SPEC' }) => {
   const t = useT(at), p = usePalette(HOLOGRAM_HUD, palette);
   const ry = t * 0.6 + 0.5, rx = -0.45, build = ramp(t, 0, 1.0);
   const { pr, edges } = box3(1.4, 0.22, 1.4, ry, rx, 230 * build, W * 0.42, H * 0.55);

@@ -38,7 +38,7 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
   );
 };
 
-const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: GPS', items = ['ORIGIN: 1973, US NAVY', 'SATELLITES: 31 ACTIVE', 'ACCURACY: ~5 M'], label = 'CLASSIFIED' }) => {
+const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE LASER', items = ['FIRST LIT: 1960', 'LIGHT: ONE COLOUR', 'USES: SURGERY TO SCANNERS'], label = 'CLASSIFIED' }) => {
   const t = useT(at), p = usePalette(SECRET_AGENT, palette);
   const slide = ramp(t, 0, 0.7, back), stamp = ramp(t, 2.6, 0.18, easeOut);
   const push = 1 + 0.04 * inOut(t / 5);
@@ -93,7 +93,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
   );
 };
 
-const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [20200], label = 'km', title = 'Height of a GPS satellite' }) => {
+const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], label = 'km', title = 'Distance to the Moon' }) => {
   const t = useT(at), p = usePalette(SWISS_GRID, palette);
   const v = values[0] ?? 0, n = Math.round(v * ramp(t, 0.3, 1.6, inOut));
   const gw = W / 12;
@@ -138,7 +138,7 @@ const WordStack: React.FC<SceneProps> = ({ palette, at = 0, items = ['FOUR', 'CL
         return (
           <g key={i} opacity={on}>
             {hot && <rect x={0} y={i * rowH} width={W * on} height={rowH} fill={p.accent} />}
-            <text x={40} y={(i + 0.5) * rowH} dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={rowH * 0.86} letterSpacing={-rowH * 0.03}
+            <text x={40} y={(i + 0.5) * rowH} dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={rowH * 0.86}
               textLength={W - 80} lengthAdjust="spacingAndGlyphs" fill={hot ? p.paper : p.ink}>{w}</text>
           </g>
         );
