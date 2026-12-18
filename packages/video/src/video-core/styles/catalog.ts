@@ -22,3 +22,15 @@ SCENE_CATALOG.push(
   { family: 'where', style: 'metro-map', id: 'network-grow', title: 'Network grow', fits: 'a system of connected parts', intents: ['context', 'cause'], seconds: 4.5 },
   { family: 'where', style: 'metro-map', id: 'line-journey', title: 'Line journey', fits: 'steps in order, one after another', intents: ['cause', 'focus'], seconds: 5.5 },
 );
+SCENE_CATALOG.push(
+  { family: 'numbers', style: 'chart-story', id: 'bar-build', title: 'Bar build', fits: 'numbers over time, the one that stands out', intents: ['count', 'compare'], seconds: 4.5 },
+  { family: 'numbers', style: 'chart-story', id: 'line-reveal', title: 'Line reveal', fits: 'a trend and the moment it turned', intents: ['cause', 'reveal'], seconds: 4.5 },
+  { family: 'numbers', style: 'scope-maths', id: 'scope-wave', title: 'Scope wave', fits: 'a wave or signal changing', intents: ['focus', 'cause'], seconds: 4.5 },
+  { family: 'numbers', style: 'scope-maths', id: 'lissajous', title: 'Lissajous', fits: 'two signals combined, a pattern', intents: ['reveal', 'breath'], seconds: 5 },
+  { family: 'numbers', style: 'hologram-hud', id: 'hud-scan', title: 'HUD scan', fits: 'a device and its key specs', intents: ['focus', 'context'], seconds: 5 },
+  { family: 'numbers', style: 'hologram-hud', id: 'spec-panels', title: 'Spec panels', fits: 'several readings at once', intents: ['count', 'compare'], seconds: 4 },
+  { family: 'numbers', style: 'circuit-board', id: 'trace-flow', title: 'Trace flow', fits: 'data or power flowing into a chip', intents: ['cause', 'establish'], seconds: 4.5 },
+  { family: 'numbers', style: 'circuit-board', id: 'chip-zoom', title: 'Chip zoom', fits: 'the parts of a chip', intents: ['focus', 'reveal'], seconds: 4.5 },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 },
+);
