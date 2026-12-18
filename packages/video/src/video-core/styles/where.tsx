@@ -25,15 +25,25 @@ const ortho = (lon0: number, lat0: number, r: number) => {
     return [W / 2 + r * cp * Math.sin(l), H / 2 - r * (c0 * Math.sin(p) - s0 * cp * Math.cos(l)), cosc > 0];
   };
 };
-const landPaths = (pr: ReturnType<typeof ortho>) => WORLD_LAND.map((ring) => {
-  let d = '', pen = false;
+/** Land as fill + coast paths. Points on the far side are pushed onto the globe's edge for the fill, so a ring that
+ *  wraps behind the horizon still fills the right area (no chords); the coast line is drawn only where visible. */
+const landPaths = (pr: ReturnType<typeof ortho>, r: number) => WORLD_LAND.map((ring) => {
+  let fill = '', coast = '', pen = false;
   for (let i = 0; i < ring.length; i += 2) {
-    const [x, y, v] = pr(ring[i], ring[i + 1]);
-    if (!v || Math.abs(x) > 2e5 || Math.abs(y) > 2e5) { pen = false; continue; }
-    d += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; pen = true;
+    let [x, y, v] = pr(ring[i], ring[i + 1]);
+    if (!v) { const dx = x - W / 2, dy = y - H / 2, k = r / (Math.hypot(dx, dy) || 1); x = W / 2 + dx * k; y = H / 2 + dy * k; }
+    fill += `${fill ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    if (v) { coast += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; pen = true; } else pen = false;
   }
-  return d;
+  return { fill: fill && fill + 'Z', coast };
 });
+const Land: React.FC<{ pr: ReturnType<typeof ortho>; r: number; ink: string; op?: number }> = ({ pr, r, ink, op = 1 }) => {
+  const paths = landPaths(pr, r);
+  return <g opacity={op}>
+    <g fill="#22314f" stroke="none">{paths.map((d, i) => d.fill && <path key={i} d={d.fill} />)}</g>
+    <g fill="none" stroke={ink} strokeWidth={2.4} strokeLinejoin="round">{paths.map((d, i) => d.coast && <path key={i} d={d.coast} />)}</g>
+  </g>;
+};
 const fmtLL = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4)}°${v >= 0 ? pos : neg}`;
 const KM_PER_DEG = 111.32;
 const haversine = (a: [number, number], b: [number, number]) => {
@@ -95,8 +105,14 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17
   const frameKm = kpp * W;
   const grat: string[] = [];
   const step = R < 3000 ? 15 : R < 30000 ? 2 : 0.2;
-  for (let g = -90; g <= 90; g += step) { let d = ''; for (let o = -180; o <= 180; o += step / 4) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
-  for (let o = -180; o < 180; o += step) { let d = ''; for (let g = -88; g <= 88; g += step / 4) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
+  // only the visible part of the grid: half the frame diagonal in degrees, plus a margin (whole globe when zoomed out)
+  const half = Math.min(180, ((Math.hypot(W, H) / 2 / R) * 180) / Math.PI * 1.5 + step);
+  const snap = (v: number) => Math.floor(v / step) * step;
+  const gLo = Math.max(-90, snap(lat0 - half)), gHi = Math.min(90, lat0 + half);
+  const oLo = half >= 180 ? -180 : snap(lon0 - half / Math.max(0.2, Math.cos((lat0 * Math.PI) / 180))), oHi = half >= 180 ? 180 : lon0 + half / Math.max(0.2, Math.cos((lat0 * Math.PI) / 180));
+  const subO = Math.max(step / 4, (oHi - oLo) / 240), subG = Math.max(step / 4, (gHi - gLo) / 240);
+  for (let g = gLo; g <= gHi; g += step) { let d = ''; for (let o = oLo; o <= oHi; o += subO) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
+  for (let o = oLo; o < oHi; o += step) { let d = ''; for (let g = Math.max(-88, gLo); g <= Math.min(88, gHi); g += subG) { const [x, y, v] = pr(o, g); d += v ? `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}` : ''; } grat.push(d); }
   const nice = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((v) => v / kpp > 200) ?? 5000;
   return (
     <Stage bg={p.ground}>
@@ -104,7 +120,7 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17
       {R < 2000 && <circle cx={W / 2} cy={H / 2} r={R * 1.08} fill="url(#ov-atm)" />}
       <circle cx={W / 2} cy={H / 2} r={Math.min(R, 5e6)} fill={p.ground2} opacity={R < 2000 ? 1 : 0.6} />
       <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
-      <g opacity={landOp} fill="#22314f" stroke={p.ink} strokeWidth={2.4} strokeLinejoin="round">{landPaths(pr).map((d, i) => d && <path key={i} d={d} />)}</g>
+      <Land pr={pr} r={R} ink={p.ink} op={landOp} />
       <Town kpp={kpp} op={townOp} p={p} />
       {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
@@ -141,7 +157,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
   const ticks = Math.floor(km / 50);
   return (
     <Stage bg={p.ground}>
-      <g fill="#22314f" stroke={p.ink} strokeWidth={2.4}>{landPaths(pr).map((d, i) => d && <path key={i} d={d} />)}</g>
+      <Land pr={pr} r={R} ink={p.ink} />
       {Array.from({ length: ticks }, (_, i) => { const f = ((i + 1) * 50) / km; if (f > u) return null; const x = lerp(ax, bx, f), y = lerp(ay, by, f), k = (i + 1) % 2 ? 14 : 26; return <line key={i} x1={x - nx * k} y1={y - ny * k} x2={x + nx * k} y2={y + ny * k} stroke={p.accent} strokeWidth={5} />; })}
       <line x1={ax} y1={ay} x2={hx} y2={hy} stroke={p.accent} strokeWidth={7} />
       {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {
