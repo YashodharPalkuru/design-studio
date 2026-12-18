@@ -13,6 +13,8 @@ const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-seri
 export const COMIC: Look = { id: 'comic', title: 'Comic Explainer', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#0b101c', ground2: '#1a2438', ink: '#15100c', paper: '#f3ead6', accent: '#d4553f', dim: '#e2d3b0' }, feel: { ease: 'overshoot', maxSpeed: 0.25 } };
 const NAVY = '#2b3b5e', SKY = '#cfdbe6', WARM = '#f6c66b';
+/** The presenter's colours on an inked page: warm skin, a navy jumper, ink lines. */
+const INKED = { skin: '#e9b98f', body: '#2b3b5e', pants: '#1a2438', hair: '#15100c', line: '#15100c', shoe: '#15100c', coat: '#fffaf0' };
 
 // ---------------------------------------------------------------- page, panels, lettering
 
@@ -176,7 +178,7 @@ const Prop: React.FC<{ kind: string; x: number; y: number; s?: number; glow?: nu
 
 /** The presenter inside a panel: box in panel px. */
 const Actor: React.FC<{ x: number; y: number; h: number; pose: PoseName; expression?: Expression; facing?: 'left' | 'right'; outfit?: 'casual' | 'lab' }> = ({ x, y, h, pose, expression, facing = 'right', outfit = 'casual' }) => (
-  <Character pose={pose} expression={expression} facing={facing} outfit={outfit} badge={false} at={-5000} box={{ x: x - h * 0.25, y, w: h * 0.5, h }} />
+  <Character pose={pose} expression={expression} facing={facing} outfit={outfit} badge={false} at={-5000} ink tint={INKED} box={{ x: x - h * 0.25, y, w: h * 0.5, h }} />
 );
 
 /** A sky-and-floor backdrop for a panel, so no panel is an empty field. */

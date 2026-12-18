@@ -27,9 +27,11 @@ const list = <T,>(v?: T | T[]): T[] => (Array.isArray(v) ? v : v ? [v] : []);
  * channel's face (a PRESENTER_LOOKS name or a PresenterLook). `talk: 'voice'` flaps the mouth on spoken words. `facing: 'left'` mirrors it.
  * `say` puts a short line in a speech bubble (max ~8 words). Sprites: one transparent PNG per pose, same framing.
  */
-export function Character({ pose = 'idle', then, expression, outfit = 'casual', look = 'bit', talk = false, badge = true, facing = 'right', box, at, say, sayAt, sprites, seed = 0 }: {
+export function Character({ pose = 'idle', then, expression, outfit = 'casual', look = 'bit', talk = false, badge = true, facing = 'right', box, at, say, sayAt, sprites, seed = 0, ink = false, tint }: {
   pose?: PoseName; then?: Step<{ pose?: PoseName; expression?: Expression }> | Array<Step<{ pose?: PoseName; expression?: Expression }>>; expression?: Expression; outfit?: Outfit; look?: string | PresenterLook;
   talk?: boolean | 'voice'; badge?: boolean; facing?: 'left' | 'right'; box?: Box; at?: At; say?: string; sayAt?: At; sprites?: Partial<Record<PoseName, string>>; seed?: number;
+  /** Comic ink pass: a heavy outer contour and halftone shade on the clothes and face, to sit on an inked page. */ ink?: boolean;
+  /** Change the figure's colours (skin, body, hair, coat, pants, shoe) to fit a style's palette. */ tint?: Partial<Record<'body' | 'skin' | 'hair' | 'coat' | 'pants' | 'shoe' | 'line', string>>;
 }) {
   const t = useVideo(); const frame = useCurrentFrame(); const start = useStart(at); const b = useBox(box, { x: 1420, y: 360, w: 340, h: 640 });
   const s = useSpring(start, 'gentle');
@@ -52,7 +54,7 @@ export function Character({ pose = 'idle', then, expression, outfit = 'casual', 
       <div style={{ position: 'absolute', inset: 0, transform: facing === 'left' ? 'scaleX(-1)' : undefined }}>
         {sprite
           ? <Img src={mediaSrc(sprite)} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%' }} />
-          : <Figure pose={def} wave={wave} breath={breath} badge={badge} expr={expr ?? POSE_FACE[cur]} look={L} outfit={outfit} blink={blinking(frame, t.fps, seed)} open={mouthOpen(frame, t.fps, talk, t.words)} />}
+          : <Figure pose={def} wave={wave} breath={breath} badge={badge} expr={expr ?? POSE_FACE[cur]} look={L} outfit={outfit} blink={blinking(frame, t.fps, seed)} open={mouthOpen(frame, t.fps, talk, t.words)} ink={ink} tint={tint} />}
       </div>
       {say && sp > 0 && (
         <div style={{
@@ -70,6 +72,8 @@ export function Character({ pose = 'idle', then, expression, outfit = 'casual', 
 }
 
 const LW = 6; // outline weight, viewBox units
+/** Which halftone shades a fill: dark dots on light colours, light dots on dark ones. */
+const shadeOn = (hex: string) => { const n = parseInt(hex.replace('#', '').slice(0, 6), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) > 110 ? 'dk' : 'lt'; };
 
 /** A limb drawn as outline + fill strokes so joints stay round. */
 function Limb({ pts, w, fill, line }: { pts: P[]; w: number; fill: string; line: string }) {
@@ -111,10 +115,10 @@ export function HandShape({ at, dir, kind, side, skin, line }: { at: P; dir: P; 
   return <g transform={`translate(${at.x} ${at.y}) rotate(${ang}) scale(${side < 0 ? -1 : 1} 1)`}>{body}</g>;
 }
 
-function Figure({ pose, wave, breath, badge, expr, look, outfit, blink, open }: { pose: Pose; wave: number; breath: number; badge: boolean; expr: Expression; look: PresenterLook; outfit: Outfit; blink: boolean; open: number }) {
-  const t = useVideo();
+function Figure({ pose, wave, breath, badge, expr, look, outfit, blink, open, ink = false, tint }: { pose: Pose; wave: number; breath: number; badge: boolean; expr: Expression; look: PresenterLook; outfit: Outfit; blink: boolean; open: number; ink?: boolean; tint?: Partial<Record<string, string>> }) {
+  const t = useVideo(); const uid = React.useId().replace(/:/g, '');
   // sep: the thin gap that keeps an arm readable where it crosses the torso (light on the black top, dark on the light one).
-  const c: Pal = { ...PRESENTER_COLORS[t.mode], paper: t.c.bg, accent: t.c.accent, sep: t.mode === 'dark' ? '#111111' : '#6E6E6E' };
+  const c: Pal = { ...PRESENTER_COLORS[t.mode], ...(tint ?? {}), paper: t.c.bg, accent: t.c.accent, sep: t.mode === 'dark' ? '#111111' : '#6E6E6E' };
   const lift = pose.lift ?? 0; const by = breath * 3;
   const withWave = (a: ArmPose, s: 'l' | 'r'): ArmPose => (pose.wave === s ? { ...a, b: a.b + wave } : a);
   const sleeve = outfit === 'lab' ? c.coat : c.body;
@@ -146,14 +150,23 @@ function Figure({ pose, wave, breath, badge, expr, look, outfit, blink, open }: 
   const hx = RIG.head.x, hy = RIG.head.y + lift * 0.6 + by * 1.2;
   return (
     <svg viewBox="0 0 400 820" width="100%" height="100%" style={{ overflow: 'visible', filter: `drop-shadow(0 ${t.px(8)}px ${t.px(10)}px rgba(0,0,0,${t.mode === 'dark' ? 0.5 : 0.14}))` }}>
-      <g transform={`translate(0 ${-(pose.bounce ?? 0)}) rotate(${pose.lean} 200 780)`}>
+      {ink && <defs>
+        <filter id={`${uid}-ink`} x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius={5} result="d" /><feFlood floodColor={c.line} /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <pattern id={`${uid}-dk`} width={11} height={11} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={5.5} cy={5.5} r={2.6} fill={c.line} /></pattern>
+        <pattern id={`${uid}-lt`} width={11} height={11} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={5.5} cy={5.5} r={2.2} fill="#ffffff" /></pattern>
+        <clipPath id={`${uid}-torso`}><path d={outfit === 'lab' ? `M 128 ${ty + 30} Q 130 ${ty} 162 ${ty - 2} L 238 ${ty - 2} Q 270 ${ty} 272 ${ty + 30} L 280 610 Q 200 618 120 610 Z` : torso} /></clipPath>
+        <clipPath id={`${uid}-head`}><path d={headPath(hx, hy, look.head.rx, look.head.ry, look.head.jaw)} /></clipPath>
+      </defs>}
+      <g transform={`translate(0 ${-(pose.bounce ?? 0)}) rotate(${pose.lean} 200 780)`} filter={ink ? `url(#${uid}-ink)` : undefined}>
         {leg(-1)}{leg(1)}
         <path d="M 150 500 L 250 500 L 252 548 Q 200 556 148 548 Z" fill={c.pants} stroke={c.line} strokeWidth={LW} strokeLinejoin="round" />
         {!isFront(pose.l) && arm(-1)}
         {!isFront(pose.r) && arm(1)}
         <Torso outfit={outfit} d={torso} ty={ty} c={c} badge={badge} />
+        {ink && <g clipPath={`url(#${uid}-torso)`}><rect x={208} y={ty - 10} width={90} height={420} fill={`url(#${uid}-${shadeOn(outfit === 'lab' ? c.coat : c.body)})`} opacity={0.55} /></g>}
         <g transform={`rotate(${pose.head} ${hx} ${hy + 80})`}>
           <Head hx={hx} hy={hy} neckTo={ty + 8} look={look} expr={expr} gaze={pose.look ?? { x: 0, y: 0 }} blink={blink} open={open} outfit={outfit} c={c} badge={badge} />
+          {ink && <g clipPath={`url(#${uid}-head)`}><rect x={hx + 22} y={hy - 120} width={80} height={240} fill={`url(#${uid}-${shadeOn(c.skin)})`} opacity={0.4} /></g>}
         </g>
         {isFront(pose.l) && arm(-1, true)}
         {isFront(pose.r) && arm(1, true)}
