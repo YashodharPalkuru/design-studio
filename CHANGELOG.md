@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.13.0 (2026-12-19)
+
+@studio/video-core 0.13.0.
+
+Also released: @studio/video-math 0.13.0, @studio/video-geo 0.13.0.
+
+### Changed
+- Comic Explainer library style: four comic scenes (reading row, big word, side by side, ink count) with the presenter acting in panels, inked props with halftone shade, balloons, captions and bursts
+
 ## video 0.12.0 (2026-12-19)
 
 @studio/video-core 0.12.0.
