@@ -54,7 +54,7 @@ export function copyFonts(publicDir, dir = 'fonts/video-core') { cpSync(fontsDir
 writeFileSync(join(core, 'lib/node.d.mts'), 'export declare const fontsDir: string;\nexport declare function copyFonts(publicDir: string, dir?: string): void;\n');
 writeFileSync(join(core, 'package.json'), JSON.stringify(base('@studio/video-core', 'Channel-agnostic Remotion video kit: tokens, theme, fonts, components, motion, icons, diagrams, numbers, maps, captions.', {
   main: 'lib/video-core/index.js', types: 'lib/video-core/index.d.ts',
-  exports: { '.': { types: './lib/video-core/index.d.ts', default: './lib/video-core/index.js' }, './node': { types: './lib/node.d.mts', default: './lib/node.mjs' }, './fonts/*': './assets/fonts/video-core/*' },
+  exports: { '.': { types: './lib/video-core/index.d.ts', default: './lib/video-core/index.js' }, './styles': { types: './lib/video-core/styles/index.d.ts', default: './lib/video-core/styles/index.js' }, './node': { types: './lib/node.d.mts', default: './lib/node.mjs' }, './fonts/*': './assets/fonts/video-core/*' },
   files: ['lib', 'assets', 'README.md'], peerDependencies: PEERS, dependencies: { '@remotion/gif': dep('@remotion/gif') },
 }), null, 2) + '\n');
 copyFileSync(join(pkg, 'README.video-core.md'), join(core, 'README.md'));
