@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.12.0 (2026-12-19)
+
+@studio/video-core 0.12.0.
+
+Also released: @studio/video-math 0.12.0, @studio/video-geo 0.12.0.
+
+### Changed
+- Style library finish: every scene gets its style's finish (grain, paper, key light, glow, living camera); StyleSequence joins scenes with push-through, match cut, whip or dissolve and lists sound cues (scene hits + joins); hero slot draws a real or generated picture in the style's treatment; detailed chip die, board parts and a terminal on a desk; circuit-board, hologram-hud and dark-documentary renamed circuit-flow, holo-spec and dark-report (old names still resolve); look titles match the platform's style names.
+
 ## video 0.11.0 (2026-12-19)
 
 @studio/video-core 0.11.0.
