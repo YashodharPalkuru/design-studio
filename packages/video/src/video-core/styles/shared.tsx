@@ -9,7 +9,7 @@ export type Feel = { ease: 'in-out' | 'out' | 'linear' | 'overshoot' | 'stepped'
 export type Look = { id: string; title: string; palette: Palette; fonts: { display: string; text: string; mono: string }; feel: Feel };
 
 /** Every scene takes these: colours from the host, a start offset (seconds) and its own words. */
-export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string };
+export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string; /** Real pictures (paths or URLs) for styles built on photos; without them the scene draws stand-ins. */ images?: string[] };
 
 export const W = 1920, H = 1080;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));

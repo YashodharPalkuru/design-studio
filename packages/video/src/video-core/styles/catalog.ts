@@ -34,3 +34,15 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 },
   { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 },
 );
+SCENE_CATALOG.push(
+  { family: 'inside', style: 'blueprint-cutaway', id: 'cutaway-callouts', title: 'Cutaway callouts', fits: 'what is inside a machine, part by part', intents: ['focus', 'reveal'], seconds: 6 },
+  { family: 'inside', style: 'blueprint-cutaway', id: 'spec-sheet', title: 'Spec sheet', fits: 'a machine and its key numbers', intents: ['count', 'context'], seconds: 5 },
+  { family: 'inside', style: 'heat-vision', id: 'heat-reveal', title: 'Heat reveal', fits: 'where the heat is, what is hot', intents: ['reveal', 'focus'], seconds: 5 },
+  { family: 'inside', style: 'heat-vision', id: 'heat-compare', title: 'Heat compare', fits: 'hot vs cool, two things side by side', intents: ['compare'], seconds: 5 },
+  { family: 'inside', style: 'laser-scan', id: 'point-sweep', title: 'Point sweep', fits: 'a place or object built from a scan', intents: ['establish', 'reveal'], seconds: 5 },
+  { family: 'inside', style: 'laser-scan', id: 'scan-measure', title: 'Scan measure', fits: 'a size or distance measured exactly', intents: ['count', 'focus'], seconds: 5 },
+  { family: 'inside', style: 'archive-table', id: 'photo-slide', title: 'Photo slide', fits: 'old photos and records of the past', intents: ['context', 'establish'], seconds: 5.5 },
+  { family: 'inside', style: 'archive-table', id: 'document-mark', title: 'Document mark', fits: 'a key line in a real document', intents: ['focus', 'reveal'], seconds: 5 },
+  { family: 'inside', style: 'dark-documentary', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
+  { family: 'inside', style: 'dark-documentary', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
+);
