@@ -155,7 +155,9 @@ const Limb: React.FC<{ a: number[]; b: number[]; wa: number; wb: number }> = ({ 
   return <><path d={`M ${a[0] + nx * wa / 2} ${a[1] + ny * wa / 2} L ${b[0] + nx * wb / 2} ${b[1] + ny * wb / 2} L ${b[0] - nx * wb / 2} ${b[1] - ny * wb / 2} L ${a[0] - nx * wa / 2} ${a[1] - ny * wa / 2} Z`} /><circle cx={a[0]} cy={a[1]} r={wa / 2} /><circle cx={b[0]} cy={b[1]} r={wb / 2} /></>;
 };
 
-export type Gear = { hat?: 'brim' | 'cap' | 'turban' | 'bun' | 'pony' | 'pot'; skirt?: boolean; staff?: boolean; bag?: boolean };
+export type Gear = { hat?: 'brim' | 'cap' | 'turban' | 'bun' | 'pony' | 'pot' | 'crown'; skirt?: boolean; staff?: boolean; bag?: boolean; /** a draped garment to mid-shin with a sash end */ dhoti?: boolean; /** a long bow held in the near hand */ bow?: boolean };
+/** `cast: 'epic'` dresses a scene's people for myth and legend: crowns or turbans, dhotis, a bow or a staff. */
+export const epicGear = (g: Gear | undefined, i: number): Gear => ({ hat: i % 3 === 1 ? 'turban' : 'crown', dhoti: true, bow: i % 3 === 0, staff: i % 3 === 2 });
 /** One person in profile facing right (flip = facing left), feet on `y` unless lifted; h = standing height in px. */
 export const Person: React.FC<{ x: number; y: number; h: number; pose: Pose; flip?: boolean; lift?: number; gear?: Gear; fill: string; /** 0 profile .. 1 facing us */ front?: number }> = ({ x, y, h, pose, flip, lift = 0, gear = {}, fill, front = 0 }) => {
   const u = h / 8, thigh = 2.05 * u, shin = 2.0 * u, ua = 1.5 * u, fa = 1.35 * u, T = 2.75 * u, hr = 0.5 * u;
@@ -188,6 +190,7 @@ export const Person: React.FC<{ x: number; y: number; h: number; pose: Pose; fli
       <path d={blob([brow, nose, hb(108, hr * 0.98), chin, hb(175, hr * 0.85), [head[0], head[1]]])} />
       {hat === 'brim' && <><ellipse cx={head[0]} cy={head[1] - hr * 0.55} rx={hr * 2.2} ry={hr * 0.28} /><path d={blob([[head[0] - hr * 0.85, head[1] - hr * 0.5], [head[0], head[1] - hr * 1.55], [head[0] + hr * 0.85, head[1] - hr * 0.5]])} /></>}
       {hat === 'cap' && <><path d={blob([[head[0] - hr, head[1] - hr * 0.1], [head[0], head[1] - hr * 1.25], [head[0] + hr, head[1] - hr * 0.1]])} /><ellipse cx={head[0] + hr * 1.1} cy={head[1] - hr * 0.25} rx={hr * 0.8} ry={hr * 0.16} /></>}
+      {hat === 'crown' && <><path d={blob([[head[0] - hr * 0.95, head[1] - hr * 0.35], [head[0] - hr * 0.7, head[1] - hr * 1.7], [head[0] - hr * 0.15, head[1] - hr * 2.35], [head[0] + hr * 0.15, head[1] - hr * 2.35], [head[0] + hr * 0.7, head[1] - hr * 1.7], [head[0] + hr * 0.95, head[1] - hr * 0.35]])} /><ellipse cx={head[0] - hr * 0.55} cy={head[1] - hr * 2.6} rx={hr * 0.28} ry={hr * 0.75} transform={`rotate(-28 ${head[0] - hr * 0.55} ${head[1] - hr * 2.6})`} /></>}
       {hat === 'turban' && <ellipse cx={head[0] - hr * 0.1} cy={head[1] - hr * 0.55} rx={hr * 1.25} ry={hr * 0.85} />}
       {hat === 'bun' && <circle cx={head[0] - hr * 0.85} cy={head[1] - hr * 0.35} r={hr * 0.5} />}
       {hat === 'pony' && <path d={`M ${head[0] - hr * 0.7} ${head[1] - hr * 0.6} q ${-hr * 1.6} ${hr * 0.2} ${-hr * 1.3} ${hr * 2.2} q ${hr * 0.5} ${-hr * 1.2} ${hr * 0.9} ${-hr * 1.4} Z`} />}
@@ -196,6 +199,8 @@ export const Person: React.FC<{ x: number; y: number; h: number; pose: Pose; fli
       <Limb a={lg[0].hip} b={lg[0].knee} wa={0.7 * u} wb={0.46 * u} /><Limb a={lg[0].knee} b={lg[0].ank} wa={0.46 * u} wb={0.25 * u} />{foot(lg[0].ank, 0)}
       {gear.skirt && <path d={blob([rot(0.5 * u, T * 0.32), rot(0.7 * u, -0.2 * u), [lg[0].knee[0] + 0.5 * u, lg[0].knee[1] + 1.1 * u], [(lg[0].knee[0] + lg[1].knee[0]) / 2, Math.max(lg[0].knee[1], lg[1].knee[1]) + 1.5 * u], [lg[1].knee[0] - 0.5 * u, lg[1].knee[1] + 1.1 * u], rot(-0.7 * u, -0.2 * u), rot(-0.5 * u, T * 0.32)])} />}
       <Limb a={arms[0].s0} b={arms[0].el} wa={0.42 * u} wb={0.32 * u} /><Limb a={arms[0].el} b={arms[0].hand} wa={0.32 * u} wb={0.21 * u} /><Limb a={arms[0].hand} b={[(arms[0].hand[0] + arms[0].tip[0]) / 2 + (arms[0].tip[0] - arms[0].hand[0]) * 0.2, (arms[0].hand[1] + arms[0].tip[1]) / 2 + (arms[0].tip[1] - arms[0].hand[1]) * 0.2]} wa={0.25 * u} wb={0.18 * u} />
+      {gear.dhoti && <path d={blob([rot(0.55 * u, T * 0.3), rot(0.75 * u, -0.2 * u), [lg[0].knee[0] + 0.45 * u, lg[0].knee[1] + 1.4 * u], [(lg[0].knee[0] + lg[1].knee[0]) / 2, Math.max(lg[0].knee[1], lg[1].knee[1]) + 1.2 * u], [lg[1].knee[0] - 0.45 * u, lg[1].knee[1] + 1.4 * u], rot(-0.75 * u, -0.2 * u), rot(-0.9 * u, -0.9 * u), rot(-0.55 * u, T * 0.3)])} />}
+      {gear.bow && <g fill="none" stroke={fill} strokeLinecap="round"><path d={`M ${arms[0].hand[0]} ${arms[0].hand[1] - 2.2 * u} Q ${arms[0].hand[0] + 1.1 * u} ${arms[0].hand[1]} ${arms[0].hand[0]} ${arms[0].hand[1] + 2.2 * u}`} strokeWidth={0.16 * u} /><path d={`M ${arms[0].hand[0]} ${arms[0].hand[1] - 2.2 * u} L ${arms[0].hand[0]} ${arms[0].hand[1] + 2.2 * u}`} strokeWidth={0.04 * u} /></g>}
       {gear.staff && <Limb a={[arms[0].hand[0] + 0.3 * u, arms[0].hand[1] - 1.6 * u]} b={[arms[0].hand[0] + 0.9 * u, -0.05 * u]} wa={0.14 * u} wb={0.12 * u} />}
       {gear.bag && <path d={blob([rot(-0.4 * u, T * 0.85), rot(-1.3 * u, T * 0.7), rot(-1.35 * u, T * 0.25), rot(-0.45 * u, T * 0.25)])} />}
     </g>
@@ -290,7 +295,7 @@ const Cascade: React.FC<SceneProps> = ({ palette, at = 0, items = ['ONE', 'AFTER
 };
 
 /** Everything stops on the hit, droplets hanging in the air, while the sky keeps sinking and the camera drifts round. */
-const SkyFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'RECORD', sub = '8.95 m, the longest jump', values = [2.0] }) => {
+const SkyFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'RECORD', sub = '8.95 m, the longest jump', values = [2.0], cast }) => {
   const tt = useT(at), p = usePalette(SILHOUETTE_BEAT, palette), hit = values[0] ?? 2.0;
   const t = Math.min(tt, hit), frozen = tt >= hit;
   const hz = 660, base = hz + 150, sun = { x: 1080, y: 650 + tt * 22, r: 340 };
@@ -303,7 +308,7 @@ const SkyFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'RECORD', su
   return (
     <AbsoluteFill>
       <World id="sfz" p={p} ph={0.35 + 0.6 * clamp(tt / 5)} sun={sun} hz={hz} T={t} cam={cam}
-        figs={[{ base, node: <Person x={x} y={base} h={470} fill={p.ink} pose={pose} lift={lift} gear={{ hat: 'pony' }} /> }]}
+        figs={[{ base, node: <Person x={x} y={base} h={470} fill={p.ink} pose={pose} lift={lift} gear={cast === 'epic' ? epicGear(undefined, 0) : { hat: 'pony' }} /> }]}
         light={<>{steps.map((s, i) => <g key={i}><Ripple x={300 + s * 290 + 40} y={base + 6} age={t - s} s={0.9} c={p.paper} /><Drops x={300 + s * 290 + 40} y={base} age={t - s} n={8} seed={i * 7} s={0.55} c={p.paper} /></g>)}
           <Drops x={300 + take * 290 + 60} y={base} age={t - take} n={34} seed={99} s={1.1} c={p.paper} /></>} />
       {frozen && <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
@@ -315,7 +320,7 @@ const SkyFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'RECORD', su
 };
 
 /** A line of figures crosses the sun's disc, doubled in the water below, while the sun sinks. */
-const LineAcrossSun: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE WALK HOME', sub = 'every evening, the same road', values = [0.5] }) => {
+const LineAcrossSun: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE WALK HOME', sub = 'every evening, the same road', values = [0.5], cast: castKind }) => {
   const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette), beat = values[0] ?? 0.5;
   const hz = 690, base = hz + 40, sun = { x: 1000, y: 640 + t * 14, r: 420 };
   const speed = 118, step = (i: number) => ((t / beat) + i * 0.5) * Math.PI;
@@ -327,7 +332,7 @@ const LineAcrossSun: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE WAL
   const figs = cast.map((c, i) => {
     const x = lead + c.dx, ph = step(i);
     return { base, node: c.kind === 'b' ? <Bullock x={x} y={base} h={175} phase={ph} fill={p.ink} />
-      : <Person x={x} y={base} h={c.h ?? 380} fill={p.ink} pose={mixPose(POSES.walkA, POSES.walkB, (Math.sin(ph) + 1) / 2)} gear={c.gear} lift={Math.abs(Math.cos(ph)) * 6} /> };
+      : <Person x={x} y={base} h={c.h ?? 380} fill={p.ink} pose={mixPose(POSES.walkA, POSES.walkB, (Math.sin(ph) + 1) / 2)} gear={castKind === 'epic' ? epicGear(c.gear, i) : c.gear} lift={Math.abs(Math.cos(ph)) * 6} /> };
   });
   return (
     <AbsoluteFill>
