@@ -190,7 +190,8 @@ const RedLamp: React.FC<{ x: number; y: number; s: number; u: number; k: Ink }> 
     <circle r={30} fill={LAMP} opacity={0.18 * clamp(u * 2)} />
     <path d="M -9 -12 L 9 -12 L 12 10 L -12 10 Z" fill={k.red} stroke={k.paper} strokeWidth={3} strokeLinejoin="round" />
     <path d="M -5 -18 L 5 -18 L 5 -12 L -5 -12 Z" fill={k.red} />
-    <path d="M 0 -6 Q 4 0 0 5 Q -4 0 0 -6 Z" fill={LAMP} />
+    <path d={u * 12 % 2 < 1 ? 'M 0 -6 Q 4 0 0 5 Q -4 0 0 -6 Z' : 'M 1 -8 Q 5 0 0 5 Q -4 0 1 -8 Z'} fill={LAMP} />
+    <path d={[cut(-14, 22, 28, 3), cut(-10, 32, 20, 2.6), cut(-6, 41, 12, 2.2)].join('')} fill={LAMP} opacity={0.75 * clamp(u * 2)} transform={`translate(${(Math.floor(u * 12) % 2) * 3} 0)`} />
   </g>
 );
 /** A carved board on a post: ink board, paper letters cut into it; `u` cuts the letters left to right. */
@@ -346,13 +347,13 @@ const OneRedWaking: React.FC<SceneProps> = ({ palette, at = 0, title = '108', su
   const n = clamp(Math.round(values?.[0] ?? 7), 3, 12), gapS = Math.min(0.5, 2.6 / n);
   // far to near: from the far steps (small, right) to the near water (bigger, centre)
   const pts = Array.from({ length: n }, (_, i) => { const v = i / (n - 1); return { x: lerp(1660, 760, v) + (rnd(i * 3) - 0.5) * 80, y: lerp(672, 830, v) + (rnd(i * 7) - 0.5) * 24, s: lerp(1.3, 2.4, v) }; });
-  const camX = 10 * Math.sin(t * 0.5) + t * 8; // a held wide that still breathes
+  const camX = -60 + 34 * t + 10 * Math.sin(t * 0.5); // a slow glide along the bank as the lamps wake
   const lastAt = 1.4 + (n - 1) * gapS;
   return (
     <Stage bg={k.ink}>
       <Valley k={k} t={t} id="prw" camX={camX} horizon={420} dense={0.35} seed={7} ghat
         extraMid={pts.map((p, i) => <RedLamp key={i} x={p.x} y={p.y} s={p.s} u={(t - (1.4 + i * gapS)) / 0.3} k={k} />)}
-        extraFg={<Board k={k} id="prw-b" x={210} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt + 0.2, 0.6, (u) => u)} post={380} />} />
+        extraFg={<Board k={k} id="prw-b" x={210} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt - 0.1, 0.6, (u) => u)} post={380} />} />
     </Stage>
   );
 };
