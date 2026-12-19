@@ -7,3 +7,4 @@ Generated with Google Gemini image generation (Nano Banana) for the Manga Action
 - `hc-{up,fore}{A,B}.png`: matching arm pieces (upper arm, forearm with hand), hanging straight down, pin at the top.
 - `heat-laptop.jpg`, `heat-phone.jpg`: studio photos shown through Heat Vision's thermal palette.
 - `dark-engineer.jpg`: an archive-style lab photograph for Dark Report (generated, not a real archive record).
+- `swiss-tower.jpg`, `swiss-moon.jpg`: black-and-white photos for the Swiss Grid chapter card and big number.
