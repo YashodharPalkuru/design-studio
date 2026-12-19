@@ -1,0 +1,238 @@
+// Holo Spec ("Hologram Specs"): a dense wireframe object turns on a glowing pad in a dark room. A scan plane grows it
+// up from the pad; oversized target boxes snap onto parts; values roll in and turn warm the moment they become true,
+// then dock on a side rail. Three depth layers: dot grid behind, the object, HUD furniture in front.
+//   HUD scan     the object builds from the pad, two parts get locked, the shell lifts off the battery
+//   Spec panels  the object turns; each part is locked in turn and its value rolls onto the rail; a loupe enlarges one
+import React from 'react';
+import { W, H, Stage, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+
+const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+
+export const HOLO_SPEC: Look = { id: 'holo-spec', title: 'Hologram Specs', fonts: { display: GROT, text: INTER, mono: MONO },
+  // ground = stage, ground2 = text plate, ink = the cold hue, dim = hue at low level, paper = text, accent = values only
+  palette: { ground: '#05090c', ground2: '#0b1418', ink: '#5ff2d0', paper: '#e6f4f0', accent: '#ff9a3c', dim: '#1f6b5c' }, feel: { ease: 'out', maxSpeed: 0.4 } };
+const HOT = '#e8fff8';
+
+// ------------------------------------------------------------------ a wireframe model (a quad drone), y up
+type V3 = [number, number, number];
+type Seg = [V3, V3, string];
+const ring = (c: V3, r: number, n: number, part: string, axis: 'y' | 'x' | 'z' = 'y'): Seg[] => Array.from({ length: n }, (_, i) => {
+  const a = (i / n) * Math.PI * 2, b = ((i + 1) / n) * Math.PI * 2;
+  const pt = (u: number): V3 => axis === 'y' ? [c[0] + Math.cos(u) * r, c[1], c[2] + Math.sin(u) * r] : axis === 'x' ? [c[0], c[1] + Math.cos(u) * r, c[2] + Math.sin(u) * r] : [c[0] + Math.cos(u) * r, c[1] + Math.sin(u) * r, c[2]];
+  return [pt(a), pt(b), part];
+});
+const box = (c: V3, s: V3, part: string, div = 1): Seg[] => {
+  const [x, y, z] = c, [a, b, d] = s, out: Seg[] = [];
+  const P = (i: number, j: number, k: number): V3 => [x + i * a, y + j * b, z + k * d];
+  for (const j of [-1, 1]) for (const k of [-1, 1]) out.push([P(-1, j, k), P(1, j, k), part]);
+  for (const i of [-1, 1]) for (const k of [-1, 1]) out.push([P(i, -1, k), P(i, 1, k), part]);
+  for (const i of [-1, 1]) for (const j of [-1, 1]) out.push([P(i, j, -1), P(i, j, 1), part]);
+  for (let q = 1; q < div; q++) { const f = -1 + (2 * q) / div; // panel lines on top and sides
+    out.push([P(f, 1, -1), P(f, 1, 1), part], [P(-1, 1, f), P(1, 1, f), part], [P(f, -1, -1), P(f, 1, -1), part], [P(f, -1, 1), P(f, 1, 1), part]); }
+  return out;
+};
+const cyl = (c: V3, r: number, h: number, n: number, part: string): Seg[] => [
+  ...ring(c, r, n, part), ...ring([c[0], c[1] + h, c[2]], r, n, part),
+  ...Array.from({ length: n / 2 }, (_, i): Seg => { const a = (i / (n / 2)) * Math.PI * 2; return [[c[0] + Math.cos(a) * r, c[1], c[2] + Math.sin(a) * r], [c[0] + Math.cos(a) * r, c[1] + h, c[2] + Math.sin(a) * r], part]; })];
+
+const ARMS: V3[] = [[1.15, 0, 1.15], [-1.15, 0, 1.15], [1.15, 0, -1.15], [-1.15, 0, -1.15]];
+const BODY_Y = 0.55;
+/** The drone, with the shell lifted by `lift` and the propellers turned by `spin`. */
+const drone = (lift: number, spin: number): Seg[] => {
+  const segs: Seg[] = [];
+  segs.push(...box([0, BODY_Y + lift, 0], [0.42, 0.14, 0.62], 'shell', 6));
+  segs.push(...box([0, BODY_Y - 0.02, 0], [0.3, 0.09, 0.46], 'battery', 3));
+  segs.push(...box([0, BODY_Y - 0.17, 0], [0.38, 0.03, 0.56], 'frame', 2));
+  ARMS.forEach(([ax, , az], i) => {
+    const m: V3 = [ax, BODY_Y, az], dx = ax * 0.3, dz = az * 0.45;
+    for (const o of [-0.035, 0.035]) segs.push([[dx + o, BODY_Y - 0.12, dz - o], [ax + o, BODY_Y - 0.12, az - o], 'arm'], [[dx + o, BODY_Y - 0.06, dz - o], [ax + o, BODY_Y - 0.06, az - o], 'arm']);
+    segs.push(...cyl([m[0], BODY_Y - 0.14, m[2]], 0.11, 0.16, 12, `motor${i}`));
+    segs.push(...ring([m[0], BODY_Y + 0.05, m[2]], 0.55, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.02, m[2]], 0.55, 32, `guard${i}`), ...ring([m[0], BODY_Y + 0.015, m[2]], 0.5, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.12, m[2]], 0.16, 16, `guard${i}`));
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.4; segs.push([[m[0] + Math.cos(a) * 0.12, BODY_Y - 0.12, m[2] + Math.sin(a) * 0.12], [m[0] + Math.cos(a) * 0.55, BODY_Y - 0.02, m[2] + Math.sin(a) * 0.55], `guard${i}`]); }
+    const s = spin * (i % 2 ? -1 : 1) + i;
+    for (const k of [0, Math.PI]) { const a = s + k; segs.push([[m[0], BODY_Y + 0.03, m[2]], [m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], `prop${i}`], [[m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], [m[0] + Math.cos(a + 0.18) * 0.42, BODY_Y + 0.03, m[2] + Math.sin(a + 0.18) * 0.42], `prop${i}`]); }
+    segs.push([[m[0], BODY_Y - 0.14, m[2]], [m[0] * 0.92, 0, m[2] * 0.92], 'legs']);
+  });
+  // camera gimbal under the nose: a wire sphere and its lens
+  const g: V3 = [0, BODY_Y - 0.32, 0.55];
+  segs.push(...ring(g, 0.13, 16, 'camera'), ...ring(g, 0.13, 16, 'camera', 'x'), ...ring(g, 0.13, 16, 'camera', 'z'), ...ring([g[0], g[1], g[2] + 0.12], 0.06, 12, 'camera', 'z'));
+  segs.push([[0, BODY_Y - 0.17, 0.5], [0, g[1] + 0.13, 0.55], 'camera']);
+  return segs;
+};
+
+/** Camera: yaw (turn), pitch (look down), distance; returns a projector to screen. */
+const projector = (yaw: number, pitch: number, cx: number, cy: number, scale: number, dist = 10) => (v: V3): [number, number, number] => {
+  const x1 = v[0] * Math.cos(yaw) - v[2] * Math.sin(yaw), z1 = v[0] * Math.sin(yaw) + v[2] * Math.cos(yaw);
+  const y1 = (v[1] - 0.4) * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = (v[1] - 0.4) * Math.sin(pitch) + z1 * Math.cos(pitch);
+  const f = dist / (dist + z2);
+  return [cx + x1 * scale * f, cy - y1 * scale * f, z2];
+};
+
+type Proj = ReturnType<typeof projector>;
+/** Draws the model: depth-faded lines in three brightness buckets plus a soft glow; parts in `hot` near-white. */
+const Wire: React.FC<{ segs: Seg[]; pr: Proj; p: Palette; id: string; scan?: number; hot?: string[]; dimmed?: string[]; glow?: boolean }> = ({ segs, pr, p, id, scan = 99, hot = [], dimmed = [] , glow = true }) => {
+  const buckets: string[] = ['', '', ''], hots: string[] = [];
+  for (const [a, b, part] of segs) {
+    if (Math.min(a[1], b[1]) > scan) continue;
+    const [x1, y1, z1] = pr(a), [x2, y2, z2] = pr(b), d = `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    if (hot.includes(part)) { hots.push(d); continue; }
+    const z = (z1 + z2) / 2, k = dimmed.includes(part) ? 0 : z > 0.6 ? 0 : z > -0.6 ? 1 : 2;
+    buckets[k] += d;
+  }
+  const all = buckets.join('');
+  return (
+    <g fill="none" strokeLinecap="round">
+      {glow && <path d={all} stroke={p.ink} strokeWidth={7} opacity={0.18} filter={`url(#${id}-blur)`} />}
+      <path d={buckets[0]} stroke={p.dim} strokeWidth={1.6} opacity={0.9} />
+      <path d={buckets[1]} stroke={p.ink} strokeWidth={1.8} opacity={0.75} />
+      <path d={buckets[2]} stroke={p.ink} strokeWidth={2.4} />
+      {hots.length > 0 && <><path d={hots.join('')} stroke={HOT} strokeWidth={8} opacity={0.35} filter={`url(#${id}-blur)`} /><path d={hots.join('')} stroke={HOT} strokeWidth={2.6} /></>}
+    </g>
+  );
+};
+/** Screen box around a part. */
+const bboxOf = (segs: Seg[], pr: Proj, part: string) => {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [a, b, q] of segs) if (q === part) for (const v of [a, b]) { const [x, y] = pr(v); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+};
+
+// ------------------------------------------------------------------ HUD pieces
+const Defs: React.FC<{ id: string }> = ({ id }) => (
+  <defs>
+    <filter id={`${id}-blur`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={6} /></filter>
+    <radialGradient id={`${id}-pad`} cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#5ff2d0" stopOpacity={0.28} /><stop offset="60%" stopColor="#5ff2d0" stopOpacity={0.06} /><stop offset="100%" stopColor="#5ff2d0" stopOpacity={0} /></radialGradient>
+    <radialGradient id={`${id}-room`} cx="45%" cy="55%" r="70%"><stop offset="0%" stopColor="#0c1c1f" /><stop offset="100%" stopColor="#030607" /></radialGradient>
+  </defs>
+);
+const Dots: React.FC<{ p: Palette; t: number }> = ({ p, t }) => (
+  <g opacity={0.35}>{Array.from({ length: 22 * 13 }, (_, i) => { const x = (i % 22) * 92 + ((t * 6) % 92) - 40, y = Math.floor(i / 22) * 92 + 20; return <circle key={i} cx={x} cy={y} r={1.6} fill={p.dim} />; })}</g>
+);
+const Pad: React.FC<{ cx: number; cy: number; p: Palette; id: string; t: number }> = ({ cx, cy, p, id, t }) => (
+  <g>
+    <ellipse cx={cx} cy={cy} rx={560} ry={120} fill={`url(#${id}-pad)`} />
+    {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={cx} cy={cy} rx={170 + i * 95} ry={36 + i * 20} fill="none" stroke={p.ink} strokeWidth={1.4} opacity={0.5 - i * 0.08} strokeDasharray={i % 2 ? '4 10' : undefined} />)}
+    {Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2 + t * 0.2; return <line key={i} x1={cx + Math.cos(a) * 545} y1={cy + Math.sin(a) * 116} x2={cx + Math.cos(a) * 565} y2={cy + Math.sin(a) * 121} stroke={p.ink} strokeWidth={1.4} opacity={0.4} />; })}
+  </g>
+);
+/** HUD furniture: corner brackets, status lines, a ruler; drifts a little faster than the object. */
+const Furniture: React.FC<{ p: Palette; t: number; left: string; right: string }> = ({ p, t, left, right }) => {
+  const dx = Math.sin(t * 0.5) * 6;
+  return (
+    <g transform={`translate(${dx} 0)`} fontFamily={MONO} fontSize={18} fill={p.ink}>
+      {[[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, H - 40, 1, -1], [W - 40, H - 40, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 40} V ${y} H ${x + sx * 40}`} fill="none" stroke={p.ink} strokeWidth={2} opacity={0.7} />)}
+      <text x={96} y={62} opacity={0.7}>{left}</text>
+      <text x={W - 96} y={62} textAnchor="end" opacity={0.7}>{right}</text>
+      <g opacity={0.5}>{Array.from({ length: 41 }, (_, i) => <line key={i} x1={660 + i * 15} x2={660 + i * 15} y1={H - 54} y2={H - (i % 5 ? 62 : 74)} stroke={p.ink} strokeWidth={1.2} />)}</g>
+      <text x={96} y={H - 50} opacity={0.6}>{`T+${t.toFixed(2)}  ·  ${(23 + 1.2 * Math.sin(t)).toFixed(1)}°`}</text>
+    </g>
+  );
+};
+/** Characters scramble and lock right to left; the value turns warm once locked. */
+const rolled = (s: string, t: number, at: number, frame: number) => s.split('').map((c, i) => {
+  const lockAt = at + (s.length - 1 - i) * 0.05; if (t >= lockAt || c === ' ' || c === '.') return c;
+  if (t < at - 0.25) return ' '; return '0123456789'[Math.floor(rnd(frame * 7 + i) * 10)];
+}).join('');
+/** A text plate with border and corner ticks: name, value (rolling), unit line. */
+const Card: React.FC<{ x: number; y: number; w?: number; name: string; value: string; on: number; t: number; at: number; frame: number; p: Palette }> = ({ x, y, w = 420, name, value, on, t, at, frame, p }) => {
+  if (on <= 0) return null;
+  const locked = t >= at + value.length * 0.05, h = 132;
+  return (
+    <g opacity={clamp(on * 2)} transform={`translate(${x + (1 - clamp(on)) * 30} ${y})`}>
+      <rect width={w} height={h} fill={p.ground2} opacity={0.9} stroke={p.dim} strokeWidth={1.5} />
+      {[[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]].map(([cx, cy, sx, sy], i) => <path key={i} d={`M ${cx} ${cy + sy * 14} V ${cy} H ${cx + sx * 14}`} fill="none" stroke={p.ink} strokeWidth={2.5} />)}
+      <text x={22} y={42} fontFamily={MONO} fontSize={22} fill={p.ink} letterSpacing={2}>{name.toUpperCase()}</text>
+      <text x={22} y={108} fontFamily={MONO} fontWeight={700} fontSize={54} fill={locked ? p.accent : p.paper}>{rolled(value, t, at, frame)}</text>
+    </g>
+  );
+};
+/** Target lock: an oversized box turned 45° snaps to fit, flashes on the beat. */
+const Lock: React.FC<{ b: { x0: number; y0: number; x1: number; y1: number; cx: number; cy: number }; t: number; at: number; p: Palette }> = ({ b, t, at, p }) => {
+  if (t < at) return null;
+  const u = clamp((t - at) / 0.28), e = 1 - Math.pow(1 - u, 3), pad = 18, w = (b.x1 - b.x0 + pad * 2) * lerp(2.2, 1, e), h = (b.y1 - b.y0 + pad * 2) * lerp(2.2, 1, e);
+  const flash = t - at > 0.28 && t - at < 0.42, c = 18;
+  return (
+    <g transform={`translate(${b.cx} ${b.cy}) rotate(${lerp(45, 0, e)})`} opacity={lerp(0.3, 1, e)}>
+      {flash && <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={HOT} opacity={0.12} />}
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => <path key={i} d={`M ${sx * w / 2} ${sy * (h / 2 - c)} V ${sy * h / 2} H ${sx * (w / 2 - c)}`} fill="none" stroke={flash ? HOT : p.ink} strokeWidth={3} />)}
+    </g>
+  );
+};
+const Leader: React.FC<{ x: number; y: number; tx: number; ty: number; on: number; p: Palette }> = ({ x, y, tx, ty, on, p }) => {
+  if (on <= 0) return null; const k = clamp(on), mx = tx - (ty > y ? -1 : 1) * 0 - 60, midx = lerp(x, mx, k), midy = lerp(y, ty, k);
+  return <g><circle cx={x} cy={y} r={10} fill="none" stroke={p.ink} strokeWidth={2.5} /><path d={`M ${x} ${y} L ${midx} ${midy} ${k >= 1 ? `H ${tx}` : ''}`} fill="none" stroke={p.ink} strokeWidth={2} /></g>;
+};
+
+// ------------------------------------------------------------------ HUD scan
+const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', sub = 'Survey drone', items = ['Camera|4K 60', 'Flight time|34 min', 'Battery|5,000 mAh'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'hs', frame = Math.round(t * 30);
+  const cx = 780, cy = 660, scan = lerp(-0.1, 1.1, ramp(t, 0.1, 1.3, inOut));
+  const lift = 0.45 * ramp(t, 3.3, 0.8, inOut);
+  const yaw = 0.7 + t * 0.16, pitch = lerp(0.62, 0.42, ramp(t, 0, 4.8, inOut));
+  const segs = drone(lift, t * 9), pr = projector(yaw, pitch, cx, cy, lerp(300, 330, ramp(t, 0, 4.8, inOut)));
+  const cam = bboxOf(segs, pr, 'camera'), mot = bboxOf(segs, pr, 'motor0'), bat = bboxOf(segs, pr, 'battery');
+  const parsed = items.map((s) => s.split('|'));
+  const locks = [1.6, 2.4, 3.3], cardX = 1400, cardY = [250, 430, 610];
+  const targets = [cam, mot, bat];
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+      <Wire segs={segs} pr={pr} p={p} id={id} scan={scan} hot={t > 3.3 ? ['battery'] : t > locks[0] && t < locks[0] + 0.5 ? ['camera'] : []} dimmed={lift > 0.05 ? ['shell'] : []} />
+      {scan < 1.09 && (() => { const d = Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * Math.PI * 2, [x, y] = pr([Math.cos(a) * 1.9, scan, Math.sin(a) * 1.9]); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
+          return <g fill="none"><path d={d} stroke={HOT} strokeWidth={2} opacity={0.6} /><path d={d} stroke={p.ink} strokeWidth={10} opacity={0.15} filter={`url(#${id}-blur)`} /></g>; })()}
+      {targets.map((b, i) => <Lock key={i} b={b} t={t} at={locks[i]} p={p} />)}
+      {targets.map((b, i) => <Leader key={`l${i}`} x={b.cx} y={b.cy} tx={cardX} ty={cardY[i] + 66} on={ramp(t, locks[i] + 0.2, 0.45, (u) => u)} p={p} />)}
+      {parsed.map(([n, v], i) => <Card key={i} x={cardX} y={cardY[i]} name={n} value={v ?? ''} on={ramp(t, locks[i] + 0.55, 0.3)} t={t} at={locks[i] + 0.6} frame={frame} p={p} />)}
+      <g opacity={ramp(t, 0.2, 0.6)}>
+        <text x={110} y={190} fontFamily={GROT} fontWeight={500} fontSize={110} letterSpacing={26} fill={p.paper}>{title}</text>
+        <text x={116} y={240} fontFamily={MONO} fontSize={24} letterSpacing={4} fill={p.ink}>{sub.toUpperCase()}</text>
+      </g>
+      <Furniture p={p} t={t} left="HOLO 01  ·  SPEC SCAN" right={`TARGET ${Math.min(3, locks.filter((l) => t > l).length)}/3`} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Spec panels
+const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', items = ['Top speed|68 km/h', 'Range|12 km', 'Weight|895 g', 'Rotor|22 cm'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'sp', frame = Math.round(t * 30);
+  const cx = 720, cy = 650, yaw = -0.4 + t * 0.32, pitch = 0.5;
+  const segs = drone(0, t * 9), pr = projector(yaw, pitch, cx, cy, 310);
+  const parts = ['motor1', 'guard2', 'battery', 'prop3'], parsed = items.map((s) => s.split('|'));
+  const when = (i: number) => 0.5 + i * 0.85, railX = 1440;
+  const cur = Math.max(0, Math.min(parts.length - 1, Math.floor((t - 0.5) / 0.85)));
+  const b = bboxOf(segs, pr, parts[cur]);
+  // loupe: the same model, closer, around one motor
+  const loupeOn = ramp(t, 2.4, 0.5), lx = 1230, ly = 830, lr = 140;
+  const m = ARMS[0], lpr = projector(yaw, pitch, lx, ly, 900), mc = lpr([m[0], BODY_Y, m[2]]);
+  const lprC = projector(yaw, pitch, lx + (lx - mc[0]), ly + (ly - mc[1]), 900);
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+      <Wire segs={segs} pr={pr} p={p} id={id} hot={t > 0.5 ? [parts[cur]] : []} />
+      <Lock b={b} t={t} at={when(cur)} p={p} />
+      <Leader x={b.cx} y={b.cy} tx={railX} ty={230 + cur * 190 + 66} on={ramp(t, when(cur) + 0.2, 0.4, (u) => u) * (1 - ramp(t, when(cur) + 0.75, 0.1))} p={p} />
+      {parsed.map(([n, v], i) => <Card key={i} x={railX} y={230 + i * 190} name={n} value={v ?? ''} on={ramp(t, when(i) + 0.5, 0.3)} t={t} at={when(i) + 0.55} frame={frame} p={p} />)}
+      {loupeOn > 0 && <g opacity={loupeOn}>
+        <defs><clipPath id={`${id}-loupe`}><circle cx={lx} cy={ly} r={lr * loupeOn} /></clipPath></defs>
+        <circle cx={lx} cy={ly} r={lr * loupeOn} fill={p.ground} opacity={0.92} />
+        <g clipPath={`url(#${id}-loupe)`}><Wire segs={segs.filter((s) => s[2].endsWith('0'))} pr={lprC} p={p} id={id} glow={false} /></g>
+        <circle cx={lx} cy={ly} r={lr * loupeOn} fill="none" stroke={p.ink} strokeWidth={2.5} />
+        <text x={lx} y={ly - lr - 16} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={p.ink} letterSpacing={2}>ZOOM ×3</text>
+      </g>}
+      <text x={110} y={150} fontFamily={GROT} fontWeight={500} fontSize={80} letterSpacing={18} fill={p.paper} opacity={ramp(t, 0.1, 0.5)}>{title}</text>
+      <Furniture p={p} t={t} left="HOLO 02  ·  SPEC RAIL" right={`${Math.min(parts.length, Math.max(0, Math.floor((t - 0.5) / 0.85) + 1))}/${parts.length} LOCKED`} />
+    </Stage>
+  );
+};
+
+export const HOLO_LOOKS = [HOLO_SPEC];
+export const HOLO_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'holo-spec/hud-scan': HudScan,
+  'holo-spec/spec-panels': SpecPanels,
+};
