@@ -300,12 +300,17 @@ const Ghat: React.FC<{ k: Ink; y: number; x0?: number; x1?: number }> = ({ k, y,
       <path d={Array.from({ length: Math.floor((a1 - a0) / 110) }, (_, j) => cut(a0 + 20 + j * 110 + rnd(i * 30 + j) * 50, ty + 4, 36, 2.4)).join('')} fill={k.ink} />
     </g>; })}
     <g transform={`translate(${(x0 + x1) / 2} ${y - 110})`}>
-      <path d="M -80 0 L -80 -100 L 80 -100 L 80 0 Z" fill={k.ink} />
-      <path d={Array.from({ length: 6 }, (_, j) => cut(-70, -88 + j * 15, 60 + rnd(j) * 60, 3)).join('')} fill={k.paper} />
-      <path d="M -94 -100 L 0 -250 L 94 -100 Z" fill={k.paper} stroke={k.ink} strokeWidth={4} />
-      <path d={Array.from({ length: 9 }, (_, j) => cut(6 + j * 9, -232 + j * 15, 30, 3.4, 1.05)).join('')} fill={k.ink} />
-      <path d="M -22 0 L -22 -54 Q 0 -76 22 -54 L 22 0 Z" fill={k.paper} />
-      <path d="M 0 -250 L 0 -292" stroke={k.ink} strokeWidth={7} />
+      {/* a temple gateway tower (gopuram): stacked tiers narrowing upward, each a dark band with paper-cut niches, a barrel roof and a pot finial */}
+      <path d="M -130 0 L -130 -110 L 130 -110 L 130 0 Z" fill={k.ink} />
+      <path d="M -30 0 L -30 -78 Q 0 -104 30 -78 L 30 0 Z" fill={k.paper} />
+      {Array.from({ length: 5 }, (_, i) => { const b = -110 - i * 62, w0 = 140 - i * 20, w1 = 140 - (i + 1) * 20; return <g key={i}>
+        <path d={`M ${-w0} ${b} L ${w0} ${b} L ${w1} ${b - 62} L ${-w1} ${b - 62} Z`} fill={k.ink} stroke={k.paper} strokeWidth={3} />
+        <path d={`M ${-w0 - 8} ${b} L ${w0 + 8} ${b} L ${w0 + 8} ${b - 6} L ${-w0 - 8} ${b - 6} Z`} fill={k.paper} />
+        {Array.from({ length: 5 - Math.floor(i / 2) }, (_, j) => { const n = 5 - Math.floor(i / 2), x = -w1 + 18 + (j + 0.5) * ((2 * w1 - 36) / n); return <path key={j} d={`M ${x - 7} ${b - 10} L ${x - 7} ${b - 34} Q ${x} ${b - 46} ${x + 7} ${b - 34} L ${x + 7} ${b - 10} Z`} fill={k.paper} />; })}
+        <path d={cut(-w1 + 10, b - 52, w1 * 0.8, 2.4)} fill={k.paper} opacity={0.7} />
+      </g>; })}
+      <path d="M -50 -420 L 50 -420 Q 58 -470 0 -478 Q -58 -470 -50 -420 Z" fill={k.ink} stroke={k.paper} strokeWidth={3} />
+      {[-30, 0, 30].map((x) => <g key={x}><circle cx={x} cy={-486} r={8} fill={k.ink} /><path d={`M ${x} -494 L ${x} -512`} stroke={k.ink} strokeWidth={5} /></g>)}
     </g>
   </g>
 );
@@ -329,7 +334,7 @@ const SkyCarvedOpen: React.FC<SceneProps> = ({ palette, at = 0, title }) => {
   const camX = 110 * glide * easeOut(glide / 1.5) - 30;
   return (
     <Stage bg={k.ink}>
-      <Valley k={k} t={t} id="psk" camX={camX} open={open} horizon={520} dense={0.45} seed={3} boat={{ x: 900 + t * 70, y: 818, s: 1.5 }} houses={4} pineX={1720} sun={{ x: 1180, y: 300 - 110 * easeOut(clamp((t - 1.2) / 3.5)), u: clamp((t - 1.2) / 1.2) }} />
+      <Valley k={k} t={t} id="psk" camX={camX} open={open} horizon={520} dense={0.45} seed={3} boat={{ x: 900 + t * 70, y: 818, s: 1.5 }} houses={4} ghat pineX={1720} sun={{ x: 1180, y: 300 - 110 * easeOut(clamp((t - 1.2) / 3.5)), u: clamp((t - 1.2) / 1.2) }} />
       {title && <Board k={k} id="psk-b" x={180 - camX * 1.35} y={600} w={Math.max(380, title.length * 30)} lines={[{ text: title, size: 64 }]} u={ramp(t, 3.6, 1.0, (u) => u)} post={300} />}
     </Stage>
   );
@@ -347,7 +352,7 @@ const OneRedWaking: React.FC<SceneProps> = ({ palette, at = 0, title = '108', su
     <Stage bg={k.ink}>
       <Valley k={k} t={t} id="prw" camX={camX} horizon={420} dense={0.35} seed={7} ghat
         extraMid={pts.map((p, i) => <RedLamp key={i} x={p.x} y={p.y} s={p.s} u={(t - (1.4 + i * gapS)) / 0.3} k={k} />)}
-        extraFg={<Board k={k} id="prw-b" x={210} y={520} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt + 0.2, 0.6, (u) => u)} post={380} />} />
+        extraFg={<Board k={k} id="prw-b" x={210} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt + 0.2, 0.6, (u) => u)} post={380} />} />
     </Stage>
   );
 };
@@ -391,6 +396,9 @@ const PrintedAgain: React.FC<SceneProps> = ({ palette, at = 0, items = ['1975', 
         <path d={polyD(flap)} fill="#000" opacity={0.35} transform="translate(14 18)" />
         <path d={polyD(flap)} fill={PAPER2} stroke={k.ink} strokeWidth={3} />
         <clipPath id="pp-flap"><path d={polyD(flap)} /></clipPath>
+        <g clipPath="url(#pp-flap)"><g opacity={0.22} transform={`matrix(${1 - 2 * nx * nx} ${-2 * nx * ny} ${-2 * nx * ny} ${1 - 2 * ny * ny} ${2 * c * nx} ${2 * c * ny})`}>
+          <Valley k={k} t={t} id="ppf" camX={0} horizon={470} seed={5} houses={3} dense={0.55} boat={null} extraFg={year(items[0] ?? '', 'ppf-y')} />
+        </g></g>
         <g clipPath="url(#pp-flap)" opacity={0.25}><path d={Array.from({ length: 40 }, (_, i) => cut(rnd(i) * W, rnd(i * 3) * H, 120, 3)).join('')} fill={k.ink} /></g>
       </g>}
     </Stage>
