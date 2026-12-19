@@ -348,7 +348,8 @@ const SideBySide: React.FC<SceneProps> = ({ palette, at = 0, title = '8x LESS PO
   );
 };
 
-/** One held panel: each item inks in on its number with a tick, the presenter keeps count, the total lands last. */
+/** One held panel: each item inks in on its number with a tick, the presenter keeps count, the total lands last.
+ * An item may name its prop: 'Charge|battery' (chip, battery, server, phone, bulb, led); otherwise props cycle from `label`. */
 const InkCount: React.FC<SceneProps> = ({ palette, at = 0, title = '4 STEPS', items = ['Sense', 'Decide', 'Act', 'Check'], label = 'chip' }) => {
   const t = useT(at), p = usePalette(COMIC, palette);
   const list = items.slice(0, 6), gap = 0.55, start = 0.5, done = start + list.length * gap;
@@ -360,12 +361,13 @@ const InkCount: React.FC<SceneProps> = ({ palette, at = 0, title = '4 STEPS', it
         cast={<Actor x={1500} y={290} h={580} pose={t > done ? 'thumbsUp' : 'explain'} expression={t > done ? 'grin' : 'smile'} facing="left" />}
         over={<>
           {list.map((s, i) => {
+            const [name, own] = s.split('|'), kind = own ?? kinds[(kinds.indexOf(label) + i) % kinds.length];
             const on = start + i * gap, u = (t - on) / 0.3, cx = list.length > 1 ? 200 + i * (920 / (list.length - 1)) : 660;
             return u > 0 && <g key={i}>
-              <g transform={`translate(0 ${(1 - easeOut(clamp(u))) * -40})`} opacity={clamp(u * 3)}><Prop kind={kinds[(kinds.indexOf(label) + i) % kinds.length]} x={cx} y={420} s={0.86} p={p} glow={1} /></g>
+              <g transform={`translate(0 ${(1 - easeOut(clamp(u))) * -40})`} opacity={clamp(u * 3)}><Prop kind={kind} x={cx} y={420} s={0.86} p={p} glow={1} /></g>
               <circle cx={cx} cy={150} r={44} fill={p.accent} stroke={p.ink} strokeWidth={7} opacity={clamp(u * 3)} />
               <text x={cx} y={165} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={48} fill="#fffaf0" opacity={clamp(u * 3)}>{i + 1}</text>
-              <text x={cx} y={655} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={48} fill={p.ink} opacity={clamp(u * 3)}>{s.toUpperCase()}</text>
+              <text x={cx} y={655} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={48} fill={p.ink} opacity={clamp(u * 3)}>{name.toUpperCase()}</text>
             </g>;
           })}
           <Burst x={660} y={800} rx={300} ry={80} u={(t - done) / 0.3} fill={p.accent} ink={p.ink} seed={9} />

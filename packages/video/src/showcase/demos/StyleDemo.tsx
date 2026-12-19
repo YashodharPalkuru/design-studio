@@ -23,8 +23,24 @@ export const DEMO_ORDER: Record<string, string[]> = {
   comic: ['reading-row', 'side-by-side', 'ink-count', 'big-word'],
 };
 
-export const demoFrames = (style: string) => Math.round(shotStarts(demoShots(style, DEMO_ORDER[style])).total * 30);
+/** Story films: one subject carried through every shot (numbers illustrative). They replace the plain scene run. */
+export const STORIES: Record<string, SeqShot[]> = {
+  comic: [
+    { scene: 'comic/reading-row', seconds: 6.5, join: 'push', props: { title: 'HOT!', sub: 'Why does it get warm?', label: 'phone', items: ['You plug in your phone', 'Power rushes into the cell', 'Some of it turns to heat'] } },
+    { scene: 'comic/side-by-side', seconds: 5.5, join: 'whip', props: { title: '9x THE POWER', items: ['FAST CHARGER|battery|45 W', 'OLD CHARGER|battery|5 W'] } },
+    { scene: 'comic/ink-count', seconds: 5.5, join: 'match', props: { title: 'ALL OF IT WARMS', items: ['Charger|bulb', 'Cell|battery', 'Chip|chip', 'Phone|phone'] } },
+    { scene: 'comic/big-word', seconds: 5.5, props: { title: '1 IN 10', sub: 'watts lost as heat while it charges', label: 'battery' } },
+  ],
+  'blueprint-cutaway': [
+    { scene: 'blueprint-cutaway/spec-sheet', seconds: 6, join: 'push' },
+    { scene: 'blueprint-cutaway/cutaway-callouts', seconds: 7, join: 'match' },
+    { scene: 'blueprint-cutaway/ruler-at-scale', seconds: 6.5 },
+  ],
+};
+
+const shotsOf = (style: string) => STORIES[style] ?? demoShots(style, DEMO_ORDER[style]);
+export const demoFrames = (style: string) => Math.round(shotStarts(shotsOf(style)).total * 30);
 
 export const StyleDemo: React.FC<{ style: string }> = ({ style }) => (
-  <StyleSequence shots={demoShots(style, DEMO_ORDER[style])} render={(s) => <StyleScene scene={s.scene} props={s.props} finish={s.finish} />} />
+  <StyleSequence shots={shotsOf(style)} render={(s) => <StyleScene scene={s.scene} props={s.props} finish={s.finish} />} />
 );
