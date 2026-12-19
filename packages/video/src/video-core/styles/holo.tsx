@@ -38,19 +38,22 @@ const cyl = (c: V3, r: number, h: number, n: number, part: string): Seg[] => [
 const ARMS: V3[] = [[1.15, 0, 1.15], [-1.15, 0, 1.15], [1.15, 0, -1.15], [-1.15, 0, -1.15]];
 const BODY_Y = 0.55;
 /** The drone, with the shell lifted by `lift` and the propellers turned by `spin`. */
-const drone = (lift: number, spin: number): Seg[] => {
-  const segs: Seg[] = [];
+type Build = { arm?: number; bat?: number; guard?: number };
+const drone = (lift: number, spin: number, b: Build = {}): Seg[] => {
+  const segs: Seg[] = [], ka = b.arm ?? 1, kb = b.bat ?? 1, kg = b.guard ?? 1;
   segs.push(...box([0, BODY_Y + lift, 0], [0.42, 0.14, 0.62], 'shell', 6));
-  segs.push(...box([0, BODY_Y - 0.02, 0], [0.3, 0.09, 0.46], 'battery', 3));
+  segs.push(...box([0, BODY_Y - 0.02, 0], [0.3 * kb, 0.09, 0.46 * kb], 'battery', 3));
   segs.push(...box([0, BODY_Y - 0.17, 0], [0.38, 0.03, 0.56], 'frame', 2));
-  ARMS.forEach(([ax, , az], i) => {
-    const m: V3 = [ax, BODY_Y, az], dx = ax * 0.3, dz = az * 0.45;
+  ARMS.forEach(([ax0, , az0], i) => {
+    const ax = ax0 * ka, az = az0 * ka, m: V3 = [ax, BODY_Y, az], dx = ax * 0.3, dz = az * 0.45;
     for (const o of [-0.035, 0.035]) segs.push([[dx + o, BODY_Y - 0.12, dz - o], [ax + o, BODY_Y - 0.12, az - o], 'arm'], [[dx + o, BODY_Y - 0.06, dz - o], [ax + o, BODY_Y - 0.06, az - o], 'arm']);
     segs.push(...cyl([m[0], BODY_Y - 0.14, m[2]], 0.11, 0.16, 12, `motor${i}`));
-    segs.push(...ring([m[0], BODY_Y + 0.05, m[2]], 0.55, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.02, m[2]], 0.55, 32, `guard${i}`), ...ring([m[0], BODY_Y + 0.015, m[2]], 0.5, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.12, m[2]], 0.16, 16, `guard${i}`));
-    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.4; segs.push([[m[0] + Math.cos(a) * 0.12, BODY_Y - 0.12, m[2] + Math.sin(a) * 0.12], [m[0] + Math.cos(a) * 0.55, BODY_Y - 0.02, m[2] + Math.sin(a) * 0.55], `guard${i}`]); }
+    const gr = 0.55 * kg;
+    segs.push(...ring([m[0], BODY_Y + 0.05, m[2]], gr, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.02, m[2]], gr, 32, `guard${i}`), ...ring([m[0], BODY_Y + 0.015, m[2]], gr - 0.05, 32, `guard${i}`), ...ring([m[0], BODY_Y - 0.12, m[2]], 0.16, 16, `guard${i}`));
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.4; segs.push([[m[0] + Math.cos(a) * 0.12, BODY_Y - 0.12, m[2] + Math.sin(a) * 0.12], [m[0] + Math.cos(a) * gr, BODY_Y - 0.02, m[2] + Math.sin(a) * gr], `guard${i}`]); }
     const s = spin * (i % 2 ? -1 : 1) + i;
-    for (const k of [0, Math.PI]) { const a = s + k; segs.push([[m[0], BODY_Y + 0.03, m[2]], [m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], `prop${i}`], [[m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], [m[0] + Math.cos(a + 0.18) * 0.42, BODY_Y + 0.03, m[2] + Math.sin(a + 0.18) * 0.42], `prop${i}`]); }
+    const pr0 = gr - 0.05;
+    for (const k of [0, Math.PI]) { const a = s + k; segs.push([[m[0], BODY_Y + 0.03, m[2]], [m[0] + Math.cos(a) * pr0, BODY_Y + 0.03, m[2] + Math.sin(a) * pr0], `prop${i}`], [[m[0] + Math.cos(a) * pr0, BODY_Y + 0.03, m[2] + Math.sin(a) * pr0], [m[0] + Math.cos(a + 0.18) * (pr0 - 0.08), BODY_Y + 0.03, m[2] + Math.sin(a + 0.18) * (pr0 - 0.08)], `prop${i}`]); }
   });
   // landing skids: two rails on struts under the frame
   for (const sx of [-0.34, 0.34]) {
@@ -166,7 +169,7 @@ const rolled = (s: string, t: number, at: number, frame: number) => s.split('').
   if (t < at - 0.25) return ' '; return '0123456789'[Math.floor(rnd(frame * 7 + i) * 10)];
 }).join('');
 /** A text plate with border and corner ticks: name, value (rolling), unit line. */
-const Card: React.FC<{ x: number; y: number; w?: number; name: string; value: string; on: number; t: number; at: number; frame: number; p: Palette }> = ({ x, y, w = 420, name, value, on, t, at, frame, p }) => {
+const Card: React.FC<{ x: number; y: number; w?: number; name: string; value: string; on: number; t: number; at: number; frame: number; p: Palette; plain?: boolean }> = ({ x, y, w = 420, name, value, on, t, at, frame, p, plain = false }) => {
   if (on <= 0) return null;
   const locked = t >= at + value.length * 0.05, h = 132;
   return (
@@ -174,7 +177,7 @@ const Card: React.FC<{ x: number; y: number; w?: number; name: string; value: st
       <rect width={w} height={h} fill={p.ground2} opacity={0.9} stroke={p.dim} strokeWidth={1.5} />
       {[[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]].map(([cx, cy, sx, sy], i) => <path key={i} d={`M ${cx} ${cy + sy * 14} V ${cy} H ${cx + sx * 14}`} fill="none" stroke={p.ink} strokeWidth={2.5} />)}
       <text x={22} y={42} fontFamily={MONO} fontSize={22} fill={p.ink} letterSpacing={2}>{name.toUpperCase()}</text>
-      <text x={22} y={108} fontFamily={MONO} fontWeight={700} fontSize={54} fill={locked ? p.accent : p.paper}>{rolled(value, t, at, frame)}</text>
+      <text x={22} y={108} fontFamily={MONO} fontWeight={700} fontSize={54} fill={locked && !plain ? p.accent : p.paper}>{plain ? value : rolled(value, t, at, frame)}</text>
     </g>
   );
 };
@@ -270,8 +273,52 @@ const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', i
   );
 };
 
+// ------------------------------------------------------------------ Version swap (signature)
+/** Old and new versions of one product: the old model is scan-erased top to bottom, the new one scans in on the same
+ *  pad, then each number rolls from its old value to the new one and turns warm on the word. Parts that changed glow. */
+const VersionSwap: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 3|AERO 4', sub = 'What changed', items = ['Flight time|22 min|34 min', 'Weight|1,050 g|895 g', 'Rotor|20 cm|22 cm'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'vs', frame = Math.round(t * 30);
+  const [oldName, newName] = title.includes('|') ? title.split('|') : [title, title];
+  const cx = 690, cy = 650, yaw = 0.55 + t * 0.12, pitch = 0.5;
+  const erase = ramp(t, 0.6, 0.7, inOut), grow = ramp(t, 1.4, 1.1, inOut);
+  const swapped = t >= 1.35;
+  const build: Build = swapped ? {} : { arm: 0.9, bat: 0.78, guard: 0.9 };
+  const segs = drone(0, t * 9, build), pr = projector(yaw, pitch, cx, cy, lerp(262, 276, ramp(t, 0, 5, inOut)));
+  // erase: hide everything above a falling level (top to bottom); grow: show up to a rising level
+  const level = swapped ? lerp(-0.1, 1.1, grow) : lerp(1.1, -0.1, erase);
+  const shown = segs.filter(([a, b]) => swapped ? Math.min(a[1], b[1]) <= level : Math.max(a[1], b[1]) <= level);
+  const ring = (y: number) => Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * Math.PI * 2, [x, yy] = pr([Math.cos(a) * 1.9, y, Math.sin(a) * 1.9]); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${yy.toFixed(1)}`; }).join('');
+  const scanning = (t > 0.6 && t < 1.3) || (t > 1.4 && t < 2.5);
+  const changed = ['battery', 'guard0', 'guard1', 'guard2', 'guard3'];
+  const parsed = items.map((s) => s.split('|')), rollAt = (i: number) => 2.7 + i * 0.6, cardX = 1400;
+  const nameNow = t < 2.15 ? oldName : rolled(newName, t, 2.4, frame);
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+      {(!swapped ? erase < 0.05 : grow > 0.98) && <Faces quads={droneFaces(0)} pr={pr} p={p} hot={swapped && t > 2.5 && t < 3.4 ? ['battery'] : []} />}
+      <Wire segs={shown} pr={pr} p={p} id={id} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} hot={swapped && t > 2.5 && t < 3.4 ? changed : []} dimmed={!swapped ? [] : []} />
+      {scanning && <g fill="none"><path d={ring(level)} stroke={HOT} strokeWidth={2} opacity={0.7} /><path d={ring(level)} stroke={p.ink} strokeWidth={10} opacity={0.15} filter={`url(#${id}-blur)`} /></g>}
+      <Interference t={t} p={p} />
+      {parsed.map(([n, a, b], i) => { const at0 = rollAt(i), done = t >= at0 + (b ?? '').length * 0.05;
+        return <g key={i}>
+          <Card x={cardX} y={250 + i * 190} w={440} name={n} value={t < at0 - 0.25 ? (a ?? '') : (b ?? '')} plain={t < at0 - 0.25} on={ramp(t, 0.2 + i * 0.12, 0.3)} t={t} at={at0} frame={frame} p={p} />
+          {t >= at0 - 0.25 && <text x={cardX + 420} y={250 + i * 190 + 42} textAnchor="end" fontFamily={MONO} fontSize={26} fill={p.paper} opacity={done ? 0.6 : 0.3} textDecoration="line-through">{a}</text>}
+        </g>; })}
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={190} fontFamily={GROT} fontWeight={500} fontSize={110} letterSpacing={26} fill={p.paper}>{nameNow}</text>
+        <text x={116} y={240} fontFamily={MONO} fontSize={24} letterSpacing={4} fill={p.ink}>{sub.toUpperCase()}</text>
+      </g>
+      <Furniture p={p} t={t} left="HOLO 03  ·  VERSION SWAP" right={swapped ? 'V4 LOADED' : 'V3'} />
+    </Stage>
+  );
+};
+
 export const HOLO_LOOKS = [HOLO_SPEC];
 export const HOLO_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'holo-spec/hud-scan': HudScan,
   'holo-spec/spec-panels': SpecPanels,
+  'holo-spec/version-swap': VersionSwap,
 };
