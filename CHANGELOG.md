@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.14.1 (2026-12-19)
+
+@studio/video-core 0.14.1.
+
+Also released: @studio/video-math 0.14.1, @studio/video-geo 0.14.1.
+
+### Changed
+- Comic: reading-row is now a real page (one tall panel, two wide panels, the last tilted) with the camera framing each panel whole, so balloons are never cut; bigger props in big-word and ink-count.
+
 ## video 0.14.0 (2026-12-19)
 
 @studio/video-core 0.14.0.
