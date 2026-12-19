@@ -5,7 +5,7 @@
 //   Spec sheet        the kettle lifts apart layer by layer, each with a numbered leader and one spec line,
 //                     and a dimension line measures it
 import React from 'react';
-import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
 
@@ -138,7 +138,7 @@ const Closed: React.FC<{ p: Palette }> = ({ p }) => (
 /** Section geometry in screen units (half width of a radius in the section plane = RX). */
 const sec = (r: number) => RX(r);
 /** The kettle cut in half by the plane through its axis: walls hatched, water, plate and the coil. */
-const Section: React.FC<{ p: Palette; id: string; flood: number; path: number }> = ({ p, id, flood, path }) => {
+const Section: React.FC<{ p: Palette; id: string; flood: number; path: number; boil?: number; t?: number }> = ({ p, id, flood, path, boil = 0, t = 0 }) => {
   const bx = sec(BODY_R), w = WALL * S * 1.22, top = ZY(BODY_Z1), bot = ZY(BODY_Z0), bb = ZY(0), bt = ZY(BASE_H), base = sec(BASE_R);
   const wy = ZY(WATER), py = ZY(PLATE), coilY = py + 22;
   const coil = Array.from({ length: 7 }, (_, i) => KX - bx * 0.7 + (i * bx * 1.4) / 6);
@@ -164,6 +164,23 @@ const Section: React.FC<{ p: Palette; id: string; flood: number; path: number }>
       <rect x={KX - 26} y={coilY + 14} width={52} height={bt + 30 - coilY} fill={FILL3} stroke={p.ink} strokeWidth={2} />
       <rect x={KX + bx * 0.45} y={coilY + 20} width={56} height={36} rx={4} fill={FILL3} stroke={p.ink} strokeWidth={2} />
       <line x1={KX - bx} x2={KX + bx} y1={ZY(BODY_Z0 + 120) - 0} y2={ZY(BODY_Z0 + 120)} stroke="none" />
+      {/* once the coil is hot: bubbles rise off the plate, convection loops in the water, the temperature counts up */}
+      {boil > 0 && <g>
+        <clipPath id={`${id}-wat`}><rect x={KX - bx + w} y={wy - RY(BODY_R)} width={(bx - w) * 2} height={py - wy + RY(BODY_R)} /></clipPath>
+        <g clipPath={`url(#${id}-wat)`}>
+          {Array.from({ length: 26 }, (_, i) => { const life = 1.1 + rnd(i * 3) * 0.7, start = rnd(i * 7) * life, u = ((t * 1.1 + start) % life) / life, x0 = coil[i % 7] + (rnd(i * 11) - 0.5) * 30;
+            const y = lerp(coilY - 18, wy + 12, u), x = x0 + Math.sin(u * 9 + i) * 10, r = (3 + rnd(i * 5) * 6) * (0.5 + u * 0.7);
+            return <circle key={i} cx={x} cy={y} r={r} fill={p.paper} stroke={p.ink} strokeWidth={1.8} opacity={clamp(boil * 1.5) * (u < 0.92 ? 1 : (1 - u) * 12)} />; })}
+          {[-1, 1].map((sd) => { const cx = KX + sd * bx * 0.42, rx = bx * 0.28, top = wy + 50, botY = py - 40;
+            const d = `M ${cx - sd * rx * 0.2} ${botY} C ${cx - sd * rx * 0.2} ${top + 40}, ${cx + sd * rx} ${top - 10}, ${cx + sd * rx} ${top + 80} S ${cx + sd * rx * 0.6} ${botY - 10}, ${cx + sd * rx * 0.2} ${botY - 6}`;
+            return <g key={sd}><path d={d} pathLength={1} strokeDasharray={`${clamp(boil * 1.3)} 2`} fill="none" stroke={p.accent} strokeWidth={4} strokeLinecap="round" opacity={0.75} />
+              {boil > 0.75 && <path d={`M ${cx + sd * rx * 0.2 + sd * 18} ${botY - 18} l ${-sd * 20} 12 l ${sd * 20} 12`} fill="none" stroke={p.accent} strokeWidth={4} strokeLinejoin="round" opacity={0.75} />}</g>; })}
+        </g>
+        <g opacity={clamp(boil * 2)}>
+          <rect x={KX - 92} y={wy + 26} width={184} height={62} rx={8} fill={p.paper} stroke={p.ink} strokeWidth={2} />
+          <text x={KX} y={wy + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={34} fill={boil > 0.97 ? p.accent : p.ink}>{`${Math.round(lerp(22, 100, boil))} °C`}</text>
+        </g>
+      </g>}
       {path > 0 && <path d={route} pathLength={1} strokeDasharray={`${path} 2`} fill="none" stroke={p.accent} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />}
     </g>
   );
@@ -195,10 +212,10 @@ const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, title = 'Where
       <Cam zoom={z} cx={W / 2 + 40} cy={H / 2 + 10}>
         <Cord p={p} lit={ramp(t, 1.9, 0.5, (u) => u)} />
         <g clipPath={`url(#${id}-whole)`}><Closed p={p} /></g>
-        <g clipPath={`url(#${id}-cut)`}><Cyl r={BASE_R} z0={0} z1={BASE_H} fill={FILL3} band={DENSE} p={p} top={false} /><Handle p={p} /><Section p={p} id={id} flood={flood} path={path} /></g>
+        <g clipPath={`url(#${id}-cut)`}><Cyl r={BASE_R} z0={0} z1={BASE_H} fill={FILL3} band={DENSE} p={p} top={false} /><Handle p={p} /><Section p={p} id={id} flood={flood} path={path} boil={ramp(t, 3.3, 1.6, inOut)} t={t} /></g>
         {sweep > 0 && sweep < 1 && <g stroke={p.dim} strokeWidth={2}>
-          <line x1={sx} x2={sx} y1={ZY(BODY_Z1) - 200} y2={ZY(0) + 120} strokeDasharray="26 8 4 8" />
-          {[ZY(BODY_Z1) - 200, ZY(0) + 120].map((y, i) => <g key={i}><path d={`M ${sx} ${y} l -26 ${i ? -12 : 12} M ${sx} ${y} l -26 ${i ? 12 : -12}`} /><text x={sx + 14} y={y + (i ? 32 : -8)} fontFamily={MONO} fontSize={28} fill={p.dim} stroke="none">A</text></g>)}
+          <line x1={sx} x2={sx} y1={ZY(BODY_Z1) - 90} y2={ZY(0) + 120} strokeDasharray="26 8 4 8" />
+          {[ZY(BODY_Z1) - 90, ZY(0) + 120].map((y, i) => <g key={i}><path d={`M ${sx} ${y} l -26 ${i ? -12 : 12} M ${sx} ${y} l -26 ${i ? 12 : -12}`} /><text x={sx + 14} y={y + (i ? 32 : -8)} fontFamily={MONO} fontSize={28} fill={p.dim} stroke="none">A</text></g>)}
         </g>}
         {items.map((it, i) => { const [name, spec] = it.split('|'); const [x, y] = at4[i] ?? at4[0], [tx, ty] = tgt[i] ?? tgt[0];
           return <Pin key={i} x={x} y={y} tx={tx} ty={ty} name={name} spec={spec} on={ons[i] ?? 0} p={p} hot={i === 0 && flood > 0.5} />; })}
