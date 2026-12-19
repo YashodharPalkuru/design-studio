@@ -294,15 +294,18 @@ const KID: Figure = { kind: 'kid', main: '#3d6fa8', second: '#e9dcc2', skin: '#a
 
 /** lights-one-by-one: a wide over the lane at dusk; windows and lamps light at a steady cadence across the set. */
 const LightsOneByOne: React.FC<SceneProps> = ({ at: a = 0, sub = 'One by one, the houses lit up.' }) => {
-  const t = useT(a), az = lerp(16, 24, inOut(t / 5.5)), dist = lerp(40, 35, inOut(t / 5.5));
+  const t = useT(a), az = lerp(16, 24, inOut(t / 5.5)), dist = lerp(42, 37, inOut(t / 5.5));
   const order = [0, 5, 2, 7, 1, 4, 3, 6], on = (k: number) => clamp((t - (0.9 + k * 0.38)) / 0.2);
   return (
     <Set bg="#1e2640" focus={0.5} overlay={<Subtitle text={sub} u={ramp(t, 0.5, 0.5)} />}>
-      <Cam az={az} elev={46} dist={dist} target={[1, 0, 0]} />
+      <Cam az={az} elev={46} dist={dist} target={[2.4, 0, 0]} />
       <Atmos fog="#1e2640" near={30} far={58} />
       <Moon level={0.8} dusk={0.25} />
       <Lane t={t} lit={(i) => on(order.indexOf(i))} lamp={(i) => on(2 + i * 1.6)} temple={clamp((t - 0.3) / 0.6)} camYaw={yawOf(az)} />
-      {[[-1.5, 0.3, NANNA, 'n'], [2.5, -0.5, KID, 'k'], [6.2, 0.6, AMMA, 'a']].map(([x, z, f, k], i) => <Sprite key={i} tex={fig(k as string, f as Figure, 0)} pos={[x as number, 0, z as number]} h={1.9} yaw={yawOf(az)} />)}
+      {/* a man walks home down the lane (4-frame walk at 8 fps); a child and a mother wait at their doors */}
+      <Sprite tex={fig('n', NANNA, [1, 2, 3, 2][Math.floor(t * 8) % 4])} pos={[lerp(-4, 3.2, clamp(t / 5.5)), 0, 0.3]} h={2.1} yaw={yawOf(az)} lift={[0, 0.04, 0, 0.04][Math.floor(t * 8) % 4]} />
+      <Sprite tex={fig('k', KID, 0)} pos={[2.5, 0, -1.0]} h={1.5} yaw={yawOf(az)} />
+      <Sprite tex={fig('a', AMMA, 0)} pos={[6.2, 0, 0.9]} h={2.2} yaw={yawOf(az)} />
     </Set>
   );
 };
@@ -312,15 +315,15 @@ const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub 
   const t = useT(a), az = lerp(172, 182, inOut(t / 5.5)), lamp = clamp((t - 1.5) / 0.35);
   return (
     <Set bg="#141c30" focus={0.5} blur={5} overlay={<Dialogue name={label} text={sub} t={t} at={2.2} dur={1.8} />}>
-      <Cam az={az} elev={56} dist={24} target={[-2.4, 0.6, 1.6]} />
+      <Cam az={az} elev={52} dist={17} target={[-2.4, 0.9, 1.5]} />
       <Atmos fog="#232c48" near={26} far={60} />
       <Moon level={0.75} />
       <Lane t={t} lit={(i) => (i === 5 ? lamp * 0.8 : 0)} lamp={() => 0} temple={0} camYaw={yawOf(az)} />
       <TulasiKota x={-2.4} z={1.0} />
       <Practical pos={[-2.4, 1.05, 0.5]} level={lamp * 1.15} t={t} shadow range={9} />
-      <Sprite tex={fig('hero', HERO, 0)} pos={[-1.5, 0, 0.6]} h={1.75} yaw={yawOf(az)} />
-      <Sprite tex={fig('amma', AMMA, 0)} pos={[-3.5, 0, 1.4]} h={1.9} yaw={yawOf(az)} />
-      <Sprite tex={fig('kid', KID, 0)} pos={[-3.1, 0, 0.3]} h={1.3} yaw={yawOf(az)} />
+      <Sprite tex={fig('hero', HERO, 0)} pos={[-1.5, 0, 0.6]} h={2.1} yaw={yawOf(az)} />
+      <Sprite tex={fig('amma', AMMA, 0)} pos={[-3.5, 0, 1.4]} h={2.2} yaw={yawOf(az)} />
+      <Sprite tex={fig('kid', KID, 0)} pos={[-3.1, 0, 0.3]} h={1.5} yaw={yawOf(az)} />
     </Set>
   );
 };
@@ -336,7 +339,7 @@ const CarriedLight: React.FC<SceneProps> = ({ at: a = 0, label = 'Lamp oil', sub
       <Moon level={0.55} />
       <Lane t={t} lit={() => 0} lamp={() => 0} temple={0.35} camYaw={yawOf(8)} />
       <Sprite tex={fig('hero-lamp', { ...HERO, carry: 'lamp' }, [1, 2, 3, 2][frame] ?? 0)} pos={[x, 0, 0.2]} h={2.1} yaw={yawOf(8)} lift={[0, 0.04, 0, 0.04][frame]} />
-      <Practical pos={[x + 0.6, 1.2, 0.55]} level={0.5 + v * 1.1} t={t} shadow range={6 + v * 7} />
+      <Practical pos={[x + 0.6, 1.2, 0.55]} level={0.4 + v * 0.75} t={t} shadow range={6 + v * 7} />
     </Set>
   );
 };

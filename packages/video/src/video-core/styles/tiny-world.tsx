@@ -104,7 +104,12 @@ const Temple: React.FC<{ tiers: number; lit: number }> = ({ tiers, lit }) => (
     <mesh position={[0, 0.3, 0.4]} castShadow receiveShadow><boxGeometry args={[0.8, 0.3, 0.5]} /><M color={PAL.stone} /></mesh>
     <mesh position={[0, 0.5, 0.4]} castShadow><boxGeometry args={[0.9, 0.08, 0.6]} /><M color={PAL.stone2} /></mesh>
     {Array.from({ length: 6 }, (_, i) => i < tiers && (
-      <mesh key={i} position={[0, 0.3 + i * 0.27, -0.25]} castShadow receiveShadow><boxGeometry args={[1.0 - i * 0.13, 0.27, 0.62 - i * 0.07]} /><M color={i % 2 ? PAL.stone2 : PAL.stone} /></mesh>
+      <group key={i}>
+        <mesh position={[0, 0.3 + i * 0.27, -0.25]} castShadow receiveShadow><boxGeometry args={[1.0 - i * 0.13, 0.27, 0.62 - i * 0.07]} /><M color={i % 2 ? PAL.stone2 : PAL.stone} /></mesh>
+        <mesh position={[0, 0.3 + i * 0.27 + 0.13, -0.25]} castShadow><boxGeometry args={[1.06 - i * 0.13, 0.035, 0.68 - i * 0.07]} /><M color={PAL.stone2} /></mesh>
+        {Array.from({ length: Math.max(1, 4 - Math.floor(i / 2)) }, (_, k) => { const n = Math.max(1, 4 - Math.floor(i / 2)), w = 1.0 - i * 0.13; return (
+          <mesh key={k} position={[(k - (n - 1) / 2) * (w / (n + 0.4)), 0.28 + i * 0.27, -0.25 + (0.62 - i * 0.07) / 2 + 0.005]}><boxGeometry args={[0.07, 0.12, 0.01]} /><M color={['#d9694f', '#4f8fb0', '#e0b040', '#6aa05a'][(k + i) % 4]} /></mesh>); })}
+      </group>
     ))}
     {tiers >= 6 && <group position={[0, 0.3 + 6 * 0.27 - 0.08, -0.25]}>
       <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.16, 0.16, 0.4, 6, 1, false, 0, Math.PI]} /><M color={PAL.stone2} /></mesh>
@@ -314,8 +319,8 @@ const LightAsClock: React.FC<SceneProps> = ({ at = 0, title = 'A day in the vill
   const t = useT(at), tod = todAt([[0.2, TOD.dawn], [2.7, TOD.noon], [5.2, TOD.dusk]], t);
   const stamp = t < 1.6 ? items[0] : t < 3.9 ? items[1] : items[2];
   return (
-    <View tod={tod} cam={{ az: 35, elev: 30, frustum: 13.5, target: [-0.6, 0.4, -1.6] }} overlay={<>
-        <RiseTitle text={title} t={t} at={0.2} y={70} size={76} color="#fffaf0" shadow={shadowCol} />
+    <View tod={tod} cam={{ az: 35, elev: 30, frustum: 14, target: [-0.6, 0.4, -2.3] }} overlay={<>
+        <RiseTitle text={title} t={t} at={0.2} y={50} size={72} color="#fffaf0" shadow={shadowCol} />
         <div style={{ position: 'absolute', right: 120, bottom: 120, fontFamily: SANS, fontWeight: 700, fontSize: 72, color: '#fffaf0', textShadow: `0 3px 16px ${shadowCol}` }}>{stamp}</div>
       </>}>
       <Sea t={t} color={tod.sea} />
@@ -330,7 +335,7 @@ const OneAmongMany: React.FC<SceneProps> = ({ at = 0, title = 'One village', sub
   const z = inOut((t - 0.6) / 3.6), frustum = Math.exp(lerp(Math.log(6), Math.log(130), z));
   const others = useMemo(() => Array.from({ length: 70 }, (_, i) => { const a = i * 2.399, r = 22 + Math.sqrt(i) * 13; return [Math.cos(a) * r, Math.sin(a) * r, 0.6 + rnd(i) * 0.5] as [number, number, number]; }), []);
   return (
-    <View tod={tod} cam={{ az: 35, elev: 34, frustum, target: [0, 2.4 * (1 - z), -2.6 * (1 - z) - 1.2 * z] }} span={lerp(14, 120, z)} overlay={<>
+    <View tod={tod} cam={{ az: 35, elev: 34, frustum, target: [0, 3.0 * (1 - z), -2.6 * (1 - z) - 1.2 * z] }} span={lerp(14, 120, z)} overlay={<>
         <RiseTitle text={title} t={t} at={0.3} y={70} size={84} color="#fffaf0" shadow={shadowCol} />
         <Sub text={sub} u={ramp(t, 3.6, 0.6)} color="#fffaf0" shadow={shadowCol} />
       </>}>

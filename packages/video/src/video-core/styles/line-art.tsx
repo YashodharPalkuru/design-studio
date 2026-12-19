@@ -7,6 +7,8 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { type Look, type SceneProps, W, H, clamp, inOut, lerp, ramp, useT, usePalette } from './shared.tsx';
 
+/** Tracking for Latin capitals only: Indic scripts join their clusters, so spacing would split them. */
+const ls = (text: string, px: number) => (/[\u0900-\u0DFF]/.test(text) ? 0 : px);
 const GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace';
 export const LINE_ART: Look = { id: 'line-art', title: 'Line Art', fonts: { display: GROT, text: MONO, mono: MONO },
   palette: { ground: '#111111', ground2: '#1c1c1c', ink: '#f2f2ee', paper: '#2b2b2b', accent: '#ff5438', dim: '#8c8c88' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
@@ -32,14 +34,14 @@ const Lbl: React.FC<{ x: number; y: number; to: [number, number]; text: string; 
       <circle cx={to[0]} cy={to[1]} r={9} fill={ink} />
       <clipPath id={id}><rect x={anchor === 'start' ? x - 4 : x - tw * wipe} y={y - size * 1.2} width={tw * wipe + 8} height={size * (sub ? 2.6 : 1.6)} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        <text x={x} y={y} textAnchor={anchor} fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={2} fill={ink}>{text}</text>
+        <text x={x} y={y} textAnchor={anchor} fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={ls(text, 2)} fill={ink}>{text}</text>
         {sub && <text x={x} y={y + size * 1.15} textAnchor={anchor} fontFamily={MONO} fontSize={size * 0.95} fill={dim}>{sub}</text>}
       </g>
     </g>
   );
 };
 const Title: React.FC<{ text?: string; u: number; ink: string }> = ({ text, u, ink }) => !text || u <= 0 ? null : (
-  <text x={W / 2} y={128 + (1 - inOut(u)) * 14} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={60} letterSpacing={3} fill={ink} opacity={clamp(u * 2)}>{text.toUpperCase()}</text>
+  <text x={W / 2} y={128 + (1 - inOut(u)) * 14} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={60} letterSpacing={ls(text, 3)} fill={ink} opacity={clamp(u * 2)}>{text.toUpperCase()}</text>
 );
 const Ground: React.FC<{ x0: number; x1: number; y: number; u: number; dim: string }> = ({ x0, x1, y, u, dim }) => (
   <Ln d={`M ${x0} ${y} L ${x1} ${y}`} u={u} ink={dim} w={6} />
@@ -221,8 +223,8 @@ const PairCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'Which is 
         <path d={`M ${dimX2} ${B - h1 * u} L ${dimX2} ${lerp(B - h1 * u, B - h2 * u, inOut(accU))}`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />
         <text x={dimX2 + 32} y={B - ((h1 + h2) / 2) * u + 18} fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent} opacity={clamp(accU * 2 - 1)}>+{diff} m</text>
       </g>}
-      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={2} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
-      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={2} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
+      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n1, 2)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
+      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n2, 2)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
     </Stage>
   );
 };
@@ -267,7 +269,7 @@ const CounterLand: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Great
       {/* the counter in its fixed slot */}
       <g opacity={d(1.2, 0.4)}>
         <text x={1640} y={600} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={150} fill={ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{v}</text>
-        <text x={1640} y={690} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={3} fill={landed ? ink : p.dim}>{label}</text>
+        <text x={1640} y={690} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={ls(label, 3)} fill={landed ? ink : p.dim}>{label}</text>
       </g>
       {under > 0 && <path d={`M ${1640 - 290 * inOut(under)} 630 L 1640 630`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />}
     </Stage>
