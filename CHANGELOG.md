@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.19.0 (2026-12-19)
+
+@studio/video-core 0.19.0.
+
+Also released: @studio/video-math 0.19.0, @studio/video-geo 0.19.0.
+
+### Changed
+- Kit fonts: Noto Serif, Alegreya SC, Alegreya Sans and Anton (OFL, latin) with BOOK/ENGRAVED/HUMANIST/DISPLAY stacks; Print Scroll, History Comic and Manga Action use them
+
 ## video 0.18.0 (2026-12-19)
 
 @studio/video-core 0.18.0.
