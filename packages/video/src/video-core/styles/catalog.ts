@@ -38,6 +38,7 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 , hits: [1.6, 2.9, 4.2] },
   { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 , hits: [0.3] },
   { family: 'numbers', style: 'screen-walkthrough', id: 'state-takeover', title: 'State takeover', fits: 'a setting that changes everything: dark mode, a language, offline', intents: ['compare', 'section'], seconds: 5, hits: [1.05, 1.5, 3.6] },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'spotlight-freeze', title: 'Spotlight freeze', fits: 'the one promise to remember: saved, private, free, undone', intents: ['reveal', 'punchline'], seconds: 5, hits: [0.7, 2.1, 2.4, 4.25] },
 );
 SCENE_CATALOG.push(
   { family: 'inside', style: 'blueprint-cutaway', id: 'cutaway-callouts', title: 'Cutaway callouts', fits: 'what is inside a machine, part by part', intents: ['focus', 'reveal'], seconds: 6 },
