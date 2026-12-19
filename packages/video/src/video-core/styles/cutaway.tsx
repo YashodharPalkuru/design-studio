@@ -265,8 +265,65 @@ const SpecSheet: React.FC<SceneProps> = ({ palette, at = 0, title = 'Four parts'
   );
 };
 
+// ------------------------------------------------------------------ Ruler at scale (signature)
+/** A drafting scale drawn beside an object in the drawing's own millimetres: the bar grows, ticks land, then the
+ *  number; a second object at the same scale gets its own ruler, and a dashed line compares the two heights. */
+const Ruler: React.FC<{ x: number; mm: number; on: number; p: Palette; side?: 1 | -1 }> = ({ x, mm, on, p, side = -1 }) => {
+  if (on <= 0) return null;
+  const bar = ramp(on, 0, 0.45, inOut), ticks = clamp((on - 0.4) / 0.35), num = ramp(on, 0.75, 0.25), y0 = ZY(0), y1 = ZY(mm), n = Math.floor(mm / 10);
+  return (
+    <g>
+      <rect x={x - 14} y={lerp(y0, y1, bar)} width={28} height={(y0 - y1) * bar} fill={p.paper} stroke={p.ink} strokeWidth={3} />
+      {Array.from({ length: n + 1 }, (_, i) => { const y = ZY(i * 10), big = i % 5 === 0; if (i / n > ticks) return null;
+        return <line key={i} x1={x + side * 14} x2={x + side * (big ? 40 : 26)} y1={y} y2={y} stroke={p.ink} strokeWidth={big ? 3 : 2} />; })}
+      {[0, 100, 200].filter((v) => v <= mm && v / mm <= ticks).map((v) => <text key={v} x={x + side * 52} y={ZY(v) + 14} textAnchor={side < 0 ? 'end' : 'start'} fontFamily={MONO} fontSize={40} fill={p.dim}>{v}</text>)}
+      {num > 0 && <g opacity={num}><line x1={x - 40} x2={x + 40} y1={y1} y2={y1} stroke={p.ink} strokeWidth={3} />
+        <text x={x} y={y1 - 26} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill={p.ink}>{`${mm} mm`}</text></g>}
+    </g>
+  );
+};
+const RulerAtScale: React.FC<SceneProps> = ({ palette, at = 0, title = 'How big is it?', sub = 'Both drawn at one scale', values }) => {
+  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette), id = 'rs';
+  const [tall, small] = (values ?? [240, 95]).map(Number);
+  const kx = 760, mx = 1490, dk = kx - KX, dm = mx - KX;
+  const ratio = ramp(t, 3.55, 0.6, inOut), mugOn = ramp(t, 0.15, 0.4);
+  const mugHandle = `M ${KX + RX(40) - 4} ${ZY(80)} h 34 q 34 0 34 34 v 6 q 0 34 -34 34 h -34`;
+  return (
+    <Stage bg={p.ground}>
+      <Paper p={p} />
+      {hatchDefs(id, p)}
+      <Cam zoom={lerp(0.98, 1.03, ramp(t, 0, 5, inOut))} cx={W / 2 + 20} cy={H / 2 + 40}>
+        <g transform={`translate(${dk} 0)`}><Closed p={p} /></g>
+        <g transform={`translate(${dm} 0)`} opacity={mugOn}>
+          <path d={mugHandle} fill="none" stroke={p.ink} strokeWidth={24} strokeLinecap="round" />
+          <path d={mugHandle} fill="none" stroke={FILL2} strokeWidth={18} strokeLinecap="round" />
+          <Cyl r={40} z0={0} z1={small} fill={p.paper} band={FILL2} p={p} />
+          <ellipse cx={KX} cy={ZY(small)} rx={RX(40) * 0.86} ry={RY(40) * 0.86} fill={FILL3} stroke={p.ink} strokeWidth={2} />
+        </g>
+        {/* centre axes and the ground line through both centres: the rulers measure along these */}
+        <g stroke={p.dim} strokeWidth={2} strokeDasharray="26 8 4 8" opacity={ramp(t, 0.4, 0.5)}>
+          <line x1={kx} x2={kx} y1={ZY(0) + 40} y2={ZY(tall) - 60} /><line x1={mx} x2={mx} y1={ZY(0) + 40} y2={ZY(small) - 60} />
+          <line x1={kx - RX(BASE_R) - 150} x2={mx + RX(40) + 150} y1={ZY(0)} y2={ZY(0)} />
+        </g>
+        <Ruler x={kx - RX(BASE_R) - 150} mm={tall} on={clamp((t - 0.4) / 1.6)} p={p} />
+        <Ruler x={mx + RX(40) + 150} mm={small} on={clamp((t - 2.1) / 1.4)} p={p} side={1} />
+        {ratio > 0 && <g>
+          <line x1={mx + RX(40) + 110} x2={lerp(mx + RX(40) + 110, kx - RX(BASE_R) - 110, ratio)} y1={ZY(small)} y2={ZY(small)} stroke={p.dim} strokeWidth={2} strokeDasharray="12 10" />
+          <text x={(kx + RX(BODY_R) + 144 + mx - RX(40)) / 2} y={ZY(small) + 66} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={p.ink} opacity={ramp(t, 4.0, 0.3)}>{`${(tall / small).toFixed(1)}× as tall`}</text>
+        </g>}
+      </Cam>
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={170} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
+        <text x={110} y={230} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+      </g>
+      <Sheet p={p} no="03" name="scale 1:1 · mm" />
+    </Stage>
+  );
+};
+
 export const CUTAWAY_LOOKS = [BLUEPRINT_CUTAWAY];
 export const CUTAWAY_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
   'blueprint-cutaway/spec-sheet': SpecSheet,
+  'blueprint-cutaway/ruler-at-scale': RulerAtScale,
 };
