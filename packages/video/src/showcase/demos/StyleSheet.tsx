@@ -5,7 +5,7 @@ import { StyleScene, type SceneProps } from '../../video-core/styles/index.tsx';
 
 export const STYLE_FRAMES = 240;
 /** Preview-only inputs for scenes that need real media (credits in public/styles-preview/CREDITS.md). */
-const PREVIEW_PROPS: Record<string, () => SceneProps> = {
+export const PREVIEW_PROPS: Record<string, () => SceneProps> = {
   'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
 };
 /** Archive Desk previews: six NASA photographs of Goddard's rocket work (public/styles-preview/archive/CREDITS.md). */
