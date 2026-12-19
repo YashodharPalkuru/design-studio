@@ -36,6 +36,7 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'circuit-flow', id: 'chip-zoom', title: 'Chip zoom', fits: 'the parts of a chip', intents: ['focus', 'reveal'], seconds: 4.5 , hits: [0.6, 1.8, 2.1, 2.4, 2.7, 3.0] },
   { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 , hits: [1.6, 2.9, 4.2] },
   { family: 'numbers', style: 'screen-walkthrough', id: 'terminal-type', title: 'Terminal', fits: 'commands and what the computer answers', intents: ['cause', 'reveal'], seconds: 5 , hits: [0.3] },
+  { family: 'numbers', style: 'screen-walkthrough', id: 'state-takeover', title: 'State takeover', fits: 'a setting that changes everything: dark mode, a language, offline', intents: ['compare', 'section'], seconds: 5, hits: [1.05, 1.5, 3.6] },
 );
 SCENE_CATALOG.push(
   { family: 'inside', style: 'blueprint-cutaway', id: 'cutaway-callouts', title: 'Cutaway callouts', fits: 'what is inside a machine, part by part', intents: ['focus', 'reveal'], seconds: 6 },

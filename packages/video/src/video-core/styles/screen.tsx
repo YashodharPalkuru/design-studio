@@ -229,9 +229,88 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run 
   );
 };
 
+// ------------------------------------------------------------------ State takeover (signature)
+type Theme = { wall: string; win: string; side: string; text: string; muted: string; line: string; glass: string; card: string };
+const LIGHT: Theme = { wall: '#2b2f3a', win: '#ffffff', side: '#f6f8fa', text: '#1f2328', muted: MUTED, line: '#e1e4e8', glass: GLASS, card: '#f6f8fa' };
+const DARK: Theme = { wall: '#121419', win: DARKWIN, side: '#25272e', text: '#e6edf3', muted: '#8b949e', line: '#30363d', glass: '#2a2c33', card: '#2a2c33' };
+/** A settings window in one theme; the toggle shows `on` (0-1). */
+const Settings: React.FC<{ th: Theme; X: number; Y: number; WW: number; HH: number; on: number; id: string; prevDark: number }> = ({ th, X, Y, WW, HH, on, id, prevDark }) => {
+  const side = 300, mx = X + side + 60, tg = { x: X + WW - 190, y: Y + 214 };
+  const pv = { x: mx, y: Y + 470, w: 560, h: 300 }, pth = prevDark > 0.5 ? DARK : LIGHT;
+  return (
+    <g>
+      <rect x={X} y={Y} width={WW} height={HH} rx={16} fill={th.win} filter={`url(#${id}-sh)`} />
+      <rect x={X} y={Y} width={WW} height={54} rx={16} fill={th.glass} /><rect x={X} y={Y + 38} width={WW} height={16} fill={th.glass} />
+      {['#ff5f57', '#febc2e', '#28c840'].map((c, i) => <circle key={i} cx={X + 28 + i * 24} cy={Y + 27} r={7.5} fill={c} />)}
+      <text x={X + WW / 2} y={Y + 34} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={18} fill={th.muted}>Settings</text>
+      <rect x={X} y={Y + 54} width={side} height={HH - 54} fill={th.side} />
+      <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke={th.line} strokeWidth={1.5} />
+      {['General', 'Appearance', 'Notifications', 'Privacy', 'Storage'].map((n, i) => <g key={n}>
+        {i === 1 && <rect x={X + 16} y={Y + 84 + i * 60} width={side - 32} height={48} rx={10} fill={th === DARK ? '#2f3b55' : '#e7efff'} />}
+        <rect x={X + 36} y={Y + 100 + i * 60} width={16} height={16} rx={4} fill={i === 1 ? UI : th.muted} opacity={i === 1 ? 1 : 0.5} />
+        <text x={X + 66} y={Y + 115 + i * 60} fontFamily={INTER} fontWeight={i === 1 ? 600 : 500} fontSize={22} fill={i === 1 ? UI : th.text}>{n}</text></g>)}
+      <text x={mx} y={Y + 140} fontFamily={INTER} fontWeight={700} fontSize={48} fill={th.text}>Appearance</text>
+      {/* dark mode row */}
+      <text x={mx} y={Y + 224} fontFamily={INTER} fontWeight={600} fontSize={30} fill={th.text}>Dark mode</text>
+      <text x={mx} y={Y + 258} fontFamily={INTER} fontSize={20} fill={th.muted}>Use a dark background in every window</text>
+      <rect x={tg.x - 46} y={tg.y - 25} width={92} height={50} rx={25} fill={on > 0.5 ? UI : th === DARK ? '#3a3d45' : '#d0d7de'} />
+      <circle cx={tg.x - 21 + 42 * on} cy={tg.y} r={20} fill="#ffffff" />
+      <line x1={mx} x2={X + WW - 60} y1={Y + 300} y2={Y + 300} stroke={th.line} strokeWidth={1.5} />
+      <text x={mx} y={Y + 360} fontFamily={INTER} fontWeight={600} fontSize={30} fill={th.text}>Accent colour</text>
+      {[UI, '#8250df', '#1a7f37', '#bf3989', '#9a6700'].map((c, i) => <circle key={c} cx={X + WW - 330 + i * 56} cy={Y + 350} r={18} fill={c} stroke={i === 0 ? th.text : 'none'} strokeWidth={3} />)}
+      <line x1={mx} x2={X + WW - 60} y1={Y + 410} y2={Y + 410} stroke={th.line} strokeWidth={1.5} />
+      {/* preview card: a little app in the chosen theme */}
+      <text x={mx} y={pv.y - 14} fontFamily={INTER} fontWeight={600} fontSize={20} fill={th.muted}>PREVIEW</text>
+      <rect x={pv.x} y={pv.y} width={pv.w} height={pv.h} rx={14} fill={pth.win} stroke={th.line} strokeWidth={2} />
+      <rect x={pv.x} y={pv.y} width={pv.w} height={36} rx={14} fill={pth.glass} /><rect x={pv.x} y={pv.y + 24} width={pv.w} height={12} fill={pth.glass} />
+      <rect x={pv.x} y={pv.y + 36} width={140} height={pv.h - 36} fill={pth.side} />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={pv.x + 170} y={pv.y + 70 + i * 52} width={[300, 240, 330, 200][i]} height={18} rx={9} fill={pth.text} opacity={0.75} />)}
+      {[0, 1, 2].map((i) => <rect key={i} x={pv.x + 20} y={pv.y + 66 + i * 40} width={90} height={14} rx={7} fill={pth.muted} opacity={0.6} />)}
+      <rect x={pv.x + pv.w + 40} y={pv.y} width={WW - side - 60 - pv.w - 100} height={pv.h} rx={14} fill={th.card} />
+      <text x={pv.x + pv.w + 70} y={pv.y + 60} fontFamily={INTER} fontWeight={600} fontSize={24} fill={th.text}>Schedule</text>
+      {['Always', 'Sunset to sunrise', 'Never'].map((n, i) => <g key={n}><circle cx={pv.x + pv.w + 84} cy={pv.y + 112 + i * 54} r={12} fill="none" stroke={i === 0 ? UI : th.muted} strokeWidth={3} />{i === 0 && <circle cx={pv.x + pv.w + 84} cy={pv.y + 112} r={6} fill={UI} />}
+        <text x={pv.x + pv.w + 110} y={pv.y + 120 + i * 54} fontFamily={INTER} fontSize={22} fill={th.text}>{n}</text></g>)}
+    </g>
+  );
+};
+const StateTakeover: React.FC<SceneProps> = ({ palette, at = 0, sub = 'Every window follows the switch', label = '3 · Go dark' }) => {
+  const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'st', frame = Math.round(t * 30);
+  const X = 300, Y = 130, WW = 1320, HH = 820, tg: [number, number] = [X + WW - 190, Y + 214];
+  // cursor to the toggle, click at 1.05 s; the dark state grows from the toggle, takes over, then folds into the preview
+  const c1 = ramp(t, 0.25, 0.75, inOut), c2 = ramp(t, 1.4, 0.6, inOut);
+  const cur: [number, number] = [lerp(lerp(1500, tg[0] + 6, c1), 1700, c2), lerp(lerp(980, tg[1] + 6, c1), 1010, c2)];
+  const press = clamp((t - 1.05) / 0.35), on = ramp(t, 1.05, 0.2, inOut);
+  const grow = ramp(t, 1.15, 0.65, inOut), fold = ramp(t, 3.55, 0.5, inOut);
+  const pv = { x: X + 360, y: Y + 470, w: 560, h: 300 };
+  // circle: centre moves from the toggle to the preview card as it folds; radius covers the screen, then the card
+  const ccx = lerp(tg[0], pv.x + pv.w / 2, fold), ccy = lerp(tg[1], pv.y + pv.h / 2, fold), r = lerp(lerp(0, 2300, grow), 0, fold);
+  const push = ramp(t, 0.35, 0.65, inOut) * (1 - ramp(t, 1.2, 0.6, inOut));
+  const hop = t > 1.25 && t < 1.75 ? Math.sin(((t - 1.25) / 0.5) * Math.PI) : 0;
+  const botX = X + WW - 360, botY = Y - hop * 70;
+  return (
+    <Stage bg={p.ground}>
+      <Desk p={p} id={id} />
+      <defs><clipPath id={`${id}-dark`}><circle cx={ccx} cy={ccy} r={Math.max(0.01, r)} /></clipPath></defs>
+      <Cam zoom={1 + 0.14 * push} cx={lerp(W / 2, tg[0] - 200, push)} cy={lerp(H / 2, tg[1] + 120, push)}>
+        <Settings th={LIGHT} X={X} Y={Y} WW={WW} HH={HH} on={on} id={id} prevDark={fold > 0.5 ? 1 : 0} />
+        {r > 0.5 && <g clipPath={`url(#${id}-dark)`}>
+          <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={DARK.wall} />
+          <Settings th={DARK} X={X} Y={Y} WW={WW} HH={HH} on={on} id={id} prevDark={1} />
+        </g>}
+        {r > 0.5 && fold < 1 && <circle cx={ccx} cy={ccy} r={r} fill="none" stroke={UI} strokeWidth={4} opacity={0.6 * (1 - grow) + 0.6 * fold} />}
+        <Bot x={botX} y={botY} px={8} pose={hop > 0.1 ? 'jump' : t > 1.1 && t < 1.25 ? 'crouch' : 'idle'} blink={frame % 75 < 4} look={cur[0] < botX - 40 ? -1 : 1} p={p} />
+        <Cursor x={cur[0]} y={cur[1]} press={press} />
+      </Cam>
+      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.9, 0.3)} anchor="middle" size={40} />
+    </Stage>
+  );
+};
+
 export const SCREEN_LOOKS = [SCREEN_WALKTHROUGH];
 export const SCREEN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'screen-walkthrough/browser-walk': BrowserWalk,
   'screen-walkthrough/terminal-type': TerminalType,
+  'screen-walkthrough/state-takeover': StateTakeover,
 };
 void GROT;
