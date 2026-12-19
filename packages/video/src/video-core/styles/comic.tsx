@@ -258,43 +258,47 @@ const PhoneXray: React.FC<{ x: number; y: number; s: number; fill: number; heat:
 /** Three panels read left to right: the question, the thing, the answer. The camera settles on each as it is said. */
 const ReadingRow: React.FC<SceneProps> = ({ palette, at = 0, title = 'HOT!', sub = 'Why does it get warm?', label = 'phone', items = ['You plug in your phone', 'Power rushes into the cell', 'Some of it turns to heat'] }) => {
   const t = useT(at), p = usePalette(COMIC, palette);
-  const PW = 560, PH = 720, Y = 200, X = [100, 680, 1260];
+  // a real page: one tall panel on the left, two wide panels stacked on the right (the last one tilted)
+  const P = [{ x: 90, y: 110, w: 640, h: 860 }, { x: 780, y: 110, w: 1060, h: 410 }, { x: 790, y: 560, w: 1040, h: 410 }];
   const beats = [0.2, 1.9, 3.5];
   const k = t < beats[1] - 0.3 ? 0 : t < beats[2] - 0.3 ? 1 : 2;
   const prev = Math.max(0, k - 1), u = inOut((t - (beats[k] - 0.3)) / 0.6);
-  const camX = (i: number) => X[i] + PW / 2, zoomOf = (i: number) => (i === 1 ? 1.32 : 1.28);
-  const cx = k === 0 ? camX(0) + 40 : lerp(camX(prev), camX(k), u), zoom = k === 0 ? zoomOf(0) : lerp(zoomOf(prev), zoomOf(k), u);
+  const fit = (i: number) => Math.min(1.5, (W - 160) / P[i].w, (H - 120) / P[i].h);
+  const cxOf = (i: number) => P[i].x + P[i].w / 2, cyOf = (i: number) => P[i].y + P[i].h / 2;
+  const cx = k === 0 ? cxOf(0) : lerp(cxOf(prev), cxOf(k), u), cy = k === 0 ? cyOf(0) : lerp(cyOf(prev), cyOf(k), u), zoom = k === 0 ? fit(0) : lerp(fit(prev), fit(k), u);
   const end = clamp((t - 4.6) / 0.6);
+  const [a, b2, c] = P;
   return (
-    <Page p={p} cx={lerp(cx, W / 2, inOut(end))} cy={lerp(Y + PH / 2, H / 2, inOut(end))} zoom={lerp(zoom, 1, inOut(end))}>
-      <Panel x={X[0]} y={Y} w={PW} h={PH} on={beats[0] - 0.2} t={t} p={p}
-        art={<Room w={PW} h={PH} p={p} window={300} socket={470} />}
-        cast={<Actor x={PW * 0.34} y={PH * 0.3} h={PH * 0.6} pose="think" expression="curious" />}
+    <Page p={p} cx={lerp(cx, W / 2, inOut(end))} cy={lerp(cy, H / 2, inOut(end))} zoom={lerp(zoom, 1, inOut(end))}>
+      <Panel x={a.x} y={a.y} w={a.w} h={a.h} on={beats[0] - 0.2} t={t} p={p}
+        art={<Room w={a.w} h={a.h} p={p} window={330} socket={500} />}
+        cast={<Actor x={a.w * 0.3} y={a.h * 0.32} h={a.h * 0.56} pose="think" expression="curious" />}
         over={<>
-          <Cable from={[470, PH * 0.78 - 106]} to={[PW * 0.76, PH * 0.7 + 70]} t={t} flow={clamp((t - beats[0] - 0.5) / 0.4)} p={p} />
-          <Prop kind={label} x={PW * 0.76} y={PH * 0.7} s={0.36} p={p} glow={clamp((t - beats[0] - 0.6) / 0.3)} />
-          <Letter x={PW * 0.66} y={PH * 0.52} text="ZZT" size={40} u={(t - beats[0] - 0.7) / 0.25} fill={WARM} ink={p.ink} rot={-12} />
-          <Caption x={18} y={18} text={items[0]} u={(t - beats[0]) / 1.2} p={p} size={36} max={500} />
-          <Balloon x={PW * 0.48} y={PH * 0.25} text={sub} tx={PW * 0.4} ty={PH * 0.33} u={(t - beats[0] - 0.7) / 0.35} p={p} size={38} />
+          <Cable from={[500, a.h * 0.78 - 106]} to={[a.w * 0.74, a.h * 0.7 + 92]} t={t} flow={clamp((t - beats[0] - 0.5) / 0.4)} p={p} />
+          <Prop kind={label} x={a.w * 0.74} y={a.h * 0.7} s={0.48} p={p} glow={clamp((t - beats[0] - 0.6) / 0.3)} />
+          <Letter x={a.w * 0.62} y={a.h * 0.55} text="ZZT" size={46} u={(t - beats[0] - 0.7) / 0.25} fill={WARM} ink={p.ink} rot={-12} />
+          <Caption x={18} y={18} text={items[0]} u={(t - beats[0]) / 1.2} p={p} size={36} max={560} />
+          <Balloon x={a.w * 0.5} y={a.h * 0.27} text={sub} tx={a.w * 0.36} ty={a.h * 0.35} u={(t - beats[0] - 0.7) / 0.35} p={p} size={38} />
         </>} />
-      <Panel x={X[1]} y={Y} w={PW} h={PH} on={beats[1] - 0.25} t={t} p={p} bg={p.paper}
-        art={<><rect width={PW} height={PH} fill="#1c2742" /><rect width={PW} height={PH} fill="url(#cx-page)" opacity={0.6} />
-          <Rays cx={PW / 2} cy={PH * 0.52} r0={220} r1={700} u={(t - beats[1]) / 0.4} ink="#3c4d72" /></>}
+      <Panel x={b2.x} y={b2.y} w={b2.w} h={b2.h} on={beats[1] - 0.25} t={t} p={p}
+        art={<><rect width={b2.w} height={b2.h} fill="#1c2742" /><rect width={b2.w} height={b2.h} fill="url(#cx-page)" opacity={0.6} />
+          <Rays cx={b2.w * 0.62} cy={b2.h * 0.52} r0={200} r1={900} u={(t - beats[1]) / 0.4} ink="#3c4d72" /></>}
         over={<>
           {label === 'phone'
-            ? <PhoneXray x={PW / 2 - 9} y={PH * 0.56} s={1.15} fill={0.15 + 0.75 * clamp((t - beats[1] - 0.2) / 1.4)} heat={clamp((t - beats[1] - 0.9) / 0.5)} t={t} p={p} />
-            : <Prop kind={label} x={PW / 2} y={PH * 0.52} s={1.05} p={p} glow={clamp((t - beats[1] - 0.3) / 0.6)} heat={clamp((t - beats[1] - 1) / 0.5) * 0.6} />}
-          {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3) % 1; return t > beats[1] + 0.2 && <path key={i} d={`M ${PW / 2 - 27} ${PH - 30 - v * 60} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
-          <Caption x={18} y={18} text={items[1]} u={(t - beats[1]) / 1.2} p={p} size={36} max={500} />
+            ? <PhoneXray x={b2.w * 0.62} y={b2.h * 0.56} s={0.62} fill={0.15 + 0.75 * clamp((t - beats[1] - 0.2) / 1.4)} heat={clamp((t - beats[1] - 0.9) / 0.5)} t={t} p={p} />
+            : <Prop kind={label} x={b2.w * 0.62} y={b2.h * 0.52} s={0.7} p={p} glow={clamp((t - beats[1] - 0.3) / 0.6)} heat={clamp((t - beats[1] - 1) / 0.5) * 0.6} />}
+          {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3) % 1; return t > beats[1] + 0.2 && <path key={i} d={`M ${b2.w * 0.62 - 210} ${b2.h * 0.75 - v * 120} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
+          {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3 + 0.5) % 1; return t > beats[1] + 0.2 && <path key={`r${i}`} d={`M ${b2.w * 0.62 + 175} ${b2.h * 0.75 - v * 120} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
+          <Caption x={18} y={18} text={items[1]} u={(t - beats[1]) / 1.2} p={p} size={36} max={460} />
         </>} />
-      <Panel x={X[2]} y={Y} w={PW} h={PH} on={beats[2] - 0.25} t={t} p={p}
-        art={<><Room w={PW} h={PH} p={p} tone="#f2c9a8" shelf={320} /><Rays cx={PW / 2} cy={PH * 0.42} r0={180} r1={650} u={(t - beats[2] - 0.2) / 0.3} ink={p.accent} /></>}
-        cast={<Actor x={PW * 0.5} y={PH * 0.34} h={PH * 0.58} pose="wow" expression="surprised" facing="left" />}
+      <Panel x={c.x} y={c.y} w={c.w} h={c.h} on={beats[2] - 0.25} t={t} p={p} tilt={-1.2}
+        art={<><Room w={c.w} h={c.h} p={p} tone="#f2c9a8" shelf={700} floor={0.82} /><Rays cx={c.w * 0.3} cy={c.h * 0.5} r0={160} r1={900} u={(t - beats[2] - 0.2) / 0.3} ink={p.accent} /></>}
+        cast={<Actor x={c.w * 0.62} y={c.h * 0.12} h={c.h * 0.78} pose="wow" expression="surprised" facing="left" />}
         over={<>
-          <Prop kind={label} x={PW * 0.22} y={PH * 0.72} s={0.36} p={p} glow={1} heat={1} />
-          <Caption x={18} y={18} text={items[2]} u={(t - beats[2]) / 1.2} p={p} size={36} max={500} />
-          <Burst x={PW * 0.62} y={PH * 0.25} rx={190} ry={86} u={(t - beats[2] - 0.5) / 0.3} fill={p.accent} ink={p.ink} seed={7} />
-          <Letter x={PW * 0.62} y={PH * 0.25} text={title} size={84} u={(t - beats[2] - 0.55) / 0.3} fill="#fffaf0" ink={p.ink} rot={-5} />
+          <Prop kind={label} x={c.w * 0.82} y={c.h * 0.66} s={0.44} p={p} glow={1} heat={1} />
+          <Caption x={18} y={18} text={items[2]} u={(t - beats[2]) / 1.2} p={p} size={36} max={460} />
+          <Burst x={c.w * 0.3} y={c.h * 0.6} rx={220} ry={92} u={(t - beats[2] - 0.5) / 0.3} fill={p.accent} ink={p.ink} seed={7} />
+          <Letter x={c.w * 0.3} y={c.h * 0.6} text={title} size={92} u={(t - beats[2] - 0.55) / 0.3} fill="#fffaf0" ink={p.ink} rot={-5} />
         </>} />
     </Page>
   );
@@ -311,7 +315,7 @@ const BigWord: React.FC<SceneProps> = ({ palette, at = 0, title = '1 BILLION', s
         art={<><Room w={1780} h={960} p={p} floor={0.82} tone="#f6e3c4" window={1500} shelf={60} /><Rays cx={1150} cy={390} r0={260} r1={1300} u={(t - land) / 0.25} ink={p.ink} /></>}
         cast={<Actor x={330} y={250} h={640} pose="point" expression="grin" outfit="lab" />}
         over={<>
-          <Prop kind={label} x={640} y={660} s={0.55} p={p} glow={clamp((t - land) / 0.3)} />
+          <Prop kind={label} x={660} y={640} s={0.8} p={p} glow={clamp((t - land) / 0.3)} />
           <Burst x={1150} y={390} rx={560} ry={230} u={(t - land) / 0.3} fill={p.accent} ink={p.ink} seed={11} />
           <Letter x={1150} y={380} text={title} size={150} u={(t - land - 0.05) / 0.3} fill="#fffaf0" ink={p.ink} rot={-4} />
           <Caption x={1150 - 300} y={720} text={sub} u={(t - land - 0.6) / 1} p={p} size={44} max={640} />
@@ -358,7 +362,7 @@ const InkCount: React.FC<SceneProps> = ({ palette, at = 0, title = '4 STEPS', it
           {list.map((s, i) => {
             const on = start + i * gap, u = (t - on) / 0.3, cx = list.length > 1 ? 200 + i * (920 / (list.length - 1)) : 660;
             return u > 0 && <g key={i}>
-              <g transform={`translate(0 ${(1 - easeOut(clamp(u))) * -40})`} opacity={clamp(u * 3)}><Prop kind={kinds[(kinds.indexOf(label) + i) % kinds.length]} x={cx} y={430} s={0.72} p={p} glow={1} /></g>
+              <g transform={`translate(0 ${(1 - easeOut(clamp(u))) * -40})`} opacity={clamp(u * 3)}><Prop kind={kinds[(kinds.indexOf(label) + i) % kinds.length]} x={cx} y={420} s={0.86} p={p} glow={1} /></g>
               <circle cx={cx} cy={150} r={44} fill={p.accent} stroke={p.ink} strokeWidth={7} opacity={clamp(u * 3)} />
               <text x={cx} y={165} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={48} fill="#fffaf0" opacity={clamp(u * 3)}>{i + 1}</text>
               <text x={cx} y={655} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={48} fill={p.ink} opacity={clamp(u * 3)}>{s.toUpperCase()}</text>
