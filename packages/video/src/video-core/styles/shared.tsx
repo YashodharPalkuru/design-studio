@@ -71,7 +71,7 @@ const hex = (c: string) => { const n = parseInt(c.replace('#', ''), 16); return 
  * mono (grey), duotone (dark → light from two palette colours), thermal (black → purple → orange → white),
  * holo (cyan lines, the light parts only), blueprint (pale lines on the ground). Keep transparency for cut-outs.
  */
-export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number; h: number; treat?: Treat; dark?: string; light?: string; id: string; opacity?: number; fit?: 'meet' | 'slice' }> = ({ href, x, y, w, h, treat = 'none', dark = '#101010', light = '#f4efe0', id, opacity = 1, fit = 'meet' }) => {
+export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number; h: number; treat?: Treat; dark?: string; light?: string; id: string; opacity?: number; fit?: 'meet' | 'slice'; align?: string }> = ({ href, x, y, w, h, treat = 'none', dark = '#101010', light = '#f4efe0', id, opacity = 1, fit = 'meet', align = 'xMidYMid' }) => {
   const [dr, dg, db] = hex(dark), [lr, lg, lb] = hex(light);
   const lum = <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />;
   const filter = treat === 'none' ? null : (
@@ -83,5 +83,5 @@ export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number
       {treat === 'blueprint' && <><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha /><feComponentTransfer><feFuncR type="table" tableValues={`0 ${lr} ${lr}`} /><feFuncG type="table" tableValues={`0 ${lg} ${lg}`} /><feFuncB type="table" tableValues={`0 ${lb} ${lb}`} /></feComponentTransfer></>}
     </filter>
   );
-  return <g opacity={opacity}>{filter && <defs>{filter}</defs>}<image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`xMidYMid ${fit}`} filter={filter ? `url(#${id})` : undefined} style={treat === 'holo' || treat === 'blueprint' ? { mixBlendMode: 'screen' } : undefined} /></g>;
+  return <g opacity={opacity}>{filter && <defs>{filter}</defs>}<image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`${align} ${fit}`} filter={filter ? `url(#${id})` : undefined} style={treat === 'holo' || treat === 'blueprint' ? { mixBlendMode: 'screen' } : undefined} /></g>;
 };

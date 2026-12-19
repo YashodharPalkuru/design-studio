@@ -2,7 +2,8 @@
 // hair with paper highlights, dot-tone shading, expressive eyes) acts in panels that ink in left to right on the beat;
 // the one red is her ball and the marks that point at it. Lettering is slammed (sound effects) or boxed (narration),
 // lines boil about ten times a second, drawings never do. A channel can pass its own drawing as `hero` (a keyed
-// cut-out); it is printed in ink grey in the hero's place.
+// cut-out); it is printed in ink grey in the hero's place. For a real performance pass one drawing per moment as
+// `images`, in this order: ready, wind-up, release, follow-through, seated, face close-up (any missing one uses `hero`).
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, HeroImage, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
@@ -147,6 +148,11 @@ const THROW: Pose[] = [
   Q(40, 10, [44, -80], [-6, -40], [62, -56], [4, -20], 'fierce', 'gone'),
   Q(10, 4, [8, -30], [-4, -10], [20, -16], [4, -6], 'smile', 'gone'),
 ];
+/** Which of the channel's drawings plays a moment: `images` in the order ready, wind-up, release, follow-through, seated, face. */
+const ART = ['ready', 'windup', 'release', 'follow', 'sit', 'face'] as const;
+const artFor = (images: string[] | undefined, hero: string | undefined, m: (typeof ART)[number]) => images?.[ART.indexOf(m)] || hero;
+/** The moment of the throw that pose k (0-7 of THROW) shows. */
+const throwArt = (k: number) => (k <= 1 ? 'ready' : k <= 4 ? 'windup' : k === 5 ? 'release' : 'follow') as (typeof ART)[number];
 const SIT = Q(8, 20, [42, 30], [96, 90], [96, 102], [6, 2], 'calm', 'lap');
 
 const dir = (deg: number) => { const r = (deg * Math.PI) / 180; return [Math.sin(r), Math.cos(r)]; };
@@ -172,7 +178,9 @@ const Ball: React.FC<{ x: number; y: number; r: number; p: Palette; streak?: num
 
 /** The heroine, feet on y (unless seated), h = standing height. Returns the hand point via `onHand` for the ball. */
 const Girl: React.FC<{ x: number; y: number; h: number; pose: Pose; p: Palette; id: string; seat?: number; hero?: string }> = ({ x, y, h, pose, p, id, seat = 0, hero }) => {
-  if (hero) return <HeroImage href={hero} x={x - h * 0.4} y={y - h} w={h * 0.8} h={h} treat="mono" id={`${id}-hero`} />;
+  // a drawing stands on y (feet at the bottom of its box); seated, it sits on y and its feet reach the ground below
+  if (hero) return seat ? <HeroImage href={hero} x={x - h * 0.42} y={y - h * 0.5} w={h * 0.84} h={h * 0.9} treat="mono" id={`${id}-hero`} align="xMidYMax" />
+    : <HeroImage href={hero} x={x - h * 0.55} y={y - h} w={h * 1.1} h={h} treat="mono" id={`${id}-hero`} align="xMidYMax" />;
   const u = h / 7.4, thigh = 1.95 * u, shin = 1.9 * u, ua = 1.35 * u, fa = 1.25 * u, T = 2.35 * u, front = 0.35;
   const legs = [0, 1].map((k) => { const k1 = dir(pose.th[k]), k2 = dir(pose.sh[k]); const knee = [k1[0] * thigh, k1[1] * thigh]; return { knee, ank: [knee[0] + k2[0] * shin, knee[1] + k2[1] * shin] }; });
   const low = seat ? seat : Math.max(...legs.map((l) => l.ank[1])) + 0.2 * u, pel = [0, -low];
@@ -231,7 +239,7 @@ const Ground: React.FC<{ y: number; p: Palette }> = ({ y, p }) => <><rect x={-20
 // ---------------------------------------------------------------- scenes
 
 /** One panel splits 1, 2, 4, 8 on consecutive beats; each cell is one moment of the throw, with a flash per new cell. */
-const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', sub = 'One throw, eight moments', values = [0.55], hero }) => {
+const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', sub = 'One throw, eight moments', values = [0.55], hero, images }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), beat = values[0] ?? 0.55;
   const X0 = 70, Y0 = 150, X1 = 1850, Y1 = 1020, g = 22;
   const step = t < 0.3 + beat ? 0 : t < 0.3 + beat * 2 ? 1 : t < 0.3 + beat * 3 ? 2 : 3, n = [1, 2, 4, 8][step], cols = [1, 2, 2, 4][step], rows = n / cols;
@@ -246,7 +254,7 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
           pts={[[x + (c ? sl : 0), y], [x + cw + (c < cols - 1 ? sl : 0), y], [x + cw - (c < cols - 1 ? sl : 0), y + ch], [x - (c ? sl : 0), y + ch]]}>
           {k >= 5 && <Speed x={x} y={y} w={cw} h={ch} a={-8} t={t} p={p} n={30} gap={ch * 0.3} />}
           <Ground y={gy} p={p} />
-          <Girl x={x + cw * (k >= 5 ? 0.36 : 0.45)} y={gy} h={fh} pose={pose} p={p} id={`pb${n}-${i}g`} hero={hero} />
+          <Girl x={x + cw * (k >= 5 ? 0.36 : 0.45)} y={gy} h={fh} pose={pose} p={p} id={`pb${n}-${i}g`} hero={artFor(images, hero, throwArt(k))} />
           {k >= 5 && <Ball x={x + cw * (0.62 + (k - 5) * 0.12)} y={y + ch * 0.4} r={Math.max(16, fh * 0.045)} p={p} streak={cw * 0.25} />}
         </Panel>;
       })}
@@ -257,24 +265,29 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
 };
 
 /** Three panels, ready then action then close-up, each closer than the last, opening left to right on the beat. */
-const AnticipationThree: React.FC<SceneProps> = ({ palette, at = 0, title = 'NOW!', sub = 'One second before the throw', values = [0.2, 1.3, 2.4], hero }) => {
-  const t = useT(at), p = usePalette(MANGA_ACTION, palette), [a, b, c] = [values[0] ?? 0.2, values[1] ?? 1.3, values[2] ?? 2.4];
+const AnticipationThree: React.FC<SceneProps> = ({ palette, at = 0, title = 'NOW!', sub = 'One second before the throw', values = [0.2, 1.3, 2.4], hero, images }) => {
+  const t = useT(at), p = usePalette(MANGA_ACTION, palette), [a, b, c] = [values[0] ?? 0.2, values[1] ?? 1.3, values[2] ?? 2.4], face = images?.[ART.indexOf('face')];
   return (
     <Page p={p}>
       <Panel id="at1" t={t} on={a} p={p} pts={[[70, 60], [930, 60], [900, 520], [70, 520]]}>
         <rect x={70} y={60} width={900} height={470} fill="url(#ma-t1)" opacity={0.5} />
         <Ground y={480} p={p} />
-        <Girl x={300} y={480} h={400} pose={THROW[0]} p={p} id="at1g" hero={hero} />
+        <Girl x={300} y={480} h={400} pose={THROW[0]} p={p} id="at1g" hero={artFor(images, hero, 'ready')} />
         <Narr text={sub} x={470} y={96} t={t} on={a + 0.3} p={p} size={42} max={400} />
       </Panel>
       <Panel id="at2" t={t} on={b} p={p} pts={[[960, 60], [1850, 60], [1850, 520], [930, 520]]}>
         <Speed x={930} y={60} w={920} h={460} a={-12} t={t} p={p} n={56} gap={40} />
-        <Girl x={1200} y={545} h={470} pose={THROW[5]} p={p} id="at2g" hero={hero} />
+        <Girl x={1200} y={545} h={470} pose={THROW[5]} p={p} id="at2g" hero={artFor(images, hero, 'release')} />
         <Ball x={1700} y={200} r={36} p={p} streak={240} />
       </Panel>
       <Panel id="at3" t={t} on={c} p={p} pts={[[70, 550], [1850, 550], [1850, 1020], [70, 1020]]}>
         <Focus cx={760} cy={780} r={330} t={t} p={p} />
-        <g transform={`translate(760 ${820 - 40 * easeOut((t - c) / 1.5)}) scale(${1.95 + 0.12 * inOut((t - c) / 2.5)})`}>{hero ? null : <Head p={p} expr="fierce" look={0.4} />}</g>
+        {face ? <g transform={`translate(660 785) scale(${1 + 0.08 * inOut((t - c) / 2.5)}) translate(-660 -785)`}>
+            {/* a drawn close-up fills the panel as an eye band; the focus lines and the slam keep the right side */}
+            <HeroImage href={face} x={70} y={550} w={1180} h={470} fit="slice" treat="mono" id="at3face" />
+            <path d="M 1250 540 L 1250 1030" stroke={p.ink} strokeWidth={10} />
+          </g>
+          : <g transform={`translate(760 ${820 - 40 * easeOut((t - c) / 1.5)}) scale(${1.95 + 0.12 * inOut((t - c) / 2.5)})`}>{hero ? null : <Head p={p} expr="fierce" look={0.4} />}</g>}
         <Slam text={title} x={1380} y={790} size={fit(title, 190, 700, 0.7)} t={t} on={c + 0.35} p={p} rot={-6} />
       </Panel>
     </Page>
@@ -282,7 +295,7 @@ const AnticipationThree: React.FC<SceneProps> = ({ palette, at = 0, title = 'NOW
 };
 
 /** The gutters shrink to nothing and three panels become one big picture: the throw, the ball leaving in red. */
-const SpreadMerge: React.FC<SceneProps> = ({ palette, at = 0, title = 'DHAAM', sub = 'Everything comes together', values = [1.9], hero }) => {
+const SpreadMerge: React.FC<SceneProps> = ({ palette, at = 0, title = 'DHAAM', sub = 'Everything comes together', values = [1.9], hero, images }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), m = values[0] ?? 1.9;
   const u = inOut((t - (m - 0.7)) / 0.7), gut = 34 * (1 - u), off = 1 - u;
   const cuts = [70, 650, 1250, 1850];
@@ -292,7 +305,7 @@ const SpreadMerge: React.FC<SceneProps> = ({ palette, at = 0, title = 'DHAAM', s
       <Focus cx={1450} cy={330} r={120} t={t} p={p} n={150} R={2200} />
       <Speed x={0} y={600} w={W} h={500} a={-14} t={t} p={p} n={30} />
       <Ground y={990} p={p} />
-      <Girl x={720} y={990} h={980} pose={THROW[5]} p={p} id={`sm${k}g`} hero={hero} />
+      <Girl x={720} y={990} h={980} pose={THROW[5]} p={p} id={`sm${k}g`} hero={artFor(images, hero, 'release')} />
       <Ball x={1450 + 30 * clamp(t - m)} y={330} r={62} p={p} streak={340} />
     </g>
   );
@@ -308,7 +321,7 @@ const SpreadMerge: React.FC<SceneProps> = ({ palette, at = 0, title = 'DHAAM', s
 };
 
 /** A hard cut to one wide panel on a bare page: the subject at rest, no lettering, the boil stopped, a slow push. */
-const QuietPanel: React.FC<SceneProps> = ({ palette, at = 0, hero }) => {
+const QuietPanel: React.FC<SceneProps> = ({ palette, at = 0, hero, images }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), hz = 610, sx = 1420;
   return (
     <Page p={p} push={1 + 0.05 * inOut(t / 5)} cx={W / 2 + 40 * inOut(t / 5)}>
@@ -335,7 +348,7 @@ const QuietPanel: React.FC<SceneProps> = ({ palette, at = 0, hero }) => {
         <path d={`M 360 ${hz + 60} L 900 ${hz + 60} L 900 890 L 360 890 Z`} fill="url(#ma-t2)" stroke={p.ink} strokeWidth={7} />
         <path d={`M 360 ${hz + 60} L 400 ${hz + 30} L 940 ${hz + 30} L 900 ${hz + 60} Z`} fill={p.paper} stroke={p.ink} strokeWidth={6} strokeLinejoin="round" />
         <path d={`M 900 ${hz + 60} L 940 ${hz + 30} L 940 890 L 900 890 Z`} fill="url(#ma-t3)" stroke={p.ink} strokeWidth={6} />
-        <Girl x={620} y={hz + 48} h={600} pose={SIT} p={p} id="qpg" seat={1} hero={hero} />
+        <Girl x={620} y={hz + 48} h={600} pose={SIT} p={p} id="qpg" seat={1} hero={artFor(images, hero, 'sit')} />
       </Panel>
     </Page>
   );
