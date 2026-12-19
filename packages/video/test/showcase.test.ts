@@ -45,7 +45,7 @@ test('theme scales with frame and picks script fonts', () => {
 test('fonts: every listed file exists in Fontsource and includes Telugu + Devanagari', async () => {
   const { existsSync } = await import('node:fs');
   for (const f of fontFiles) assert.ok(existsSync(new URL(f.from ? `../${f.from}` : `../node_modules/@fontsource/${f.pkg}/files/${f.file}`, import.meta.url)), f.file);
-  for (const fam of ['Inter', 'Space Mono', 'Doto', 'Noto Sans Telugu', 'Noto Sans Devanagari']) assert.ok(fontFiles.some((f) => f.family === fam), fam);
+  for (const fam of ['Inter', 'Space Mono', 'Doto', 'Noto Serif', 'Alegreya SC', 'Alegreya Sans', 'Anton', 'Noto Sans Telugu', 'Noto Sans Devanagari']) assert.ok(fontFiles.some((f) => f.family === fam), fam);
 });
 
 test('demo storyboard is valid; JSON Schema exports', () => {

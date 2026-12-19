@@ -9,8 +9,9 @@
 import React from 'react';
 import { W, H, Stage, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { PRINT_SCROLL } from './titles.tsx';
+import { BOOK } from './type.ts';
 
-const SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
+const SERIF = BOOK;
 const PAPER2 = '#ddd2b4', LAMP = '#dfa443';
 type Ink = { ink: string; paper: string; red: string };
 const inksOf = (palette?: SceneProps['palette']): Ink => { const p = usePalette(PRINT_SCROLL, palette); return { ink: p.ink, paper: p.paper, red: p.accent }; };
@@ -206,7 +207,7 @@ const Board: React.FC<{ x: number; y: number; w: number; lines: { text: string; 
       <g clipPath={`url(#${id})`}>
         {lines.map((l, i) => {
           const yy = 30 + lines.slice(0, i + 1).reduce((a, q) => a + q.size * 1.05, 0) - l.size * 0.18;
-          return <text key={i} x={28} y={yy} fontFamily={SERIF} fontSize={l.size} fill={k.paper} stroke={k.paper} strokeWidth={l.size * 0.035}>{l.text}</text>;
+          return <text key={i} x={28} y={yy} fontFamily={SERIF} fontWeight={700} fontSize={l.size} fill={k.paper}>{l.text}</text>;
         })}
       </g>
       {u > 0 && u < 1 && <Chips x={28 + (w - 40) * u} y={h / 2} t={u * 20} k={k} />}
@@ -401,7 +402,7 @@ const TypeInTheSky: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Rive
   const t = useT(at), k = inksOf(palette);
   const tilt = inOut(clamp(t / 1.4)), camY = -lerp(0, 360, tilt), camX = 40 + t * 55;
   const cutU = clamp((t - 1.2) / 1.6);
-  const em = /^[\x00-\x7F]*$/.test(title) ? 0.37 : 0.5; // Latin serif is narrow; Indic clusters are wider
+  const em = /^[\x00-\x7F]*$/.test(title) ? 0.52 : 0.55; // Noto Serif bold: about half an em per letter; Indic clusters a little wider
   const size = Math.min(170, 1380 / Math.max(6, title.length * em)), bw = Math.min(1560, title.length * size * em + 110);
   const bx = 200, by = 200 + (1 - tilt) * 280, bh = size * 1.25 + (sub ? 80 : 30);
   // the bird: flat silhouette, three wing frames on fixed frames
@@ -416,7 +417,7 @@ const TypeInTheSky: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Rive
         <path d={`M -8 6 L ${bw} -4 L ${bw + 10} ${bh + 4} L 0 ${bh + 10} Z`} fill={k.ink} stroke={k.paper} strokeWidth={4} strokeLinejoin="round" />
         <clipPath id="pts-c"><rect x={0} y={-30} width={40 + (bw - 40) * cutU} height={bh + 60} /></clipPath>
         <g clipPath="url(#pts-c)">
-          <text x={50} y={size * 1.02} fontFamily={SERIF} fontSize={size} fill={k.paper} stroke={k.paper} strokeWidth={size * 0.03}>{title}</text>
+          <text x={50} y={size * 1.02} fontFamily={SERIF} fontWeight={700} fontSize={size} fill={k.paper}>{title}</text>
           {sub && <text x={54} y={size * 1.02 + 70} fontFamily={SERIF} fontSize={52} fill={k.paper}>{sub}</text>}
         </g>
         {cutU > 0 && cutU < 1 && <Chips x={40 + (bw - 40) * cutU} y={bh / 2} t={t * 4} k={k} />}

@@ -20,7 +20,7 @@ const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDi
 const out = join(pkg, 'out/showcase/styles'); mkdirSync(out, { recursive: true });
 const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
 for (const s of STYLE_SCENES) {
-  if (want.length && !want.includes(s.style)) continue;
+  if (want.length && !want.includes(s.style) && !want.includes(`${s.style}/${s.id}`)) continue;
   const demo = `${s.style}/${s.id}`, inputProps = { demo };
   const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, browserExecutable });
   if (video) {
