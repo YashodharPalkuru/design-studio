@@ -4,6 +4,18 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.14.2 (2026-12-19)
+
+@studio/video-core 0.14.2.
+
+Also released: @studio/video-math 0.14.2, @studio/video-geo 0.14.2.
+
+### Changed
+- Blueprint Cutaway round 2: once the coil is hot, bubbles rise off the plate, two convection loops draw in the water and a temperature tag counts 22 to 100 °C; the section line no longer crosses the title.
+- Circuit Flow round 2: a probe meter counts the rail volts while the camera rides the current; the pull-back draws a volts-along-the-path plot under the board (20 V, ripple after the rectifier smoothed by the capacitor, regulator step to 1 V); rectifier label fixed to one way only; the trace-flow chip drops its CPU label for a laser mark.
+- Holo Spec round 2: translucent faces give the hologram volume (solid pulse on lock), thicker depth lines with flicker and scan lines, landing skids instead of stray legs, haloed leaders, spec panels frame the whole model and the loupe links to the nearest motor.
+- Screen Walkthrough round 2: the camera pushes in on the click and typing, eases out for the hops and lands on the badge; the bot's eyes follow the cursor; the app gains an Upcoming group and a day progress bar; the terminal lists ten distinct steps with ticks, a spinner and timings, then glows green and slides in a Build ready toast.
+
 ## video 0.14.1 (2026-12-19)
 
 @studio/video-core 0.14.1.
