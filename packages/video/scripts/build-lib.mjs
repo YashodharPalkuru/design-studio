@@ -55,7 +55,10 @@ writeFileSync(join(core, 'lib/node.d.mts'), 'export declare const fontsDir: stri
 writeFileSync(join(core, 'package.json'), JSON.stringify(base('@studio/video-core', 'Channel-agnostic Remotion video kit: tokens, theme, fonts, components, motion, icons, diagrams, numbers, maps, captions.', {
   main: 'lib/video-core/index.js', types: 'lib/video-core/index.d.ts',
   exports: { '.': { types: './lib/video-core/index.d.ts', default: './lib/video-core/index.js' }, './styles': { types: './lib/video-core/styles/index.d.ts', default: './lib/video-core/styles/index.js' }, './node': { types: './lib/node.d.mts', default: './lib/node.mjs' }, './fonts/*': './assets/fonts/video-core/*' },
-  files: ['lib', 'assets', 'README.md'], peerDependencies: PEERS, dependencies: { '@remotion/gif': dep('@remotion/gif') },
+  files: ['lib', 'assets', 'README.md'],
+  // The 3D library scenes (tiny-world, diorama) draw with three.js: one instance in the channel's bundle, so peers.
+  peerDependencies: { ...PEERS, ...Object.fromEntries(['three', '@react-three/fiber', '@remotion/three'].map((d) => [d, dep(d)])) },
+  dependencies: { '@remotion/gif': dep('@remotion/gif') },
 }), null, 2) + '\n');
 copyFileSync(join(pkg, 'README.video-core.md'), join(core, 'README.md'));
 
