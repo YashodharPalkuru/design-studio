@@ -105,7 +105,7 @@ const typedAt = (s: string, t: number, at: number, cps = 14) => s.slice(0, clamp
 const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', sub = 'Each hop ticks a task', label = '1 · Add a task',
   items = ['Back up the photos', 'Renew the domain', 'Read chapter three', 'Book a bike service', 'Order a USB-C cable'] }) => {
   const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'bw', frame = Math.round(t * 30);
-  const X = 250, Y = 120, WW = 1420, HH = 860, side = 300, mx = X + side + 60, rowH = 84;
+  const X = 250, Y = 110, WW = 1420, HH = 830, side = 300, mx = X + side + 60, rowH = 84;
   const add: [number, number] = [X + WW - 150, Y + 128], typedText = items[items.length - 1];
   const typeAt = 1.1, enter = 2.0, typedNow = typedAt(typedText, t, typeAt, typedText.length / 0.85);
   const newRow = ramp(t, enter, 0.35, inOut), rows = [typedText, ...items.slice(0, -1)];
@@ -124,11 +124,17 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
   const pose: Pose = inHop ? (hk < 0.15 || hk > 0.9 ? 'crouch' : 'jump') : 'idle';
   const ticked = (i: number) => t >= hop0 + i * hopT - 0.02;
   const doneN = rows.filter((_, i) => i < n && ticked(i)).length;
-  const spot = ramp(t, 4.15, 0.35, inOut), zoom = lerp(1, 1.18, spot), badge: [number, number, number, number] = [mx + 260, Y + 92, 170, 52];
+  const spot = ramp(t, 4.15, 0.35, inOut), badge: [number, number, number, number] = [mx + 260, Y + 92, 170, 52];
+  // camera follows the action: push in on the button and the typing, ease out to the list for the hops, then the badge
+  const inA = ramp(t, 0.45, 0.6, inOut), outA = ramp(t, 2.05, 0.55, inOut);
+  const camA: [number, number, number] = [lerp(W / 2, X + WW - 620, inA), lerp(H / 2, Y + 300, inA), lerp(1, 1.32, inA)];
+  const camB: [number, number, number] = [X + WW - 560, Y + 420, 1.12];
+  const cz = lerp(lerp(camA[2], camB[2], outA), 1.22, spot), ccx = lerp(lerp(camA[0], camB[0], outA), badge[0] + 85, spot), ccy = lerp(lerp(camA[1], camB[1], outA), badge[1] + 120, spot);
+  const look = cur[0] < botX - 40 ? -1 : cur[0] > botX + 40 ? 1 : 0;
   return (
     <Stage bg={p.ground}>
       <Desk p={p} id={id} />
-      <Cam zoom={zoom} cx={lerp(W / 2, badge[0] + 85, spot)} cy={lerp(H / 2, badge[1] + 120, spot)}>
+      <Cam zoom={cz} cx={ccx} cy={ccy}>
         <Window x={X} y={Y} w={WW} h={HH} id={id} url="tasks.example/today">
           <rect x={X} y={Y + 54} width={side} height={HH - 54} fill="#f6f8fa" />
           <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke="#e1e4e8" strokeWidth={1.5} />
@@ -155,7 +161,14 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
               <rect x={X + WW - 260} y={y + 16} width={110} height={32} rx={16} fill={['#fff1e5', '#e7efff', '#eaf6ec', '#f6eaff', '#fff8c5'][i % 5]} />
               <text x={X + WW - 205} y={y + 39} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill="#57606a">{['Home', 'Work', 'Study', 'Bike', 'Shop'][i % 5]}</text>
             </g>; })}
-          <Bot x={botX} y={by} px={8} pose={pose} blink={frame % 75 < 4} look={-1} p={p} />
+          {/* below the list: a collapsed Upcoming group and a day progress bar, so the page is a real app, not a list on white */}
+          <g opacity={0.9}>
+            <text x={mx} y={Y + 250 + 5 * rowH + 52} fontFamily={INTER} fontWeight={600} fontSize={20} fill={MUTED}>{'›  Upcoming  ·  3'}</text>
+            <rect x={mx} y={Y + HH - 40} width={WW - side - 100} height={10} rx={5} fill="#eef1f4" />
+            <rect x={mx} y={Y + HH - 40} width={(WW - side - 100) * (doneN / (n + 1))} height={10} rx={5} fill="#1a7f37" />
+            <text x={mx} y={Y + HH - 54} fontFamily={INTER} fontWeight={500} fontSize={17} fill={MUTED}>Today’s progress</text>
+          </g>
+          <Bot x={botX} y={by} px={8} pose={pose} blink={frame % 75 < 4} look={look} p={p} />
           {Array.from({ length: n }, (_, i) => <Dust key={i} x={botX} y={botRowY(i)} u={(t - (hop0 + i * hopT)) / 0.35} />)}
         </Window>
         <Cursor x={cur[0]} y={cur[1]} press={press} />
@@ -170,10 +183,10 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
 
 // ------------------------------------------------------------------ Terminal type
 const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run build', sub = 'It builds while you watch', label = '2 · Build it',
-  items = ['compiling 142 modules', 'bundling scenes', 'rendering previews', 'checking types', 'writing dist/'] }) => {
+  items = ['resolving 214 packages', 'checking types', 'compiling 142 modules', 'bundling scenes', 'optimising images', 'rendering 48 previews', 'minifying 3 chunks', 'writing dist/', 'hashing assets', 'running smoke tests'] }) => {
   const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'tt', frame = Math.round(t * 30);
   const X = 200, Y = 170, WW = 1140, HH = 720, cmd = typedAt(title, t, 0.5, title.length / 0.8), enter = 1.4;
-  const lapse = clamp((t - 1.5) / 2.2), lines = Math.floor(lapse * 22), done = t > 3.8;
+  const lapse = clamp((t - 1.5) / 2.2), N = items.length, lines = Math.min(N, Math.floor(lapse * N + 0.999)), done = t > 3.8;
   const mood: Pose = done && t < 4.3 ? 'jump' : t > 1.5 && !done ? (frame % 10 < 5 ? 'crouch' : 'idle') : 'idle';
   const jumpY = done ? -Math.sin(clamp((t - 3.8) / 0.5) * Math.PI) * 60 : 0;
   return (
@@ -187,10 +200,14 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run 
               <rect x={1090 + (i % 4) * 24} y={182 + i * 32} width={120 + rnd(i * 3) * 380} height={14} rx={4} fill={['#cf222e', '#0550ae', '#8250df', '#116329'][i % 4]} opacity={0.35} /></g>)}
           </Window>
         </g>
+        {done && <rect x={X - 4} y={Y - 4} width={WW + 8} height={HH + 8} rx={19} fill="none" stroke="#3fb950" strokeWidth={4} opacity={1 - ramp(t, 4.1, 0.9)} />}
         <Window x={X} y={Y} w={WW} h={HH} id={id} dark title="~/studio — zsh">
           <text x={X + 40} y={Y + 110} fontFamily={MONO} fontSize={30} fill="#7ee787">$ <tspan fill="#e6edf3">{cmd}</tspan>{t < enter && <tspan fill="#e6edf3">{frame % 16 < 8 ? '█' : ''}</tspan>}</text>
-          {t > enter && Array.from({ length: Math.min(lines, 12) }, (_, i) => { const li = Math.max(0, lines - 12) + i, step = items[li % items.length];
-            return <text key={li} x={X + 40} y={Y + 160 + i * 36} fontFamily={MONO} fontSize={24} fill="#8b949e"><tspan fill="#79c0ff">{`[${String(li + 1).padStart(2, '0')}/22]`}</tspan>{` ${step}`}</text>; })}
+          {t > enter && Array.from({ length: Math.min(lines, 11) }, (_, i) => { const li = Math.max(0, lines - 11) + i, finished = li < lines - 1 || done, ms = 300 + Math.round(rnd(li * 5 + 1) * 3900);
+            return <text key={li} x={X + 40} y={Y + 160 + i * 40} fontFamily={MONO} fontSize={24} fill={finished ? '#8b949e' : '#e6edf3'}>
+              <tspan fill={finished ? '#3fb950' : '#d29922'}>{finished ? '✓' : ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧'][frame % 8]}</tspan>
+              <tspan fill="#79c0ff">{` [${String(li + 1).padStart(2, '0')}/${N}]`}</tspan>{` ${items[li]}`}
+              {finished && <tspan fill="#6e7681">{`  ${(ms / 1000).toFixed(1)} s`}</tspan>}</text>; })}
           {t > 1.5 && <g>
             <rect x={X + 40} y={Y + HH - 90} width={WW - 80} height={14} rx={7} fill="#30363d" />
             <rect x={X + 40} y={Y + HH - 90} width={(WW - 80) * lapse} height={14} rx={7} fill={done ? '#3fb950' : '#58a6ff'} />
@@ -202,6 +219,11 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run 
       <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
       {t > 0.5 && t < enter + 0.3 && <Pill x={W - 300} y={H - 60} text={t > enter - 0.05 ? '⏎ Enter' : `⌨ ${cmd.slice(-1) || ' '}`} on={1} size={28} />}
       {lapse > 0 && !done && <Pill x={W - 260} y={160} text="▶▶ ×8" on={ramp(t, 1.5, 0.2)} size={30} />}
+      {done && (() => { const u = ramp(t, 3.95, 0.4, inOut), x = lerp(W + 20, W - 520, u);
+        return <g opacity={clamp(u * 2)}><rect x={x} y={120} width={460} height={110} rx={18} fill="#ffffff" filter={`url(#${id}-sh)`} />
+          <circle cx={x + 56} cy={175} r={24} fill="#1a7f37" /><path d={`M ${x + 45} 175 l 8 9 l 15 -18`} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+          <text x={x + 100} y={166} fontFamily={INTER} fontWeight={700} fontSize={26} fill="#1f2328">Build ready</text>
+          <text x={x + 100} y={200} fontFamily={INTER} fontSize={20} fill={MUTED}>dist/ · 48 previews · 0 errors</text></g>; })()}
       <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.8, 0.3)} anchor="middle" size={32} />
     </Stage>
   );
