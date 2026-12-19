@@ -1,5 +1,6 @@
 // Style library: every catalog scene has a component and every component has a catalog entry, ids are unique, each
-// style has 2 scenes and a Look. Components live in .tsx (node can't import them), so their keys are read from source.
+// style has 2 scenes and a Look. Components live in .tsx (node can't import them), so their keys are read from source
+// (a key may wrap its component, as in `withArt(Scene)`).
 // Run: node --test test/styles.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import { SCENE_CATALOG } from '../src/video-core/styles/catalog.ts';
 
 const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../src/video-core/styles');
 const sources = readdirSync(dir).filter((f) => f.endsWith('.tsx') && f !== 'shared.tsx').map((f) => readFileSync(join(dir, f), 'utf8'));
-const componentKeys = sources.flatMap((s) => [...s.matchAll(/^\s+'([a-z0-9-]+\/[a-z0-9-]+)': [A-Z]\w+,$/gm)].map((m) => m[1]));
+const componentKeys = sources.flatMap((s) => [...s.matchAll(/^\s+'([a-z0-9-]+\/[a-z0-9-]+)': (?:\w+\()?[A-Z]\w+\)?,$/gm)].map((m) => m[1]));
 const lookIds = sources.flatMap((s) => [...s.matchAll(/: Look = \{ id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
 const INTENTS = new Set(['establish', 'focus', 'reveal', 'context', 'cause', 'compare', 'count', 'punchline', 'breath', 'section']);
 
