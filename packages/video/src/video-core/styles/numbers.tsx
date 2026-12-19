@@ -3,7 +3,7 @@
 //   Scope Maths         a phosphor trace on a scope grid with its formula; a Lissajous figure from two waves
 //   (Holo Spec lives in holo.tsx)
 //   (Circuit Flow lives in circuit.tsx)
-//   Screen Walkthrough  a cursor walks through a browser page and clicks; a terminal types and answers
+//   (Screen Walkthrough lives in screen.tsx)
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
@@ -130,109 +130,11 @@ const Lissajous: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 2], tit
   );
 };
 
-// ------------------------------------------------------------------ Screen Walkthrough
-export const SCREEN_WALKTHROUGH: Look = { id: 'screen-walkthrough', title: 'App Walkthrough', fonts: { display: INTER, text: INTER, mono: MONO },
-  palette: { ground: '#dfe4ec', ground2: '#c9d1dd', ink: '#1a1d24', paper: '#ffffff', accent: '#2f6df6', dim: '#8a93a3' }, feel: { ease: 'in-out', maxSpeed: 0.5 } };
-
-const Cursor: React.FC<{ x: number; y: number; click: number; color: string }> = ({ x, y, click, color }) => (
-  <g transform={`translate(${x} ${y})`}>
-    {click > 0 && click < 1 && <circle r={20 + 50 * click} fill="none" stroke={color} strokeWidth={5} opacity={1 - click} />}
-    <path d="M 0 0 L 0 46 L 12 35 L 21 56 L 30 52 L 21 32 L 37 32 Z" fill="#111" stroke="#fff" strokeWidth={3} transform={`scale(${1 - 0.12 * Math.sin(clamp(click) * Math.PI)})`} />
-  </g>
-);
-
-const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'maps.example', items = ['Search a place', 'Tap Directions', 'Start'] }) => {
-  const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette);
-  // cursor path: search box -> button -> start; each a 0.8 s move + click
-  const targets: [number, number][] = [[760, 290], [1430, 470], [1430, 800]];
-  const seg = Math.min(2, Math.floor(Math.max(0, t - 0.5) / 1.3)), f = clamp((t - 0.5 - seg * 1.3) / 0.8);
-  const from = seg === 0 ? [1200, 900] : targets[seg - 1];
-  const [cx, cy] = [lerp(from[0], targets[seg][0], inOut(f)), lerp(from[1], targets[seg][1], inOut(f))];
-  const click = (t - 0.5 - seg * 1.3 - 0.8) / 0.35;
-  const typedQ = typed('Hyderabad', t, 1.4, 14);
-  const zoom = lerp(1, 1.18, ramp(t, 0.3, 1.2, inOut)), camX = lerp(W / 2, cx, 0.25), camY = lerp(H / 2, cy, 0.25);
-  return (
-    <Stage bg={p.ground}>
-      <Cam zoom={zoom} cx={camX} cy={camY}>
-        <rect x={180} y={90} width={1560} height={900} rx={22} fill={p.paper} stroke={p.ground2} strokeWidth={3} />
-        <rect x={180} y={90} width={1560} height={70} rx={22} fill="#eef1f5" />
-        {[0, 1, 2].map((i) => <circle key={i} cx={225 + i * 34} cy={125} r={11} fill={['#ff5f57', '#febc2e', '#28c840'][i]} />)}
-        <rect x={400} y={105} width={1100} height={40} rx={20} fill={p.paper} /><text x={430} y={134} fontFamily={INTER} fontSize={24} fill={p.dim}>{title}</text>
-        <rect x={240} y={200} width={1440} height={740} rx={12} fill="#e9eef2" />
-        {Array.from({ length: 14 }, (_, i) => <line key={i} x1={240} x2={1680} y1={240 + i * 52} y2={200 + i * 60} stroke="#d5dde5" strokeWidth={8} />)}
-        <rect x={300} y={250} width={900} height={84} rx={42} fill={p.paper} stroke={seg === 0 && click > 0 ? p.accent : p.ground2} strokeWidth={4} />
-        <text x={350} y={305} fontFamily={INTER} fontSize={38} fill={typedQ ? p.ink : p.dim}>{typedQ || 'Search'}</text>
-        <rect x={1290} y={430} width={300} height={84} rx={42} fill={seg >= 1 && click > 0 ? p.accent : p.paper} stroke={p.accent} strokeWidth={4} />
-        <text x={1440} y={484} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={34} fill={seg >= 1 && click > 0 ? p.paper : p.accent}>Directions</text>
-        <rect x={1290} y={760} width={300} height={84} rx={42} fill={p.accent} opacity={seg >= 1 && click > 0.5 ? 1 : 0} />
-        <text x={1440} y={815} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={34} fill={p.paper} opacity={seg >= 1 && click > 0.5 ? 1 : 0}>Start</text>
-        <Cursor x={cx} y={cy} click={click} color={p.accent} />
-      </Cam>
-      <g transform="translate(90 1000)"><rect x={-20} y={-56} width={820} height={80} rx={40} fill={p.ink} />
-        <text x={20} y={0} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.paper}>{`${seg + 1}. ${items[seg]}`}</text></g>
-    </Stage>
-  );
-};
-
-/** Colour a terminal line: numbers, flags and strings each in their own ink. */
-const termSpans = (l: string) => l.split(/(\s--?[a-z-]+|\d+(?:\.\d+)?%?|"[^"]*")/g).filter(Boolean).map((part, i) => {
-  const c = /^\s--?/.test(part) ? '#ffb86b' : /^\d/.test(part) ? '#7cc7ff' : /^"/.test(part) ? '#c3e88d' : undefined;
-  return <tspan key={i} fill={c}>{part}</tspan>;
-});
-
-/**
- * A terminal on a desk: commands type, answers print, a line starting "> " is a progress bar that fills.
- * The camera follows the newest line, the window sits on a soft desktop with its shadow.
- */
-const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = '~/projects', items = ['$ ping maps.example', 'reply from 142.250.0.1: time=23 ms', 'reply from 142.250.0.1: time=21 ms', '$ traceroute maps.example', ' 1  router.home     1 ms', ' 2  isp.gateway     8 ms', ' 3  edge.server    21 ms'] }) => {
-  const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette);
-  let clock = 0.3; const lines: { text: string; bar?: number }[] = [];
-  for (const l of items) {
-    const cmd = l.startsWith('$'), bar = l.startsWith('> '), d = cmd ? l.length / 18 : bar ? 1.1 : 0.22;
-    if (t < clock) break;
-    lines.push(bar ? { text: l.slice(2), bar: ramp(t, clock, d, inOut) } : { text: cmd ? typed(l, t, clock, 18) : l });
-    clock += d + (cmd ? 0.35 : 0);
-  }
-  const caret = Math.floor(t * 2) % 2 === 0, lh = 66, top = 300;
-  const follow = Math.max(0, lines.length - 8) * lh;
-  const camY = lerp(H / 2, H / 2 + 60, ramp(t, 0.3, 2, inOut)) + follow;
-  return (
-    <Stage bg={p.ground}>
-      <defs>
-        <linearGradient id="tt-desk" x1="0" y1="0" x2="1" y2="1"><stop offset={0} stopColor="#2b3446" /><stop offset={0.6} stopColor="#1a2030" /><stop offset={1} stopColor="#3a2f4a" /></linearGradient>
-        <filter id="tt-sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx={0} dy={30} stdDeviation={34} floodColor="#000" floodOpacity={0.55} /></filter>
-        <filter id="tt-blur"><feGaussianBlur stdDeviation={10} /></filter>
-        <clipPath id="tt-clip"><rect x={240} y={210} width={1440} height={760} /></clipPath>
-      </defs>
-      <rect width={W} height={H} fill="url(#tt-desk)" />
-      <g filter="url(#tt-blur)" opacity={0.7}>
-        <rect x={80} y={80} width={700} height={460} rx={16} fill="#e8ebf2" /><rect x={1250} y={540} width={600} height={420} rx={16} fill="#d6dbe6" />
-        <rect x={1300} y={120} width={520} height={300} rx={16} fill="#394560" />
-      </g>
-      <Cam zoom={lerp(1, 1.12, ramp(t, 0.2, 2.5, inOut))} cy={camY}>
-        <rect x={220} y={130} width={1480} height={860 + follow} rx={20} fill="#0f1115" filter="url(#tt-sh)" />
-        <rect x={220} y={130} width={1480} height={64} rx={20} fill="#1c1f26" />
-        {[0, 1, 2].map((i) => <circle key={i} cx={262 + i * 32} cy={162} r={10} fill={['#ff5f57', '#febc2e', '#28c840'][i]} />)}
-        <text x={960} y={172} textAnchor="middle" fontFamily={INTER} fontSize={24} fill="#8b93a3">{title}</text>
-        <g clipPath="url(#tt-clip)" transform={`translate(0 ${0})`}>
-          {lines.map((l, i) => { const y = top - 40 + i * lh;
-            if (l.bar !== undefined) { const n = 30, f = Math.round(l.bar * n);
-              return <text key={i} x={270} y={y} fontFamily={MONO} fontSize={38} fill="#d7dbe3"><tspan fill="#9fe870">{'█'.repeat(f)}</tspan><tspan fill="#3a3f4a">{'█'.repeat(n - f)}</tspan>{`  ${Math.round(l.bar * 100)}%  ${l.text}`}</text>; }
-            const cmd = l.text.startsWith('$');
-            return <text key={i} x={270} y={y} fontFamily={MONO} fontSize={38} fill={cmd ? '#9fe870' : '#d7dbe3'}>{cmd ? l.text : termSpans(l.text)}{i === lines.length - 1 && caret ? '▍' : ''}</text>; })}
-        </g>
-      </Cam>
-    </Stage>
-  );
-};
-
-export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS, SCREEN_WALKTHROUGH];
+export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
   'chart-story/line-reveal': LineReveal,
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
-  'screen-walkthrough/browser-walk': BrowserWalk,
-  'screen-walkthrough/terminal-type': TerminalType,
 };
 void SERIF; void easeOut; void stepped;
