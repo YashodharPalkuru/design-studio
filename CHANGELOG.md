@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.20.0 (2026-12-19)
+
+@studio/video-core 0.20.0.
+
+Also released: @studio/video-math 0.20.0, @studio/video-geo 0.20.0.
+
+### Changed
+- Library scenes take a pace prop (0.5 = half speed); Orbit View HUD at 40 px or more; Silhouette Beat 'epic' cast; Telugu title spacing and larger Telugu labels
+
 ## video 0.19.4 (2026-12-19)
 
 @studio/video-core 0.19.4.
