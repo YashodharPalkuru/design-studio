@@ -83,11 +83,11 @@ const Town: React.FC<{ kpp: number; op: number; p: { ink: string; dim: string; g
 const HudFrame: React.FC<{ p: { ink: string; dim: string; accent: string }; lines: [string, string, string, string]; alert?: string }> = ({ p, lines, alert }) => (
   <g fontFamily={MONO} fontWeight={700} fill={p.ink}>
     <path d="M 60 150 V 60 H 150 M 1770 60 H 1860 V 150 M 60 930 V 1020 H 150 M 1860 930 V 1020 H 1770" stroke={p.ink} strokeWidth={6} fill="none" />
-    <text x={92} y={118} fontSize={36}>{lines[0]}</text>
-    <text x={92} y={164} fontSize={30} fill={p.dim}>{lines[1]}</text>
-    <text x={1828} y={118} fontSize={36} textAnchor="end">{lines[2]}</text>
-    <text x={1828} y={164} fontSize={36} textAnchor="end">{lines[3]}</text>
-    {alert && <g><rect x={W / 2 - 190} y={968} width={380} height={56} fill={p.accent} /><text x={W / 2} y={1008} textAnchor="middle" fontSize={34} fill="#fff">{alert}</text></g>}
+    <text x={92} y={122} fontSize={44}>{lines[0]}</text>
+    <text x={92} y={176} fontSize={40} fill={p.dim}>{lines[1]}</text>
+    <text x={1828} y={122} fontSize={44} textAnchor="end">{lines[2]}</text>
+    <text x={1828} y={176} fontSize={40} textAnchor="end">{lines[3]}</text>
+    {alert && <g><rect x={W / 2 - 230} y={958} width={460} height={66} fill={p.accent} /><text x={W / 2} y={1005} textAnchor="middle" fontSize={40} fill="#fff">{alert}</text></g>}
   </g>
 );
 
@@ -134,13 +134,13 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17
         <line x1={1010} y1={470} x2={1150} y2={330} stroke={p.accent} strokeWidth={5} />
         <rect x={1150} y={230} width={600} height={140} fill={p.accent} />
         <text x={1180} y={292} fontFamily={MONO} fontWeight={700} fontSize={56} fill="#fff">{title}</text>
-        <text x={1180} y={345} fontFamily={MONO} fontWeight={700} fontSize={34} fill="#fff">{`${sub} · ${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`}</text>
+        <text x={1180} y={345} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff">{`${sub} · ${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`}</text>
       </g>}
       <HudFrame p={p} lines={['ORBIT VIEW', `FRAME ${frameKm >= 10 ? Math.round(frameKm).toLocaleString('en-US') : frameKm.toFixed(1)} KM`, fmtLL(lat0, 'N', 'S'), fmtLL(lon0, 'E', 'W')]} alert={moving > 0.1 ? 'ACQUIRING' : undefined} />
       <g transform="translate(1828 1000)" fontFamily={MONO} fontWeight={700} fill={p.ink}>
         <line x1={-nice / kpp} x2={0} y1={-50} y2={-50} stroke={p.ink} strokeWidth={6} />
         <line x1={-nice / kpp} x2={-nice / kpp} y1={-66} y2={-34} stroke={p.ink} strokeWidth={6} /><line x1={0} x2={0} y1={-66} y2={-34} stroke={p.ink} strokeWidth={6} />
-        <text x={0} y={-2} textAnchor="end" fontSize={32}>{`${nice.toLocaleString('en-US')} KM`}</text>
+        <text x={0} y={-4} textAnchor="end" fontSize={40}>{`${nice.toLocaleString('en-US')} KM`}</text>
       </g>
     </Stage>
   );
@@ -360,7 +360,7 @@ const ImageryDive: React.FC<SceneProps> = ({ palette, at = 0, images = [], value
         <g opacity={tag} transform={`translate(${W / 2 + 140} ${H / 2 - 40})`} fontFamily={MONO} fontWeight={700}>
           <rect x={0} y={-50} width={Math.max(title.length, sub.length) * 30 + 60} height={130} fill={p.ground} opacity={0.85} />
           <text x={28} y={10} fontSize={52} fill={p.ink}>{title}</text>
-          <text x={28} y={58} fontSize={30} fill={p.dim}>{sub}</text>
+          <text x={28} y={62} fontSize={40} fill={p.dim}>{sub}</text>
         </g>
         <HudFrame p={p} lines={[`SAT · ${label}`, `ALT ${alt >= 10 ? Math.round(alt) : alt.toFixed(1)} KM`, fmtLL(lat, 'N', 'S'), fmtLL(lon, 'E', 'W')]} alert={lock > 0.9 ? 'TARGET' : 'DESCENDING'} />
       </Stage>
