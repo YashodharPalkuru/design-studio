@@ -39,6 +39,7 @@ SCENE_CATALOG.push(
 SCENE_CATALOG.push(
   { family: 'inside', style: 'blueprint-cutaway', id: 'cutaway-callouts', title: 'Cutaway callouts', fits: 'what is inside a machine, part by part', intents: ['focus', 'reveal'], seconds: 6 },
   { family: 'inside', style: 'blueprint-cutaway', id: 'spec-sheet', title: 'Spec sheet', fits: 'a machine and its key numbers', intents: ['count', 'context'], seconds: 5 },
+  { family: 'inside', style: 'blueprint-cutaway', id: 'ruler-at-scale', title: 'Ruler at scale', fits: 'how big something really is, next to a thing we know', intents: ['compare', 'count'], seconds: 5, hits: [2.0, 3.3, 4.0] },
   { family: 'inside', style: 'heat-vision', id: 'heat-reveal', title: 'Heat reveal', fits: 'where the heat is, what is hot', intents: ['reveal', 'focus'], seconds: 5 },
   { family: 'inside', style: 'heat-vision', id: 'heat-compare', title: 'Heat compare', fits: 'hot vs cool, two things side by side', intents: ['compare'], seconds: 5 },
   { family: 'inside', style: 'laser-scan', id: 'point-sweep', title: 'Point sweep', fits: 'a place or object built from a scan', intents: ['establish', 'reveal'], seconds: 5 },
