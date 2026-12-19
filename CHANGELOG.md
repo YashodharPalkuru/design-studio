@@ -4,6 +4,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.19.3 (2026-12-19)
+
+@studio/video-core 0.19.3.
+
+Also released: @studio/video-math 0.19.3, @studio/video-geo 0.19.3.
+
+### Changed
+- Heat Vision scenes take a photo hero through the thermal palette
+- Screen Walkthrough keeps the app window framed when the camera pushes; Blueprint Cutaway paper gets tone, fibre and a warmer finish
+
 ## video 0.19.2 (2026-12-19)
 
 @studio/video-core 0.19.2.
