@@ -7,6 +7,9 @@
 //   layer-on-layer  rulers paste patch over patch on one city, a tag each; the page tilts to show the paper stack
 //   wont-lie-flat   a puppet presses a patch down; its corner keeps peeling up, and stays up on the last word
 //   pin-on-the-map  a slow push to a place; a brass pin drops, its paper label unrolls with the place and year
+// A channel can pass its own puppet pictures as `images` [side A, side B] (or `hero` for side A): a cut-out on a 2:3
+// transparent canvas, facing right, feet on the bottom edge, no arms, the front shoulder pin at 45% across and 30% down.
+// The picture replaces the drawn body; the card arms stay drawn and pinned at that shoulder, so the strikes still play.
 import React from 'react';
 import { W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { HISTORY_COMIC } from './worlds.tsx';
@@ -78,7 +81,13 @@ type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?:
 /** A cut-paper puppet in profile (about 330 px tall at s = 1, feet at the origin): card parts with a cream cut edge,
  *  brass split pins at the joints, era dress in its side's printed colour. Side A wears a turban and sash; side B a
  *  tricorn and a long coat. `shadow` is its height above the paper. */
+/** A puppet picture's box: as tall as the drawn puppet, feet on 0; its shoulder pin (30% down) is ART_DY above the
+ *  drawn arm's pivot, so the card arms move up by that much to pin on. */
+const ART_H = 400, ART_W = ART_H * (2 / 3), ART_DY = -ART_H * 0.7 + 236;
+/** The channel's puppet pictures for this scene, [side A, side B]. */
+const PuppetArt = React.createContext<(string | undefined)[]>([]);
 const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
+  const art = React.useContext(PuppetArt)[side === 'A' ? 0 : 1];
   const col = side === 'A' ? C.sideA : C.sideB, deep = lighten(col, -0.3), { arm = 20, fore = -20, arm2 = -10, fore2 = -30, legA = 8, legB = -8, lean = 0, hop = 0, hat = 0, pop = 1 } = pose;
   const part = (d: string, fill: string, k?: string | number) => <g key={k}><path d={d} fill={fill} stroke={C.card} strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" /><path d={d} fill="none" stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round" /></g>;
   const pin = (cx: number, cy: number) => <g><circle cx={cx} cy={cy} r={6.5} fill={C.pin} stroke={C.ink} strokeWidth={2} /><circle cx={cx - 1.5} cy={cy - 1.5} r={2} fill="#fff3c8" /></g>;
@@ -129,14 +138,16 @@ const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose
     <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`}>
       {cast && <ellipse cx={8 + shadow * 0.3} cy={6 + shadow * 0.2} rx={60 + shadow * 0.3} ry={12} fill="#000" opacity={0.22} />}
       <g transform={`translate(0 ${-hop}) rotate(${lean} 0 -140)`}>
-        {armG(arm2, fore2, false)}
-        {leg(legB, true)}
-        {leg(legA, false)}
-        {part(coat, col)}
-        {trim}
-        <g transform={`translate(0 -262) scale(${pop}) translate(0 262)`}>{head}<g transform={`translate(0 ${-hat})`}>{hatB}</g></g>
-        {pin(0, -138)}{pin(0, -262)}
-        {armG(arm, fore, true)}
+        <g transform={art ? `translate(0 ${ART_DY})` : undefined}>{armG(arm2, fore2, false)}</g>
+        {art ? <image href={art} x={-ART_W * 0.45} y={-ART_H} width={ART_W} height={ART_H} preserveAspectRatio="none" /> : <>
+          {leg(legB, true)}
+          {leg(legA, false)}
+          {part(coat, col)}
+          {trim}
+          <g transform={`translate(0 -262) scale(${pop}) translate(0 262)`}>{head}<g transform={`translate(0 ${-hat})`}>{hatB}</g></g>
+          {pin(0, -138)}{pin(0, -262)}
+        </>}
+        <g transform={art ? `translate(0 ${ART_DY})` : undefined}>{armG(arm, fore, true)}</g>
       </g>
     </g>
   );
@@ -417,9 +428,15 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
   );
 };
 
+/** Hands the scene's puppet pictures to every puppet in it. */
+const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
+  const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, props.images?.[1]]}><Scene {...props} /></PuppetArt.Provider>;
+  return WithArt;
+};
+
 export const HISTORY_COMIC_COMPONENTS: Record<string, React.FC<SceneProps>> = {
-  'history-comic/cut-and-paste': CutAndPaste,
-  'history-comic/layer-on-layer': LayerOnLayer,
-  'history-comic/wont-lie-flat': WontLieFlat,
-  'history-comic/pin-on-the-map': PinOnTheMap,
+  'history-comic/cut-and-paste': withArt(CutAndPaste),
+  'history-comic/layer-on-layer': withArt(LayerOnLayer),
+  'history-comic/wont-lie-flat': withArt(WontLieFlat),
+  'history-comic/pin-on-the-map': withArt(PinOnTheMap),
 };
