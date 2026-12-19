@@ -8,7 +8,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, HeroImage, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { MANGA_ACTION } from './worlds.tsx';
-import { SANS, TEXT, blob, fit, glyphs, isIndic, wrapWords } from './type.ts';
+import { BOOK, DISPLAY, blob, fit, glyphs, isIndic, wrapWords } from './type.ts';
 
 // ---------------------------------------------------------------- tones, panels, lettering
 
@@ -61,13 +61,13 @@ const Focus: React.FC<{ cx: number; cy: number; r: number; t: number; p: Palette
 /** A sound effect slammed one letter (or Indic syllable) at a time: ink outline, wide paper stroke, ink fill. */
 const Slam: React.FC<{ text: string; x: number; y: number; size: number; t: number; on: number; p: Palette; rot?: number; red?: boolean }> = ({ text, x, y, size, t, on, p, rot = -8, red }) => {
   const parts = isIndic(text) ? text.match(/(\P{M}\p{M}*(\u0C4D\P{M}\p{M}*)*)/gu) ?? [text] : [...text];
-  const adv = size * (isIndic(text) ? 0.95 : 0.68), s = boil(t);
+  const adv = size * (isIndic(text) ? 0.95 : 0.56), s = boil(t);
   return <g transform={`translate(${x} ${y}) rotate(${rot})`}>{parts.map((c, i) => {
     const u = (t - on - i * 0.07) / 0.16; if (u <= 0) return null;
     const k = 1 + 0.5 * (1 - back(u)), jx = (rnd(i + s) - 0.5) * 4, jy = (rnd(i * 3 + s) - 0.5) * 4, r = (rnd(i * 11) - 0.5) * 14;
     return <g key={i} transform={`translate(${i * adv + jx} ${(i % 2 ? -size * 0.08 : 0) + jy}) rotate(${r}) scale(${k})`}>
-      {[[p.ink, size * 0.3], [p.paper, size * 0.17]].map(([c2, sw], j) => <text key={j} textAnchor="middle" dominantBaseline="central" fontFamily={SANS} fontWeight={700} fontSize={size} stroke={c2 as string} strokeWidth={sw as number} strokeLinejoin="round" fill={c2 as string}>{c}</text>)}
-      <text textAnchor="middle" dominantBaseline="central" fontFamily={SANS} fontWeight={700} fontSize={size} fill={red ? p.accent : p.ink}>{c}</text>
+      {[[p.ink, size * 0.3], [p.paper, size * 0.17]].map(([c2, sw], j) => <text key={j} textAnchor="middle" dominantBaseline="central" fontFamily={DISPLAY} fontWeight={isIndic(text) ? 700 : 400} fontSize={size} stroke={c2 as string} strokeWidth={sw as number} strokeLinejoin="round" fill={c2 as string}>{c}</text>)}
+      <text textAnchor="middle" dominantBaseline="central" fontFamily={DISPLAY} fontWeight={isIndic(text) ? 700 : 400} fontSize={size} fill={red ? p.accent : p.ink}>{c}</text>
     </g>; })}</g>;
 };
 
@@ -78,7 +78,7 @@ const Narr: React.FC<{ text: string; x: number; y: number; t: number; on: number
   const wipe = clamp((t - on) / 0.25);
   return <g transform={`translate(${x} ${y})`}>
     <rect x={12} y={12} width={w} height={h} fill={p.ink} /><rect width={w} height={h} fill={p.paper} stroke={p.ink} strokeWidth={6} />
-    <g style={{ clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>{lines.map((l, i) => <text key={i} x={26} y={17 + size * (1 + i * 1.25) - size * 0.12} fontFamily={TEXT} fontWeight={700} fontSize={size} fill={p.ink}>{l}</text>)}</g>
+    <g style={{ clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>{lines.map((l, i) => <text key={i} x={26} y={17 + size * (1 + i * 1.25) - size * 0.12} fontFamily={BOOK} fontWeight={700} fontSize={size} fill={p.ink}>{l}</text>)}</g>
   </g>;
 };
 

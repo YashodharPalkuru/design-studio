@@ -16,6 +16,11 @@ const faces: Array<[family: string, pkg: string, slug: string, weights: number[]
   ['Doto', 'doto', 'doto', [700, 900], [['latin', LATIN], ['latin-ext', LATIN_EXT]]],
   ['Caveat', 'caveat', 'caveat', [600], [['latin', LATIN], ['latin-ext', LATIN_EXT]]], // marker notes (HandLabel)
   ['Space Grotesk', 'space-grotesk', 'space-grotesk', [500, 600, 700], [['latin', LATIN]]], // latin-ext (₹): PATCHED below
+  // Style display faces: latin only to keep the package small; ₹ and accented letters fall back down the stack.
+  ['Noto Serif', 'noto-serif', 'noto-serif', [400, 700], [['latin', LATIN]]], // book serif (print, manga speech)
+  ['Alegreya SC', 'alegreya-sc', 'alegreya-sc', [400, 700], [['latin', LATIN]]], // engraved small caps (history titles, places)
+  ['Alegreya Sans', 'alegreya-sans', 'alegreya-sans', [400, 700], [['latin', LATIN]]], // humanist sans (comic speech, captions)
+  ['Anton', 'anton', 'anton', [400], [['latin', LATIN]]], // condensed display (sound effects, shouts)
   ['Noto Sans Telugu', 'noto-sans-telugu', 'noto-sans-telugu', [400, 500, 600, 700], [['telugu', TELUGU]]],
   ['Noto Sans Devanagari', 'noto-sans-devanagari', 'noto-sans-devanagari', [400, 500, 600, 700], [['devanagari', DEVANAGARI]]],
 ];

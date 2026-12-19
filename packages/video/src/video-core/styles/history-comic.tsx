@@ -13,9 +13,9 @@
 import React from 'react';
 import { W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { HISTORY_COMIC } from './worlds.tsx';
+import { ENGRAVED, HUMANIST } from './type.ts';
 
-const ENGRAVED = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
-const SANS = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif';
+const SANS = HUMANIST;
 const C = { paper: '#f0e6cf', ink: '#2a2119', sea: '#a4c8cc', seaLine: '#7fa7ad', sideA: '#5f8fcf', sideB: '#c9874a', n1: '#c8b98c', n2: '#a9b494', caption: '#f6e8bf', pin: '#d6ae55', table: '#76665a', card: '#fbf4e2', skin: '#e2b48c', grey: '#b9b2a2' };
 type Pal = typeof C & { accent: string };
 const palOf = (palette?: SceneProps['palette']): Pal => ({ ...C, accent: usePalette(HISTORY_COMIC, palette).accent === HISTORY_COMIC.palette.accent ? '#c4443a' : usePalette(HISTORY_COMIC, palette).accent });

@@ -6,6 +6,14 @@ const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
 export const SANS = `"Space Grotesk", ${INDIC}, "Inter", sans-serif`;
 export const TEXT = `"Inter", ${INDIC}, sans-serif`;
 export const SERIF = `"Instrument Serif", ${INDIC}, serif`;
+/** Book serif (Noto Serif 400/700): printed pages, manga speech and narration. */
+export const BOOK = `"Noto Serif", ${INDIC}, serif`;
+/** Engraved small caps (Alegreya SC 400/700): map names, years, history titles. */
+export const ENGRAVED = `"Alegreya SC", ${INDIC}, serif`;
+/** Humanist sans (Alegreya Sans 400/700): comic speech and captions next to engraved type. */
+export const HUMANIST = `"Alegreya Sans", ${INDIC}, sans-serif`;
+/** Condensed display (Anton, one weight): sound effects, shouts, poster titles. */
+export const DISPLAY = `"Anton", ${INDIC}, "Space Grotesk", sans-serif`;
 export const MONO = `"Space Mono", ${INDIC}, monospace`;
 
 /** Letters a reader sees: combining marks (vowel signs, virama, nukta) ride on the letter before them. */
