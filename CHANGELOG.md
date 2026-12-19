@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.20.1 (2026-12-19)
+
+@studio/video-core 0.20.1.
+
+Also released: @studio/video-math 0.20.1, @studio/video-geo 0.20.1.
+
+### Changed
+- Etched Journey: gopuram, count board, page fold and lamps
+
 ## video 0.20.0 (2026-12-19)
 
 @studio/video-core 0.20.0.
