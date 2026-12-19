@@ -22,6 +22,11 @@ import { SILHOUETTE_COMPONENTS } from './silhouette.tsx';
 import { MANGA_COMPONENTS } from './manga.tsx';
 import { SCALE_ZOOM_COMPONENTS } from './scalezoom.tsx';
 import { WORD_FLASH_COMPONENTS } from './wordflash.tsx';
+// Signature scenes on real material (3D Map, Metro Map, Archive Desk, 3D Scan); their Looks live with the style's first scenes.
+import { MAP_STORY_COMPONENTS } from './mapstory.tsx';
+import { LASER_SCAN_COMPONENTS } from './laserscan.tsx';
+import { METRO_COMPONENTS } from './metro.tsx';
+import { ARCHIVE_COMPONENTS } from './archive.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
@@ -29,7 +34,7 @@ export * from './finish.tsx';
 export * from './sequence.tsx';
 
 export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS };
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
