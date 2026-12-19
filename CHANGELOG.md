@@ -4,6 +4,18 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.16.0 (2026-12-19)
+
+@studio/video-core 0.16.0.
+
+Also released: @studio/video-math 0.16.0, @studio/video-geo 0.16.0.
+
+### Changed
+- Blueprint Cutaway: new ruler-at-scale scene (its signature): a kettle and a mug at one scale on a shared ground line and centre axes; each gets a drafting ruler (bar, ticks, then the number), and a dashed line compares the heights.
+- Circuit Flow: new timestamp-tags scene (its signature): a signal leaves a sensor and runs a length-matched serpentine trace to the chip; silk tags print t = 0.0 ns and t = 2.4 ns (the second repeats the first's format above its own), a scope readout counts, and the gap is plotted: 2.4 ns for 36 cm, about half the speed of light.
+- Holo Spec: new version-swap scene (its signature): the old model is scan-erased top to bottom, the new one scans in on the same pad, values roll from old to new with the old value struck through, the changed parts glow.
+- Screen Walkthrough: new state-takeover scene (its signature): the cursor flips Dark mode, the dark theme grows as a circle from the toggle and takes over the whole screen, then folds back into the preview card.
+
 ## video 0.15.0 (2026-12-19)
 
 @studio/video-core 0.15.0.
