@@ -93,3 +93,22 @@ SCENE_CATALOG.push(
   { family: 'titles', style: 'word-flash', id: 'chapter-card', title: 'Chapter card', fits: 'a section title or one promise of several', intents: ['section'], seconds: 4.5, hits: [0.1, 0.35] },
   { family: 'titles', style: 'silhouette-beat', id: 'line-across-sun', title: 'Line across the sun', fits: 'a journey, a migration, a team walking out, an end card', intents: ['context', 'section'], seconds: 5, hits: [1.2, 1.7, 2.2] },
 );
+// Signature scenes on real material, one per signature of the style spec (3D Map, Metro Map, Archive Desk, 3D Scan).
+SCENE_CATALOG.push(
+  { family: 'where', style: 'map-story', id: 'orbit-dive', title: 'Orbit dive', fits: 'any place that matters: a city in its country, a reef in its ocean, your town', intents: ['establish', 'focus'], seconds: 5, hits: [0.2, 2.6, 3.9] },
+  { family: 'where', style: 'map-story', id: 'line-ignites', title: 'Line ignites', fits: 'a route along real geography: a rail line, a river, a pipeline, a valley', intents: ['cause', 'reveal'], seconds: 5, hits: [0.5, 3.9, 4.1] },
+  { family: 'where', style: 'map-story', id: 'cut-open', title: 'Cut open', fits: 'what is under the surface: a lake or sea depth, a valley profile', intents: ['reveal'], seconds: 5, hits: [1.0, 3.4, 3.9] },
+  { family: 'where', style: 'map-story', id: 'pillars', title: 'Pillars', fits: 'quantities that belong to places: population, output, rainfall', intents: ['compare', 'count'], seconds: 5, hits: [1.0, 1.34, 1.68, 2.02, 2.36, 2.7, 3.04, 3.38, 3.72] },
+  { family: 'where', style: 'metro-map', id: 'pen-tip', title: 'Pen tip', fits: 'anything that grows step by step: a route, a roadmap, a career', intents: ['cause', 'establish'], seconds: 5, hits: [0.5, 3.6] },
+  { family: 'where', style: 'metro-map', id: 'interchange-drop', title: 'Interchange drop', fits: 'two things meeting for the first time: two lines, two teams, two ideas', intents: ['reveal', 'punchline'], seconds: 5, hits: [2.0, 2.4] },
+  { family: 'where', style: 'metro-map', id: 'under-water', title: 'Under water', fits: 'a crossing or a threshold: a cable under the sea, going underground, a deadline', intents: ['reveal', 'focus'], seconds: 5, hits: [1.4, 3.4] },
+  { family: 'where', style: 'metro-map', id: 'you-are-here', title: 'You are here', fits: 'an origin, a recap, the viewer\'s own place in a system', intents: ['focus', 'breath'], seconds: 5, hits: [2.0] },
+  { family: 'inside', style: 'archive-table', id: 'negative-develops', title: 'Negative develops', fits: 'an old portrait plate, a lantern slide, an X-ray film', intents: ['reveal', 'focus'], seconds: 5, hits: [0.4, 1.5, 3.5] },
+  { family: 'inside', style: 'archive-table', id: 'line-lights-up', title: 'Line lights up', fits: 'a ledger entry, a line in a letter, a typed caption, a land record', intents: ['focus', 'punchline'], seconds: 5, hits: [1.0, 1.5, 2.0, 2.8] },
+  { family: 'inside', style: 'archive-table', id: 'two-records', title: 'Two records', fits: 'two sources that disagree: a misprinted date, two versions of a story', intents: ['compare'], seconds: 5, hits: [0.2, 3.6] },
+  { family: 'inside', style: 'archive-table', id: 'table-index', title: 'Table index', fits: 'an ending that gathers everything: a timeline, a catalogue, a family of products', intents: ['context', 'count'], seconds: 5, hits: [1.6, 2.05, 2.5, 2.95, 3.4, 3.85] },
+  { family: 'inside', style: 'laser-scan', id: 'photo-to-points', title: 'Photo to points', fits: 'what a flat picture misses: a slope, a volume, a site before a build', intents: ['establish', 'reveal'], seconds: 5, hits: [1.2, 3.2] },
+  { family: 'inside', style: 'laser-scan', id: 'canopy-peel', title: 'Canopy peel', fits: 'what lies under trees or soil: a valley, old roads, channels, a scar', intents: ['reveal', 'punchline'], seconds: 5, hits: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.1] },
+  { family: 'inside', style: 'laser-scan', id: 'condense', title: 'Condense', fits: 'measured data becoming a model: a cliff, a street, a hillside', intents: ['reveal', 'focus'], seconds: 5, hits: [3.4, 3.6, 3.95, 4.3] },
+  { family: 'inside', style: 'laser-scan', id: 'section-cut', title: 'Section cut', fits: 'a real height or depth: a levee, a valley, a road cut', intents: ['focus', 'compare'], seconds: 5, hits: [1.0, 4.0] },
+);
