@@ -1,5 +1,6 @@
 // Style library previews: out/showcase/styles/<style>--<scene>-<n>.png (stills) and, with --video, a 5 s mp4 per scene.
 //   node scripts/preview-styles.mjs [style ...] [--video] [--frames 30,75,130]
+//   node scripts/preview-styles.mjs style ... --demo   -> out/showcase/styles/<style>--demo.mp4 (every scene of the style, joined)
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
@@ -19,6 +20,16 @@ const { SCENE_CATALOG: STYLE_SCENES } = await import(pathToFileURL(join(pkg, 'sr
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
 const out = join(pkg, 'out/showcase/styles'); mkdirSync(out, { recursive: true });
 const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
+if (args.includes('--demo')) {
+  for (const style of want) {
+    const inputProps = { style };
+    const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyleDemo', inputProps, browserExecutable });
+    const file = join(out, `${style}--demo.mp4`);
+    await renderMedia({ composition, serveUrl, inputProps, codec: 'h264', crf: 22, outputLocation: file, browserExecutable, chromiumOptions, muted: true });
+    console.log(file);
+  }
+  process.exit(0);
+}
 for (const s of STYLE_SCENES) {
   if (want.length && !want.includes(s.style) && !want.includes(`${s.style}/${s.id}`)) continue;
   const demo = `${s.style}/${s.id}`, inputProps = { demo };
