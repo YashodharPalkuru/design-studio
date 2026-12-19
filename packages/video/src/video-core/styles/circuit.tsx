@@ -4,6 +4,7 @@
 //   Power path   current travels from the connector through each part to the chip (the journey scene)
 //   Trace flow   buses light one by one into a chip; the board around it is dense and real
 //   Chip zoom    the lid lifts off the chip; the die shows its blocks; the pins get their names
+//   Map board    a region routed as copper: river slot, towns as test pads, corridors as buses
 import React from 'react';
 import { W, H, Stage, Cam, HeroImage, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
@@ -431,10 +432,65 @@ const TimestampTags: React.FC<SceneProps> = ({ palette, at = 0, title = 'How fas
   );
 };
 
+// ------------------------------------------------------------------ Map board (signature)
+/** Geography as a system: the region is routed as copper at 0/45/90 degrees, a river cuts in as a milled slot,
+ *  towns light as test pads one per spoken name, and corridors fill last as buses of parallel traces. */
+const MB_REGION: Pt[] = [[300, 300], [880, 300], [1000, 420], [1500, 420], [1640, 560], [1640, 860], [1540, 960], [560, 960], [420, 820], [300, 820], [300, 300]];
+const MB_RIVER: Pt[] = [[1180, 420], [1180, 480], [1100, 560], [1100, 700], [1220, 820], [1220, 960]];
+const MB_TOWNS: Pt[] = [[500, 440], [960, 600], [1400, 600], [1460, 840], [760, 840]];
+const MB_ROUTES: [number, Pt[]][] = [
+  [0, [[500, 440], [660, 600], [960, 600]]], [1, [[960, 600], [1400, 600]]], [1, [[960, 600], [960, 720], [840, 840], [760, 840]]], [2, [[1400, 600], [1460, 660], [1460, 840]]]];
+/** The same polyline moved sideways by d (simple mitre at each corner). */
+const offsetPath = (pts: Pt[], d: number): Pt[] => pts.map((q, i) => {
+  const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], nIn = i > 0 ? norm(a, q) : norm(q, b), nOut = i < pts.length - 1 ? norm(q, b) : nIn;
+  const nx = nIn[0] + nOut[0], ny = nIn[1] + nOut[1], L = Math.hypot(nx, ny) || 1, k = d / Math.max(0.5, (nx * nIn[0] + ny * nIn[1]) / L);
+  return [q[0] + (nx / L) * k, q[1] + (ny / L) * k];
+});
+const norm = (a: Pt, b: Pt): Pt => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; };
+const MapBoard: React.FC<SceneProps> = ({ palette, at = 0, title = 'A power grid, as a board', sub = 'towns are test pads, corridors are buses', items = ['Capital', 'Junction', 'Mill town', 'Port', 'Dam'] }) => {
+  const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette), id = 'mb';
+  const outline = ramp(t, 0.2, 1.5, (u) => u), pour = ramp(t, 1.5, 0.5), river = ramp(t, 1.7, 0.6, inOut);
+  const townAt = (i: number) => 2.2 + i * 0.32, routeAt = (r: number) => 3.6 + r * 0.25;
+  const avoid = (x: number, y: number) => (x > 260 && x < 1680 && y > 200 && y < 1000) || y < 260;
+  const poly = pathD(MB_REGION) + ' Z';
+  return (
+    <Stage bg={p.ground}>
+      <BoardDefs id={id} p={p} />
+      <defs><clipPath id={`${id}-reg`}><path d={poly} /></clipPath></defs>
+      <Cam zoom={lerp(1.0, 1.04, ramp(t, 0, 5, inOut))} cx={W / 2 + 10} cy={H / 2 + 50}>
+        <BoardGround id={id} p={p} w={W} h={H} />
+        <Scatter w={W} h={H} n={46} p={p} avoid={avoid} seed={5} />
+        {[[90, 90], [W - 90, 90], [90, H - 90], [W - 90, H - 90]].map(([x, y], i) => <MountHole key={i} x={x} y={y} id={id} />)}
+        {/* the region: a copper pour inside, the outline routed first */}
+        <g clipPath={`url(#${id}-reg)`} opacity={pour}><rect x={0} y={0} width={W} height={H} fill={`url(#${id}-hatch)`} opacity={0.8} />
+          <Bundles p={p} boxes={[[340, 700, 300, 90], [1240, 460, 300, 80], [600, 880, 400, 60]]} seed={7} /></g>
+        <Trace pts={MB_REGION} w={12} p={p} id={id} lit={outline} heat={outline >= 1 ? 0.45 : 1} />
+        {/* the river: a milled slot with plated edges, cut from the top down */}
+        {river > 0 && (() => { const n = Math.max(2, Math.ceil(river * MB_RIVER.length)), pts = MB_RIVER.slice(0, n - 1).concat([along(MB_RIVER, river)]); const d = pathD(pts);
+          return <g fill="none" strokeLinejoin="round" strokeLinecap="round"><path d={d} stroke={`url(#${id}-gold)`} strokeWidth={50} /><path d={d} stroke="#020a06" strokeWidth={38} />
+            <Silk x={1150} y={470} text="RIVER" size={26} p={p} anchor="end" on={ramp(t, 2.2, 0.3)} /></g>; })()}
+        {/* corridors: buses of four parallel traces, lit last */}
+        {MB_ROUTES.map(([from, pts], r) => <g key={r}>{[-1.5, -0.5, 0.5, 1.5].map((k) => <Trace key={k} pts={offsetPath(pts, k * 16)} w={7} p={p} id={id} lit={ramp(t, routeAt(r), 0.6, (u) => u)} heat={0.8} head={k === 0.5} />)}{void from}</g>)}
+        {/* towns: test pads that light one per name */}
+        {MB_TOWNS.map(([x, y], i) => { const on = ramp(t, townAt(i), 0.25), [n] = (items[i] ?? '').split('|');
+          return <g key={i}>
+            <Halo x={x} y={y} r={70} p={p} id={id} glow={on * (t < townAt(i) + 0.6 ? 1 : 0.5)} />
+            <circle cx={x} cy={y} r={34} fill="none" stroke={p.paper} strokeWidth={3} opacity={0.4 + 0.5 * on} />
+            <Pad x={x} y={y} r={22} id={id} />
+            {on > 0 && <circle cx={x} cy={y} r={10} fill={p.accent} opacity={on} filter={`url(#${id}-glow)`} />}
+            <Silk x={x} y={y + (i < 3 ? -56 : 76)} text={n} size={38} p={p} on={on} />
+          </g>; })}
+      </Cam>
+      <Silk x={W / 2} y={118} text={title} sub={sub} size={62} p={p} on={ramp(t, 0.1, 0.5)} />
+    </Stage>
+  );
+};
+
 export const CIRCUIT_LOOKS = [CIRCUIT_FLOW];
 export const CIRCUIT_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'circuit-flow/power-path': PowerPath,
   'circuit-flow/timestamp-tags': TimestampTags,
+  'circuit-flow/map-board': MapBoard,
   'circuit-flow/trace-flow': TraceFlow,
   'circuit-flow/chip-zoom': ChipZoom,
 };
