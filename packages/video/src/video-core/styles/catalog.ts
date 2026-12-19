@@ -30,6 +30,7 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'scope-maths', id: 'lissajous', title: 'Lissajous', fits: 'two signals combined, a pattern', intents: ['reveal', 'breath'], seconds: 5 },
   { family: 'numbers', style: 'holo-spec', id: 'hud-scan', title: 'HUD scan', fits: 'a device and its key specs', intents: ['focus', 'context'], seconds: 5 },
   { family: 'numbers', style: 'holo-spec', id: 'spec-panels', title: 'Spec panels', fits: 'several readings at once', intents: ['count', 'compare'], seconds: 4 },
+  { family: 'numbers', style: 'circuit-flow', id: 'power-path', title: 'Power path', fits: 'how power or a signal travels through parts, step by step', intents: ['cause', 'establish', 'reveal'], seconds: 5 , hits: [0.3, 1.0, 1.7, 2.4, 3.1, 3.8] },
   { family: 'numbers', style: 'circuit-flow', id: 'trace-flow', title: 'Trace flow', fits: 'data or power flowing into a chip', intents: ['cause', 'establish'], seconds: 4.5 , hits: [1.0, 1.5] },
   { family: 'numbers', style: 'circuit-flow', id: 'chip-zoom', title: 'Chip zoom', fits: 'the parts of a chip', intents: ['focus', 'reveal'], seconds: 4.5 , hits: [0.6, 1.8, 2.1, 2.4, 2.7, 3.0] },
   { family: 'numbers', style: 'screen-walkthrough', id: 'browser-walk', title: 'Browser walk', fits: 'how to use an app or website', intents: ['cause', 'focus'], seconds: 5 , hits: [1.6, 2.9, 4.2] },

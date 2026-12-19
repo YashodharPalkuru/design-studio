@@ -2,7 +2,7 @@
 //   Chart Story         bars build and one is called out; a line draws with the turning point annotated
 //   Scope Maths         a phosphor trace on a scope grid with its formula; a Lissajous figure from two waves
 //   Holo Spec           a wireframe object turns with spec callouts; readout panels fill
-//   Circuit Flow        pulses run along traces into a chip; the camera pushes into a chip and its pins label
+//   (Circuit Flow lives in circuit.tsx)
 //   Screen Walkthrough  a cursor walks through a browser page and clicks; a terminal types and answers
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
@@ -204,142 +204,6 @@ const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, items = ['SIGNAL', 
   );
 };
 
-// ------------------------------------------------------------------ Circuit Flow
-export const CIRCUIT_FLOW: Look = { id: 'circuit-flow', title: 'Circuit Flow', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#0d3b2a', ground2: '#145238', ink: '#d9b45a', paper: '#f4efe0', accent: '#7cf2ff', dim: '#1f6b4a' }, feel: { ease: 'linear', maxSpeed: 0.6 } };
-
-/** Traces from the board edges into the chip, routed with 45° bends. */
-const TRACES: [number, number][][] = Array.from({ length: 10 }, (_, i) => {
-  const left = i < 5, k = i % 5, y = 260 + k * 140, cy = 400 + k * 70;
-  return left ? [[60, y], [420, y], [560, cy], [760, cy]] : [[1860, 1080 - y], [1500, 1080 - y], [1360, 1080 - cy], [1160, 1080 - cy]];
-});
-const tracePath = (pts: [number, number][]) => pts.map((q, i) => `${i ? 'L' : 'M'} ${q[0]} ${q[1]}`).join(' ');
-const pAlong = (pts: [number, number][], u: number): [number, number] => {
-  const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), L = seg.reduce((a, b) => a + b, 0) * clamp(u);
-  let acc = 0; for (let i = 0; i < seg.length; i++) { if (acc + seg[i] >= L) { const f = (L - acc) / seg[i]; return [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]; } acc += seg[i]; }
-  return pts[pts.length - 1];
-};
-
-/** A die seen under the microscope: cores, cache banks, a graphics block, memory edges and a pad ring, with a sheen. */
-export const DieShot: React.FC<{ x: number; y: number; size: number; t: number; accent: string; reveal?: number; id: string }> = ({ x, y, size: S, t, accent, reveal = 1, id }) => {
-  const u = S / 100, on = (i: number) => clamp(reveal * 1.6 - i * 0.04);
-  const core = (cx: number, cy: number, i: number) => <g key={`c${i}`} opacity={on(i)}>
-    <rect x={cx} y={cy} width={18 * u} height={22 * u} fill="#3a3050" stroke="#8a7bb0" strokeWidth={0.25 * u} />
-    {Array.from({ length: 6 }, (_, k) => <rect key={k} x={cx + 1.2 * u} y={cy + (1.2 + k * 2.1) * u} width={9 * u} height={1.4 * u} fill={k % 2 ? '#5b4a7e' : '#4a6a7a'} />)}
-    <rect x={cx + 11 * u} y={cy + 1.2 * u} width={5.6 * u} height={12 * u} fill="#6d5a3a" />
-    {Array.from({ length: 4 }, (_, k) => <rect key={k} x={cx + (1.2 + k * 4.2) * u} y={cy + 15.5 * u} width={3.4 * u} height={5.4 * u} fill="#2f4f5f" stroke="#7fb0c0" strokeWidth={0.15 * u} />)}
-  </g>;
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <defs>
-        <pattern id={`${id}-sram`} width={1.2 * u} height={0.9 * u} patternUnits="userSpaceOnUse"><rect width={1.2 * u} height={0.9 * u} fill="#24324a" /><rect width={1 * u} height={0.5 * u} fill="#3d5878" /></pattern>
-        <pattern id={`${id}-gpu`} width={3 * u} height={3 * u} patternUnits="userSpaceOnUse"><rect width={3 * u} height={3 * u} fill="#2a3a2c" /><rect x={0.3 * u} y={0.3 * u} width={2.4 * u} height={2.4 * u} fill="#40603f" /><rect x={0.8 * u} y={0.8 * u} width={1.4 * u} height={1.4 * u} fill="#5f8a4a" /></pattern>
-        <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="1" y2="1"><stop offset={0} stopColor="#fff" stopOpacity={0} /><stop offset={0.48} stopColor="#fff" stopOpacity={0} /><stop offset={0.5} stopColor="#e9d8ff" stopOpacity={0.28} /><stop offset={0.53} stopColor="#9ff" stopOpacity={0.12} /><stop offset={0.58} stopColor="#fff" stopOpacity={0} /></linearGradient>
-      </defs>
-      <rect width={S} height={S} fill="#1c1826" stroke="#b9a66a" strokeWidth={0.6 * u} />
-      {Array.from({ length: 4 * 24 }, (_, i) => { const side = Math.floor(i / 24), k = i % 24, p = (3 + k * 3.95) * u;
-        const [px, py] = side === 0 ? [p, 0.8 * u] : side === 1 ? [S - 2.6 * u, p] : side === 2 ? [p, S - 2.6 * u] : [0.8 * u, p];
-        return <rect key={`p${i}`} x={px} y={py} width={1.8 * u} height={1.8 * u} fill="#c9b273" opacity={on(0)} />; })}
-      {[0, 1, 2, 3].map((i) => core((5 + i * 20) * u, 5 * u, i))}
-      {[0, 1, 2, 3].map((i) => core((5 + i * 20) * u, 31 * u, i + 4))}
-      <rect x={5 * u} y={57 * u} width={78 * u} height={10 * u} fill={`url(#${id}-sram)`} stroke="#7a95c0" strokeWidth={0.2 * u} opacity={on(8)} />
-      <rect x={5 * u} y={70 * u} width={52 * u} height={25 * u} fill={`url(#${id}-gpu)`} stroke="#8fc07a" strokeWidth={0.2 * u} opacity={on(10)} />
-      <rect x={60 * u} y={70 * u} width={23 * u} height={25 * u} fill="#3b2e2a" stroke="#c0907a" strokeWidth={0.2 * u} opacity={on(12)} />
-      {Array.from({ length: 6 }, (_, k) => <rect key={k} x={62 * u} y={(72 + k * 3.8) * u} width={19 * u} height={2.4 * u} fill="#6a4a3a" opacity={on(12)} />)}
-      <rect x={86 * u} y={5 * u} width={9 * u} height={90 * u} fill="#2c2a3e" stroke="#8a7bb0" strokeWidth={0.2 * u} opacity={on(13)} />
-      {Array.from({ length: 14 }, (_, k) => <rect key={k} x={87.5 * u} y={(7 + k * 6.2) * u} width={6 * u} height={4 * u} fill="#4b4570" opacity={on(13)} />)}
-      <rect width={S} height={S} fill={`url(#${id}-sheen)`} transform={`translate(${(((t * 0.18) % 1.6) - 0.8) * S} 0)`} style={{ mixBlendMode: 'screen' }} />
-      <rect width={S} height={S} fill="none" stroke={accent} strokeWidth={0.5 * u} opacity={0.4 + 0.3 * Math.sin(t * 3)} />
-    </g>
-  );
-};
-
-/** A package on the board: substrate, lid with a soft gradient and a printed mark, pins, and a contact shadow. */
-const ChipPackage: React.FC<{ x: number; y: number; w: number; h: number; label: string; part?: string; p: { ink: string; paper: string; accent: string }; id: string; pulse: number }> = ({ x, y, w, h, label, part = 'SX-7 2412', p, id, pulse }) => (
-  <g>
-    <defs>
-      <linearGradient id={`${id}-lid`} x1="0" y1="0" x2="0.4" y2="1"><stop offset={0} stopColor="#3a3d42" /><stop offset={0.55} stopColor="#1d1f23" /><stop offset={1} stopColor="#141518" /></linearGradient>
-      <filter id={`${id}-sh`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx={0} dy={18} stdDeviation={18} floodColor="#000" floodOpacity={0.55} /></filter>
-    </defs>
-    {Array.from({ length: 9 }, (_, i) => { const yy = y + 30 + i * ((h - 60) / 8); return <g key={i}><rect x={x - 26} y={yy - 8} width={28} height={16} rx={2} fill={p.ink} /><rect x={x + w - 2} y={yy - 8} width={28} height={16} rx={2} fill={p.ink} /></g>; })}
-    <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx={14} fill="#0e3324" filter={`url(#${id}-sh)`} />
-    <rect x={x} y={y} width={w} height={h} rx={12} fill={`url(#${id}-lid)`} stroke="#55595f" strokeWidth={2} />
-    <rect x={x + 10} y={y + 8} width={w - 20} height={h * 0.28} rx={8} fill="#fff" opacity={0.05} />
-    <circle cx={x + 26} cy={y + h - 26} r={9} fill="none" stroke="#6b6f75" strokeWidth={3} />
-    <text x={x + w / 2} y={y + h / 2 + 14} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={Math.min(110, w * 0.26)} fill={p.paper} letterSpacing={4}>{label}</text>
-    <text x={x + w / 2} y={y + h / 2 + 64} textAnchor="middle" fontFamily={MONO} fontSize={24} fill="#8b9097">{part}</text>
-    <rect x={x + 18} y={y + 18} width={w - 36} height={h - 36} rx={8} fill="none" stroke={p.accent} strokeWidth={3} opacity={0.15 + 0.55 * pulse} />
-  </g>
-);
-
-/** Small parts scattered on the board so it reads as a real one: resistors, capacitors, vias and silkscreen marks. */
-const BoardDetail: React.FC<{ p: { ink: string; paper: string; dim: string }; avoid: (x: number, y: number) => boolean }> = ({ p, avoid }) => (
-  <g>
-    {Array.from({ length: 70 }, (_, i) => { const x = 80 + rnd(i * 3) * 1760, y = 60 + rnd(i * 3 + 1) * 960; if (avoid(x, y)) return null; const kind = Math.floor(rnd(i * 3 + 2) * 4), r = rnd(i * 7) > 0.5 ? 90 : 0;
-      return <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}>
-        {kind === 0 && <><rect x={-16} y={-7} width={32} height={14} fill="#1a1a1a" /><rect x={-16} y={-7} width={7} height={14} fill="#cfcfcf" /><rect x={9} y={-7} width={7} height={14} fill="#cfcfcf" /><text x={0} y={-14} textAnchor="middle" fontFamily={MONO} fontSize={12} fill={p.paper} opacity={0.6}>{`R${10 + i}`}</text></>}
-        {kind === 1 && <><rect x={-12} y={-8} width={24} height={16} fill="#b58b5a" /><rect x={-12} y={-8} width={5} height={16} fill="#d9d9d9" /><rect x={7} y={-8} width={5} height={16} fill="#d9d9d9" /><text x={0} y={-14} textAnchor="middle" fontFamily={MONO} fontSize={12} fill={p.paper} opacity={0.6}>{`C${i}`}</text></>}
-        {kind === 2 && <><circle r={7} fill={p.ink} /><circle r={3} fill="#0a2018" /></>}
-        {kind === 3 && <><circle r={16} fill="#2b2b2b" stroke="#888" strokeWidth={3} /><path d="M -10 0 H 10" stroke="#ddd" strokeWidth={3} /></>}
-      </g>; })}
-    {[[120, 110], [1800, 110], [120, 970], [1800, 970]].map(([x, y], i) => <g key={`h${i}`}><circle cx={x} cy={y} r={26} fill="#0a1f16" stroke={p.ink} strokeWidth={8} /></g>)}
-    <text x={150} y={1040} fontFamily={MONO} fontSize={18} fill={p.paper} opacity={0.5}>REV B  ·  4-LAYER  ·  2024</text>
-  </g>
-);
-
-const TraceFlow: React.FC<SceneProps> = ({ palette, at = 0, title = 'CPU', label = 'data in, every nanosecond', sub }) => {
-  const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette);
-  const glow = 0.5 + 0.5 * Math.sin(t * 6);
-  const avoid = (x: number, y: number) => (x > 700 && x < 1220 && y > 280 && y < 800) || (y > 950 && x > 400 && x < 1520) || TRACES.some((tr) => tr.some(([a, b], k) => k > 0 && Math.abs(y - b) < 30 && x > Math.min(a, tr[k - 1][0]) - 20 && x < Math.max(a, tr[k - 1][0]) + 20));
-  return (
-    <Stage bg={p.ground}>
-      <defs><filter id="cb-g"><feGaussianBlur stdDeviation={5} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <pattern id="cb-weave" width={24} height={24} patternUnits="userSpaceOnUse"><path d="M 0 12 H 24 M 12 0 V 24" stroke={p.ground2} strokeWidth={2} /></pattern>
-        <radialGradient id="cb-pool" cx="50%" cy="50%" r="60%"><stop offset={0} stopColor="#1d6a4a" /><stop offset={1} stopColor={p.ground} stopOpacity={0} /></radialGradient></defs>
-      <rect width={W} height={H} fill="url(#cb-weave)" />
-      <rect width={W} height={H} fill="url(#cb-pool)" />
-      <Cam zoom={1 + 0.05 * inOut(t / 5)}>
-        <BoardDetail p={p} avoid={avoid} />
-        {Array.from({ length: 16 }, (_, i) => <path key={`f${i}`} d={`M ${60 + i * 110} 1080 V ${880 - rnd(i) * 80} l 40 -40 H ${200 + i * 110}`} fill="none" stroke={p.dim} strokeWidth={3} opacity={0.7} />)}
-        {TRACES.map((tr, i) => <g key={i}><path d={tracePath(tr)} fill="none" stroke={p.ink} strokeWidth={10} strokeLinejoin="round" opacity={ramp(t, i * 0.06, 0.4)} />
-          <circle cx={tr[0][0]} cy={tr[0][1]} r={18} fill={p.ground} stroke={p.ink} strokeWidth={8} /></g>)}
-        {TRACES.map((tr, i) => [0, 0.5].map((o, k) => { const u = (t * 0.55 + o + rnd(i) * 0.5) % 1; if (t < 0.8) return null; const [x, y] = pAlong(tr, u);
-          return <circle key={`${i}-${k}`} cx={x} cy={y} r={11} fill={p.accent} filter="url(#cb-g)" />; }))}
-        <ChipPackage x={760} y={330} w={400} h={420} label={title} part={sub} p={p} id="tf" pulse={glow * ramp(t, 1, 0.5)} />
-      </Cam>
-      <text x={W / 2} y={1010} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.paper} opacity={ramp(t, 1.5, 0.5)}>{label}</text>
-    </Stage>
-  );
-};
-
-const ChipZoom: React.FC<SceneProps> = ({ palette, at = 0, items = ['POWER', 'CLOCK', 'DATA IN', 'DATA OUT', 'GROUND'], title = 'Inside the package', hero }) => {
-  const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette);
-  const z = lerp(0.75, 1.3, ramp(t, 0, 2.2, inOut));
-  const lid = 1 - ramp(t, 0.5, 0.8, inOut);
-  return (
-    <Stage bg={p.ground}>
-      <defs><filter id="cz-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx={0} dy={24} stdDeviation={24} floodColor="#000" floodOpacity={0.6} /></filter>
-        <radialGradient id="cz-pool" cx="40%" cy="50%" r="60%"><stop offset={0} stopColor="#1d6a4a" /><stop offset={1} stopColor={p.ground} stopOpacity={0} /></radialGradient></defs>
-      <rect width={W} height={H} fill="url(#cz-pool)" />
-      <Cam zoom={z} cx={W * 0.45}>
-        {Array.from({ length: 10 }, (_, i) => <g key={i}>
-          <rect x={590 + i * 56} y={200} width={26} height={40} rx={3} fill={p.ink} /><rect x={590 + i * 56} y={840} width={26} height={40} rx={3} fill={p.ink} />
-          <rect x={520} y={270 + i * 56} width={40} height={26} rx={3} fill={p.ink} /><rect x={1160} y={270 + i * 56} width={40} height={26} rx={3} fill={p.ink} /></g>)}
-        <rect x={560} y={240} width={600} height={600} rx={24} fill="#0e3324" stroke="#2c5a44" strokeWidth={6} filter="url(#cz-sh)" />
-        {Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * Math.PI * 2; return <line key={i} x1={860 + Math.cos(a) * 170} y1={540 + Math.sin(a) * 170} x2={860 + Math.cos(a) * 270} y2={540 + Math.sin(a) * 270} stroke="#c9b273" strokeWidth={1.5} opacity={0.5 * ramp(t, 0.8, 0.6)} />; })}
-        {hero ? <HeroImage href={hero} x={690} y={370} w={340} h={340} treat="none" id="cz-hero" />
-          : <DieShot x={690} y={370} size={340} t={t} accent={p.accent} reveal={ramp(t, 0.9, 1.4)} id="cz-die" />}
-        <g opacity={lid}><rect x={600} y={280} width={520} height={520} rx={16} fill="#1d1f23" stroke="#55595f" strokeWidth={3} />
-          <text x={860} y={560} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={90} fill={p.paper}>GPU</text></g>
-      </Cam>
-      {items.map((it, i) => { const on = ramp(t, 1.8 + i * 0.3, 0.3), y = 230 + i * 140;
-        return <g key={i} opacity={on}><line x1={1290} x2={1390} y1={y} y2={y} stroke={p.ink} strokeWidth={4} /><circle cx={1290} cy={y} r={10} fill={p.accent} />
-          <text x={1410} y={y + 14} fontFamily={MONO} fontWeight={700} fontSize={42} fill={p.paper}>{it}</text></g>; })}
-      <text x={90} y={130} fontFamily={GROT} fontWeight={700} fontSize={60} fill={p.paper} opacity={ramp(t, 0.2, 0.4)}>{title}</text>
-    </Stage>
-  );
-};
-
 // ------------------------------------------------------------------ Screen Walkthrough
 export const SCREEN_WALKTHROUGH: Look = { id: 'screen-walkthrough', title: 'App Walkthrough', fonts: { display: INTER, text: INTER, mono: MONO },
   palette: { ground: '#dfe4ec', ground2: '#c9d1dd', ink: '#1a1d24', paper: '#ffffff', accent: '#2f6df6', dim: '#8a93a3' }, feel: { ease: 'in-out', maxSpeed: 0.5 } };
@@ -436,7 +300,7 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = '~/projec
   );
 };
 
-export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS, HOLO_SPEC, CIRCUIT_FLOW, SCREEN_WALKTHROUGH];
+export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS, HOLO_SPEC, SCREEN_WALKTHROUGH];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
   'chart-story/line-reveal': LineReveal,
@@ -444,8 +308,6 @@ export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scope-maths/lissajous': Lissajous,
   'holo-spec/hud-scan': HudScan,
   'holo-spec/spec-panels': SpecPanels,
-  'circuit-flow/trace-flow': TraceFlow,
-  'circuit-flow/chip-zoom': ChipZoom,
   'screen-walkthrough/browser-walk': BrowserWalk,
   'screen-walkthrough/terminal-type': TerminalType,
 };
