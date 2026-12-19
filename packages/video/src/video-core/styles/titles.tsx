@@ -6,7 +6,7 @@
 //   Print Scroll         one long take across a printed sheet; letterpress words stamp in
 //   Neon Sign            neon letters flicker on; neon icons wired together
 import React from 'react';
-import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
 
@@ -71,7 +71,8 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
 export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Bold Grid', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#f4f2ee', ground2: '#e6e2da', ink: '#111111', paper: '#ffffff', accent: '#e3241b', dim: '#9a968e' }, feel: { ease: 'out', maxSpeed: 0.6 } };
 
-const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the signal\nfinds you', label = '02', sub = 'CHAPTER' }) => {
+/** `hero`: a photo set on the grid under the title (columns 6-12, lower third), black and white, wiped in from the left. */
+const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the signal\nfinds you', label = '02', sub = 'CHAPTER', hero }) => {
   const t = useT(at), p = usePalette(SWISS_GRID, palette);
   const cols = 12, gw = W / cols;
   const lines = title.split('\n');
@@ -88,17 +89,22 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
             opacity={ramp(t, 1.1 + i * 0.15, 0.25)} transform={`translate(${lerp(80, 0, ramp(t, 1.1 + i * 0.15, 0.45))} 0)`}>{l}</text>
         </g>
       ))}
+      {hero && <g clipPath={`inset(0 ${(1 - ramp(t, 1.3, 0.7, inOut)) * 100}% 0 0)`}>
+        <svg x={gw * 5} y={H * 0.6} width={gw * 6.5} height={H * 0.32} viewBox={`0 0 ${gw * 6.5} ${H * 0.32}`}>
+          <HeroImage href={hero} x={0} y={-H * 0.02 * ramp(t, 1.3, 3, inOut)} w={gw * 6.5} h={H * 0.36} fit="slice" treat="mono" id="sg-hero" /></svg></g>}
       <rect x={gw * 11} y={H * 0.84} width={gw * 0.6} height={gw * 0.6 * ramp(t, 1.6, 0.3, back)} fill={p.ink} />
     </Stage>
   );
 };
 
-const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], label = 'km', title = 'Distance to the Moon' }) => {
+/** `hero`: a photo of the thing counted, toned dark behind the right of the number so the figure still reads. */
+const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], label = 'km', title = 'Distance to the Moon', hero }) => {
   const t = useT(at), p = usePalette(SWISS_GRID, palette);
   const v = values[0] ?? 0, n = Math.round(v * ramp(t, 0.3, 1.6, inOut));
   const gw = W / 12;
   return (
     <Stage bg={p.ink}>
+      {hero && <g opacity={ramp(t, 0.1, 0.8)}><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="duotone" dark={p.ink} light="#8e8e8e" id="sg-num-hero" /></g>}
       {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 40 - 300 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : '#222'} />)}
       <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={300} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US')}</text>
       <text x={gw * 0.7} y={H * 0.5 + 110} fontFamily={MONO} fontWeight={700} fontSize={64} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
