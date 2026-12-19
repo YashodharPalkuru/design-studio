@@ -36,7 +36,7 @@ export const FINISH: Record<string, Finish> = {
   'holo-spec': { glow: 0.8, grain: 0.05, vignette: 0.55, drift: 0.5 },
   'circuit-flow': { glow: 0.6, grain: 0.05, vignette: 0.55, drift: 0.6, light: { x: 0.3, y: 0.2, color: '#fff1c4', op: 0.3 } },
   'screen-walkthrough': { grain: 0.03, vignette: 0.3, drift: 0.7, light: { x: 0.3, y: 0.1, color: '#ffffff', op: 0.2 } },
-  'blueprint-cutaway': { paper: 0.12, grain: 0.05, vignette: 0.45, glow: 0.3, drift: 0.5, light: { x: 0.35, y: 0.2, color: '#d8ecff', op: 0.2 } },
+  'blueprint-cutaway': { paper: 0.1, grain: 0.03, vignette: 0.1, drift: 0.3 },
   'heat-vision': { glow: 0.6, grain: 0.1, vignette: 0.5, drift: 0.4 },
   'laser-scan': { glow: 0.6, grain: 0.06, vignette: 0.55, drift: 0.5 },
   'archive-table': { paper: 0.15, vignette: 0.45, drift: 0.4, light: { x: 0.4, y: 0.3, color: '#ffe2b0', op: 0.35 } },
