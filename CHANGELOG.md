@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.19.2 (2026-12-19)
+
+@studio/video-core 0.19.2.
+
+Also released: @studio/video-math 0.19.2, @studio/video-geo 0.19.2.
+
+### Changed
+- Manga Action and History Comic: hero pictures fit their poses (red ball, puppet arm pieces)
+
 ## video 0.19.1 (2026-12-19)
 
 @studio/video-core 0.19.1.
