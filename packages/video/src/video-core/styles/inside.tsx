@@ -1,5 +1,5 @@
 // Inside and evidence family: how a thing works inside, what heat or a laser shows, and the record of the past.
-//   Blueprint Cutaway  line-art object, the shell peels away, numbered callouts; a dense spec sheet that fills
+//   (Blueprint Cutaway lives in cutaway.tsx)
 //   Heat Vision        a scene in false colour, hot spots bloom and are read out; cold vs hot side by side
 //   Laser Scan         a point cloud sweeps in, coloured by height; a measured distance between two points
 //   Archive Table      photos slide onto a lit table, a loupe reads a detail; an old document marked in red pencil
@@ -9,70 +9,6 @@ import { Img } from 'remotion';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif', HAND = '"Caveat", cursive';
-
-// ------------------------------------------------------------------ Blueprint Cutaway
-export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Inside View', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#0e2a4a', ground2: '#143a63', ink: '#e8f1ff', paper: '#ffffff', accent: '#ffb02e', dim: '#3f6a98' }, feel: { ease: 'in-out', maxSpeed: 0.2 } };
-
-const BlueGrid: React.FC<{ p: { ground2: string; dim: string } }> = ({ p }) => (
-  <g>{Array.from({ length: 49 }, (_, i) => <line key={`v${i}`} x1={i * 40} x2={i * 40} y1={0} y2={H} stroke={i % 5 ? p.ground2 : p.dim} strokeWidth={i % 5 ? 1 : 1.6} />)}
-    {Array.from({ length: 28 }, (_, i) => <line key={`h${i}`} x1={0} x2={W} y1={i * 40} y2={i * 40} stroke={i % 5 ? p.ground2 : p.dim} strokeWidth={i % 5 ? 1 : 1.6} />)}</g>
-);
-
-const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, items = ['Fan', 'Compressor', 'Combustor', 'Turbine', 'Nozzle'], title = 'Jet engine, cut away', hero }) => {
-  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette);
-  const peel = ramp(t, 0.8, 1.2, inOut), cx = 900, cy = 610;
-  // engine sections along x, each a part number
-  const parts = [[380, 520, 240], [540, 760, 170], [780, 980, 150], [1000, 1180, 170], [1200, 1400, 130]];
-  return (
-    <Stage bg={p.ground}>
-      <BlueGrid p={p} />
-      <Cam zoom={1 + 0.06 * inOut(t / 6)} cx={cx + 60}>
-        {hero && <HeroImage href={hero} x={330} y={cy - 330} w={1120} h={660} treat="blueprint" light={p.ink} id="ca-hero" opacity={peel} />}
-        <g fill="none" stroke={p.ink} strokeWidth={4} opacity={hero ? 1 - peel : 1}>
-          {/* inner parts, shown as the shell peels */}
-          {parts.map(([x1, x2, r], i) => <g key={i} opacity={peel}>
-            <rect x={x1} y={cy - r * 0.7} width={x2 - x1} height={r * 1.4} rx={10} />
-            {Array.from({ length: 6 }, (_, k) => <line key={k} x1={x1 + ((x2 - x1) * (k + 0.5)) / 6} x2={x1 + ((x2 - x1) * (k + 0.5)) / 6} y1={cy - r * 0.68} y2={cy + r * 0.68} strokeWidth={2} />)}
-          </g>)}
-          <line x1={330} x2={1450} y1={cy} y2={cy} strokeDasharray="20 10 4 10" strokeWidth={2} />
-          {/* outer shell: top half peels up and away */}
-          <path d={`M 360 ${cy} C 360 ${cy - 300} 600 ${cy - 280} 900 ${cy - 250} S 1400 ${cy - 170} 1440 ${cy - 130} L 1440 ${cy}`} opacity={1 - 0.7 * peel} strokeDasharray={peel > 0.5 ? '14 12' : undefined} strokeWidth={5} />
-          <path d={`M 360 ${cy} C 360 ${cy + 300} 600 ${cy + 280} 900 ${cy + 250} S 1400 ${cy + 170} 1440 ${cy + 130} L 1440 ${cy}`} strokeWidth={5} />
-        </g>
-        {items.map((it, i) => { const [x1, x2, r] = parts[i] ?? parts[0], mx = (x1 + x2) / 2, on = ramp(t, 1.8 + i * 0.35, 0.3, back), up = i % 2 === 0;
-          const ly = up ? cy - 300 : cy + 330;
-          return <g key={i} opacity={clamp(on)}>
-            <line x1={mx} y1={up ? cy - r * 0.7 : cy + r * 0.7} x2={mx} y2={up ? ly + 20 : ly - 50} stroke={p.accent} strokeWidth={3} />
-            <circle cx={mx} cy={ly - (up ? 14 : -14) - 14} r={30} fill={p.accent} />
-            <text x={mx} y={ly - (up ? 14 : -14) - 3} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={32} fill={p.ground}>{i + 1}</text>
-            <text x={mx} y={up ? ly - 70 : ly + 50} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={40} fill={p.ink}>{it}</text>
-          </g>; })}
-      </Cam>
-      <text x={80} y={110} fontFamily={GROT} fontWeight={700} fontSize={56} fill={p.ink}>{title}</text>
-      <text x={80} y={155} fontFamily={MONO} fontSize={26} fill={p.ink} opacity={0.6}>{'DWG 01 · NOT TO SCALE'}</text>
-    </Stage>
-  );
-};
-
-const SpecSheet: React.FC<SceneProps> = ({ palette, at = 0, items = ['THRUST|330 kN', 'BYPASS|10 : 1', 'TURBINE ENTRY|1,700 °C', 'BLADES|66', 'WEIGHT|7.5 t', 'FAN|3.0 m'], title = 'Spec sheet', label = 'illustrative values' }) => {
-  // each item is "NAME|value"; the demo values are placeholders, a video passes its own checked numbers
-  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette);
-  return (
-    <Stage bg={p.ground}>
-      <BlueGrid p={p} />
-      <text x={120} y={160} fontFamily={GROT} fontWeight={700} fontSize={72} fill={p.ink}>{title}</text>
-      <text x={120} y={210} fontFamily={MONO} fontSize={28} fill={p.ink} opacity={0.6}>{label}</text>
-      {items.map((item, i) => { const [it, val = '—'] = item.split('|'), col = i % 3, row = Math.floor(i / 3), x = 120 + col * 580, y = 300 + row * 330, on = ramp(t, 0.3 + i * 0.22, 0.35);
-        return <g key={i} opacity={on} transform={`translate(${x} ${y + lerp(30, 0, on)})`}>
-          <rect width={540} height={290} fill="none" stroke={p.ink} strokeWidth={3} />
-          <line x1={0} x2={540} y1={70} y2={70} stroke={p.dim} strokeWidth={2} />
-          <text x={24} y={48} fontFamily={MONO} fontWeight={700} fontSize={30} fill={p.ink} opacity={0.75}>{`${String(i + 1).padStart(2, '0')} ${it}`}</text>
-          <text x={24} y={200} fontFamily={GROT} fontWeight={700} fontSize={96} fill={i === 2 ? p.accent : p.ink}>{val}</text>
-        </g>; })}
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ Heat Vision
 export const HEAT_VISION: Look = { id: 'heat-vision', title: 'Heat Vision', fonts: { display: MONO, text: INTER, mono: MONO },
@@ -332,10 +268,8 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
   );
 };
 
-export const INSIDE_LOOKS = [BLUEPRINT_CUTAWAY, HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_REPORT];
+export const INSIDE_LOOKS = [HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_REPORT];
 export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
-  'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
-  'blueprint-cutaway/spec-sheet': SpecSheet,
   'heat-vision/heat-reveal': HeatReveal,
   'heat-vision/heat-compare': HeatCompare,
   'laser-scan/point-sweep': PointSweep,
