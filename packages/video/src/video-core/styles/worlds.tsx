@@ -14,7 +14,7 @@ const shade = (h: string, k: number) => { const [r, g, b] = hexRgb(h); const f =
 
 // ------------------------------------------------------------------ Scale Zoom
 export const SCALE_ZOOM: Look = { id: 'scale-zoom', title: 'Size Zoom', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#1b1f3b', ground2: '#2a2f57', ink: '#f4f1ea', paper: '#ffffff', accent: '#ffcf5c', dim: '#7d84b8' }, feel: { ease: 'in-out', maxSpeed: 0.3 } };
+  palette: { ground: '#1d2052', ground2: '#252a63', ink: '#fff4e2', paper: '#fff4e2', accent: '#ffc84a', dim: '#9298d4' }, feel: { ease: 'overshoot', maxSpeed: 0.25 } };
 
 const FLAT = ['#ff8a65', '#ffcf5c', '#7ed6a5', '#6ec3ff', '#c49bff', '#ff9ec7', '#9fe0d0'];
 const sizeText = (m: number) => m < 0.01 ? `${+(m * 1000).toPrecision(2)} mm` : m < 1 ? `${+(m * 100).toPrecision(2)} cm` : m < 1000 ? `${+m.toPrecision(3)} m` : `${Math.round(m / 1000).toLocaleString('en-IN')} km`;
@@ -207,7 +207,7 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
 
 // ------------------------------------------------------------------ Manga Action
 export const MANGA_ACTION: Look = { id: 'manga-action', title: 'Manga Action', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#fbfaf7', ground2: '#d9d7d2', ink: '#0d0d0d', paper: '#ffffff', accent: '#e02424', dim: '#8d8b86' }, feel: { ease: 'stepped', maxSpeed: 0.6 } };
+  palette: { ground: '#f2efe6', ground2: '#d9d5ca', ink: '#131313', paper: '#f2efe6', accent: '#ef3d22', dim: '#8d8b86' }, feel: { ease: 'overshoot', maxSpeed: 0.3 } };
 
 /** Focus lines: thin black wedges from the frame edge toward a clear centre; re-drawn on twos. */
 const FocusLines: React.FC<{ cx: number; cy: number; r: number; seed: number; ink: string; n?: number }> = ({ cx, cy, r, seed, ink, n = 140 }) => (
