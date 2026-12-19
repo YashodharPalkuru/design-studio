@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
 import { loadFonts } from '../fonts.ts';
 import type { Look, SceneProps } from './shared.tsx';
+import { Pace } from './shared.tsx';
 import { SCENE_CATALOG, STYLE_ALIASES } from './catalog.ts';
 import { Finished, finishOf, type Finish } from './finish.tsx';
 import { TITLE_LOOKS, TITLE_COMPONENTS } from './titles.tsx';
@@ -65,5 +66,6 @@ export const StyleScene: React.FC<{ scene: string; props?: SceneProps; /** The s
   const def = sceneOf(style, id);
   if (!def) return <AbsoluteFill style={{ background: '#c62828', color: '#fff', fontSize: 48, padding: 80 }}>unknown style scene: {scene}</AbsoluteFill>;
   const C = def.Component;
-  return <Finished finish={finishOf(def.style, finish, def.id)}><C {...(props ?? {})} /></Finished>;
+  const pace = props?.pace && props.pace > 0 ? props.pace : 1;
+  return <Pace.Provider value={pace}><Finished finish={finishOf(def.style, finish, def.id)}><C {...(props ?? {})} /></Finished></Pace.Provider>;
 };
