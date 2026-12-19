@@ -4,6 +4,18 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.14.0 (2026-12-19)
+
+@studio/video-core 0.14.0.
+
+Also released: @studio/video-math 0.14.0, @studio/video-geo 0.14.0.
+
+### Changed
+- Blueprint Cutaway rebuilt to its spec: warm gridded paper, black ink in line tiers, light flat greys, one orange accent. Cutaway callouts = section plane sweeps across a kettle, cut faces hatch, current runs to the coil and floods it, labels write on from pin dots. Spec sheet = the kettle lifts apart layer by layer with numbered leaders and a dimension line. Moved to styles/cutaway.tsx.
+- Circuit Flow lift: new Power path scene (current travels connector to chip through real parts, camera rides it then pulls back); trace and chip scenes rebuilt with real board parts, lit copper and silkscreen names. Circuit Flow moved to styles/circuit.tsx.
+- Holo Spec rebuilt: a dense quad-drone wireframe turns on a glowing pad; a scan plane grows it from the pad; oversized target boxes snap onto parts and flash; values scramble and lock right to left, turn warm and dock on a side rail; the shell lifts off the battery; a loupe enlarges a motor. Moved to styles/holo.tsx.
+- Screen Walkthrough rebuilt: the product's window floats on a calm desktop with a soft shadow; our own pixel mascot hops down a task list and ticks each row; cursor presses on click; keystroke, chapter and frosted caption pills; spotlight freeze on the count. Terminal: typed build, time-lapse output with a speed tag while the idle editor softens, mascot cheers at the end. Moved to styles/screen.tsx.
+
 ## video 0.13.1 (2026-12-19)
 
 @studio/video-core 0.13.1.
