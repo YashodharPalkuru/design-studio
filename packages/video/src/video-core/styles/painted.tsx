@@ -393,8 +393,8 @@ const Label: React.FC<{ x: number; y: number; title?: string; sub?: string; u: n
         {k > 0.95 && <circle cx={lead[0]} cy={lead[1]} r={12} fill={accent} stroke={ink} strokeWidth={5} />}
       </g>}
       <g filter="url(#pt-halo)" transform={`translate(0 ${(1 - k) * 18})`}>
-        {title && <text x={x} y={y} textAnchor={anchor} fontFamily={SERIF} fontSize={size} fill={ink}>{title}</text>}
-        {sub && <text x={x} y={y + size * 0.78} textAnchor={anchor} fontFamily={SANS} fontWeight={500} fontSize={42} fill={ink} opacity={0.92}>{sub}</text>}
+        {title && <text x={x} y={y} textAnchor={anchor} fontFamily={SERIF} fontSize={size} fill={ink} stroke={ink} strokeWidth={size * 0.022} strokeLinejoin="round">{title}</text>}
+        {sub && <text x={x} y={y + size * 0.78} textAnchor={anchor} fontFamily={SANS} fontWeight={600} fontSize={44} fill={ink}>{sub}</text>}
       </g>
     </g>
   );
@@ -554,7 +554,7 @@ const tmpCanvas = () => { if (!tmp) { tmp = document.createElement('canvas'); tm
 
 const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma tells the story', sub = 'under the village banyan, after dark' }) => {
   const p = usePalette(PAINTED, palette), t = useT(at), S = 1.2;
-  const grow = inOut((t - 0.6) / 2.6), flick = 1 + 0.04 * Math.sin(t * 13) + 0.03 * Math.sin(t * 7.3 + 1);
+  const grow = inOut((t - 0.1) / 2.6), flick = 1 + 0.04 * Math.sin(t * 13) + 0.03 * Math.sin(t * 7.3 + 1);
   const zoom = lerp(1.0, 1.08, inOut(t / 5.5)), cx = 1000, cy = 600;
   const labelU = tramp(t, 3.4, 0.7);
   return (
@@ -562,7 +562,7 @@ const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma
       <Canvas draw={(c) => {
         const night = painting('night-dark', W, H, S, paintNight(false)), day = painting('night-lit', W, H, S, paintNight(true));
         const v = blit(c, night, S, W, H, cx, cy, zoom);
-        const [lx, ly] = toScreen(v, 1190, 720), r = (40 + 640 * grow) * flick * zoom;
+        const [lx, ly] = toScreen(v, 1190, 720), r = (190 + 520 * grow) * flick * zoom;
         if (r > 2) {
           const tc = tmpCanvas().getContext('2d', { willReadFrequently: true })!; tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, W, H);
           blit(tc, day, S, W, H, cx, cy, zoom);
@@ -572,7 +572,7 @@ const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma
           c.drawImage(tmpCanvas(), 0, 0);
           c.save(); c.globalCompositeOperation = 'screen'; const g2 = c.createRadialGradient(lx, ly, 0, lx, ly, r * 0.6); g2.addColorStop(0, `rgba(255,170,70,${(0.35 * grow).toFixed(3)})`); g2.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H); c.restore();
         }
-        const fh = (26 + 6 * Math.sin(t * 11)) * zoom * clamp(0.3 + grow * 2);
+        const fh = (26 + 6 * Math.sin(t * 11)) * zoom * clamp(0.7 + grow * 2);
         c.save(); c.translate(lx, ly - 4 * zoom); const fg = c.createRadialGradient(0, -fh * 0.4, 0, 0, -fh * 0.4, fh * 1.6); fg.addColorStop(0, 'rgba(255,236,170,0.9)'); fg.addColorStop(1, 'rgba(255,160,60,0)'); c.fillStyle = fg; c.fillRect(-fh * 2, -fh * 2.2, fh * 4, fh * 3);
         c.beginPath(); c.moveTo(-fh * 0.28, 0); c.quadraticCurveTo(-fh * 0.3, -fh * 0.6, Math.sin(t * 6) * fh * 0.12, -fh); c.quadraticCurveTo(fh * 0.3, -fh * 0.6, fh * 0.28, 0); c.closePath(); c.fillStyle = '#ffd77a'; c.fill(); c.restore();
       }} />
@@ -623,7 +623,7 @@ const paintValley = (c: Ctx) => {
 
 const WidePan: React.FC<SceneProps> = ({ palette, at = 0, items = ['Rain on the hills', 'The river fills', 'The paddy turns green'] }) => {
   const p = usePalette(PAINTED, palette), t = useT(at);
-  const u = inOut((t - 0.3) / 5.2), cx = lerp(960, 1760, u), sx = cx - 960;
+  const u = inOut((t - 0.3) / 5.2), cx = lerp(960, 1900, u), sx = cx - 960;
   const stops: [number, number, number][] = [[520, 300, 0.4], [1320, 720, 2.1], [2240, 640, 4.0]];
   return (
     <AbsoluteFill style={{ background: p.ground }}>
