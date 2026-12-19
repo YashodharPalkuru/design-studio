@@ -51,13 +51,45 @@ const drone = (lift: number, spin: number): Seg[] => {
     for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.4; segs.push([[m[0] + Math.cos(a) * 0.12, BODY_Y - 0.12, m[2] + Math.sin(a) * 0.12], [m[0] + Math.cos(a) * 0.55, BODY_Y - 0.02, m[2] + Math.sin(a) * 0.55], `guard${i}`]); }
     const s = spin * (i % 2 ? -1 : 1) + i;
     for (const k of [0, Math.PI]) { const a = s + k; segs.push([[m[0], BODY_Y + 0.03, m[2]], [m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], `prop${i}`], [[m[0] + Math.cos(a) * 0.5, BODY_Y + 0.03, m[2] + Math.sin(a) * 0.5], [m[0] + Math.cos(a + 0.18) * 0.42, BODY_Y + 0.03, m[2] + Math.sin(a + 0.18) * 0.42], `prop${i}`]); }
-    segs.push([[m[0], BODY_Y - 0.14, m[2]], [m[0] * 0.92, 0, m[2] * 0.92], 'legs']);
   });
+  // landing skids: two rails on struts under the frame
+  for (const sx of [-0.34, 0.34]) {
+    segs.push([[sx, 0.04, -0.55], [sx, 0.04, 0.55], 'legs'], [[sx, 0.04, 0.55], [sx * 0.9, 0.1, 0.66], 'legs'], [[sx, 0.04, -0.55], [sx * 0.9, 0.1, -0.66], 'legs']);
+    for (const z of [-0.32, 0.32]) segs.push([[sx, 0.04, z], [sx * 0.7, BODY_Y - 0.2, z * 0.8], 'legs']);
+  }
   // camera gimbal under the nose: a wire sphere and its lens
   const g: V3 = [0, BODY_Y - 0.32, 0.55];
   segs.push(...ring(g, 0.13, 16, 'camera'), ...ring(g, 0.13, 16, 'camera', 'x'), ...ring(g, 0.13, 16, 'camera', 'z'), ...ring([g[0], g[1], g[2] + 0.12], 0.06, 12, 'camera', 'z'));
   segs.push([[0, BODY_Y - 0.17, 0.5], [0, g[1] + 0.13, 0.55], 'camera']);
   return segs;
+};
+
+type Quad = [V3, V3, V3, V3, string];
+/** The six faces of a box, for the translucent "solid" pass. */
+const boxFaces = (c: V3, s: V3, part: string): Quad[] => {
+  const [x, y, z] = c, [a, b, d] = s, P = (i: number, j: number, k: number): V3 => [x + i * a, y + j * b, z + k * d];
+  return [[P(-1, 1, -1), P(1, 1, -1), P(1, 1, 1), P(-1, 1, 1), part], [P(-1, -1, -1), P(1, -1, -1), P(1, -1, 1), P(-1, -1, 1), part],
+    [P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1), part], [P(-1, -1, -1), P(1, -1, -1), P(1, 1, -1), P(-1, 1, -1), part],
+    [P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), P(1, -1, 1), part], [P(-1, -1, -1), P(-1, 1, -1), P(-1, 1, 1), P(-1, -1, 1), part]];
+};
+const droneFaces = (lift: number): Quad[] => [
+  ...boxFaces([0, BODY_Y + lift, 0], [0.42, 0.14, 0.62], 'shell'), ...boxFaces([0, BODY_Y - 0.02, 0], [0.3, 0.09, 0.46], 'battery'),
+  ...boxFaces([0, BODY_Y - 0.17, 0], [0.38, 0.03, 0.56], 'frame'),
+  ...ARMS.flatMap(([ax, , az]): Quad[] => { const n = Math.hypot(ax, az), ux = ax / n, uz = az / n, w = 0.05;
+    return [[[ax * 0.3 - uz * w, BODY_Y - 0.06, az * 0.45 + ux * w], [ax - uz * w, BODY_Y - 0.06, az + ux * w], [ax + uz * w, BODY_Y - 0.06, az - ux * w], [ax * 0.3 + uz * w, BODY_Y - 0.06, az * 0.45 - ux * w], 'arm']]; })];
+/** Translucent faces, far to near: the hologram reads as a volume, not only lines. `solid` (0-1) fills it in. */
+const Faces: React.FC<{ quads: Quad[]; pr: Proj; p: Palette; solid?: number; hot?: string[]; dimmed?: string[] }> = ({ quads, pr, p, solid = 0, hot = [], dimmed = [] }) => {
+  const q = quads.map((f) => { const pts = f.slice(0, 4).map((v) => pr(v as V3)); return { part: f[4], pts, z: pts.reduce((s, v) => s + v[2], 0) / 4 }; }).sort((a, b) => b.z - a.z);
+  return <g>{q.map((f, i) => { const isHot = hot.includes(f.part), o = dimmed.includes(f.part) ? 0.02 : (isHot ? 0.22 : 0.07) + solid * 0.16;
+    return <path key={i} d={`M${f.pts.map((v) => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join('L')}Z`} fill={isHot ? HOT : p.ink} opacity={o} stroke="none" />; })}</g>;
+};
+/** Scan lines and a slow interference band over the projection. */
+const Interference: React.FC<{ t: number; p: Palette; y0?: number; y1?: number }> = ({ t, p, y0 = 220, y1 = 1000 }) => {
+  const band = y0 + ((t * 260) % (y1 - y0 + 200)) - 100;
+  return <g pointerEvents="none">
+    {Array.from({ length: Math.floor((y1 - y0) / 6) }, (_, i) => <line key={i} x1={0} x2={W} y1={y0 + i * 6} y2={y0 + i * 6} stroke={p.ground} strokeWidth={1.5} opacity={0.22} />)}
+    <rect x={0} y={band} width={W} height={40} fill={p.ink} opacity={0.045} />
+  </g>;
 };
 
 /** Camera: yaw (turn), pitch (look down), distance; returns a projector to screen. */
@@ -70,7 +102,7 @@ const projector = (yaw: number, pitch: number, cx: number, cy: number, scale: nu
 
 type Proj = ReturnType<typeof projector>;
 /** Draws the model: depth-faded lines in three brightness buckets plus a soft glow; parts in `hot` near-white. */
-const Wire: React.FC<{ segs: Seg[]; pr: Proj; p: Palette; id: string; scan?: number; hot?: string[]; dimmed?: string[]; glow?: boolean }> = ({ segs, pr, p, id, scan = 99, hot = [], dimmed = [] , glow = true }) => {
+const Wire: React.FC<{ segs: Seg[]; pr: Proj; p: Palette; id: string; scan?: number; hot?: string[]; dimmed?: string[]; glow?: boolean; flicker?: number }> = ({ segs, pr, p, id, scan = 99, hot = [], dimmed = [] , glow = true, flicker = 1 }) => {
   const buckets: string[] = ['', '', ''], hots: string[] = [];
   for (const [a, b, part] of segs) {
     if (Math.min(a[1], b[1]) > scan) continue;
@@ -81,11 +113,11 @@ const Wire: React.FC<{ segs: Seg[]; pr: Proj; p: Palette; id: string; scan?: num
   }
   const all = buckets.join('');
   return (
-    <g fill="none" strokeLinecap="round">
-      {glow && <path d={all} stroke={p.ink} strokeWidth={7} opacity={0.18} filter={`url(#${id}-blur)`} />}
-      <path d={buckets[0]} stroke={p.dim} strokeWidth={1.6} opacity={0.9} />
-      <path d={buckets[1]} stroke={p.ink} strokeWidth={1.8} opacity={0.75} />
-      <path d={buckets[2]} stroke={p.ink} strokeWidth={2.4} />
+    <g fill="none" strokeLinecap="round" opacity={flicker}>
+      {glow && <path d={all} stroke={p.ink} strokeWidth={10} opacity={0.2} filter={`url(#${id}-blur)`} />}
+      <path d={buckets[0]} stroke={p.dim} strokeWidth={2.2} opacity={0.95} />
+      <path d={buckets[1]} stroke={p.ink} strokeWidth={2.4} opacity={0.8} />
+      <path d={buckets[2]} stroke={p.ink} strokeWidth={3.2} />
       {hots.length > 0 && <><path d={hots.join('')} stroke={HOT} strokeWidth={8} opacity={0.35} filter={`url(#${id}-blur)`} /><path d={hots.join('')} stroke={HOT} strokeWidth={2.6} /></>}
     </g>
   );
@@ -160,7 +192,8 @@ const Lock: React.FC<{ b: { x0: number; y0: number; x1: number; y1: number; cx: 
 };
 const Leader: React.FC<{ x: number; y: number; tx: number; ty: number; on: number; p: Palette }> = ({ x, y, tx, ty, on, p }) => {
   if (on <= 0) return null; const k = clamp(on), mx = tx - (ty > y ? -1 : 1) * 0 - 60, midx = lerp(x, mx, k), midy = lerp(y, ty, k);
-  return <g><circle cx={x} cy={y} r={10} fill="none" stroke={p.ink} strokeWidth={2.5} /><path d={`M ${x} ${y} L ${midx} ${midy} ${k >= 1 ? `H ${tx}` : ''}`} fill="none" stroke={p.ink} strokeWidth={2} /></g>;
+  const d = `M ${x} ${y} L ${midx} ${midy} ${k >= 1 ? `H ${tx}` : ''}`;
+  return <g fill="none"><path d={d} stroke={p.ground} strokeWidth={8} opacity={0.85} /><circle cx={x} cy={y} r={10} stroke={p.ink} strokeWidth={2.5} /><circle cx={x} cy={y} r={3.5} fill={p.ink} /><path d={d} stroke={p.ink} strokeWidth={2.2} /></g>;
 };
 
 // ------------------------------------------------------------------ HUD scan
@@ -180,7 +213,9 @@ const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', sub 
       <rect width={W} height={H} fill={`url(#${id}-room)`} />
       <Dots p={p} t={t} />
       <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
-      <Wire segs={segs} pr={pr} p={p} id={id} scan={scan} hot={t > 3.3 ? ['battery'] : t > locks[0] && t < locks[0] + 0.5 ? ['camera'] : []} dimmed={lift > 0.05 ? ['shell'] : []} />
+      {scan > 1 && <Faces quads={droneFaces(lift)} pr={pr} p={p} solid={ramp(t, 1.2, 0.4) * (1 - ramp(t, 1.7, 0.6)) + 0.4 * ramp(t, 3.3, 0.5)} hot={t > 3.3 ? ['battery'] : []} dimmed={lift > 0.05 ? ['shell'] : []} />}
+      <Wire segs={segs} pr={pr} p={p} id={id} scan={scan} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} hot={t > 3.3 ? ['battery'] : t > locks[0] && t < locks[0] + 0.5 ? ['camera'] : []} dimmed={lift > 0.05 ? ['shell'] : []} />
+      <Interference t={t} p={p} />
       {scan < 1.09 && (() => { const d = Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * Math.PI * 2, [x, y] = pr([Math.cos(a) * 1.9, scan, Math.sin(a) * 1.9]); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('');
           return <g fill="none"><path d={d} stroke={HOT} strokeWidth={2} opacity={0.6} /><path d={d} stroke={p.ink} strokeWidth={10} opacity={0.15} filter={`url(#${id}-blur)`} /></g>; })()}
       {targets.map((b, i) => <Lock key={i} b={b} t={t} at={locks[i]} p={p} />)}
@@ -198,15 +233,16 @@ const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', sub 
 // ------------------------------------------------------------------ Spec panels
 const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', items = ['Top speed|68 km/h', 'Range|12 km', 'Weight|895 g', 'Rotor|22 cm'] }) => {
   const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'sp', frame = Math.round(t * 30);
-  const cx = 720, cy = 650, yaw = -0.4 + t * 0.32, pitch = 0.5;
-  const segs = drone(0, t * 9), pr = projector(yaw, pitch, cx, cy, 310);
+  const cx = 700, cy = 610, yaw = -0.4 + t * 0.32, pitch = 0.5;
+  const segs = drone(0, t * 9), pr = projector(yaw, pitch, cx, cy, lerp(250, 268, ramp(t, 0, 5, inOut)));
   const parts = ['motor1', 'guard2', 'battery', 'prop3'], parsed = items.map((s) => s.split('|'));
   const when = (i: number) => 0.5 + i * 0.85, railX = 1440;
   const cur = Math.max(0, Math.min(parts.length - 1, Math.floor((t - 0.5) / 0.85)));
   const b = bboxOf(segs, pr, parts[cur]);
   // loupe: the same model, closer, around one motor
   const loupeOn = ramp(t, 2.4, 0.5), lx = 1230, ly = 830, lr = 140;
-  const m = ARMS[0], lpr = projector(yaw, pitch, lx, ly, 900), mc = lpr([m[0], BODY_Y, m[2]]);
+  const prAt = projector(-0.4 + 2.4 * 0.32, pitch, cx, cy, 260), mi = ARMS.map((v, i) => [prAt([v[0], BODY_Y, v[2]])[0], i]).sort((u, v) => v[0] - u[0])[0][1], m = ARMS[mi], lpr = projector(yaw, pitch, lx, ly, 900), mc = lpr([m[0], BODY_Y, m[2]]);
+  const mc0 = pr([m[0], BODY_Y, m[2]]);
   const lprC = projector(yaw, pitch, lx + (lx - mc[0]), ly + (ly - mc[1]), 900);
   return (
     <Stage bg={p.ground}>
@@ -214,14 +250,17 @@ const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', i
       <rect width={W} height={H} fill={`url(#${id}-room)`} />
       <Dots p={p} t={t} />
       <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
-      <Wire segs={segs} pr={pr} p={p} id={id} hot={t > 0.5 ? [parts[cur]] : []} />
+      <Faces quads={droneFaces(0)} pr={pr} p={p} hot={t > 0.5 ? [parts[cur]] : []} />
+      <Wire segs={segs} pr={pr} p={p} id={id} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} hot={t > 0.5 ? [parts[cur]] : []} />
+      <Interference t={t} p={p} />
       <Lock b={b} t={t} at={when(cur)} p={p} />
       <Leader x={b.cx} y={b.cy} tx={railX} ty={230 + cur * 190 + 66} on={ramp(t, when(cur) + 0.2, 0.4, (u) => u) * (1 - ramp(t, when(cur) + 0.75, 0.1))} p={p} />
       {parsed.map(([n, v], i) => <Card key={i} x={railX} y={230 + i * 190} name={n} value={v ?? ''} on={ramp(t, when(i) + 0.5, 0.3)} t={t} at={when(i) + 0.55} frame={frame} p={p} />)}
+      {loupeOn > 0 && <path d={`M ${mc0[0]} ${mc0[1]} L ${lx - lr * 0.7} ${ly - lr * 0.7}`} stroke={p.ink} strokeWidth={2} strokeDasharray="6 6" opacity={loupeOn * 0.8} fill="none" />}
       {loupeOn > 0 && <g opacity={loupeOn}>
         <defs><clipPath id={`${id}-loupe`}><circle cx={lx} cy={ly} r={lr * loupeOn} /></clipPath></defs>
         <circle cx={lx} cy={ly} r={lr * loupeOn} fill={p.ground} opacity={0.92} />
-        <g clipPath={`url(#${id}-loupe)`}><Wire segs={segs.filter((s) => s[2].endsWith('0'))} pr={lprC} p={p} id={id} glow={false} /></g>
+        <g clipPath={`url(#${id}-loupe)`}><Wire segs={segs.filter((s) => s[2].endsWith(String(mi)) || s[2] === 'arm')} pr={lprC} p={p} id={id} glow={false} /></g>
         <circle cx={lx} cy={ly} r={lr * loupeOn} fill="none" stroke={p.ink} strokeWidth={2.5} />
         <text x={lx} y={ly - lr - 16} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={p.ink} letterSpacing={2}>ZOOM ×3</text>
       </g>}
