@@ -4,6 +4,21 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.17.0 (2026-12-19)
+
+@studio/video-core 0.17.0.
+
+Also released: @studio/video-math 0.17.0, @studio/video-geo 0.17.0.
+
+### Added
+- signature scenes on real material for 3D Map (orbit-dive, line-ignites, cut-open, pillars on USGS and NOAA elevation), Metro Map (pen-tip, interchange-drop, under-water, you-are-here on a paper sheet with depth of field), Archive Desk (negative-develops, line-lights-up, two-records, table-index: scans passed as `images` on a backlit table with a 2.5× magnifier) and Laser Scan (photo-to-points, canopy-peel, condense, section-cut on USGS elevation samples). A shared WebGL relief renderer draws lit terrain and point clouds under one camera with the SVG overlay.
+
+### Changed
+- Blueprint Cutaway gains the layer-lift signature scene (a phone in six layers).
+- Circuit Flow gains the map-board signature scene.
+- Holo Spec gains three signature scenes: target-lock, rolling-value and local-explode.
+- Screen Walkthrough gains the spotlight-freeze signature scene.
+
 ## video 0.16.0 (2026-12-19)
 
 @studio/video-core 0.16.0.
