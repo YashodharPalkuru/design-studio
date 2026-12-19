@@ -10,6 +10,7 @@ export type Look = { id: string; title: string; palette: Palette; fonts: { displ
 
 /** Every scene takes these: colours from the host, a start offset (seconds) and its own words. */
 export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string; /** Real pictures (paths or URLs) for styles built on photos; without them the scene draws stand-ins. */ images?: string[];
+  /** Playback speed of the whole scene for calmer channels: 0.5 plays it at half speed (give the shot twice the scene's length). Default 1. */ pace?: number;
   /** The hero object as a real or generated cut-out (PNG with transparency, or a photo): scenes with a hero spot draw it there in the style's treatment instead of their built-in drawing. */ hero?: string };
 
 export const W = 1920, H = 1080;
@@ -27,7 +28,9 @@ export const ramp = (t: number, at: number, d = 0.5, e: (u: number) => number = 
 export const rnd = (i: number) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 
 /** Seconds since this scene started (frame / fps − at). */
-export const useT = (at = 0) => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return f / fps - at; };
+/** How fast a library scene plays: 1 as designed, 0.5 half speed (every move and reveal takes twice as long). */
+export const Pace = React.createContext(1);
+export const useT = (at = 0) => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return (f / fps) * React.useContext(Pace) - at; };
 export const usePalette = (look: Look, over?: Partial<Palette>): Palette => ({ ...look.palette, ...(over ?? {}) });
 
 /** A full-frame SVG stage in 1920x1080 units. */
