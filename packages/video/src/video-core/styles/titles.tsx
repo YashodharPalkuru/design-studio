@@ -200,7 +200,7 @@ const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0
 
 // ------------------------------------------------------------------ Print Scroll
 export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey', fonts: { display: SERIF, text: INTER, mono: MONO },
-  palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#1d1a16', paper: '#f7f0df', accent: '#c4412b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
+  palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#16171b', paper: '#ede5cd', accent: '#c4332b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
 
 const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock in orbit', 'A signal at light speed', 'A delay you can measure', 'A position, to metres'] }) => {
   const t = useT(at), p = usePalette(PRINT_SCROLL, palette);

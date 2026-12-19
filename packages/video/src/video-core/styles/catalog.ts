@@ -118,3 +118,22 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'laser-scan', id: 'condense', title: 'Condense', fits: 'measured data becoming a model: a cliff, a street, a hillside', intents: ['reveal', 'focus'], seconds: 5, hits: [3.4, 3.6, 3.95, 4.3] },
   { family: 'inside', style: 'laser-scan', id: 'section-cut', title: 'Section cut', fits: 'a real height or depth: a levee, a valley, a road cut', intents: ['focus', 'compare'], seconds: 5, hits: [1.0, 4.0] },
 );
+// Signature scenes, one per signature, for print-scroll, history-comic, neon-sign and secret-agent.
+SCENE_CATALOG.push(
+  { family: 'titles', style: 'print-scroll', id: 'sky-carved-open', title: 'Sky carved open', fits: 'a dawn, a first day, a beginning', intents: ['establish', 'section'], seconds: 6 },
+  { family: 'titles', style: 'print-scroll', id: 'one-red-waking', title: 'One red waking', fits: 'things appearing across a place: lamps along a river, first lit windows', intents: ['count', 'reveal'], seconds: 6.5 },
+  { family: 'titles', style: 'print-scroll', id: 'printed-again', title: 'Printed again', fits: 'the same place in two years: a town growing, a coast retreating', intents: ['compare', 'context'], seconds: 6.5, hits: [2.2] },
+  { family: 'titles', style: 'print-scroll', id: 'type-in-the-sky', title: 'Type in the sky', fits: 'a title, chapter name or dedication over a landscape', intents: ['section', 'breath'], seconds: 5.5 },
+  { family: 'worlds', style: 'history-comic', id: 'cut-and-paste', title: 'Cut and paste', fits: 'land changing hands: a region annexed, a district redrawn, a state formed', intents: ['reveal', 'cause'], seconds: 5.5, hits: [1.0, 3.8] },
+  { family: 'worlds', style: 'history-comic', id: 'layer-on-layer', title: 'Layer on layer', fits: 'a place ruled or named by many in turn', intents: ['count', 'context'], seconds: 6.5, hits: [0.6, 1.7, 2.8, 3.9] },
+  { family: 'worlds', style: 'history-comic', id: 'wont-lie-flat', title: "Won't lie flat", fits: 'a rule nobody accepted: an occupation, a forced merger, a failed policy', intents: ['punchline', 'focus'], seconds: 6 },
+  { family: 'worlds', style: 'history-comic', id: 'pin-on-the-map', title: 'Pin on the map', fits: 'where something ended or still is: a battle site, a capital moved', intents: ['focus', 'breath'], seconds: 5.5, hits: [1.95] },
+  { family: 'titles', style: 'neon-sign', id: 'strike-in-sequence', title: 'Strike in sequence', fits: 'a route, a list of places, a team, the steps of a timeline', intents: ['cause', 'count'], seconds: 5.5, hits: [1.0, 1.55, 2.1, 2.65, 3.2] },
+  { family: 'titles', style: 'neon-sign', id: 'crack-and-drain', title: 'Crack and drain', fits: 'a mistake, damage, a loss, a resource running out', intents: ['reveal', 'punchline'], seconds: 6, hits: [2.7] },
+  { family: 'titles', style: 'neon-sign', id: 'two-circuits', title: 'Two circuits', fits: 'before and after, on and off, two states of one thing', intents: ['compare'], seconds: 6.5, hits: [1.0, 2.5, 4.0, 4.5] },
+  { family: 'titles', style: 'neon-sign', id: 'one-sign-left', title: 'One sign left', fits: 'the single message to remember, an end card', intents: ['breath', 'section'], seconds: 6 },
+  { family: 'titles', style: 'secret-agent', id: 'word-skyline', title: 'Word skyline', fits: 'a title, a chapter name, or a short list of names', intents: ['establish', 'section'], seconds: 5.5 },
+  { family: 'titles', style: 'secret-agent', id: 'shape-rhyme-run', title: 'Shape rhyme run', fits: 'three to five round things that are linked (coin, planet, clock, eye)', intents: ['cause', 'reveal'], seconds: 5.75, hits: [1.5, 2.5, 3.25, 3.75] },
+  { family: 'titles', style: 'secret-agent', id: 'stop-time', title: 'Stop-time', fits: 'a surprise number, a near miss, or a joke', intents: ['punchline'], seconds: 5, hits: [1.5, 2.0] },
+  { family: 'titles', style: 'secret-agent', id: 'title-assembly', title: 'Title assembly', fits: "the video's name or the final takeaway", intents: ['reveal', 'section'], seconds: 6.5, hits: [0.5, 1.0, 1.5, 2.0, 2.5, 4.0] },
+);

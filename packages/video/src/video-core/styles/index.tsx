@@ -27,6 +27,12 @@ import { MAP_STORY_COMPONENTS } from './mapstory.tsx';
 import { LASER_SCAN_COMPONENTS } from './laserscan.tsx';
 import { METRO_COMPONENTS } from './metro.tsx';
 import { ARCHIVE_COMPONENTS } from './archive.tsx';
+// Signature scenes for print-scroll, history-comic, neon-sign and secret-agent (their Looks live in titles/worlds).
+import { PRINT_SCROLL_COMPONENTS } from './print-scroll.tsx';
+import { HISTORY_COMIC_COMPONENTS } from './history-comic.tsx';
+import { NEON_SIGN_COMPONENTS } from './neon-sign.tsx';
+import { SECRET_AGENT_COMPONENTS } from './secret-agent.tsx';
+const SIGNATURE_C_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...PRINT_SCROLL_COMPONENTS, ...HISTORY_COMIC_COMPONENTS, ...NEON_SIGN_COMPONENTS, ...SECRET_AGENT_COMPONENTS };
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
@@ -34,7 +40,7 @@ export * from './finish.tsx';
 export * from './sequence.tsx';
 
 export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS };
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS, ...SIGNATURE_C_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
