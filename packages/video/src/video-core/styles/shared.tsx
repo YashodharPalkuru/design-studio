@@ -70,17 +70,25 @@ const hex = (c: string) => { const n = parseInt(c.replace('#', ''), 16); return 
  * A real or generated picture placed as a scene's hero, graded to the style so it never looks pasted in:
  * mono (grey), duotone (dark → light from two palette colours), thermal (black → purple → orange → white),
  * holo (cyan lines, the light parts only), blueprint (pale lines on the ground). Keep transparency for cut-outs.
+ * `spot`: the picture's strongly red parts skip the grade and print flat in this colour (a style's one spot colour,
+ * such as Manga's red ball), so a drawing can carry it.
  */
-export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number; h: number; treat?: Treat; dark?: string; light?: string; id: string; opacity?: number; fit?: 'meet' | 'slice'; align?: string }> = ({ href, x, y, w, h, treat = 'none', dark = '#101010', light = '#f4efe0', id, opacity = 1, fit = 'meet', align = 'xMidYMid' }) => {
+export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number; h: number; treat?: Treat; dark?: string; light?: string; id: string; opacity?: number; fit?: 'meet' | 'slice'; align?: string; spot?: string }> = ({ href, x, y, w, h, treat = 'none', dark = '#101010', light = '#f4efe0', id, opacity = 1, fit = 'meet', align = 'xMidYMid', spot }) => {
   const [dr, dg, db] = hex(dark), [lr, lg, lb] = hex(light);
-  const lum = <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />;
+  const lum = <feColorMatrix in="SourceGraphic" type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />;
   const filter = treat === 'none' ? null : (
     <filter id={id} colorInterpolationFilters="sRGB">
+      {spot && <>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 -3 0 0 -0.6" />
+        <feComposite in2="SourceAlpha" operator="in" result={`${id}-sm`} />
+        <feFlood floodColor={spot} /><feComposite in2={`${id}-sm`} operator="in" result={`${id}-sp`} />
+      </>}
       {lum}
       {treat === 'duotone' && <feComponentTransfer><feFuncR type="table" tableValues={`${dr} ${lr}`} /><feFuncG type="table" tableValues={`${dg} ${lg}`} /><feFuncB type="table" tableValues={`${db} ${lb}`} /></feComponentTransfer>}
       {treat === 'thermal' && <feComponentTransfer><feFuncR type="table" tableValues="0.02 0.35 0.85 1 1" /><feFuncG type="table" tableValues="0.0 0.05 0.25 0.65 1" /><feFuncB type="table" tableValues="0.08 0.55 0.35 0.1 0.9" /></feComponentTransfer>}
       {treat === 'holo' && <><feComponentTransfer><feFuncR type="table" tableValues={`0 ${lr}`} /><feFuncG type="table" tableValues={`0 ${lg}`} /><feFuncB type="table" tableValues={`0 ${lb}`} /><feFuncA type="table" tableValues="0 0.2 0.9 1" /></feComponentTransfer></>}
       {treat === 'blueprint' && <><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha /><feComponentTransfer><feFuncR type="table" tableValues={`0 ${lr} ${lr}`} /><feFuncG type="table" tableValues={`0 ${lg} ${lg}`} /><feFuncB type="table" tableValues={`0 ${lb} ${lb}`} /></feComponentTransfer></>}
+      {spot && <feMerge><feMergeNode /><feMergeNode in={`${id}-sp`} /></feMerge>}
     </filter>
   );
   return <g opacity={opacity}>{filter && <defs>{filter}</defs>}<image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`${align} ${fit}`} filter={filter ? `url(#${id})` : undefined} style={treat === 'holo' || treat === 'blueprint' ? { mixBlendMode: 'screen' } : undefined} /></g>;

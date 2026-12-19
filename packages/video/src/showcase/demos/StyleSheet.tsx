@@ -11,5 +11,11 @@ const PREVIEW_PROPS: Record<string, () => SceneProps> = {
 /** Archive Desk previews: six NASA photographs of Goddard's rocket work (public/styles-preview/archive/CREDITS.md). */
 const ARCHIVE_SCANS = () => ({ images: ['msfc-9132833', 'msfc-9138033', 'gsfc-e002224', 'gsfc-e002225', 'gsfc-e002210', 'gsfc-e002202'].map((n) => staticFile(`styles-preview/archive/${n}.jpg`)) });
 for (const id of ['negative-develops', 'line-lights-up', 'two-records', 'table-index']) PREVIEW_PROPS[`archive-table/${id}`] = ARCHIVE_SCANS;
+/** Manga Action and History Comic previews: generated hero drawings (public/styles-preview/heroes/CREDITS.md). */
+const hero = (n: string) => staticFile(`styles-preview/heroes/${n}.png`);
+const MANGA_ART = () => ({ images: ['ready', 'windup', 'release', 'follow', 'sit', 'face'].map((n) => hero(`manga-${n}`)) });
+const PUPPET_ART = () => ({ images: ['sideA', 'sideB', 'upA', 'foreA', 'upB', 'foreB'].map((n) => hero(`hc-${n}`)) });
+for (const id of ['speed-lines-hit', 'panel-page', 'panel-burst', 'anticipation-three', 'spread-merge', 'quiet-panel']) PREVIEW_PROPS[`manga-action/${id}`] = MANGA_ART;
+for (const id of ['panel-strip', 'comic-timeline', 'cut-and-paste', 'layer-on-layer', 'wont-lie-flat', 'pin-on-the-map']) PREVIEW_PROPS[`history-comic/${id}`] = PUPPET_ART;
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
 export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
