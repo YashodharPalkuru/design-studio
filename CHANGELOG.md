@@ -4,6 +4,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.19.1 (2026-12-19)
+
+@studio/video-core 0.19.1.
+
+Also released: @studio/video-math 0.19.1, @studio/video-geo 0.19.1.
+
+### Changed
+- Comic ink-count: an item may name its prop ('Charge|battery')
+- Screen Walkthrough: task items may carry a tag ('Fix the contrast|Design'); the mail compose card names the first message
+
 ## video 0.19.0 (2026-12-19)
 
 @studio/video-core 0.19.0.
