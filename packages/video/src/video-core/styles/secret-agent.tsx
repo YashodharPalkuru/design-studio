@@ -59,7 +59,8 @@ const CutWord: React.FC<{ text: string; x: number; y: number; size: number; fill
           {doors && <>
             <clipPath id={`sa-l${seed}-${i}`}><text x={0} y={0} textAnchor="middle" fontFamily={GOTHIC} fontWeight={700} fontSize={size} transform={`scale(${sx} 1)`}>{c}</text></clipPath>
             <g clipPath={`url(#sa-l${seed}-${i})`}>{Array.from({ length: 8 }, (_, r) => Array.from({ length: 6 }, (_, q) => rnd(seed + i * 50 + r * 6 + q) > 0.5 && <rect key={`${r}-${q}`} x={-size * 0.3 + q * size * 0.105} y={-size * 0.68 + r * size * 0.08} width={size * 0.035} height={size * 0.042} fill={gap} opacity={0.85} />))}
-              <rect x={-size * 0.045} y={-size * 0.13} width={size * 0.09} height={size * 0.13} fill={gap} /></g>
+              {/* a door only where the letter stands on a solid middle (a bar letter would split into a stray dot) */}
+              {'AHMNOQTUW'.includes(c.toUpperCase()) && <rect x={-size * 0.045} y={-size * 0.13} width={size * 0.09} height={size * 0.13} fill={gap} />}</g>
           </>}
         </Piece>
       );

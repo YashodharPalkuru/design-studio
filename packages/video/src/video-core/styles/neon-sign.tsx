@@ -312,7 +312,7 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   const mh = title.length > 10 ? 104 : 136;
   const msg: Sign = { x: W / 2, y: 330, text: title, h: mh, color: hero, fig: 'walker', lit: shimmer(t, 7) };
   const creep = inOut(clamp((t - 2.5) / 3.0));
-  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 300, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} />;
+  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} />;
 };
 
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
