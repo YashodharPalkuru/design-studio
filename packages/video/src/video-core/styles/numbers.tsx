@@ -1,7 +1,7 @@
 // Numbers and screens family: data, signals, devices, electronics, software.
 //   Chart Story         bars build and one is called out; a line draws with the turning point annotated
 //   Scope Maths         a phosphor trace on a scope grid with its formula; a Lissajous figure from two waves
-//   Holo Spec           a wireframe object turns with spec callouts; readout panels fill
+//   (Holo Spec lives in holo.tsx)
 //   (Circuit Flow lives in circuit.tsx)
 //   Screen Walkthrough  a cursor walks through a browser page and clicks; a terminal types and answers
 import React from 'react';
@@ -130,80 +130,6 @@ const Lissajous: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 2], tit
   );
 };
 
-// ------------------------------------------------------------------ Holo Spec
-export const HOLO_SPEC: Look = { id: 'holo-spec', title: 'Hologram Specs', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#03101a', ground2: '#08243a', ink: '#5fe3ff', paper: '#d6f8ff', accent: '#ff9f2e', dim: '#1b5a78' }, feel: { ease: 'out', maxSpeed: 0.4 } };
-
-/** A box turning in 3D, drawn as a wireframe. */
-const box3 = (w: number, h: number, d: number, ry: number, rx: number, s: number, cx: number, cy: number) => {
-  const vs = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * w, y * h, z * d])));
-  const pr = vs.map(([x, y, z]) => {
-    const x1 = x * Math.cos(ry) + z * Math.sin(ry), z1 = -x * Math.sin(ry) + z * Math.cos(ry);
-    const y1 = y * Math.cos(rx) - z1 * Math.sin(rx), z2 = y * Math.sin(rx) + z1 * Math.cos(rx);
-    const k = 1600 / (1600 + z2 * s); return [cx + x1 * s * k, cy + y1 * s * k] as [number, number];
-  });
-  const edges = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  return { pr, edges };
-};
-const HoloGlow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
-  <defs><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={6} result="b" /><feFlood floodColor={color} floodOpacity={0.9} /><feComposite in2="b" operator="in" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
-);
-
-const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'PHONE CAMERA CHIP', items = ['50 MP SENSOR', '1/1.3 INCH', '8K VIDEO'], label = 'SPEC', hero }) => {
-  const t = useT(at), p = usePalette(HOLO_SPEC, palette);
-  const ry = t * 0.6 + 0.5, rx = -0.45, build = ramp(t, 0, 1.0);
-  const { pr, edges } = box3(1.4, 0.22, 1.4, ry, rx, 230 * build, W * 0.42, H * 0.55);
-  const chip = box3(0.6, 0.3, 0.6, ry, rx, 230 * build, W * 0.42, H * 0.55 - 70 * build);
-  const scan = (t * 0.5) % 1;
-  const anchors = [chip.pr[3], pr[5], pr[1]];
-  return (
-    <Stage bg={p.ground}>
-      <HoloGlow id="hh-g" color={p.ink} />
-      <defs><radialGradient id="hh-floor" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor={p.ink} stopOpacity={0.35} /><stop offset="100%" stopColor={p.ink} stopOpacity={0} /></radialGradient></defs>
-      <ellipse cx={W * 0.42} cy={H * 0.86} rx={520} ry={70} fill="url(#hh-floor)" />
-      {Array.from({ length: 7 }, (_, i) => <ellipse key={i} cx={W * 0.42} cy={H * 0.86} rx={80 + i * 70} ry={10 + i * 9} fill="none" stroke={p.dim} strokeWidth={2} />)}
-      {hero && <HeroImage href={hero} x={W * 0.42 - 380} y={H * 0.55 - 330 - 20 * Math.sin(t * 1.4)} w={760} h={560} treat="holo" light={p.ink} id="hh-hero" opacity={build} />}
-      <g filter="url(#hh-g)" stroke={p.ink} strokeWidth={3} fill="none" opacity={hero ? 0 : 1}>
-        {edges.map(([a, b], i) => <line key={i} x1={pr[a][0]} y1={pr[a][1]} x2={pr[b][0]} y2={pr[b][1]} />)}
-        {chip.edges.map(([a, b], i) => <line key={`c${i}`} x1={chip.pr[a][0]} y1={chip.pr[a][1]} x2={chip.pr[b][0]} y2={chip.pr[b][1]} stroke={p.accent} />)}
-      </g>
-      <rect x={W * 0.42 - 520} y={200 + scan * 650} width={1040} height={4} fill={p.ink} opacity={0.6} />
-      {items.map((it, i) => {
-        const on = ramp(t, 1.2 + i * 0.5, 0.35), [ax, ay] = anchors[i] ?? anchors[0], ty = 300 + i * 190;
-        return <g key={i} opacity={on}>
-          <polyline points={`${ax},${ay} ${lerp(ax, 1240, on)},${ty} ${1260},${ty}`} fill="none" stroke={p.ink} strokeWidth={3} />
-          <circle cx={ax} cy={ay} r={9} fill={p.accent} />
-          <rect x={1260} y={ty - 56} width={560} height={96} fill={p.ground2} stroke={p.ink} strokeWidth={3} />
-          <text x={1290} y={ty + 8} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.paper}>{typed(it, t, 1.3 + i * 0.5, 26)}</text>
-        </g>;
-      })}
-      <text x={110} y={140} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{`${label} / ${title}`}</text>
-      <Grain id="hh-n" seed={Math.floor(t * 10)} op={0.08} />
-    </Stage>
-  );
-};
-
-const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, items = ['SIGNAL', 'BATTERY', 'ACCURACY', 'SATELLITES'], values = [0.82, 0.64, 0.91, 0.75], title = 'SYSTEM STATUS' }) => {
-  const t = useT(at), p = usePalette(HOLO_SPEC, palette);
-  return (
-    <Stage bg={p.ground}>
-      <HoloGlow id="sp-g" color={p.ink} />
-      <text x={W / 2} y={170} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} letterSpacing={10} fill={p.ink} filter="url(#sp-g)">{title}</text>
-      {items.map((it, i) => {
-        const col = i % 2, row = Math.floor(i / 2), x = 260 + col * 740, y = 300 + row * 330;
-        const on = ramp(t, 0.3 + i * 0.3, 0.4, back), v = (values[i] ?? 0.5) * ramp(t, 0.6 + i * 0.3, 1.2, inOut);
-        return <g key={i} opacity={clamp(on)} transform={`translate(${x} ${y}) scale(${lerp(0.9, 1, clamp(on))})`}>
-          <path d="M 0 30 L 30 0 H 640 V 230 L 610 260 H 0 Z" fill={p.ground2} stroke={p.ink} strokeWidth={3} />
-          <text x={40} y={70} fontFamily={MONO} fontWeight={700} fontSize={36} fill={p.paper}>{it}</text>
-          <text x={600} y={70} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={36} fill={p.accent}>{`${Math.round(v * 100)}%`}</text>
-          {Array.from({ length: 20 }, (_, k) => <rect key={k} x={40 + k * 29} y={120} width={22} height={90} fill={k / 20 < v ? p.ink : p.dim} opacity={k / 20 < v ? 1 : 0.5} />)}
-        </g>;
-      })}
-      <Grain id="sp-n" seed={Math.floor(t * 10)} op={0.08} />
-    </Stage>
-  );
-};
-
 // ------------------------------------------------------------------ Screen Walkthrough
 export const SCREEN_WALKTHROUGH: Look = { id: 'screen-walkthrough', title: 'App Walkthrough', fonts: { display: INTER, text: INTER, mono: MONO },
   palette: { ground: '#dfe4ec', ground2: '#c9d1dd', ink: '#1a1d24', paper: '#ffffff', accent: '#2f6df6', dim: '#8a93a3' }, feel: { ease: 'in-out', maxSpeed: 0.5 } };
@@ -300,14 +226,12 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = '~/projec
   );
 };
 
-export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS, HOLO_SPEC, SCREEN_WALKTHROUGH];
+export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS, SCREEN_WALKTHROUGH];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
   'chart-story/line-reveal': LineReveal,
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
-  'holo-spec/hud-scan': HudScan,
-  'holo-spec/spec-panels': SpecPanels,
   'screen-walkthrough/browser-walk': BrowserWalk,
   'screen-walkthrough/terminal-type': TerminalType,
 };
