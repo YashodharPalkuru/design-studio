@@ -4,6 +4,19 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.18.0 (2026-12-19)
+
+@studio/video-core 0.18.0.
+
+Also released: @studio/video-math 0.18.0, @studio/video-geo 0.18.0.
+
+### Added
+- (video-core, video-math, video-geo) Manga Action and History Comic take hero drawings through images (one per moment for Manga Action, side pictures for History Comic); the drawn hero stays the fallback
+- (video-core, video-math, video-geo) signature scenes for Print Scroll (sky-carved-open, one-red-waking, printed-again, type-in-the-sky), History Comic (cut-and-paste, layer-on-layer, wont-lie-flat, pin-on-the-map), Neon Sign (strike-in-sequence, crack-and-drain, two-circuits, one-sign-left) and Secret Agent (word-skyline, shape-rhyme-run, stop-time, title-assembly)
+
+### Changed
+- (video-core, video-math, video-geo) look pass with real heroes for Painted (oil-paint engine: slow-push, two-pictures, reveal-by-light, wide-pan), Line Art (draw-on, you-dot, pair-compare, counter-land), Tiny World in real 3D (growth-on-the-beat, light-as-clock, one-among-many, lights-in-the-dark) and Pixel Quest in 3D (lights-one-by-one, shadows-swing, carried-light, chapter-card)
+
 ## video 0.17.0 (2026-12-19)
 
 @studio/video-core 0.17.0.
