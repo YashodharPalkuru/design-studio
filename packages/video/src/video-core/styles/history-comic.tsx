@@ -10,6 +10,8 @@
 // A channel can pass its own puppet pictures as `images` [side A, side B] (or `hero` for side A): a cut-out on a 2:3
 // transparent canvas, facing right, feet on the bottom edge, no arms, the front shoulder pin at 45% across and 30% down.
 // The picture replaces the drawn body; the card arms stay drawn and pinned at that shoulder, so the strikes still play.
+// images[2..5] can add the arm pieces as pictures: [upper arm A, forearm A, upper arm B, forearm B], each a cut-out
+// hanging straight down, its pin at the top (the forearm ends in the hand), so the arms match the printed coats.
 import React from 'react';
 import { W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { HISTORY_COMIC } from './worlds.tsx';
@@ -86,8 +88,11 @@ type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?:
 const ART_H = 400, ART_W = ART_H * (2 / 3), ART_DY = -ART_H * 0.7 + 236;
 /** The channel's puppet pictures for this scene, [side A, side B]. */
 const PuppetArt = React.createContext<(string | undefined)[]>([]);
+/** An arm piece picture in the drawn piece's place: as long as it from the pin down, centred on the pin line. */
+const ArmArt: React.FC<{ href: string; top: number; len: number }> = ({ href, top, len }) =>
+  <image href={href} x={-len * 0.3} y={top} width={len * 0.6} height={len} preserveAspectRatio="xMidYMin meet" />;
 const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
-  const art = React.useContext(PuppetArt)[side === 'A' ? 0 : 1];
+  const arts = React.useContext(PuppetArt), art = arts[side === 'A' ? 0 : 1], [upArt, foreArt] = side === 'A' ? [arts[2], arts[3]] : [arts[4], arts[5]];
   const col = side === 'A' ? C.sideA : C.sideB, deep = lighten(col, -0.3), { arm = 20, fore = -20, arm2 = -10, fore2 = -30, legA = 8, legB = -8, lean = 0, hop = 0, hat = 0, pop = 1 } = pose;
   const part = (d: string, fill: string, k?: string | number) => <g key={k}><path d={d} fill={fill} stroke={C.card} strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" /><path d={d} fill="none" stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round" /></g>;
   const pin = (cx: number, cy: number) => <g><circle cx={cx} cy={cy} r={6.5} fill={C.pin} stroke={C.ink} strokeWidth={2} /><circle cx={cx - 1.5} cy={cy - 1.5} r={2} fill="#fff3c8" /></g>;
@@ -101,10 +106,11 @@ const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose
   );
   const armG = (a: number, f: number, front: boolean) => (
     <g transform={`rotate(${a} 0 -236)`}>
-      {part('M -12 -240 L 12 -240 L 10 -176 L -10 -176 Z', front ? col : deep)}
+      {upArt ? <ArmArt href={upArt} top={-246} len={76} /> : part('M -12 -240 L 12 -240 L 10 -176 L -10 -176 Z', front ? col : deep)}
       <g transform={`rotate(${f} 0 -180)`}>
-        {part('M -10 -184 L 10 -184 L 8 -124 L -8 -124 Z', front ? col : deep)}
-        {part('M -11 -128 Q 0 -110 11 -128 Q 14 -104 0 -100 Q -14 -104 -11 -128 Z', C.skin)}
+        {foreArt ? <ArmArt href={foreArt} top={-190} len={94} /> : <>
+          {part('M -10 -184 L 10 -184 L 8 -124 L -8 -124 Z', front ? col : deep)}
+          {part('M -11 -128 Q 0 -110 11 -128 Q 14 -104 0 -100 Q -14 -104 -11 -128 Z', C.skin)}</>}
         {pin(0, -180)}
       </g>
       {pin(0, -236)}
@@ -430,7 +436,7 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
 
 /** Hands the scene's puppet pictures to every puppet in it. */
 const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
-  const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, props.images?.[1]]}><Scene {...props} /></PuppetArt.Provider>;
+  const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, ...(props.images?.slice(1) ?? [])]}><Scene {...props} /></PuppetArt.Provider>;
   return WithArt;
 };
 

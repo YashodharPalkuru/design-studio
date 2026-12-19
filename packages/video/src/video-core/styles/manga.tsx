@@ -4,6 +4,7 @@
 // lines boil about ten times a second, drawings never do. A channel can pass its own drawing as `hero` (a keyed
 // cut-out); it is printed in ink grey in the hero's place. For a real performance pass one drawing per moment as
 // `images`, in this order: ready, wind-up, release, follow-through, seated, face close-up (any missing one uses `hero`).
+// Draw her ball red in the pictures: the red prints in the palette's spot colour through the ink grade.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, HeroImage, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
@@ -179,8 +180,8 @@ const Ball: React.FC<{ x: number; y: number; r: number; p: Palette; streak?: num
 /** The heroine, feet on y (unless seated), h = standing height. Returns the hand point via `onHand` for the ball. */
 const Girl: React.FC<{ x: number; y: number; h: number; pose: Pose; p: Palette; id: string; seat?: number; hero?: string }> = ({ x, y, h, pose, p, id, seat = 0, hero }) => {
   // a drawing stands on y (feet at the bottom of its box); seated, it sits on y and its feet reach the ground below
-  if (hero) return seat ? <HeroImage href={hero} x={x - h * 0.42} y={y - h * 0.5} w={h * 0.84} h={h * 0.9} treat="mono" id={`${id}-hero`} align="xMidYMax" />
-    : <HeroImage href={hero} x={x - h * 0.55} y={y - h} w={h * 1.1} h={h} treat="mono" id={`${id}-hero`} align="xMidYMax" />;
+  if (hero) return seat ? <HeroImage href={hero} x={x - h * 0.42} y={y - h * 0.5} w={h * 0.84} h={h * 0.9} treat="mono" spot={p.accent} id={`${id}-hero`} align="xMidYMax" />
+    : <HeroImage href={hero} x={x - h * 0.55} y={y - h} w={h * 1.1} h={h} treat="mono" spot={p.accent} id={`${id}-hero`} align="xMidYMax" />;
   const u = h / 7.4, thigh = 1.95 * u, shin = 1.9 * u, ua = 1.35 * u, fa = 1.25 * u, T = 2.35 * u, front = 0.35;
   const legs = [0, 1].map((k) => { const k1 = dir(pose.th[k]), k2 = dir(pose.sh[k]); const knee = [k1[0] * thigh, k1[1] * thigh]; return { knee, ank: [knee[0] + k2[0] * shin, knee[1] + k2[1] * shin] }; });
   const low = seat ? seat : Math.max(...legs.map((l) => l.ank[1])) + 0.2 * u, pel = [0, -low];
