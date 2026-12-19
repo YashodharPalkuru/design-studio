@@ -31,6 +31,12 @@ export const STORIES: Record<string, SeqShot[]> = {
     { scene: 'comic/ink-count', seconds: 5.5, join: 'match', props: { title: 'ALL OF IT WARMS', items: ['Charger|bulb', 'Cell|battery', 'Chip|chip', 'Phone|phone'] } },
     { scene: 'comic/big-word', seconds: 5.5, props: { title: '1 IN 10', sub: 'watts lost as heat while it charges', label: 'battery' } },
   ],
+  'screen-walkthrough': [
+    { scene: 'screen-walkthrough/browser-walk', seconds: 6, join: 'push', props: { title: 'Today', sub: 'Five tasks to ship dark mode', label: '1 · Plan it', items: ['Pick the dark colours', 'Fix the contrast', 'Test on a phone', 'Update the docs', 'Ship dark mode'] } },
+    { scene: 'screen-walkthrough/terminal-type', seconds: 6, join: 'push', props: { title: 'npm run build', sub: 'The dark theme builds while you watch', label: '2 · Build it' } },
+    { scene: 'screen-walkthrough/state-takeover', seconds: 6, join: 'match', props: { sub: 'Every window follows the switch', label: '3 · Switch it on' } },
+    { scene: 'screen-walkthrough/spotlight-freeze', seconds: 6, props: { title: 'Sending undone', sub: 'A typo caught before the team saw it', label: '4 · Tell the team', items: ['Dark mode is live', 'Re: contrast fixes', 'Docs updated', 'Phone test notes', 'Release checklist'] } },
+  ],
   'blueprint-cutaway': [
     { scene: 'blueprint-cutaway/spec-sheet', seconds: 6, join: 'push' },
     { scene: 'blueprint-cutaway/cutaway-callouts', seconds: 7, join: 'match' },
