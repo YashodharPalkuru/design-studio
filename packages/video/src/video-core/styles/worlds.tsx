@@ -473,7 +473,7 @@ const TinyBuild: React.FC<SceneProps> = ({ palette, at = 0, title = 'A village g
       <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
       <text x={110} y={150} fontFamily={GROT} fontWeight={700} fontSize={68} fill={p.ink}>{title}</text>
       <g transform="translate(110 250)"><text fontFamily={GROT} fontWeight={700} fontSize={120} fill={p.accent}>{built}</text>
-        <text x={built > 9 ? 160 : 90} y={0} fontFamily={INTER} fontWeight={600} fontSize={44} fill={p.ink}>{label}</text></g>
+        <text x={built > 9 ? 160 : 90} y={0} fontFamily={INTER} fontWeight={600} fontSize={/[\u0C00-\u0C7F\u0900-\u097F]/.test(label ?? "") ? 58 : 44} fill={p.ink}>{label}</text></g>
     </Stage>
   );
 };
