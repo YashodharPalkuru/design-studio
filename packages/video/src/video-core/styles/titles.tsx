@@ -110,7 +110,7 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
 
 // ------------------------------------------------------------------ Word Flash
 export const WORD_FLASH: Look = { id: 'word-flash', title: 'Word Flash', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#000000', ground2: '#ffffff', ink: '#ffffff', paper: '#000000', accent: '#ffd21f', dim: '#666666' }, feel: { ease: 'stepped', maxSpeed: 2 } };
+  palette: { ground: '#0a0a0c', ground2: '#f2efe8', ink: '#f2efe8', paper: '#0a0a0c', accent: '#d4162b', dim: '#8d8a84' }, feel: { ease: 'stepped', maxSpeed: 0.4 } };
 
 const WordCuts: React.FC<SceneProps> = ({ palette, at = 0, items = ['YOUR', 'PHONE', 'KNOWS', 'WHERE', 'YOU', 'ARE.'], values = [0.42] }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette);
@@ -149,7 +149,7 @@ const WordStack: React.FC<SceneProps> = ({ palette, at = 0, items = ['FOUR', 'CL
 
 // ------------------------------------------------------------------ Silhouette Beat
 export const SILHOUETTE_BEAT: Look = { id: 'silhouette-beat', title: 'Silhouette Beat', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#f3b53c', ground2: '#e2573b', ink: '#141414', paper: '#fbf3e4', accent: '#2f6fd6', dim: '#a5682c' }, feel: { ease: 'stepped', maxSpeed: 0.5 } };
+  palette: { ground: '#ffb347', ground2: '#fc4d2b', ink: '#090307', paper: '#fff6dc', accent: '#fff6dc', dim: '#380a52' }, feel: { ease: 'overshoot', maxSpeed: 0.2 } };
 
 const Walker: React.FC<{ x: number; y: number; s: number; phase: number; fill: string }> = ({ x, y, s, phase, fill }) => {
   const a = Math.sin(phase) * 28, b = -a;

@@ -17,6 +17,11 @@ import { CIRCUIT_LOOKS, CIRCUIT_COMPONENTS } from './circuit.tsx';
 import { CUTAWAY_LOOKS, CUTAWAY_COMPONENTS } from './cutaway.tsx';
 import { HOLO_LOOKS, HOLO_COMPONENTS } from './holo.tsx';
 import { SCREEN_LOOKS, SCREEN_COMPONENTS } from './screen.tsx';
+// Signature scenes with drawn heroes (Silhouette Beat, Manga Action, Size Zoom, Word Flash); their Looks live with the style's first scenes.
+import { SILHOUETTE_COMPONENTS } from './silhouette.tsx';
+import { MANGA_COMPONENTS } from './manga.tsx';
+import { SCALE_ZOOM_COMPONENTS } from './scalezoom.tsx';
+import { WORD_FLASH_COMPONENTS } from './wordflash.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
@@ -24,7 +29,7 @@ export * from './finish.tsx';
 export * from './sequence.tsx';
 
 export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS };
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);

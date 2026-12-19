@@ -8,4 +8,5 @@ export const STYLE_FRAMES = 240;
 const PREVIEW_PROPS: Record<string, () => SceneProps> = {
   'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
 };
-export const StyleSheet: React.FC<{ demo: string }> = ({ demo }) => <StyleScene scene={demo} props={PREVIEW_PROPS[demo]?.()} />;
+/** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
+export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ?? PREVIEW_PROPS[demo]?.()} />;

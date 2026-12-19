@@ -70,3 +70,22 @@ SCENE_CATALOG.push(
   { family: 'worlds', style: 'comic', id: 'side-by-side', title: 'Side by side', fits: 'two things to compare', intents: ['compare'], seconds: 4.5, hits: [0.1, 0.6, 2.2] },
   { family: 'worlds', style: 'comic', id: 'ink-count', title: 'Ink count', fits: 'a small count said aloud (up to about six)', intents: ['count'], seconds: 4.5, hits: [0.5, 1.05, 1.6, 2.15, 2.7] },
 );
+// Signature scenes with drawn heroes, one per signature of the style spec (Silhouette Beat, Manga Action, Size Zoom, Word Flash).
+SCENE_CATALOG.push(
+  { family: 'titles', style: 'silhouette-beat', id: 'beat-in-unison', title: 'Beat in unison', fits: 'a team, a choir, a production line, with one member out of step', intents: ['establish', 'focus'], seconds: 5, hits: [0.25, 0.75, 1.25, 1.75, 2.25, 2.75, 3.25] },
+  { family: 'titles', style: 'silhouette-beat', id: 'cascade', title: 'Cascade', fits: 'a relay, a chain of decisions, a crowd rising', intents: ['cause', 'count'], seconds: 5, hits: [0.8, 1.16, 1.52, 1.88, 2.24, 2.6, 2.96, 3.32, 3.68] },
+  { family: 'titles', style: 'silhouette-beat', id: 'sky-freeze', title: 'Sky freeze', fits: 'a record, a goal, the last note, a blessing', intents: ['punchline', 'breath'], seconds: 5, hits: [2.0] },
+  { family: 'worlds', style: 'manga-action', id: 'panel-burst', title: 'Panel burst', fits: 'a fast motion taken apart, many options at once, growth', intents: ['count', 'reveal'], seconds: 5, hits: [0.85, 1.4, 1.95, 2.4] },
+  { family: 'worlds', style: 'manga-action', id: 'anticipation-three', title: 'Anticipation in three', fits: 'the second before a decision or a launch', intents: ['focus', 'cause'], seconds: 5, hits: [0.2, 1.3, 2.4, 2.75] },
+  { family: 'worlds', style: 'manga-action', id: 'spread-merge', title: 'Spread merge', fits: 'the moment everything comes together: the team assembled, the answer, the climax', intents: ['punchline', 'context'], seconds: 5, hits: [1.9, 2.15] },
+  { family: 'worlds', style: 'manga-action', id: 'quiet-panel', title: 'Quiet panel', fits: 'the breath after the biggest hit, the moment after a decision', intents: ['breath'], seconds: 5 },
+  { family: 'worlds', style: 'scale-zoom', id: 'through-the-ring', title: 'Through the ring', fits: 'one level of scale to the next: country to city, organ to cell', intents: ['reveal', 'section'], seconds: 5, hits: [0.5, 1.6, 3.7] },
+  { family: 'worlds', style: 'scale-zoom', id: 'true-size', title: 'True size', fits: 'how small a thing really is (a chip, an ant, a virus)', intents: ['punchline', 'compare'], seconds: 5, hits: [1.7, 2.7] },
+  { family: 'worlds', style: 'scale-zoom', id: 'sight-line', title: 'Sight line', fits: 'a distance, a signal, a route between two points', intents: ['cause', 'count'], seconds: 5, hits: [0.4, 0.9, 3.4] },
+  { family: 'worlds', style: 'scale-zoom', id: 'scale-ribbon', title: 'Scale ribbon', fits: 'a summary of all the levels, sizes or ages covered', intents: ['context', 'breath'], seconds: 5, hits: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5] },
+  { family: 'titles', style: 'word-flash', id: 'flash-saw', title: 'Flash saw', fits: 'a few strong words: a list of demands, a slogan, a countdown', intents: ['punchline', 'count'], seconds: 5, hits: [0, 0.77, 1.4, 2.03, 2.47] },
+  { family: 'titles', style: 'word-flash', id: 'speaker-rail', title: 'Speaker rail', fits: 'a two-person exchange, a quote, a phone call', intents: ['compare', 'focus'], seconds: 5, hits: [0.15, 0.43, 0.71, 0.99, 1.27] },
+  { family: 'titles', style: 'word-flash', id: 'head-turn', title: 'Head turn', fits: 'the single big reveal or challenge of the piece', intents: ['reveal', 'punchline'], seconds: 5, hits: [1.4, 2.3, 2.55] },
+  { family: 'titles', style: 'word-flash', id: 'chapter-card', title: 'Chapter card', fits: 'a section title or one promise of several', intents: ['section'], seconds: 4.5, hits: [0.1, 0.35] },
+  { family: 'titles', style: 'silhouette-beat', id: 'line-across-sun', title: 'Line across the sun', fits: 'a journey, a migration, a team walking out, an end card', intents: ['context', 'section'], seconds: 5, hits: [1.2, 1.7, 2.2] },
+);
