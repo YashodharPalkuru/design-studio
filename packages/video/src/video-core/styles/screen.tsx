@@ -1,0 +1,215 @@
+// Screen Walkthrough ("App Walkthrough"): the product's own window floats on a calm desktop with a soft shadow.
+// A cursor moves on eased paths and presses on click; keystrokes show in a small pill. A pixel mascot (hard-edged,
+// low-res in a sharp world) hops through the UI and every hop changes something real. Chapter pill top left,
+// frosted caption pill at the bottom, a spotlight freeze to land the point.
+//   Browser walk   add a task in a task app; the mascot hops down the list ticking rows; spotlight on the count
+//   Terminal type  type a build command; output runs as a time-lapse with a speed tag; the mascot cheers at the end
+import React from 'react';
+import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+
+const INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', GROT = '"Space Grotesk", "Inter", sans-serif';
+
+export const SCREEN_WALKTHROUGH: Look = { id: 'screen-walkthrough', title: 'App Walkthrough', fonts: { display: INTER, text: INTER, mono: MONO },
+  // ground = wallpaper, ground2 = wallpaper light, ink = UI text, paper = window, accent = the mascot, dim = UI lines
+  palette: { ground: '#2b2f3a', ground2: '#4a5266', ink: '#1f2328', paper: '#ffffff', accent: '#ff7a1a', dim: '#d0d7de' }, feel: { ease: 'in-out', maxSpeed: 0.5 } };
+const GLASS = '#f4f5f7', DARKWIN = '#1e1f24', UI = '#2f6df6', MUTED = '#6e7781';
+
+// ------------------------------------------------------------------ the mascot: our own pixel bot, 12 × 12 cells
+// . empty, o body, d dark body, e eye, w visor, a antenna, f foot
+const BOT_IDLE = [
+  '.....aa.....',
+  '.....aa.....',
+  '......o.....',
+  '..oooooooo..',
+  '.oowwwwwwoo.',
+  '.owweewweeo.',
+  '.owweewweeo.',
+  '.oowwwwwwoo.',
+  '..oooooooo..',
+  '..dooooood..',
+  '...f....f...',
+  '..ff....ff..',
+];
+const BOT_CROUCH = ['............', '.....aa.....', '.....aa.....', '..oooooooo..', '.oowwwwwwoo.', '.owweewweeo.', '.owweewweeo.', '.oowwwwwwoo.', '.oooooooooo.', '.dooooooood.', '..ff....ff..', '.fff....fff.'];
+const BOT_JUMP = ['....aa......', '....aa......', '.....o......', '..oooooooo..', '.oowwwwwwoo.', '.owweewweeo.', '.owweewweeo.', '.oowwwwwwoo.', '..oooooooo..', '...doooood..', '...f....f...', '...f....f...'];
+type Pose = 'idle' | 'crouch' | 'jump';
+const Bot: React.FC<{ x: number; y: number; px?: number; pose?: Pose; blink?: boolean; look?: number; p: Palette }> = ({ x, y, px = 9, pose = 'idle', blink = false, look = 0, p }) => {
+  const g = pose === 'crouch' ? BOT_CROUCH : pose === 'jump' ? BOT_JUMP : BOT_IDLE, cells: React.ReactNode[] = [];
+  g.forEach((row, r) => row.split('').forEach((c, k) => {
+    if (c === '.') return;
+    let fill = c === 'o' ? p.accent : c === 'd' ? '#c2560c' : c === 'w' ? '#2a1a10' : c === 'a' ? '#ffd2a8' : c === 'f' ? '#2a1a10' : '#ffffff';
+    if (c === 'e' && blink) fill = '#2a1a10';
+    const dx = c === 'e' ? look : 0;
+    cells.push(<rect key={`${r}-${k}`} x={x + (k - 6 + dx) * px} y={y + (r - 12) * px} width={px} height={px} fill={fill} />);
+  }));
+  return <g shapeRendering="crispEdges">{cells}</g>;
+};
+/** Square pixel puffs where the mascot lands. */
+const Dust: React.FC<{ x: number; y: number; u: number; px?: number }> = ({ x, y, u, px = 8 }) => u <= 0 || u >= 1 ? null : (
+  <g shapeRendering="crispEdges" opacity={1 - u}>{[-1, 1].flatMap((s) => [0, 1, 2].map((k) => <rect key={`${s}${k}`} x={x + s * (40 + u * 70 + k * 18) - px / 2} y={y - 10 - k * 8 - u * 14} width={px} height={px} fill="#c9ced6" />))}</g>
+);
+const Sparkles: React.FC<{ x: number; y: number; u: number; p: Palette }> = ({ x, y, u, p }) => u <= 0 || u >= 1 ? null : (
+  <g shapeRendering="crispEdges" opacity={1 - u}>{Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2, r = 50 + u * 110; return <g key={i} transform={`translate(${x + Math.cos(a) * r} ${y + Math.sin(a) * r})`}><rect x={-4} y={-12} width={8} height={24} fill={i % 2 ? p.accent : '#ffd2a8'} /><rect x={-12} y={-4} width={24} height={8} fill={i % 2 ? p.accent : '#ffd2a8'} /></g>; })}</g>
+);
+
+// ------------------------------------------------------------------ desktop, windows, overlays
+const Desk: React.FC<{ p: Palette; id: string }> = ({ p, id }) => (
+  <g>
+    <defs>
+      <linearGradient id={`${id}-wall`} x1="0" y1="0" x2="1" y2="1"><stop offset={0} stopColor={p.ground2} /><stop offset={1} stopColor={p.ground} /></linearGradient>
+      <radialGradient id={`${id}-glow`} cx="30%" cy="20%" r="70%"><stop offset={0} stopColor="#ffffff" stopOpacity={0.14} /><stop offset={1} stopColor="#ffffff" stopOpacity={0} /></radialGradient>
+      <filter id={`${id}-sh`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx={0} dy={28} stdDeviation={34} floodColor="#000" floodOpacity={0.38} /></filter>
+      <filter id={`${id}-soft`}><feGaussianBlur stdDeviation={5} /></filter>
+    </defs>
+    <rect width={W} height={H} fill={`url(#${id}-wall)`} />
+    <rect width={W} height={H} fill={`url(#${id}-glow)`} />
+  </g>
+);
+const Window: React.FC<{ x: number; y: number; w: number; h: number; id: string; dark?: boolean; title?: string; url?: string; children?: React.ReactNode }> = ({ x, y, w, h, id, dark = false, title, url, children }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx={16} fill={dark ? DARKWIN : '#ffffff'} filter={`url(#${id}-sh)`} />
+    <rect x={x} y={y} width={w} height={54} rx={16} fill={dark ? '#2a2c33' : GLASS} />
+    <rect x={x} y={y + 38} width={w} height={16} fill={dark ? '#2a2c33' : GLASS} />
+    <line x1={x} x2={x + w} y1={y + 54} y2={y + 54} stroke={dark ? '#000' : '#d8dde3'} strokeWidth={1.5} />
+    {['#ff5f57', '#febc2e', '#28c840'].map((c, i) => <circle key={i} cx={x + 28 + i * 24} cy={y + 27} r={7.5} fill={c} />)}
+    {url && <><rect x={x + w / 2 - 260} y={y + 12} width={520} height={30} rx={15} fill="#ffffff" stroke="#d8dde3" /><text x={x + w / 2} y={y + 33} textAnchor="middle" fontFamily={INTER} fontSize={17} fill={MUTED}>{url}</text></>}
+    {title && <text x={x + w / 2} y={y + 33} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill={dark ? '#9aa0aa' : MUTED}>{title}</text>}
+    <g>{children}</g>
+  </g>
+);
+const Cursor: React.FC<{ x: number; y: number; press: number }> = ({ x, y, press }) => (
+  <g transform={`translate(${x} ${y}) scale(${1 - 0.12 * Math.sin(clamp(press) * Math.PI)})`}>
+    {press > 0 && press < 1 && <circle r={18 + 34 * press} fill="none" stroke={UI} strokeWidth={4} opacity={1 - press} />}
+    <path d="M 0 0 L 0 40 L 10 31 L 18 49 L 26 45 L 18 28 L 32 28 Z" fill="#111" stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" />
+  </g>
+);
+/** Frosted pills: the chapter (top left), the caption (bottom centre), a keystroke and a speed tag. */
+const Pill: React.FC<{ x: number; y: number; text: string; on: number; anchor?: 'start' | 'middle'; size?: number; dark?: boolean; accentDot?: boolean }> = ({ x, y, text, on, anchor = 'start', size = 30, dark = true, accentDot }) => {
+  if (on <= 0) return null;
+  const w = text.length * size * 0.56 + (accentDot ? 64 : 44), x0 = anchor === 'middle' ? x - w / 2 : x;
+  return (
+    <g opacity={clamp(on * 1.5)} transform={`translate(0 ${(1 - clamp(on)) * 12})`}>
+      <rect x={x0} y={y - size - 10} width={w} height={size + 30} rx={(size + 30) / 2} fill={dark ? '#14161b' : '#ffffff'} opacity={dark ? 0.78 : 0.9} />
+      {accentDot && <rect x={x0 + 22} y={y - size / 2 - 6} width={14} height={14} fill="#ff7a1a" shapeRendering="crispEdges" />}
+      <text x={x0 + (accentDot ? 46 : 22)} y={y} fontFamily={INTER} fontWeight={600} fontSize={size} fill={dark ? '#ffffff' : '#1f2328'}>{text}</text>
+    </g>
+  );
+};
+/** Spotlight: everything outside the hole darkens. */
+const Spot: React.FC<{ x: number; y: number; w: number; h: number; on: number }> = ({ x, y, w, h, on }) => on <= 0 ? null :
+  <path d={`M -200 -200 H ${W + 200} V ${H + 200} H -200 Z M ${x} ${y + 14} q 0 -14 14 -14 H ${x + w - 14} q 14 0 14 14 V ${y + h - 14} q 0 14 -14 14 H ${x + 14} q -14 0 -14 -14 Z`} fill="#000" fillRule="evenodd" opacity={0.55 * clamp(on)} />;
+
+const typedAt = (s: string, t: number, at: number, cps = 14) => s.slice(0, clamp(Math.floor((t - at) * cps), 0, s.length));
+
+// ------------------------------------------------------------------ Browser walk
+const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', sub = 'Each hop ticks a task', label = '1 · Add a task',
+  items = ['Back up the photos', 'Renew the domain', 'Read chapter three', 'Book a bike service', 'Order a USB-C cable'] }) => {
+  const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'bw', frame = Math.round(t * 30);
+  const X = 250, Y = 120, WW = 1420, HH = 860, side = 300, mx = X + side + 60, rowH = 84;
+  const add: [number, number] = [X + WW - 150, Y + 128], typedText = items[items.length - 1];
+  const typeAt = 1.1, enter = 2.0, typedNow = typedAt(typedText, t, typeAt, typedText.length / 0.85);
+  const newRow = ramp(t, enter, 0.35, inOut), rows = [typedText, ...items.slice(0, -1)];
+  // cursor: start bottom right, to Add (click 0.95), then away
+  const c1 = ramp(t, 0.35, 0.6, inOut), c2 = ramp(t, 2.2, 0.6, inOut);
+  const cur: [number, number] = [lerp(lerp(1500, add[0], c1), 1560, c2), lerp(lerp(900, add[1] + 10, c1), 1000, c2)];
+  const press = clamp((t - 0.95) / 0.35);
+  // mascot hops row to row from 2.3 s, one row every 0.42 s; landing ticks the row
+  const hop0 = 2.35, hopT = 0.42, n = 4, k = clamp(Math.floor((t - hop0) / hopT), -1, n - 1), f = clamp((t - hop0 - k * hopT) / hopT);
+  const rowY = (i: number) => Y + 250 + i * rowH - (1 - newRow) * rowH * (i === 0 ? 0 : 1);
+  const botX = X + WW - 80, botRowY = (i: number) => rowY(i) + 26;
+  const fromY = k < 0 ? Y : botRowY(k), toY = botRowY(Math.min(n - 1, k + 1));
+  const inHop = t >= hop0 - hopT && k < n - 1 && t < hop0 + (n - 1) * hopT;
+  const hk = t < hop0 ? clamp((t - (hop0 - hopT)) / hopT) : f;
+  const by = t < hop0 - hopT ? Y : inHop ? lerp(t < hop0 ? Y : fromY, t < hop0 ? botRowY(0) : toY, hk) - Math.sin(hk * Math.PI) * 70 : botRowY(n - 1);
+  const pose: Pose = inHop ? (hk < 0.15 || hk > 0.9 ? 'crouch' : 'jump') : 'idle';
+  const ticked = (i: number) => t >= hop0 + i * hopT - 0.02;
+  const doneN = rows.filter((_, i) => i < n && ticked(i)).length;
+  const spot = ramp(t, 4.15, 0.35, inOut), zoom = lerp(1, 1.18, spot), badge: [number, number, number, number] = [mx + 260, Y + 92, 170, 52];
+  return (
+    <Stage bg={p.ground}>
+      <Desk p={p} id={id} />
+      <Cam zoom={zoom} cx={lerp(W / 2, badge[0] + 85, spot)} cy={lerp(H / 2, badge[1] + 120, spot)}>
+        <Window x={X} y={Y} w={WW} h={HH} id={id} url="tasks.example/today">
+          <rect x={X} y={Y + 54} width={side} height={HH - 54} fill="#f6f8fa" />
+          <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke="#e1e4e8" strokeWidth={1.5} />
+          {['Today', 'Upcoming', 'Projects', 'Someday'].map((s, i) => <g key={s}>
+            {i === 0 && <rect x={X + 16} y={Y + 90} width={side - 32} height={48} rx={10} fill="#e7efff" />}
+            <rect x={X + 36} y={Y + 106 + i * 60} width={16} height={16} rx={4} fill={i === 0 ? UI : '#c4c9d0'} />
+            <text x={X + 66} y={Y + 121 + i * 60} fontFamily={INTER} fontWeight={i === 0 ? 600 : 500} fontSize={22} fill={i === 0 ? UI : '#424a53'}>{s}</text></g>)}
+          <text x={X + 36} y={Y + HH - 40} fontFamily={INTER} fontWeight={500} fontSize={20} fill={MUTED}>+ New list</text>
+          <text x={mx} y={Y + 136} fontFamily={INTER} fontWeight={700} fontSize={48} fill={p.ink}>{title}</text>
+          <rect x={badge[0]} y={badge[1] + 4} width={badge[2]} height={44} rx={22} fill={doneN ? '#e6f4ea' : '#eef1f4'} />
+          <text x={badge[0] + badge[2] / 2} y={badge[1] + 34} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={22} fill={doneN ? '#1a7f37' : MUTED}>{`${doneN} of ${n + 1} done`}</text>
+          <rect x={add[0] - 80} y={add[1] - 26} width={160} height={52} rx={12} fill={UI} opacity={press > 0 && press < 1 ? 0.85 : 1} />
+          <text x={add[0]} y={add[1] + 8} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={22} fill="#fff">+ Add task</text>
+          {/* the input row while typing */}
+          {t > 1.0 && t < enter + 0.05 && <g>
+            <rect x={mx - 10} y={Y + 180} width={WW - side - 100} height={64} rx={12} fill="#fff" stroke={UI} strokeWidth={2.5} />
+            <text x={mx + 50} y={Y + 222} fontFamily={INTER} fontSize={26} fill={p.ink}>{typedNow}<tspan fill={UI}>{frame % 16 < 8 ? '|' : ''}</tspan></text></g>}
+          {rows.map((s, i) => { if (i === 0 && t < enter) return null; const y = rowY(i), done = i < n && ticked(i), o = i === 0 ? newRow : 1;
+            return <g key={s} opacity={o} transform={`translate(${i === 0 ? (1 - newRow) * -20 : 0} 0)`}>
+              <line x1={mx - 10} x2={X + WW - 40} y1={y + rowH - 12} y2={y + rowH - 12} stroke="#eaeef2" strokeWidth={1.5} />
+              <circle cx={mx + 16} cy={y + 32} r={15} fill={done ? UI : '#fff'} stroke={done ? UI : '#afb8c1'} strokeWidth={2.5} />
+              {done && <path d={`M ${mx + 9} ${y + 32} l 5 6 l 10 -12`} fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" />}
+              <text x={mx + 50} y={y + 41} fontFamily={INTER} fontSize={26} fill={done ? '#8c959f' : p.ink} textDecoration={done ? 'line-through' : undefined}>{s}</text>
+              <rect x={X + WW - 260} y={y + 16} width={110} height={32} rx={16} fill={['#fff1e5', '#e7efff', '#eaf6ec', '#f6eaff', '#fff8c5'][i % 5]} />
+              <text x={X + WW - 205} y={y + 39} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill="#57606a">{['Home', 'Work', 'Study', 'Bike', 'Shop'][i % 5]}</text>
+            </g>; })}
+          <Bot x={botX} y={by} px={8} pose={pose} blink={frame % 75 < 4} look={-1} p={p} />
+          {Array.from({ length: n }, (_, i) => <Dust key={i} x={botX} y={botRowY(i)} u={(t - (hop0 + i * hopT)) / 0.35} />)}
+        </Window>
+        <Cursor x={cur[0]} y={cur[1]} press={press} />
+        <Spot x={badge[0] - 14} y={badge[1] - 8} w={badge[2] + 28} h={68} on={spot} />
+      </Cam>
+      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      {t > typeAt && t < enter + 0.3 && <Pill x={W - 300} y={H - 60} text={t > enter - 0.05 ? '⏎ Enter' : `⌨ ${typedNow.slice(-1) || ' '}`} on={1} size={28} />}
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 2.6, 0.3)} anchor="middle" size={32} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Terminal type
+const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run build', sub = 'It builds while you watch', label = '2 · Build it',
+  items = ['compiling 142 modules', 'bundling scenes', 'rendering previews', 'checking types', 'writing dist/'] }) => {
+  const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'tt', frame = Math.round(t * 30);
+  const X = 200, Y = 170, WW = 1140, HH = 720, cmd = typedAt(title, t, 0.5, title.length / 0.8), enter = 1.4;
+  const lapse = clamp((t - 1.5) / 2.2), lines = Math.floor(lapse * 22), done = t > 3.8;
+  const mood: Pose = done && t < 4.3 ? 'jump' : t > 1.5 && !done ? (frame % 10 < 5 ? 'crouch' : 'idle') : 'idle';
+  const jumpY = done ? -Math.sin(clamp((t - 3.8) / 0.5) * Math.PI) * 60 : 0;
+  return (
+    <Stage bg={p.ground}>
+      <Desk p={p} id={id} />
+      <Cam zoom={lerp(1, 1.06, ramp(t, 0, 5, inOut))} cx={W / 2 - 40}>
+        {/* the idle pane: an editor behind, softly out of focus while the build runs */}
+        <g filter={lapse > 0 && !done ? `url(#${id}-soft)` : undefined} opacity={0.95}>
+          <Window x={1020} y={110} w={760} h={620} id={id} title="scene.tsx">
+            {Array.from({ length: 16 }, (_, i) => <g key={i}><text x={1046} y={196 + i * 32} fontFamily={MONO} fontSize={16} fill="#afb8c1">{i + 1}</text>
+              <rect x={1090 + (i % 4) * 24} y={182 + i * 32} width={120 + rnd(i * 3) * 380} height={14} rx={4} fill={['#cf222e', '#0550ae', '#8250df', '#116329'][i % 4]} opacity={0.35} /></g>)}
+          </Window>
+        </g>
+        <Window x={X} y={Y} w={WW} h={HH} id={id} dark title="~/studio — zsh">
+          <text x={X + 40} y={Y + 110} fontFamily={MONO} fontSize={30} fill="#7ee787">$ <tspan fill="#e6edf3">{cmd}</tspan>{t < enter && <tspan fill="#e6edf3">{frame % 16 < 8 ? '█' : ''}</tspan>}</text>
+          {t > enter && Array.from({ length: Math.min(lines, 12) }, (_, i) => { const li = Math.max(0, lines - 12) + i, step = items[li % items.length];
+            return <text key={li} x={X + 40} y={Y + 160 + i * 36} fontFamily={MONO} fontSize={24} fill="#8b949e"><tspan fill="#79c0ff">{`[${String(li + 1).padStart(2, '0')}/22]`}</tspan>{` ${step}`}</text>; })}
+          {t > 1.5 && <g>
+            <rect x={X + 40} y={Y + HH - 90} width={WW - 80} height={14} rx={7} fill="#30363d" />
+            <rect x={X + 40} y={Y + HH - 90} width={(WW - 80) * lapse} height={14} rx={7} fill={done ? '#3fb950' : '#58a6ff'} />
+            <text x={X + 40} y={Y + HH - 40} fontFamily={MONO} fontSize={24} fill={done ? '#3fb950' : '#8b949e'}>{done ? '✓ built in 42 s' : `${Math.round(lapse * 100)}%`}</text></g>}
+        </Window>
+        <Bot x={X + WW - 200} y={Y + jumpY} px={8} pose={mood} blink={frame % 70 < 4} look={-1} p={p} />
+        <Sparkles x={X + WW - 200} y={Y - 50} u={(t - 3.85) / 0.7} p={p} />
+      </Cam>
+      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      {t > 0.5 && t < enter + 0.3 && <Pill x={W - 300} y={H - 60} text={t > enter - 0.05 ? '⏎ Enter' : `⌨ ${cmd.slice(-1) || ' '}`} on={1} size={28} />}
+      {lapse > 0 && !done && <Pill x={W - 260} y={160} text="▶▶ ×8" on={ramp(t, 1.5, 0.2)} size={30} />}
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.8, 0.3)} anchor="middle" size={32} />
+    </Stage>
+  );
+};
+
+export const SCREEN_LOOKS = [SCREEN_WALKTHROUGH];
+export const SCREEN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'screen-walkthrough/browser-walk': BrowserWalk,
+  'screen-walkthrough/terminal-type': TerminalType,
+};
+void GROT;
