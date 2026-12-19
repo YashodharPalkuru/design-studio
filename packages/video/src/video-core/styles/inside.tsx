@@ -19,20 +19,26 @@ const IRON = ['#0b0423', '#3a0b5c', '#8a1663', '#d33b2c', '#f2801f', '#fcc934', 
 const iron = (v: number) => { const x = clamp(v) * (IRON.length - 1), i = Math.min(IRON.length - 2, Math.floor(x)); return { a: IRON[i], b: IRON[i + 1], f: x - i }; };
 const ironHex = (v: number) => { const { a, b, f } = iron(v); const h = (s: string, k: number) => parseInt(s.slice(k, k + 2), 16); const c = (k: number) => Math.round(lerp(h(a, k), h(b, k), f)).toString(16).padStart(2, '0'); return `#${c(1)}${c(3)}${c(5)}`; };
 
+/** values: one temperature per item. With a `hero` picture (it fills the frame through the thermal palette), values
+ *  after the temperatures place each item's hot spot as x, y fractions of the frame: [t1, t2, t3, x1, y1, x2, y2, x3, y3]. */
 const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UNDER LOAD', items = ['CPU', 'BATTERY', 'CHARGER'], values = [92, 41, 58], hero }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
-  const warm = ramp(t, 0.3, 2.4, inOut);
-  const spots: [number, number, number][] = [[880, 470, 0.95], [1180, 620, 0.55], [520, 760, 0.7]];
+  const warm = ramp(t, 0.3, 2.4, inOut), n = items.length;
+  const drawn: [number, number, number][] = [[880, 470, 0.95], [1180, 620, 0.55], [520, 760, 0.7]];
+  const spots: [number, number, number][] = drawn.map((d, i) => {
+    const fx = values[n + i * 2], fy = values[n + i * 2 + 1];
+    return hero && fx != null && fy != null ? [fx * W, fy * H, clamp((values[i] ?? 50) / 100)] : d;
+  });
   const band = 14;
   return (
     <Stage bg={ironHex(0.08)}>
       <defs>{spots.map(([, , v], i) => <radialGradient key={i} id={`hv-${i}`}>{Array.from({ length: band }, (_, k) => <stop key={k} offset={`${(k / (band - 1)) * 100}%`} stopColor={ironHex(v * warm * (1 - k / (band - 1)) + 0.1)} stopOpacity={1 - k / (band - 1)} />)}</radialGradient>)}
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
-      {hero && <HeroImage href={hero} x={300} y={250} w={1320} h={700} treat="thermal" id="hv-hero" />}
+      {hero && <HeroImage href={hero} x={0} y={0} w={W} h={H} fit="slice" treat="thermal" id="hv-hero" />}
       <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
-        <rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
-        <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
-        <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} />
+        {!hero && <><rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
+          <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
+          <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} /></>}
         {spots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={260 * lerp(0.4, 1, warm)} fill={`url(#hv-${i})`} />)}
       </g>
       {items.map((it, i) => { const [x, y] = spots[i] ?? spots[0], on = ramp(t, 1.6 + i * 0.4, 0.3);
@@ -48,16 +54,20 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
   );
 };
 
-const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'Same phone, two loads' }) => {
+/** A `hero` picture (or `images` [left, right]) stands in each card through the thermal palette, its heat laid over it. */
+const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'Same phone, two loads', hero, images = [] }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
   return (
     <Stage bg={ironHex(0.05)}>
       <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter></defs>
       {[0, 1].map((k) => { const v = (values[k] ?? 50) / 100, warm = ramp(t, 0.4 + k * 0.5, 1.6, inOut), x = k ? 1260 : 660;
+        const pic = images[k] ?? hero;
         return <g key={k}>
-          <rect x={x - 200} y={230} width={400} height={720} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />
-          <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
-          <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" />
+          {pic ? <HeroImage href={pic} x={x - 220} y={220} w={440} h={740} treat="thermal" id={`hc-pic${k}`} />
+            : <rect x={x - 200} y={230} width={400} height={720} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
+          <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined}>
+            <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
+            <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" /></g>
           <text x={x} y={190} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
           <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
         </g>; })}

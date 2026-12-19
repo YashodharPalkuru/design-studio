@@ -17,5 +17,10 @@ const MANGA_ART = () => ({ images: ['ready', 'windup', 'release', 'follow', 'sit
 const PUPPET_ART = () => ({ images: ['sideA', 'sideB', 'upA', 'foreA', 'upB', 'foreB'].map((n) => hero(`hc-${n}`)) });
 for (const id of ['speed-lines-hit', 'panel-page', 'panel-burst', 'anticipation-three', 'spread-merge', 'quiet-panel']) PREVIEW_PROPS[`manga-action/${id}`] = MANGA_ART;
 for (const id of ['panel-strip', 'comic-timeline', 'cut-and-paste', 'layer-on-layer', 'wont-lie-flat', 'pin-on-the-map']) PREVIEW_PROPS[`history-comic/${id}`] = PUPPET_ART;
+/** Picture heroes (generated, public/styles-preview/heroes/CREDITS.md): a laptop and a phone through the thermal palette, an archive-style lab photo. */
+const pic = (n: string) => staticFile(`styles-preview/heroes/${n}.jpg`);
+PREVIEW_PROPS['heat-vision/heat-reveal'] = () => ({ hero: pic('heat-laptop'), values: [92, 41, 58, 0.58, 0.55, 0.47, 0.7, 0.17, 0.44] });
+PREVIEW_PROPS['heat-vision/heat-compare'] = () => ({ hero: pic('heat-phone') });
+PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
 export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
