@@ -316,9 +316,132 @@ const VersionSwap: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 3|AE
   );
 };
 
+// ------------------------------------------------------------------ Target lock (signature)
+/** A list of parts, counted: each part gets an oversized box that snaps to fit, flashes on the beat, and pulls a
+ *  leader out to its card. Locked parts stay boxed (dimmer) so the count builds up on the object itself. */
+const TargetLock: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', sub = 'What it carries', items = ['Camera|4K 60', 'Motors|4 × 2,300 kV', 'Battery|5,000 mAh', 'Skids|Carbon'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'tl', frame = Math.round(t * 30);
+  const cx = 700, cy = 640, yaw = 0.9 + t * 0.1, pitch = 0.48;
+  const segs = drone(0, t * 9), pr = projector(yaw, pitch, cx, cy, lerp(270, 290, ramp(t, 0, 5, inOut)));
+  const parts = ['camera', 'motor0', 'battery', 'legs'], parsed = items.map((s) => s.split('|'));
+  const when = (i: number) => 0.5 + i * 0.8, railX = 1400, railY = (i: number) => 220 + i * 170;
+  const locked = parts.filter((_, i) => t >= when(i)).length;
+  const cur = Math.max(0, locked - 1);
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+      <Faces quads={droneFaces(0)} pr={pr} p={p} hot={locked ? [parts[cur]] : []} />
+      <Wire segs={segs} pr={pr} p={p} id={id} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} hot={locked ? [parts[cur]] : []} />
+      <Interference t={t} p={p} />
+      {parts.map((part, i) => { const b = bboxOf(segs, pr, part), on = t >= when(i);
+        return on && <g key={i} opacity={i === cur ? 1 : 0.45}>
+          <Lock b={b} t={t} at={when(i)} p={p} />
+          <Leader x={b.cx} y={b.cy} tx={railX} ty={railY(i) + 66} on={ramp(t, when(i) + 0.15, 0.45, (u) => u)} p={p} />
+          <text x={b.x0 - 14} y={b.y0 - 14} fontFamily={MONO} fontSize={22} fill={p.ink} textAnchor="end">{String(i + 1).padStart(2, '0')}</text>
+        </g>; })}
+      {parsed.map(([n, v], i) => <Card key={i} x={railX} y={railY(i)} w={440} name={n} value={v ?? ''} on={ramp(t, when(i) + 0.5, 0.3)} t={t} at={when(i) + 0.55} frame={frame} p={p} />)}
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={170} fontFamily={GROT} fontWeight={500} fontSize={96} letterSpacing={22} fill={p.paper}>{title}</text>
+        <text x={116} y={218} fontFamily={MONO} fontSize={24} letterSpacing={4} fill={p.ink}>{sub.toUpperCase()}</text>
+      </g>
+      <g transform={`translate(110 ${H - 150})`}>
+        <text fontFamily={MONO} fontWeight={700} fontSize={84} fill={locked === parts.length ? p.accent : p.paper}>{`${locked}/${parts.length}`}</text>
+        <text x={6} y={40} fontFamily={MONO} fontSize={22} letterSpacing={3} fill={p.ink}>PARTS LOCKED</text>
+      </g>
+      <Furniture p={p} t={t} left="HOLO 04  ·  TARGET LOCK" right={`TRACK ${parts[cur].replace(/\d/, '').toUpperCase()}`} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Rolling value (signature)
+/** The one number that pays off: it scrambles big in the middle, locks right to left, turns warm on the word, then
+ *  docks to the side rail beside a small model of the thing it belongs to. */
+const RollingValue: React.FC<SceneProps> = ({ palette, at = 0, title = 'Top speed', sub = 'AERO 4 · level flight', values = [68], items = ['km/h'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'rv', frame = Math.round(t * 30);
+  const value = String(values[0] ?? 68), unit = items[0] ?? '';
+  const lockAt = 1.0, done = lockAt + value.length * 0.05, dock = ramp(t, 3.0, 0.3, inOut);
+  const yaw = 0.4 + t * 0.25;
+  const segs = drone(0, t * 12), pr = projector(yaw, 0.45, lerp(1480, 780, dock), lerp(860, 640, dock), lerp(130, 280, dock));
+  const big = lerp(300, 110, dock), vx = lerp(W / 2 - 300, 1424, dock), vy = lerp(640, 452, dock);
+  const warm = t >= done;
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <g opacity={lerp(0.45, 1, dock)}>
+        <Pad cx={pr([0, 0, 0])[0]} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+        <Faces quads={droneFaces(0)} pr={pr} p={p} />
+        <Wire segs={segs} pr={pr} p={p} id={id} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} />
+      </g>
+      <Interference t={t} p={p} />
+      {dock > 0 && <g opacity={dock}>
+        <rect x={1390} y={300} width={470} height={200} fill={p.ground2} opacity={0.9} stroke={p.dim} strokeWidth={1.5} />
+        <text x={1414} y={346} fontFamily={MONO} fontSize={24} letterSpacing={2} fill={p.ink}>{title.toUpperCase()}</text>
+      </g>}
+      {warm && t < done + 0.18 && <rect x={vx - 40} y={vy - big} width={big * value.length * 0.62 + 80} height={big * 1.15} fill={HOT} opacity={0.12} />}
+      <g transform={`translate(${vx} ${vy})`}>
+        <text fontFamily={MONO} fontWeight={700} fontSize={big} fill={warm ? p.accent : p.paper}>{rolled(value, t, lockAt, frame)}</text>
+        <text x={value.length * big * 0.6 + big * 0.12} y={0} fontFamily={MONO} fontSize={big * 0.32} fill={p.ink} opacity={ramp(t, done, 0.2)}>{unit}</text>
+      </g>
+      <g opacity={ramp(t, 0.1, 0.4) * (1 - dock)}>
+        <text x={W / 2} y={330} textAnchor="middle" fontFamily={MONO} fontSize={34} letterSpacing={8} fill={p.ink}>{title.toUpperCase()}</text>
+      </g>
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={H - 120} fontFamily={MONO} fontSize={26} letterSpacing={4} fill={p.ink}>{sub.toUpperCase()}</text>
+      </g>
+      <Furniture p={p} t={t} left="HOLO 05  ·  READOUT" right={warm ? 'LOCKED' : 'READING'} />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Local explode (signature)
+/** Why a number is true: lock on the part, slide its shell along the assembly axis while the contents glow hot and
+ *  the camera pushes in about 10%, hold while the line is spoken, then close the shell again. */
+const LocalExplode: React.FC<SceneProps> = ({ palette, at = 0, title = 'Why 34 minutes', sub = 'Battery', items = ['4 cells|5,000 mAh', 'Pack|310 g'] }) => {
+  const t = useT(at), p = usePalette(HOLO_SPEC, palette), id = 'le', frame = Math.round(t * 30);
+  const open = ramp(t, 1.0, 0.8, inOut) * (1 - ramp(t, 3.9, 0.4, inOut));
+  const push = ramp(t, 1.0, 1.2, inOut) * (1 - ramp(t, 3.9, 0.6, inOut));
+  const cx = 760, cy = 760, yaw = 0.62 + t * 0.06, pitch = lerp(0.44, 0.5, push);
+  const segs = drone(0.45 * open, t * 9), pr = projector(yaw, pitch, cx, cy, lerp(280, 308, push));
+  // the cells inside the pack: four small boxes, shown while open
+  const cells: Seg[] = [-0.225, -0.075, 0.075, 0.225].flatMap((z) => box([0, BODY_Y - 0.02, z * 1.9], [0.26, 0.075, 0.07], 'cells', 2));
+  const bat = bboxOf(segs, pr, 'battery'), hot = open > 0.3 ? ['battery', 'cells'] : [];
+  const parsed = items.map((s) => s.split('|')), cardX = 1400;
+  return (
+    <Stage bg={p.ground}>
+      <Defs id={id} />
+      <rect width={W} height={H} fill={`url(#${id}-room)`} />
+      <Dots p={p} t={t} />
+      <Pad cx={cx} cy={pr([0, 0, 0])[1] + 10} p={p} id={id} t={t} />
+      <Faces quads={droneFaces(0.45 * open)} pr={pr} p={p} solid={0.3 * open} hot={hot} dimmed={open > 0.05 ? ['shell'] : []} />
+      <Wire segs={open > 0.2 ? [...segs, ...cells] : segs} pr={pr} p={p} id={id} flicker={0.92 + 0.08 * Math.sin(t * 37) * Math.sin(t * 11)} hot={hot} dimmed={open > 0.05 ? ['shell'] : []} />
+      {open > 0.05 && (() => { const a = pr([0.5, BODY_Y + 0.2, -0.7]), b = pr([0.5, BODY_Y + 0.2 + 0.45 * open, -0.7]);
+        return <g opacity={open}><path d={`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`} stroke={p.ink} strokeWidth={2} strokeDasharray="6 6" /><path d={`M ${b[0] - 9} ${b[1] + 12} L ${b[0]} ${b[1]} L ${b[0] + 9} ${b[1] + 12}`} fill="none" stroke={p.ink} strokeWidth={2} /></g>; })()}
+      <Interference t={t} p={p} />
+      <Lock b={bat} t={t} at={0.5} p={p} />
+      {parsed.map(([n, v], i) => <g key={i}>
+        <Leader x={bat.cx} y={bat.cy} tx={cardX} ty={330 + i * 190 + 66} on={ramp(t, 1.8 + i * 0.4, 0.45, (u) => u) * (1 - ramp(t, 3.9, 0.2))} p={p} />
+        <Card x={cardX} y={330 + i * 190} w={440} name={n} value={v ?? ''} on={ramp(t, 2.1 + i * 0.4, 0.3) * (1 - ramp(t, 4.0, 0.3))} t={t} at={2.15 + i * 0.4} frame={frame} p={p} />
+      </g>)}
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={170} fontFamily={GROT} fontWeight={500} fontSize={84} letterSpacing={12} fill={p.paper}>{title}</text>
+        <text x={116} y={218} fontFamily={MONO} fontSize={24} letterSpacing={4} fill={p.ink}>{sub.toUpperCase()}</text>
+      </g>
+      <Furniture p={p} t={t} left="HOLO 06  ·  LOCAL EXPLODE" right={open > 0.5 ? 'SHELL OPEN' : 'SHELL CLOSED'} />
+    </Stage>
+  );
+};
+
 export const HOLO_LOOKS = [HOLO_SPEC];
 export const HOLO_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'holo-spec/hud-scan': HudScan,
   'holo-spec/spec-panels': SpecPanels,
   'holo-spec/version-swap': VersionSwap,
+  'holo-spec/target-lock': TargetLock,
+  'holo-spec/rolling-value': RollingValue,
+  'holo-spec/local-explode': LocalExplode,
 };
