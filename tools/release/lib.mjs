@@ -31,7 +31,7 @@ export const PACKAGES = {
     peersFrom: 'packages/video', // smoke test resolves remotion/react from the video workspace
     required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/video-core/styles/index.js', 'lib/node.mjs', 'assets/fonts/video-core/inter-latin-400-normal.woff2'],
     smoke: true,
-    maxKB: 1900, // 0.11.0: + style library (24 styles, 48 scenes, ~56 KB world outline) ~ +190 KB
+    maxKB: 2400, // 0.11.0: + style library (24 styles, 48 scenes, ~56 KB world outline) ~ +190 KB; 0.15: + drawn-hero signature scenes for all styles (~4 per style, ~60-70 KB per 4 styles)
     // fonts are bundled; remotion, @remotion/fonts, react are peers. @remotion/gif draws <Gif> (same pin as packages/video).
     dependencies: { '@remotion/gif': '4.0.549' },
     changelog: (v) => new RegExp(`@studio/video-core\x60? ${esc(v)}\\b`),
