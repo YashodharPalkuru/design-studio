@@ -102,6 +102,16 @@ const Spot: React.FC<{ x: number; y: number; w: number; h: number; on: number }>
 
 const typedAt = (s: string, t: number, at: number, cps = 14) => s.slice(0, clamp(Math.floor((t - at) * cps), 0, s.length));
 
+/** Keep the app window framed while the camera pushes: a window that fits the view stays whole in it, a bigger one
+ *  fills it (the view never shows past the window's edge). Box = [x, y, w, h]; pad keeps the frame off the edge. */
+const framed = (cx: number, cy: number, zoom: number, [x, y, w, h]: [number, number, number, number], pad = 24): [number, number] => {
+  const axis = (c: number, lo: number, hi: number, full: number) => {
+    const half = full / (2 * zoom);
+    return hi - lo + 2 * pad <= 2 * half ? clamp(c, hi + pad - half, lo - pad + half) : clamp(c, lo + half, hi - half);
+  };
+  return [axis(cx, x, x + w, W), axis(cy, y, y + h, H)];
+};
+
 // ------------------------------------------------------------------ Browser walk
 /** Task app: add a task, the mascot hops down the list ticking rows. Items may carry a tag: 'Fix the contrast|Design'. */
 const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', sub = 'Each hop ticks a task', label = '1 · Add a task',
@@ -137,7 +147,7 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
   return (
     <Stage bg={p.ground}>
       <Desk p={p} id={id} />
-      <Cam zoom={cz} cx={ccx} cy={ccy}>
+      <Cam zoom={cz} cx={framed(ccx, ccy, cz, [X, Y, WW, HH])[0]} cy={framed(ccx, ccy, cz, [X, Y, WW, HH])[1]}>
         <Window x={X} y={Y} w={WW} h={HH} id={id} url="tasks.example/today">
           <rect x={X} y={Y + 54} width={side} height={HH - 54} fill="#f6f8fa" />
           <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke="#e1e4e8" strokeWidth={1.5} />
@@ -334,7 +344,7 @@ const SpotlightFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'Sendi
   return (
     <Stage bg={p.ground}>
       <Desk p={p} id={id} />
-      <Cam zoom={cz} cx={ccx} cy={ccy}>
+      <Cam zoom={cz} cx={framed(ccx, ccy, cz, [X, Y, WW, HH])[0]} cy={framed(ccx, ccy, cz, [X, Y, WW, HH])[1]}>
         <Window x={X} y={Y} w={WW} h={HH} id={id} url="mail.example/inbox">
           <rect x={X} y={Y + 54} width={side} height={HH - 54} fill="#f6f8fa" />
           <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke="#e1e4e8" strokeWidth={1.5} />
