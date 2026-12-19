@@ -4,6 +4,7 @@
 // frosted caption pill at the bottom, a spotlight freeze to land the point.
 //   Browser walk   add a task in a task app; the mascot hops down the list ticking rows; spotlight on the count
 //   Terminal type  type a build command; output runs as a time-lapse with a speed tag; the mascot cheers at the end
+//   Spotlight freeze  undo a sent mail; the camera pushes on the "undone" toast, the rest darkens and holds still
 import React from 'react';
 import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
@@ -307,10 +308,83 @@ const StateTakeover: React.FC<SceneProps> = ({ palette, at = 0, sub = 'Every win
   );
 };
 
+// ------------------------------------------------------------------ Spotlight freeze (signature)
+/** The one promise to remember: a mail app sends, the cursor hits Undo, and the moment the toast says the send is
+ *  undone the camera pushes in 1.2x on it, the rest darkens to 55% and everything holds still for 1.5 s. */
+const SpotlightFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'Sending undone', sub = 'Nothing left your outbox', label = '4 · Undo send',
+  items = ['Quarterly numbers', 'Re: bike service on Friday', 'Photos from the trip', 'Your domain renews soon', 'Chapter three notes'] }) => {
+  const tReal = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'sf';
+  // freeze: from 2.75 s to 4.25 s the clock of everything inside the window stops
+  const fz0 = 2.75, fz1 = 4.25, t = tReal < fz0 ? tReal : tReal < fz1 ? fz0 : tReal - (fz1 - fz0), frame = Math.round(t * 30);
+  const X = 230, Y = 110, WW = 1460, HH = 840, side = 320, mx = X + side + 50;
+  const send: [number, number] = [X + WW - 170, Y + HH - 90];
+  // cursor: to Send (click 0.7), the toast rises (1.0), cursor to Undo (click 2.1), the toast turns to "undone" (2.35)
+  const toast = { x: X + side + 30, y: Y + HH - 150, w: 520, h: 76 };
+  const undo: [number, number] = [toast.x + toast.w - 80, toast.y + 40];
+  const c1 = ramp(t, 0.1, 0.55, inOut), c2 = ramp(t, 1.3, 0.7, inOut), c3 = ramp(tReal, 4.4, 0.5, inOut);
+  const cur: [number, number] = [lerp(lerp(lerp(1500, send[0], c1), undo[0], c2), 1720, c3), lerp(lerp(lerp(700, send[1] + 6, c1), undo[1] + 4, c2), 1010, c3)];
+  const pressSend = clamp((t - 0.7) / 0.35), pressUndo = clamp((t - 2.1) / 0.35);
+  const sent = ramp(t, 0.8, 0.3, inOut), up = ramp(t, 1.0, 0.35, inOut), undone = t >= 2.35;
+  const back = ramp(t, 2.4, 0.4, inOut); // the draft slides back in
+  const spot = ramp(tReal, fz0 - 0.35, 0.35, inOut) * (1 - ramp(tReal, fz1, 0.35, inOut));
+  const cz = lerp(1, 1.2, spot), ccx = lerp(W / 2, toast.x + toast.w / 2, spot), ccy = lerp(H / 2, toast.y + toast.h / 2 - 40, spot);
+  const draft = 1 - sent + back * sent;
+  return (
+    <Stage bg={p.ground}>
+      <Desk p={p} id={id} />
+      <Cam zoom={cz} cx={ccx} cy={ccy}>
+        <Window x={X} y={Y} w={WW} h={HH} id={id} url="mail.example/inbox">
+          <rect x={X} y={Y + 54} width={side} height={HH - 54} fill="#f6f8fa" />
+          <line x1={X + side} x2={X + side} y1={Y + 54} y2={Y + HH} stroke="#e1e4e8" strokeWidth={1.5} />
+          {['Inbox', 'Drafts', 'Sent', 'Outbox'].map((s, i) => { const n = i === 0 ? 12 : i === 1 ? (undone ? 1 : 0) + 2 : i === 3 ? (t > 0.8 && !undone ? 1 : 0) : 0;
+            return <g key={s}>
+              {i === 0 && <rect x={X + 16} y={Y + 90} width={side - 32} height={48} rx={10} fill="#e7efff" />}
+              <text x={X + 44} y={Y + 121 + i * 60} fontFamily={INTER} fontWeight={i === 0 ? 600 : 500} fontSize={22} fill={i === 0 ? UI : '#424a53'}>{s}</text>
+              {n > 0 && <text x={X + side - 40} y={Y + 121 + i * 60} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={20} fill={i === 3 ? '#bc4c00' : MUTED}>{n}</text>}</g>; })}
+          {items.map((s, i) => <g key={s}>
+            <line x1={mx - 20} x2={X + WW} y1={Y + 150 + i * 76} y2={Y + 150 + i * 76} stroke="#eaeef2" strokeWidth={1.5} />
+            <circle cx={mx + 18} cy={Y + 112 + i * 76} r={18} fill={['#ffd8b5', '#c8e1ff', '#d2f4d3', '#f0d4ff', '#fff3b0'][i % 5]} />
+            <text x={mx + 54} y={Y + 120 + i * 76} fontFamily={INTER} fontWeight={i < 2 ? 600 : 400} fontSize={24} fill={p.ink}>{s}</text>
+            <text x={X + WW - 40} y={Y + 120 + i * 76} textAnchor="end" fontFamily={INTER} fontSize={19} fill={MUTED}>{['09:12', '08:40', 'Tue', 'Mon', 'Sun'][i]}</text></g>)}
+          {/* the compose card: slides away on Send, back on Undo */}
+          {draft > 0.02 && <g opacity={draft} transform={`translate(0 ${(1 - draft) * 120})`}>
+            <rect x={X + WW - 590} y={Y + HH - 470} width={550} height={430} rx={14} fill="#fff" stroke="#d0d7de" strokeWidth={1.5} filter={`url(#${id}-sh)`} />
+            <rect x={X + WW - 590} y={Y + HH - 470} width={550} height={54} rx={14} fill="#24292f" />
+            <text x={X + WW - 566} y={Y + HH - 435} fontFamily={INTER} fontWeight={600} fontSize={20} fill="#fff">To: Priya · Quarterly numbers</text>
+            {[0, 1, 2, 3].map((k) => <rect key={k} x={X + WW - 560} y={Y + HH - 380 + k * 44} width={[460, 420, 480, 260][k]} height={14} rx={7} fill="#d8dee4" />)}
+            <rect x={send[0] - 80} y={send[1] - 26} width={160} height={52} rx={12} fill={UI} />
+            <text x={send[0]} y={send[1] + 8} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={22} fill="#fff">Send</text>
+          </g>}
+          {/* the toast */}
+          {up > 0 && <g opacity={clamp(up * 2)} transform={`translate(0 ${(1 - up) * 40})`}>
+            <rect x={toast.x} y={toast.y} width={toast.w} height={toast.h} rx={14} fill="#24292f" />
+            {undone ? <>
+              <circle cx={toast.x + 44} cy={toast.y + 38} r={18} fill="#3fb950" />
+              <path d={`M ${toast.x + 35} ${toast.y + 38} l 6 7 l 12 -14`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+              <text x={toast.x + 80} y={toast.y + 47} fontFamily={INTER} fontWeight={700} fontSize={28} fill="#fff">{title}</text>
+              <text x={toast.x + toast.w - 30} y={toast.y + 47} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={20} fill="#8b949e">draft restored</text>
+            </> : <>
+              <text x={toast.x + 30} y={toast.y + 47} fontFamily={INTER} fontWeight={500} fontSize={26} fill="#fff">Message sent</text>
+              <rect x={toast.x + toast.w - 220} y={toast.y + 54} width={(1 - clamp((t - 1.0) / 1.6)) * 200} height={5} rx={2.5} fill="#58a6ff" />
+              <text x={undo[0]} y={undo[1] + 8} textAnchor="middle" fontFamily={INTER} fontWeight={700} fontSize={26} fill="#58a6ff">Undo</text>
+            </>}
+          </g>}
+          <Bot x={X + WW - 120} y={Y} px={8} pose={undone && t < 2.9 ? 'jump' : 'idle'} blink={frame % 75 < 4} look={cur[0] < X + WW - 160 ? -1 : 0} p={p} />
+        </Window>
+        <Spot x={toast.x - 6} y={toast.y - 6} w={toast.w + 12} h={toast.h + 12} on={spot} />
+        <Cursor x={cur[0]} y={cur[1]} press={t < 1.3 ? pressSend : pressUndo} />
+      </Cam>
+      <Pill x={70} y={76} text={label} on={ramp(tReal, 0.2, 0.3)} accentDot />
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(tReal, fz0 - 0.1, 0.3)} anchor="middle" size={40} />
+    </Stage>
+  );
+};
+
 export const SCREEN_LOOKS = [SCREEN_WALKTHROUGH];
 export const SCREEN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'screen-walkthrough/browser-walk': BrowserWalk,
   'screen-walkthrough/terminal-type': TerminalType,
   'screen-walkthrough/state-takeover': StateTakeover,
+  'screen-walkthrough/spotlight-freeze': SpotlightFreeze,
 };
 void GROT;
