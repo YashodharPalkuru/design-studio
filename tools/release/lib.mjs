@@ -28,10 +28,10 @@ export const PACKAGES = {
     dir: 'packages/video/dist/video-core',
     versionFile: 'packages/video/package.json', // one source tree, one version for the three video packages // staged by the build below (one source tree, two packages)
     build: { cwd: 'packages/video', cmd: 'node scripts/build-lib.mjs' },
-    peersFrom: 'packages/video', // smoke test resolves remotion/react from the video workspace
+    peersFrom: 'packages/video', // smoke test resolves remotion/react/three from the video workspace
     required: ['package.json', 'README.md', 'lib/video-core/index.js', 'lib/video-core/index.d.ts', 'lib/video-core/styles/index.js', 'lib/node.mjs', 'assets/fonts/video-core/inter-latin-400-normal.woff2'],
     smoke: true,
-    maxKB: 2500, // 0.11.0: + style library (24 styles, 48 scenes, ~56 KB world outline) ~ +190 KB; 0.15: + drawn-hero signature scenes for all styles (~4 per style, ~60-70 KB per 4 styles); + print-scroll, history-comic, neon-sign and secret-agent signature scenes (~100 KB, these four carry drawn subjects: tube alphabet, puppets, valley print)
+    maxKB: 2800, // 0.18: + painted, line-art, tiny-world (3D) and pixel-diorama (3D) look pass ~ +100 KB (2595 KB). 0.11.0: + style library (24 styles, 48 scenes, ~56 KB world outline) ~ +190 KB; 0.15: + drawn-hero signature scenes for all styles (~4 per style, ~60-70 KB per 4 styles); + print-scroll, history-comic, neon-sign and secret-agent signature scenes (~100 KB, these four carry drawn subjects: tube alphabet, puppets, valley print)
     // fonts are bundled; remotion, @remotion/fonts, react are peers. @remotion/gif draws <Gif> (same pin as packages/video).
     dependencies: { '@remotion/gif': '4.0.549' },
     changelog: (v) => new RegExp(`@studio/video-core\x60? ${esc(v)}\\b`),
