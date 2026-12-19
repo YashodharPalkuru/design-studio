@@ -4,6 +4,7 @@
 //   Cutaway callouts  the section plane sweeps across a kettle, the inside shows, current runs to the element
 //   Spec sheet        the kettle lifts apart layer by layer, each with a numbered leader and one spec line,
 //                     and a dimension line measures it
+//   Layer lift        a phone in six layers rises one by one on dashed guides, each with a numbered pin
 import React from 'react';
 import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
@@ -321,9 +322,102 @@ const RulerAtScale: React.FC<SceneProps> = ({ palette, at = 0, title = 'How big 
   );
 };
 
+// ------------------------------------------------------------------ Layer lift (signature): a phone, six layers
+// An isometric view in millimetres: x across the phone, y along it, z up. Layers are slabs with rounded corners.
+const ISO_S = 3.0;
+const iso = (cx: number, cy: number) => (x: number, y: number, z: number): [number, number] => [cx + (x - y) * 0.866 * ISO_S, cy + (x + y) * 0.5 * ISO_S - z * ISO_S];
+/** A rounded rectangle in the x-y plane, as points (counter-clockwise seen from above). */
+const rrect = (x0: number, y0: number, x1: number, y1: number, r: number, n = 6): [number, number][] => {
+  const out: [number, number][] = [], c: [number, number, number][] = [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180], [x1 - r, y0 + r, 270]];
+  for (const [cx, cy, a0] of c) for (let i = 0; i <= n; i++) { const a = ((a0 + (90 * i) / n) * Math.PI) / 180; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+  return out;
+};
+const ptsD = (pts: [number, number][]) => `M ${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')} Z`;
+/** A slab: visible side faces (outward normal facing the viewer) in the band grey, then the top face. */
+const Slab: React.FC<{ pr: ReturnType<typeof iso>; outline: [number, number][]; z: number; h: number; top: string; side: string; p: Palette; hole?: [number, number][]; children?: React.ReactNode }> = ({ pr, outline, z, h, top, side, p, hole, children }) => {
+  const n = outline.length, quads: React.ReactNode[] = [];
+  for (let i = 0; i < n; i++) { const [ax, ay] = outline[i], [bx, by] = outline[(i + 1) % n], nx = by - ay, ny = -(bx - ax);
+    if (nx + ny <= 0) continue; // faces away
+    const q = [pr(ax, ay, z), pr(bx, by, z), pr(bx, by, z + h), pr(ax, ay, z + h)];
+    quads.push(<path key={i} d={ptsD(q)} fill={side} stroke={side} strokeWidth={1} />); }
+  const topPts = outline.map(([x, y]) => pr(x, y, z + h)), botPts = outline.map(([x, y]) => pr(x, y, z));
+  const d = ptsD(topPts) + (hole ? ' ' + ptsD(hole.map(([x, y]) => pr(x, y, z + h))) : '');
+  return (
+    <g>
+      {quads}
+      <path d={ptsD(botPts)} fill="none" stroke={p.ink} strokeWidth={3} strokeLinejoin="round" opacity={0} />
+      <path d={d} fill={top} fillRule="evenodd" stroke={p.ink} strokeWidth={3} strokeLinejoin="round" />
+      {/* the silhouette's outer side edges */}
+      {(() => { const xs = topPts.map((v, i) => [v[0], i] as const).sort((a, b) => a[0] - b[0]), l = xs[0][1], r = xs[xs.length - 1][1];
+        return [l, r].map((i) => <line key={i} x1={topPts[i][0]} y1={topPts[i][1]} x2={botPts[i][0]} y2={botPts[i][1]} stroke={p.ink} strokeWidth={3} />); })()}
+      {(() => { const front = outline.map((_, i) => i).filter((i) => { const [ax, ay] = outline[i], [bx, by] = outline[(i + 1) % n]; return (by - ay) - (bx - ax) > 0; });
+        return front.map((i) => { const a = botPts[i], b = botPts[(i + 1) % n]; return <line key={`b${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={p.ink} strokeWidth={3} strokeLinecap="round" />; }); })()}
+      {children}
+    </g>
+  );
+};
+const PHONE = { w: 72, l: 150, r: 9 };
+const LayerLift: React.FC<SceneProps> = ({ palette, at = 0, title = 'Six layers', sub = 'A phone, lifted apart',
+  items = ['Cover glass|0.6 mm, toughened', 'Display|OLED, 2,400 × 1,080', 'Frame|aluminium band', 'Battery|4,500 mAh', 'Logic board|chips on both sides', 'Back glass|wireless coil under it'] }) => {
+  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette), id = 'll';
+  const pr = iso(1230, 560);
+  const { w, l, r } = PHONE, out = rrect(0, 0, w, l, r);
+  // layers from the bottom: back, board, battery, frame, display, glass. Each rises 0.45 s after the one above it,
+  // settles over 0.9 s with a small overshoot; the top layer goes first and highest.
+  const N = 6, gap = 18, order = [5, 4, 3, 2, 1, 0];
+  const rise = (k: number) => { const u = clamp((t - 0.45 - order[k] * 0.45) / 0.9); const e = 1 - Math.pow(1 - u, 3); return e + 0.05 * Math.sin(u * Math.PI) * (1 - u); };
+  const th = [1.2, 1.6, 4.5, 3, 1.4, 0.8].map((v) => v * 2.2); // drawn thicker than true so each reads
+  const z0 = th.reduce<number[]>((a, v, i) => [...a, i ? a[i - 1] + th[i - 1] : 0], []);
+  const z = (k: number) => z0[k] + rise(k) * k * gap;
+  const names = items.map((s) => s.split('|'));
+  // pins sit on each layer's own side face (the only part of a lower layer that is never covered)
+  const B = [[0, 0, w, l], [4, 4, w - 4, 52], [6, 58, w - 6, l - 10], [0, 0, w, l], [1.5, 1.5, w - 1.5, l - 1.5], [0, 0, w, l]];
+  const pinAt = (k: number): [number, number] => { const [x0, y0, x1, y1] = B[k]; return k % 2 ? pr(x1, lerp(y0, y1, 0.45), z(k) + th[k] / 2) : pr(lerp(x0, x1, 0.3), y1, z(k) + th[k] / 2); };
+  const target = (k: number): [number, number] => { const [x, y] = pinAt(k); return k % 2 ? [1440, ({ 5: 390, 3: 590, 1: 790 } as Record<number, number>)[k]] : [x - 230, y]; };
+  return (
+    <Stage bg={p.ground}>
+      <Paper p={p} />
+      {hatchDefs(id, p)}
+      <Cam zoom={lerp(1.04, 0.97, ramp(t, 0.3, 2.6, inOut))} cx={W / 2 + 60} cy={lerp(600, 540, ramp(t, 0.3, 2.6, inOut))}>
+        {/* dashed guides at two corners, growing as the layers rise */}
+        {[[w, 0], [0, l]].map(([x, y], i) => { const a = pr(x, y, 0), b = pr(x, y, z(N - 1) + th[N - 1] + 10);
+          return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={p.dim} strokeWidth={1.5} strokeDasharray="10 8" opacity={ramp(t, 0.4, 0.3)} />; })}
+        {/* back glass with its camera plate */}
+        <Slab pr={pr} outline={out} z={z(0)} h={th[0]} top={FILL2} side={FILL3} p={p}>
+          <path d={ptsD(rrect(8, 8, 38, 40, 6).map(([x, y]) => pr(x, y, z(0) + th[0])))} fill={FILL3} stroke={p.ink} strokeWidth={2} />
+          <ellipse cx={pr(w / 2, l * 0.6, z(0) + th[0])[0]} cy={pr(w / 2, l * 0.6, z(0) + th[0])[1]} rx={30 * ISO_S * 0.87} ry={30 * ISO_S * 0.5} fill="none" stroke={p.dim} strokeWidth={2} strokeDasharray="6 5" />
+        </Slab>
+        {/* logic board: an L of dense board with chips */}
+        <Slab pr={pr} outline={rrect(4, 4, w - 4, 52, 5)} z={z(1)} h={th[1]} top={DENSE} side={'#3a3937'} p={p}>
+          {[[10, 12, 34, 34], [40, 12, 62, 26], [40, 30, 62, 46]].map(([a, b, c, d], i) => <path key={i} d={ptsD([[a, b], [c, b], [c, d], [a, d]].map(([x, y]) => pr(x, y, z(1) + th[1])) as [number, number][])} fill={i === 0 ? p.paper : FILL3} stroke={p.ink} strokeWidth={2} />)}
+        </Slab>
+        {/* battery: a big pouch in the middle */}
+        <Slab pr={pr} outline={rrect(6, 58, w - 6, l - 10, 4)} z={z(2)} h={th[2]} top={p.paper} side={FILL2} p={p}>
+          {[0.3, 0.5, 0.7].map((f) => { const a = pr(10, 58 + (l - 68) * f, z(2) + th[2]), b = pr(w - 10, 58 + (l - 68) * f, z(2) + th[2]); return <line key={f} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={p.dim} strokeWidth={1.5} />; })}
+        </Slab>
+        {/* frame: a ring with an open middle */}
+        <Slab pr={pr} outline={out} z={z(3)} h={th[3]} top={FILL3} side={DENSE} p={p} hole={rrect(5, 5, w - 5, l - 5, 5).slice().reverse()} />
+        {/* display and cover glass */}
+        <Slab pr={pr} outline={rrect(1.5, 1.5, w - 1.5, l - 1.5, r - 1)} z={z(4)} h={th[4]} top={'#2b2a28'} side={DENSE} p={p} />
+        <g opacity={0.92}><Slab pr={pr} outline={out} z={z(5)} h={th[5]} top={p.paper} side={FILL2} p={p}>
+          {(() => { const a = pr(w * 0.15, l * 0.1, z(5) + th[5]), b = pr(w * 0.55, l * 0.1, z(5) + th[5]), c = pr(w * 0.15, l * 0.45, z(5) + th[5]); return <path d={`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]} M ${a[0]} ${a[1]} L ${c[0]} ${c[1]}`} stroke={p.dim} strokeWidth={2} opacity={0.5} />; })()}
+        </Slab></g>
+        {names.map((_, j) => { const k = N - 1 - j, [n, spec] = names[j], [x, y] = pinAt(k), [tx, ty] = target(k);
+          return <Pin key={k} x={x} y={y} tx={tx} ty={ty} name={n} spec={spec} num={j + 1} p={p} hot={k === 2} on={ramp(t, 0.45 + order[k] * 0.45 + 0.7, 0.8, (u) => u)} />; })}
+      </Cam>
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={170} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
+        <text x={110} y={230} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+      </g>
+      <Sheet p={p} no="04" name="exploded view" />
+    </Stage>
+  );
+};
+
 export const CUTAWAY_LOOKS = [BLUEPRINT_CUTAWAY];
 export const CUTAWAY_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
   'blueprint-cutaway/spec-sheet': SpecSheet,
   'blueprint-cutaway/ruler-at-scale': RulerAtScale,
+  'blueprint-cutaway/layer-lift': LayerLift,
 };
