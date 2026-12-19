@@ -206,7 +206,32 @@ const PP_PATH: Pt[] = [[300, 760], [780, 760], [900, 760], [1060, 760], [1230, 7
 const PP_PARTS: { x: number; y: number; kind: 'usb' | 'fuse' | 'bridge' | 'cap' | 'ind' | 'chip' }[] = [
   { x: 260, y: 760, kind: 'usb' }, { x: 980, y: 760, kind: 'fuse' }, { x: 1640, y: 660, kind: 'bridge' }, { x: 2390, y: 760, kind: 'cap' }, { x: 3080, y: 860, kind: 'ind' }, { x: 3760, y: 760, kind: 'chip' }];
 const PP_NAMES = ['Power in', 'Fuse', 'Rectifier', 'Smoothing', 'Regulator', 'The chip'];
-const PP_SUBS = ['USB-C · 20 V', 'stops a short', 'AC to DC', 'fills the gaps', 'steps down to 1 V', 'gets clean power'];
+const PP_SUBS = ['USB-C · 20 V', 'stops a short', 'one way only', 'fills the gaps', 'steps down to 1 V', 'gets clean power'];
+/** Volts after each part (the plot under the path and the live readout). */
+const PP_VOLTS = [20, 20, 18.6, 18.6, 1, 1];
+/** Voltage along the path, plotted on the board below it like a silkscreened scope trace; drawn up to the current's head. */
+const VoltPlot: React.FC<{ x0: number; x1: number; y: number; h: number; head: number; on: number; t: number; p: Palette; id: string; volts: number[]; xs: number[] }> = ({ x0, x1, y, h, head, on, t, p, id, volts, xs }) => {
+  if (on <= 0) return null;
+  const vmax = Math.max(...volts) * 1.1, Y = (v: number) => y + h - (v / vmax) * h;
+  const vAt = (x: number) => { let i = 0; while (i < xs.length - 1 && x >= xs[i + 1]) i++; return volts[i]; };
+  const pts: string[] = [];
+  for (let x = x0; x <= Math.min(head, x1); x += 12) {
+    const between = x > xs[2] && x < xs[3], ripple = between ? Math.sin(x / 28 + t * 9) * 1.4 : x > xs[3] && x < xs[4] ? Math.sin(x / 28 + t * 9) * 0.25 : 0;
+    pts.push(`${pts.length ? 'L' : 'M'}${x} ${Y(vAt(x) + ripple).toFixed(1)}`);
+  }
+  return (
+    <g opacity={clamp(on)}>
+      <rect x={x0 - 140} y={y - 70} width={x1 - x0 + 280} height={h + 150} rx={18} fill={p.ground} opacity={0.72} stroke={p.dim} strokeWidth={4} />
+      {[0, 0.5, 1].map((k) => <line key={k} x1={x0} x2={x1} y1={y + h * k} y2={y + h * k} stroke={p.paper} strokeWidth={2} opacity={0.15} strokeDasharray="10 14" />)}
+      {xs.map((x, i) => <line key={i} x1={x} x2={x} y1={y - 20} y2={y + h + 20} stroke={p.paper} strokeWidth={2} opacity={0.12} />)}
+      <path d={pts.join('')} fill="none" stroke={p.accent} strokeWidth={22} opacity={0.25} filter={`url(#${id}-soft)`} />
+      <path d={pts.join('')} fill="none" stroke={p.accent} strokeWidth={8} strokeLinejoin="round" />
+      <text x={x0 - 110} y={y + h + 64} fontFamily={MONO} fontSize={44} fill={p.paper} opacity={0.7} letterSpacing={6}>VOLTS ALONG THE PATH</text>
+      {[[xs[0], volts[0]], [xs[3], volts[3]], [xs[5], volts[5]]].map(([x, v], i) => head >= x - 10 &&
+        <text key={i} x={x + 30} y={Y(v) - 26} fontFamily={MONO} fontWeight={700} fontSize={84} fill={p.accent}>{`${v.toFixed(1)} V`}</text>)}
+    </g>
+  );
+};
 
 const PowerPath: React.FC<SceneProps> = ({ palette, at = 0, items = PP_NAMES, values, title = 'From the wall to the chip', sub = 'one path, six parts' }) => {
   const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette), id = 'pp';
@@ -217,7 +242,7 @@ const PowerPath: React.FC<SceneProps> = ({ palette, at = 0, items = PP_NAMES, va
   const lit = t < 0.3 ? 0 : lerp(stops[k], stops[k + 1], f);
   const [hx, hy] = along(PP_PATH, lit);
   const pull = ramp(t, 3.9, 0.9, inOut);
-  const cx = lerp(clamp(hx, 700, PP_W - 700), (PP_PARTS[0].x + PP_PARTS[PP_PARTS.length - 1].x) / 2, pull), cy = lerp(hy - 40, PP_H / 2 + 40, pull), zoom = lerp(1.25, 0.43, pull);
+  const cx = lerp(clamp(hx, 700, PP_W - 700), (PP_PARTS[0].x + PP_PARTS[PP_PARTS.length - 1].x) / 2, pull), cy = lerp(hy - 40, PP_H / 2 + 260, pull), zoom = lerp(1.25, 0.43, pull);
   const reached = (i: number) => clamp((lit - stops[i] + 0.015) * 70);
   const avoid = (x: number, y: number) => nearPath(PP_PATH, x, y, 170) || PP_PARTS.some((q) => Math.hypot(x - q.x, y - q.y) < 280) || PP_PARTS.some((q) => Math.abs(x - q.x) < 260 && y > q.y - 470 && y < q.y - 150);
   const side: Pt[][] = [[[1060, 760], [1060, 1060], [1500, 1060]], [[2300, 760], [2300, 460], [2700, 460]], [[3200, 860], [3200, 1160], [3700, 1160], [3760, 1100], [3760, 890]], [[1900, 660], [1900, 360], [2100, 360]]];
@@ -236,7 +261,15 @@ const PowerPath: React.FC<SceneProps> = ({ palette, at = 0, items = PP_NAMES, va
           return <g key={i}>{q.kind === 'usb' ? <UsbC {...P} /> : q.kind === 'fuse' ? <Fuse {...P} /> : q.kind === 'bridge' ? <Bridge {...P} /> : q.kind === 'cap' ? <Electrolytic {...P} /> : q.kind === 'ind' ? <Inductor {...P} /> : <Chip {...P} w={260} mark="SoC" />}</g>; })}
         {PP_PARTS.map((q, i) => <Silk key={`s${i}`} x={q.x} y={q.y + lerp(-250, i % 2 ? 330 : -260, pull)} text={items[i] ?? ''} sub={subs[i]} size={58 * lerp(1, 1.75, pull)} p={p} on={reached(i) * ramp(t, 0.3 + i * seg - 0.1, 0.35)} />)}
         <text x={PP_W - 340} y={PP_H - 40} fontFamily={MONO} fontSize={22} fill={p.paper} opacity={0.5}>PWR-01 · REV C · 4 LAYER</text>
+        <VoltPlot x0={PP_PARTS[0].x} x1={PP_PARTS[PP_PARTS.length - 1].x} y={1250} h={540} head={pull > 0 ? lerp(PP_PARTS[0].x, PP_PARTS[PP_PARTS.length - 1].x, ramp(t, 4.2, 0.7, inOut)) : 0} on={ramp(t, 4.1, 0.4)} t={t} p={p} id={id} volts={PP_VOLTS} xs={PP_PARTS.map((q) => q.x)} />
       </Cam>
+      {/* live meter while the camera rides the current: volts count to each part's value */}
+      {(() => { const v = lit <= 0 ? 0 : (() => { let i = 0; while (i < n - 1 && lit >= stops[i + 1] - 0.002) i++; const nx = Math.min(n - 1, i + 1), u = clamp((lit - stops[i]) / Math.max(1e-3, stops[nx] - stops[i]));
+          return i === 0 ? lerp(0, PP_VOLTS[0], clamp(u * 4)) : lerp(PP_VOLTS[i], PP_VOLTS[nx], clamp((u - 0.7) / 0.3)); })();
+        return <g opacity={ramp(t, 0.3, 0.3) * (1 - pull)}>
+          <rect x={70} y={H - 170} width={360} height={110} rx={14} fill={p.ground} opacity={0.85} stroke={p.dim} strokeWidth={2} />
+          <text x={100} y={H - 128} fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.7} letterSpacing={2}>PROBE · MAIN RAIL</text>
+          <text x={100} y={H - 78} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.accent}>{`${v.toFixed(1)} V`}</text></g>; })()}
       <g opacity={pull}><Silk x={W / 2} y={150} text={title} sub={sub} size={64} p={p} /></g>
     </Stage>
   );
@@ -249,7 +282,7 @@ const BUSES: Pt[][] = Array.from({ length: 12 }, (_, i) => {
   return left ? [[-200, y], [400, y], [400 + Math.abs(cy - y), cy], [800, cy]] : [[2120, H - y], [1520, H - y], [1520 - Math.abs(cy - y), H - cy], [1120, H - cy]];
 });
 
-const TraceFlow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Data in', sub = 'every nanosecond', label = 'CPU', items }) => {
+const TraceFlow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Data in', sub = 'every nanosecond', label = 'SX7', items }) => {
   const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette), id = 'tf';
   const names = items ?? ['D0', 'D1', 'D2', 'D3', 'CLK', 'VCC', 'Q0', 'Q1', 'Q2', 'Q3', 'RDY', 'GND'];
   const litOf = (i: number) => ramp(t, 0.35 + (i % 6) * 0.16 + (i >= 6 ? 1.15 : 0), 0.75, (u) => u);
@@ -268,7 +301,7 @@ const TraceFlow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Data in', s
         {BUSES.map((b, i) => <text key={`n${i}`} x={i < 6 ? 250 : 1670} y={b[i < 6 ? 0 : 0][1] - 18} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.75}>{names[i]}</text>)}
         <SilkBox x={715} y={265} w={490} h={550} p={p} />
         <Bundles p={p} boxes={[[1250, 160, 300, 70], [420, 880, 300, 70]]} seed={4} />
-        <Chip x={960} y={540} w={420} id={id} p={p} glow={chipOn * 0.5} mark={label} part="SX7-2412 · 2024" pins={14} />
+        <Chip x={960} y={540} w={420} id={id} p={p} glow={chipOn * 0.5} mark={label} part="8 CORE · 3.2 GHZ · 2412" pins={14} />
         <g transform="translate(560 1000)">{Array.from({ length: 20 }, (_, i) => <rect key={i} x={i * 40} y={0} width={26} height={120} rx={4} fill={`url(#${id}-gold)`} />)}</g>
       </Cam>
       <Silk x={W / 2} y={118} text={title} sub={sub} size={66} p={p} on={ramp(t, 0.2, 0.5)} />
