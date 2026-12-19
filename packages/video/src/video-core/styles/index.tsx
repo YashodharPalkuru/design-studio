@@ -33,14 +33,19 @@ import { HISTORY_COMIC_COMPONENTS } from './history-comic.tsx';
 import { NEON_SIGN_COMPONENTS } from './neon-sign.tsx';
 import { SECRET_AGENT_COMPONENTS } from './secret-agent.tsx';
 const SIGNATURE_C_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...PRINT_SCROLL_COMPONENTS, ...HISTORY_COMIC_COMPONENTS, ...NEON_SIGN_COMPONENTS, ...SECRET_AGENT_COMPONENTS };
+// Look pass: Painted and Line Art (new Looks), Tiny World and Pixel Quest scenes in real 3D (Looks in worlds.tsx).
+import { PAINTED_LOOKS, PAINTED_COMPONENTS } from './painted.tsx';
+import { LINE_ART_LOOKS, LINE_ART_COMPONENTS } from './line-art.tsx';
+import { TINY_WORLD_COMPONENTS } from './tiny-world.tsx';
+import { DIORAMA_COMPONENTS } from './diorama.tsx';
 
 export * from './shared.tsx';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
 export * from './finish.tsx';
 export * from './sequence.tsx';
 
-export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS, ...SIGNATURE_C_COMPONENTS };
+export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS, ...PAINTED_LOOKS, ...LINE_ART_LOOKS];
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS, ...SIGNATURE_C_COMPONENTS, ...PAINTED_COMPONENTS, ...LINE_ART_COMPONENTS, ...TINY_WORLD_COMPONENTS, ...DIORAMA_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
@@ -60,5 +65,5 @@ export const StyleScene: React.FC<{ scene: string; props?: SceneProps; /** The s
   const def = sceneOf(style, id);
   if (!def) return <AbsoluteFill style={{ background: '#c62828', color: '#fff', fontSize: 48, padding: 80 }}>unknown style scene: {scene}</AbsoluteFill>;
   const C = def.Component;
-  return <Finished finish={finishOf(def.style, finish)}><C {...(props ?? {})} /></Finished>;
+  return <Finished finish={finishOf(def.style, finish, def.id)}><C {...(props ?? {})} /></Finished>;
 };

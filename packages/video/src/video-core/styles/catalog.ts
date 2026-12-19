@@ -137,3 +137,25 @@ SCENE_CATALOG.push(
   { family: 'titles', style: 'secret-agent', id: 'stop-time', title: 'Stop-time', fits: 'a surprise number, a near miss, or a joke', intents: ['punchline'], seconds: 5, hits: [1.5, 2.0] },
   { family: 'titles', style: 'secret-agent', id: 'title-assembly', title: 'Title assembly', fits: "the video's name or the final takeaway", intents: ['reveal', 'section'], seconds: 6.5, hits: [0.5, 1.0, 1.5, 2.0, 2.5, 4.0] },
 );
+SCENE_CATALOG.push(
+  { family: 'painted', style: 'painted', id: 'slow-push', title: 'Slow push', fits: 'one detail the line names inside a rich picture: a temple tower, a face in a crowd', intents: ['focus', 'establish'], seconds: 5.5, hits: [3.6] },
+  { family: 'painted', style: 'painted', id: 'two-pictures', title: 'Two pictures', fits: 'before and after, then and now, two places', intents: ['compare'], seconds: 5.5, hits: [1.0, 1.6, 2.3] },
+  { family: 'painted', style: 'painted', id: 'reveal-by-light', title: 'Reveal by light', fits: 'the hidden thing in a scene, the one figure that matters', intents: ['reveal', 'punchline'], seconds: 5.5, hits: [0.6, 3.4] },
+  { family: 'painted', style: 'painted', id: 'wide-pan', title: 'Wide pan', fits: 'a chain of events or a journey in one wide picture', intents: ['cause', 'context'], seconds: 6, hits: [0.4, 2.1, 4.0] },
+);
+SCENE_CATALOG.push(
+  { family: 'machine', style: 'line-art', id: 'draw-on', title: 'Draw on', fits: 'introducing an object or machine: what it looks like and its parts', intents: ['establish', 'reveal'], seconds: 5.5, hits: [1.75, 2.25, 2.6, 3.7] },
+  { family: 'machine', style: 'line-art', id: 'you-dot', title: 'You dot', fits: 'following one subject through a process: you, a message, a drop of water', intents: ['cause', 'context'], seconds: 6, hits: [0.45, 1.8, 3.15, 4.5] },
+  { family: 'machine', style: 'line-art', id: 'pair-compare', title: 'Pair compare', fits: 'two things that differ in one way: size, speed, distance', intents: ['compare', 'count'], seconds: 5.5, hits: [1.9, 3.8] },
+  { family: 'machine', style: 'line-art', id: 'counter-land', title: 'Counter land', fits: 'one number that matters, with its unit', intents: ['count', 'punchline'], seconds: 5, hits: [3.25] },
+  { family: 'worlds', style: 'lowpoly-world', id: 'growth-on-the-beat', title: 'Growth on the beat', fits: 'something built over time: a village growing, a first year', intents: ['reveal', 'count'], seconds: 5.5, hits: [1.58, 1.8, 2.02, 2.24, 2.46, 2.68, 2.9, 3.12] },
+  { family: 'worlds', style: 'lowpoly-world', id: 'light-as-clock', title: 'Light as clock', fits: 'time passing in one place: a day, a season', intents: ['section', 'breath'], seconds: 5.5 },
+  { family: 'worlds', style: 'lowpoly-world', id: 'one-among-many', title: 'One among many', fits: 'scale: one village among many, one user among millions', intents: ['context', 'punchline'], seconds: 5.5, hits: [3.6] },
+  { family: 'worlds', style: 'lowpoly-world', id: 'lights-in-the-dark', title: 'Lights in the dark', fits: 'a network going live, a town at nightfall', intents: ['count', 'cause'], seconds: 5.5, hits: [1.4, 1.66, 1.92, 2.18, 2.44, 2.7, 2.96, 3.22] },
+);
+SCENE_CATALOG.push(
+  { family: 'worlds', style: 'pixel-diorama', id: 'lights-one-by-one', title: 'Lights one by one', fits: 'something spreading across a place: a village getting power, a festival beginning', intents: ['count', 'cause'], seconds: 5.5, hits: [0.9, 1.28, 1.66, 2.04, 2.42, 2.8, 3.18, 3.56] },
+  { family: 'worlds', style: 'pixel-diorama', id: 'shadows-swing', title: 'Shadows swing', fits: 'a moment something switches on: a lamp lit for puja, a shop opening', intents: ['reveal'], seconds: 5.5, hits: [1.5, 2.2] },
+  { family: 'worlds', style: 'pixel-diorama', id: 'carried-light', title: 'Carried light', fits: 'a measure that rises and falls over a journey: a battery, a lamp\'s oil, hope', intents: ['focus', 'cause'], seconds: 5.5 },
+  { family: 'worlds', style: 'pixel-diorama', id: 'chapter-card', title: 'Chapter card', fits: 'a new part of the story: an era, a place, a stage', intents: ['section'], seconds: 5.5, hits: [0.5] },
+);

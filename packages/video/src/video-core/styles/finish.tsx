@@ -45,9 +45,16 @@ export const FINISH: Record<string, Finish> = {
   'history-comic': { paper: 0.2, grain: 0.04, drift: 0.4, light: { x: 0.3, y: 0.15, color: '#fff4dc', op: 0.2 } },
   'manga-action': { paper: 0.16, grain: 0.03, drift: 0.3 },
   'pixel-diorama': { glow: 0.4, vignette: 0.4, drift: 0.3 },
+  'line-art': { drift: 0.25 },
+  'painted': { paper: 0.1, vignette: 0.42, drift: 0.15, light: { x: 0.25, y: 0.2, color: '#ffe9c4', op: 0.18 } },
   'lowpoly-world': { grain: 0.04, vignette: 0.3, drift: 0.4, light: { x: 0.7, y: 0.15, color: '#fff0d0', op: 0.3 } },
 };
-export const finishOf = (style: string, over?: Partial<Finish> | false): Finish => (over === false ? {} : { ...(FINISH[style] ?? { grain: 0.05, vignette: 0.3, drift: 0.4 }), ...(over ?? {}) });
+/** A scene that needs its own finish over its style's (a 3D set that draws its own bloom, a lit painting). Key: style/id. */
+export const SCENE_FINISH: Record<string, Finish> = Object.fromEntries([
+  ...['lights-one-by-one', 'shadows-swing', 'carried-light', 'chapter-card'].map((id) => [`pixel-diorama/${id}`, { vignette: 0.55, drift: 0.15, grade: { contrast: 1.06, saturate: 1.1 } }]),
+  ...['growth-on-the-beat', 'light-as-clock', 'one-among-many', 'lights-in-the-dark'].map((id) => [`lowpoly-world/${id}`, { vignette: 0.22, drift: 0.2 }]),
+]);
+export const finishOf = (style: string, over?: Partial<Finish> | false, id?: string): Finish => (over === false ? {} : { ...(SCENE_FINISH[`${style}/${id}`] ?? FINISH[style] ?? { grain: 0.05, vignette: 0.3, drift: 0.4 }), ...(over ?? {}) });
 
 /** A slow push plus a sum-of-sines sway (deterministic): never still, never noticed. */
 export const driftTransform = (t: number, amount: number, seed = 0) => {
