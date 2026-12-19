@@ -15,10 +15,18 @@ export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Inside
   palette: { ground: '#f6f4ee', ground2: '#e6e3da', ink: '#161514', paper: '#fbfaf7', accent: '#ff5521', dim: '#5c5a55' }, feel: { ease: 'in-out', maxSpeed: 0.2 } };
 const FILL2 = '#ebe9e3', FILL3 = '#d6d4cd', DENSE = '#4b4a47';
 
-/** Paper: a faint 40 px grid with small crosses every 200 px. It never moves. */
+/** Paper: drafting stock with an uneven tone and fibre, a faint 40 px grid with small crosses every 200 px. It never moves. */
 const Paper: React.FC<{ p: Palette }> = ({ p }) => (
   <g>
+    <defs>
+      <radialGradient id="cw-tone" cx="0.32" cy="0.28" r="0.9"><stop offset="0" stopColor="#fffdf6" stopOpacity={0.55} /><stop offset="0.6" stopColor="#fffdf6" stopOpacity={0} /><stop offset="1" stopColor="#8a7350" stopOpacity={0.16} /></radialGradient>
+      <filter id="cw-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves={2} seed={4} /><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.29  0 0 0 0 0.2  0 0 0 0.09 0" /></filter>
+      <filter id="cw-blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves={3} seed={9} /><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.22 -0.06" /></filter>
+    </defs>
     <rect width={W} height={H} fill={p.ground} />
+    <rect width={W} height={H} filter="url(#cw-blot)" />
+    <rect width={W} height={H} fill="url(#cw-tone)" />
+    <rect width={W} height={H} filter="url(#cw-fibre)" />
     {Array.from({ length: 49 }, (_, i) => <line key={`v${i}`} x1={i * 40} x2={i * 40} y1={0} y2={H} stroke={p.ground2} strokeWidth={1} />)}
     {Array.from({ length: 28 }, (_, i) => <line key={`h${i}`} x1={0} x2={W} y1={i * 40} y2={i * 40} stroke={p.ground2} strokeWidth={1} />)}
     {Array.from({ length: 10 * 6 }, (_, i) => { const x = (i % 10) * 200 + 200, y = Math.floor(i / 10) * 200 + 200; return <path key={`c${i}`} d={`M ${x - 7} ${y} H ${x + 7} M ${x} ${y - 7} V ${y + 7}`} stroke={p.dim} strokeWidth={1.2} opacity={0.45} />; })}
