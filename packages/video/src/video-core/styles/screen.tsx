@@ -103,13 +103,15 @@ const Spot: React.FC<{ x: number; y: number; w: number; h: number; on: number }>
 const typedAt = (s: string, t: number, at: number, cps = 14) => s.slice(0, clamp(Math.floor((t - at) * cps), 0, s.length));
 
 // ------------------------------------------------------------------ Browser walk
+/** Task app: add a task, the mascot hops down the list ticking rows. Items may carry a tag: 'Fix the contrast|Design'. */
 const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', sub = 'Each hop ticks a task', label = '1 · Add a task',
   items = ['Back up the photos', 'Renew the domain', 'Read chapter three', 'Book a bike service', 'Order a USB-C cable'] }) => {
   const t = useT(at), p = usePalette(SCREEN_WALKTHROUGH, palette), id = 'bw', frame = Math.round(t * 30);
   const X = 250, Y = 110, WW = 1420, HH = 830, side = 300, mx = X + side + 60, rowH = 84;
-  const add: [number, number] = [X + WW - 150, Y + 128], typedText = items[items.length - 1];
+  const tagOf = new Map(items.map((s) => s.split('|') as [string, string | undefined])), names = items.map((s) => s.split('|')[0]);
+  const add: [number, number] = [X + WW - 150, Y + 128], typedText = names[names.length - 1];
   const typeAt = 1.1, enter = 2.0, typedNow = typedAt(typedText, t, typeAt, typedText.length / 0.85);
-  const newRow = ramp(t, enter, 0.35, inOut), rows = [typedText, ...items.slice(0, -1)];
+  const newRow = ramp(t, enter, 0.35, inOut), rows = [typedText, ...names.slice(0, -1)];
   // cursor: start bottom right, to Add (click 0.95), then away
   const c1 = ramp(t, 0.35, 0.6, inOut), c2 = ramp(t, 2.2, 0.6, inOut);
   const cur: [number, number] = [lerp(lerp(1500, add[0], c1), 1560, c2), lerp(lerp(900, add[1] + 10, c1), 1000, c2)];
@@ -160,7 +162,7 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
               {done && <path d={`M ${mx + 9} ${y + 32} l 5 6 l 10 -12`} fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" />}
               <text x={mx + 50} y={y + 41} fontFamily={INTER} fontSize={26} fill={done ? '#8c959f' : p.ink} textDecoration={done ? 'line-through' : undefined}>{s}</text>
               <rect x={X + WW - 260} y={y + 16} width={110} height={32} rx={16} fill={['#fff1e5', '#e7efff', '#eaf6ec', '#f6eaff', '#fff8c5'][i % 5]} />
-              <text x={X + WW - 205} y={y + 39} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill="#57606a">{['Home', 'Work', 'Study', 'Bike', 'Shop'][i % 5]}</text>
+              <text x={X + WW - 205} y={y + 39} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill="#57606a">{tagOf.get(s) ?? ['Home', 'Work', 'Study', 'Bike', 'Shop'][i % 5]}</text>
             </g>; })}
           {/* below the list: a collapsed Upcoming group and a day progress bar, so the page is a real app, not a list on white */}
           <g opacity={0.9}>
@@ -350,7 +352,7 @@ const SpotlightFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'Sendi
           {draft > 0.02 && <g opacity={draft} transform={`translate(0 ${(1 - draft) * 120})`}>
             <rect x={X + WW - 590} y={Y + HH - 470} width={550} height={430} rx={14} fill="#fff" stroke="#d0d7de" strokeWidth={1.5} filter={`url(#${id}-sh)`} />
             <rect x={X + WW - 590} y={Y + HH - 470} width={550} height={54} rx={14} fill="#24292f" />
-            <text x={X + WW - 566} y={Y + HH - 435} fontFamily={INTER} fontWeight={600} fontSize={20} fill="#fff">To: Priya · Quarterly numbers</text>
+            <text x={X + WW - 566} y={Y + HH - 435} fontFamily={INTER} fontWeight={600} fontSize={20} fill="#fff">To: Priya · {items[0]}</text>
             {[0, 1, 2, 3].map((k) => <rect key={k} x={X + WW - 560} y={Y + HH - 380 + k * 44} width={[460, 420, 480, 260][k]} height={14} rx={7} fill="#d8dee4" />)}
             <rect x={send[0] - 80} y={send[1] - 26} width={160} height={52} rx={12} fill={UI} />
             <text x={send[0]} y={send[1] + 8} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={22} fill="#fff">Send</text>
