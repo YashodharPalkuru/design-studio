@@ -73,7 +73,7 @@ const Slam: React.FC<{ text: string; x: number; y: number; size: number; t: numb
 /** A narration box: paper, ink border, offset ink shadow, typed on. */
 const Narr: React.FC<{ text: string; x: number; y: number; t: number; on: number; p: Palette; size?: number; max?: number }> = ({ text, x, y, t, on, p, size = 44, max = 700 }) => {
   if (t < on) return null;
-  const lines = wrapWords(text, Math.floor((max - 50) / (size * 0.58))), w = Math.min(max, Math.max(...lines.map(glyphs)) * size * 0.58 + 54), h = lines.length * size * 1.25 + 34;
+  const k = isIndic(text) ? 0.82 : 0.58, lines = wrapWords(text, Math.floor((max - 50) / (size * k))), w = Math.min(max, Math.max(...lines.map(glyphs)) * size * k + 54), h = lines.length * size * 1.25 + 34;
   const wipe = clamp((t - on) / 0.25);
   return <g transform={`translate(${x} ${y})`}>
     <rect x={12} y={12} width={w} height={h} fill={p.ink} /><rect width={w} height={h} fill={p.paper} stroke={p.ink} strokeWidth={6} />

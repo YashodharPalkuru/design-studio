@@ -203,7 +203,7 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
  *  figure on the rail. */
 const ChapterCard: React.FC<SceneProps> = ({ palette, at = 0, title = 'PROMISE', sub = 'chapter one: what we owe each other', label = '01' }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette);
-  const bar = clamp((t - 0.35) / 0.1), size = fit(title, 470, 1520, 0.6), walk = Math.floor(Math.max(0, t - 1.2) / 0.4), barY = 700;
+  const bar = clamp((t - 0.35) / 0.1), size = isIndic(title) ? fit(title, 250, 1250, 1.05) : fit(title, 470, 1320, 0.6), walk = Math.floor(Math.max(0, t - 1.2) / 0.4), barY = 700;
   return (
     <AbsoluteFill style={{ background: p.ground2 }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
@@ -212,9 +212,9 @@ const ChapterCard: React.FC<SceneProps> = ({ palette, at = 0, title = 'PROMISE',
         {/* a bare staircase climbs to the rail from the bottom right */}
         <path d={`M ${W} ${H} L ${W} ${barY + 120} ${Array.from({ length: 6 }, (_, i) => `L ${W - 90 - i * 90} ${barY + 120 + i * 60} L ${W - 90 - i * 90} ${barY + 180 + i * 60}`).join(' ')} L ${W - 630} ${H} Z`} fill={p.ground} />
         <rect x={210} y={barY} width={(W - 210) * bar} height={120} fill={p.accent} />
-        {t > 0.1 && <Word text={title} x={270} y={barY - 26} size={size} fill={p.ground} u={(t - 0.1) / 0.08} seed={7} />}
+        {t > 0.1 && <Word text={title} x={270} y={barY - (isIndic(title) ? 120 : 26)} size={size} fill={p.ground} u={(t - 0.1) / 0.08} seed={7} />}
         {t > 0.8 && <Small text={sub} x={280} y={barY + 220} fill={p.dim} size={56} />}
-        {t > 1.2 && <Person x={Math.min(1700, 1500 + walk * 40)} y={barY} h={300} pose={walk % 2 ? POSES.walkA : POSES.walkB} fill={p.ground} />}
+        {t > 1.2 && <Person x={Math.min(1780, 1640 + walk * 35)} y={barY} h={300} pose={walk % 2 ? POSES.walkA : POSES.walkB} fill={p.ground} />}
       </svg>
     </AbsoluteFill>
   );

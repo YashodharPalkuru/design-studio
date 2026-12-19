@@ -6,7 +6,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { SCALE_ZOOM } from './worlds.tsx';
-import { SANS, blob, fit } from './type.ts';
+import { SANS, blob, fit, isIndic } from './type.ts';
 
 const C = { blue: '#4d7cfe', blueS: '#3a5fd9', mint: '#3fd8ae', mintS: '#22b38c', coral: '#ff6b5e', coralS: '#e14b45', sunS: '#f2a12f', creamS: '#f0dcc0', ring1: '#252a63', ring2: '#30367c' };
 
@@ -81,10 +81,10 @@ const Label: React.FC<{ x: number; y: number; tx: number; ty: number; tag: strin
   if (u <= 0) return null;
   const s = fit(line, 60, 620, 0.55), w = Math.max(tag.length * 26, line.length * s * 0.55) + 40;
   return <g>
-    <path d={`M ${tx} ${ty} L ${x - 26} ${y - 54}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
+    <path d={`M ${tx} ${ty} L ${x - 26} ${ty > y ? y + 20 : y - 54}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
     <g style={{ clipPath: `inset(-20px ${100 - clamp(u) * 100}% -40px -20px)` }}>
       {plate && <rect x={x - 24} y={y - 92} width={w} height={170} rx={24} fill={p.ground} />}
-      <text x={x} y={y - 40} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={6} fill={p.accent}>{tag.toUpperCase()}</text>
+      <text x={x} y={y - 40} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={isIndic(tag) ? 0 : 6} fill={p.accent}>{tag.toUpperCase()}</text>
       <text x={x} y={y + 30} fontFamily={SANS} fontWeight={600} fontSize={s} fill={p.ink}>{line}</text>
     </g>
   </g>;
@@ -103,7 +103,7 @@ const StopRing: React.FC<{ x: number; y: number; r: number; u: number; p: Palett
 const Readout: React.FC<{ p: Palette; value: string; unit: string; prog: number; tag?: string; x?: number; y?: number; s?: number }> = ({ p, value, unit, prog, tag = 'FIELD OF VIEW', x = 1230, y = 860, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x={-30} y={-62} width={640} height={230} rx={28} fill={p.ground} opacity={0.92} />
-    <text x={0} y={0} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={6} fill={p.dim}>{tag}</text>
+    <text x={0} y={0} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={isIndic(tag) ? 0 : 6} fill={p.dim}>{tag}</text>
     <text x={0} y={92} fontFamily={SANS} fontWeight={700} fontSize={88} fill={p.ink}>{value}<tspan fontSize={48} fontWeight={500} fill={p.dim} dx={14}>{unit}</tspan></text>
     <rect x={0} y={126} width={580} height={16} rx={8} fill={C.ring2} />
     <rect x={0} y={126} width={580 * clamp(prog)} height={16} rx={8} fill={p.accent} />
@@ -154,7 +154,7 @@ const ThroughTheRing: React.FC<SceneProps> = ({ palette, at = 0, items = ['Earth
           <g transform={`translate(${W / 2 + (sx - camX) * z} ${H / 2 + (sy - camY) * z}) scale(${inner}) translate(-760 -470)`}><City p={p} id="ttr-c" /></g>
         </g>}
         {rs < 2600 && <StopRing x={W / 2 + (sx - camX) * z} y={H / 2 + (sy - camY) * z} r={rs} u={(t - 0.5) / 0.35} p={p} t={t} dot={dive === 0} />}
-        <Label x={1290} y={300} tx={W / 2 + (sx - camX) * z + 40} ty={H / 2 + (sy - camY) * z - 30} tag="next stop" line={b[0]} u={(t - 0.8) / 0.4 - dive * 8} p={p} />
+        <Label x={1290} y={300} tx={W / 2 + (sx - camX) * z + 40} ty={H / 2 + (sy - camY) * z - 30} tag="next stop" line={b[0]} u={Math.min(1, (t - 0.8) / 0.4) - dive * 8} p={p} />
         <Label x={1080} y={300} tx={900} ty={460} tag="you are here" line={b[0]} u={(t - 3.7) / 0.4} p={p} plate />
         <Guide x={lerp(300, -200, inOut(dive))} y={780} s={0.9} p={p} t={t} id="ttr-g" lens={clamp((t - 1.2) / 0.3)} look={[1, -0.6]} eye={t > 3.6 ? 1.25 : 1} />
         <Readout p={p} value={fmt(roll(values[0], values[1], inOut(dive)))} unit="km" prog={0.25 + 0.3 * inOut(dive)} tag={dive < 0.5 ? a[0].toUpperCase() : b[0].toUpperCase()} />
@@ -251,7 +251,7 @@ const ScaleRibbon: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a ga
           <Icon kind={cur.kind} id={`sr-big-${lit}`} p={p} />
         </g>}
         {lit >= 0 && <g style={{ clipPath: `inset(0 ${100 - clamp(rise) * 100}% 0 0)` }}>
-          <text x={1180} y={440} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={6} fill={p.accent}>{cur.name.toUpperCase()}</text>
+          <text x={1180} y={440} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={isIndic(cur.name) ? 0 : 6} fill={p.accent}>{cur.name.toUpperCase()}</text>
           <text x={1180} y={530} fontFamily={SANS} fontWeight={600} fontSize={96} fill={p.ink}>{cur.size}</text>
         </g>}
         <g>
