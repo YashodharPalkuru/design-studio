@@ -378,9 +378,63 @@ export const DieShot: React.FC<{ x: number; y: number; size: number; t: number; 
   );
 };
 
+// ------------------------------------------------------------------ Timestamp tags (signature)
+/** A signal leaves a sensor, runs a length-matched (serpentine) trace and reaches the chip. Silk frames print the time
+ *  at both ends, the second repeating the first's format above its own value, and the gap is plotted between them. */
+const TS_PATH: Pt[] = (() => {
+  const pts: Pt[] = [[360, 600], [580, 600]];
+  for (let i = 0; i < 8; i++) { const x = 620 + i * 84; pts.push([x, 600], [x, i % 2 ? 600 : 430], [x + 43, i % 2 ? 600 : 430], [x + 43, 600]); }
+  pts.push([1300, 600], [1450, 600]);
+  return pts;
+})();
+const TimestampTags: React.FC<SceneProps> = ({ palette, at = 0, title = 'How fast is a signal?', sub = '36 cm of copper, sensor to chip', values }) => {
+  const t = useT(at), p = usePalette(CIRCUIT_FLOW, palette), id = 'ts';
+  const [ns, cm] = (values ?? [2.4, 36]).map(Number);
+  const t0 = 0.7, t1 = 3.1, lit = clamp((t - t0) / (t1 - t0)), clock = lit * ns, arrived = t >= t1;
+  const fmt = (v: number) => `t = ${v.toFixed(1)} ns`;
+  const tag1 = ramp(t, t0 - 0.2, 0.3), tag2 = ramp(t, t1 + 0.05, 0.3), gap = ramp(t, t1 + 0.4, 0.5, inOut);
+  const avoid = (x: number, y: number) => (x > 140 && x < 1800 && y > 200 && y < 720) || (y > 760 && x > 200 && x < 1700 && y < 1000) || (y < 200 && x > 480 && x < 1440) || (x < 460 && y > 900);
+  return (
+    <Stage bg={p.ground}>
+      <BoardDefs id={id} p={p} />
+      <Cam zoom={lerp(0.97, 1.0, ramp(t, 0, 5, inOut))} cx={W / 2} cy={H / 2 + 10}>
+        <BoardGround id={id} p={p} w={W} h={H} pours={[[60, 900, 520, 150], [1380, 860, 500, 170]]} />
+        <Bundles p={p} boxes={[[80, 120, 520, 120], [1260, 110, 560, 110], [700, 960, 520, 100]]} seed={11} />
+        <Scatter w={W} h={H} n={70} p={p} avoid={avoid} seed={3} />
+        {[[90, 90], [W - 90, 90], [90, H - 90], [W - 90, H - 90]].map(([x, y], i) => <MountHole key={i} x={x} y={y} id={id} />)}
+        <Trace pts={TS_PATH} w={12} p={p} id={id} lit={lit} heat={arrived ? 0.6 : 1} />
+        <Chip x={265} y={600} w={150} id={id} p={p} glow={ramp(t, t0 - 0.3, 0.3) * (1 - lit)} des="U3" part="IMU" pins={6} />
+        <Chip x={1600} y={600} w={300} id={id} p={p} glow={arrived ? 0.6 + 0.4 * Math.sin(t * 7) : 0} des="U1" part="8 CORE · 2412" pins={12} />
+        <Silk x={620 + 4 * 84} y={395} text="length-matched" size={40} p={p} on={ramp(t, 1.4, 0.4)} />
+        {/* the two time tags: the second repeats the first's format above its own value */}
+        <g opacity={tag1}><rect x={140} y={330} width={330} height={84} rx={6} fill={p.ground} stroke={p.paper} strokeWidth={3} />
+          <text x={305} y={386} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.paper}>{fmt(0)}</text>
+          <text x={305} y={300} textAnchor="middle" fontFamily={GROT} fontSize={40} fill={p.paper} opacity={0.8}>leaves the sensor</text></g>
+        <g opacity={tag2}><rect x={1420} y={262} width={360} height={140} rx={6} fill={p.ground} stroke={p.accent} strokeWidth={3} />
+          <text x={1600} y={312} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.paper} opacity={0.6}>{fmt(0)}</text>
+          <text x={1600} y={378} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill={p.accent}>{fmt(ns)}</text>
+          <text x={1600} y={230} textAnchor="middle" fontFamily={GROT} fontSize={40} fill={p.paper} opacity={0.8}>reaches the chip</text></g>
+        {/* the gap, plotted between the two stations */}
+        {gap > 0 && <g stroke={p.paper} strokeWidth={3} fill="none">
+          <path d={`M 360 800 v -30 M 360 785 H ${lerp(360, 1600, gap)}`} />{gap >= 1 && <path d="M 1600 800 v -30" />}
+          <text x={950} y={870} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={56} fill={p.accent} stroke="none" opacity={ramp(t, t1 + 0.8, 0.3)}>{`${ns} ns for ${cm} cm`}</text>
+          <text x={950} y={930} textAnchor="middle" fontFamily={GROT} fontSize={40} fill={p.paper} stroke="none" opacity={ramp(t, t1 + 1.1, 0.3) * 0.85}>{`about ${Math.round((cm / ns / 30) * 100)}% of the speed of light`}</text>
+        </g>}
+      </Cam>
+      <g opacity={ramp(t, 0.2, 0.3)}>
+        <rect x={70} y={H - 170} width={360} height={110} rx={14} fill={p.ground} opacity={0.88} stroke={p.dim} strokeWidth={2} />
+        <text x={100} y={H - 128} fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.7} letterSpacing={2}>SCOPE · CH1 → CH2</text>
+        <text x={100} y={H - 78} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.accent}>{fmt(clock)}</text>
+      </g>
+      <Silk x={W / 2} y={118} text={title} sub={sub} size={66} p={p} on={ramp(t, 0.1, 0.5)} />
+    </Stage>
+  );
+};
+
 export const CIRCUIT_LOOKS = [CIRCUIT_FLOW];
 export const CIRCUIT_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'circuit-flow/power-path': PowerPath,
+  'circuit-flow/timestamp-tags': TimestampTags,
   'circuit-flow/trace-flow': TraceFlow,
   'circuit-flow/chip-zoom': ChipZoom,
 };
