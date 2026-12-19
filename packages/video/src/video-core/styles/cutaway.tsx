@@ -1,0 +1,255 @@
+// Blueprint Cutaway ("Inside View"): a technical line drawing on warm gridded paper. One real object in black ink
+// with line tiers and light flat greys; a section plane crosses it and the cut faces hatch; parts lift apart on
+// dashed guides; labels write on from pin dots; one accent colour is the one thing that travels through it.
+//   Cutaway callouts  the section plane sweeps across a kettle, the inside shows, current runs to the element
+//   Spec sheet        the kettle lifts apart layer by layer, each with a numbered leader and one spec line,
+//                     and a dimension line measures it
+import React from 'react';
+import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+
+const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+
+export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Inside View', fonts: { display: GROT, text: INTER, mono: MONO },
+  // ground = paper, ground2 = grid, ink = outline, paper = lightest fill, dim = graphite (thin lines, spec text)
+  palette: { ground: '#f6f4ee', ground2: '#e6e3da', ink: '#161514', paper: '#fbfaf7', accent: '#ff5521', dim: '#5c5a55' }, feel: { ease: 'in-out', maxSpeed: 0.2 } };
+const FILL2 = '#ebe9e3', FILL3 = '#d6d4cd', DENSE = '#4b4a47';
+
+/** Paper: a faint 40 px grid with small crosses every 200 px. It never moves. */
+const Paper: React.FC<{ p: Palette }> = ({ p }) => (
+  <g>
+    <rect width={W} height={H} fill={p.ground} />
+    {Array.from({ length: 49 }, (_, i) => <line key={`v${i}`} x1={i * 40} x2={i * 40} y1={0} y2={H} stroke={p.ground2} strokeWidth={1} />)}
+    {Array.from({ length: 28 }, (_, i) => <line key={`h${i}`} x1={0} x2={W} y1={i * 40} y2={i * 40} stroke={p.ground2} strokeWidth={1} />)}
+    {Array.from({ length: 10 * 6 }, (_, i) => { const x = (i % 10) * 200 + 200, y = Math.floor(i / 10) * 200 + 200; return <path key={`c${i}`} d={`M ${x - 7} ${y} H ${x + 7} M ${x} ${y - 7} V ${y + 7}`} stroke={p.dim} strokeWidth={1.2} opacity={0.45} />; })}
+  </g>
+);
+
+/** Drawing furniture: a title block top right, like a sheet. */
+const Sheet: React.FC<{ p: Palette; no: string; name: string }> = ({ p, no, name }) => (
+  <g fontFamily={MONO} fill={p.dim} opacity={0.75}>
+    <text x={W - 70} y={64} textAnchor="end" fontSize={20} letterSpacing={2}>{`${name.toUpperCase()}  ·  SHEET ${no}  ·  MM`}</text>
+    <line x1={W - 560} x2={W - 70} y1={78} y2={78} stroke={p.dim} strokeWidth={1} />
+  </g>
+);
+
+const hatchDefs = (id: string, p: Palette) => (
+  <defs>
+    <pattern id={`${id}-h1`} width={12} height={12} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={12} height={12} fill={p.paper} /><line x1={0} y1={0} x2={0} y2={12} stroke={p.ink} strokeWidth={2} /></pattern>
+    <pattern id={`${id}-h2`} width={16} height={16} patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width={16} height={16} fill={FILL2} /><line x1={0} y1={0} x2={0} y2={16} stroke={p.dim} strokeWidth={1.4} /></pattern>
+    <pattern id={`${id}-water`} width={30} height={14} patternUnits="userSpaceOnUse"><rect width={30} height={14} fill={p.paper} /><line x1={4} y1={7} x2={18} y2={7} stroke={p.dim} strokeWidth={1.2} opacity={0.5} /></pattern>
+  </defs>
+);
+
+/** A pin label: dot on the part, straight leader, name (writes on like a plotter), one mono spec line. */
+const Pin: React.FC<{ x: number; y: number; tx: number; ty: number; name: string; spec?: string; on: number; p: Palette; num?: number; hot?: boolean }> = ({ x, y, tx, ty, name, spec, on, p, num, hot }) => {
+  if (on <= 0) return null;
+  const right = tx >= x, lead = clamp(on / 0.45), txt = clamp((on - 0.35) / 0.65), n = Math.ceil(name.length * txt);
+  const ex = lerp(x, tx, lead), ey = lerp(y, ty, lead);
+  return (
+    <g>
+      <circle cx={x} cy={y} r={7} fill={hot ? p.accent : p.ink} />
+      <path d={`M ${x} ${y} L ${ex} ${ey}`} stroke={p.ink} strokeWidth={2} />
+      {lead >= 1 && <line x1={tx} y1={ty} x2={tx + (right ? 40 : -40)} y2={ty} stroke={p.ink} strokeWidth={2} />}
+      {num !== undefined && txt > 0 && <g><circle cx={tx + (right ? 70 : -70)} cy={ty} r={24} fill="none" stroke={p.ink} strokeWidth={2} /><text x={tx + (right ? 70 : -70)} y={ty + 9} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={26} fill={p.ink}>{num}</text></g>}
+      <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 14} textAnchor={right ? 'start' : 'end'} fontFamily={GROT} fontWeight={600} fontSize={44} fill={hot ? p.accent : p.ink}>{name.slice(0, n)}</text>
+      {spec && txt >= 1 && <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 60} textAnchor={right ? 'start' : 'end'} fontFamily={MONO} fontSize={30} fill={p.dim}>{spec}</text>}
+    </g>
+  );
+};
+
+/** A dimension line: grows from its middle, arrowheads land, then the number. Vertical when x1 === x2. */
+const Dim: React.FC<{ x1: number; y1: number; x2: number; y2: number; text: string; on: number; p: Palette }> = ({ x1, y1, x2, y2, text, on, p }) => {
+  if (on <= 0) return null;
+  const g = ramp(on, 0, 0.5, inOut), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ax = lerp(mx, x1, g), ay = lerp(my, y1, g), bx = lerp(mx, x2, g), by = lerp(my, y2, g);
+  const vert = x1 === x2, arrows = ramp(on, 0.5, 0.15), num = ramp(on, 0.65, 0.3);
+  return (
+    <g stroke={p.ink} strokeWidth={1.8} fill={p.ink}>
+      <line x1={ax} y1={ay} x2={bx} y2={by} />
+      {arrows > 0 && (vert ? <><path d={`M ${x1} ${y1} l -8 22 h 16 Z`} opacity={arrows} /><path d={`M ${x2} ${y2} l -8 -22 h 16 Z`} opacity={arrows} /></>
+        : <><path d={`M ${x1} ${y1} l 22 -8 v 16 Z`} opacity={arrows} /><path d={`M ${x2} ${y2} l -22 -8 v 16 Z`} opacity={arrows} /></>)}
+      {num > 0 && <text x={vert ? mx - 20 : mx} y={vert ? my + 14 : my - 18} textAnchor={vert ? 'end' : 'middle'} fontFamily={MONO} fontSize={40} stroke="none" opacity={num}>{text}</text>}
+    </g>
+  );
+};
+
+// ------------------------------------------------------------------ the kettle (screen units, iso view)
+// The body is a cylinder standing on z. In this view a horizontal circle of radius r draws as an ellipse
+// rx = 1.2247 r, ry = 0.7071 r; a vertical plane through the axis parallel to the screen is a true 2D section.
+const S = 1.95, KX = 1190, KZ0 = 850;
+const RX = (r: number) => 1.2247 * r * S, RY = (r: number) => 0.7071 * r * S, ZY = (z: number) => KZ0 - z * S;
+const BASE_R = 96, BASE_H = 26, BODY_R = 80, BODY_Z0 = 30, BODY_Z1 = 240, WALL = 5, WATER = 170, PLATE = 46;
+
+/** A cylinder side + top ellipse, filled with flat greys (a right band one step darker). */
+const Cyl: React.FC<{ r: number; z0: number; z1: number; fill: string; band: string; p: Palette; dy?: number; top?: boolean }> = ({ r, z0, z1, fill, band, p, dy = 0, top = true }) => {
+  const rx = RX(r), ry = RY(r), y0 = ZY(z0) + dy, y1 = ZY(z1) + dy;
+  const side = `M ${KX - rx} ${y1} V ${y0} A ${rx} ${ry} 0 0 0 ${KX + rx} ${y0} V ${y1} Z`;
+  const bandD = `M ${KX + rx * 0.45} ${y1 + ry * 0.89} V ${y0 + ry * 0.89} A ${rx} ${ry} 0 0 0 ${KX + rx} ${y0} V ${y1} A ${rx} ${ry} 0 0 1 ${KX + rx * 0.45} ${y1 + ry * 0.89} Z`;
+  return (
+    <g>
+      <path d={side} fill={fill} />
+      <path d={bandD} fill={band} />
+      <path d={side} fill="none" stroke={p.ink} strokeWidth={3} strokeLinejoin="round" />
+      {top && <ellipse cx={KX} cy={y1} rx={rx} ry={ry} fill={fill} stroke={p.ink} strokeWidth={3} />}
+    </g>
+  );
+};
+
+/** Handle (right) and spout (left), drawn as outlined thick strokes. */
+const Handle: React.FC<{ p: Palette; dy?: number }> = ({ p, dy = 0 }) => {
+  const x = KX + RX(BODY_R) - 6, a = ZY(222) + dy, b = ZY(90) + dy;
+  const d = `M ${x} ${a} H ${x + 70} Q ${x + 120} ${a} ${x + 120} ${a + 50} V ${b - 50} Q ${x + 120} ${b} ${x + 70} ${b} H ${x}`;
+  return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={p.ink} strokeWidth={40} /><path d={d} stroke={FILL2} strokeWidth={34} /><path d={d} stroke={p.dim} strokeWidth={1} opacity={0.6} transform="translate(-4 0)" /></g>;
+};
+const Spout: React.FC<{ p: Palette; dy?: number }> = ({ p, dy = 0 }) => {
+  const x = KX - RX(BODY_R) + 8, y = ZY(232) + dy;
+  return <path d={`M ${x} ${y + 10} L ${x - 78} ${y - 26} L ${x - 84} ${y - 6} L ${x} ${y + 64} Z`} fill={p.paper} stroke={p.ink} strokeWidth={3} strokeLinejoin="round" />;
+};
+const Lid: React.FC<{ p: Palette; dy?: number }> = ({ p, dy = 0 }) => {
+  const y = ZY(BODY_Z1) + dy;
+  return <g><ellipse cx={KX} cy={y} rx={RX(BODY_R) * 0.82} ry={RY(BODY_R) * 0.82} fill={FILL2} stroke={p.ink} strokeWidth={2} />
+    <path d={`M ${KX - 50} ${y - 6} q 50 -46 100 0`} fill={FILL3} stroke={p.ink} strokeWidth={2.5} /></g>;
+};
+/** Water window on the body, with level ticks. */
+const Gauge: React.FC<{ p: Palette; dy?: number }> = ({ p, dy = 0 }) => {
+  const x = KX - RX(BODY_R) * 0.55, y0 = ZY(70) + dy + 40, y1 = ZY(200) + dy + 40;
+  return <g><rect x={x - 18} y={y1} width={36} height={y0 - y1} rx={18} fill={FILL3} stroke={p.ink} strokeWidth={2} />
+    {Array.from({ length: 5 }, (_, i) => <line key={i} x1={x + 22} x2={x + 36} y1={y1 + 30 + i * ((y0 - y1 - 60) / 4)} y2={y1 + 30 + i * ((y0 - y1 - 60) / 4)} stroke={p.dim} strokeWidth={1.5} />)}</g>;
+};
+const Cord: React.FC<{ p: Palette; lit?: number }> = ({ p, lit = 0 }) => {
+  const y = ZY(8) + RY(BASE_R) * 0.6, x0 = KX - RX(BASE_R) * 0.8;
+  const d = `M ${x0} ${y} C ${x0 - 160} ${y + 10} ${x0 - 200} ${y + 90} ${x0 - 420} ${y + 80}`;
+  return <g><path d={d} fill="none" stroke={p.ink} strokeWidth={13} strokeLinecap="round" /><path d={d} fill="none" stroke={FILL2} strokeWidth={8} strokeLinecap="round" />
+    {lit > 0 && <path d={d} pathLength={1} strokeDasharray={`${lit} 2`} fill="none" stroke={p.accent} strokeWidth={8} strokeLinecap="round" transform="" style={{ transformOrigin: 'center' }} />}
+    <rect x={x0 - 470} y={y + 56} width={56} height={48} rx={8} fill={FILL3} stroke={p.ink} strokeWidth={2.5} /></g>;
+};
+
+/** The closed kettle. */
+const Closed: React.FC<{ p: Palette }> = ({ p }) => (
+  <g>
+    <Cyl r={BASE_R} z0={0} z1={BASE_H} fill={FILL3} band={DENSE} p={p} />
+    <Handle p={p} />
+    <Cyl r={BODY_R} z0={BODY_Z0} z1={BODY_Z1} fill={p.paper} band={FILL2} p={p} />
+    <Spout p={p} />
+    <Gauge p={p} />
+    <Lid p={p} />
+  </g>
+);
+
+/** Section geometry in screen units (half width of a radius in the section plane = RX). */
+const sec = (r: number) => RX(r);
+/** The kettle cut in half by the plane through its axis: walls hatched, water, plate and the coil. */
+const Section: React.FC<{ p: Palette; id: string; flood: number; path: number }> = ({ p, id, flood, path }) => {
+  const bx = sec(BODY_R), w = WALL * S * 1.22, top = ZY(BODY_Z1), bot = ZY(BODY_Z0), bb = ZY(0), bt = ZY(BASE_H), base = sec(BASE_R);
+  const wy = ZY(WATER), py = ZY(PLATE), coilY = py + 22;
+  const coil = Array.from({ length: 7 }, (_, i) => KX - bx * 0.7 + (i * bx * 1.4) / 6);
+  // current: cord end -> contact in the base centre -> up the post -> along the coil
+  const route = `M ${KX - base * 0.8} ${bt + 40} H ${KX - 20} V ${coilY} H ${coil[0]} H ${coil[6]}`;
+  return (
+    <g>
+      {/* back half inside: far wall and the far half of the rim and water surface */}
+      <path d={`M ${KX - bx} ${top} A ${bx} ${RY(BODY_R)} 0 0 1 ${KX + bx} ${top} V ${bot} H ${KX - bx} Z`} fill={FILL2} />
+      <path d={`M ${KX - bx} ${top} A ${bx} ${RY(BODY_R)} 0 0 1 ${KX + bx} ${top}`} fill="none" stroke={p.ink} strokeWidth={3} />
+      <path d={`M ${KX - bx + w} ${wy} A ${bx - w} ${RY(BODY_R) * 0.95} 0 0 1 ${KX + bx - w} ${wy} V ${py} H ${KX - bx + w} Z`} fill={`url(#${id}-water)`} />
+      <path d={`M ${KX - bx + w} ${wy} A ${bx - w} ${RY(BODY_R) * 0.95} 0 0 1 ${KX + bx - w} ${wy}`} fill="none" stroke={p.dim} strokeWidth={2} />
+      <line x1={KX - bx + w} x2={KX + bx - w} y1={wy} y2={wy} stroke={p.dim} strokeWidth={2} />
+      {/* cut walls: body (dense hatch), base (light hatch) */}
+      <rect x={KX - bx} y={top} width={w} height={bot - top} fill={`url(#${id}-h1)`} stroke={p.ink} strokeWidth={2} />
+      <rect x={KX + bx - w} y={top} width={w} height={bot - top} fill={`url(#${id}-h1)`} stroke={p.ink} strokeWidth={2} />
+      <path d={`M ${KX - base} ${bt} H ${KX + base} V ${bb} H ${KX - base} Z M ${KX - base + 22} ${bt + 14} H ${KX + base - 22} V ${bb - 12} H ${KX - base + 22} Z`} fill={`url(#${id}-h2)`} fillRule="evenodd" stroke={p.ink} strokeWidth={2} />
+      <rect x={KX - base + 22} y={bt + 14} width={base * 2 - 44} height={bb - bt - 26} fill={p.paper} />
+      <rect x={KX - bx} y={bot - 6} width={bx * 2} height={bt - bot + 6} fill={`url(#${id}-h2)`} stroke={p.ink} strokeWidth={2} />
+      {/* plate, coil, contact post, thermostat */}
+      <rect x={KX - bx + w} y={py} width={(bx - w) * 2} height={12} fill={DENSE} stroke={p.ink} strokeWidth={2} />
+      {coil.map((x, i) => <circle key={i} cx={x} cy={coilY} r={11} fill={flood > 0 ? p.accent : DENSE} opacity={flood > 0 ? 0.35 + 0.65 * flood : 1} stroke={p.ink} strokeWidth={2} />)}
+      <rect x={KX - 26} y={coilY + 14} width={52} height={bt + 30 - coilY} fill={FILL3} stroke={p.ink} strokeWidth={2} />
+      <rect x={KX + bx * 0.45} y={coilY + 20} width={56} height={36} rx={4} fill={FILL3} stroke={p.ink} strokeWidth={2} />
+      <line x1={KX - bx} x2={KX + bx} y1={ZY(BODY_Z0 + 120) - 0} y2={ZY(BODY_Z0 + 120)} stroke="none" />
+      {path > 0 && <path d={route} pathLength={1} strokeDasharray={`${path} 2`} fill="none" stroke={p.accent} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />}
+    </g>
+  );
+};
+
+export const PART_AT = {
+  coil: () => [KX - sec(BODY_R) * 0.47, ZY(PLATE) + 22] as const,
+  water: () => [KX + sec(BODY_R) * 0.3, ZY(110)] as const,
+  thermostat: () => [KX + sec(BODY_R) * 0.45 + 56, ZY(PLATE) + 60] as const,
+  contact: () => [KX, ZY(BASE_H) + 30] as const,
+};
+
+// ------------------------------------------------------------------ Cutaway callouts (section sweep)
+const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, title = 'Where does the heat come from?', sub = 'An electric kettle, cut in half',
+  items = ['Heating coil|2,200 W', 'Water|1.7 L', 'Thermostat|off at 100 °C', 'Power contact|230 V'] }) => {
+  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette), id = 'cc';
+  const sweep = ramp(t, 0.7, 1.4, inOut);
+  const left = KX - RX(BASE_R) - 200, right = KX + RX(BODY_R) + 220, sx = lerp(left, right, sweep);
+  const path = ramp(t, 2.3, 0.9, (u) => u), flood = ramp(t, 3.15, 0.4);
+  const at4 = [PART_AT.coil(), PART_AT.water(), PART_AT.thermostat(), PART_AT.contact()];
+  const tgt: [number, number][] = [[KX - 400, ZY(PLATE) - 40], [KX + 400, ZY(150)], [KX + 290, ZY(PLATE) + 60], [KX + 290, ZY(0) + 120]];
+  const ons = [ramp(t, 3.3, 0.8, (u) => u), ramp(t, 2.2, 0.8, (u) => u), ramp(t, 3.9, 0.8, (u) => u), ramp(t, 1.9, 0.8, (u) => u)];
+  const z = lerp(1, 1.05, ramp(t, 0, 5, inOut));
+  return (
+    <Stage bg={p.ground}>
+      <Paper p={p} />
+      {hatchDefs(id, p)}
+      <defs><clipPath id={`${id}-cut`}><rect x={0} y={0} width={sx} height={H} /></clipPath><clipPath id={`${id}-whole`}><rect x={sx} y={0} width={W} height={H} /></clipPath></defs>
+      <Cam zoom={z} cx={W / 2 + 40} cy={H / 2 + 10}>
+        <Cord p={p} lit={ramp(t, 1.9, 0.5, (u) => u)} />
+        <g clipPath={`url(#${id}-whole)`}><Closed p={p} /></g>
+        <g clipPath={`url(#${id}-cut)`}><Cyl r={BASE_R} z0={0} z1={BASE_H} fill={FILL3} band={DENSE} p={p} top={false} /><Handle p={p} /><Section p={p} id={id} flood={flood} path={path} /></g>
+        {sweep > 0 && sweep < 1 && <g stroke={p.dim} strokeWidth={2}>
+          <line x1={sx} x2={sx} y1={ZY(BODY_Z1) - 200} y2={ZY(0) + 120} strokeDasharray="26 8 4 8" />
+          {[ZY(BODY_Z1) - 200, ZY(0) + 120].map((y, i) => <g key={i}><path d={`M ${sx} ${y} l -26 ${i ? -12 : 12} M ${sx} ${y} l -26 ${i ? 12 : -12}`} /><text x={sx + 14} y={y + (i ? 32 : -8)} fontFamily={MONO} fontSize={28} fill={p.dim} stroke="none">A</text></g>)}
+        </g>}
+        {items.map((it, i) => { const [name, spec] = it.split('|'); const [x, y] = at4[i] ?? at4[0], [tx, ty] = tgt[i] ?? tgt[0];
+          return <Pin key={i} x={x} y={y} tx={tx} ty={ty} name={name} spec={spec} on={ons[i] ?? 0} p={p} hot={i === 0 && flood > 0.5} />; })}
+      </Cam>
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={190} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
+        <text x={110} y={250} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+      </g>
+      <Sheet p={p} no="01" name="section A-A" />
+    </Stage>
+  );
+};
+
+// ------------------------------------------------------------------ Spec sheet (layer lift + dimension)
+const SpecSheet: React.FC<SceneProps> = ({ palette, at = 0, title = 'Four parts', sub = 'Lifted apart, bottom to top',
+  items = ['Base|power contact, 360°', 'Element|stainless plate', 'Body|1.7 L, double wall', 'Lid|hinged, one piece'], label = '240 mm' }) => {
+  const t = useT(at), p = usePalette(BLUEPRINT_CUTAWAY, palette), id = 'ss';
+  // layers rise one at a time: fast start, long settle, tiny overshoot
+  const rise = (i: number) => { const u = clamp((t - 0.5 - i * 0.45) / 0.9); const e = 1 - Math.pow(1 - u, 3); return e + 0.04 * Math.sin(u * Math.PI) * (1 - u); };
+  const lift = [0, 1, 2, 3].map((i) => -rise(i) * [0, 110, 200, 330][i]);
+  const plateY = ZY(PLATE);
+  const pins: [number, number][] = [[KX - RX(BASE_R) + 20, ZY(10)], [KX - RX(BODY_R) * 0.6, plateY + lift[1] + 6], [KX + RX(BODY_R) * 0.6, ZY(150) + lift[2]], [KX + 70, ZY(BODY_Z1) + lift[3] - 10]];
+  const tg: [number, number][] = [[KX - 420, ZY(0) + 70], [KX - 420, plateY + lift[1] - 10], [KX + 420, ZY(150) + lift[2]], [KX + 420, ZY(BODY_Z1) + lift[3] - 70]];
+  const dimOn = ramp(t, 2.8, 1.2, (u) => u);
+  return (
+    <Stage bg={p.ground}>
+      <Paper p={p} />
+      {hatchDefs(id, p)}
+      <Cam zoom={lerp(0.92, 0.8, ramp(t, 0.4, 2.2, inOut))} cx={W / 2 + 40} cy={lerp(590, 430, ramp(t, 0.4, 2.2, inOut))}>
+        {/* dashed guides grow as the parts rise */}
+        {[-1, 1].map((s) => <line key={s} x1={KX + s * RX(BODY_R)} x2={KX + s * RX(BODY_R)} y1={ZY(BASE_H)} y2={ZY(BASE_H) + Math.min(...lift) - 60} stroke={p.dim} strokeWidth={1.5} strokeDasharray="10 8" opacity={ramp(t, 0.5, 0.3)} />)}
+        <Cyl r={BASE_R} z0={0} z1={BASE_H} fill={FILL3} band={DENSE} p={p} />
+        <ellipse cx={KX} cy={ZY(BASE_H)} rx={28} ry={16} fill={DENSE} />
+        <g transform={`translate(0 ${lift[1]})`}><Cyl r={BODY_R - 6} z0={PLATE - 6} z1={PLATE} fill={DENSE} band={'#3a3937'} p={p} />
+          <ellipse cx={KX} cy={plateY} rx={RX(BODY_R - 6) * 0.7} ry={RY(BODY_R - 6) * 0.7} fill="none" stroke={rise(1) > 0.9 ? p.accent : '#77756f'} strokeWidth={6} /></g>
+        <g transform={`translate(0 ${lift[2]})`}><Handle p={p} /><Cyl r={BODY_R} z0={BODY_Z0 + 22} z1={BODY_Z1 - 4} fill={p.paper} band={FILL2} p={p} /><Spout p={p} /><Gauge p={p} /></g>
+        <g transform={`translate(0 ${lift[3]})`}><Cyl r={BODY_R * 0.86} z0={BODY_Z1 - 4} z1={BODY_Z1 + 4} fill={FILL2} band={FILL3} p={p} /><Lid p={p} dy={-8 * S} /></g>
+        {items.map((it, i) => { const [name, spec] = it.split('|'); return <Pin key={i} x={pins[i][0]} y={pins[i][1]} tx={tg[i][0]} ty={tg[i][1]} name={name} spec={spec} num={i + 1} p={p} on={ramp(t, 1.4 + i * 0.45, 0.8, (u) => u)} hot={i === 1} />; })}
+        <Dim x1={KX - RX(BASE_R) - 70} y1={ZY(0) + RY(BASE_R)} x2={KX - RX(BASE_R) - 70} y2={ZY(BODY_Z1) + lift[3] - 40} text={label} on={dimOn} p={p} />
+      </Cam>
+      <g opacity={ramp(t, 0.1, 0.5)}>
+        <text x={110} y={190} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
+        <text x={110} y={250} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+      </g>
+      <Sheet p={p} no="02" name="exploded view" />
+    </Stage>
+  );
+};
+
+export const CUTAWAY_LOOKS = [BLUEPRINT_CUTAWAY];
+export const CUTAWAY_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'blueprint-cutaway/cutaway-callouts': CutawayCallouts,
+  'blueprint-cutaway/spec-sheet': SpecSheet,
+};
