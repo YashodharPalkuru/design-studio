@@ -159,3 +159,10 @@ SCENE_CATALOG.push(
   { family: 'worlds', style: 'pixel-diorama', id: 'carried-light', title: 'Carried light', fits: 'a measure that rises and falls over a journey: a battery, a lamp\'s oil, hope', intents: ['focus', 'cause'], seconds: 5.5 },
   { family: 'worlds', style: 'pixel-diorama', id: 'chapter-card', title: 'Chapter card', fits: 'a new part of the story: an era, a place, a stage', intents: ['section'], seconds: 5.5, hits: [0.5] },
 );
+// Storybook styles for young children: Crayon Book (wax crayon on toothy paper, scribble fills, boiling lines, wax resist).
+SCENE_CATALOG.push(
+  { family: 'storybook', style: 'crayon-book', id: 'scribble-in', title: 'Scribble in', fits: 'opening a story: a place draws itself, then its name', intents: ['establish', 'section'], seconds: 6, hits: [0.3, 1.1, 1.9, 2.6, 4.0] },
+  { family: 'storybook', style: 'crayon-book', id: 'count-along', title: 'Count along', fits: 'counting a few things out loud (one to seven)', intents: ['count'], seconds: 5.5, hits: [0.9, 1.45, 2.0, 2.55, 3.1, 3.95] },
+  { family: 'storybook', style: 'crayon-book', id: 'wash-reveal', title: 'Wash reveal', fits: 'a hidden thing appears: stars at night, a surprise, the answer', intents: ['reveal', 'punchline'], seconds: 6, hits: [0.5, 3.6] },
+  { family: 'storybook', style: 'crayon-book', id: 'big-small', title: 'Big and small', fits: 'two things that differ: big and small, fast and slow, many and few', intents: ['compare'], seconds: 5, hits: [2.5, 3.3, 3.9] },
+);
