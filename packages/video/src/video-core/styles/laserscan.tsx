@@ -27,7 +27,7 @@ const Instruments: React.FC<{ f: Field; lines?: string[]; op?: number }> = ({ f,
   const L = lines ?? [`JACKSBORO FAULT, TN  36.59°N 84.25°W`, `USGS 3″ ELEVATION · ${n} PTS`, `HEIGHT ×${EX}`];
   return <g opacity={op} fontFamily={MONO} fontSize={40} fill={C.ink}>{L.slice(0, 3).map((l, i) => <text key={i} x={110} y={128 + i * 54} opacity={i === 2 ? 0.7 : 0.92}>{l}</text>)}</g>;
 };
-const Credit: React.FC = () => <text x={W - 110} y={H - 70} textAnchor="end" fontFamily={MONO} fontSize={28} fill={C.dim} opacity={0.9}>ELEVATION: USGS (PUBLIC DOMAIN) · EACH POINT ONE MEASURED SAMPLE</text>;
+const Credit: React.FC = () => <text x={W - 110} y={H - 60} textAnchor="end" fontFamily={MONO} fontSize={40} fill={C.dim} stroke={C.void} strokeWidth={10} paintOrder="stroke" opacity={0.9}>USGS ELEVATION · PUBLIC DOMAIN</text>;
 const Defs: React.FC = () => (
   <defs>
     <filter id="ls-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -55,7 +55,7 @@ const PhotoToPoints: React.FC<SceneProps> = ({ palette, at = 0, label = 'SHADED 
   const view = viewOf(cam), sun = sunDir(315, 35);
   const layers: Layer[] = [
     { kind: 'surface', grey: 1, axis: [-1, 0], front: -frontX, land: ['#6d6d6d', '#a7a7a7', '#e2e2e2'] },
-    { kind: 'points', ramp: RAMP, axis: [1, 0], front: frontX, band: 0.9, ahead: 0, size: 60, frontColor: C.front },
+    { kind: 'points', ramp: RAMP, axis: [1, 0], front: frontX, band: 0.9, ahead: 0, size: 120, frontColor: C.front },
   ];
   const fl = (z: number) => project(view, [frontX, (heightAt(f, frontX, z) / 1000) * EX + 0.05, z]);
   const seam = pathOf(Array.from({ length: 40 }, (_, i) => fl((i / 39) * f.kmZ)));
@@ -146,7 +146,7 @@ const Condense: React.FC<SceneProps> = ({ palette, at = 0, title = 'Summits', la
             <line x1={x + (left ? -22 : 22)} y1={y - 16} x2={x + (left ? -90 : 90)} y2={y - 80} stroke={C.accent} strokeWidth={8} />
             <text x={x + (left ? -102 : 102)} y={y - 82} textAnchor={left ? 'end' : 'start'} fontFamily={COND} fontWeight={600} fontSize={48} fill={C.ink}>{`${Math.round(s.m).toLocaleString('en-US')} m`}</text>
           </g>; })}
-        <g opacity={ramp(t, 3.4, 0.4)}><Reading x={W - 640} y={H - 300} label={label} value={`${found.length}`} unit={title.toLowerCase()} op={1} /></g>
+        <g opacity={ramp(t, 3.4, 0.4)}><rect x={W - 720} y={96} width={620} height={230} rx={10} fill={C.void} opacity={0.8} /><Reading x={W - 690} y={150} label={label} value={`${found.length}`} unit={title.toLowerCase()} op={1} /></g>
         <Instruments f={f} />
         <Credit />
       </svg>

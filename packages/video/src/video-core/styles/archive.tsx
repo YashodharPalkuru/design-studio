@@ -191,8 +191,9 @@ const LineLightsUp: React.FC<SceneProps> = ({ palette, at = 0, images, title = '
 const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['16 MAR 1926', '08 DEC 2017'], label = 'RECORD DATE', sub = 'the date the scan was posted' }) => {
   const t = useT(at); usePalette(ARCHIVE_TABLE, palette);
   useScans(images ?? []);
-  const a = obj(images, 'msfc-9132833', 1150, 1100, 1300, { rot: -2 }), b = obj(images, 'gsfc-e002224', 2450, 1100, 1300, { rot: 2 });
-  const cam: Cam = { x: 1800 + 6 * t, y: 1100, z: 0.62 + 0.004 * t };
+  // the cards hold the top of the frame, so the prints sit below them, whole
+  const a = obj(images, 'msfc-9132833', 1150, 1500, 1100, { rot: -2 }), b = obj(images, 'gsfc-e002224', 2450, 1500, 1100, { rot: 2 });
+  const cam: Cam = { x: 1800 + 6 * t, y: 1100, z: 0.5 + 0.004 * t };
   // 0-1 s two cards slide in from their objects' leaders; held while both are read; 3.6-4.1 s the wrong one is
   // struck through in orange; hold on the survivor.
   const inA = ramp(t, 0.2, 0.8, inOut), inB = ramp(t, 0.45, 0.8, inOut), strike = ramp(t, 3.6, 0.5, inOut);
@@ -204,14 +205,12 @@ const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['1
         <g transform={camT(cam)}>
           <Table />
           <Scan o={a} id="tr-a" /><Scan o={b} id="tr-b" />
-          <Tag x={a.x - a.w / 2} y={a.y + a.h / 2 + 90} text="MSFC 9132833" size={64} />
-          <Tag x={b.x - b.w / 2} y={b.y + b.h / 2 + 90} text="GSFC e002224" size={64} />
         </g>
-        <path d={`M${W / 2 + (a.x - cam.x) * cam.z} ${H / 2 + (a.y - 300 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inA} />
-        <path d={`M${W / 2 + (b.x - cam.x) * cam.z} ${H / 2 + (b.y - 300 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inB * (1 - 0.6 * strike)} />
+        <path d={`M${W / 2 + (a.x - cam.x) * cam.z} ${H / 2 + (a.y - a.h / 2 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inA} />
+        <path d={`M${W / 2 + (b.x - cam.x) * cam.z} ${H / 2 + (b.y - b.h / 2 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inB * (1 - 0.6 * strike)} />
         <g transform={`translate(${lerp(-40, 0, inA)} 0)`}><Card x={70} y={110} w={880} label={label} reading={items[0]} source="MSFC 9132833" on={inA} crop={crop(a.src)} /></g>
         <g transform={`translate(${lerp(40, 0, inB)} 0)`} opacity={1 - 0.45 * strike}><Card x={970} y={110} w={880} label={label} reading={items[1]} source={strike > 0.5 ? sub : 'GSFC e002224'} on={inB} crop={crop(b.src)} struck={strike} /></g>
-        <text x={W / 2} y={H - 80} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={C.paperWhite} opacity={ramp(t, 1.2, 0.4) * 0.9}>same photograph · two catalogue records</text>
+        <text x={W / 2} y={H - 30} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={C.paperWhite} stroke={C.desk} strokeWidth={10} paintOrder="stroke" opacity={ramp(t, 1.2, 0.4) * 0.9}>same photograph · two catalogue records</text>
       </svg>
     </AbsoluteFill>
   );
@@ -231,10 +230,12 @@ const TableIndex: React.FC<SceneProps> = ({ palette, at = 0, images, title = 'Go
   ];
   // 0-1.5 s rise to the whole table; 1.6-3.8 s each tag flies into the index, one every 0.45 s with a tick; hold;
   // 4.2-5 s the table light dims, the last object stays lit.
-  const rise = ramp(t, 0, 1.5, inOut), cam: Cam = { x: lerp(1500, 1800, rise), y: lerp(1050, 1100, rise), z: lerp(0.8, 0.42, rise) };
+  // the table settles to the left of the index panel (x < LX - 60), every print whole
+  const LX = 1030, zEnd = 0.26, xEnd = 40 - (70 - W / 2) / zEnd;
+  const rise = ramp(t, 0, 1.5, inOut), cam: Cam = { x: lerp(1500, xEnd, rise), y: lerp(1050, 1080, rise), z: lerp(0.8, zEnd, rise) };
   const dimT = ramp(t, 4.2, 0.8, inOut);
   const S = (x: number, y: number) => [W / 2 + (x - cam.x) * cam.z, H / 2 + (y - cam.y) * cam.z];
-  const LX = 960, LY = 220, RH = 132;
+  const LY = 220, RH = 132;
   return (
     <AbsoluteFill style={{ background: C.desk }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
@@ -243,16 +244,16 @@ const TableIndex: React.FC<SceneProps> = ({ palette, at = 0, images, title = 'Go
           <Table light={1 - 0.75 * dimT} />
           {rows.map((r, i) => <Scan key={i} o={r.o} id={`ti-${i}`} dim={i === rows.length - 1 ? 1 : 1 - 0.7 * dimT} />)}
         </g>
-        <rect x={LX - 40} y={LY - 150} width={W - LX - 30} height={RH * rows.length + 200} rx={12} fill={C.plate} opacity={0.93 * ramp(t, 1.3, 0.4)} />
+        <rect x={LX - 50} y={LY - 150} width={W - LX + 30} height={RH * rows.length + 200} rx={12} fill={C.plate} opacity={0.93 * ramp(t, 1.3, 0.4)} />
         <text x={LX} y={LY - 66} fontFamily={MONO} fontSize={42} fill={C.paperWhite} opacity={ramp(t, 1.4, 0.4) * 0.75}>{`INDEX · ${title.toUpperCase()}`}</text>
         {rows.map((r, i) => {
           const fly = ramp(t, 1.6 + i * 0.45, 0.45, inOut), [ox, oy] = S(r.o.x - r.o.w / 2, r.o.y + r.o.h / 2 + 40);
-          const x = lerp(ox, LX, fly), y = lerp(oy, LY + i * RH + 40, fly), on = clamp((t - 1.5 - i * 0.45) * 4);
+          const x = lerp(ox, LX + 40, fly), y = lerp(oy, LY + i * RH + 40, fly), on = clamp((t - 1.5 - i * 0.45) * 4);
           if (on <= 0) return null;
           return <g key={i} opacity={on}>
             <text x={x} y={y} fontFamily={MONO} fontWeight={700} fontSize={44} fill={fly < 1 ? C.ink : C.paperWhite}>{r.date}</text>
-            {fly >= 1 && <><text x={LX + 290} y={y} fontFamily={MONO} fontSize={40} fill={C.paperWhite}>{r.what}</text><text x={LX + 290} y={y + 44} fontFamily={MONO} fontSize={32} fill={C.paperWhite} opacity={0.65}>{r.id}</text>
-              <path d={`M${W - 120} ${y - 16} l14 14 l26 -30`} fill="none" stroke={C.paperWhite} strokeWidth={6} opacity={ramp(t, 2.05 + i * 0.45, 0.2)} /></>}
+            {fly >= 1 && <><text x={LX + 350} y={y} fontFamily={MONO} fontSize={40} fill={C.paperWhite}>{r.what}</text><text x={LX + 350} y={y + 48} fontFamily={MONO} fontSize={40} fill={C.paperWhite} opacity={0.65}>{r.id}</text>
+              <path d={`M${LX - 22} ${y - 16} l12 12 l22 -26`} fill="none" stroke={C.paperWhite} strokeWidth={6} opacity={ramp(t, 2.05 + i * 0.45, 0.2)} /></>}
           </g>;
         })}
       </svg>
