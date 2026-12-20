@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.2 (2026-12-21)
+
+@studio/video-core 0.22.2.
+
+Also released: @studio/video-math 0.22.2, @studio/video-geo 0.22.2.
+
+### Changed
+- Cheriyal walkers stride (legs swing on the hip), Shadow Puppet legs kick on their joint as the hero travels
+
 ## video 0.22.1 (2026-12-21)
 
 @studio/video-core 0.22.1.
