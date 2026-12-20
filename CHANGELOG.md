@@ -4,6 +4,17 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.1 (2026-12-21)
+
+@studio/video-core 0.22.1.
+
+Also released: @studio/video-math 0.22.1, @studio/video-geo 0.22.1.
+
+### Changed
+- Circuit Flow fine trace layer, Holo Spec projection floor and beam, picture scenery and figures for Cheriyal, Shadow Puppet and Crayon Book
+- Look fixes from the Mac loop: Dark Report, Heat Vision, Chart Story, Scope Maths, Metro Map, Neon Sign, Swiss Grid, Archive Table, Laser Scan, Orbit View, Line Art, Manga Action, Map Story, Pixel Diorama, Secret Agent, History Comic, Tiny World, Silhouette Beat, Scale Zoom, Word Flash, Painted, Etched Journey
+- Sketch Note: hatch shading on tinted doodles, scooter and car doodles, split board draws each side's subject
+
 ## video 0.22.0 (2026-12-21)
 
 @studio/video-core 0.22.0.
