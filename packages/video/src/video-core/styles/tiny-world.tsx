@@ -269,14 +269,13 @@ const Archipelago: React.FC<{ islands: [number, number, number][] }> = ({ island
   return <primitive object={mesh} />;
 };
 
-/** Letters rise one by one from a water line, overshoot and settle (whole grapheme clusters, so Telugu signs stay whole). */
-const graphemes = (s: string) => { const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: object) => { segment: (s: string) => Iterable<{ segment: string }> } }).Segmenter; return Seg ? Array.from(new Seg(undefined, { granularity: 'grapheme' }).segment(s), (x) => x.segment) : Array.from(s); };
+/** Words rise one by one from a water line, overshoot and settle: whole words, so the title reads from its first frames (and Telugu stays whole). */
 const RiseTitle: React.FC<{ text: string; t: number; at: number; y: number; size: number; color: string; shadow: string; weight?: number; font?: string }> = ({ text, t, at, y, size, color, shadow, weight = 700, font = SANS }) => (
   <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', overflow: 'hidden', height: size * 1.5, fontFamily: font, fontWeight: weight, fontSize: size, color, letterSpacing: size * 0.02, whiteSpace: 'pre' }}>
-    {graphemes(text).map((g, i) => { const u = springIn(t, at + i * 0.045, 8, 14); return <span key={i} style={{ display: 'inline-block', transform: `translateY(${(1 - u) * size * 1.3}px)`, textShadow: `0 3px 14px ${shadow}, 0 1px 2px ${shadow}` }}>{g}</span>; })}
+    {text.split(/(\s+)/).map((g, i) => { const u = springIn(t, at + Math.floor(i / 2) * 0.12, 8, 14); return <span key={i} style={{ display: 'inline-block', transform: `translateY(${(1 - u) * size * 1.3}px)`, textShadow: `0 3px 14px ${shadow}, 0 1px 2px ${shadow}` }}>{g}</span>; })}
   </div>
 );
-const Sub: React.FC<{ text: string; u: number; color: string; shadow: string; y?: number; size?: number }> = ({ text, u, color, shadow, y = H - 170, size = 48 }) => (
+const Sub: React.FC<{ text: string; u: number; color: string; shadow: string; y?: number; size?: number }> = ({ text, u, color, shadow, y = H - 180, size = 58 }) => (
   <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: TEXT, fontWeight: 600, fontSize: size, color, opacity: clamp(u * 2), transform: `translateY(${(1 - inOut(u)) * 16}px)`, textShadow: `0 2px 14px ${shadow}, 0 1px 3px ${shadow}` }}>{text}</div>
 );
 
@@ -338,6 +337,8 @@ const OneAmongMany: React.FC<SceneProps> = ({ at = 0, title = 'One village', sub
     <View tod={tod} cam={{ az: 35, elev: 34, frustum, target: [0, 3.0 * (1 - z), -2.6 * (1 - z) - 1.2 * z] }} span={lerp(14, 120, z)} overlay={<>
         <RiseTitle text={title} t={t} at={0.3} y={70} size={84} color="#fffaf0" shadow={shadowCol} />
         <Sub text={sub} u={ramp(t, 3.6, 0.6)} color="#fffaf0" shadow={shadowCol} />
+        {/* once it is one among many, a ring finds ours again */}
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}><circle cx={W / 2} cy={H / 2} r={lerp(140, 78, ramp(t, 4.0, 0.5, inOut))} fill="none" stroke="#fffaf0" strokeWidth={5} opacity={ramp(t, 4.0, 0.4) * 0.9} /></svg>
       </>}>
       <Sea t={t} color={tod.sea} />
       <Island t={t} tod={tod} plan={{}} />

@@ -81,7 +81,8 @@ const Label: React.FC<{ x: number; y: number; tx: number; ty: number; tag: strin
   if (u <= 0) return null;
   const s = fit(line, 60, 620, 0.55), w = Math.max(tag.length * 26, line.length * s * 0.55) + 40;
   return <g>
-    <path d={`M ${tx} ${ty} L ${x - 26} ${ty > y ? y + 20 : y - 54}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
+    {/* the leader meets the label on the side it comes from: above the tag, below the line, or at its left edge */}
+    <path d={`M ${tx} ${ty} L ${ty < y - 90 ? `${x + 24} ${y - 88}` : ty > y + 50 ? `${x + 24} ${y + 58}` : `${x - 26} ${ty > y ? y + 20 : y - 54}`}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
     <g style={{ clipPath: `inset(-20px ${100 - clamp(u) * 100}% -40px -20px)` }}>
       {plate && <rect x={x - 24} y={y - 92} width={w} height={170} rx={24} fill={p.ground} />}
       <text x={x} y={y - 40} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={isIndic(tag) ? 0 : 6} fill={p.accent}>{tag.toUpperCase()}</text>
@@ -223,7 +224,14 @@ const SightLine: React.FC<SceneProps> = ({ palette, at = 0, label = 'Space stati
 
 /** Small two-tone pictures of each level, drawn in a 200-unit box. */
 const Icon: React.FC<{ kind: string; id: string; p: Palette }> = ({ kind, id, p }) => {
-  if (kind === 'galaxy') return <g>{[0, 1, 2, 3].map((i) => <ellipse key={i} rx={100 - i * 18} ry={42 - i * 6} fill={[C.ring2, C.blueS, C.blue, p.ink][i]} transform={`rotate(${-20 + i * 14})`} />)}<ellipse rx={28} ry={18} fill={p.accent} />{Array.from({ length: 14 }, (_, i) => <circle key={i} cx={(rnd(i) - 0.5) * 170} cy={(rnd(i * 3) - 0.5) * 70} r={4} fill={p.ink} />)}</g>;
+  if (kind === 'galaxy') return <g transform="rotate(-20) scale(1 0.46)">
+    {/* a spiral: a soft disc, two arms of speckled stars wound on a log spiral, a bright bulge */}
+    <circle r={104} fill={C.ring2} opacity={0.55} /><circle r={70} fill={C.blueS} opacity={0.6} />
+    {[0, 1].flatMap((arm) => Array.from({ length: 46 }, (_, i) => { const u = i / 45, a = arm * Math.PI + u * 3.4 * Math.PI / 1.4, r = 14 + 88 * u, j = (rnd(arm * 97 + i) - 0.5) * 16 * (0.4 + u);
+      return <circle key={`${arm}-${i}`} cx={Math.cos(a) * r + j} cy={Math.sin(a) * r + (rnd(arm * 31 + i * 7) - 0.5) * 12} r={(1 - u) * 6 + 2.5 + rnd(i * 5 + arm) * 2.5} fill={[C.blue, p.ink, C.creamS, C.blue][(i + arm) % 4]} />; }))}
+    {Array.from({ length: 30 }, (_, i) => <circle key={`d${i}`} cx={(rnd(i * 11 + 3) - 0.5) * 200} cy={(rnd(i * 13 + 5) - 0.5) * 200} r={2 + rnd(i) * 2} fill={p.ink} opacity={0.7} />)}
+    <circle r={30} fill={C.coral} /><circle r={18} fill={p.accent} />
+  </g>;
   if (kind === 'sun') return <g>{Array.from({ length: 12 }, (_, i) => <path key={i} d="M 0 -96 L 10 -76 L -10 -76 Z" fill={C.coral} transform={`rotate(${i * 30})`} />)}<Two id={`${id}-s`} d={circ(0, 0, 66)} base={p.accent} shade={C.sunS} k={0.05} /></g>;
   if (kind === 'earth') return <Earth x={0} y={0} r={80} id={`${id}-e`} />;
   if (kind === 'city') return <g>{[[-90, 40, 50, 90, C.blue, C.blueS], [-36, 60, 50, 150, C.coral, C.coralS], [20, 30, 46, 120, p.ink, C.creamS], [70, 50, 40, 70, C.mint, C.mintS]].map(([x, w, ww, hh, b, s], i) => <Two key={i} id={`${id}-c${i}`} d={rrect(x as number, 80 - (hh as number), ww as number, hh as number, 8)} base={b as string} shade={s as string} k={0.03} />)}<rect x={-110} y={80} width={220} height={10} rx={5} fill={C.ring2} /></g>;

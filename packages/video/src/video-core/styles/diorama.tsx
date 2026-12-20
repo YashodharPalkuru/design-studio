@@ -334,7 +334,7 @@ const CarriedLight: React.FC<SceneProps> = ({ at: a = 0, label = 'Lamp oil', sub
   const frame = Math.floor(t * 8) % 4 + 0; // 4-frame walk at 8 fps
   return (
     <Set bg="#0f1526" focus={0.55} overlay={<><Gauge label={label} v={v} u={ramp(t, 0.3, 0.4)} /><Subtitle text={sub} u={ramp(t, 1.2, 0.5)} /></>}>
-      <Cam az={8} elev={58} dist={19} target={[x + 1.2, 0.6, 0.2]} />
+      <Cam az={8} elev={60} dist={13.5} target={[x + 1.0, 0.8, -0.9]} />
       <Atmos fog="#1a2340" near={16} far={40} />
       <Moon level={0.55} />
       <Lane t={t} lit={() => 0} lamp={() => 0} temple={0.35} camYaw={yawOf(8)} />

@@ -78,7 +78,10 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
   const lines = title.split('\n');
   return (
     <Stage bg={p.ground}>
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${1 + 0.035 * inOut(clamp(t / 5.5))}) translate(${-W / 2} ${-H / 2})`}>
       {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.03, 0.5)} stroke={p.ground2} strokeWidth={2} />)}
+      {/* a second beat: a pulse runs along the grid, column by column, after the poster has set */}
+      {Array.from({ length: cols - 4 }, (_, k) => { const i = k + 5, u = clamp(1 - Math.abs(t - 2.6 - k * 0.08) / 0.18); return u > 0 && <rect key={`pl${i}`} x={i * gw - 3} y={0} width={6} height={H} fill={p.accent} opacity={0.55 * u} />; })}
       <rect x={0} y={0} width={gw * 4 * ramp(t, 0.25, 0.45)} height={H} fill={p.accent} />
       <text x={gw * 0.5} y={H * 0.42} fontFamily={GROT} fontWeight={700} fontSize={340} fill={p.paper} opacity={ramp(t, 0.55, 0.3)} transform={`translate(0 ${lerp(60, 0, ramp(t, 0.55, 0.4))})`}>{label}</text>
       <text x={gw * 0.55} y={H * 0.53} fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={10} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{sub}</text>
@@ -102,6 +105,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
       <g fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink} opacity={ramp(t, 1.0, 0.4)}>
         {[5, 8, 11].map((c, i) => <text key={c} x={gw * c + 8} y={72}>{String(i + 1).padStart(2, '0')}</text>)}
       </g>
+      </g>
     </Stage>
   );
 };
@@ -123,7 +127,8 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
       {(() => { const u = ramp(t, 2.0, 1.2, inOut), x0 = gw * 0.6 + 24, x1 = gw * 6.2, y = H * 0.7, k = Math.floor(30 * u);
         return <g opacity={ramp(t, 2.0, 0.3)}>
           <circle cx={x0} cy={y} r={24} fill={p.paper} />
-          {Array.from({ length: k }, (_, i) => <circle key={i} cx={x0 + 48 + ((x1 - x0 - 60) / 30) * i} cy={y} r={7} fill="none" stroke={p.paper} strokeWidth={2.5} opacity={0.7} />)}
+          {Array.from({ length: k }, (_, i) => { const pop = back(clamp((u * 30 - i) / 3)); return <circle key={i} cx={x0 + 48 + ((x1 - x0 - 60) / 30) * i} cy={y} r={7 * pop} fill="none" stroke={p.paper} strokeWidth={2.5} opacity={0.7} />; })}
+          <circle cx={x1} cy={y} r={11 + 26 * ramp(t, 3.1, 0.6) * (1 - ramp(t, 3.1, 0.6))} fill="none" stroke={p.accent} strokeWidth={4} opacity={ramp(t, 3.1, 0.05) * (1 - ramp(t, 3.1, 0.6))} />
           <circle cx={x1} cy={y} r={11} fill={p.accent} opacity={ramp(t, 3.1, 0.2)} />
           <text x={x0 - 24} y={y + 74} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.paper}>{items[0]}</text>
           <text x={x1} y={y + 74} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent} opacity={ramp(t, 3.1, 0.2)}>{items[1]}</text>

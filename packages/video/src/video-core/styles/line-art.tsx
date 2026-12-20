@@ -48,7 +48,16 @@ const Ground: React.FC<{ x0: number; x1: number; y: number; u: number; dim: stri
 );
 const Stage: React.FC<{ bg: string; zoom?: number; cx?: number; cy?: number; children: React.ReactNode; fixed?: React.ReactNode }> = ({ bg, zoom = 1, cx = W / 2, cy = H / 2, children, fixed }) => (
   <AbsoluteFill style={{ background: bg }}>
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g transform={`translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-cx} ${-cy})`}>{children}</g>{fixed}</svg>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      {/* the board: a faint lift in the middle and a fine grain, so the black reads as a surface */}
+      <defs>
+        <radialGradient id="la-lift" cx="50%" cy="52%" r="65%"><stop offset="0" stopColor="#fff" stopOpacity={0.05} /><stop offset="1" stopColor="#000" stopOpacity={0.35} /></radialGradient>
+        <filter id="la-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0" /></filter>
+      </defs>
+      <rect width={W} height={H} fill="url(#la-lift)" />
+      <rect width={W} height={H} filter="url(#la-grain)" />
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-cx} ${-cy})`}>{children}</g>{fixed}
+    </svg>
   </AbsoluteFill>
 );
 
@@ -56,12 +65,12 @@ const Stage: React.FC<{ bg: string; zoom?: number; cx?: number; cy?: number; chi
 
 const DrawOn: React.FC<SceneProps> = ({ palette, at = 0, title = 'The hand pump', items = ['HANDLE', 'PUMP HEAD', 'SPOUT', 'WATER'] }) => {
   const p = usePalette(LINE_ART, palette), t = useT(at), ink = p.ink, fill = p.paper;
-  const zoom = lerp(1.12, 1.2, inOut(t / 5.5));
+  const zoom = lerp(1.3, 1.38, inOut(t / 5.5));
   const out = ramp(t, 0.2, 1.1, (u) => u), handle = ramp(t, 1.2, 0.5, (u) => u), spout = ramp(t, 2.0, 0.45, (u) => u), bucket = ramp(t, 2.6, 0.5, (u) => u);
   const pumping = t > 3.2 ? Math.sin((t - 3.2) * Math.PI * 1.4) : 0, ang = -8 * Math.max(0, pumping) + 3 * Math.min(0, pumping);
   const flow = t > 3.35 ? clamp((t - 3.35) / 0.3) : 0;
   return (
-    <Stage bg={p.ground} zoom={zoom} cx={920} cy={640} fixed={<Title text={title} u={ramp(t, 0.1, 0.6)} ink={ink} />}>
+    <Stage bg={p.ground} zoom={zoom} cx={900} cy={660} fixed={<Title text={title} u={ramp(t, 0.1, 0.6)} ink={ink} />}>
       <Ground x0={420} x1={1420} y={900} u={ramp(t, 0, 0.6, (u) => u)} dim={p.dim} />
       {/* apron, body, flanges, head and cap */}
       <Ln d="M 600 900 L 610 872 L 1230 872 L 1240 900" u={out} ink={ink} fill={fill} />
@@ -88,7 +97,7 @@ const DrawOn: React.FC<SceneProps> = ({ palette, at = 0, title = 'The hand pump'
         {[0, 1, 2].map((i) => { const ph = ((t - 3.35) * 2.2 + i / 3) % 1; return <circle key={i} cx={1046 + i * 14} cy={786 - Math.sin(ph * Math.PI) * 26} r={6} fill={p.accent} opacity={flow * (1 - ph)} />; })}
         <path d={`M 1014 ${800 - 20 * flow} L 1106 ${800 - 20 * flow}`} stroke={p.accent} strokeWidth={8} strokeLinecap="round" opacity={flow} />
       </g>}
-      <Lbl x={430} y={360} to={[600, 445]} text={items[0]} u={ramp(t, 1.75, 0.6, (u) => u)} ink={ink} dim={p.dim} anchor="start" />
+      <Lbl x={560} y={548} to={[600, 476]} text={items[0]} u={ramp(t, 1.75, 0.6, (u) => u)} ink={ink} dim={p.dim} anchor="end" />
       <Lbl x={1150} y={470} to={[976, 512]} text={items[1]} u={ramp(t, 2.25, 0.6, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1150} y={610} to={[1076, 660]} text={items[2]} u={ramp(t, 2.6, 0.6, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1160} y={760} to={[1066, 750]} text={items[3]} u={ramp(t, 3.7, 0.6, (u) => u)} ink={ink} dim={p.dim} />
