@@ -176,6 +176,19 @@ const Parrot: React.FC<{ x: number; y: number; s?: number; flap?: number }> = ({
     <path d="M 48 -8 Q 62 -4 52 8 Z" fill={RED} stroke={K} strokeWidth={3} />
   </g>
 );
+/**
+ * A painted panel from a picture (`images`): it fills its place on the scroll and the camera drifts slowly across it,
+ * as a storyteller's lamp moves along the cloth.
+ */
+const Painting: React.FC<{ src: string; x: number; y: number; w: number; h: number; t: number; id: string }> = ({ src, x, y, w, h, t, id }) => {
+  const z = 1.06 + 0.04 * clamp(t / 6), dx = Math.sin(t * 0.25) * w * 0.02;
+  return (
+    <g>
+      <defs><clipPath id={`${id}-c`}><rect x={x} y={y} width={w} height={h} /></clipPath></defs>
+      <g clipPath={`url(#${id}-c)`}><image href={src} x={x + dx - (w * (z - 1)) / 2} y={y - (h * (z - 1)) / 2} width={w * z} height={h * z} preserveAspectRatio="xMidYMid slice" /></g>
+    </g>
+  );
+};
 /** A painted cow, white with a garland and painted horns, walking on (x, y); `step` works her legs. */
 const Cow: React.FC<{ x: number; y: number; s?: number; face?: 1 | -1; step?: number; nod?: number }> = ({ x, y, s = 1, face = 1, step = 0, nod = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${face * s} ${s})`}>
@@ -223,7 +236,7 @@ const Gouache: React.FC<{ id: string; children: React.ReactNode }> = ({ id, chil
 // ---------------------------------------------------------------- scenes
 
 /** Scroll unroll: a rolled scroll on a dark wall opens downward to show its first panel and the story's name. */
-const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well of the thieves', sub = 'a tale from the village' }) => {
+const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well of the thieves', sub = 'a tale from the village', images }) => {
   const p = usePalette(CHERIYAL_SCROLL, palette), t = useT(at), u = ramp(t, 0.3, 2.0, inOut), sw = 1180, x0 = (W - sw) / 2, top = 60, full = 960, hh = full * u;
   return (
     <AbsoluteFill style={{ background: '#2a160c' }}>
@@ -233,12 +246,13 @@ const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well
         <g clipPath="url(#cu-open)">
           <Sown x={x0} y={top} w={sw} h={full} seed={3} n={70} />
           <Border y={top} h={60} x0={x0} x1={x0 + sw} />
+          {images?.[0] ? <Painting src={images[0]} x={x0} y={top + 60} w={sw} h={784} t={t} id="cu-p" /> : <>
           <Tree x={x0 + 180} y={top + 820} s={1.1} sway={Math.sin(t * 1.5)} />
           <Hut x={x0 + 880} y={top + 820} s={1.1} />
           {[0, 1, 2].map((k) => <Parrot key={k} x={x0 + 260 + k * 170 + ((t * 70) % 400)} y={top + 200 + k * 46 + Math.sin(t * 2 + k) * 10} s={0.8} flap={0.5 + 0.5 * Math.sin(t * 10 + k * 2)} />)}
           <Figure id="cu-a" x={x0 + 470} y={top + 830} dress={DRESSES[0]} hand={ramp(t, 2.4, 0.5, back) * 0.6} look={Math.sin(t) * 0.3} />
           <Figure id="cu-b" x={x0 + 640} y={top + 830} face={-1} dress={DRESSES[1]} />
-          <Grass y={top + 832} x0={x0} x1={x0 + sw} seed={5} /><rect x={x0} y={top + 830} width={sw} height={14} fill={GRN} stroke={K} strokeWidth={3} />
+          <Grass y={top + 832} x0={x0} x1={x0 + sw} seed={5} /><rect x={x0} y={top + 830} width={sw} height={14} fill={GRN} stroke={K} strokeWidth={3} /></>}
           <Border y={top + full - 116} h={116} x0={x0} x1={x0 + sw} />
         </g>
         {/* the rods: top fixed, bottom rolls down with the paper */}
@@ -250,7 +264,7 @@ const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well
 };
 
 /** Panel to panel: the camera slides down the scroll from one painted panel to the next; each border names its panel. */
-const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thieves come at night', 'The farmer hears them', 'He tells his wife a trick'] }) => {
+const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thieves come at night', 'The farmer hears them', 'He tells his wife a trick'], images }) => {
   const p = usePalette(CHERIYAL_SCROLL, palette), t = useT(at), PH = 760, BH = 150, n = Math.min(3, items.length);
   const stops = Array.from({ length: n }, (_, i) => i * (PH + BH)), seg = 6.5 / n;
   const k = Math.min(n - 1, Math.floor(t / seg)), local = t - k * seg, move = inOut(clamp((local - (seg - 0.75)) / 0.75));
@@ -264,11 +278,12 @@ const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thi
             return (
               <g key={i}>
                 <Sown x={0} y={y} w={W} h={PH} seed={i * 50 + 1} n={90} />
-                {i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><Well x={1080} y={y + 700} s={1.05} t={lt} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={6} /></g>
+                {images?.[i] && <Painting src={images[i]} x={0} y={y} w={W} h={PH + 20} t={lt} id={`pp-p${i}`} />}
+                {!images?.[i] && i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><Well x={1080} y={y + 700} s={1.05} t={lt} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={6} /></g>
                   {[0, 1, 2].map((j) => <Figure key={j} id={`pp-t${j}`} x={300 + j * 220 + lt * 40} y={y + 700} s={0.95} dress={{ ...DRESSES[2], cloth: K, cloth2: '#3a3a3a', skin: '#9a6a4a' }} step={Math.sin(lt * 6 + j)} />)}</>}
-                {i === 1 && <><Hut x={420} y={y + 690} s={1.2} /><Cow x={1200} y={y + 700} s={1.0} face={-1} nod={Math.sin(lt * 1.6)} /><Figure id="pp-f" x={860} y={y + 700} s={1.18} dress={DRESSES[0]} look={Math.sin(lt * 2)} hand={ramp(lt, 0.6, 0.5, back) * 0.5} /><Tree x={1500} y={y + 700} sway={Math.sin(t)} /></>}
-                {i === 2 && <><Figure id="pp-h" x={760} y={y + 700} s={1.18} dress={DRESSES[0]} hand={0.4 + Math.sin(lt * 4) * 0.15} /><Figure id="pp-w" x={1060} y={y + 700} s={1.18} face={-1} dress={DRESSES[1]} look={-0.2} /><Hut x={1560} y={y + 690} /><Tree x={300} y={y + 700} s={0.9} sway={Math.sin(t + 1)} /></>}
-                <Grass y={y + 702} seed={i * 13 + 2} /><rect x={0} y={y + 700} width={W} height={16} fill={GRN} stroke={K} strokeWidth={3} />
+                {!images?.[i] && i === 1 && <><Hut x={420} y={y + 690} s={1.2} /><Cow x={1200} y={y + 700} s={1.0} face={-1} nod={Math.sin(lt * 1.6)} /><Figure id="pp-f" x={860} y={y + 700} s={1.18} dress={DRESSES[0]} look={Math.sin(lt * 2)} hand={ramp(lt, 0.6, 0.5, back) * 0.5} /><Tree x={1500} y={y + 700} sway={Math.sin(t)} /></>}
+                {!images?.[i] && i === 2 && <><Figure id="pp-h" x={760} y={y + 700} s={1.18} dress={DRESSES[0]} hand={0.4 + Math.sin(lt * 4) * 0.15} /><Figure id="pp-w" x={1060} y={y + 700} s={1.18} face={-1} dress={DRESSES[1]} look={-0.2} /><Hut x={1560} y={y + 690} /><Tree x={300} y={y + 700} s={0.9} sway={Math.sin(t + 1)} /></>}
+                {!images?.[i] && <><Grass y={y + 702} seed={i * 13 + 2} /><rect x={0} y={y + 700} width={W} height={16} fill={GRN} stroke={K} strokeWidth={3} /></>}
                 <Border y={y + PH - 40} h={BH + 40} />
                 <Cartouche x={W / 2} y={y + PH + 34} text={items[i]} u={ramp(lt, 0.25, 0.5)} size={54} />
               </g>

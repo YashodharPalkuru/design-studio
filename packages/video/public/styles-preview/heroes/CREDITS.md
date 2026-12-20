@@ -8,3 +8,9 @@ Generated with Google Gemini image generation (Nano Banana) for the Manga Action
 - `heat-laptop.jpg`, `heat-phone.jpg`: studio photos shown through Heat Vision's thermal palette.
 - `dark-engineer.jpg`: an archive-style lab photograph for Dark Report (generated, not a real archive record).
 - `swiss-tower.jpg`, `swiss-moon.jpg`: black-and-white photos for the Swiss Grid chapter card and big number.
+
+For the four storybook and theatre styles (generated with Google Gemini image generation, keyed with `scripts/hero-cutout.mjs`; preview-only):
+- `sketch-hand.png` (Sketch Note): a hand holding a black marker, tip at about 1.4% across, 71.7% down.
+- `book-kid-{walk,wonder,sit}.png`, `book-elephant.png` (Crayon Book): one girl in three poses and a baby elephant, crayon and watercolour.
+- `puppet-{rama,hanuman,ravana}.png` (Shadow Puppet): painted leather puppets in the Tholu Bommalata manner, lit from behind.
+- `scroll-{court,village,battle}.jpg` (Cheriyal Scroll): three painted panels in the Cheriyal scroll manner.
