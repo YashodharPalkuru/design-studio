@@ -130,7 +130,10 @@ export const words = (c: Ctx, text: string, x: number, y: number, size: number, 
   for (let i = 0; i < shown; i++) {
     const ch = chars[i], adv = c.measureText(ch).width, rot = (R() - 0.5) * 0.08, dy = (R() - 0.5) * size * 0.05;
     c.save(); c.translate(px + adv / 2, y + dy); c.rotate(rot);
-    for (let pass = 0; pass < 3; pass++) { c.fillStyle = css(val(col, 0.92 + R() * 0.14), 0.55 + R() * 0.2); c.fillText(ch, -adv / 2 + (R() - 0.5) * size * 0.03, (R() - 0.5) * size * 0.03); }
+    // coloured in lightly first, then the letter's edge gone over in firmer wax, the way a child letters a title
+    for (let pass = 0; pass < 2; pass++) { c.fillStyle = css(val(col, 0.95 + R() * 0.14), 0.42 + R() * 0.16); c.fillText(ch, -adv / 2 + (R() - 0.5) * size * 0.03, (R() - 0.5) * size * 0.03); }
+    c.lineJoin = 'round';
+    for (let pass = 0; pass < 2; pass++) { c.lineWidth = size * (0.035 + R() * 0.02); c.strokeStyle = css(val(col, 0.78 + R() * 0.1), 0.6 + R() * 0.2); c.strokeText(ch, -adv / 2 + (R() - 0.5) * size * 0.025, (R() - 0.5) * size * 0.025); }
     c.restore(); px += adv;
   }
 };
@@ -203,10 +206,17 @@ const birdAt = (c: Ctx, x: number, y: number, s: number, flap: number, u: number
 type Thing = 'mango' | 'balloon' | 'fish' | 'star' | 'duck';
 const thingAt = (c: Ctx, kind: Thing, x: number, y: number, s: number, seed: number, boil: number, u = 1, t = 0) => {
   if (kind === 'mango') {
-    const egg = circle(0, 0, 80 * s, 60 * s, 30).map(([a, b]) => { const k = a > 0 ? 1 - (a / (80 * s)) * 0.3 : 1; return [a, b * k] as Pt; }), ca = Math.cos(-0.9), sa = Math.sin(-0.9);
-    shape(c, egg.map(([a, b]) => [x + a * ca - b * sa, y + a * sa + b * ca] as Pt), BOX.yellow, BOX.orange, seed, boil, u, u, 8, { gap: 12, angle: 0.5 });
-    scribble(c, circle(x + 28 * s, y + 30 * s, 30 * s, 34 * s, 20), BOX.orange, seed + 1, u, { gap: 12, alpha: 0.55 });
-    shape(c, [[x, y - 74 * s], [x + 50 * s, y - 110 * s], [x + 90 * s, y - 92 * s], [x + 40 * s, y - 68 * s]], BOX.green, BOX.leaf, seed + 2, boil, u, u, 6, { gap: 9 });
+    // a plump mango with the little beak near its foot, a blush where the sun caught it, and a stalk with one leaf
+    const M: Pt[] = ([[0, -72], [38, -68], [68, -44], [80, -6], [74, 34], [52, 62], [20, 76], [-10, 74], [-34, 62], [-50, 66], [-60, 54], [-54, 38], [-64, 8], [-58, -30], [-38, -58]] as Pt[]).map(([a, b]) => [a * 0.82, b * 1.12] as Pt);
+    const ca = Math.cos(-0.25), sa = Math.sin(-0.25), at = ([a, b]: Pt): Pt => [x + (a * ca - b * sa) * s, y + (a * sa + b * ca) * s];
+    shape(c, M.map(at), BOX.yellow, BOX.orange, seed, boil, u, u, 8, { gap: 12, angle: 0.5 });
+    scribble(c, circle(x + 30 * s, y - 30 * s, 40 * s, 32 * s, 20), BOX.red, seed + 1, u, { gap: 11, alpha: 0.45, angle: -0.9 });
+    scribble(c, circle(x - 4 * s, y - 64 * s, 28 * s, 14 * s, 16), BOX.green, seed + 4, u, { gap: 9, alpha: 0.5 });
+    line(c, wobble([[x - 34 * s, y + 10 * s], [x - 30 * s, y - 24 * s], [x - 16 * s, y - 44 * s]], seed + boil, 1.5, 8), 7, BOX.white, seeded(seed + 7), u, 0.9);
+    line(c, wobble([at([0, -78]), at([-6, -96])], seed + boil, 1.5, 6), 8, BOX.brown, seeded(seed + 3), u);
+    const leaf: Pt[] = [[-6, -90], [22, -110], [58, -108], [30, -88]];
+    shape(c, leaf.map(at), BOX.green, BOX.leaf, seed + 2, boil, u, u, 6, { gap: 9 });
+    line(c, wobble([at([-4, -92]), at([50, -106])], seed + 5 + boil, 1.2, 8), 4, BOX.leaf, seeded(seed + 9), u);
   } else if (kind === 'balloon') {
     const cols = [BOX.red, BOX.blue, BOX.yellow, BOX.green, BOX.purple, BOX.orange], col = cols[seed % cols.length], bob = Math.sin(t * 2 + seed) * 8 * s;
     line(c, wobble([[x, y + 85 * s + bob], [x - 10 * s, y + 150 * s], [x + 8 * s, y + 210 * s]], seed + boil, 3, 10), 5, BOX.black, seeded(seed + boil), u);
@@ -273,7 +283,7 @@ const CountAlong: React.FC<SceneProps> = ({ palette, at = 0, title = 'How many m
         for (let i = 0; i < n; i++) {
           const x = x0 + i * gapX, a = 0.9 + i * 0.55, u = tramp(t, a, 0.45, (v) => v), hop = Math.max(0, Math.sin((t - a) * 9)) * 10 * Math.exp(-(t - a) * 3) * (t > a ? 1 : 0);
           bounce(L, x, 620, u, () => thingAt(L, kind, x, 600 - hop, Math.min(1.35, gapX / 220), 90 + i * 7, boil, 1, t));
-          bounce(L, x, 400, tramp(t, a + 0.1, 0.4, (v) => v), () => words(L, String(i + 1), x, 440, 120, i === n - 1 ? accent : ink, seeded(91 + i + boil), 1, 'center', 800));
+          bounce(L, x, 400, tramp(t, a + 0.1, 0.4, (v) => v), () => words(L, String(i + 1), x, 405, 120, i === n - 1 ? accent : ink, seeded(91 + i + boil), 1, 'center', 800));
         }
         bounce(L, W / 2, 900, tramp(t, total, 0.5, (v) => v), () => words(L, sub ?? `${n} ${n === 1 || kind === 'fish' ? kind : kind === 'mango' ? 'mangoes' : kind + 's'}!`, W / 2, 940, 120, accent, seeded(99 + boil), 1, 'center', 800));
         lay(c, sheet('crayon-layer'));
