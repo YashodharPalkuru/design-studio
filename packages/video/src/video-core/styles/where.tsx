@@ -176,8 +176,9 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
   const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
   const a: [number, number] = [values[0], values[1]], b: [number, number] = [values[2], values[3]];
   const km = haversine(a, b), cLon = (a[0] + b[0]) / 2, cLat = (a[1] + b[1]) / 2;
-  const R = (6371 / (km * 4.2)) * W * 0.9 * (1 + 0.03 * inOut(t / 6));
-  const pr = ortho(cLon, cLat, R);
+  const R = (6371 / (km * 4.2)) * W * 0.9 * (1 + 0.08 * inOut(t / 6));
+  // the satellite is moving: the ground slides slowly under the frame along its track
+  const nLon = cLon + lerp(0.35, -0.35, t / 6), nLat = cLat + lerp(-0.18, 0.18, t / 6), pr = ortho(nLon, nLat, R);
   const [ax, ay] = pr(a[0], a[1]), [bx, by] = pr(b[0], b[1]);
   const u = ramp(t, 0.8, 2.2, inOut), hx = lerp(ax, bx, u), hy = lerp(ay, by, u);
   const len = Math.hypot(bx - ax, by - ay), nx = (by - ay) / len, ny = -(bx - ax) / len;
@@ -187,6 +188,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
       <Land pr={pr} r={R} ink={p.ink} imagery={{ id: 'rl-img', t, seed: 11 }} />
       {Array.from({ length: ticks }, (_, i) => { const f = ((i + 1) * 50) / km; if (f > u) return null; const x = lerp(ax, bx, f), y = lerp(ay, by, f), k = (i + 1) % 2 ? 14 : 26; return <line key={i} x1={x - nx * k} y1={y - ny * k} x2={x + nx * k} y2={y + ny * k} stroke={p.accent} strokeWidth={5} />; })}
       <line x1={ax} y1={ay} x2={hx} y2={hy} stroke={p.accent} strokeWidth={7} />
+      {u > 0 && u < 1 && <circle cx={hx} cy={hy} r={14 + 10 * Math.abs(Math.sin(t * 9))} fill="none" stroke={p.accent} strokeWidth={4} />}
       {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {
         const on = ramp(t, s as number, 0.3, back);
         return <g key={i} opacity={clamp(on)}><circle cx={x as number} cy={y as number} r={16 * on} fill={p.accent} /><circle cx={x as number} cy={y as number} r={34 * on} fill="none" stroke={p.ink} strokeWidth={4} />
@@ -194,7 +196,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
       })}
       <g opacity={ramp(t, 0.8, 0.3)}><rect x={hx - 380} y={hy - 42} width={330} height={84} fill={p.accent} />
         <text x={hx - 360} y={hy + 16} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>
-      <HudFrame p={p} lines={['RANGE', 'STRAIGHT LINE', fmtLL(cLat, 'N', 'S'), fmtLL(cLon, 'E', 'W')]} />
+      <HudFrame p={p} lines={['RANGE', 'STRAIGHT LINE', fmtLL(nLat, 'N', 'S'), fmtLL(nLon, 'E', 'W')]} />
     </Stage>
   );
 };
