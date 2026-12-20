@@ -327,11 +327,34 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
             const show = clamp(bloom * 1.6 - Math.abs(u - 0.5) * 1.6);
             return show > 0 ? <g key={i} transform={`translate(${px} ${py}) scale(${back(show) * 0.9})`}>{[0, 1, 2, 3, 4, 5].map((k) => <ellipse key={k} cx={0} cy={-14} rx={8} ry={16} fill={i % 2 ? YEL : WHITE} stroke={K} strokeWidth={2} transform={`rotate(${k * 60})`} />)}<circle r={7} fill={RED} stroke={K} strokeWidth={2} /></g> : null;
           })}
+          {/* a lotus seat: two rows of petals opening under the feet */}
           <g transform="translate(960 900)">
-            <path d="M -240 0 Q -230 -60 -150 -70 L 150 -70 Q 230 -60 240 0 Z" fill={YEL} stroke={K} strokeWidth={6} />
-            {[-140, -70, 0, 70, 140].map((dx) => <path key={dx} d={`M ${dx - 26} -6 Q ${dx} -60 ${dx + 26} -6 Z`} fill={RED} stroke={K} strokeWidth={3} />)}
+            {[-1, 1].flatMap((k) => [0, 1, 2, 3].map((i) => <path key={`${k}${i}`} d={`M 0 0 Q ${k * (60 + i * 50)} -20 ${k * (90 + i * 55)} -86 Q ${k * (30 + i * 46)} -60 0 0 Z`} fill={i % 2 ? '#f49ab0' : '#f7c1cf'} stroke={K} strokeWidth={4} strokeLinejoin="round" />))}
+            {[-120, -60, 0, 60, 120].map((dx) => <path key={dx} d={`M ${dx} -40 Q ${dx - 34} -90 ${dx} -130 Q ${dx + 34} -90 ${dx} -40 Z`} fill="#f7c1cf" stroke={K} strokeWidth={4} />)}
+            <rect x={-250} y={-6} width={500} height={20} rx={8} fill={GRN} stroke={K} strokeWidth={4} />
+          </g>
+          {/* the god's halo of flame petals and two more arms raised behind, holding the conch and the wheel */}
+          <g transform="translate(960 830) scale(1.12)">
+            <g transform="translate(0 -452)">
+              {Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2 + t * 0.15; return <path key={i} d="M -16 -112 Q 0 -160 16 -112 Z" fill={i % 2 ? YEL : '#f08a24'} stroke={K} strokeWidth={3} transform={`rotate(${(a * 180) / Math.PI})`} />; })}
+              <circle r={112} fill={YEL} stroke={K} strokeWidth={5} /><circle r={92} fill={RED} stroke={K} strokeWidth={3} />
+              {Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 102} cy={Math.sin(a) * 102} r={4} fill={WHITE} />; })}
+            </g>
+            {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 46} -364) rotate(${-k * (122 + Math.sin(t * 1.2 + k) * 4)})`}>
+              <path d="M -12 0 L 12 0 L 14 120 L -12 120 Z" fill={GOD.skin} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+              <rect x={-13} y={30} width={27} height={10} fill={YEL} stroke={K} strokeWidth={2} /><rect x={-13} y={96} width={27} height={9} fill={YEL} stroke={K} strokeWidth={2} />
+              <g transform={`translate(0 150) rotate(${k * 122})`}>
+                {k < 0
+                  ? <g><path d="M -26 10 Q -30 -30 0 -40 Q 34 -36 30 0 Q 20 30 0 34 Q -20 30 -26 10 Z" fill={WHITE} stroke={K} strokeWidth={5} /><path d="M -8 -20 Q 14 -24 12 0 Q 6 14 -6 8" fill="none" stroke={K} strokeWidth={3} /></g>
+                  : <g transform={`rotate(${t * 60})`}><circle r={34} fill={YEL} stroke={K} strokeWidth={5} /><circle r={10} fill={RED} stroke={K} strokeWidth={3} />{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos((i / 8) * Math.PI * 2) * 30} y2={Math.sin((i / 8) * Math.PI * 2) * 30} stroke={K} strokeWidth={3} />)}</g>}
+              </g>
+            </g>)}
           </g>
           <Figure id="fo-g" x={960} y={830} s={1.12} dress={GOD} hand={0.55 + Math.sin(t * 1.4) * 0.05} look={Math.sin(t * 0.8) * 0.2} />
+          {/* a long garland of flowers from the shoulders to the knees */}
+          <g transform="translate(960 830) scale(1.12)">
+            {Array.from({ length: 23 }, (_, i) => { const u = i / 22, a = Math.PI * u, gx = -46 * Math.cos(a), gy = -372 + Math.sin(a) * 210; return <circle key={i} cx={gx} cy={gy} r={9} fill={i % 3 === 0 ? RED : i % 3 === 1 ? WHITE : YEL} stroke={K} strokeWidth={2.5} />; })}
+          </g>
         </g>
         <Border y={H - 150} h={150} />
         <Cartouche x={W / 2} y={H - 75} text={title} sub={sub} u={ramp(t, 1.6, 0.6)} size={48} />
