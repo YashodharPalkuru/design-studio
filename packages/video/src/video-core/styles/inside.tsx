@@ -234,12 +234,21 @@ const Atmos: React.FC<{ id: string; t: number; shafts?: number; dust?: number; r
   </g>
 );
 
+/** Noir grade: cool teal in the shadows, one warm practical glow (a lamp, a street light) where the eye should go. */
+const Grade: React.FC<{ id: string; wx: number; wy: number; warm?: number }> = ({ id, wx, wy, warm = 0.55 }) => (
+  <g pointerEvents="none">
+    <defs><radialGradient id={`${id}-w`} cx={wx / W} cy={wy / H} r="0.42"><stop offset="0" stopColor="#ffa654" stopOpacity={1} /><stop offset="1" stopColor="#ffa654" stopOpacity={0} /></radialGradient></defs>
+    <rect width={W} height={H} fill="#1d4656" opacity={0.6} style={{ mixBlendMode: 'soft-light' }} />
+    <rect width={W} height={H} fill={`url(#${id}-w)`} opacity={warm} style={{ mixBlendMode: 'soft-light' }} />
+  </g>
+);
+
 const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], title = '“We did not know what we had built.”', sub = 'an engineer, years later' }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const z = lerp(1.0, 1.12, inOut(t / 7));
   return (
     <Stage bg={p.ground}>
-      <Cam zoom={z} cx={W * 0.36}>
+      <Cam zoom={z} cx={W * 0.36 + Math.sin(t * 0.45) * 18} cy={H / 2 + Math.cos(t * 0.35) * 10}>
         {images[0] ? <foreignObject x={0} y={0} width={W * 0.62} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.2) brightness(0.8)' }} /></foreignObject>
           : <g><rect x={0} y={0} width={W * 0.62} height={H} fill="#1c1c1e" />
             <rect x={140} y={260} width={760} height={560} fill="#2a2a2c" /><rect x={180} y={300} width={300} height={480} fill="#111" />
@@ -249,9 +258,10 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
       </Cam>
       <foreignObject x={W * 0.56} y={H * 0.3} width={W * 0.38} height={H * 0.5}>
         <div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
-        <div style={{ fontFamily: INTER, fontSize: 32, marginTop: 36, color: p.dim, letterSpacing: 2, opacity: ramp(t, 2.0, 1) }}>{sub}</div>
+        <div style={{ fontFamily: INTER, fontSize: 40, marginTop: 36, color: p.dim, letterSpacing: 2, opacity: ramp(t, 2.0, 1) }}>{sub}</div>
       </foreignObject>
       <Atmos id="dd-a" t={t} />
+      <Grade id="dd-c" wx={W * 0.2} wy={H * 0.18} />
       <Grain id="dd-g" seed={Math.floor(t * 12)} op={0.2} />
       <Vignette id="dd-v" op={0.8} />
     </Stage>
@@ -273,6 +283,7 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
       <text x={W / 2} y={H * 0.55} textAnchor="middle" fontFamily={SERIF} fontSize={260} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{Number(title) ? n : title}</text>
       <text x={W / 2} y={H * 0.71} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{typed(sub, t, 1.4, 22)}</text>
       <text x={W / 2} y={H * 0.25} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={p.dim} opacity={ramp(t, 0.6, 0.8)}>{label}</text>
+      <Grade id="ds-c" wx={W * 0.5} wy={H * 0.45} warm={0.4} />
       <Grain id="ds-g" seed={Math.floor(t * 12)} op={0.2} />
       <Vignette id="ds-v" op={0.85} />
     </Stage>
@@ -330,6 +341,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
         </g>
       </g>
       <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />
+      <Grade id="rf-c" wx={W * 0.5} wy={H * 0.5} warm={0.25} />
       <Grain id="rf-grain" seed={Math.floor(t * 12)} op={0.14} />
       <Vignette id="rf-vig" op={0.7} />
     </Stage>
