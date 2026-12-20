@@ -34,5 +34,6 @@ const BOOK = () => ({ images: [hero('book-kid-wonder'), hero('book-elephant')] }
 PREVIEW_PROPS['crayon-book/scribble-in'] = BOOK;
 PREVIEW_PROPS['crayon-book/big-small'] = BOOK;
 for (const id of ['draw-explain', 'arrow-chain', 'circle-it', 'split-board']) PREVIEW_PROPS[`sketch-note/${id}`] = () => ({ hero: hero('sketch-hand') });
+PREVIEW_PROPS['dark-report/date-stamp'] = () => ({ images: [pic('dark-lab')] });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
 export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
