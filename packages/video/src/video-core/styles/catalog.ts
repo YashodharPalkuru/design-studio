@@ -166,3 +166,24 @@ SCENE_CATALOG.push(
   { family: 'storybook', style: 'crayon-book', id: 'wash-reveal', title: 'Wash reveal', fits: 'a hidden thing appears: stars at night, a surprise, the answer', intents: ['reveal', 'punchline'], seconds: 6, hits: [0.5, 3.6] },
   { family: 'storybook', style: 'crayon-book', id: 'big-small', title: 'Big and small', fits: 'two things that differ: big and small, fast and slow, many and few', intents: ['compare'], seconds: 5, hits: [2.5, 3.3, 3.9] },
 );
+// Folk theatre styles: Shadow Puppet (jointed, punched, dyed leather puppets on a lamp-lit cloth screen).
+SCENE_CATALOG.push(
+  { family: 'theatre', style: 'shadow-puppet', id: 'lamp-up', title: 'Lamp up', fits: 'opening a tale: the lamp catches and the hero arrives', intents: ['establish', 'section'], seconds: 5.5, hits: [0.1, 2.5, 3.1] },
+  { family: 'theatre', style: 'shadow-puppet', id: 'two-face', title: 'Two face off', fits: 'two characters talk or argue, line by line', intents: ['compare', 'cause'], seconds: 6, hits: [0.3, 2.1, 3.9] },
+  { family: 'theatre', style: 'shadow-puppet', id: 'shadow-grow', title: 'Shadow grows', fits: 'a threat or a giant appears; the turn in the story', intents: ['reveal', 'punchline'], seconds: 5.5, hits: [2.95, 3.3] },
+  { family: 'theatre', style: 'shadow-puppet', id: 'long-road', title: 'Long road', fits: 'a journey through places, each named as it passes', intents: ['context', 'cause'], seconds: 6.5, hits: [0.2, 2.5, 4.8] },
+);
+// Explainer styles drawn live: Sketch Note (a hand with a marker draws doodles, arrows and words on a whiteboard).
+SCENE_CATALOG.push(
+  { family: 'machine', style: 'sketch-note', id: 'draw-explain', title: 'Draw and explain', fits: 'one thing and how it works, with three labelled parts', intents: ['establish', 'focus'], seconds: 7.5 },
+  { family: 'machine', style: 'sketch-note', id: 'arrow-chain', title: 'Arrow chain', fits: 'three or four steps in order: this, then this, then this', intents: ['cause', 'context'], seconds: 7.5 },
+  { family: 'machine', style: 'sketch-note', id: 'circle-it', title: 'Circle it', fits: 'the one sentence to remember, its key word circled', intents: ['punchline', 'focus'], seconds: 5.5 },
+  { family: 'machine', style: 'sketch-note', id: 'split-board', title: 'Split board', fits: 'two options side by side with ticks and crosses', intents: ['compare'], seconds: 7.5 },
+);
+// Painted narrative scroll: Cheriyal Scroll (vermilion panels, flat inked figures, flowered borders that carry the words).
+SCENE_CATALOG.push(
+  { family: 'theatre', style: 'cheriyal-scroll', id: 'scroll-unroll', title: 'Scroll unroll', fits: 'the opening of a tale: its name and its first place', intents: ['establish', 'section'], seconds: 5, hits: [0.3, 2.3] },
+  { family: 'theatre', style: 'cheriyal-scroll', id: 'panel-to-panel', title: 'Panel to panel', fits: 'three moments of a story in order', intents: ['cause', 'context'], seconds: 6.5, hits: [0.25, 2.4, 4.6] },
+  { family: 'theatre', style: 'cheriyal-scroll', id: 'procession', title: 'Procession', fits: 'many people going somewhere together, counted', intents: ['count', 'context'], seconds: 6, hits: [2.17, 2.87, 3.57, 4.27, 4.97] },
+  { family: 'theatre', style: 'cheriyal-scroll', id: 'framed-one', title: 'Framed one', fits: 'one god, hero or elder who matters most', intents: ['focus', 'punchline'], seconds: 5.5, hits: [1.6] },
+);
