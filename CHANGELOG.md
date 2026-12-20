@@ -4,6 +4,34 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.21.2 (2026-12-20)
+
+@studio/video-core 0.21.2.
+
+Also released: @studio/video-math 0.21.2, @studio/video-geo 0.21.2.
+
+### Changed
+- Cheriyal Scroll framed-one: four-armed god with conch and wheel, flame-petal halo, flower garland, lotus seat
+
+## video 0.21.1 (2026-12-20)
+
+@studio/video-core 0.21.1.
+
+Also released: @studio/video-math 0.21.1, @studio/video-geo 0.21.1.
+
+### Changed
+- New styles round 1: Shadow Puppet leather hide (mottle, grain, cast shadow), knee joints, petal halo, punched rosettes; Cheriyal painted finish (gouache mottle, cloth weave, brush edges), cow, ornament, varied skin, grass strips; Crayon real mango + hand-lettered crayon words; Sketch Note doodle tints, coiled filament, smaller hand, marker ink wander
+
+## video 0.21.0 (2026-12-20)
+
+@studio/video-core 0.21.0.
+
+Also released: @studio/video-math 0.21.0, @studio/video-geo 0.21.0.
+
+### Changed
+- New library style Crayon Book (crayon-book): wax crayon on toothy paper for young children; scenes scribble-in, count-along, wash-reveal (wax resist), big-small
+- New library styles: Shadow Puppet (shadow-puppet: jointed punched leather puppets on a lamp-lit screen), Sketch Note (sketch-note: a hand draws doodles, arrows and words on a whiteboard), Cheriyal Scroll (cheriyal-scroll: vermilion painted scroll panels with flowered borders); 4 scenes each
+
 ## video 0.20.1 (2026-12-19)
 
 @studio/video-core 0.20.1.
