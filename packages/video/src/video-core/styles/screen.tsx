@@ -61,9 +61,18 @@ const Desk: React.FC<{ p: Palette; id: string }> = ({ p, id }) => (
       <radialGradient id={`${id}-glow`} cx="30%" cy="20%" r="70%"><stop offset={0} stopColor="#ffffff" stopOpacity={0.14} /><stop offset={1} stopColor="#ffffff" stopOpacity={0} /></radialGradient>
       <filter id={`${id}-sh`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx={0} dy={28} stdDeviation={34} floodColor="#000" floodOpacity={0.38} /></filter>
       <filter id={`${id}-soft`}><feGaussianBlur stdDeviation={5} /></filter>
+      <filter id={`${id}-haze`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={120} /></filter>
+      <filter id={`${id}-grain`}><feTurbulence type="fractalNoise" baseFrequency={0.9} numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0" /></filter>
     </defs>
     <rect width={W} height={H} fill={`url(#${id}-wall)`} />
+    {/* a soft wallpaper: big blurred colour shapes, as a real desktop has, so the windows sit on something */}
+    <g filter={`url(#${id}-haze)`} opacity={0.5}>
+      <ellipse cx={W * 0.18} cy={H * 0.86} rx={620} ry={340} fill={p.accent} opacity={0.55} />
+      <ellipse cx={W * 0.86} cy={H * 0.18} rx={560} ry={300} fill="#7c6cf0" opacity={0.45} />
+      <ellipse cx={W * 0.62} cy={H * 1.02} rx={520} ry={220} fill="#2bb3a3" opacity={0.35} />
+    </g>
     <rect width={W} height={H} fill={`url(#${id}-glow)`} />
+    <rect width={W} height={H} filter={`url(#${id}-grain)`} />
   </g>
 );
 const Window: React.FC<{ x: number; y: number; w: number; h: number; id: string; dark?: boolean; title?: string; url?: string; children?: React.ReactNode }> = ({ x, y, w, h, id, dark = false, title, url, children }) => (
