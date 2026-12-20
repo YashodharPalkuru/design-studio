@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.0 (2026-12-21)
+
+@studio/video-core 0.22.0.
+
+Also released: @studio/video-math 0.22.0, @studio/video-geo 0.22.0.
+
+### Changed
+- Picture heroes for the four storybook and theatre styles: shadow-puppet, cheriyal-scroll, crayon-book and sketch-note scenes take images/hero (leather puppets, painted panels, a picture-book child and elephant, a real hand); drawn stand-ins stay when none are given. Demo films use the preview pictures.
+
 ## video 0.21.2 (2026-12-20)
 
 @studio/video-core 0.21.2.
