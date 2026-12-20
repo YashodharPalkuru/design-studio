@@ -84,6 +84,12 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; id: string;
     {['#ff5f57', '#febc2e', '#28c840'].map((c, i) => <circle key={i} cx={x + 28 + i * 24} cy={y + 27} r={7.5} fill={c} />)}
     {url && <><rect x={x + w / 2 - 260} y={y + 12} width={520} height={30} rx={15} fill="#ffffff" stroke="#d8dde3" /><text x={x + w / 2} y={y + 33} textAnchor="middle" fontFamily={INTER} fontSize={17} fill={MUTED}>{url}</text></>}
     {title && <text x={x + w / 2} y={y + 33} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={17} fill={dark ? '#9aa0aa' : MUTED}>{title}</text>}
+    {/* toolbar right: share and more icons, then the signed-in person, as real apps have */}
+    {w > 700 && <g transform={`translate(${x + w - 30} ${y + 27})`}>
+      <circle r={13} fill="#7c6cf0" /><text y={5} textAnchor="middle" fontFamily={INTER} fontWeight={700} fontSize={13} fill="#fff">A</text>
+      <g transform="translate(-40 0)" fill={dark ? '#9aa0aa' : MUTED}><circle cx={-6} r={2.4} /><circle r={2.4} /><circle cx={6} r={2.4} /></g>
+      <g transform="translate(-74 0)" fill="none" stroke={dark ? '#9aa0aa' : MUTED} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M -6 2 v 6 h 12 v -6 M 0 -8 v 11 M -4 -4 l 4 -4 l 4 4" /></g>
+    </g>}
     <g>{children}</g>
   </g>
 );
