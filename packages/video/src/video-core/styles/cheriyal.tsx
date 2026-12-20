@@ -296,7 +296,13 @@ const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thi
 };
 
 /** Procession: villagers walk across one long red panel, carrying pots and staffs, counted as they pass the shrine. */
-const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole village came', values = [5] }) => {
+/** A painted villager from a picture, walking: bobs with the step and leans a touch into it. Feet at (x, y). */
+const Walker: React.FC<{ src: string; x: number; y: number; h: number; t: number; k: number }> = ({ src, x, y, h, t, k }) => {
+  const ph = t * 5 + k, bob = Math.abs(Math.sin(ph)) * 8, lean = Math.sin(ph) * 1.6;
+  return <g transform={`translate(${x} ${y - bob}) rotate(${lean})`}><ellipse cx={0} cy={bob + 2} rx={h * 0.16} ry={10} fill={K} opacity={0.25} /><image href={src} x={-h * 0.3} y={-h} width={h * 0.6} height={h} preserveAspectRatio="xMidYMax meet" /></g>;
+};
+
+const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole village came', values = [5], images }) => {
   const p = usePalette(CHERIYAL_SCROLL, palette), t = useT(at), n = Math.max(2, Math.min(7, Math.round(values[0] ?? 5)));
   const passX = 1350, speed = 300, xs = Array.from({ length: n }, (_, i) => 700 - i * 210 + t * speed), counted = xs.filter((x) => x > passX).length;
   const since = counted ? t - (passX - 700 + (counted - 1) * 210) / speed : 9, pulse = Math.max(0, 1 - since / 0.25);
@@ -312,7 +318,7 @@ const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole 
           <path d="M -30 -40 L -30 -150 Q 0 -190 30 -150 L 30 -40 Z" fill={NAVY} stroke={K} strokeWidth={6} />
           <circle cx={0} cy={-120} r={14} fill={YEL} opacity={0.6 + 0.4 * Math.sin(t * 9)} />
         </g>
-        {xs.map((x, i) => x > -150 && x < W + 150 ? i === 2 ? <Cow key={i} x={x} y={830 - Math.abs(Math.sin(t * 5 + i)) * 4} s={0.72} step={Math.sin(t * 5 + i)} nod={Math.sin(t * 2.5)} /> : <Figure key={i} id={`pr-${i}`} x={x} y={830 - Math.abs(Math.sin(t * 5 + i)) * 6} s={0.9} dress={DRESSES[i % DRESSES.length]} step={Math.sin(t * 5 + i)} /> : null)}
+        {xs.map((x, i) => x > -150 && x < W + 150 ? i !== 2 && images?.length ? <Walker key={i} src={images[(i > 2 ? i - 1 : i) % images.length]} x={x} y={836} h={i % 2 ? 400 : 420} t={t} k={i} /> : i === 2 ? <Cow key={i} x={x} y={830 - Math.abs(Math.sin(t * 5 + i)) * 4} s={0.72} step={Math.sin(t * 5 + i)} nod={Math.sin(t * 2.5)} /> : <Figure key={i} id={`pr-${i}`} x={x} y={830 - Math.abs(Math.sin(t * 5 + i)) * 6} s={0.9} dress={DRESSES[i % DRESSES.length]} step={Math.sin(t * 5 + i)} /> : null)}
         <Grass y={832} seed={40} /><rect x={0} y={830} width={W} height={16} fill={GRN} stroke={K} strokeWidth={3} />
         <Border y={H - 160} h={160} />
         <Cartouche x={W / 2 - 160} y={H - 80} text={title} u={ramp(t, 0.3, 0.5)} size={50} />
@@ -326,7 +332,7 @@ const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole 
 };
 
 /** Framed one: a single god or hero painted large inside an arch, the border flowering round them as the camera leans in. */
-const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper of the village', sub = 'who keeps the wells sweet' }) => {
+const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper of the village', sub = 'who keeps the wells sweet', images }) => {
   const p = usePalette(CHERIYAL_SCROLL, palette), t = useT(at), z = lerp(1, 1.08, inOut(clamp(t / 5))), bloom = ramp(t, 0.2, 1.6, (x) => x);
   return (
     <AbsoluteFill style={{ background: NAVY }}>
@@ -348,6 +354,16 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
             {[-120, -60, 0, 60, 120].map((dx) => <path key={dx} d={`M ${dx} -40 Q ${dx - 34} -90 ${dx} -130 Q ${dx + 34} -90 ${dx} -40 Z`} fill="#f7c1cf" stroke={K} strokeWidth={4} />)}
             <rect x={-250} y={-6} width={500} height={20} rx={8} fill={GRN} stroke={K} strokeWidth={4} />
           </g>
+          {images?.[0] && <g>
+            {/* a painted god from a picture: the flame halo behind the crown, breathing a little on the lotus */}
+            <g transform="translate(960 262)">
+              {Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2 + t * 0.15; return <path key={i} d="M -18 -128 Q 0 -180 18 -128 Z" fill={i % 2 ? YEL : '#f08a24'} stroke={K} strokeWidth={3} transform={`rotate(${(a * 180) / Math.PI})`} />; })}
+              <circle r={128} fill={YEL} stroke={K} strokeWidth={5} /><circle r={106} fill={RED} stroke={K} strokeWidth={3} />
+              {Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 117} cy={Math.sin(a) * 117} r={4} fill={WHITE} />; })}
+            </g>
+            <g transform={`translate(960 868) scale(${1 + Math.sin(t * 1.4) * 0.006})`}><image href={images[0]} x={-185} y={-760} width={370} height={760} preserveAspectRatio="xMidYMax meet" /></g>
+          </g>}
+          {!images?.[0] && <>
           {/* the god's halo of flame petals and two more arms raised behind, holding the conch and the wheel */}
           <g transform="translate(960 830) scale(1.12)">
             <g transform="translate(0 -452)">
@@ -370,6 +386,7 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
           <g transform="translate(960 830) scale(1.12)">
             {Array.from({ length: 23 }, (_, i) => { const u = i / 22, a = Math.PI * u, gx = -46 * Math.cos(a), gy = -372 + Math.sin(a) * 210; return <circle key={i} cx={gx} cy={gy} r={9} fill={i % 3 === 0 ? RED : i % 3 === 1 ? WHITE : YEL} stroke={K} strokeWidth={2.5} />; })}
           </g>
+          </>}
         </g>
         <Border y={H - 150} h={150} />
         <Cartouche x={W / 2} y={H - 75} text={title} sub={sub} u={ramp(t, 1.6, 0.6)} size={48} />

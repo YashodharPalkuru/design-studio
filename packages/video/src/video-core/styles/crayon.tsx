@@ -301,7 +301,7 @@ const ScribbleIn: React.FC<SceneProps> = ({ palette, at = 0, title = 'A sunny da
 };
 
 /** Count along: things pop in one at a time, each with its big numeral, then the total lands with a bounce. */
-const CountAlong: React.FC<SceneProps> = ({ palette, at = 0, title = 'How many mangoes?', label = 'mango', values = [5], sub }) => {
+const CountAlong: React.FC<SceneProps> = ({ palette, at = 0, title = 'How many mangoes?', label = 'mango', values = [5], sub, images }) => {
   const p = usePalette(CRAYON_BOOK, palette), t = useT(at), boil = boilOf(t), ink = hex(p.ink), accent = hex(p.accent);
   const n = Math.max(1, Math.min(7, Math.round(values[0] ?? 5))), kind = thingOf(label), gapX = Math.min(300, 1560 / n), x0 = W / 2 - (gapX * (n - 1)) / 2;
   const total = 0.9 + n * 0.55 + 0.3;
@@ -314,19 +314,22 @@ const CountAlong: React.FC<SceneProps> = ({ palette, at = 0, title = 'How many m
         line(L, wobble([[260, 760], [W - 260, 760]], 3 + boil, 5, 16), 12, BOX.brown, seeded(82 + boil), tramp(t, 0.3, 0.6));
         for (let i = 0; i < n; i++) {
           const x = x0 + i * gapX, a = 0.9 + i * 0.55, u = tramp(t, a, 0.45, (v) => v), hop = Math.max(0, Math.sin((t - a) * 9)) * 10 * Math.exp(-(t - a) * 3) * (t > a ? 1 : 0);
-          bounce(L, x, 620, u, () => thingAt(L, kind, x, 600 - hop, Math.min(1.35, gapX / 220), 90 + i * 7, boil, 1, t));
+          if (!images?.[0]) bounce(L, x, 620, u, () => thingAt(L, kind, x, 600 - hop, Math.min(1.35, gapX / 220), 90 + i * 7, boil, 1, t));
           bounce(L, x, 400, tramp(t, a + 0.1, 0.4, (v) => v), () => words(L, String(i + 1), x, 405, 120, i === n - 1 ? accent : ink, seeded(91 + i + boil), 1, 'center', 800));
         }
         bounce(L, W / 2, 900, tramp(t, total, 0.5, (v) => v), () => words(L, sub ?? `${n} ${n === 1 || kind === 'fish' ? kind : kind === 'mango' ? 'mangoes' : kind + 's'}!`, W / 2, 940, 120, accent, seeded(99 + boil), 1, 'center', 800));
         lay(c, sheet('crayon-layer'));
       }} />
+      {/* the thing to count from a picture (`images[0]`): each one coloured in as its number lands, then a small hop */}
+      {images?.[0] && Array.from({ length: n }, (_, i) => { const a = 0.9 + i * 0.55, hop = t > a ? Math.max(0, Math.sin((t - a) * 9)) * 16 * Math.exp(-(t - a) * 3) : 0;
+        return <Picture key={i} src={images[0]} x={x0 + i * gapX} y={735 - hop} h={Math.min(250, gapX * 0.95)} u={tramp(t, a - 0.15, 0.45, inOut)} tilt={Math.sin(t * 1.5 + i) * 2} />; })}
     </AbsoluteFill>
   );
 };
 
 /** Wax resist: a white-crayon picture hides on the page until a watercolour wash sweeps across; the wax pushes the
  *  paint away and the hidden drawing (and its words) shine through. */
-const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come out at night' }) => {
+const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come out at night', images }) => {
   const p = usePalette(CRAYON_BOOK, palette), t = useT(at);
   const sweep = tramp(t, 0.5, 3.0, inOut) * (W + 260) - 130;
   return (
@@ -346,7 +349,8 @@ const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come
           w.save(); w.clip(pathOf(moonO)); w.save(); const hole = pathOf(moonI); w.fillStyle = '#000'; w.globalCompositeOperation = 'source-over';
           scribble(w, moonO, BOX.white, 120, 1, { gap: 10, alpha: 1 }); w.globalCompositeOperation = 'destination-out'; w.fill(hole); w.restore(); w.restore();
           line(w, wobble(moonO.slice(8, 30), 4, 3, 12), 9, BOX.white, R, 1, 1);
-          // a little owl on a branch
+          // a little owl on a branch (a picture takes its place when given)
+          if (!images?.[0]) {
           line(w, wobble([[180, 900], [450, 882], [640, 900]], 7, 6, 14), 16, BOX.white, R, 1, 1);
           const ox = 470, oy = 780;
           line(w, wobble(circle(ox, oy, 80, 100, 30), 8, 3, 12, true), 9, BOX.white, R, 1, 1);
@@ -354,6 +358,7 @@ const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come
           line(w, wobble([[ox - 70, oy - 80], [ox - 52, oy - 128], [ox - 30, oy - 92]], 9, 2, 8), 8, BOX.white, R, 1, 1);
           line(w, wobble([[ox + 30, oy - 92], [ox + 52, oy - 128], [ox + 70, oy - 80]], 10, 2, 8), 8, BOX.white, R, 1, 1);
           line(w, wobble([[ox - 12, oy - 10], [ox, oy + 6], [ox + 12, oy - 10]], 11, 1, 6), 7, BOX.white, R, 1, 1);
+          }
           words(w, title, W - 120, 990, 96, BOX.white, R, 1, 'right', 800);
           w.globalCompositeOperation = 'destination-out'; w.globalAlpha = 0.85; w.drawImage(tooth(), 0, 0); w.globalAlpha = 1; w.globalCompositeOperation = 'source-over';
         });
@@ -380,6 +385,13 @@ const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come
         if (sweep > -130) { c.save(); c.clip(P); c.globalAlpha = 0.9; c.drawImage(wax, 0, 0); c.restore(); c.globalAlpha = 1; }
         if (tw > 0) { c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.25 + 0.15 * Math.sin(t * 5); c.filter = 'blur(8px)'; c.drawImage(wax, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
       }} />
+      {/* a white-crayon owl from a picture: screened over the wash so only its wax lines show, uncovered as the wash passes */}
+      {images?.[0] && sweep > 230 && <div style={{ position: 'absolute', left: 250, top: 520, width: 460, height: 460, mixBlendMode: 'lighten', opacity: 0.95,
+        WebkitMaskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)', maskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)' }}>
+        <div style={{ WebkitMaskImage: `linear-gradient(90deg, #000 ${sweep - 330}px, transparent ${sweep - 250}px)`, maskImage: `linear-gradient(90deg, #000 ${sweep - 330}px, transparent ${sweep - 250}px)` }}>
+          <Img src={images[0]} style={{ width: 460, height: 460, display: 'block', filter: 'brightness(0.8) contrast(1.7) saturate(0.6)' }} />
+        </div>
+      </div>}
     </AbsoluteFill>
   );
 };

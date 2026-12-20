@@ -25,7 +25,7 @@ PREVIEW_PROPS['swiss-grid/grid-chapter'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/big-number'] = () => ({ hero: pic('swiss-moon') });
 PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
 /** Storybook and theatre heroes (generated, public/styles-preview/heroes/CREDITS.md): leather puppets, scroll panels, a picture-book girl, a real hand. */
-const PUPPETS = () => ({ images: ['rama', 'hanuman', 'ravana'].map((n) => hero(`puppet-${n}`)) });
+const PUPPETS = () => ({ images: ['rama', 'hanuman', 'ravana', 'tree', 'temple'].map((n) => hero(`puppet-${n}`)) });
 for (const id of ['lamp-up', 'two-face', 'shadow-grow', 'long-road']) PREVIEW_PROPS[`shadow-puppet/${id}`] = PUPPETS;
 const SCROLLS = (n: string[]) => n.map((x) => staticFile(`styles-preview/heroes/scroll-${x}.jpg`));
 PREVIEW_PROPS['cheriyal-scroll/scroll-unroll'] = () => ({ images: SCROLLS(['village']) });
@@ -33,6 +33,10 @@ PREVIEW_PROPS['cheriyal-scroll/panel-to-panel'] = () => ({ images: SCROLLS(['vil
 const BOOK = () => ({ images: [hero('book-kid-wonder'), hero('book-elephant')] });
 PREVIEW_PROPS['crayon-book/scribble-in'] = BOOK;
 PREVIEW_PROPS['crayon-book/big-small'] = BOOK;
+PREVIEW_PROPS['crayon-book/count-along'] = () => ({ images: [hero('crayon-mango')] });
+PREVIEW_PROPS['crayon-book/wash-reveal'] = () => ({ images: [hero('crayon-owl')] });
+PREVIEW_PROPS['cheriyal-scroll/procession'] = () => ({ images: [hero('cheriyal-man'), hero('cheriyal-woman')] });
+PREVIEW_PROPS['cheriyal-scroll/framed-one'] = () => ({ images: [hero('cheriyal-god')] });
 for (const id of ['draw-explain', 'arrow-chain', 'circle-it', 'split-board']) PREVIEW_PROPS[`sketch-note/${id}`] = () => ({ hero: hero('sketch-hand') });
 PREVIEW_PROPS['dark-report/date-stamp'] = () => ({ images: [pic('dark-lab')] });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */

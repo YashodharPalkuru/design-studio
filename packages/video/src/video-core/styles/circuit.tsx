@@ -49,9 +49,29 @@ const BoardGround: React.FC<{ id: string; p: Palette; w: number; h: number; pour
     <rect x={-400} y={-400} width={w + 800} height={h + 800} fill={p.ground} />
     {pours.map(([x, y, pw, ph], i) => <rect key={i} x={x} y={y} width={pw} height={ph} rx={18} fill={`url(#${id}-hatch)`} opacity={0.6} />)}
     <rect x={-400} y={-400} width={w + 800} height={h + 800} fill={`url(#${id}-weave)`} />
+    <FineTraces p={p} w={w} h={h} />
     {Array.from({ length: Math.round(w * h / 26000) }, (_, i) => <circle key={i} cx={rnd(i * 5.1) * w} cy={rnd(i * 5.1 + 2) * h} r={4} fill={p.ink} opacity={0.55} stroke="#06180f" strokeWidth={2} />)}
   </g>
 );
+
+/** The fine signal layer a real board has everywhere: thin trace groups with one 45° jog, ending in via rows,
+ *  and via clusters. Dim, under the mask, so the hero traces still own the frame. */
+const FineTraces: React.FC<{ p: Palette; w: number; h: number }> = ({ p, w, h }) => {
+  const cw = 460, ch = 300, groups: React.ReactNode[] = [];
+  for (let gy = -1; gy * ch < h + ch; gy++) for (let gx = -1; gx * cw < w + cw; gx++) {
+    const k = (gx + 7) * 131 + (gy + 5) * 17, r = (n: number) => rnd(k * 1.7 + n);
+    if (r(0) < 0.3) continue;
+    const x0 = gx * cw + r(1) * cw * 0.3, y0 = gy * ch + r(2) * ch * 0.6, n = 3 + Math.floor(r(3) * 4), gap = 13, len = 220 + r(4) * 220, jog = (r(5) > 0.5 ? 1 : -1) * (30 + r(6) * 60), at = len * (0.3 + 0.4 * r(7)), vert = r(8) > 0.7;
+    const lines = Array.from({ length: n }, (_, i) => { const o = i * gap, a = at - i * 5;
+      const d = vert ? `M ${x0 + o} ${y0} V ${y0 + a} l ${jog} ${Math.abs(jog)} V ${y0 + len}` : `M ${x0} ${y0 + o} H ${x0 + a} l ${Math.abs(jog)} ${jog} H ${x0 + len}`;
+      const ex = vert ? x0 + o + jog : x0 + len, ey = vert ? y0 + len : y0 + o + jog;
+      return <g key={i}><path d={d} /><circle cx={ex} cy={ey} r={5.5} fill={p.dim} stroke="none" /><circle cx={ex} cy={ey} r={2.2} fill="#06180f" stroke="none" /></g>; });
+    groups.push(<g key={k}>{lines}</g>);
+    if (r(9) > 0.55) { const vx = x0 + len * r(10), vy = y0 + ch * 0.55 * r(11);
+      groups.push(<g key={`v${k}`}>{Array.from({ length: 6 }, (_, i) => <circle key={i} cx={vx + (i % 3) * 18} cy={vy + Math.floor(i / 3) * 18} r={5} fill={p.dim} stroke="none" />)}</g>); }
+  }
+  return <g fill="none" stroke={p.dim} strokeWidth={3} strokeLinejoin="round" opacity={0.42}>{groups}</g>;
+};
 
 /** Bundles of dull parallel traces in the given boxes, so the board is dense like a real one. */
 const Bundles: React.FC<{ boxes: [number, number, number, number][]; p: Palette; seed?: number }> = ({ boxes, p, seed = 1 }) => (

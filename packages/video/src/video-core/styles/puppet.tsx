@@ -341,8 +341,13 @@ const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the fo
         const x = pieceX(i);
         if (x < -700 || x > W + 700) return null;
         const kind = i % 3;
+        if (kind === 0 && images?.[3]) return null;
+        if (kind === 2 && images?.[4]) return null;
         return <g key={i}>{kind === 0 ? <Tree x={x} y={880} s={1.15} /> : kind === 1 ? <River x={x} y={900} t={t} w={640} /> : <Shrine x={x} y={890} s={1.2} />}</g>;
       })}</g>
+      {/* scenery from pictures (`images` 3 = a tree, 4 = a temple): punched leather on sticks, swaying a hair */}
+      {stops.map((_, i) => { const x = pieceX(i), kind = i % 3, src = kind === 0 ? images?.[3] : kind === 2 ? images?.[4] : undefined;
+        return src && x > -700 && x < W + 700 ? <PicturePuppet key={`sc${i}`} id={`pr-sc${i}`} src={src} x={x} y={kind === 0 ? 940 : 920} h={kind === 0 ? 820 : 700} native={0} lean={Math.sin(t * 1.3 + i) * 0.08} /> : null; })}
       {images?.[1] ? <PicturePuppet id="pr-h" src={images[1]} x={620} y={860 - Math.abs(Math.sin(stepPh * 0.5)) * 70} h={640} face={1} native={NATIVE[1]} lean={0.15 + Math.cos(stepPh * 0.5) * 0.12} />
         : <Puppet id="pr-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={620} y={868 - Math.abs(Math.sin(stepPh)) * 10} s={0.82} face={1}
         pose={{ step: Math.sin(stepPh), arm: 0.25 + Math.sin(stepPh) * 0.25, elbow: 0.5, back: -0.25 - Math.sin(stepPh) * 0.2, lean: 0.1 }} />}
