@@ -66,10 +66,14 @@ export const DOODLES: Record<string, Pt[][]> = {
   clock: [ring(0, 0, 80, 80, 32), [[0, 0], [0, -52]], [[0, 0], [36, 18]]],
   coin: [ring(0, 0, 72, 72, 30), [[-8, -40], [-8, 40]], [[-32, -22], [26, -22]], [[-32, 0], [26, 0]]],
   house: [[[-80, 90], [-80, -10], [0, -80], [80, -10], [80, 90], [-80, 90]], [[-24, 90], [-24, 30], [24, 30], [24, 90]]],
+  scooter: [[[-96, 34], [-100, 0], [-80, -24], [-30, -24], [-14, 6], [44, 6], [52, 34], [-96, 34]], [[-92, -32], [-30, -32]], ring(-70, 58, 26, 26, 18), ring(72, 58, 26, 26, 18), [[44, 6], [66, -86]], [[52, -92], [92, -80]], [[52, 34], [72, 58]]],
+  car: [[[-110, 40], [-110, 0], [-70, -10], [-40, -50], [40, -50], [70, -10], [110, 0], [110, 40], [-110, 40]], ring(-60, 44, 24, 24, 18), ring(60, 44, 24, 24, 18), [[-30, -40], [-30, -10], [30, -10], [30, -40]]],
 };
-const ANGULAR = new Set(['phone', 'battery', 'house', 'tower']);
+/** The doodle a heading or label names, if any ("Electric scooter" draws a scooter). */
+const doodleFor = (s: string) => Object.keys(DOODLES).find((k) => s.toLowerCase().includes(k));
+const ANGULAR = new Set(['phone', 'battery', 'house', 'tower', 'scooter', 'car']);
 /** The colour a sketch-noter floods into a doodle's main shape once it is drawn, a little off the line like a real marker. */
-const TINT: Record<string, string> = { bulb: YELLOW, phone: '#cfe0ff', cloud: '#d9e8ff', gear: '#ffd9a8', battery: '#bfeccb', clock: '#ffe7a0', coin: YELLOW, house: '#ffd2c2', person: '#ffd9c4' };
+const TINT: Record<string, string> = { bulb: YELLOW, phone: '#cfe0ff', cloud: '#d9e8ff', gear: '#ffd9a8', battery: '#bfeccb', clock: '#ffe7a0', coin: YELLOW, house: '#ffd2c2', person: '#ffd9c4', scooter: '#ffd9a8', car: '#cfe0ff' };
 const doodle = (name: string, x: number, y: number, s = 1, color = '#1d1f24', w = 7, tint = true): Mark[] => (DOODLES[name] ?? DOODLES.bulb).map((pts, i) => ({ kind: 'line', pts: at(pts, x, y, s), color, w, smooth: !ANGULAR.has(name) || pts.length > 14, fill: tint && i === 0 ? TINT[name] : undefined }));
 
 // ---------------------------------------------------------------- the board and the hand
@@ -112,6 +116,13 @@ const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: stri
       const pts = m.pts, w = m.w ?? 7, path = m.smooth === false || pts.length < 3 ? pts.map(([x, y], k) => `${k ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') : blob(pts, false);
       drawn.push(<g key={i}>
         {m.fill && u >= 1 && <path d={path} fill={m.fill} opacity={0.85 * clamp((t - clock - dur) / 0.35)} transform="translate(9 8)" style={{ mixBlendMode: 'multiply' }} />}
+        {m.fill && u >= 1 && (() => {
+          // a few quick hatch strokes in the shadow side, the way a sketch-noter gives a doodle weight
+          const xs = m.pts.map((q) => q[0]), ys = m.pts.map((q) => q[1]), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w0 = x1 - Math.min(...xs);
+          const k = clamp((t - clock - dur - 0.2) / 0.4), n = Math.floor(6 * k);
+          return <g clipPath={`url(#${id}-hc${i})`}><defs><clipPath id={`${id}-hc${i}`}><path d={path} /></clipPath></defs>
+            {Array.from({ length: n }, (_, j) => { const hx = x1 - w0 * 0.08 - j * w0 * 0.055; return <line key={j} x1={hx} y1={y1} x2={hx + (y1 - y0) * 0.35} y2={y0} stroke={m.color ?? p.ink} strokeWidth={3} opacity={0.5} strokeLinecap="round" />; })}</g>;
+        })()}
         <path d={path} fill="none" stroke={m.color ?? p.ink} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - u} />
       </g>);
       if (active) { pen = pointAt(pts, u); cap = m.color ?? p.ink; }
@@ -208,6 +219,7 @@ const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petro
     const cx = side ? W * 0.75 : W * 0.25, [head, ...pts] = col;
     marks.push({ kind: 'text', x: cx, y: 200, text: head ?? '', size: 84, anchor: 'middle', color: side ? GREEN : ORANGE });
     marks.push({ kind: 'line', pts: [[cx - textW(head ?? '', 84) / 2, 230], [cx + textW(head ?? '', 84) / 2, 226]], color: side ? GREEN : ORANGE, w: 7, dur: 0.25 });
+
   });
   for (let r = 0; r < 3; r++) [A ?? [], B ?? []].forEach((col, side) => {
     const s = col[r + 1]; if (!s) return;
@@ -216,6 +228,8 @@ const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petro
       : { kind: 'line', pts: [[x - 66, y - 44], [x - 22, y + 2]], color: p.accent, w: 9, dur: 0.12 }, ...(good ? [] : [{ kind: 'line', pts: [[x - 22, y - 44], [x - 66, y + 2]], color: p.accent, w: 9, dur: 0.12 } as Mark]));
     marks.push({ kind: 'text', x, y, text: s, size: 62 });
   });
+  // last, a doodle of each side's subject under its points ("Electric scooter" draws a scooter)
+  [A ?? [], B ?? []].forEach((col, side) => { const dn = doodleFor(col[0] ?? ''); if (dn) marks.push(...doodle(dn, side ? W * 0.75 : W * 0.25, 880, 1.1, side ? GREEN : ORANGE, 8).map((m) => ({ ...m, dur: 0.09 }) as Mark)); });
   return <Board id="ss" marks={marks} t={t} p={p} hand={hero} />;
 };
 
