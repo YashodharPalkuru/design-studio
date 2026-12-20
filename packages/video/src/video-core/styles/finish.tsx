@@ -12,6 +12,7 @@ export type Finish = {
   /** Dark edges, 0–1. */ vignette?: number;
   /** Bloom on bright marks, 0–1: for screens, neon, HUDs, traces. Doubles the draw cost, so only dark styles use it. */ glow?: number;
   /** A living camera: slow push plus a small handheld sway, 0–1. 0 = locked off. */ drift?: number;
+  /** Hand-inked line: a fine displacement so ruled strokes waver like a brush pen, 0–3 px. Held per 3 frames (boils, not swims). */ ink?: number;
   /** Lift or crush the blacks a touch for a printed or filmic look (CSS contrast / saturate). */ grade?: { contrast?: number; saturate?: number; brightness?: number };
 };
 
@@ -21,7 +22,7 @@ const GRAIN = GRAIN_TILE(0.85), PAPER = GRAIN_TILE(0.035);
 
 /** Per style. Styles that print or film get grain and paper; screen styles get glow; every style gets a living camera. */
 export const FINISH: Record<string, Finish> = {
-  'comic': { grain: 0.12, paper: 0.14, vignette: 0.4, drift: 0.5, light: { x: 0.28, y: 0.18, color: '#fff1cf', op: 0.3 } },
+  'comic': { ink: 1.6, grain: 0.12, paper: 0.14, vignette: 0.4, drift: 0.5, light: { x: 0.28, y: 0.18, color: '#fff1cf', op: 0.3 } },
   'secret-agent': { grain: 0.1, paper: 0.18, vignette: 0.45, drift: 0.6, light: { x: 0.35, y: 0.2, color: '#fff3d6', op: 0.25 } },
   'swiss-grid': { grain: 0.05, paper: 0.08, drift: 0.4, light: { x: 0.2, y: 0.1, color: '#ffffff', op: 0.15 } },
   'word-flash': { grain: 0.05, drift: 0.2 },
@@ -79,7 +80,8 @@ export const Finished: React.FC<{ finish: Finish; seed?: number; children: React
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       <AbsoluteFill style={{ transform: drift, filter }}>
-        <AbsoluteFill>{children}</AbsoluteFill>
+        {f.ink ? <svg width={0} height={0} style={{ position: 'absolute' }}><filter id={`ink-${seed}`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency={0.045} numOctaves={2} seed={Math.floor(frame / 3) % 7 + 1} /><feDisplacementMap in="SourceGraphic" scale={f.ink * 2} xChannelSelector="R" yChannelSelector="G" /></filter></svg> : null}
+        <AbsoluteFill style={f.ink ? { filter: `url(#ink-${seed})` } : undefined}>{children}</AbsoluteFill>
         {f.glow ? <AbsoluteFill style={{ filter: 'blur(14px) brightness(1.6) contrast(2.2)', mixBlendMode: 'screen', opacity: f.glow * 0.7 }}>{children}</AbsoluteFill> : null}
       </AbsoluteFill>
       {f.light ? <AbsoluteFill style={{ background: `radial-gradient(circle at ${f.light.x * 100}% ${f.light.y * 100}%, ${f.light.color} 0%, transparent 65%)`, mixBlendMode: 'soft-light', opacity: f.light.op * 2 }} /> : null}
