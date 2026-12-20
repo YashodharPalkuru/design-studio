@@ -242,7 +242,7 @@ const Ground: React.FC<{ y: number; p: Palette }> = ({ y, p }) => <><rect x={-20
 /** One panel splits 1, 2, 4, 8 on consecutive beats; each cell is one moment of the throw, with a flash per new cell. */
 const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', sub = 'One throw, eight moments', values = [0.55], hero, images }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), beat = values[0] ?? 0.55;
-  const X0 = 70, Y0 = 150, X1 = 1850, Y1 = 1020, g = 22;
+  const X0 = 90, Y0 = 175, X1 = 1830, Y1 = 1000, g = 22;
   const step = t < 0.3 + beat ? 0 : t < 0.3 + beat * 2 ? 1 : t < 0.3 + beat * 3 ? 2 : 3, n = [1, 2, 4, 8][step], cols = [1, 2, 2, 4][step], rows = n / cols;
   const cw = (X1 - X0 - g * (cols - 1)) / cols, ch = (Y1 - Y0 - g * (rows - 1)) / rows, on = step === 0 ? 0 : 0.3 + beat * step;
   return (
@@ -250,7 +250,8 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
       {Array.from({ length: n }, (_, i) => {
         const c = i % cols, r = Math.floor(i / cols), x = X0 + c * (cw + g), y = Y0 + r * (ch + g), sl = cols > 1 ? 14 : 0;
         const k = n === 1 ? 0 : Math.round((i * 7) / (n - 1)), pose = THROW[k], fresh = step > 0 && (n === 2 ? i === 1 : i % 2 === 1 || n === 2);
-        const fh = Math.min(ch * 0.82, cw * 1.25), gy = y + ch * 0.9;
+        // the drawn figures carry their own margin, so they are drawn past the panel height and the panel crops them
+        const fh = Math.min(ch * 0.95, cw * 1.4), gy = y + ch * 0.965;
         return <Panel key={`${n}-${i}`} id={`pb${n}-${i}`} t={t} on={fresh ? on + 0.05 * (i % cols) : on - 0.001} p={p} flash={fresh}
           pts={[[x + (c ? sl : 0), y], [x + cw + (c < cols - 1 ? sl : 0), y], [x + cw - (c < cols - 1 ? sl : 0), y + ch], [x - (c ? sl : 0), y + ch]]}>
           {k >= 5 && <Speed x={x} y={y} w={cw} h={ch} a={-8} t={t} p={p} n={30} gap={ch * 0.3} />}
@@ -259,7 +260,7 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
           {k >= 5 && <Ball x={x + cw * (0.62 + (k - 5) * 0.12)} y={y + ch * 0.4} r={Math.max(16, fh * 0.045)} p={p} streak={cw * 0.25} />}
         </Panel>;
       })}
-      <Narr text={sub} x={X0} y={22} t={t} on={0.3 + beat * 3 + 0.3} p={p} />
+      <Narr text={sub} x={X0} y={62} t={t} on={0.3 + beat * 3 + 0.3} p={p} />
       <Slam text={title} x={1320} y={Y1 - 120} size={fit(title, 150, 700, 0.7)} t={t} on={0.3 + beat * 3 + 0.15} p={p} />
     </Page>
   );
