@@ -372,7 +372,7 @@ const polyD = (p: [number, number][]) => p.length ? `M${p.map((q) => `${q[0].toF
 const PrintedAgain: React.FC<SceneProps> = ({ palette, at = 0, items = ['1975', '2025'], sub }) => {
   const t = useT(at), k = inksOf(palette);
   const peel = inOut(clamp((t - 1.8) / 1.8)), fresh = 1 - clamp((t - 3.4) / 1.6);
-  const year = (s: string, id: string) => <Board k={k} id={id} x={1320} y={640} w={420} lines={[{ text: s, size: 110 }, ...(sub ? [{ text: sub, size: 48 }] : [])]} u={1} post={260} />;
+  const year = (s: string, id: string) => <Board k={k} id={id} x={1400} y={640} w={420} lines={[{ text: s, size: 110 }, ...(sub ? [{ text: sub, size: 48 }] : [])]} u={1} post={260} />;
   // fold line: perpendicular to the diagonal, travelling from the bottom-right corner to the top-left
   const diag = Math.hypot(W, H), nx = W / diag, ny = H / diag;
   const c = (W * nx + H * ny) - peel * (diag * 1.25) - 1;
@@ -384,14 +384,14 @@ const PrintedAgain: React.FC<SceneProps> = ({ palette, at = 0, items = ['1975', 
     <Stage bg={k.ink}>
       {/* beneath: the next year's print, ink not quite taken */}
       <g>
-        <Valley k={k} t={t} id="ppb" camX={0} horizon={470} seed={5} houses={12} lit={0.7} dense={0.55} bridge={1000} boat={{ x: 520, y: 776, s: 1.4 }} extraFg={year(items[1] ?? '', 'ppb-y')} />
+        <Valley k={k} t={t} id="ppb" camX={0} horizon={470} seed={5} houses={12} lit={0.7} dense={0.55} bridge={880} boat={{ x: 300, y: 776, s: 1.4 }} extraFg={year(items[1] ?? '', 'ppb-y')} />
         <defs><filter id="pp-fresh"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves={2} seed={4} /><feColorMatrix type="matrix" values="0 0 0 0 0.93  0 0 0 0 0.9  0 0 0 0 0.8  0 0 0 -2.4 1.25" /></filter></defs>
         <rect width={W} height={H} filter="url(#pp-fresh)" opacity={0.5 * fresh} />
       </g>
       {/* on top: this year's print, peeling away */}
       <clipPath id="pp-keep"><path d={polyD(keep)} /></clipPath>
       {keep.length > 2 && <g clipPath="url(#pp-keep)">
-        <Valley k={k} t={t} id="ppa" camX={0} horizon={470} seed={5} houses={3} dense={0.55} boat={{ x: 520, y: 776, s: 1.4 }} extraFg={year(items[0] ?? '', 'ppa-y')} />
+        <Valley k={k} t={t} id="ppa" camX={0} horizon={470} seed={5} houses={3} dense={0.55} boat={{ x: 300, y: 776, s: 1.4 }} extraFg={year(items[0] ?? '', 'ppa-y')} />
       </g>}
       {flap.length > 2 && peel > 0 && <g>
         <path d={polyD(flap)} fill="#000" opacity={0.35} transform="translate(14 18)" />
