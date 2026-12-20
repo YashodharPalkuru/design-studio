@@ -624,7 +624,7 @@ const paintValley = (c: Ctx) => {
 const WidePan: React.FC<SceneProps> = ({ palette, at = 0, items = ['Rain on the hills', 'The river fills', 'The paddy turns green'] }) => {
   const p = usePalette(PAINTED, palette), t = useT(at);
   const u = inOut((t - 0.3) / 5.2), cx = lerp(960, 1900, u), sx = cx - 960;
-  const stops: [number, number, number][] = [[520, 300, 0.4], [1320, 720, 2.1], [2240, 640, 4.0]];
+  const stops: [number, number, number][] = [[520, 300, 0.4], [1320, 600, 2.1], [2240, 640, 4.0]];
   return (
     <AbsoluteFill style={{ background: p.ground }}>
       <Canvas draw={(c) => {
@@ -634,7 +634,8 @@ const WidePan: React.FC<SceneProps> = ({ palette, at = 0, items = ['Rain on the 
         glints(c, t, (x, y) => toScreen(v, x, y), 1, 1300, 1800, 900, 1060, 30);
       }} />
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
-        {stops.map(([x, y, on], i) => <Label key={i} x={x - sx} y={y - 40} anchor="middle" title={items[i]} u={tramp(t, on, 0.6)} ink={p.ink} accent={p.accent} size={62} lead={[x - sx, y + 70]} />)}
+        {/* a label fades as the pan carries it toward the left edge, so none is left half cut */}
+        {stops.map(([x, y, on], i) => <g key={i} opacity={clamp((x - sx - 260) / 220)}><Label x={x - sx} y={y - 40} anchor="middle" title={items[i]} u={tramp(t, on, 0.6)} ink={p.ink} accent={p.accent} size={62} lead={[x - sx, y + 70]} /></g>)}
       </svg>
     </AbsoluteFill>
   );
