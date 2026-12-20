@@ -78,41 +78,41 @@ const Figure: React.FC<{ x: number; y: number; s?: number; face?: 1 | -1; dress:
       </defs>
       {/* legs and feet */}
       {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 18} -150) rotate(${k * step * 14})`}>
-        <path d={d([[-12, 0], [12, 0], [12, 140], [34, 150], [-12, 150]])} fill={c.skin} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+        <path d={d([[-12, 0], [12, 0], [12, 140], [34, 150], [-12, 150]])} fill={c.skin} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <rect x={-12} y={128} width={24} height={8} fill={YEL} stroke={K} strokeWidth={2} />
       </g>)}
       {/* lower cloth: a dhoti, or a saree to the ankle */}
-      <path d={saree ? d([[-56, -290], [56, -290], [70, -10], [-64, -10]]) : d([[-58, -290], [58, -290], [66, -150], [10, -130], [-60, -150]])} fill={`url(#${id}-stripe)`} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+      <path d={saree ? d([[-56, -290], [56, -290], [70, -10], [-64, -10]]) : d([[-58, -290], [58, -290], [66, -150], [10, -130], [-60, -150]])} fill={`url(#${id}-stripe)`} stroke={K} strokeWidth={6} strokeLinejoin="round" />
       {/* torso and back arm */}
-      <path d={d([[-30, -370], [-58, -330], [-70, -260], [-58, -250], [-44, -320]])} fill={c.skin} stroke={K} strokeWidth={4} strokeLinejoin="round" />
-      <path d={d([[-50, -380], [50, -380], [58, -280], [-58, -280]])} fill={`url(#${id}-dots)`} stroke={K} strokeWidth={4} strokeLinejoin="round" />
-      {saree && <path d={d([[-54, -384], [40, -384], [60, -300], [-20, -380], [-56, -300]])} fill={c.cloth2} stroke={K} strokeWidth={4} strokeLinejoin="round" />}
+      <path d={d([[-30, -370], [-58, -330], [-70, -260], [-58, -250], [-44, -320]])} fill={c.skin} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      <path d={d([[-50, -380], [50, -380], [58, -280], [-58, -280]])} fill={`url(#${id}-dots)`} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      {saree && <path d={d([[-54, -384], [40, -384], [60, -300], [-20, -380], [-56, -300]])} fill={c.cloth2} stroke={K} strokeWidth={6} strokeLinejoin="round" />}
       {/* head: three-quarter face with a big almond eye */}
       <g transform={`translate(0 -400) rotate(${look * 6})`}>
-        <rect x={-12} y={-10} width={24} height={26} fill={c.skin} stroke={K} strokeWidth={4} />
-        <path d="M -40 -50 Q -42 -96 0 -100 Q 40 -98 44 -60 L 52 -40 L 42 -34 L 44 -20 Q 30 2 0 0 Q -36 -4 -40 -50 Z" fill={c.skin} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+        <rect x={-12} y={-10} width={24} height={26} fill={c.skin} stroke={K} strokeWidth={6} />
+        <path d="M -40 -50 Q -42 -96 0 -100 Q 40 -98 44 -60 L 52 -40 L 42 -34 L 44 -20 Q 30 2 0 0 Q -36 -4 -40 -50 Z" fill={c.skin} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <path d="M 4 -56 Q 22 -72 40 -56 Q 22 -44 4 -56 Z" fill={WHITE} stroke={K} strokeWidth={3} /><circle cx={24} cy={-56} r={6} fill={K} />
-        <path d="M 2 -74 Q 22 -86 42 -72" fill="none" stroke={K} strokeWidth={4} />
-        <path d="M 22 -18 Q 32 -12 40 -20" fill="none" stroke={RED} strokeWidth={4} />
+        <path d="M 2 -74 Q 22 -86 42 -72" fill="none" stroke={K} strokeWidth={6} />
+        <path d="M 22 -18 Q 32 -12 40 -20" fill="none" stroke={RED} strokeWidth={6} />
         <circle cx={-30} cy={-40} r={7} fill={YEL} stroke={K} strokeWidth={2} />
-        {c.head === 'turban' && <path d="M -46 -70 Q -40 -128 6 -126 Q 50 -122 46 -78 Q 0 -96 -46 -70 Z" fill={c.cloth2} stroke={K} strokeWidth={4} />}
-        {c.head === 'crown' && <><path d={d([[-44, -84], [40, -84], [34, -150], [14, -126], [0, -190], [-14, -126], [-34, -150]])} fill={YEL} stroke={K} strokeWidth={4} strokeLinejoin="round" />{[-24, 0, 24].map((dx) => <circle key={dx} cx={dx} cy={-100} r={5} fill={RED} stroke={K} strokeWidth={2} />)}</>}
-        {c.head === 'veil' && <path d="M -56 -20 Q -60 -110 0 -112 Q 30 -110 44 -84 Q 0 -96 -30 -60 Q -40 -30 -36 0 Z" fill={c.cloth2} stroke={K} strokeWidth={4} />}
+        {c.head === 'turban' && <path d="M -46 -70 Q -40 -128 6 -126 Q 50 -122 46 -78 Q 0 -96 -46 -70 Z" fill={c.cloth2} stroke={K} strokeWidth={6} />}
+        {c.head === 'crown' && <><path d={d([[-44, -84], [40, -84], [34, -150], [14, -126], [0, -190], [-14, -126], [-34, -150]])} fill={YEL} stroke={K} strokeWidth={6} strokeLinejoin="round" />{[-24, 0, 24].map((dx) => <circle key={dx} cx={dx} cy={-100} r={5} fill={RED} stroke={K} strokeWidth={2} />)}</>}
+        {c.head === 'veil' && <path d="M -56 -20 Q -60 -110 0 -112 Q 30 -110 44 -84 Q 0 -96 -30 -60 Q -40 -30 -36 0 Z" fill={c.cloth2} stroke={K} strokeWidth={6} />}
         {c.head === 'bun' && <><path d="M -42 -60 Q -40 -104 0 -104 Q 36 -102 42 -74 Q 0 -86 -42 -60 Z" fill={K} /><circle cx={-36} cy={-96} r={20} fill={K} /></>}
       </g>
       {/* front arm, with what it carries */}
       <g transform={`translate(34 -366) rotate(${-hand * 110})`}>
-        <path d={d([[-12, 0], [12, 0], [16, 110], [4, 132], [-10, 112]])} fill={c.skin} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+        <path d={d([[-12, 0], [12, 0], [16, 110], [4, 132], [-10, 112]])} fill={c.skin} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <rect x={-13} y={88} width={28} height={8} fill={YEL} stroke={K} strokeWidth={2} />
         {c.staff && <line x1={6} y1={-60} x2={6} y2={330} stroke={BROWN} strokeWidth={9} transform={`rotate(${hand * 110} 6 120)`} />}
-        {c.pot && <g transform={`translate(4 ${-hand * 0}) rotate(${hand * 110} 0 120)`}><ellipse cx={0} cy={-150} rx={40} ry={34} fill="#c9762c" stroke={K} strokeWidth={4} /><rect x={-20} y={-196} width={40} height={18} fill="#c9762c" stroke={K} strokeWidth={4} /></g>}
+        {c.pot && <g transform={`translate(4 ${-hand * 0}) rotate(${hand * 110} 0 120)`}><ellipse cx={0} cy={-150} rx={40} ry={34} fill="#c9762c" stroke={K} strokeWidth={6} /><rect x={-20} y={-196} width={40} height={18} fill="#c9762c" stroke={K} strokeWidth={6} /></g>}
       </g>
     </g>
   );
 };
 const Tree: React.FC<{ x: number; y: number; s?: number; sway?: number }> = ({ x, y, s = 1, sway = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -18 0 Q -10 -120 -16 -230 L 16 -230 Q 10 -120 22 0 Z" fill={BROWN} stroke={K} strokeWidth={4} />
+    <path d="M -18 0 Q -10 -120 -16 -230 L 16 -230 Q 10 -120 22 0 Z" fill={BROWN} stroke={K} strokeWidth={6} />
     {Array.from({ length: 9 }, (_, i) => { const a = -Math.PI + (i / 8) * Math.PI, r = 120; return (
       <g key={i} transform={`translate(${Math.cos(a) * r * 0.9} ${-250 + Math.sin(a) * r}) rotate(${(a * 180) / Math.PI + 90 + sway * 4})`}>
         <path d="M 0 30 Q -34 -20 0 -70 Q 34 -20 0 30 Z" fill={i % 2 ? GRN : '#3fa35a'} stroke={K} strokeWidth={3} /><path d="M 0 24 L 0 -60" stroke={K} strokeWidth={2} />
@@ -124,10 +124,10 @@ const Tree: React.FC<{ x: number; y: number; s?: number; sway?: number }> = ({ x
 );
 const Hut: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-110} y={-150} width={220} height={150} fill={WHITE} stroke={K} strokeWidth={4} />
-    <path d={d([[-140, -150], [0, -260], [140, -150]])} fill={BROWN} stroke={K} strokeWidth={4} />
+    <rect x={-110} y={-150} width={220} height={150} fill={WHITE} stroke={K} strokeWidth={6} />
+    <path d={d([[-140, -150], [0, -260], [140, -150]])} fill={BROWN} stroke={K} strokeWidth={6} />
     {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M ${-120 + i * 40} -152 L ${-60 + i * 22} -230`} stroke={K} strokeWidth={2} opacity={0.6} />)}
-    <path d="M -30 0 L -30 -90 Q 0 -120 30 -90 L 30 0 Z" fill={NAVY} stroke={K} strokeWidth={4} />
+    <path d="M -30 0 L -30 -90 Q 0 -120 30 -90 L 30 0 Z" fill={NAVY} stroke={K} strokeWidth={6} />
     {[-80, 80].map((dx) => <g key={dx}><rect x={dx - 20} y={-120} width={40} height={40} fill={YEL} stroke={K} strokeWidth={3} /><path d={`M ${dx} -120 L ${dx} -80 M ${dx - 20} -100 L ${dx + 20} -100`} stroke={K} strokeWidth={2} /></g>)}
   </g>
 );
@@ -153,7 +153,7 @@ const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well
           <Border y={top + full - 116} h={116} x0={x0} x1={x0 + sw} />
         </g>
         {/* the rods: top fixed, bottom rolls down with the paper */}
-        {[top - 10, top + hh - 10].map((y, i) => <g key={i}><rect x={x0 - 40} y={y} width={sw + 80} height={i ? 40 : 26} rx={14} fill="#8a5a2c" stroke={K} strokeWidth={4} />{[x0 - 60, x0 + sw + 40].map((cx) => <circle key={cx} cx={cx + 10} cy={y + (i ? 20 : 13)} r={i ? 26 : 18} fill={YEL} stroke={K} strokeWidth={4} />)}</g>)}
+        {[top - 10, top + hh - 10].map((y, i) => <g key={i}><rect x={x0 - 40} y={y} width={sw + 80} height={i ? 40 : 26} rx={14} fill="#8a5a2c" stroke={K} strokeWidth={6} />{[x0 - 60, x0 + sw + 40].map((cx) => <circle key={cx} cx={cx + 10} cy={y + (i ? 20 : 13)} r={i ? 26 : 18} fill={YEL} stroke={K} strokeWidth={6} />)}</g>)}
         <Cartouche x={W / 2} y={top + full - 58} text={title} sub={sub} u={ramp(t, 2.2, 0.6)} size={50} />
       </svg>
     </AbsoluteFill>
@@ -175,7 +175,7 @@ const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thi
             return (
               <g key={i}>
                 <Sown x={0} y={y} w={W} h={PH} seed={i * 50 + 1} n={90} />
-                {i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={4} /></g>
+                {i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={6} /></g>
                   {[0, 1, 2].map((j) => <Figure key={j} id={`pp-t${j}`} x={300 + j * 220 + lt * 40} y={y + 700} s={0.95} dress={{ ...DRESSES[2], cloth: K, cloth2: '#3a3a3a', skin: '#9a6a4a' }} step={Math.sin(lt * 6 + j)} />)}</>}
                 {i === 1 && <><Hut x={420} y={y + 690} s={1.2} /><Figure id="pp-f" x={900} y={y + 700} dress={DRESSES[0]} look={Math.sin(lt * 2)} hand={ramp(lt, 0.6, 0.5, back) * 0.5} /><Tree x={1500} y={y + 700} sway={Math.sin(t)} /></>}
                 {i === 2 && <><Figure id="pp-h" x={760} y={y + 700} dress={DRESSES[0]} hand={0.4 + Math.sin(lt * 4) * 0.15} /><Figure id="pp-w" x={1080} y={y + 700} face={-1} dress={DRESSES[1]} look={-0.2} /><Hut x={1560} y={y + 690} /><Tree x={300} y={y + 700} s={0.9} sway={Math.sin(t + 1)} /></>}
@@ -202,10 +202,10 @@ const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole 
         <Sown x={0} y={0} w={W} h={H} seed={77} n={110} />
         <Border y={0} h={80} />
         <g transform="translate(1560 830)">
-          <rect x={-120} y={-40} width={240} height={40} fill={WHITE} stroke={K} strokeWidth={4} />
-          <rect x={-90} y={-240} width={180} height={200} fill={YEL} stroke={K} strokeWidth={4} />
-          <path d="M -110 -240 L 0 -360 L 110 -240 Z" fill={RED} stroke={K} strokeWidth={4} /><circle cx={0} cy={-370} r={14} fill={YEL} stroke={K} strokeWidth={3} />
-          <path d="M -30 -40 L -30 -150 Q 0 -190 30 -150 L 30 -40 Z" fill={NAVY} stroke={K} strokeWidth={4} />
+          <rect x={-120} y={-40} width={240} height={40} fill={WHITE} stroke={K} strokeWidth={6} />
+          <rect x={-90} y={-240} width={180} height={200} fill={YEL} stroke={K} strokeWidth={6} />
+          <path d="M -110 -240 L 0 -360 L 110 -240 Z" fill={RED} stroke={K} strokeWidth={6} /><circle cx={0} cy={-370} r={14} fill={YEL} stroke={K} strokeWidth={3} />
+          <path d="M -30 -40 L -30 -150 Q 0 -190 30 -150 L 30 -40 Z" fill={NAVY} stroke={K} strokeWidth={6} />
           <circle cx={0} cy={-120} r={14} fill={YEL} opacity={0.6 + 0.4 * Math.sin(t * 9)} />
         </g>
         {xs.map((x, i) => x > -150 && x < W + 150 ? <Figure key={i} id={`pr-${i}`} x={x} y={830 - Math.abs(Math.sin(t * 5 + i)) * 6} s={0.9} dress={DRESSES[i % DRESSES.length]} step={Math.sin(t * 5 + i)} /> : null)}
@@ -231,7 +231,7 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
           <Sown x={0} y={0} w={W} h={H} seed={91} n={40} />
           {/* the arch frame: petals bloom round it from the top */}
           <path d={`M 560 900 L 560 380 Q 560 120 960 100 Q 1360 120 1360 380 L 1360 900 Z`} fill="none" stroke={YEL} strokeWidth={22} />
-          <path d={`M 560 900 L 560 380 Q 560 120 960 100 Q 1360 120 1360 380 L 1360 900 Z`} fill="none" stroke={K} strokeWidth={4} />
+          <path d={`M 560 900 L 560 380 Q 560 120 960 100 Q 1360 120 1360 380 L 1360 900 Z`} fill="none" stroke={K} strokeWidth={6} />
           {Array.from({ length: 34 }, (_, i) => {
             const u = i / 33, ang = Math.PI * (1 - u), onArch = u > 0.2 && u < 0.8, side = u <= 0.2 ? 0 : u >= 0.8 ? 1 : -1;
             const [px, py] = onArch ? [960 + Math.cos(ang) * 400, 380 - Math.sin(ang) * 280 * 1.0] : side === 0 ? [520, 900 - (u / 0.2) * 520] : [1400, 380 + ((u - 0.8) / 0.2) * 520];
@@ -239,7 +239,7 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
             return show > 0 ? <g key={i} transform={`translate(${px} ${py}) scale(${back(show) * 0.9})`}>{[0, 1, 2, 3, 4, 5].map((k) => <ellipse key={k} cx={0} cy={-14} rx={8} ry={16} fill={i % 2 ? YEL : WHITE} stroke={K} strokeWidth={2} transform={`rotate(${k * 60})`} />)}<circle r={7} fill={RED} stroke={K} strokeWidth={2} /></g> : null;
           })}
           <g transform="translate(960 900)">
-            <path d="M -240 0 Q -230 -60 -150 -70 L 150 -70 Q 230 -60 240 0 Z" fill={YEL} stroke={K} strokeWidth={4} />
+            <path d="M -240 0 Q -230 -60 -150 -70 L 150 -70 Q 230 -60 240 0 Z" fill={YEL} stroke={K} strokeWidth={6} />
             {[-140, -70, 0, 70, 140].map((dx) => <path key={dx} d={`M ${dx - 26} -6 Q ${dx} -60 ${dx + 26} -6 Z`} fill={RED} stroke={K} strokeWidth={3} />)}
           </g>
           <Figure id="fo-g" x={960} y={830} s={1.12} dress={GOD} hand={0.55 + Math.sin(t * 1.4) * 0.05} look={Math.sin(t * 0.8) * 0.2} />

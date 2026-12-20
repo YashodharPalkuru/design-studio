@@ -94,7 +94,7 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
   const k = 1 + depth * 0.9, blur = depth * 16, fade = 1 - depth * 0.3;
   const leg = (a: number, key: string, shade: string) => (
     <g key={key} transform={`translate(0 -262) rotate(${(a * 180) / Math.PI})`}>
-      <path d={d([[-24, -6], [24, -6], [18, 232], [52, 246], [50, 262], [-20, 262], [-16, 232]])} fill={shade} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d={d([[-24, -6], [24, -6], [18, 232], [52, 246], [50, 262], [-20, 262], [-16, 232]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       {holes([[0, 20], [0, 220]], 22, 3, `${key}h`)}
       <rect x={-20} y={206} width={40} height={16} fill={c.crown} stroke={OUT} strokeWidth={3} />{holes([[-14, 214], [16, 214]], 10, 2.6, `${key}a`)}
       <path d="M -20 0 L 20 0 L 18 40 L -18 40 Z" fill={c.cloth} stroke={OUT} strokeWidth={4} />
@@ -104,14 +104,14 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
     const ua = (a * 180) / Math.PI, fa = (el * 180) / Math.PI;
     return (
       <g key={key} transform={`translate(${key === 'front' ? 34 : -20} -452) rotate(${-ua})`}>
-        <path d={d([[-16, -6], [16, -6], [13, 118], [-13, 118]])} fill={shade} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+        <path d={d([[-16, -6], [16, -6], [13, 118], [-13, 118]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
         <rect x={-17} y={22} width={34} height={14} fill={c.crown} stroke={OUT} strokeWidth={3} />{holes([[-10, 29], [10, 29]], 7, 2.4, `${key}u`)}
         <g transform={`translate(0 116) rotate(${-fa})`}>
-          <path d={d([[-13, -4], [13, -4], [11, 108], [24, 118], [16, 136], [-10, 132], [-12, 112]])} fill={shade} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <path d={d([[-13, -4], [13, -4], [11, 108], [24, 118], [16, 136], [-10, 132], [-12, 112]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
           {holes([[-9, 92], [9, 92]], 6, 2.2, `${key}b`)}
           <circle cx={0} cy={0} r={6} fill={OUT} />
           {hold && prop === 'bow' && <g transform="translate(6 124)"><path d="M -10 -170 Q 70 0 -10 170" fill="none" stroke={OUT} strokeWidth={10} /><path d="M -10 -170 Q 70 0 -10 170" fill="none" stroke={c.cloth2} strokeWidth={5} /><line x1={-10} y1={-170} x2={-10} y2={170} stroke={OUT} strokeWidth={2} /></g>}
-          {hold && prop === 'mace' && <g transform="translate(6 124) rotate(-70)"><rect x={-6} y={-10} width={12} height={170} fill={OUT} /><ellipse cx={0} cy={180} rx={34} ry={44} fill={c.crown} stroke={OUT} strokeWidth={5} />{holes(arc(0, 180, 22, 30, 0, Math.PI * 2, 12), 14, 3, 'mc')}</g>}
+          {hold && prop === 'mace' && <g transform="translate(6 124) rotate(-70)"><rect x={-6} y={-10} width={12} height={170} fill={OUT} /><ellipse cx={0} cy={180} rx={34} ry={44} fill={c.crown} stroke={OUT} strokeWidth={6} />{holes(arc(0, 180, 22, 30, 0, Math.PI * 2, 12), 14, 3, 'mc')}</g>}
           {rods && <line x1={6} y1={128} x2={6} y2={1400} stroke={OUT} strokeWidth={3} opacity={0.55} transform={`rotate(${ua + fa} 6 128)`} />}
         </g>
         <circle cx={0} cy={0} r={6} fill={OUT} />
@@ -129,14 +129,14 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
       {/* halo behind the head */}
       {!giant && <g><path d={d(arc(0, -600, 120, 120, 0, Math.PI * 2, 40))} fill={c.crown} opacity={0.35} stroke={OUT} strokeWidth={4} />{holes(arc(0, -600, 104, 104, 0, Math.PI * 2, 40), 18, 3.6, 'halo')}</g>}
       {/* dhoti, torso, belt */}
-      <path d={d([[-76, -340], [74, -340], [104, -196], [60, -206], [20, -184], [-30, -204], [-92, -190]])} fill={c.cloth} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d={d([[-76, -340], [74, -340], [104, -196], [60, -206], [20, -184], [-30, -204], [-92, -190]])} fill={c.cloth} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       <path d="M -40 -330 L -58 -200 M 0 -330 L 4 -190 M 40 -330 L 70 -204" stroke={OUT} strokeWidth={3} opacity={0.7} />
       {Array.from({ length: 9 }, (_, i) => { const x0 = -84 + i * 20, y0 = -216 + Math.sin(i) * 4; return <path key={`tri${i}`} d={`M ${x0} ${y0} L ${x0 + 10} ${y0 - 22} L ${x0 + 20} ${y0} Z`} fill={c.cloth2} stroke={OUT} strokeWidth={2} />; })}
       {holes([[-88, -206], [-30, -214], [20, -196], [60, -218], [100, -210]], 14, 3, 'hem')}
       {holes([[-60, -300], [70, -300]], 13, 2.6, 'band')}
       <path d={d([[-20, -340], [0, -340], [-14, -230], [-34, -226]])} fill={c.cloth2} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
       <path d={d([[4, -340], [24, -340], [30, -250], [10, -244]])} fill={c.crown} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
-      <path d={d([[-74, -482], [70, -482], [52, -400], [58, -338], [-60, -338], [-54, -400]])} fill={c.skin} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+      <path d={d([[-74, -482], [70, -482], [52, -400], [58, -338], [-60, -338], [-54, -400]])} fill={c.skin} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       <path d="M -50 -404 Q 0 -388 48 -404" fill="none" stroke={OUT} strokeWidth={3} opacity={0.6} />
       <path d={d([[-6, -400], [6, -400], [10, -378], [0, -366], [-10, -378]])} fill={c.cloth2} stroke={OUT} strokeWidth={3} />
       <path d={d([[-74, -360], [74, -360], [76, -330], [-76, -330]])} fill={c.cloth2} stroke={OUT} strokeWidth={4} />
@@ -147,24 +147,24 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
       {/* head in profile, a big almond eye seen from the front, as the craft draws it */}
       <path d={giant
         ? 'M -40 -478 L -50 -548 Q -46 -592 -6 -598 L 36 -592 L 46 -566 L 68 -544 L 46 -536 L 56 -520 L 40 -506 L 50 -492 L 26 -478 Z'
-        : 'M -38 -478 L -42 -548 Q -40 -586 -8 -590 L 30 -584 L 38 -560 L 54 -540 L 38 -532 L 44 -518 L 34 -508 L 40 -496 L 22 -480 Z'} fill={c.skin} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+        : 'M -38 -478 L -42 -548 Q -40 -586 -8 -590 L 30 -584 L 38 -560 L 54 -540 L 38 -532 L 44 -518 L 34 -508 L 40 -496 L 22 -480 Z'} fill={c.skin} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       <path d="M 2 -556 Q 18 -572 36 -556 Q 18 -544 2 -556 Z" fill={HOLE} stroke={OUT} strokeWidth={3} /><circle cx={20} cy={-556} r={5} fill={OUT} />
       <path d="M 0 -572 Q 18 -584 38 -570" fill="none" stroke={OUT} strokeWidth={4} />
       {giant && <><path d="M 30 -514 Q 70 -500 80 -530 Q 66 -512 40 -520" fill={OUT} /><path d="M 40 -500 L 46 -484 L 52 -500 Z" fill={HOLE} stroke={OUT} strokeWidth={2} /></>}
       <path d="M -36 -540 Q -54 -520 -44 -500" fill="none" stroke={c.crown} strokeWidth={8} /><circle cx={-42} cy={-500} r={9} fill={c.crown} stroke={OUT} strokeWidth={3} />
       {/* crown: a tall cone for heroes and sages, a spiked crown for a giant */}
       {giant
-        ? <path d={d([[-60, -590], [44, -590], [62, -650], [40, -630], [30, -700], [12, -640], [0, -730], [-12, -640], [-32, -700], [-40, -630], [-66, -660]])} fill={c.crown} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+        ? <path d={d([[-60, -590], [44, -590], [62, -650], [40, -630], [30, -700], [12, -640], [0, -730], [-12, -640], [-32, -700], [-40, -630], [-66, -660]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
         : kind === 'sage'
-          ? <path d={d([[-44, -584], [32, -584], [20, -640], [-4, -676], [-30, -640]])} fill={c.crown} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
-          : <path d={d([[-46, -584], [36, -584], [26, -650], [8, -770], [-8, -770], [-30, -650]])} fill={c.crown} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />}
+          ? <path d={d([[-44, -584], [32, -584], [20, -640], [-4, -676], [-30, -640]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          : <path d={d([[-46, -584], [36, -584], [26, -650], [8, -770], [-8, -770], [-30, -650]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />}
       {kind === 'hero' && <><circle cx={0} cy={-782} r={14} fill={c.cloth2} stroke={OUT} strokeWidth={4} />{holes([[-36, -606], [26, -606]], 10, 3, 'c1')}{holes([[-28, -650], [24, -650]], 10, 3, 'c2')}{holes([[-16, -700], [14, -700]], 9, 2.8, 'c3')}{holes([[0, -620], [0, -750]], 16, 3, 'c4')}</>}
       {giant && <>{holes([[-54, -608], [42, -608]], 11, 3.2, 'g1')}{holes([[-20, -630], [-4, -700], [10, -640]], 14, 3, 'g2')}</>}
       {/* front arm over the body */}
       {armPiece(arm, elbow, 'front', c.skin, true)}
       <circle cx={0} cy={-262} r={7} fill={OUT} />
       {/* the main rod up the spine */}
-      {rods && <line x1={0} y1={-500} x2={0} y2={1200} stroke={OUT} strokeWidth={5} opacity={0.45} />}
+      {rods && <line x1={0} y1={-500} x2={0} y2={1200} stroke={OUT} strokeWidth={6} opacity={0.45} />}
     </g>
   );
 };
@@ -176,7 +176,7 @@ const Tree: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) =
     <path d="M -26 0 L -16 -200 Q -50 -250 -110 -290 L -100 -304 Q -40 -270 -6 -236 L -4 -330 L 10 -330 L 10 -240 Q 50 -290 112 -320 L 120 -306 Q 60 -270 18 -204 L 26 0 Z" fill="#7a4a22" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
     {holes([[0, -20], [0, -190]], 20, 3.4, 'trunk')}
     {[[-110, -330, 90], [110, -340, 96], [0, -420, 120], [-40, -320, 80], [50, -300, 80]].map(([cx, cy, r], i) => <g key={i}>
-      <path d={d(arc(cx, cy, r, r * 0.8, 0, Math.PI * 2, 24))} fill={i % 2 ? '#4a9a3c' : '#3c8a34'} stroke={OUT} strokeWidth={5} />
+      <path d={d(arc(cx, cy, r, r * 0.8, 0, Math.PI * 2, 24))} fill={i % 2 ? '#4a9a3c' : '#3c8a34'} stroke={OUT} strokeWidth={6} />
       {holes(arc(cx, cy, r * 0.62, r * 0.48, 0, Math.PI * 2, 18), 15, 3.6, `t${i}a`)}{holes(arc(cx, cy, r * 0.3, r * 0.24, 0, Math.PI * 2, 10), 13, 3, `t${i}b`)}
     </g>)}
   </g>
@@ -185,9 +185,9 @@ const Shrine: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 })
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d={d([[-150, 0], [150, 0], [150, -40], [-150, -40]])} fill="#c06a2a" stroke={OUT} strokeWidth={6} />
     <path d={d([[-110, -40], [110, -40], [110, -200], [-110, -200]])} fill="#e9b04a" stroke={OUT} strokeWidth={6} />
-    <path d={d([[-40, -40], [40, -40], [40, -130], [0, -165], [-40, -130]])} fill="#3a1a0a" stroke={OUT} strokeWidth={5} />
-    {[0, 1, 2, 3].map((i) => <path key={i} d={d([[-100 + i * 18, -200 - i * 46], [100 - i * 18, -200 - i * 46], [92 - i * 18, -246 - i * 46], [-92 + i * 18, -246 - i * 46]])} fill={i % 2 ? '#c8331f' : '#e9b04a'} stroke={OUT} strokeWidth={5} />)}
-    <path d="M -24 -384 Q 0 -440 24 -384 Z" fill="#eaa52b" stroke={OUT} strokeWidth={5} />
+    <path d={d([[-40, -40], [40, -40], [40, -130], [0, -165], [-40, -130]])} fill="#3a1a0a" stroke={OUT} strokeWidth={6} />
+    {[0, 1, 2, 3].map((i) => <path key={i} d={d([[-100 + i * 18, -200 - i * 46], [100 - i * 18, -200 - i * 46], [92 - i * 18, -246 - i * 46], [-92 + i * 18, -246 - i * 46]])} fill={i % 2 ? '#c8331f' : '#e9b04a'} stroke={OUT} strokeWidth={6} />)}
+    <path d="M -24 -384 Q 0 -440 24 -384 Z" fill="#eaa52b" stroke={OUT} strokeWidth={6} />
     {[0, 1, 2, 3].map((i) => <g key={i}>{holes([[-86 + i * 18, -222 - i * 46], [86 - i * 18, -222 - i * 46]], 14, 3.2, `s${i}`)}</g>)}
     {holes([[-96, -180], [96, -180]], 16, 3.4, 'sb')}{holes([[-140, -20], [140, -20]], 18, 3.4, 'sc')}
   </g>
@@ -197,7 +197,7 @@ const River: React.FC<{ x: number; y: number; t: number; w?: number }> = ({ x, y
   const fishX = x - w / 2 + ((t * 120) % w);
   return (
     <g>
-      <path d={d([...wave(y - 60, 0), [x + w / 2, y], [x - w / 2, y]])} fill="#3d7fb0" stroke={OUT} strokeWidth={5} />
+      <path d={d([...wave(y - 60, 0), [x + w / 2, y], [x - w / 2, y]])} fill="#3d7fb0" stroke={OUT} strokeWidth={6} />
       {holes(wave(y - 30, 1), 18, 3.4, 'rw')}
       <g transform={`translate(${fishX} ${y - 70 - Math.abs(Math.sin(t * 3)) * 50}) rotate(${Math.cos(t * 3) * -25})`}>
         <path d="M 40 0 Q 0 -26 -30 0 Q 0 26 40 0 Z M -30 0 L -54 -16 L -50 0 L -54 16 Z" fill="#f1b52e" stroke={OUT} strokeWidth={4} />{holes([[-10, 0], [26, 0]], 9, 2.6, 'f')}
