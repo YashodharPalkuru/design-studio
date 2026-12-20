@@ -36,6 +36,8 @@ const World: React.FC<{ id: string; p: Palette; ph: number; sun: Sun; hz: number
             <linearGradient id={`${id}-sky`} gradientUnits="userSpaceOnUse" x1="0" y1={hz - 720} x2="0" y2={hz}>
               <stop offset="0" stopColor={sky[0]} /><stop offset="0.35" stopColor={sky[1]} /><stop offset="0.72" stopColor={sky[2]} /><stop offset="1" stopColor={sky[3]} />
             </linearGradient>
+            <linearGradient id={`${id}-streak`} gradientUnits="userSpaceOnUse" x1="0" y1={hz} x2="0" y2={hz + 700}><stop offset="0" stopColor="#fff1cf" stopOpacity={0.75} /><stop offset="0.45" stopColor="#ffc46b" stopOpacity={0.35} /><stop offset="1" stopColor="#ffc46b" stopOpacity={0} /></linearGradient>
+            <filter id={`${id}-sblur`} x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="14 4" /></filter>
             <linearGradient id={`${id}-water`} gradientUnits="userSpaceOnUse" x1="0" y1={hz} x2="0" y2={hz + 520}>
               <stop offset="0" stopColor={wTop} /><stop offset="0.25" stopColor={wMid} /><stop offset="1" stopColor={wBot} />
             </linearGradient>
@@ -79,6 +81,8 @@ const World: React.FC<{ id: string; p: Palette; ph: number; sun: Sun; hz: number
             {/* water */}
             <rect x={-3000} y={hz} width={9000} height={3000} fill={`url(#${id}-water)`} />
             <ellipse cx={sun.x} cy={hz + 60} rx={sun.r * 1.4} ry={160} fill={`url(#${id}-glow)`} opacity={0.55} />
+            {/* the long sun streak: a soft column down the water under the sun, widening toward us */}
+            <polygon points={`${sun.x - sun.r * 0.22},${hz} ${sun.x + sun.r * 0.22},${hz} ${sun.x + sun.r * 0.7},${hz + 700} ${sun.x - sun.r * 0.7},${hz + 700}`} fill={`url(#${id}-streak)`} filter={`url(#${id}-sblur)`} opacity={0.8 + 0.1 * Math.sin(T * 1.7)} />
             {rows.map(({ y, v, k }) => Array.from({ length: 16 }, (_, j) => {
               const seed = k * 31 + j, len = (30 + 240 * rnd(seed)) * (0.35 + v * 2.2), th = 1.5 + v * 9;
               const x0 = -900 + ((rnd(seed + 7) * 3700 + Math.sin(T * 0.9 + seed) * 18 * (0.3 + v)) % 3700);
