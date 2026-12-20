@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.21.2 (2026-12-20)
+
+@studio/video-core 0.21.2.
+
+Also released: @studio/video-math 0.21.2, @studio/video-geo 0.21.2.
+
+### Changed
+- Cheriyal Scroll framed-one: four-armed god with conch and wheel, flame-petal halo, flower garland, lotus seat
+
 ## video 0.21.1 (2026-12-20)
 
 @studio/video-core 0.21.1.
