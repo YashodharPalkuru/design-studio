@@ -56,7 +56,7 @@ export const arrow = (a: Pt, b: Pt, color = '#1d1f24', bend = 0.15): Mark[] => {
 const at = (pts: Pt[], x: number, y: number, s: number): Pt[] => pts.map(([a, b]) => [x + a * s, y + b * s]);
 /** Small doodles a narrator reaches for, each a list of strokes in a 200-unit box centred on 0. */
 export const DOODLES: Record<string, Pt[][]> = {
-  bulb: [ring(0, -30, 70, 70, 30, Math.PI * 0.72, 0.85), [[-34, 34], [-30, 70], [30, 70], [34, 34]], [[-28, 88], [28, 88]], [[-20, 104], [20, 104]], [[-14, 20], [-6, -20], [6, 20], [14, -20]], [[-110, -40], [-140, -46]], [[110, -40], [140, -46]], [[-80, -110], [-100, -134]], [[80, -110], [100, -134]], [[0, -126], [0, -158]]],
+  bulb: [ring(0, -30, 70, 70, 30, Math.PI * 0.72, 0.85), [[-34, 34], [-30, 70], [30, 70], [34, 34]], [[-28, 88], [28, 88]], [[-20, 104], [20, 104]], [[-14, 34], [-22, -4]], [[14, 34], [22, -4]], Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI * 8; return [-22 + (44 * i) / 40 + Math.cos(a) * 5, -10 + Math.sin(a) * 8] as Pt; }), [[-110, -40], [-140, -46]], [[110, -40], [140, -46]], [[-80, -110], [-100, -134]], [[80, -110], [100, -134]], [[0, -126], [0, -158]]],
   phone: [[[-40, -100], [40, -100], [52, -88], [52, 88], [40, 100], [-40, 100], [-52, 88], [-52, -88], [-40, -100]], [[-36, -72], [36, -72], [36, 60], [-36, 60], [-36, -72]], [[-10, 80], [10, 80]]],
   tower: [[[-60, 100], [0, -90], [60, 100]], [[-36, 30], [36, 30]], [[-20, -20], [20, -20]], [[-46, 62], [30, 30], [-20, -20]], ring(0, -100, 16, 16, 14), ring(0, -100, 50, 50, 10, -Math.PI * 0.8, 0.3), ring(0, -100, 50, 50, 10, -Math.PI * 0.5 + 0.3, 0.3)],
   cloud: [[[-90, 40], [-110, 10], [-90, -24], [-54, -26], [-40, -60], [0, -72], [34, -54], [50, -30], [92, -30], [112, 4], [96, 40], [-90, 40]]],
@@ -68,13 +68,15 @@ export const DOODLES: Record<string, Pt[][]> = {
   house: [[[-80, 90], [-80, -10], [0, -80], [80, -10], [80, 90], [-80, 90]], [[-24, 90], [-24, 30], [24, 30], [24, 90]]],
 };
 const ANGULAR = new Set(['phone', 'battery', 'house', 'tower']);
-const doodle = (name: string, x: number, y: number, s = 1, color = '#1d1f24', w = 7): Mark[] => (DOODLES[name] ?? DOODLES.bulb).map((pts) => ({ kind: 'line', pts: at(pts, x, y, s), color, w, smooth: !ANGULAR.has(name) || pts.length > 14 }));
+/** The colour a sketch-noter floods into a doodle's main shape once it is drawn, a little off the line like a real marker. */
+const TINT: Record<string, string> = { bulb: YELLOW, phone: '#cfe0ff', cloud: '#d9e8ff', gear: '#ffd9a8', battery: '#bfeccb', clock: '#ffe7a0', coin: YELLOW, house: '#ffd2c2', person: '#ffd9c4' };
+const doodle = (name: string, x: number, y: number, s = 1, color = '#1d1f24', w = 7, tint = true): Mark[] => (DOODLES[name] ?? DOODLES.bulb).map((pts, i) => ({ kind: 'line', pts: at(pts, x, y, s), color, w, smooth: !ANGULAR.has(name) || pts.length > 14, fill: tint && i === 0 ? TINT[name] : undefined }));
 
 // ---------------------------------------------------------------- the board and the hand
 
 /** The drawing hand: a flat-shaded hand holding a marker, tip at (0, 0). */
 const Hand: React.FC<{ x: number; y: number; cap?: string; lift?: number }> = ({ x, y, cap = '#1d1f24', lift = 0 }) => (
-  <g transform={`translate(${x} ${y - lift * 30}) rotate(24)`}>
+  <g transform={`translate(${x} ${y - lift * 30}) rotate(24) scale(0.72)`}>
     <defs><filter id="hand-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={14} /></filter></defs>
     <g opacity={0.14} transform="translate(30 40)" filter="url(#hand-shadow)"><path d="M -18 -40 L 18 -40 L 22 -300 L 110 -320 L 170 -200 L 120 -90 L 18 -40 Z" fill="#000" /></g>
     <path d="M -4 0 L 4 0 L 16 -36 L -16 -36 Z" fill={cap} />
@@ -96,7 +98,7 @@ const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: stri
     if (m.kind === 'line' && u > 0) {
       const pts = m.pts, w = m.w ?? 7, path = m.smooth === false || pts.length < 3 ? pts.map(([x, y], k) => `${k ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') : blob(pts, false);
       drawn.push(<g key={i}>
-        {m.fill && u >= 1 && <path d={path} fill={m.fill} opacity={0.9} />}
+        {m.fill && u >= 1 && <path d={path} fill={m.fill} opacity={0.85 * clamp((t - clock - dur) / 0.35)} transform="translate(9 8)" style={{ mixBlendMode: 'multiply' }} />}
         <path d={path} fill="none" stroke={m.color ?? p.ink} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - u} />
       </g>);
       if (active) { pen = pointAt(pts, u); cap = m.color ?? p.ink; }
@@ -129,8 +131,8 @@ const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: stri
         <rect width={W} height={H} fill={`url(#${id}-sheen)`} />
         {/* ghosts of old wiped marker */}
         {[0, 1, 2].map((k) => <path key={k} d={`M ${200 + k * 620 + rnd(k) * 90} ${180 + rnd(k + 4) * 600} q 120 -40 260 10 t 200 -30`} fill="none" stroke="#c9ced6" strokeWidth={10} strokeLinecap="round" opacity={0.18} />)}
-        {children}
-        {drawn}
+        <defs><filter id={`${id}-ink`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={3} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={2.6} /></filter></defs>
+        <g filter={`url(#${id}-ink)`}>{children}{drawn}</g>
         {leave < 1 && <Hand x={hx} y={hy} cap={cap} lift={pen ? 0 : 1} />}
       </svg>
     </AbsoluteFill>
@@ -177,7 +179,7 @@ const CircleIt: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'Charge t
     { kind: 'text', x: W / 2, y: 500, text: title, size, anchor: 'middle', dur: 1.3 },
     { kind: 'pause', dur: 0.3 },
     { kind: 'highlight', x0: kx0 - 10, x1: kx0 + kw + 10, y: 470, h: 70 },
-    { kind: 'line', pts: ring(kx, 462, kw / 2 + 34, 84, 30, Math.PI * 0.85, 1.1), color: p.accent, w: 9, dur: 0.6 },
+    { kind: 'line', pts: ring(kx, 462, kw / 2 + 16, 74, 30, Math.PI * 0.85, 1.1), color: p.accent, w: 9, dur: 0.6 },
     ...arrow([kx + kw / 2 + 60, 560], [kx + kw / 2 + 200, 720], p.accent, -0.2),
     { kind: 'text', x: kx + kw / 2 + 220, y: 790, text: sub, size: 70, color: p.accent, anchor: 'middle' },
   ];

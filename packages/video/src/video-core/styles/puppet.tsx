@@ -26,7 +26,7 @@ const Screen: React.FC<{ t: number; lamp: number; hot?: [number, number]; childr
   <AbsoluteFill style={{ background: '#140603' }}>
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
       <defs>
-        <radialGradient id={`${id}-lamp`} cx={hot[0]} cy={hot[1]} r="0.75" gradientTransform={`translate(${hot[0]} ${hot[1]}) scale(1 1.5) translate(${-hot[0]} ${-hot[1]})`}>
+        <radialGradient id={`${id}-lamp`} cx={hot[0] + Math.sin(t * 1.7) * 0.006} cy={hot[1] + Math.sin(t * 2.3 + 1) * 0.008} r="0.75" gradientTransform={`translate(${hot[0]} ${hot[1]}) scale(1 1.5) translate(${-hot[0]} ${-hot[1]})`}>
           <stop offset="0" stopColor="#fff1c4" /><stop offset="0.28" stopColor="#ffd27a" /><stop offset="0.6" stopColor="#e88a2c" /><stop offset="0.85" stopColor="#9c3a12" /><stop offset="1" stopColor="#4a1506" />
         </radialGradient>
         <filter id={`${id}-cloth`}><feTurbulence type="fractalNoise" baseFrequency="0.9 0.02" numOctaves={2} seed={3} /><feColorMatrix type="saturate" values="0" /></filter>
@@ -34,7 +34,7 @@ const Screen: React.FC<{ t: number; lamp: number; hot?: [number, number]; childr
       </defs>
       <g clipPath={`url(#${id}-clip)`}>
         <rect x={0} y={SCREEN_TOP} width={W} height={SCREEN_BOT - SCREEN_TOP} fill={`url(#${id}-lamp)`} opacity={lamp} />
-        <rect x={0} y={SCREEN_TOP} width={W} height={SCREEN_BOT - SCREEN_TOP} filter={`url(#${id}-cloth)`} opacity={0.1} style={{ mixBlendMode: 'multiply' }} />
+        <rect x={0} y={SCREEN_TOP} width={W} height={SCREEN_BOT - SCREEN_TOP} filter={`url(#${id}-cloth)`} opacity={0.16} style={{ mixBlendMode: 'multiply' }} />
         <g style={{ mixBlendMode: 'multiply' }}>{children}</g>
         {/* the cloth seam and a soft breath of the lamp moving */}
         <line x1={W * 0.5 + Math.sin(t * 0.3) * 2} y1={SCREEN_TOP} x2={W * 0.5} y2={SCREEN_BOT} stroke="#7a2e10" strokeWidth={2} opacity={0.08 * lamp} />
@@ -70,13 +70,43 @@ const holes = (pts: Pt[], gap = 16, r = 3.4, key = 'h') => {
   let carry = 0;
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0);
-    for (let s = carry; s < L; s += gap) out.push(<circle key={`${key}${i}-${s.toFixed(0)}`} cx={x0 + ((x1 - x0) * s) / L} cy={y0 + ((y1 - y0) * s) / L} r={r} fill={HOLE} />);
+    // each hole lets the lamp through, and the thin hide round it glows a little too
+    for (let s = carry; s < L; s += gap) { const cx = x0 + ((x1 - x0) * s) / L, cy = y0 + ((y1 - y0) * s) / L; out.push(<circle key={`${key}${i}-${s.toFixed(0)}g`} cx={cx} cy={cy} r={r * 2.6} fill={HOLE} opacity={0.22} />, <circle key={`${key}${i}-${s.toFixed(0)}`} cx={cx} cy={cy} r={r * 1.25} fill={HOLE} />); }
     carry = (carry - L) % gap; if (carry < 0) carry += gap;
   }
   return out;
 };
 const arc = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n = 16): Pt[] => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
 const d = (pts: Pt[], close = true) => pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') + (close ? ' Z' : '');
+
+/**
+ * The hide itself: dyed leather is never an even colour. A slow mottle darkens the dye in patches, a fine grain runs
+ * along the skin, the cut edge throws a soft shadow on the cloth (wider the further the puppet is from it), and a puppet
+ * pulled back to the lamp goes soft.
+ */
+const Hide: React.FC<{ id: string; blur: number; gap: number }> = ({ id, blur, gap }) => (
+  <filter id={id} x="-40%" y="-40%" width="180%" height="180%" colorInterpolationFilters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves={3} seed={11} result="n" />
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.09  0 0 0 0 0.03  1.5 0 0 0 -0.64" result="mott" />
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves={1} seed={4} result="g" />
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.07  0 0 0 0 0.02  0 0 0.8 0 -0.34" result="grain" />
+    <feMerge result="marks"><feMergeNode in="mott" /><feMergeNode in="grain" /></feMerge>
+    <feComposite in="marks" in2="SourceGraphic" operator="atop" result="dyed" />
+    <feGaussianBlur in="SourceAlpha" stdDeviation={3 + gap * 0.5} result="sb" />
+    <feOffset in="sb" dx={gap} dy={gap * 0.8} result="so" />
+    <feColorMatrix in="so" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0 0.02  0 0 0 0.42 0" result="shadow" />
+    <feMerge result="all"><feMergeNode in="shadow" /><feMergeNode in="dyed" /></feMerge>
+    <feGaussianBlur in="all" stdDeviation={Math.max(0, blur)} />
+  </filter>
+);
+/** A flower of punched holes: a centre, a ring of petals and an outer ring, the motif cut into chests, hems and shields. */
+const rosette = (cx: number, cy: number, r: number, key: string) => (
+  <g key={key}>
+    <circle cx={cx} cy={cy} r={r * 0.22} fill={HOLE} />
+    {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <ellipse key={i} cx={cx + Math.cos(a) * r * 0.55} cy={cy + Math.sin(a) * r * 0.55} rx={r * 0.2} ry={r * 0.09} transform={`rotate(${(a * 180) / Math.PI} ${cx + Math.cos(a) * r * 0.55} ${cy + Math.sin(a) * r * 0.55})`} fill={HOLE} />; })}
+    {holes(arc(cx, cy, r, r, 0, Math.PI * 2, 24), (Math.PI * 2 * r) / 14, r * 0.07, `${key}o`)}
+  </g>
+);
 
 type Kind = 'hero' | 'giant' | 'sage';
 const DYES: Record<Kind, { skin: string; cloth: string; cloth2: string; crown: string }> = {
@@ -92,14 +122,23 @@ export type Pose = { arm?: number; elbow?: number; back?: number; backElbow?: nu
 const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: number; face?: 1 | -1; depth?: number; pose?: Pose; rods?: boolean }> = ({ id, kind = 'hero', x, y, s = 1, face = 1, depth = 0, pose = {}, rods = true }) => {
   const c = DYES[kind], { arm = 0.25, elbow = 0.5, back: bk = -0.15, backElbow = 0.6, step = 0, lean = 0, prop = kind === 'hero' ? 'bow' : kind === 'giant' ? 'mace' : 'none' } = pose;
   const k = 1 + depth * 0.9, blur = depth * 16, fade = 1 - depth * 0.3;
-  const leg = (a: number, key: string, shade: string) => (
-    <g key={key} transform={`translate(0 -262) rotate(${(a * 180) / Math.PI})`}>
-      <path d={d([[-24, -6], [24, -6], [18, 232], [52, 246], [50, 262], [-20, 262], [-16, 232]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
-      {holes([[0, 20], [0, 220]], 22, 3, `${key}h`)}
-      <rect x={-20} y={206} width={40} height={16} fill={c.crown} stroke={OUT} strokeWidth={3} />{holes([[-14, 214], [16, 214]], 10, 2.6, `${key}a`)}
-      <path d="M -20 0 L 20 0 L 18 40 L -18 40 Z" fill={c.cloth} stroke={OUT} strokeWidth={4} />
-    </g>
-  );
+  const leg = (a: number, key: string, shade: string) => {
+    // thigh on the hip pin, shin on a knee pin: the shin folds back as the leg swings behind, so a walk reads as a walk
+    const knee = (Math.max(0, -a) * 1.5 + 0.04) * 180 / Math.PI;
+    return (
+      <g key={key} transform={`translate(0 -262) rotate(${(a * 180) / Math.PI})`}>
+        <path d={d([[-24, -6], [24, -6], [21, 126], [-20, 126]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+        {holes([[0, 22], [0, 110]], 22, 3, `${key}h`)}
+        <g transform={`translate(0 120) rotate(${knee})`}>
+          <path d={d([[-20, -4], [21, -4], [18, 112], [52, 126], [50, 142], [-20, 142], [-16, 112]])} fill={shade} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          {holes([[0, 14], [0, 76]], 20, 3, `${key}s`)}
+          <rect x={-20} y={86} width={40} height={16} fill={c.crown} stroke={OUT} strokeWidth={3} />{holes([[-14, 94], [16, 94]], 10, 2.6, `${key}a`)}
+          <circle cx={0} cy={0} r={6} fill={OUT} />
+        </g>
+        <path d="M -20 0 L 20 0 L 18 40 L -18 40 Z" fill={c.cloth} stroke={OUT} strokeWidth={4} />
+      </g>
+    );
+  };
   const armPiece = (a: number, el: number, key: string, shade: string, hold: boolean) => {
     const ua = (a * 180) / Math.PI, fa = (el * 180) / Math.PI;
     return (
@@ -120,24 +159,31 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
   };
   const giant = kind === 'giant';
   return (
-    <g transform={`translate(${x} ${y}) scale(${face * s * k} ${s * k}) rotate(${lean * 8})`} opacity={fade} filter={blur > 0.3 ? `url(#${id}-b)` : undefined}>
-      {blur > 0.3 && <defs><filter id={`${id}-b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={blur / (s * k)} /></filter></defs>}
+    <g transform={`translate(${x} ${y}) scale(${face * s * k} ${s * k}) rotate(${lean * 8})`} opacity={fade} filter={`url(#${id}-hide)`}>
+      <defs><Hide id={`${id}-hide`} blur={blur / (s * k)} gap={2 + depth * 26} /></defs>
       {/* back limbs in a deeper dye */}
       {armPiece(bk, backElbow, 'back', giant ? '#6e1620' : '#2c7a68', false)}
       {leg(-step * 0.35, 'lb', giant ? '#6e1620' : '#2c7a68')}
       {leg(step * 0.35, 'lf', c.skin)}
       {/* halo behind the head */}
-      {!giant && <g><path d={d(arc(0, -600, 120, 120, 0, Math.PI * 2, 40))} fill={c.crown} opacity={0.35} stroke={OUT} strokeWidth={4} />{holes(arc(0, -600, 104, 104, 0, Math.PI * 2, 40), 18, 3.6, 'halo')}</g>}
+      {!giant && <g>
+        <path d={d(Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * Math.PI * 2, r = i % 2 ? 112 : 134; return [Math.cos(a) * r, -600 + Math.sin(a) * r] as Pt; }))} fill={c.crown} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+        <path d={d(arc(0, -600, 92, 92, 0, Math.PI * 2, 40))} fill={c.cloth2} stroke={OUT} strokeWidth={3} />
+        {holes(arc(0, -600, 112, 112, 0, Math.PI * 2, 40), 14, 3.4, 'halo')}{holes(arc(0, -600, 76, 76, 0, Math.PI * 2, 40), 16, 3, 'halo2')}
+      </g>}
       {/* dhoti, torso, belt */}
       <path d={d([[-76, -340], [74, -340], [104, -196], [60, -206], [20, -184], [-30, -204], [-92, -190]])} fill={c.cloth} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       <path d="M -40 -330 L -58 -200 M 0 -330 L 4 -190 M 40 -330 L 70 -204" stroke={OUT} strokeWidth={3} opacity={0.7} />
       {Array.from({ length: 9 }, (_, i) => { const x0 = -84 + i * 20, y0 = -216 + Math.sin(i) * 4; return <path key={`tri${i}`} d={`M ${x0} ${y0} L ${x0 + 10} ${y0 - 22} L ${x0 + 20} ${y0} Z`} fill={c.cloth2} stroke={OUT} strokeWidth={2} />; })}
       {holes([[-88, -206], [-30, -214], [20, -196], [60, -218], [100, -210]], 14, 3, 'hem')}
       {holes([[-60, -300], [70, -300]], 13, 2.6, 'band')}
+      {[-276, -252].map((yy, r) => <g key={`lat${r}`}>{holes([[-64 + r * 11, yy], [66, yy]], 22, 4.2, `lat${r}`)}</g>)}
+      {holes([[-46, -326], [-62, -232]], 12, 2.4, 'pl1')}{holes([[44, -326], [66, -236]], 12, 2.4, 'pl2')}
       <path d={d([[-20, -340], [0, -340], [-14, -230], [-34, -226]])} fill={c.cloth2} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
       <path d={d([[4, -340], [24, -340], [30, -250], [10, -244]])} fill={c.crown} stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
       <path d={d([[-74, -482], [70, -482], [52, -400], [58, -338], [-60, -338], [-54, -400]])} fill={c.skin} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
       <path d="M -50 -404 Q 0 -388 48 -404" fill="none" stroke={OUT} strokeWidth={3} opacity={0.6} />
+      {rosette(-14, -398, 26, 'chest')}{holes([[-60, -470], [-56, -352]], 14, 2.6, 'ribL')}
       <path d={d([[-6, -400], [6, -400], [10, -378], [0, -366], [-10, -378]])} fill={c.cloth2} stroke={OUT} strokeWidth={3} />
       <path d={d([[-74, -360], [74, -360], [76, -330], [-76, -330]])} fill={c.cloth2} stroke={OUT} strokeWidth={4} />
       {holes([[-70, -345], [72, -345]], 12, 3, 'belt')}
@@ -157,7 +203,7 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
         ? <path d={d([[-60, -590], [44, -590], [62, -650], [40, -630], [30, -700], [12, -640], [0, -730], [-12, -640], [-32, -700], [-40, -630], [-66, -660]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
         : kind === 'sage'
           ? <path d={d([[-44, -584], [32, -584], [20, -640], [-4, -676], [-30, -640]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
-          : <path d={d([[-46, -584], [36, -584], [26, -650], [8, -770], [-8, -770], [-30, -650]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />}
+          : <><path d={d([[-30, -600], [-96, -640], [-118, -704], [-80, -680], [-60, -720], [-40, -640]])} fill={c.cloth2} stroke={OUT} strokeWidth={5} strokeLinejoin="round" />{holes([[-50, -630], [-96, -680]], 12, 2.8, 'wing')}<path d={d([[-46, -584], [36, -584], [26, -650], [8, -770], [-8, -770], [-30, -650]])} fill={c.crown} stroke={OUT} strokeWidth={6} strokeLinejoin="round" /></>}
       {kind === 'hero' && <><circle cx={0} cy={-782} r={14} fill={c.cloth2} stroke={OUT} strokeWidth={4} />{holes([[-36, -606], [26, -606]], 10, 3, 'c1')}{holes([[-28, -650], [24, -650]], 10, 3, 'c2')}{holes([[-16, -700], [14, -700]], 9, 2.8, 'c3')}{holes([[0, -620], [0, -750]], 16, 3, 'c4')}</>}
       {giant && <>{holes([[-54, -608], [42, -608]], 11, 3.2, 'g1')}{holes([[-20, -630], [-4, -700], [10, -640]], 14, 3, 'g2')}</>}
       {/* front arm over the body */}
@@ -267,12 +313,13 @@ const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the fo
   const stepPh = t * 5.2;
   return (
     <Screen id="pr" t={t} lamp={lamp} hot={[0.42, 0.55]} band={<Band name={stops[cur]} u={ramp(local, 0, 0.4) * (1 - ramp(local, 2.1, 0.3))} ink={p.ink} accent={p.accent} />}>
-      {stops.map((_, i) => {
+      <defs><Hide id="pr-scen" blur={0} gap={3} /></defs>
+      <g filter="url(#pr-scen)">{stops.map((_, i) => {
         const x = pieceX(i);
         if (x < -700 || x > W + 700) return null;
         const kind = i % 3;
         return <g key={i}>{kind === 0 ? <Tree x={x} y={880} s={1.15} /> : kind === 1 ? <River x={x} y={900} t={t} w={640} /> : <Shrine x={x} y={890} s={1.2} />}</g>;
-      })}
+      })}</g>
       <Puppet id="pr-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={620} y={868 - Math.abs(Math.sin(stepPh)) * 10} s={0.82} face={1}
         pose={{ step: Math.sin(stepPh), arm: 0.25 + Math.sin(stepPh) * 0.25, elbow: 0.5, back: -0.25 - Math.sin(stepPh) * 0.2, lean: 0.1 }} />
     </Screen>
