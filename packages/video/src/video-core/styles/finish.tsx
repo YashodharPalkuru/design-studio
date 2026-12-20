@@ -47,6 +47,7 @@ export const FINISH: Record<string, Finish> = {
   'pixel-diorama': { glow: 0.4, vignette: 0.4, drift: 0.3 },
   'line-art': { drift: 0.25 },
   'painted': { paper: 0.1, vignette: 0.42, drift: 0.15, light: { x: 0.25, y: 0.2, color: '#ffe9c4', op: 0.18 } },
+  'crayon-book': { paper: 0.1, grain: 0.025, vignette: 0.14, drift: 0.2, light: { x: 0.3, y: 0.12, color: '#fff4d8', op: 0.14 } },
   'lowpoly-world': { grain: 0.04, vignette: 0.3, drift: 0.4, light: { x: 0.7, y: 0.15, color: '#fff0d0', op: 0.3 } },
 };
 /** A scene that needs its own finish over its style's (a 3D set that draws its own bloom, a lit painting). Key: style/id. */
