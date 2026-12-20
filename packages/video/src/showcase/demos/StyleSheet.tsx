@@ -24,5 +24,15 @@ PREVIEW_PROPS['heat-vision/heat-compare'] = () => ({ hero: pic('heat-phone') });
 PREVIEW_PROPS['swiss-grid/grid-chapter'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/big-number'] = () => ({ hero: pic('swiss-moon') });
 PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
+/** Storybook and theatre heroes (generated, public/styles-preview/heroes/CREDITS.md): leather puppets, scroll panels, a picture-book girl, a real hand. */
+const PUPPETS = () => ({ images: ['rama', 'hanuman', 'ravana'].map((n) => hero(`puppet-${n}`)) });
+for (const id of ['lamp-up', 'two-face', 'shadow-grow', 'long-road']) PREVIEW_PROPS[`shadow-puppet/${id}`] = PUPPETS;
+const SCROLLS = (n: string[]) => n.map((x) => staticFile(`styles-preview/heroes/scroll-${x}.jpg`));
+PREVIEW_PROPS['cheriyal-scroll/scroll-unroll'] = () => ({ images: SCROLLS(['village']) });
+PREVIEW_PROPS['cheriyal-scroll/panel-to-panel'] = () => ({ images: SCROLLS(['village', 'court', 'battle']), items: ['The village draws water at dawn', 'The king hears of the thieves', 'The thieves are driven out'] });
+const BOOK = () => ({ images: [hero('book-kid-wonder'), hero('book-elephant')] });
+PREVIEW_PROPS['crayon-book/scribble-in'] = BOOK;
+PREVIEW_PROPS['crayon-book/big-small'] = BOOK;
+for (const id of ['draw-explain', 'arrow-chain', 'circle-it', 'split-board']) PREVIEW_PROPS[`sketch-note/${id}`] = () => ({ hero: hero('sketch-hand') });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
 export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;

@@ -2,6 +2,7 @@
 // that a style holds up as a 25-40 s piece, not just as single scenes. Composition ShowcaseStyleDemo, prop `style`.
 import React from 'react';
 import { StyleScene, StyleSequence, shotStarts, SCENE_CATALOG, type SeqShot } from '../../video-core/styles/index.tsx';
+import { PREVIEW_PROPS } from './StyleSheet.tsx';
 
 const JOINS: SeqShot['join'][] = ['push', 'match', 'whip', 'dissolve'];
 
@@ -47,6 +48,7 @@ export const STORIES: Record<string, SeqShot[]> = {
 const shotsOf = (style: string) => STORIES[style] ?? demoShots(style, DEMO_ORDER[style]);
 export const demoFrames = (style: string) => Math.round(shotStarts(shotsOf(style)).total * 30);
 
+/** Scenes that take pictures get the same preview pictures in the film as in their clips. */
 export const StyleDemo: React.FC<{ style: string }> = ({ style }) => (
-  <StyleSequence shots={shotsOf(style)} render={(s) => <StyleScene scene={s.scene} props={s.props} finish={s.finish} />} />
+  <StyleSequence shots={shotsOf(style)} render={(s) => <StyleScene scene={s.scene} props={PREVIEW_PROPS[s.scene] ? { ...PREVIEW_PROPS[s.scene](), ...s.props } : s.props} finish={s.finish} />} />
 );

@@ -75,6 +75,19 @@ const doodle = (name: string, x: number, y: number, s = 1, color = '#1d1f24', w 
 // ---------------------------------------------------------------- the board and the hand
 
 /** The drawing hand: a flat-shaded hand holding a marker, tip at (0, 0). */
+/** A real hand from a picture (`hero`): a hand holding a marker, tip at 1.4% across and 71.7% down the picture. */
+const PhotoHand: React.FC<{ src: string; x: number; y: number; lift?: number }> = ({ src, x, y, lift = 0 }) => {
+  const w = 560, h = w * (827 / 846);
+  return (
+    <g transform={`translate(${x} ${y - lift * 30})`}>
+      <defs><filter id="photo-hand-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation={12} /><feOffset dx={26} dy={30} /><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0" /><feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+      <defs><linearGradient id="photo-hand-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.8" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+        <mask id="photo-hand-mask" maskContentUnits="userSpaceOnUse"><rect x={-w * 0.014} y={-h * 0.717} width={w} height={h} fill="url(#photo-hand-fade)" /></mask></defs>
+      {/* the picture's edge cuts the sleeve: it fades out instead, as if the arm ran on out of frame */}
+      <g mask="url(#photo-hand-mask)"><image href={src} x={-w * 0.014} y={-h * 0.717} width={w} height={h} filter="url(#photo-hand-shadow)" /></g>
+    </g>
+  );
+};
 const Hand: React.FC<{ x: number; y: number; cap?: string; lift?: number }> = ({ x, y, cap = '#1d1f24', lift = 0 }) => (
   <g transform={`translate(${x} ${y - lift * 30}) rotate(24) scale(0.72)`}>
     <defs><filter id="hand-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={14} /></filter></defs>
@@ -90,7 +103,7 @@ const Hand: React.FC<{ x: number; y: number; cap?: string; lift?: number }> = ({
   </g>
 );
 /** Draws marks in order from `start` (seconds into the scene); the hand rides the active mark and leaves when done. */
-const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: string; ground: string }; id: string; children?: React.ReactNode; handOff?: number }> = ({ marks, t, start = 0.25, p, id, children, handOff }) => {
+const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: string; ground: string }; id: string; children?: React.ReactNode; handOff?: number; hand?: string }> = ({ marks, t, start = 0.25, p, id, children, handOff, hand }) => {
   let clock = start, pen = null as Pt | null, cap = p.ink, last: Pt = [W + 300, H + 200];
   const drawn: React.ReactNode[] = [];
   marks.forEach((m, i) => {
@@ -133,7 +146,7 @@ const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: stri
         {[0, 1, 2].map((k) => <path key={k} d={`M ${200 + k * 620 + rnd(k) * 90} ${180 + rnd(k + 4) * 600} q 120 -40 260 10 t 200 -30`} fill="none" stroke="#c9ced6" strokeWidth={10} strokeLinecap="round" opacity={0.18} />)}
         <defs><filter id={`${id}-ink`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={2} seed={3} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={2.6} /></filter></defs>
         <g filter={`url(#${id}-ink)`}>{children}{drawn}</g>
-        {leave < 1 && <Hand x={hx} y={hy} cap={cap} lift={pen ? 0 : 1} />}
+        {leave < 1 && (hand ? <PhotoHand src={hand} x={hx} y={hy} lift={pen ? 0 : 1} /> : <Hand x={hx} y={hy} cap={cap} lift={pen ? 0 : 1} />)}
       </svg>
     </AbsoluteFill>
   );
@@ -142,7 +155,7 @@ const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: stri
 // ---------------------------------------------------------------- scenes
 
 /** Draw and explain: a title is written and underlined, then one doodle in the middle, then labels around it with arrows. */
-const DrawExplain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'How a bulb makes light', label = 'bulb', items = ['Power flows in', 'The wire gets hot', 'Hot wire glows'] }) => {
+const DrawExplain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'How a bulb makes light', label = 'bulb', items = ['Power flows in', 'The wire gets hot', 'Hot wire glows'] , hero}) => {
   const p = usePalette(SKETCH_NOTE, palette), t = useT(a0), tw = textW(title, 88);
   const spots: Array<[Pt, Pt, 'start' | 'end']> = [[[520, 420], [760, 470], 'end'], [[1400, 420], [1160, 470], 'start'], [[1400, 820], [1110, 700], 'start']];
   const marks: Mark[] = [
@@ -151,11 +164,11 @@ const DrawExplain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'How a
     ...doodle(label, W / 2, 560, 1.75, p.ink, 9),
     ...items.slice(0, 3).flatMap((s, i): Mark[] => [{ kind: 'text', x: spots[i][0][0], y: spots[i][0][1], text: s, size: 64, color: BLUE, anchor: spots[i][2] }, ...arrow([spots[i][0][0] + (spots[i][2] === 'end' ? 20 : -20), spots[i][0][1] + 24], spots[i][1], BLUE, i % 2 ? -0.18 : 0.18)]),
   ];
-  return <Board id="sd" marks={marks} t={t} p={p} />;
+  return <Board id="sd" marks={marks} t={t} p={p} hand={hero} />;
 };
 
 /** Arrow chain: three steps drawn left to right, each a doodle in a box with its words, joined by arrows. */
-const ArrowChain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title, items = ['You tap send|phone', 'The tower relays it|tower', 'Your friend\'s phone buzzes|phone'] }) => {
+const ArrowChain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title, items = ['You tap send|phone', 'The tower relays it|tower', 'Your friend\'s phone buzzes|phone'] , hero}) => {
   const p = usePalette(SKETCH_NOTE, palette), t = useT(a0);
   const steps = items.slice(0, 4).map((s) => { const [txt, d] = s.split('|'); return { txt, d: d ?? 'bulb' }; }), n = steps.length, gap = (W - 300) / n;
   const marks: Mark[] = [];
@@ -168,11 +181,11 @@ const ArrowChain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title, items = 
     if (l2) marks.push({ kind: 'text', x: cx, y: 800, text: l2, size: 60, color: BLUE, anchor: 'middle' });
     if (i < n - 1) marks.push(...arrow([cx + 170, 480], [cx + gap - 170, 480], p.accent, 0.12));
   });
-  return <Board id="sa" marks={marks} t={t} p={p} />;
+  return <Board id="sa" marks={marks} t={t} p={p} hand={hero} />;
 };
 
 /** Circle it: a sentence is written, then its key word is highlighted and ringed in red, with a note. */
-const CircleIt: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'Charge to 80%, not 100%', label = '80%', sub = 'the battery lasts years longer' }) => {
+const CircleIt: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'Charge to 80%, not 100%', label = '80%', sub = 'the battery lasts years longer' , hero}) => {
   const p = usePalette(SKETCH_NOTE, palette), t = useT(a0), size = 118, tw = textW(title, size), x0 = W / 2 - tw / 2;
   const i0 = Math.max(0, title.indexOf(label)), kx0 = x0 + textW(title.slice(0, i0), size), kw = textW(label, size), kx = kx0 + kw / 2;
   const marks: Mark[] = [
@@ -183,11 +196,11 @@ const CircleIt: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'Charge t
     ...arrow([kx + kw / 2 + 60, 560], [kx + kw / 2 + 200, 720], p.accent, -0.2),
     { kind: 'text', x: kx + kw / 2 + 220, y: 790, text: sub, size: 70, color: p.accent, anchor: 'middle' },
   ];
-  return <Board id="sc" marks={marks} t={t} p={p} />;
+  return <Board id="sc" marks={marks} t={t} p={p} hand={hero} />;
 };
 
 /** Split board: a line down the middle, two headings, then points on each side with a tick or a cross. */
-const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petrol scooter|Refuel in 2 min|Noisy|₹2.5 per km', 'Electric scooter|Charge 4 hours|Quiet|₹0.3 per km'], values = [0, 1, 0, 1, 1, 1] }) => {
+const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petrol scooter|Refuel in 2 min|Noisy|₹2.5 per km', 'Electric scooter|Charge 4 hours|Quiet|₹0.3 per km'], values = [0, 1, 0, 1, 1, 1] , hero}) => {
   const p = usePalette(SKETCH_NOTE, palette), t = useT(a0);
   const [A, B] = items.slice(0, 2).map((s) => s.split('|'));
   const marks: Mark[] = [{ kind: 'line', pts: [[W / 2, 120], [W / 2 + 4, 560], [W / 2 - 2, 960]], w: 6, dur: 0.35, smooth: false }];
@@ -203,7 +216,7 @@ const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petro
       : { kind: 'line', pts: [[x - 66, y - 44], [x - 22, y + 2]], color: p.accent, w: 9, dur: 0.12 }, ...(good ? [] : [{ kind: 'line', pts: [[x - 22, y - 44], [x - 66, y + 2]], color: p.accent, w: 9, dur: 0.12 } as Mark]));
     marks.push({ kind: 'text', x, y, text: s, size: 62 });
   });
-  return <Board id="ss" marks={marks} t={t} p={p} />;
+  return <Board id="ss" marks={marks} t={t} p={p} hand={hero} />;
 };
 
 export const SKETCH_LOOKS = [SKETCH_NOTE];

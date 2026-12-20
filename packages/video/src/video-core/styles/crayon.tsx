@@ -5,7 +5,7 @@
 // second) so the page is never dead; things arrive with a bounce. The signature move is wax resist: a drawing in white
 // crayon hides on the page until a watercolour wash sweeps over it and the wax pushes the paint away.
 import React, { useLayoutEffect, useRef } from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img } from 'remotion';
 import { type Look, type SceneProps, W, H, back, clamp, inOut, lerp, ramp as tramp, useT, usePalette } from './shared.tsx';
 import { type Ctx, type RGB, type Rand, css, hex, mix, noise2, seeded, val } from './paint.ts';
 import { HUMANIST } from './type.ts';
@@ -66,6 +66,21 @@ const lay = (c: Ctx, layer: HTMLCanvasElement, k = 1) => {
   const l = layer.getContext('2d')!;
   l.globalCompositeOperation = 'destination-out'; l.globalAlpha = k; l.drawImage(tooth(), 0, 0); l.globalAlpha = 1; l.globalCompositeOperation = 'source-over';
   c.globalCompositeOperation = 'multiply'; c.drawImage(layer, 0, 0); c.globalCompositeOperation = 'source-over';
+};
+
+/**
+ * A picture-book drawing from a picture (`images`: the child, then the big animal), laid on the paper with multiply so
+ * the paper shows through its whites, and coloured in from one side as if the crayon were still going. Bottom-centre
+ * at (x, y), `h` tall; `u` 0..1 is how much is coloured in; `bob` and `tilt` give it life once it is there.
+ */
+const Picture: React.FC<{ src: string; x: number; y: number; h: number; u: number; bob?: number; tilt?: number }> = ({ src, x, y, h, u, bob = 0, tilt = 0 }) => {
+  if (u <= 0) return null;
+  const edge = -14 + clamp(u) * 128, mask = `linear-gradient(115deg, #000 ${edge}%, transparent ${edge + 14}%)`;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y - h + bob, height: h, transform: `translateX(-50%) rotate(${tilt}deg)`, transformOrigin: '50% 100%', mixBlendMode: 'multiply', WebkitMaskImage: mask, maskImage: mask }}>
+      <Img src={src} style={{ height: h, width: 'auto', display: 'block' }} />
+    </div>
+  );
 };
 
 // ---------------------------------------------------------------- crayon marks
@@ -258,7 +273,7 @@ const thingOf = (s?: string): Thing => { const k = (s ?? '').toLowerCase(); retu
 // ---------------------------------------------------------------- scenes
 
 /** Scribble in: a whole picture draws itself, sky to grass, house, tree, a child who waves; the title is written last. */
-const ScribbleIn: React.FC<SceneProps> = ({ palette, at = 0, title = 'A sunny day' }) => {
+const ScribbleIn: React.FC<SceneProps> = ({ palette, at = 0, title = 'A sunny day', images }) => {
   const p = usePalette(CRAYON_BOOK, palette), t = useT(at), boil = boilOf(t), ink = hex(p.ink);
   return (
     <AbsoluteFill style={{ background: p.ground }}>
@@ -275,11 +290,12 @@ const ScribbleIn: React.FC<SceneProps> = ({ palette, at = 0, title = 'A sunny da
         [[180, 960, BOX.red], [330, 1010, BOX.purple], [930, 990, BOX.pink], [1720, 980, BOX.blue], [1820, 1040, BOX.red]].forEach(([fx, fy, col], i) => flowerAt(L, fx as number, fy as number, 1, col as RGB, tramp(t, 3.3 + i * 0.12, 0.5), boil, 600 + i * 11));
         houseAt(L, 640, 560, 1, tramp(t, 1.1, 1.4, inOut), boil);
         treeAt(L, 1180, 870, 1, tramp(t, 1.9, 1.2, inOut), boil, Math.sin(t * 1.6));
-        childAt(L, 1460, 880, 1, tramp(t, 2.6, 1.0, inOut), boil, clamp(t - 3.8) > 0 ? 0.5 + 0.5 * Math.sin((t - 3.8) * 7) : 0);
+        if (!images?.[0]) childAt(L, 1460, 880, 1, tramp(t, 2.6, 1.0, inOut), boil, clamp(t - 3.8) > 0 ? 0.5 + 0.5 * Math.sin((t - 3.8) * 7) : 0);
         for (let i = 0; i < 3; i++) birdAt(L, 820 + i * 150 + t * 30, 110 + i * 45, 1 - i * 0.15, Math.sin(t * 8 + i * 2), tramp(t, 3.0 + i * 0.15, 0.3), boil);
         words(L, title, 130, 190, 128, ink, seeded(73 + boil), tramp(t, 4.0, 1.0, (x) => x));
         lay(c, sheet('crayon-layer'));
       }} />
+      {images?.[0] && <Picture src={images[0]} x={1470} y={905} h={460} u={tramp(t, 2.6, 1.1, inOut)} bob={-Math.abs(Math.sin(Math.max(0, t - 3.8) * 3.2)) * 14} tilt={Math.sin(t * 1.7) * 1.5} />}
     </AbsoluteFill>
   );
 };
@@ -369,7 +385,7 @@ const WashReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Stars come
 };
 
 /** Big and small: two animals draw in side by side, then the words BIG and small land under them (big and small). */
-const BigSmall: React.FC<SceneProps> = ({ palette, at = 0, items = ['Elephant|BIG', 'Mouse|small'] }) => {
+const BigSmall: React.FC<SceneProps> = ({ palette, at = 0, items = ['Elephant|BIG', 'Mouse|small'], images }) => {
   const p = usePalette(CRAYON_BOOK, palette), t = useT(at), boil = boilOf(t), accent = hex(p.accent), ink = hex(p.ink);
   const [, bigWord = 'BIG'] = (items[0] ?? '').split('|'), [, smallWord = 'small'] = (items[1] ?? '').split('|');
   return (
@@ -380,7 +396,8 @@ const BigSmall: React.FC<SceneProps> = ({ palette, at = 0, items = ['Elephant|BI
         line(L, wobble([[120, 830], [W - 120, 830]], 2 + boil, 5, 16), 10, BOX.green, R, tramp(t, 0, 0.5));
         // the elephant
         const u = tramp(t, 0.2, 1.6, inOut), ex = 700, ey = 560, trunkLift = tramp(t, 3.1, 0.4, back) * (1 - tramp(t, 4.0, 0.5));
-        for (const lx of [-150, -60, 60, 150]) shape(L, [[ex + lx - 34, ey + 90], [ex + lx + 34, ey + 90], [ex + lx + 32, ey + 270], [ex + lx - 32, ey + 270]], BOX.grey, BOX.greyDark, 160 + lx, boil, ramp1(u, 0.1, 0.4), ramp1(u, 0.2, 0.5), 9, { angle: 1.4 });
+        if (!images?.[1]) for (const lx of [-150, -60, 60, 150]) shape(L, [[ex + lx - 34, ey + 90], [ex + lx + 34, ey + 90], [ex + lx + 32, ey + 270], [ex + lx - 32, ey + 270]], BOX.grey, BOX.greyDark, 160 + lx, boil, ramp1(u, 0.1, 0.4), ramp1(u, 0.2, 0.5), 9, { angle: 1.4 });
+        if (!images?.[1]) {
         shape(L, circle(ex, ey, 250, 170), BOX.grey, BOX.greyDark, 161, boil, ramp1(u, 0, 0.35), ramp1(u, 0.1, 0.55), 11, { gap: 17 });
         line(L, wobble([[ex - 250, ey - 20], [ex - 300, ey + 60], [ex - 290, ey + 120]], 3 + boil, 3, 10), 9, BOX.greyDark, R, ramp1(u, 0.4, 0.55));
         const hx = ex + 250, hy = ey - 90;
@@ -391,6 +408,7 @@ const BigSmall: React.FC<SceneProps> = ({ palette, at = 0, items = ['Elephant|BI
         shape(L, circle(hx - 90, hy + 10, 90, 120, 30), BOX.pink, BOX.greyDark, 163, boil, ramp1(u, 0.5, 0.75), ramp1(u, 0.55, 0.85), 9, { gap: 14, alpha: 0.6 });
         shape(L, circle(hx + 40, hy - 30, 12), BOX.black, BOX.black, 164, boil, ramp1(u, 0.8, 0.9), ramp1(u, 0.8, 0.95), 5, { gap: 6 });
         if (trunkLift > 0.3) for (let i = 0; i < 3; i++) line(L, wobble([[tip[0] + 30, tip[1] - 30 - i * 30], [tip[0] + 90 + i * 10, tip[1] - 60 - i * 40]], i + boil, 3, 8), 8, accent, R, clamp((trunkLift - 0.3) * 2));
+        }
         // the mouse
         const m = tramp(t, 1.5, 0.9, inOut), hop = Math.max(0, Math.sin((t - 3.9) * 10)) * 26 * (t > 3.9 && t < 4.6 ? 1 : 0), mx = 1500, my = 790 - hop;
         line(L, wobble([[mx - 60, my + 10], [mx - 120, my - 10], [mx - 150, my + 20]], 7 + boil, 2, 8), 6, BOX.pink, R, ramp1(m, 0.6, 0.9));
@@ -402,6 +420,7 @@ const BigSmall: React.FC<SceneProps> = ({ palette, at = 0, items = ['Elephant|BI
         bounce(L, 1500, 960, tramp(t, 3.3, 0.45, (v) => v), () => words(L, smallWord, 1500, 960, 56, ink, seeded(181 + boil), 1, 'center', 700));
         lay(c, sheet('crayon-layer'));
       }} />
+      {images?.[1] && <Picture src={images[1]} x={760} y={846} h={470} u={tramp(t, 0.2, 1.6, inOut)} bob={-Math.abs(Math.sin(Math.max(0, t - 3.1) * 2.4)) * 10} tilt={tramp(t, 3.1, 0.4, back) * (1 - tramp(t, 4.0, 0.5)) * -3} />}
     </AbsoluteFill>
   );
 };

@@ -84,10 +84,10 @@ const d = (pts: Pt[], close = true) => pts.map(([x, y], i) => `${i ? 'L' : 'M'} 
  * along the skin, the cut edge throws a soft shadow on the cloth (wider the further the puppet is from it), and a puppet
  * pulled back to the lamp goes soft.
  */
-const Hide: React.FC<{ id: string; blur: number; gap: number }> = ({ id, blur, gap }) => (
+const Hide: React.FC<{ id: string; blur: number; gap: number; mottle?: number }> = ({ id, blur, gap, mottle = 1 }) => (
   <filter id={id} x="-40%" y="-40%" width="180%" height="180%" colorInterpolationFilters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves={3} seed={11} result="n" />
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.09  0 0 0 0 0.03  1.5 0 0 0 -0.64" result="mott" />
+    <feColorMatrix in="n" type="matrix" values={`0 0 0 0 0.24  0 0 0 0 0.09  0 0 0 0 0.03  ${1.5 * mottle} 0 0 0 ${-0.64 * mottle - (1 - mottle) * 0.5}`} result="mott" />
     <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves={1} seed={4} result="g" />
     <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.07  0 0 0 0 0.02  0 0 0.8 0 -0.34" result="grain" />
     <feMerge result="marks"><feMergeNode in="mott" /><feMergeNode in="grain" /></feMerge>
@@ -215,6 +215,23 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
   );
 };
 
+/**
+ * A painted leather puppet from a picture (`images` on the scenes: hero, ally, foe), cut out on a clear ground with its
+ * rod. It gets the same hide, cloth shadow and lamp blur as the drawn puppets; being one piece, it acts with the whole
+ * body as puppeteers do: it dips, rocks, leans in and bounces along. `native` is the way the picture faces (0 front on).
+ */
+const PicturePuppet: React.FC<{ id: string; src: string; x: number; y: number; h: number; face?: 1 | -1; native?: -1 | 0 | 1; depth?: number; lean?: number }> = ({ id, src, x, y, h, face = 1, native = 1, depth = 0, lean = 0 }) => {
+  const k = 1 + depth * 0.9, flip = native !== 0 && native !== face ? -1 : 1;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${lean * 8 * face}) scale(${flip * k} ${k})`} opacity={1 - depth * 0.3} filter={`url(#${id}-hide)`}>
+      <defs><Hide id={`${id}-hide`} blur={(depth * 16) / k} gap={2 + depth * 26} mottle={0} /></defs>
+      <image href={src} x={-h / 2} y={-h * 0.94} width={h} height={h} preserveAspectRatio="xMidYMax meet" />
+    </g>
+  );
+};
+/** Which way each picture in `images` faces: the hero and ally in profile facing right, the foe front on. */
+const NATIVE: Array<-1 | 0 | 1> = [1, 1, 0];
+
 // ---------------------------------------------------------------- scenery pieces (also punched leather)
 
 const Tree: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
@@ -255,21 +272,23 @@ const River: React.FC<{ x: number; y: number; t: number; w?: number }> = ({ x, y
 // ---------------------------------------------------------------- scenes
 
 /** Lamp up: the lamp catches, the screen warms, and a puppet comes from the lamp's blur to press sharp on the cloth and bless. */
-const LampUp: React.FC<SceneProps> = ({ palette, at = 0, title = 'The prince sets out', sub, cast }) => {
+const LampUp: React.FC<SceneProps> = ({ palette, at = 0, title = 'The prince sets out', sub, cast, images }) => {
   const p = usePalette(SHADOW_PUPPET, palette), t = useT(at);
   const on = ramp(t, 0.1, 1.1, inOut), lamp = lampAt(t, on) * (t < 0.6 ? 0.6 + 0.4 * Math.abs(Math.sin(t * 23)) : 1);
   const press = ramp(t, 1.0, 1.5, inOut), depth = 1 - press, bless = ramp(t, 2.7, 0.5, back);
   const bob = Math.sin(t * 2.2) * 4 * press;
   return (
     <Screen id="pl" t={t} lamp={lamp} band={<Band name={title} line={sub} u={ramp(t, 3.1, 0.7)} ink={p.ink} accent={p.accent} />}>
-      <Puppet id="pl-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={lerp(1180, W / 2 + 40, press)} y={860 + bob} s={0.95} face={-1} depth={depth}
-        pose={{ prop: 'none', arm: lerp(0.2, 1.75, bless), elbow: lerp(0.5, 0.9, bless), back: -0.12 + Math.sin(t * 1.3) * 0.05, step: Math.sin(t * 1.4) * 0.12 * (1 - press) }} />
+      {images?.[0]
+        ? <PicturePuppet id="pl-h" src={images[0]} x={lerp(1180, W / 2 + 40, press)} y={880 + bob - bless * 14} h={800} face={-1} native={NATIVE[0]} depth={depth} lean={bless * 0.35 + Math.sin(t * 1.3) * 0.04} />
+        : <Puppet id="pl-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={lerp(1180, W / 2 + 40, press)} y={860 + bob} s={0.95} face={-1} depth={depth}
+        pose={{ prop: 'none', arm: lerp(0.2, 1.75, bless), elbow: lerp(0.5, 0.9, bless), back: -0.12 + Math.sin(t * 1.3) * 0.05, step: Math.sin(t * 1.4) * 0.12 * (1 - press) }} />}
     </Screen>
   );
 };
 
 /** Two face each other: a hero and a giant trade lines; whoever speaks leans in and works their arm. */
-const TwoFace: React.FC<SceneProps> = ({ palette, at = 0, items = ['The prince|Give back what you took.', 'The giant|Never. It is mine now.', 'The prince|Then we fight at dawn.'] }) => {
+const TwoFace: React.FC<SceneProps> = ({ palette, at = 0, items = ['The prince|Give back what you took.', 'The giant|Never. It is mine now.', 'The prince|Then we fight at dawn.'], images }) => {
   const p = usePalette(SHADOW_PUPPET, palette), t = useT(at), lamp = lampAt(t);
   const lines = items.slice(0, 4).map((s) => { const [n, l] = s.split('|'); return { n, l: l ?? '' }; });
   const per = 5.4 / Math.max(1, lines.length), cur = Math.min(lines.length - 1, Math.floor(Math.max(0, t - 0.3) / per)), local = t - 0.3 - cur * per;
@@ -279,14 +298,16 @@ const TwoFace: React.FC<SceneProps> = ({ palette, at = 0, items = ['The prince|G
   const line = lines[cur];
   return (
     <Screen id="pt" t={t} lamp={lamp} hot={[0.5, 0.5]} band={<Band name={line?.n} line={line?.l} u={ramp(local, 0.05, 0.4)} ink={p.ink} accent={p.accent} align={cur % 2 ? 'end' : 'start'} x={cur % 2 ? W - 140 : 140} />}>
-      <Puppet id="pt-a" kind="hero" x={560 + L * 40} y={865 + Math.sin(t * 2) * 3} s={0.9} face={1} pose={{ arm: 0.5 + speak(0) * 0.9, elbow: 0.6 + speak(0) * 0.6, lean: L * 0.25, back: -0.1 }} />
-      <Puppet id="pt-b" kind="giant" x={1360 - R * 40} y={865 + Math.sin(t * 2 + 1) * 3} s={0.98} face={-1} pose={{ arm: 0.7 + speak(1) * 0.8, elbow: 0.5 + speak(1) * 0.7, lean: R * 0.25, back: -0.2 }} />
+      {images?.[0] ? <PicturePuppet id="pt-a" src={images[0]} x={560 + L * 40} y={890 + Math.sin(t * 2) * 3 - speak(0) * 16} h={760} face={1} native={NATIVE[0]} lean={L * 0.25 + speak(0) * 0.08} />
+        : <Puppet id="pt-a" kind="hero" x={560 + L * 40} y={865 + Math.sin(t * 2) * 3} s={0.9} face={1} pose={{ arm: 0.5 + speak(0) * 0.9, elbow: 0.6 + speak(0) * 0.6, lean: L * 0.25, back: -0.1 }} />}
+      {images?.[2] ? <PicturePuppet id="pt-b" src={images[2]} x={1360 - R * 40} y={890 + Math.sin(t * 2 + 1) * 3 - speak(1) * 16} h={800} face={-1} native={NATIVE[2]} lean={R * 0.25 + speak(1) * 0.08} />
+        : <Puppet id="pt-b" kind="giant" x={1360 - R * 40} y={865 + Math.sin(t * 2 + 1) * 3} s={0.98} face={-1} pose={{ arm: 0.7 + speak(1) * 0.8, elbow: 0.5 + speak(1) * 0.7, lean: R * 0.25, back: -0.2 }} />}
     </Screen>
   );
 };
 
 /** Shadow grows: a giant rises huge and soft from the lamp, then slams onto the cloth sharp and towering; the hero recoils. */
-const ShadowGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Then the giant woke', sub }) => {
+const ShadowGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Then the giant woke', sub, images }) => {
   const p = usePalette(SHADOW_PUPPET, palette), t = useT(at);
   const rise = ramp(t, 0.4, 1.8, inOut), slam = ramp(t, 2.6, 0.35, easeOut), depth = 1 - slam;
   const shake = t > 2.95 && t < 3.4 ? Math.sin(t * 90) * 6 * (3.4 - t) : 0;
@@ -295,16 +316,18 @@ const ShadowGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Then the g
   return (
     <Screen id="pg" t={t} lamp={lamp} hot={[0.4, 0.55]} band={<Band name={title} line={sub} u={ramp(t, 3.3, 0.6)} ink={p.ink} accent={p.accent} />}>
       <g transform={`translate(${shake} 0)`}>
-        <Puppet id="pg-h" kind="hero" x={430 - recoil * 60} y={870} s={0.62} face={1} pose={{ arm: 0.4 + recoil * 1.0, elbow: 0.6, lean: -recoil * 0.4, back: -0.2 }} />
-        <Puppet id="pg-g" kind="giant" x={lerp(1500, 1250, slam)} y={lerp(1500, 900, rise) + Math.sin(t * 1.6) * 6} s={lerp(1.05, 1.18, slam)} face={-1} depth={depth}
-          pose={{ arm: lerp(0.2, 1.4, slam), elbow: lerp(0.4, 1.1, slam), back: 0.3 }} />
+        {images?.[0] ? <PicturePuppet id="pg-h" src={images[0]} x={430 - recoil * 60} y={890} h={520} face={1} native={NATIVE[0]} lean={-recoil * 0.4} />
+          : <Puppet id="pg-h" kind="hero" x={430 - recoil * 60} y={870} s={0.62} face={1} pose={{ arm: 0.4 + recoil * 1.0, elbow: 0.6, lean: -recoil * 0.4, back: -0.2 }} />}
+        {images?.[2] ? <PicturePuppet id="pg-g" src={images[2]} x={lerp(1500, 1250, slam)} y={lerp(1600, 960, rise) + Math.sin(t * 1.6) * 6} h={lerp(900, 980, slam)} face={-1} native={NATIVE[2]} depth={depth} lean={-slam * 0.1} />
+          : <Puppet id="pg-g" kind="giant" x={lerp(1500, 1250, slam)} y={lerp(1500, 900, rise) + Math.sin(t * 1.6) * 6} s={lerp(1.05, 1.18, slam)} face={-1} depth={depth}
+          pose={{ arm: lerp(0.2, 1.4, slam), elbow: lerp(0.4, 1.1, slam), back: 0.3 }} />}
       </g>
     </Screen>
   );
 };
 
 /** The long road: a puppet walks on the spot while the places of the story slide past on the cloth, each named. */
-const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the forest', 'Across the river', 'To the temple'], cast }) => {
+const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the forest', 'Across the river', 'To the temple'], cast, images }) => {
   const p = usePalette(SHADOW_PUPPET, palette), t = useT(at), lamp = lampAt(t);
   const speed = 330, scroll = t * speed, stops = items.slice(0, 3);
   const pieceX = (i: number) => 1500 + i * 760 - scroll;
@@ -320,8 +343,9 @@ const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the fo
         const kind = i % 3;
         return <g key={i}>{kind === 0 ? <Tree x={x} y={880} s={1.15} /> : kind === 1 ? <River x={x} y={900} t={t} w={640} /> : <Shrine x={x} y={890} s={1.2} />}</g>;
       })}</g>
-      <Puppet id="pr-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={620} y={868 - Math.abs(Math.sin(stepPh)) * 10} s={0.82} face={1}
-        pose={{ step: Math.sin(stepPh), arm: 0.25 + Math.sin(stepPh) * 0.25, elbow: 0.5, back: -0.25 - Math.sin(stepPh) * 0.2, lean: 0.1 }} />
+      {images?.[1] ? <PicturePuppet id="pr-h" src={images[1]} x={620} y={860 - Math.abs(Math.sin(stepPh * 0.5)) * 70} h={640} face={1} native={NATIVE[1]} lean={0.15 + Math.cos(stepPh * 0.5) * 0.12} />
+        : <Puppet id="pr-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={620} y={868 - Math.abs(Math.sin(stepPh)) * 10} s={0.82} face={1}
+        pose={{ step: Math.sin(stepPh), arm: 0.25 + Math.sin(stepPh) * 0.25, elbow: 0.5, back: -0.25 - Math.sin(stepPh) * 0.2, lean: 0.1 }} />}
     </Screen>
   );
 };
