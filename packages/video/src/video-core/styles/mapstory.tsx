@@ -253,7 +253,7 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
   let k = 0; const starts = order.map((o) => { const s = k; k += Math.ceil(o.v / unit); return s; });
   const beat = 0.34, grow0 = 1.0;
   const swing = ramp(t, 0, 1.0, inOut);
-  const cam = { target: [geo(f, -123.5, 48.95)[0], 12, geo(f, -123.5, 48.95)[1]] as [number, number, number], dist: lerp(230, 185, swing) - 4 * ramp(t, 1, 4, (u) => clamp(u)), yaw: lerp(-25, 0, swing), pitch: lerp(38, 15, swing), fov: 34 };
+  const cam = { target: [geo(f, -123.5, 48.78)[0], 12, geo(f, -123.5, 48.78)[1]] as [number, number, number], dist: lerp(230, 185, swing) - 4 * ramp(t, 1, 4, (u) => clamp(u)), yaw: lerp(-25, 0, swing), pitch: lerp(38, 15, swing), fov: 34 };
   const view = viewOf(cam), sun = sunDir(215, 20);
   const landed = grow0 + k * beat;
   return (
@@ -268,12 +268,14 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
           const hh = (whole + (whole < Math.floor(full) || shown >= full ? settle * (shown >= full ? full - whole : 1) : settle)) * slabH;
           const [bx, by] = project(view, [x, y0, z]), [tx, ty] = project(view, [x, y0 + Math.max(hh, 0.01), z]);
           const vOn = ramp(t, landed + 0.05, 0.35);
+          // the number clears the box's whole top face, the name clears its front edge
+          const topY = Math.min(...[-4.5, 4.5].flatMap((dx) => [-4.5, 4.5].map((dz) => project(view, [x + dx, y0 + Math.max(hh, 0.01), z + dz])[1]))), [, frontY] = project(view, [x, y0, z + 4.5]);
           return <g key={o.n}>
             <ellipse cx={bx} cy={by} rx={42} ry={12} fill={C.data} opacity={0.45} filter="url(#pl-g)" />
             {hh > 0 && <Pillar view={view} x={x} z={z} y0={y0} h={hh} s={4.5} />}
             {Array.from({ length: Math.min(whole, Math.floor(full)) }, (_, s) => { const [lx1, ly] = project(view, [x - 4.5, y0 + (s + 1) * slabH, z + 4.5]), [lx2] = project(view, [x + 4.5, y0 + (s + 1) * slabH, z + 4.5]); return <line key={s} x1={lx1} x2={lx2} y1={ly} y2={ly} stroke="#7a3d0c" strokeWidth={3} opacity={0.7} />; })}
-            <text x={tx} y={ty - 24} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={64} fill="#fff5e4" opacity={vOn}>{o.v.toLocaleString('en-US')}</text>
-            <text x={bx} y={by + 62} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.06em" fill="#f3efe6" opacity={ramp(t, 0.8 + j * 0.2, 0.4)}>{o.n}</text>
+            <text x={tx} y={topY - 22} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={64} fill="#fff5e4" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={vOn}>{o.v.toLocaleString('en-US')}</text>
+            <text x={bx} y={Math.max(by, frontY) + 56} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.06em" fill="#f3efe6" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={ramp(t, 0.8 + j * 0.2, 0.4)}>{o.n}</text>
           </g>;
         })}
         <Scrim h={420} op={0.6} />
