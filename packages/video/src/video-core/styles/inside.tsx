@@ -33,9 +33,9 @@ const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; ce
         {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 70} L ${x} ${y} L ${x + sx * 70} ${y}`} />)}
         {centre && <path d={`M ${W / 2 - 34} ${H / 2} h 22 M ${W / 2 + 12} ${H / 2} h 22 M ${W / 2} ${H / 2 - 34} v 22 M ${W / 2} ${H / 2 + 12} v 22`} strokeWidth={3} />}
       </g>
-      <g fontFamily={MONO} fontSize={28} fill={ink} opacity={0.85}>
+      <g fontFamily={MONO} fontSize={40} fill={ink} stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={0.9}>
         {centre && <text x={W - 100} y={H - 90} textAnchor="end">{`ε 0.95  ·  25 Hz  ·  MAX ${max.toFixed(1)}°`}</text>}
-        <circle cx={W - 300} cy={118} r={10} fill="#ff3b30" opacity={f % 12 < 8 ? 1 : 0.2} /><text x={W - 280} y={128}>{'REC'}</text>
+        <circle cx={W - 360} cy={114} r={12} fill="#ff3b30" opacity={f % 12 < 8 ? 1 : 0.2} /><text x={W - 336} y={128}>{'REC'}</text>
         <text x={W - 100} y={128} textAnchor="end">{`00:${String(Math.floor(t)).padStart(2, '0')}`}</text>
       </g>
     </g>
@@ -70,11 +70,11 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
       </g>
       {items.map((it, i) => { const [x, y] = spots[i] ?? spots[0], on = ramp(t, 1.6 + i * 0.4, 0.3);
         return <g key={i} opacity={on}><circle cx={x} cy={y} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={x - 46} x2={x + 46} y1={y} y2={y} stroke={p.ink} strokeWidth={3} /><line y1={y - 46} y2={y + 46} x1={x} x2={x} stroke={p.ink} strokeWidth={3} />
-          <rect x={x + 50} y={y - 96} width={300} height={90} fill="#000" opacity={0.6} />
-          <text x={x + 70} y={y - 60} fontFamily={MONO} fontWeight={700} fontSize={30} fill={p.ink}>{it}</text>
-          <text x={x + 70} y={y - 20} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
+          <rect x={x + 50} y={y - 132} width={340} height={126} fill="#000" opacity={0.6} />
+          <text x={x + 70} y={y - 86} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{it}</text>
+          <text x={x + 70} y={y - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
       <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
-        <text x={-14} y={14} textAnchor="end" fontFamily={MONO} fontSize={28} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={28} fill={p.ink}>20°</text></g>
+        <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>20°</text></g>
       <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
       <ThermalCam id="hv-cam" t={t} ink={p.ink} max={20 + 72 * warm} />
     </Stage>
@@ -96,11 +96,11 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
           <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined}>
             <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
             <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" /></g>
-          <text x={x} y={190} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
+          <text x={x} y={212} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
           <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
         </g>; })}
       </g>
-      <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
+      <text x={110} y={118} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
       <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
     </Stage>
   );
