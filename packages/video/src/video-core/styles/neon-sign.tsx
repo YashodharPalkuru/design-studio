@@ -197,8 +197,25 @@ const Wet: React.FC<{ kerb: number; children: React.ReactNode; t: number; x0: nu
   );
 };
 /** A street scene: facade, signs on it, their reflections; `cam` pans the street (signs and wall never move). */
-const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number; zoom?: number; kerb?: number; x0?: number; x1?: number }> = ({ signs, t, camX = 0, camY = 0, zoom = 1, kerb = 760, x0 = -400, x1 = 3600 }) => {
-  const world = (<><Facade x0={x0} x1={x1} kerb={kerb} />{signs.map((s, i) => <SignBoard key={i} s={s} />)}</>);
+/** A passer-by under an umbrella: a silhouette on the pavement, its edge lit by the nearest sign, so the street has a person in it. */
+const Walker: React.FC<{ x: number; kerb: number; t: number; rim: string }> = ({ x, kerb, t, rim }) => {
+  const ph = t * 5.2, sw = Math.sin(ph) * 16, bob = Math.abs(Math.sin(ph)) * 5;
+  return (
+    <g transform={`translate(${x} ${kerb - bob}) scale(0.56)`}>
+      <path d={`M -8 -150 L ${-8 + sw} -2 M 8 -150 L ${8 - sw} -2`} stroke="#050407" strokeWidth={20} strokeLinecap="round" />
+      <path d="M -34 -290 Q -40 -200 -30 -140 L 30 -140 Q 40 -200 34 -290 Q 0 -306 -34 -290 Z" fill="#050407" />
+      <circle cx={0} cy={-318} r={24} fill="#050407" />
+      <line x1={18} y1={-250} x2={18} y2={-372} stroke="#050407" strokeWidth={6} />
+      <path d="M -112 -362 Q 18 -470 148 -362 Z" fill="#050407" stroke={rim} strokeWidth={4} strokeOpacity={0.85} />
+      <path d="M -34 -290 Q -40 -200 -30 -140" fill="none" stroke={rim} strokeWidth={3} strokeOpacity={0.6} />
+    </g>
+  );
+};
+
+const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number; zoom?: number; kerb?: number; x0?: number; x1?: number; walker?: number }> = ({ signs, t, camX = 0, camY = 0, zoom = 1, kerb = 760, x0 = -400, x1 = 3600, walker }) => {
+  const near = walker === undefined ? undefined : signs.reduce((b, s) => { const L = (q: Sign) => (typeof q.lit === 'number' ? q.lit : 0.5); return Math.abs(s.x - walker) * (1.2 - L(s)) < Math.abs(b.x - walker) * (1.2 - L(b)) ? s : b; }, signs[0]);
+  const world = (<><Facade x0={x0} x1={x1} kerb={kerb} />{signs.map((s, i) => <SignBoard key={i} s={s} />)}
+    {walker !== undefined && near && <Walker x={walker} kerb={kerb} t={t} rim={near.color} />}</>);
   return (
     <Stage bg={N.night}>
       <Defs />
@@ -231,7 +248,7 @@ const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA
   const camFor = (i: number) => (i === 0 ? xs[0] - W / 2 + Math.min(300, ws[0] / 2) : (xs[i - 1] - ws[i - 1] / 2 + xs[i] + ws[i] / 2) / 2 - W / 2);
   const ft = (t - 1.0) / beat, i0 = Math.floor(clamp(ft, 0, n - 1)), i1 = Math.min(n - 1, i0 + 1);
   const camX = t < 1.0 ? lerp(camFor(0) - 120, camFor(0), inOut(t)) : lerp(camFor(i0), camFor(i1), inOut(clamp(ft - i0)));
-  return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} />;
+  return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} walker={lerp(xs[0] - 260, xs[n - 1] - ws[n - 1] / 2 - 160, clamp(t / 5.5))} />;
 };
 
 /** Crack and drain: a full sign lit; a flash and a gap in the tube; it pales; the glow retreats one section per beat. */
