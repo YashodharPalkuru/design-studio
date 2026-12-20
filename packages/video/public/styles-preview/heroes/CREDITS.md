@@ -14,3 +14,9 @@ For the four storybook and theatre styles (generated with Google Gemini image ge
 - `book-kid-{walk,wonder,sit}.png`, `book-elephant.png` (Crayon Book): one girl in three poses and a baby elephant, crayon and watercolour.
 - `puppet-{rama,hanuman,ravana}.png` (Shadow Puppet): painted leather puppets in the Tholu Bommalata manner, lit from behind.
 - `scroll-{court,village,battle}.jpg` (Cheriyal Scroll): three painted panels in the Cheriyal scroll manner.
+
+Batch 2 (generated with Google Gemini image generation, keyed with `scripts/hero-cutout.mjs`, enclosed white holes cleared by a second pass; preview-only):
+- `cheriyal-{god,man,woman}.png` (Cheriyal Scroll): a four-armed deity with conch and wheel, a villager with a staff walking right, a woman with a water pot walking right.
+- `puppet-{tree,temple}.png` (Shadow Puppet): back-lit painted leather scenery in the Tholu Bommalata manner; the punched holes are see-through.
+- `crayon-mango.png` (Crayon Book): one mango with a leaf, crayon and watercolour, cut out.
+- `crayon-owl.png` (Crayon Book): an owl on a branch in white and yellow crayon on dark blue paper (full square, not cut out).
