@@ -216,7 +216,7 @@ const boardW = (text: string, h: number, fig?: string) => tubeWidth(text, h) + (
 
 /** Strike in sequence: the camera tracks along the facade; one sign strikes per beat; the last (hero) holds lit. */
 const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA', 'BOOKS', 'RADIO', 'CYCLES', 'HOME'] }) => {
-  const t = useT(at), hero = heroOf(palette), n = Math.min(items.length, 6), beat = 0.55, kerb = 640;
+  const t = useT(at), hero = heroOf(palette), n = Math.min(items.length, 6), beat = 0.55, kerb = 720, zoom = 0.86;
   const gases = [N.red, N.blue, N.pink, N.red, N.blue], figs = ['cup', 'book', 'bulb', 'arrow', 'heart'];
   const hs = items.slice(0, n).map((_, i) => (i === n - 1 ? 150 : 104));
   const ws = items.slice(0, n).map((tx, i) => boardW(tx, hs[i], i === n - 1 ? 'cat' : figs[i % figs.length]));
@@ -227,10 +227,11 @@ const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA
     return { x: xs[i], y: ys[i], text, h: hs[i], color: last ? hero : gases[i % gases.length], fig: last ? 'cat' : figs[i % figs.length], lit: strikeLit(t, at2) * shimmer(t, i) * (last ? 1 : 0.8) };
   });
   // the track follows the strikes and stops on the last sign
-  const camFor = (i: number) => clamp(xs[i] - W / 2, xs[0] - W / 2 + Math.min(300, ws[0] / 2), xs[n - 1] - W / 2);
+  // frame the sign just struck with the one before it, both whole (the view is W / zoom wide)
+  const camFor = (i: number) => (i === 0 ? xs[0] - W / 2 + Math.min(300, ws[0] / 2) : (xs[i - 1] - ws[i - 1] / 2 + xs[i] + ws[i] / 2) / 2 - W / 2);
   const ft = (t - 1.0) / beat, i0 = Math.floor(clamp(ft, 0, n - 1)), i1 = Math.min(n - 1, i0 + 1);
   const camX = t < 1.0 ? lerp(camFor(0) - 120, camFor(0), inOut(t)) : lerp(camFor(i0), camFor(i1), inOut(clamp(ft - i0)));
-  return <Street signs={signs} t={t} camX={camX} kerb={kerb} x0={-400} x1={xs[n - 1] + 1400} />;
+  return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} />;
 };
 
 /** Crack and drain: a full sign lit; a flash and a gap in the tube; it pales; the glow retreats one section per beat. */
