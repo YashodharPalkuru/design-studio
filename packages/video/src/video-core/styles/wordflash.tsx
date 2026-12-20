@@ -51,7 +51,10 @@ const WindowWall: React.FC<{ p: Palette }> = ({ p }) => <g>
 
 /** Head and shoulders in flat cel colour, thin even black lines. turn 0 = seen from behind, 1 = profile looking back
  *  over the left shoulder. Ghost heads (grey) trail a fast turn. `sil` draws it all black (the far state). */
-const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette; sil?: boolean; ghosts?: number[] }> = ({ x, y, s, turn, p, sil, ghosts = [] }) => {
+const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette; sil?: boolean; ghosts?: number[]; life?: number }> = ({ x, y, s, turn, p, sil, ghosts = [], life }) => {
+  // life: seconds, for breathing, hair in the wind and a blink, animated on twos like cel
+  const lt = life === undefined ? 0 : Math.floor(life * 12) / 12, breath = life === undefined ? 0 : Math.sin(lt * 2.2) * 5;
+  const sway = life === undefined ? 0 : Math.sin(lt * 3.1) * 2.2 + Math.sin(lt * 7.3) * 0.8, blink = life !== undefined && ((lt % 2.6) > 2.45);
   const ink = p.ground, line = { stroke: ink, strokeWidth: 5, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
   const skin = sil ? ink : SKIN, skinS = sil ? ink : SKIN_S;
   const back = (<g>
@@ -63,20 +66,23 @@ const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette
   const prof = (<g>
     <path d="M -64 -238 C -96 -226 -110 -196 -112 -172 L -150 -118 L -118 -104 C -126 -94 -124 -86 -114 -80 C -124 -72 -118 -62 -110 -60 C -110 -40 -100 -28 -76 -22 C -40 -14 -10 -8 20 -10 L 70 -30 L 70 -220 Z" fill={skin} {...(sil ? {} : line)} />
     {!sil && <><path d="M 20 -60 C 0 -30 -40 -18 -70 -24 L -40 -14 C -10 -10 20 -30 30 -60 Z" fill={skinS} />
-      <path d="M -112 -158 Q -94 -150 -66 -160 Q -84 -176 -112 -158 Z" fill={p.ground2} {...line} strokeWidth={3} />
-      <circle cx={-94} cy={-160} r={10} fill={ink} /><circle cx={-97} cy={-164} r={3} fill={p.ground2} />
+      {blink ? <path d="M -112 -160 Q -90 -150 -66 -160" fill="none" {...line} strokeWidth={4} /> : <><path d="M -112 -158 Q -94 -150 -66 -160 Q -84 -176 -112 -158 Z" fill={p.ground2} {...line} strokeWidth={3} />
+      <circle cx={-94} cy={-160} r={10} fill={ink} /><circle cx={-97} cy={-164} r={3} fill={p.ground2} /></>}
       <path d="M -118 -160 Q -92 -184 -60 -164 L -58 -170 Q -92 -192 -120 -166 Z" fill={ink} />
       <path d="M -126 -194 Q -98 -206 -62 -198 L -64 -190 Q -98 -196 -124 -186 Z" fill={ink} />
       <path d="M -112 -80 L -122 -72" {...line} strokeWidth={3} /></>}
-    <path d="M -80 -236 C -96 -306 40 -344 112 -292 C 172 -240 164 -140 134 -66 C 120 -30 96 -6 60 14 L 70 -30 L 40 -10 L 46 -60 L 28 -150 L 0 -206 L -26 -170 L -30 -208 L -62 -176 L -66 -214 L -104 -188 Z" fill={ink} />
+    <g transform={`rotate(${sway} 60 -240)`}><path d="M -80 -236 C -96 -306 40 -344 112 -292 C 172 -240 164 -140 134 -66 C 120 -30 96 -6 60 14 L 70 -30 L 40 -10 L 46 -60 L 28 -150 L 0 -206 L -26 -170 L -30 -208 L -62 -176 L -66 -214 L -104 -188 Z" fill={ink} />
     {!sil && <path d="M -10 -296 Q 60 -310 110 -270" fill="none" stroke={LIFT} strokeWidth={12} strokeLinecap="round" />}
+    {!sil && life !== undefined && [0, 1, 2].map((i) => { const bx = 128 + i * 8, by = -214 + i * 56, w = 22 - i * 4, tx = bx + 56 + sway * 9 - i * 6, ty = by + 18 + i * 6 + sway * 2;
+      /* a lock lifting off the back of the hair: a tapered wedge rooted inside the hair mass */
+      return <path key={i} d={`M ${bx - 30} ${by - w} Q ${bx + 20} ${by - w * 0.6} ${tx} ${ty} Q ${bx + 14} ${by + w * 0.5} ${bx - 30} ${by + w} Z`} fill={ink} />; })}</g>
     <path d="M 10 -156 C 44 -164 48 -104 12 -96 C 2 -110 2 -140 10 -156 Z" fill={skin} {...(sil ? {} : line)} />
     {!sil && <path d="M 18 -142 Q 30 -128 18 -112" fill="none" {...line} strokeWidth={3} />}
   </g>);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path d="M -50 -40 L -56 70 L 56 70 L 44 -40 Z" fill={skinS} {...(sil ? {} : line)} />
-      <path d="M -420 520 C -400 200 -250 110 -110 70 L -60 30 L 0 90 L 60 30 L 110 70 C 250 110 400 200 420 520 Z" fill={ink} />
+      <g transform={`translate(0 ${-breath})`}><path d="M -420 520 C -400 200 -250 110 -110 70 L -60 30 L 0 90 L 60 30 L 110 70 C 250 110 400 200 420 520 Z" fill={ink} /></g>
       {!sil && <path d="M -60 30 L 0 90 L 60 30" fill="none" stroke={LIFT} strokeWidth={10} />}
       {ghosts.map((g, i) => <g key={i} transform={`translate(${-g * 40} ${-6 * g}) rotate(${-g * 14})`} opacity={1}><path d={g < 0.5 ? 'M -128 -120 C -150 -260 -40 -320 20 -316 C 120 -310 160 -230 140 -120 C 130 -40 90 0 40 10 L -50 10 C -100 -10 -122 -60 -128 -120 Z' : 'M -70 -238 C -90 -300 40 -340 110 -290 C 170 -240 160 -140 130 -70 L -110 -60 L -150 -118 Z'} fill={p.dim} /></g>)}
       {turn < 0.5 ? back : prof}
@@ -135,7 +141,7 @@ const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAI
         {!last && (i % 2 === 0 ? <Card word={items[i / 2]} p={p} age={age} side={(i / 2) % 2 ? 'right' : 'left'} seed={i} /> : cur.draw)}
         {last && <g>
           <Corridor p={p} />
-          <Bust x={1180} y={640 + 12 * (1 - back(age / 0.15))} s={0.95} turn={1} p={p} />
+          <Bust x={1180} y={640 + 12 * (1 - back(age / 0.15))} s={0.95} turn={1} p={p} life={t} />
           <rect x={0} y={760} width={W * clamp(age / 0.1)} height={240} fill={p.accent} />
           {age > 0.1 && <Word text={title} x={90} y={920} size={fit(title, 150, 1700, 0.48)} fill={p.ground} u={(age - 0.1) / 0.08} />}
           {sub && age > 0.4 && <Small text={sub} x={96} y={980} fill={p.ground2} size={44} />}
@@ -151,11 +157,11 @@ const SpeakerRail: React.FC<SceneProps> = ({ palette, at = 0, items = ['NOBODY',
   const RW = 600, in3 = clamp(t / 0.1);
   const pics: Shot[] = [
     { f: 22, draw: <g><Corridor p={p} /><Person x={1180} y={800} h={300} pose={POSES.stand} fill={p.ground} front={0.8} /></g> },
-    { f: 18, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1260} y={700} s={1.15} turn={1} p={p} /></g> },
+    { f: 18, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1260} y={700} s={1.15} turn={1} p={p} life={t} /></g> },
     { f: 14, draw: <g><Stairs p={p} /><Person x={1060} y={644} h={240} pose={POSES.walkB} fill={p.ground2} /></g> },
     { f: 12, draw: <Eye p={p} look={-0.3} /> },
     { f: 20, draw: <g><WindowWall p={p} /><Person x={1300} y={1000} h={420} pose={POSES.stand} fill={p.ground} front={0.5} flip /></g> },
-    { f: 600, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1240} y={640} s={1.35} turn={1} p={p} /></g> },
+    { f: 600, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1240} y={640} s={1.35} turn={1} p={p} life={t} /></g> },
   ];
   const { i } = useCut(pics, t, fps);
   const size = Math.min(150, ...items.map((w) => (RW - 110) / (glyphs(w) * (isIndic(w) ? 0.75 : 0.56))));
@@ -186,11 +192,11 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
         {!colour ? <g>
           <rect width={W} height={H} fill={p.ground} />
           <rect x={560} y={60} width={800} height={1020} fill={p.ground2} />
-          <Bust x={980} y={720 - step * 30} s={1.25 + step * 0.15} turn={turn} p={p} sil ghosts={ghosts} />
+          <Bust x={980} y={720 - step * 30} s={1.25 + step * 0.15} turn={turn} p={p} sil ghosts={ghosts} life={t} />
         </g> : <g>
           <rect width={W} height={H} fill={t - cut < 0.1 ? p.ground : p.accent} />
           <rect x={0} y={0} width={760} height={H} fill={p.ground2} />
-          <Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} />
+          <Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} life={t - cut + 2.3} />
           {t > cut + 0.25 && <Word text={title} x={W - 70} anchor="end" y={640} size={fit(title, 430, 1050, 0.55)} fill={p.ground} u={(t - cut - 0.25) / 0.08} seed={3} />}
           {t > cut + 0.7 && <Small text={sub} x={W - 76} y={760} anchor="end" fill={p.ground2} size={52} />}
         </g>}
