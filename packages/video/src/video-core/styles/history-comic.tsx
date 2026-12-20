@@ -44,7 +44,7 @@ const LAND = (() => { const pts: Pt[] = []; const cx = 690, cy = 520; for (let i
 /** The printed old map: sea with engraved ripples off the coast, graticule, regions with lighter rims, compass, scale. */
 const MapPrint: React.FC<{ fills: string[]; id: string; names?: { text: string; x: number; y: number }[]; skip?: number }> = ({ fills, id, names = [], skip = -1 }) => (
   <g>
-    <rect x={-200} y={-200} width={1900} height={1500} fill={C.sea} />
+    <rect x={-200} y={-200} width={2400} height={1700} fill={C.sea} />
     {[110, 86, 62, 40, 20].map((w, i) => <path key={i} d={LAND} fill="none" stroke={i % 2 ? C.sea : C.seaLine} strokeWidth={w} opacity={i % 2 ? 1 : 0.55 + i * 0.1} strokeLinejoin="round" />)}
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${-100 + i * 200} -100 L ${-100 + i * 200} 1200 M -100 ${-60 + i * 160} L 1600 ${-60 + i * 160}`} stroke={C.ink} strokeWidth={2} strokeDasharray="10 12" opacity={0.25} />)}
     <clipPath id={`${id}-land`}><path d={LAND} /></clipPath>
@@ -398,10 +398,11 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
   const pinY = (1 - easeOut(drop)) * -240, sh = lerp(56, 4, easeOut(drop));
   const lw = Math.max(title.length * 36, label.length * 30) + 90;
   return (
-    <PageCam cx={lerp(W / 2, fx + 60, push) + Math.sin(t * 0.6) * 5} cy={lerp(H / 2, fy - 10, push)} zoom={lerp(1, 1.4, push)}>
+    // the push stops where the frame still sits inside the map panel, so no page edge shows
+    <PageCam cx={clamp(lerp(W / 2, fx + 60, push) + Math.sin(t * 0.6) * 5, 44 + W / 2 / lerp(1, 1.4, push), 1876 - W / 2 / lerp(1, 1.4, push))} cy={clamp(lerp(H / 2, fy - 10, push), 44 + H / 2 / lerp(1, 1.4, push), 1036 - H / 2 / lerp(1, 1.4, push))} zoom={lerp(1, 1.4, push)}>
       <Panel id="hcn-m" x={44} y={44} w={1832} h={992}>
         <g transform={`translate(${MAP_X} ${MAP_Y}) scale(${MAP_S})`}>
-          <MapPrint id="hcn" fills={[C.n2, C.sideA, C.sideB, C.n1]} names={[{ text: 'Northmark', x: 300, y: 250 }, { text: 'Eastfold', x: 1080, y: 360 }]} />
+          <MapPrint id="hcn" fills={[C.n2, C.sideA, C.sideB, C.n1]} names={[{ text: 'Northmark', x: 470, y: 250 }, { text: 'Eastfold', x: 1080, y: 360 }]} />
           {/* the place: a cut-paper walled city with a temple tower */}
           <g transform="translate(900 560) scale(1.3)">
             {[['M -120 34 L -120 -26 L -100 -26 L -100 -42 L -80 -42 L -80 -26 L -20 -26 L -20 -42 L 0 -42 L 0 -26 L 60 -26 L 60 -42 L 80 -42 L 80 -26 L 120 -26 L 120 34 Z', C.n1], ['M -46 -26 L -46 -64 L -30 -64 L -26 -100 L -14 -100 L -10 -130 L 10 -130 L 14 -100 L 26 -100 L 30 -64 L 46 -64 L 46 -26 Z', C.sideB]].map(([d, f], i) => <g key={i}><path d={d} fill={f} stroke={C.card} strokeWidth={8} paintOrder="stroke" strokeLinejoin="round" /><path d={d} fill="none" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" /></g>)}
