@@ -149,7 +149,14 @@ const mixPose = (a: Pose, b: Pose, u: number): Pose => {
 const onBeat = (keys: string[], t: number, beat: number, delay = 0) => {
   const x = Math.max(0, t - delay), i = Math.floor(x / beat), u = (x - i * beat) / 0.14;
   const a = POSES[keys[Math.max(0, i - 1) % keys.length]], b = POSES[keys[i % keys.length]];
-  return i === 0 ? b : mixPose(a, b, back(u));
+  const k = i === 0 ? b : mixPose(a, b, back(u));
+  return alive(k, i === 0 ? -1 : x - i * beat, x, delay * 7);
+};
+/** Follow-through: after a hit at age 0 the body settles (head lags, arms swing past and back); in a hold it breathes. */
+const alive = (k: Pose, age: number, t: number, seed = 0): Pose => {
+  const settle = age < 0 ? 0 : Math.exp(-age * 6) * Math.sin(age * 20), br = Math.sin(t * 3.1 + seed);
+  return { ...k, lean: k.lean + 3.5 * settle + 1.2 * br, head: k.head - 9 * settle + 2 * br,
+    ua: [k.ua[0] + 7 * settle, k.ua[1] - 7 * settle], fa: [k.fa[0] + 12 * settle, k.fa[1] - 12 * settle] };
 };
 
 const dir = (deg: number) => { const r = (deg * Math.PI) / 180; return [Math.sin(r), Math.cos(r)]; };
@@ -284,7 +291,7 @@ const Cascade: React.FC<SceneProps> = ({ palette, at = 0, items = ['ONE', 'AFTER
     const on = 0.3 + i * beat, u = (t - on) / 0.5, x = 260 + i * gap;
     const jump = u > 0 && u < 1 ? Math.sin(u * Math.PI) * 150 : 0;
     const pose = u < -0.15 ? POSES.stand : u < 0 ? mixPose(POSES.stand, POSES.crouch, back((u + 0.15) / 0.15)) : u < 1 ? mixPose(POSES.crouch, POSES.leap, back(u / 0.25)) : mixPose(POSES.leap, POSES.armsUp, back((u - 1) / 0.3));
-    return { base, node: <Person x={x} y={base} h={380} fill={p.ink} pose={pose} lift={jump} front={0.35} gear={{ hat: (['cap', 'pony', 'brim', 'bun', 'turban', 'pony', 'cap', 'bun', 'brim'] as const)[i], skirt: i % 3 === 1 }} /> };
+    return { base, node: <Person x={x} y={base} h={380} fill={p.ink} pose={alive(pose, u - 1, t, i * 1.7)} lift={jump} front={0.35} gear={{ hat: (['cap', 'pony', 'brim', 'bun', 'turban', 'pony', 'cap', 'bun', 'brim'] as const)[i], skirt: i % 3 === 1 }} /> };
   });
   return (
     <AbsoluteFill>
