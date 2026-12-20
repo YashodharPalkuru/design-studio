@@ -159,3 +159,27 @@ SCENE_CATALOG.push(
   { family: 'worlds', style: 'pixel-diorama', id: 'carried-light', title: 'Carried light', fits: 'a measure that rises and falls over a journey: a battery, a lamp\'s oil, hope', intents: ['focus', 'cause'], seconds: 5.5 },
   { family: 'worlds', style: 'pixel-diorama', id: 'chapter-card', title: 'Chapter card', fits: 'a new part of the story: an era, a place, a stage', intents: ['section'], seconds: 5.5, hits: [0.5] },
 );
+SCENE_CATALOG.push(
+  { family: 'machine', style: 'sketch-board', id: 'draw-on', title: 'Draw on', fits: 'how a thing works: an object or machine drawn by hand, its key part marked, two parts labelled with arrows', intents: ['establish', 'reveal', 'focus'], seconds: 6, hits: [2.6, 3.0, 3.7] },
+  { family: 'machine', style: 'sketch-board', id: 'cause-chain', title: 'Cause chain', fits: 'three steps where each causes the next: a process, a cycle, a chain reaction', intents: ['cause', 'context'], seconds: 6, hits: [1.2, 2.6, 4.0] },
+  { family: 'machine', style: 'sketch-board', id: 'compare-columns', title: 'Compare columns', fits: 'two things side by side with one right answer: conductor or insulator, old way or new way', intents: ['compare'], seconds: 6, hits: [0.74, 2.28, 4.05] },
+  { family: 'machine', style: 'sketch-board', id: 'number-circle', title: 'Number circle', fits: 'one key number with its unit, written big and circled', intents: ['count', 'punchline'], seconds: 5.5, hits: [1.84, 2.52, 3.68] },
+);
+SCENE_CATALOG.push(
+  { family: 'painted', style: 'picture-book', id: 'page-turn', title: 'Page turn', fits: 'the opening of a story, a new chapter, a story title and its hero', intents: ['establish', 'section'], seconds: 5.5, hits: [0.6, 2.35, 3.4] },
+  { family: 'painted', style: 'picture-book', id: 'walk-together', title: 'Walk together', fits: 'a journey or a friendship: two friends going somewhere, a trip to the river or the fair', intents: ['context', 'cause'], seconds: 6, hits: [0.5] },
+  { family: 'painted', style: 'picture-book', id: 'wonder', title: 'Wonder', fits: 'something big appears: the moon, a rainbow, a festival lamp, a tall tree; nature facts for small children', intents: ['reveal', 'breath'], seconds: 5.5, hits: [2.9] },
+  { family: 'painted', style: 'picture-book', id: 'count-together', title: 'Count together', fits: 'counting one to five: fruits, birds, lamps; numbers and number words in Telugu or English', intents: ['count'], seconds: 6, hits: [1.0, 1.7, 2.4, 3.1, 3.8, 4.4] },
+);
+SCENE_CATALOG.push(
+  { family: 'painted', style: 'leather-puppet', id: 'lamp-lights', title: 'Lamp lights', fits: 'the opening of a story or a new episode: an epic, a devotional tale, a folk legend', intents: ['establish', 'section'], seconds: 5.5, hits: [0.35, 2.5] },
+  { family: 'painted', style: 'leather-puppet', id: 'two-puppet-dialogue', title: 'Two-puppet dialogue', fits: 'two characters speaking in turn: a demand and a refusal, a question and its answer', intents: ['compare', 'context'], seconds: 6, hits: [0.5, 3.1] },
+  { family: 'painted', style: 'leather-puppet', id: 'battle-clash', title: 'Battle clash', fits: 'a fight, a clash of two sides, the turning blow of a story', intents: ['punchline', 'reveal'], seconds: 5, hits: [1.9, 3.15] },
+  { family: 'painted', style: 'leather-puppet', id: 'entrance', title: 'Entrance', fits: 'a character arriving or being introduced: the hero, a god, a messenger', intents: ['reveal', 'focus'], seconds: 5.5, hits: [2.5, 3.35] },
+);
+SCENE_CATALOG.push(
+  { family: 'painted', style: 'story-scroll', id: 'unroll', title: 'Unroll', fits: 'the opening of a folk tale, history or devotional story: the scroll unrolls to its first panel and title', intents: ['establish', 'section'], seconds: 5.5, hits: [0.5, 1.2, 3.0] },
+  { family: 'painted', style: 'story-scroll', id: 'scroll-travel', title: 'Scroll travel', fits: 'the story moving on: one scene to the next, then, meanwhile', intents: ['cause', 'context'], seconds: 6, hits: [1.3, 4.5] },
+  { family: 'painted', style: 'story-scroll', id: 'panel-focus', title: 'Panel focus', fits: 'one figure or group the line names inside a painted scene', intents: ['focus', 'reveal'], seconds: 5.5, hits: [3.1, 3.8] },
+  { family: 'painted', style: 'story-scroll', id: 'border-title', title: 'Border title', fits: 'a new chapter of the tale lettered in the border band', intents: ['section', 'breath'], seconds: 4.5, hits: [1.9] },
+);

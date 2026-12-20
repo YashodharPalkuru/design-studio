@@ -24,5 +24,15 @@ PREVIEW_PROPS['heat-vision/heat-compare'] = () => ({ hero: pic('heat-phone') });
 PREVIEW_PROPS['swiss-grid/grid-chapter'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/big-number'] = () => ({ hero: pic('swiss-moon') });
 PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
+/** The four new styles' previews: generated hero art, one set per style (public/styles-preview/heroes/CREDITS.md).
+ *  Hand-Drawn: [hand with marker]; Picture Book: [girl walking, girl in wonder, girl sitting, baby elephant];
+ *  Leather Puppets: [prince with bow, monkey hero, ten-headed king]; Story Scroll: [court panel, village panel, battle panel]. */
+const STYLE_ART: Record<string, () => SceneProps> = {
+  'sketch-board': () => ({ images: [hero('sketch-hand')] }),
+  'picture-book': () => ({ images: ['kid-walk', 'kid-wonder', 'kid-sit', 'elephant'].map((n) => hero(`book-${n}`)) }),
+  'leather-puppet': () => ({ images: ['rama', 'hanuman', 'ravana'].map((n) => hero(`puppet-${n}`)) }),
+  'story-scroll': () => ({ images: ['court', 'village', 'battle'].map((n) => staticFile(`styles-preview/heroes/scroll-${n}.jpg`)) }),
+};
+const previewOf = (demo: string) => PREVIEW_PROPS[demo]?.() ?? STYLE_ART[demo.split('/')[0]]?.();
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
-export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
+export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...previewOf(demo), ...props } : previewOf(demo)} />;

@@ -46,6 +46,10 @@ export const FINISH: Record<string, Finish> = {
   'manga-action': { paper: 0.16, grain: 0.03, drift: 0.3 },
   'pixel-diorama': { glow: 0.4, vignette: 0.4, drift: 0.3 },
   'line-art': { drift: 0.25 },
+  'sketch-board': { grain: 0.03, vignette: 0.15, drift: 0.2 },
+  'picture-book': { vignette: 0.15, drift: 0.2 },
+  'leather-puppet': { grain: 0.04, vignette: 0.2, drift: 0.2 },
+  'story-scroll': { grain: 0.04, drift: 0.2 },
   'painted': { paper: 0.1, vignette: 0.42, drift: 0.15, light: { x: 0.25, y: 0.2, color: '#ffe9c4', op: 0.18 } },
   'lowpoly-world': { grain: 0.04, vignette: 0.3, drift: 0.4, light: { x: 0.7, y: 0.15, color: '#fff0d0', op: 0.3 } },
 };
