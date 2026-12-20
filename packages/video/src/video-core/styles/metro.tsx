@@ -187,6 +187,18 @@ const find = (l: MLine, n: string) => l.stops.find((s) => s.name === n)!;
 
 // ---------------------------------------------------------------- pen-tip
 
+/** The first train: three cars that follow the line at `d` (distance along it), drawn on the paper, so the map has a hero. */
+const Train: React.FC<{ tr: ReturnType<typeof track>; d: number; op: number }> = ({ tr, d, op }) => (
+  <g opacity={op}>
+    {[0, 1, 2].map((k) => { const a = pointAt(tr, d - k * 58), b = pointAt(tr, d - k * 58 - 4), ang = Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI;
+      return <g key={k} transform={`translate(${a[0]} ${a[1]}) rotate(${ang})`}>
+        <rect x={-27} y={-15} width={54} height={30} rx={k === 0 ? 14 : 6} fill="#f6f2e8" stroke="#1b1b1b" strokeWidth={3.5} />
+        <rect x={-21} y={-7} width={42} height={14} rx={3} fill="#1f5fb8" />
+        {k === 0 && <circle cx={24} cy={0} r={4} fill="#ffcf5a" />}
+      </g>; })}
+  </g>
+);
+
 const PenTip: React.FC<SceneProps> = ({ palette, at = 0, title = '1984', sub = "India's first metro line opens" }) => {
   const t = useT(at); usePalette(METRO_MAP, palette);
   const tr = track(BLUE), from = distOf(tr, [1100, 1060]), to = distOf(tr, [1100, 1340]);
@@ -204,6 +216,7 @@ const PenTip: React.FC<SceneProps> = ({ palette, at = 0, title = '1984', sub = "
         <Drawn l={BLUE} id={id} from={from} upTo={head} tip={ramp(t, 0, 0.5) * (1 - ramp(t, 2.9, 0.4))} t={t} speed={1} />
         <Dot s={find(BLUE, 'Esplanade')} k={ramp(t, 0.2, 0.3, back)} />
         {names.map((n, i) => <Label key={n} s={{ ...find(BLUE, n), side: 'e', hub: false }} size={i === 0 ? 56 : 46} op={ramp(t, 3.6 + i * 0.12, 0.3)} />)}
+        <Train tr={tr} d={lerp(from + 120, to, ramp(t, 3.0, 2.0, inOut))} op={ramp(t, 3.0, 0.3) } />
         <Callout at={[1520, 1200]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5, easeOut)} />
       </Paper>} />
     </AbsoluteFill>
