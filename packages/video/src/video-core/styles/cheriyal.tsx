@@ -299,7 +299,14 @@ const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thi
 /** A painted villager from a picture, walking: bobs with the step and leans a touch into it. Feet at (x, y). */
 const Walker: React.FC<{ src: string; x: number; y: number; h: number; t: number; k: number }> = ({ src, x, y, h, t, k }) => {
   const ph = t * 5 + k, bob = Math.abs(Math.sin(ph)) * 8, lean = Math.sin(ph) * 1.6;
-  return <g transform={`translate(${x} ${y - bob}) rotate(${lean})`}><ellipse cx={0} cy={bob + 2} rx={h * 0.16} ry={10} fill={K} opacity={0.25} /><image href={src} x={-h * 0.3} y={-h} width={h * 0.6} height={h} preserveAspectRatio="xMidYMax meet" /></g>;
+  // the legs (below the hip) shear back and forth about the hip with the step, so the feet stride while the body rides
+  const hip = h * 0.44, sh = Math.sin(ph) * 12, id = `wk-${k}`, img = <image href={src} x={-h * 0.3} y={-h} width={h * 0.6} height={h} preserveAspectRatio="xMidYMax meet" />;
+  return <g transform={`translate(${x} ${y - bob}) rotate(${lean})`}>
+    <defs><clipPath id={`${id}-up`}><rect x={-h} y={-h * 1.1} width={h * 2} height={h * 1.1 - hip + 6} /></clipPath><clipPath id={`${id}-dn`}><rect x={-h} y={-hip} width={h * 2} height={hip + 20} /></clipPath></defs>
+    <ellipse cx={0} cy={bob + 2} rx={h * 0.16} ry={10} fill={K} opacity={0.25} />
+    <g clipPath={`url(#${id}-dn)`}><g transform={`translate(0 ${-hip}) skewX(${sh}) translate(0 ${hip})`}>{img}</g></g>
+    <g clipPath={`url(#${id}-up)`}>{img}</g>
+  </g>;
 };
 
 const Procession: React.FC<SceneProps> = ({ palette, at = 0, title = 'The whole village came', values = [5], images }) => {

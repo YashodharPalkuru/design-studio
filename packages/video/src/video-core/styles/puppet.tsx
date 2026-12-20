@@ -220,12 +220,18 @@ const Puppet: React.FC<{ id: string; kind?: Kind; x: number; y: number; s?: numb
  * rod. It gets the same hide, cloth shadow and lamp blur as the drawn puppets; being one piece, it acts with the whole
  * body as puppeteers do: it dips, rocks, leans in and bounces along. `native` is the way the picture faces (0 front on).
  */
-const PicturePuppet: React.FC<{ id: string; src: string; x: number; y: number; h: number; face?: 1 | -1; native?: -1 | 0 | 1; depth?: number; lean?: number }> = ({ id, src, x, y, h, face = 1, native = 1, depth = 0, lean = 0 }) => {
+const PicturePuppet: React.FC<{ id: string; src: string; x: number; y: number; h: number; face?: 1 | -1; native?: -1 | 0 | 1; depth?: number; lean?: number; stride?: number }> = ({ id, src, x, y, h, face = 1, native = 1, depth = 0, lean = 0, stride = 0 }) => {
   const k = 1 + depth * 0.9, flip = native !== 0 && native !== face ? -1 : 1;
+  const img = <image href={src} x={-h / 2} y={-h * 0.94} width={h} height={h} preserveAspectRatio="xMidYMax meet" />;
+  // `stride` (-1..1): the legs, below the waist rod, swing on their joint as a puppeteer kicks them along
+  const hip = h * 0.42, legs = stride ? <>
+    <defs><clipPath id={`${id}-up`}><rect x={-h} y={-h * 1.1} width={h * 2} height={h * 1.1 - hip + 8} /></clipPath><clipPath id={`${id}-dn`}><rect x={-h} y={-hip} width={h * 2} height={hip + 40} /></clipPath></defs>
+    <g clipPath={`url(#${id}-dn)`}><g transform={`translate(0 ${-hip}) skewX(${stride * 14}) translate(0 ${hip})`}>{img}</g></g>
+    <g clipPath={`url(#${id}-up)`}>{img}</g></> : img;
   return (
     <g transform={`translate(${x} ${y}) rotate(${lean * 8 * face}) scale(${flip * k} ${k})`} opacity={1 - depth * 0.3} filter={`url(#${id}-hide)`}>
       <defs><Hide id={`${id}-hide`} blur={(depth * 16) / k} gap={2 + depth * 26} mottle={0} /></defs>
-      <image href={src} x={-h / 2} y={-h * 0.94} width={h} height={h} preserveAspectRatio="xMidYMax meet" />
+      {legs}
     </g>
   );
 };
@@ -348,7 +354,7 @@ const LongRoad: React.FC<SceneProps> = ({ palette, at = 0, items = ['Into the fo
       {/* scenery from pictures (`images` 3 = a tree, 4 = a temple): punched leather on sticks, swaying a hair */}
       {stops.map((_, i) => { const x = pieceX(i), kind = i % 3, src = kind === 0 ? images?.[3] : kind === 2 ? images?.[4] : undefined;
         return src && x > -700 && x < W + 700 ? <PicturePuppet key={`sc${i}`} id={`pr-sc${i}`} src={src} x={x} y={kind === 0 ? 940 : 920} h={kind === 0 ? 820 : 700} native={0} lean={Math.sin(t * 1.3 + i) * 0.08} /> : null; })}
-      {images?.[1] ? <PicturePuppet id="pr-h" src={images[1]} x={620} y={860 - Math.abs(Math.sin(stepPh * 0.5)) * 70} h={640} face={1} native={NATIVE[1]} lean={0.15 + Math.cos(stepPh * 0.5) * 0.12} />
+      {images?.[1] ? <PicturePuppet id="pr-h" src={images[1]} x={620} y={860 - Math.abs(Math.sin(stepPh * 0.5)) * 70} h={640} face={1} native={NATIVE[1]} lean={0.15 + Math.cos(stepPh * 0.5) * 0.12} stride={Math.cos(stepPh * 0.5)} />
         : <Puppet id="pr-h" kind={cast === 'everyday' ? 'sage' : 'hero'} x={620} y={868 - Math.abs(Math.sin(stepPh)) * 10} s={0.82} face={1}
         pose={{ step: Math.sin(stepPh), arm: 0.25 + Math.sin(stepPh) * 0.25, elbow: 0.5, back: -0.25 - Math.sin(stepPh) * 0.2, lean: 0.1 }} />}
     </Screen>
