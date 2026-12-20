@@ -152,6 +152,30 @@ const Grass: React.FC<{ y: number; x0?: number; x1?: number; seed?: number }> = 
     ); })}
   </g>
 );
+/** The village well: a round stone wall in brick courses, two posts and a beam with a pulley and a rope going down. */
+const Well: React.FC<{ x: number; y: number; s?: number; t?: number }> = ({ x, y, s = 1, t = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-110, 110].map((dx) => <rect key={dx} x={dx - 10} y={-330} width={20} height={250} fill={BROWN} stroke={K} strokeWidth={6} />)}
+    <rect x={-140} y={-344} width={280} height={24} fill={BROWN} stroke={K} strokeWidth={6} />
+    <circle cx={0} cy={-300} r={22} fill={YEL} stroke={K} strokeWidth={5} /><circle cx={0} cy={-300} r={6} fill={K} />
+    <line x1={14} y1={-300} x2={14} y2={-150 + Math.sin(t * 1.3) * 10} stroke={K} strokeWidth={4} />
+    <path d={`M -6 ${-150 + Math.sin(t * 1.3) * 10} h 40 l -6 36 h -28 Z`} fill="#c9762c" stroke={K} strokeWidth={4} />
+    <path d="M -150 -100 Q 0 -140 150 -100 L 150 0 Q 0 30 -150 0 Z" fill={CREAM} stroke={K} strokeWidth={6} />
+    {[-70, -40].map((yy, r) => <path key={yy} d={`M -150 ${yy} Q 0 ${yy - 34} 150 ${yy}`} fill="none" stroke={K} strokeWidth={3} />)}
+    {Array.from({ length: 10 }, (_, i) => <line key={i} x1={-135 + i * 30 + ((i % 2) * 15)} y1={-104 + Math.abs(i - 4.5) * 3} x2={-135 + i * 30 + ((i % 2) * 15)} y2={-74 + Math.abs(i - 4.5) * 3} stroke={K} strokeWidth={3} />)}
+    <path d="M -150 -100 Q 0 -140 150 -100 Q 0 -70 -150 -100 Z" fill={NAVY} stroke={K} strokeWidth={5} />
+  </g>
+);
+/** A parrot in flight, green with a red beak, wings beating with `flap`. */
+const Parrot: React.FC<{ x: number; y: number; s?: number; flap?: number }> = ({ x, y, s = 1, flap = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -60 6 L -110 30 L -100 10 L -120 0 Z" fill={GRN} stroke={K} strokeWidth={3} strokeLinejoin="round" />
+    <path d="M -60 0 Q -20 -26 30 -10 Q 50 0 30 12 Q -10 24 -60 0 Z" fill={GRN} stroke={K} strokeWidth={4} />
+    <path d={`M -20 -8 Q -10 ${-60 * flap - 10} 20 ${-50 * flap - 6} Q 10 -12 -20 -8 Z`} fill="#3fa35a" stroke={K} strokeWidth={3} />
+    <circle cx={36} cy={-6} r={14} fill={GRN} stroke={K} strokeWidth={4} /><circle cx={40} cy={-9} r={3} fill={K} />
+    <path d="M 48 -8 Q 62 -4 52 8 Z" fill={RED} stroke={K} strokeWidth={3} />
+  </g>
+);
 /** A painted cow, white with a garland and painted horns, walking on (x, y); `step` works her legs. */
 const Cow: React.FC<{ x: number; y: number; s?: number; face?: 1 | -1; step?: number; nod?: number }> = ({ x, y, s = 1, face = 1, step = 0, nod = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${face * s} ${s})`}>
@@ -211,6 +235,7 @@ const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well
           <Border y={top} h={60} x0={x0} x1={x0 + sw} />
           <Tree x={x0 + 180} y={top + 820} s={1.1} sway={Math.sin(t * 1.5)} />
           <Hut x={x0 + 880} y={top + 820} s={1.1} />
+          {[0, 1, 2].map((k) => <Parrot key={k} x={x0 + 260 + k * 170 + ((t * 70) % 400)} y={top + 200 + k * 46 + Math.sin(t * 2 + k) * 10} s={0.8} flap={0.5 + 0.5 * Math.sin(t * 10 + k * 2)} />)}
           <Figure id="cu-a" x={x0 + 470} y={top + 830} dress={DRESSES[0]} hand={ramp(t, 2.4, 0.5, back) * 0.6} look={Math.sin(t) * 0.3} />
           <Figure id="cu-b" x={x0 + 640} y={top + 830} face={-1} dress={DRESSES[1]} />
           <Grass y={top + 832} x0={x0} x1={x0 + sw} seed={5} /><rect x={x0} y={top + 830} width={sw} height={14} fill={GRN} stroke={K} strokeWidth={3} />
@@ -239,9 +264,9 @@ const PanelToPanel: React.FC<SceneProps> = ({ palette, at = 0, items = ['The thi
             return (
               <g key={i}>
                 <Sown x={0} y={y} w={W} h={PH} seed={i * 50 + 1} n={90} />
-                {i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={6} /></g>
+                {i === 0 && <><Hut x={1450} y={y + 690} s={1.2} /><Well x={1080} y={y + 700} s={1.05} t={lt} /><g opacity={0.95}><path d={`M 0 ${y} L ${W} ${y} L ${W} ${y + 220} L 0 ${y + 220} Z`} fill={NAVY} opacity={0.55} /><circle cx={360} cy={y + 110} r={60} fill={WHITE} stroke={K} strokeWidth={6} /></g>
                   {[0, 1, 2].map((j) => <Figure key={j} id={`pp-t${j}`} x={300 + j * 220 + lt * 40} y={y + 700} s={0.95} dress={{ ...DRESSES[2], cloth: K, cloth2: '#3a3a3a', skin: '#9a6a4a' }} step={Math.sin(lt * 6 + j)} />)}</>}
-                {i === 1 && <><Hut x={420} y={y + 690} s={1.2} /><Cow x={1180} y={y + 700} s={0.8} face={-1} nod={Math.sin(lt * 1.6)} /><Figure id="pp-f" x={860} y={y + 700} s={1.18} dress={DRESSES[0]} look={Math.sin(lt * 2)} hand={ramp(lt, 0.6, 0.5, back) * 0.5} /><Tree x={1500} y={y + 700} sway={Math.sin(t)} /></>}
+                {i === 1 && <><Hut x={420} y={y + 690} s={1.2} /><Cow x={1200} y={y + 700} s={1.0} face={-1} nod={Math.sin(lt * 1.6)} /><Figure id="pp-f" x={860} y={y + 700} s={1.18} dress={DRESSES[0]} look={Math.sin(lt * 2)} hand={ramp(lt, 0.6, 0.5, back) * 0.5} /><Tree x={1500} y={y + 700} sway={Math.sin(t)} /></>}
                 {i === 2 && <><Figure id="pp-h" x={760} y={y + 700} s={1.18} dress={DRESSES[0]} hand={0.4 + Math.sin(lt * 4) * 0.15} /><Figure id="pp-w" x={1060} y={y + 700} s={1.18} face={-1} dress={DRESSES[1]} look={-0.2} /><Hut x={1560} y={y + 690} /><Tree x={300} y={y + 700} s={0.9} sway={Math.sin(t + 1)} /></>}
                 <Grass y={y + 702} seed={i * 13 + 2} /><rect x={0} y={y + 700} width={W} height={16} fill={GRN} stroke={K} strokeWidth={3} />
                 <Border y={y + PH - 40} h={BH + 40} />

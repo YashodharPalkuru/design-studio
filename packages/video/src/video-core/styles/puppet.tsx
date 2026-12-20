@@ -70,7 +70,8 @@ const holes = (pts: Pt[], gap = 16, r = 3.4, key = 'h') => {
   let carry = 0;
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0);
-    for (let s = carry; s < L; s += gap) out.push(<circle key={`${key}${i}-${s.toFixed(0)}`} cx={x0 + ((x1 - x0) * s) / L} cy={y0 + ((y1 - y0) * s) / L} r={r * 1.25} fill={HOLE} />);
+    // each hole lets the lamp through, and the thin hide round it glows a little too
+    for (let s = carry; s < L; s += gap) { const cx = x0 + ((x1 - x0) * s) / L, cy = y0 + ((y1 - y0) * s) / L; out.push(<circle key={`${key}${i}-${s.toFixed(0)}g`} cx={cx} cy={cy} r={r * 2.6} fill={HOLE} opacity={0.22} />, <circle key={`${key}${i}-${s.toFixed(0)}`} cx={cx} cy={cy} r={r * 1.25} fill={HOLE} />); }
     carry = (carry - L) % gap; if (carry < 0) carry += gap;
   }
   return out;

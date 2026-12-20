@@ -160,6 +160,19 @@ const sunAt = (c: Ctx, x: number, y: number, r: number, t: number, uL: number, u
     const a = (i / 10) * Math.PI * 2 + t * 0.25, r0 = r + 26, r1 = r + 70 + (i % 2) * 24;
     line(c, wobble([[x + Math.cos(a) * r0, y + Math.sin(a) * r0], [x + Math.cos(a) * r1, y + Math.sin(a) * r1]], i + boil, 3, 10), 11, BOX.orange, R, clamp(uL * 1.4 - 0.4 - i * 0.03));
   }
+  // every sun in a picture book smiles
+  if (uF > 0.9) {
+    for (const dx of [-0.32, 0.32]) shape(c, circle(x + dx * r, y - 0.18 * r, 0.09 * r, 0.12 * r, 12), BOX.brown, BOX.brown, 25, boil, 1, 1, 5, { gap: 5 });
+    line(c, wobble(Array.from({ length: 9 }, (_, i) => [x - 0.42 * r + i * 0.105 * r, y + 0.22 * r + Math.sin((i / 8) * Math.PI) * 0.22 * r] as Pt), boil, 1.2, 6), 8, BOX.red, R, clamp((uF - 0.9) * 10));
+    for (const dx of [-0.55, 0.55]) scribble(c, circle(x + dx * r, y + 0.16 * r, 0.14 * r, 0.1 * r, 12), BOX.pink, 26, 1, { gap: 6, alpha: 0.6 });
+  }
+};
+/** A crayon flower on a stalk: five round petals round a dot. */
+const flowerAt = (c: Ctx, x: number, y: number, s: number, col: RGB, u: number, boil: number, seed: number) => {
+  const R = seeded(seed + boil);
+  line(c, wobble([[x, y], [x + 4 * s, y - 70 * s]], seed + boil, 2, 8), 7, BOX.leaf, R, ramp1(u, 0, 0.4));
+  for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; shape(c, circle(x + 4 * s + Math.cos(a) * 18 * s, y - 84 * s + Math.sin(a) * 18 * s, 13 * s), col, val(col, 0.7), seed + k, boil, ramp1(u, 0.3, 0.8), ramp1(u, 0.4, 1), 5, { gap: 6 }); }
+  shape(c, circle(x + 4 * s, y - 84 * s, 10 * s), BOX.yellow, BOX.orange, seed + 9, boil, ramp1(u, 0.6, 0.9), ramp1(u, 0.7, 1), 5, { gap: 5 });
 };
 const houseAt = (c: Ctx, x: number, y: number, s: number, u: number, boil: number) => {
   const p = (pts: Pt[]) => pts.map(([a, b]) => [x + a * s, y + b * s] as Pt);
@@ -195,6 +208,8 @@ export const childAt = (c: Ctx, x: number, y: number, s: number, u: number, boil
   shape(c, [[hx - 62 * s, hy - 8 * s], [hx - 50 * s, hy - 52 * s], [hx, hy - 70 * s], [hx + 50 * s, hy - 52 * s], [hx + 62 * s, hy - 8 * s], [hx + 30 * s, hy - 34 * s], [hx - 30 * s, hy - 34 * s]], BOX.black, BOX.black, 54, boil, ramp1(u, 0.3, 0.5), ramp1(u, 0.3, 0.55), 6, { gap: 8 });
   if (u > 0.8) {
     for (const dx of [-20, 20]) shape(c, circle(hx + dx * s, hy + 4 * s, 6 * s), BOX.black, BOX.black, 55, boil, 1, 1, 4, { gap: 5 });
+    for (const dx of [-36, 36]) scribble(c, circle(hx + dx * s, hy + 20 * s, 11 * s, 8 * s, 12), BOX.pink, 56, 1, { gap: 5, alpha: 0.7 });
+    for (const k of [-1, 1]) { line(c, wobble([[hx + k * 58 * s, hy - 20 * s], [hx + k * 86 * s, hy + 10 * s], [hx + k * 80 * s, hy + 50 * s]], k + boil, 2, 8), 14 * s, BOX.black, R, 1); shape(c, circle(hx + k * 70 * s, hy - 10 * s, 9 * s), BOX.red, BOX.red, 57, boil, 1, 1, 4, { gap: 5 }); }
     line(c, wobble(Array.from({ length: 7 }, (_, i) => [hx - 20 * s + i * 6.6 * s, hy + 24 * s + Math.sin((i / 6) * Math.PI) * 12 * s] as Pt), boil, 1, 6), 5 * s, BOX.red, R, ramp1(u, 0.85, 1));
   }
 };
@@ -257,6 +272,7 @@ const ScribbleIn: React.FC<SceneProps> = ({ palette, at = 0, title = 'A sunny da
         R();
         for (let i = 0; i < 26; i++) { const gx = 40 + i * 72 + Math.sin(i) * 20; line(L, wobble([[gx, 868], [gx + 10, 830 - (i % 3) * 10]], i + boil, 2, 8), 7, BOX.leaf, R, tramp(t, 1.4 + i * 0.012, 0.3)); }
         sunAt(L, 1600, 190, 105, t, tramp(t, 0.3, 0.7), tramp(t, 0.6, 0.8), boil);
+        [[180, 960, BOX.red], [330, 1010, BOX.purple], [930, 990, BOX.pink], [1720, 980, BOX.blue], [1820, 1040, BOX.red]].forEach(([fx, fy, col], i) => flowerAt(L, fx as number, fy as number, 1, col as RGB, tramp(t, 3.3 + i * 0.12, 0.5), boil, 600 + i * 11));
         houseAt(L, 640, 560, 1, tramp(t, 1.1, 1.4, inOut), boil);
         treeAt(L, 1180, 870, 1, tramp(t, 1.9, 1.2, inOut), boil, Math.sin(t * 1.6));
         childAt(L, 1460, 880, 1, tramp(t, 2.6, 1.0, inOut), boil, clamp(t - 3.8) > 0 ? 0.5 + 0.5 * Math.sin((t - 3.8) * 7) : 0);
