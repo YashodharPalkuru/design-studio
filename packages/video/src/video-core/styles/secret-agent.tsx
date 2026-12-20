@@ -213,9 +213,10 @@ const TitleAssembly: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEY
   const lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : words;
   const size = Math.min(260, 1080 / Math.max(...lines.map((l) => cutWordWidth(l, 1))));
   // pieces in order: band, disc, ledge, each line, the sub strip; then the hero (the accent) on the loudest stab at 4 s
-  const lock = (i: number) => 0.5 + i * BEAT;
+  // the three ground pieces snap in fast (a quarter beat each) so the title starts landing before 1 s
+  const lock = (i: number) => i < 3 ? 0.15 + i * 0.25 : 0.95 + (i - 3) * BEAT;
   const fly = (i: number, dist = 1400) => { const u = clamp((t - lock(i) + 0.3) / 0.3), e = 1 - easeOut(u); return { u, dx: -e * dist * 0.866, dy: e * dist * 0.5 }; };
-  const nPieces = 3 + lines.length + 1, heroAt = Math.max(4.0, lock(nPieces));
+  const nPieces = 3 + lines.length + 1, heroAt = Math.max(3.3, lock(nPieces));
   const hu = clamp((t - heroAt + 0.3) / 0.3), he = 1 - easeOut(hu);
   const top = 300, subY = top + lines.length * size * 0.98 - 70, subW = sub.length * 40 + 70;
   return (
