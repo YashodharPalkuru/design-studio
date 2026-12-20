@@ -137,6 +137,7 @@ const Defs: React.FC<{ id: string }> = ({ id }) => (
   <defs>
     <filter id={`${id}-blur`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={6} /></filter>
     <radialGradient id={`${id}-pad`} cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#5ff2d0" stopOpacity={0.28} /><stop offset="60%" stopColor="#5ff2d0" stopOpacity={0.06} /><stop offset="100%" stopColor="#5ff2d0" stopOpacity={0} /></radialGradient>
+    <linearGradient id={`${id}-beam`} x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stopColor="#5ff2d0" stopOpacity={0.11} /><stop offset="55%" stopColor="#5ff2d0" stopOpacity={0.04} /><stop offset="100%" stopColor="#5ff2d0" stopOpacity={0} /></linearGradient>
     <radialGradient id={`${id}-room`} cx="45%" cy="55%" r="70%"><stop offset="0%" stopColor="#0c1c1f" /><stop offset="100%" stopColor="#030607" /></radialGradient>
   </defs>
 );
@@ -145,6 +146,15 @@ const Dots: React.FC<{ p: Palette; t: number }> = ({ p, t }) => (
 );
 const Pad: React.FC<{ cx: number; cy: number; p: Palette; id: string; t: number }> = ({ cx, cy, p, id, t }) => (
   <g>
+    {/* the projection table: a floor grid running off to the bottom of frame, fading away from the pad */}
+    <g stroke={p.ink} strokeWidth={1.4}>
+      {Array.from({ length: 25 }, (_, i) => { const u = (i - 12) / 12; return <line key={`r${i}`} x1={cx + u * 520} y1={cy} x2={cx + u * 2600} y2={H + 120} opacity={0.3 * (1 - Math.abs(u) * 0.7)} />; })}
+      {Array.from({ length: 9 }, (_, i) => { const k = (i + ((t * 0.35) % 1)) / 9, y = cy + (H + 120 - cy) * k * k, half = 520 + 2080 * k * k; return <line key={`h${i}`} x1={cx - half} x2={cx + half} y1={y} y2={y} opacity={0.3 * Math.min(1, k * 3)} />; })}
+    </g>
+    {/* light rising off the pad, with dust in it */}
+    <path d={`M ${cx - 540} ${cy} L ${cx - 700} ${cy - 760} L ${cx + 700} ${cy - 760} L ${cx + 540} ${cy} Z`} fill={`url(#${id}-beam)`} />
+    {Array.from({ length: 46 }, (_, i) => { const life = (t * (0.08 + rnd(i * 3) * 0.08) + rnd(i * 3 + 1)) % 1, x = cx + (rnd(i * 3 + 2) - 0.5) * 1080 * (1 + life * 0.3), y = cy - 10 - life * 700;
+      return <circle key={`d${i}`} cx={x} cy={y} r={1.2 + rnd(i * 7) * 1.8} fill={HOT} opacity={0.55 * Math.sin(life * Math.PI) * (0.5 + 0.5 * Math.sin(t * 5 + i))} />; })}
     <ellipse cx={cx} cy={cy} rx={560} ry={120} fill={`url(#${id}-pad)`} />
     {Array.from({ length: 5 }, (_, i) => <ellipse key={i} cx={cx} cy={cy} rx={170 + i * 95} ry={36 + i * 20} fill="none" stroke={p.ink} strokeWidth={1.4} opacity={0.5 - i * 0.08} strokeDasharray={i % 2 ? '4 10' : undefined} />)}
     {Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2 + t * 0.2; return <line key={i} x1={cx + Math.cos(a) * 545} y1={cy + Math.sin(a) * 116} x2={cx + Math.cos(a) * 565} y2={cy + Math.sin(a) * 121} stroke={p.ink} strokeWidth={1.4} opacity={0.4} />; })}
