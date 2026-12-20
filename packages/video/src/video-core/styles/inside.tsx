@@ -191,6 +191,19 @@ const DocumentMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['Memoran
 export const DARK_REPORT: Look = { id: 'dark-report', title: 'Radar Discovery', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#0a0a0b', ground2: '#18181b', ink: '#ece8e1', paper: '#f5f1ea', accent: '#b8322a', dim: '#6b6760' }, feel: { ease: 'in-out', maxSpeed: 0.05 } };
 
+/** Air in the room: light shafts falling from the top left, dust drifting through them, optional rain. */
+const Atmos: React.FC<{ id: string; t: number; shafts?: number; dust?: number; rain?: number; x0?: number }> = ({ id, t, shafts = 3, dust = 50, rain = 0, x0 = W * 0.18 }) => (
+  <g style={{ mixBlendMode: 'screen' }} pointerEvents="none">
+    <defs><linearGradient id={`${id}-sh`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.16} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+      <filter id={`${id}-bl`}><feGaussianBlur stdDeviation={18} /></filter></defs>
+    <g filter={`url(#${id}-bl)`}>{Array.from({ length: shafts }, (_, i) => { const a = x0 + i * 210 + Math.sin(t * 0.3 + i) * 30, w = 90 + i * 40;
+      return <polygon key={i} points={`${a},-40 ${a + w},-40 ${a + w + 620},${H + 40} ${a + 380},${H + 40}`} fill={`url(#${id}-sh)`} opacity={0.75 + 0.25 * Math.sin(t * 0.7 + i * 2)} />; })}</g>
+    {Array.from({ length: dust }, (_, i) => { const x = (rnd(i) * W + t * (8 + rnd(i + 5) * 14)) % W, y = (rnd(i + 40) * H - t * (4 + rnd(i + 9) * 8) + H) % H;
+      return <circle key={i} cx={x} cy={y} r={1.2 + rnd(i + 3) * 2.4} fill="#fff" opacity={0.12 + 0.3 * rnd(i + 11) * (0.6 + 0.4 * Math.sin(t * 2 + i))} />; })}
+    {rain > 0 && <path d={Array.from({ length: rain }, (_, i) => { const x = rnd(i + 200) * (W + 200) - 100, y = ((rnd(i + 300) * H + t * 1400) % (H + 120)) - 60; return `M${x.toFixed(0)} ${y.toFixed(0)}l-12 46`; }).join('')} stroke="#cfd3d8" strokeWidth={2} opacity={0.28} />}
+  </g>
+);
+
 const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], title = '“We did not know what we had built.”', sub = 'an engineer, years later' }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const z = lerp(1.0, 1.12, inOut(t / 7));
@@ -208,17 +221,24 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
         <div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
         <div style={{ fontFamily: INTER, fontSize: 32, marginTop: 36, color: p.dim, letterSpacing: 2, opacity: ramp(t, 2.0, 1) }}>{sub}</div>
       </foreignObject>
+      <Atmos id="dd-a" t={t} />
       <Grain id="dd-g" seed={Math.floor(t * 12)} op={0.2} />
       <Vignette id="dd-v" op={0.8} />
     </Stage>
   );
 };
 
-const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two' }) => {
+const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two', images = [] }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const n = Math.round(lerp(1900, Number(title) || 1947, ramp(t, 0.3, 1.4, inOut)));
   return (
     <Stage bg={p.ground}>
+      {images[0] && <Cam zoom={lerp(1.0, 1.08, inOut(t / 6))} cx={W / 2}>
+        <foreignObject x={0} y={0} width={W} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.15) brightness(0.55)' }} /></foreignObject>
+        <defs><radialGradient id="ds-dim" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor={p.ground} stopOpacity={0.75} /><stop offset="1" stopColor={p.ground} stopOpacity={0.35} /></radialGradient></defs>
+        <rect width={W} height={H} fill="url(#ds-dim)" />
+      </Cam>}
+      <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
       <line x1={W / 2 - 400 * ramp(t, 0.2, 0.8)} x2={W / 2 + 400 * ramp(t, 0.2, 0.8)} y1={H * 0.62} y2={H * 0.62} stroke={p.accent} strokeWidth={4} />
       <text x={W / 2} y={H * 0.55} textAnchor="middle" fontFamily={SERIF} fontSize={260} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{Number(title) ? n : title}</text>
       <text x={W / 2} y={H * 0.71} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{typed(sub, t, 1.4, 22)}</text>
@@ -254,8 +274,15 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
       </g>
       {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={p.dim}>{d}</text>; })}
       {/* the beam and its trail: thin wedges behind it, each fainter */}
+      {/* phosphor bloom: the beam glows into the glass, the scope face carries a faint green-grey cast and scanlines */}
+      <defs><filter id="rf-bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={14} /></filter>
+        <pattern id="rf-scan" width={4} height={4} patternUnits="userSpaceOnUse"><rect width={4} height={1.4} fill="#000" opacity={0.35} /></pattern></defs>
+      <g style={{ mixBlendMode: 'screen' }} filter="url(#rf-bloom)" opacity={0.9}>{Array.from({ length: 36 }, (_, i) => { const a0 = sweep - i * 2, a1 = a0 - 2.4, [x0, y0] = pt(a0, 1), [x1, y1] = pt(a1, 1);
+        return <polygon key={i} points={`${cx},${cy} ${x0},${y0} ${x1},${y1}`} fill={p.ink} opacity={0.22 * Math.pow(0.9, i)} />; })}</g>
       <g style={{ mixBlendMode: 'screen' }}>{Array.from({ length: 36 }, (_, i) => { const a0 = sweep - i * 2, a1 = a0 - 2.4, [x0, y0] = pt(a0, 1), [x1, y1] = pt(a1, 1);
         return <polygon key={i} points={`${cx},${cy} ${x0},${y0} ${x1},${y1}`} fill={p.ink} opacity={0.22 * Math.pow(0.9, i)} />; })}</g>
+      <circle cx={cx} cy={cy} r={R} fill="url(#rf-scan)" />
+      <circle cx={cx} cy={cy} r={R} fill="#9fb8a6" opacity={0.05} />
       {(() => { const [x, y] = pt(sweep, 1); return <line x1={cx} y1={cy} x2={x} y2={y} stroke={p.ink} strokeWidth={3} opacity={0.9} />; })()}
       {clutter.map((c, i) => { const g = glow(c.a) * 0.55; if (g < 0.02) return null; const [x, y] = pt(c.a, c.r); return <circle key={i} cx={x} cy={y} r={c.s} fill={p.ink} opacity={g} />; })}
       {(() => { const g = Math.max(glow(brg), found ? 0.55 : 0); return g > 0.02 && <circle cx={bx} cy={by} r={13} fill={found ? p.accent : p.ink} opacity={Math.min(1, g + (found ? 0.4 : 0))} />; })()}
@@ -272,6 +299,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
           <text x={1300} y={492} fontSize={36} fill={p.ink}>{`RNG ${km} KM`}</text>
         </g>
       </g>
+      <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />
       <Grain id="rf-grain" seed={Math.floor(t * 12)} op={0.14} />
       <Vignette id="rf-vig" op={0.7} />
     </Stage>

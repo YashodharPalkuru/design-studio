@@ -14,3 +14,4 @@ For the four storybook and theatre styles (generated with Google Gemini image ge
 - `book-kid-{walk,wonder,sit}.png`, `book-elephant.png` (Crayon Book): one girl in three poses and a baby elephant, crayon and watercolour.
 - `puppet-{rama,hanuman,ravana}.png` (Shadow Puppet): painted leather puppets in the Tholu Bommalata manner, lit from behind.
 - `scroll-{court,village,battle}.jpg` (Cheriyal Scroll): three painted panels in the Cheriyal scroll manner.
+- dark-lab.jpg: generated (Gemini via agy), 1940s-style lab building in rain, for dark-report/date-stamp. Preview only.
