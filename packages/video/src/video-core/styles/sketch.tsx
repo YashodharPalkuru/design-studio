@@ -219,7 +219,9 @@ const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petro
     const cx = side ? W * 0.75 : W * 0.25, [head, ...pts] = col;
     marks.push({ kind: 'text', x: cx, y: 200, text: head ?? '', size: 84, anchor: 'middle', color: side ? GREEN : ORANGE });
     marks.push({ kind: 'line', pts: [[cx - textW(head ?? '', 84) / 2, 230], [cx + textW(head ?? '', 84) / 2, 226]], color: side ? GREEN : ORANGE, w: 7, dur: 0.25 });
-
+    // then a quick doodle of the subject at the foot of its side ("Electric scooter" draws a scooter), so each side has a picture early
+    const dn = doodleFor(head ?? '');
+    if (dn) marks.push(...doodle(dn, cx, 880, 1.1, side ? GREEN : ORANGE, 8).map((m) => ({ ...m, dur: 0.06 }) as Mark));
   });
   for (let r = 0; r < 3; r++) [A ?? [], B ?? []].forEach((col, side) => {
     const s = col[r + 1]; if (!s) return;
@@ -228,8 +230,6 @@ const SplitBoard: React.FC<SceneProps> = ({ palette, at: a0 = 0, items = ['Petro
       : { kind: 'line', pts: [[x - 66, y - 44], [x - 22, y + 2]], color: p.accent, w: 9, dur: 0.12 }, ...(good ? [] : [{ kind: 'line', pts: [[x - 22, y - 44], [x - 66, y + 2]], color: p.accent, w: 9, dur: 0.12 } as Mark]));
     marks.push({ kind: 'text', x, y, text: s, size: 62 });
   });
-  // last, a doodle of each side's subject under its points ("Electric scooter" draws a scooter)
-  [A ?? [], B ?? []].forEach((col, side) => { const dn = doodleFor(col[0] ?? ''); if (dn) marks.push(...doodle(dn, side ? W * 0.75 : W * 0.25, 880, 1.1, side ? GREEN : ORANGE, 8).map((m) => ({ ...m, dur: 0.09 }) as Mark)); });
   return <Board id="ss" marks={marks} t={t} p={p} hand={hero} />;
 };
 
