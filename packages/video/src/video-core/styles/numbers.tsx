@@ -21,17 +21,17 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
   return (
     <Stage bg={p.ground}>
       <text x={x0} y={150} fontFamily={GROT} fontWeight={700} fontSize={72} fill={p.ink}>{title}</text>
-      <text x={x0} y={205} fontFamily={INTER} fontSize={36} fill={p.dim}>{label}</text>
+      <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
       {ticks.map((v, i) => <g key={i} opacity={ramp(t, 0.1, 0.4)}><line x1={x0} x2={x0 + cw} y1={y0 - (v / max) * ch} y2={y0 - (v / max) * ch} stroke={p.ground2} strokeWidth={2} />
-        <text x={x0 - 20} y={y0 - (v / max) * ch + 10} textAnchor="end" fontFamily={MONO} fontSize={26} fill={p.dim}>{v}</text></g>)}
+        <text x={x0 - 20} y={y0 - (v / max) * ch + 10} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.dim}>{v}</text></g>)}
       <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
       {values.map((v, i) => {
         const u = ramp(t, 0.3 + i * 0.22, 0.7, back), h = (v / max) * ch * u, x = x0 + (i + 0.19) * (cw / items.length);
         const isHot = i === hot;
         return <g key={i}>
           <rect x={x} y={y0 - h} width={bw} height={h} fill={isHot ? p.accent : p.ink} opacity={isHot || call <= 0 ? 1 : 1 - 0.6 * clamp(call)} />
-          <text x={x + bw / 2} y={y0 + 50} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={p.ink}>{items[i]}</text>
-          <text x={x + bw / 2} y={y0 - h - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={38} fill={isHot ? p.accent : p.ink} opacity={ramp(t, 0.6 + i * 0.22, 0.3)}>{Math.round(v * u)}</text>
+          <text x={x + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink}>{items[i]}</text>
+          <text x={x + bw / 2} y={y0 - h - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={isHot ? p.accent : p.ink} opacity={ramp(t, 0.6 + i * 0.22, 0.3)}>{Math.round(v * u)}</text>
         </g>;
       })}
       {call > 0 && (() => { const bx = x0 + (hot + 0.19) * (cw / items.length), by = y0 - (values[hot] / max) * ch;
@@ -43,7 +43,7 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
   );
 };
 
-const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 5, 7, 6, 8, 12, 19, 31, 52, 70], title = 'Compute used to train AI', sub = 'the turn', label = 'relative', items = [] }) => {
+const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 5, 7, 6, 8, 12, 19, 31, 52, 70], title = 'Compute used to train AI', sub = '2012: deep learning on GPUs', label = 'relative to 2006', items = ['10|2020: one model, 175 B weights', '4|2010: big image sets arrive'] }) => {
   const t = useT(at), p = usePalette(CHART_STORY, palette);
   const max = Math.max(...values), x0 = 220, y0 = 900, cw = 1480, ch = 620, n = values.length;
   const pts = values.map((v, i) => [x0 + (i / (n - 1)) * cw, y0 - (v / max) * ch] as [number, number]);
@@ -58,7 +58,7 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
   return (
     <Stage bg={p.ground}>
       <text x={x0} y={150} fontFamily={GROT} fontWeight={700} fontSize={72} fill={p.ink}>{title}</text>
-      <text x={x0} y={205} fontFamily={INTER} fontSize={36} fill={p.dim}>{label}</text>
+      <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
       <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
       <path d={`${d} L ${head[0]} ${y0} L ${x0} ${y0} Z`} fill={p.accent} opacity={0.12} />
       <path d={d} fill="none" stroke={p.ink} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />
@@ -68,7 +68,7 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
         const q = pts[idx], on = ramp(t, 0.3 + (idx / (n - 1)) * 2.4, 0.35), up = i % 2 === 0;
         return <g key={`n${i}`} opacity={on}><circle cx={q[0]} cy={q[1]} r={9} fill={p.ground} stroke={p.ink} strokeWidth={4} />
           <line x1={q[0]} y1={q[1] + (up ? -16 : 16)} x2={q[0]} y2={q[1] + (up ? -110 : 110) * on} stroke={p.ink} strokeWidth={2} strokeDasharray="6 6" />
-          <text x={q[0] + 12} y={q[1] + (up ? -122 : 140)} fontFamily={INTER} fontStyle="italic" fontSize={32} fill={p.ink}>{note}</text></g>; })}
+          <text x={q[0] + (q[0] > W * 0.68 ? -12 : 12)} y={q[1] + (up ? -122 : 140)} textAnchor={q[0] > W * 0.68 ? 'end' : 'start'} fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.ink}>{note}</text></g>; })}
       {Array.from({ length: n }, (_, i) => <line key={`tk${i}`} x1={pts[i][0]} x2={pts[i][0]} y1={y0} y2={y0 + 14} stroke={p.ink} strokeWidth={3} />)}
       {call > 0 && <g opacity={clamp(call)}><circle cx={tp[0]} cy={tp[1]} r={46 * call} fill="none" stroke={p.accent} strokeWidth={6} />
         <line x1={tp[0] - 40} y1={tp[1] - 50} x2={tp[0] - 180} y2={tp[1] - 200} stroke={p.accent} strokeWidth={5} />
@@ -106,7 +106,20 @@ const ScopeWave: React.FC<SceneProps> = ({ palette, at = 0, values = [1, 3], tit
       <path d={d} fill="none" stroke={p.paper} strokeWidth={5} filter="url(#sc-p)" />
       <text x={200} y={180} fontFamily={MONO} fontWeight={700} fontSize={54} fill={p.ink} opacity={1 - showSub}>{title}</text>
       <text x={200} y={180} fontFamily={MONO} fontWeight={700} fontSize={54} fill={p.accent} opacity={showSub}>{sub}</text>
-      <text x={1720} y={940} textAnchor="end" fontFamily={MONO} fontSize={30} fill={p.ink}>{`f = ${f.toFixed(2)}`}</text>
+      {/* the scope's measurements and a cursor that reads the trace */}
+      {(() => { const cxp = 160 + 1600 * 0.62 * sweep, ph = ((cxp - 160) / 1600) * Math.PI * 4 * f + t * 2, cy = 540 - Math.sin(ph) * 300, on = ramp(t, 1.0, 0.4);
+        return <g opacity={on}>
+          <line x1={cxp} x2={cxp} y1={110} y2={970} stroke={p.accent} strokeWidth={2} strokeDasharray="10 8" />
+          <circle cx={cxp} cy={cy} r={12} fill={p.accent} filter="url(#sc-p)" />
+          <rect x={cxp + 24} y={cy - 32} width={250} height={60} rx={6} fill={p.ground} opacity={0.85} />
+          <text x={cxp + 40} y={cy + 12} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent}>{`y ${(-Math.sin(ph) >= 0 ? '−' : '+')}${Math.abs(Math.sin(ph)).toFixed(2)}`}</text>
+        </g>; })()}
+      <g fontFamily={MONO} fontSize={40} fill={p.ink} opacity={ramp(t, 0.4, 0.4)}>
+        <rect x={1330} y={130} width={410} height={176} rx={10} fill={p.ground} opacity={0.8} />
+        <text x={1360} y={186}>{`FREQ  ${f.toFixed(2)} Hz`}</text>
+        <text x={1360} y={236}>{`PER   ${(1 / f).toFixed(2)} s`}</text>
+        <text x={1360} y={286}>{'AMPL  1.00'}</text>
+      </g>
       <Vignette id="sc-v" op={0.8} />
     </Stage>
   );
@@ -124,7 +137,15 @@ const Lissajous: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 2], tit
       <ScopeGrid p={p} />
       <path d={d} fill="none" stroke={p.paper} strokeWidth={5} filter="url(#li-p)" />
       <circle cx={dot[0]} cy={dot[1]} r={14} fill={p.accent} filter="url(#li-p)" />
+      <rect x={180} y={128} width={title.length * 28 + 40} height={72} rx={8} fill={p.ground} opacity={0.85} />
       <text x={200} y={180} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{title}</text>
+      <g fontFamily={MONO} fontSize={40} fill={p.ink} opacity={ramp(t, 0.6, 0.4)}>
+        <rect x={1400} y={790} width={340} height={160} rx={10} fill={p.ground} opacity={0.8} />
+        <text x={1430} y={846}>{`RATIO ${a}:${b}`}</text>
+        <text x={1430} y={906} fill={p.accent}>{`PHASE ${Math.round((ph * 180) / Math.PI)}°`}</text>
+      </g>
+      <rect x={dot[0] + 14} y={dot[1] - 70} width={330} height={64} rx={6} fill={p.ground} opacity={u > 0 && u < 1 ? 0.85 : 0} />
+      <text x={dot[0] + 26} y={dot[1] - 22} fontFamily={MONO} fontSize={40} fill={p.accent} opacity={u > 0 && u < 1 ? 1 : 0}>{`(${Math.sin(a * s + ph).toFixed(2)}, ${Math.sin(b * s).toFixed(2)})`}</text>
       <Vignette id="li-v" op={0.8} />
     </Stage>
   );

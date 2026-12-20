@@ -38,8 +38,34 @@ const landPaths = (pr: ReturnType<typeof ortho>, r: number) => WORLD_LAND.map((r
   }
   return { fill: fill && fill + 'Z', coast };
 });
-const Land: React.FC<{ pr: ReturnType<typeof ortho>; r: number; ink: string; op?: number }> = ({ pr, r, ink, op = 1 }) => {
+/** Land as a flat fill, or (`imagery`) as satellite-like ground: earth-tone terrain noise inside the coastline, a dark
+ *  sea, and a drifting cloud layer; `id` keeps the defs apart, `t` drifts the clouds, `seed` picks the terrain. */
+const Land: React.FC<{ pr: ReturnType<typeof ortho>; r: number; ink: string; op?: number; imagery?: { id: string; t: number; seed?: number; scale?: number; /** clip sea and clouds to the globe's disc of this radius (frame centre) */ disc?: number } }> = ({ pr, r, ink, op = 1, imagery }) => {
   const paths = landPaths(pr, r);
+  if (imagery) {
+    const { id, t, seed = 7, scale = 1, disc } = imagery, f = (0.0016 / scale).toFixed(5), f2 = (0.03 / scale).toFixed(5);
+    return <g opacity={op}>
+      <defs>
+        <clipPath id={`${id}-land`}>{paths.map((d, i) => d.fill && <path key={i} d={d.fill} />)}</clipPath>
+        <filter id={`${id}-ter`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency={f} numOctaves={5} seed={seed} result="lo" />
+          <feTurbulence type="fractalNoise" baseFrequency={f2} numOctaves={4} seed={seed + 3} result="hi" />
+          <feBlend in="lo" in2="hi" mode="multiply" result="mix" />
+          <feColorMatrix in="mix" type="matrix" values="0.95 0.35 0 0 -0.12  0.55 0.62 0 0 -0.12  0.25 0.3 0.1 0 -0.1  0 0 0 0 1" />
+        </filter>
+        <filter id={`${id}-sea`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves={3} seed={seed + 9} /><feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.09  0.12 0 0 0 0.17  0 0 0 0 1" /></filter>
+        <filter id={`${id}-cl`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.006" numOctaves={4} seed={seed + 21} /><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -0.72" /></filter>
+      </defs>
+      {disc !== undefined && disc < Math.hypot(W, H) && <clipPath id={`${id}-disc`}><circle cx={W / 2} cy={H / 2} r={disc} /></clipPath>}
+      <g clipPath={disc !== undefined && disc < Math.hypot(W, H) ? `url(#${id}-disc)` : undefined}>
+      <rect x={-200} y={-200} width={W + 400} height={H + 400} filter={`url(#${id}-sea)`} />
+      <g clipPath={`url(#${id}-land)`}><rect x={-200} y={-200} width={W + 400} height={H + 400} filter={`url(#${id}-ter)`} /></g>
+      <rect x={-400 + (t * 14) % 200} y={-300} width={W + 800} height={H + 600} filter={`url(#${id}-cl)`} opacity={0.5} />
+      </g>
+      <rect width={W} height={H} fill="#0c1424" opacity={0.28} />
+      <g fill="none" stroke={ink} strokeWidth={2.4} strokeLinejoin="round" opacity={0.7}>{paths.map((d, i) => d.coast && <path key={i} d={d.coast} />)}</g>
+    </g>;
+  }
   return <g opacity={op}>
     <g fill="#22314f" stroke="none">{paths.map((d, i) => d.fill && <path key={i} d={d.fill} />)}</g>
     <g fill="none" stroke={ink} strokeWidth={2.4} strokeLinejoin="round">{paths.map((d, i) => d.coast && <path key={i} d={d.coast} />)}</g>
@@ -81,10 +107,10 @@ const Town: React.FC<{ kpp: number; op: number; p: { ink: string; dim: string; g
 };
 
 const HudFrame: React.FC<{ p: { ink: string; dim: string; accent: string }; lines: [string, string, string, string]; alert?: string }> = ({ p, lines, alert }) => (
-  <g fontFamily={MONO} fontWeight={700} fill={p.ink}>
+  <g fontFamily={MONO} fontWeight={700} fill={p.ink} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">
     <path d="M 60 150 V 60 H 150 M 1770 60 H 1860 V 150 M 60 930 V 1020 H 150 M 1860 930 V 1020 H 1770" stroke={p.ink} strokeWidth={6} fill="none" />
     <text x={92} y={122} fontSize={44}>{lines[0]}</text>
-    <text x={92} y={176} fontSize={40} fill={p.dim}>{lines[1]}</text>
+    <text x={92} y={176} fontSize={40} fill={p.ink} opacity={0.72}>{lines[1]}</text>
     <text x={1828} y={122} fontSize={44} textAnchor="end">{lines[2]}</text>
     <text x={1828} y={176} fontSize={40} textAnchor="end">{lines[3]}</text>
     {alert && <g><rect x={W / 2 - 230} y={958} width={460} height={66} fill={p.accent} /><text x={W / 2} y={1005} textAnchor="middle" fontSize={40} fill="#fff">{alert}</text></g>}
@@ -121,7 +147,7 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17
       {R < 2000 && <circle cx={W / 2} cy={H / 2} r={R * 1.08} fill="url(#ov-atm)" />}
       <circle cx={W / 2} cy={H / 2} r={Math.min(R, 5e6)} fill={p.ground2} opacity={R < 2000 ? 1 : 0.6} />
       <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
-      <Land pr={pr} r={R} ink={p.ink} op={landOp} />
+      <Land pr={pr} r={R} ink={p.ink} op={landOp} imagery={{ id: 'zs-img', t, seed: 5, scale: clamp(380 / R, 0.05, 1), disc: R }} />
       <Town kpp={kpp} op={townOp} p={p} />
       {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
@@ -158,7 +184,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
   const ticks = Math.floor(km / 50);
   return (
     <Stage bg={p.ground}>
-      <Land pr={pr} r={R} ink={p.ink} />
+      <Land pr={pr} r={R} ink={p.ink} imagery={{ id: 'rl-img', t, seed: 11 }} />
       {Array.from({ length: ticks }, (_, i) => { const f = ((i + 1) * 50) / km; if (f > u) return null; const x = lerp(ax, bx, f), y = lerp(ay, by, f), k = (i + 1) % 2 ? 14 : 26; return <line key={i} x1={x - nx * k} y1={y - ny * k} x2={x + nx * k} y2={y + ny * k} stroke={p.accent} strokeWidth={5} />; })}
       <line x1={ax} y1={ay} x2={hx} y2={hy} stroke={p.accent} strokeWidth={7} />
       {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {

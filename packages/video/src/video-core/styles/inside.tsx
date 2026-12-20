@@ -19,6 +19,31 @@ const IRON = ['#0b0423', '#3a0b5c', '#8a1663', '#d33b2c', '#f2801f', '#fcc934', 
 const iron = (v: number) => { const x = clamp(v) * (IRON.length - 1), i = Math.min(IRON.length - 2, Math.floor(x)); return { a: IRON[i], b: IRON[i + 1], f: x - i }; };
 const ironHex = (v: number) => { const { a, b, f } = iron(v); const h = (s: string, k: number) => parseInt(s.slice(k, k + 2), 16); const c = (k: number) => Math.round(lerp(h(a, k), h(b, k), f)).toString(16).padStart(2, '0'); return `#${c(1)}${c(3)}${c(5)}`; };
 
+/** The camera itself: sensor noise refreshed at 12 fps, the coarse pixel grid of a thermal sensor, corner brackets,
+ *  a centre cross and the camera's own readout. Lay it over a heat scene. */
+const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; centre?: boolean }> = ({ id, t, ink, max, centre = true }) => {
+  const f = Math.floor(t * 12);
+  return (
+    <g pointerEvents="none">
+      <defs><filter id={`${id}-n`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={f % 37} /><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.7  0 0 0 1.6 -0.55" /></filter>
+        <pattern id={`${id}-px`} width={7.5} height={7.5} patternUnits="userSpaceOnUse"><path d="M 7.5 0 L 0 0 0 7.5" fill="none" stroke="#000" strokeWidth={1.2} opacity={0.22} /></pattern></defs>
+      <rect width={W} height={H} filter={`url(#${id}-n)`} opacity={0.16} style={{ mixBlendMode: 'screen' }} />
+      <rect width={W} height={H} fill={`url(#${id}-px)`} />
+      <g stroke={ink} strokeWidth={5} fill="none" opacity={0.85}>
+        {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 70} L ${x} ${y} L ${x + sx * 70} ${y}`} />)}
+        {centre && <path d={`M ${W / 2 - 34} ${H / 2} h 22 M ${W / 2 + 12} ${H / 2} h 22 M ${W / 2} ${H / 2 - 34} v 22 M ${W / 2} ${H / 2 + 12} v 22`} strokeWidth={3} />}
+      </g>
+      <g fontFamily={MONO} fontSize={28} fill={ink} opacity={0.85}>
+        {centre && <text x={W - 100} y={H - 90} textAnchor="end">{`ε 0.95  ·  25 Hz  ·  MAX ${max.toFixed(1)}°`}</text>}
+        <circle cx={W - 300} cy={118} r={10} fill="#ff3b30" opacity={f % 12 < 8 ? 1 : 0.2} /><text x={W - 280} y={128}>{'REC'}</text>
+        <text x={W - 100} y={128} textAnchor="end">{`00:${String(Math.floor(t)).padStart(2, '0')}`}</text>
+      </g>
+    </g>
+  );
+};
+/** A hand-held camera: a slow drift and a little shake. */
+const handheld = (t: number) => `translate(${(Math.sin(t * 0.9) * 10 + Math.sin(t * 5.3) * 1.6).toFixed(2)} ${(Math.cos(t * 0.7) * 7 + Math.sin(t * 6.1) * 1.4).toFixed(2)}) rotate(${(Math.sin(t * 0.5) * 0.25).toFixed(3)} ${W / 2} ${H / 2})`;
+
 /** values: one temperature per item. With a `hero` picture (it fills the frame through the thermal palette), values
  *  after the temperatures place each item's hot spot as x, y fractions of the frame: [t1, t2, t3, x1, y1, x2, y2, x3, y3]. */
 const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UNDER LOAD', items = ['CPU', 'BATTERY', 'CHARGER'], values = [92, 41, 58], hero }) => {
@@ -34,12 +59,14 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
     <Stage bg={ironHex(0.08)}>
       <defs>{spots.map(([, , v], i) => <radialGradient key={i} id={`hv-${i}`}>{Array.from({ length: band }, (_, k) => <stop key={k} offset={`${(k / (band - 1)) * 100}%`} stopColor={ironHex(v * warm * (1 - k / (band - 1)) + 0.1)} stopOpacity={1 - k / (band - 1)} />)}</radialGradient>)}
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
-      {hero && <HeroImage href={hero} x={0} y={0} w={W} h={H} fit="slice" treat="thermal" id="hv-hero" />}
+      <g transform={handheld(t)}>
+      {hero && <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="hv-hero" />}
       <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
         {!hero && <><rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
           <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
           <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} /></>}
-        {spots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={260 * lerp(0.4, 1, warm)} fill={`url(#hv-${i})`} />)}
+        {spots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={260 * lerp(0.4, 1, warm) * (1 + 0.04 * Math.sin(t * 2.6 + i * 2))} fill={`url(#hv-${i})`} />)}
+      </g>
       </g>
       {items.map((it, i) => { const [x, y] = spots[i] ?? spots[0], on = ramp(t, 1.6 + i * 0.4, 0.3);
         return <g key={i} opacity={on}><circle cx={x} cy={y} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={x - 46} x2={x + 46} y1={y} y2={y} stroke={p.ink} strokeWidth={3} /><line y1={y - 46} y2={y + 46} x1={x} x2={x} stroke={p.ink} strokeWidth={3} />
@@ -48,8 +75,8 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
           <text x={x + 70} y={y - 20} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
       <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
         <text x={-14} y={14} textAnchor="end" fontFamily={MONO} fontSize={28} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={28} fill={p.ink}>20°</text></g>
-      <text x={80} y={110} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
-      <text x={80} y={1010} fontFamily={MONO} fontSize={30} fill={p.ink} opacity={0.8}>{`IR · ${(20 + 72 * warm).toFixed(1)} °C MAX`}</text>
+      <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
+      <ThermalCam id="hv-cam" t={t} ink={p.ink} max={20 + 72 * warm} />
     </Stage>
   );
 };
@@ -60,6 +87,7 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
   return (
     <Stage bg={ironHex(0.05)}>
       <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter></defs>
+      <g transform={handheld(t)}>
       {[0, 1].map((k) => { const v = (values[k] ?? 50) / 100, warm = ramp(t, 0.4 + k * 0.5, 1.6, inOut), x = k ? 1260 : 660;
         const pic = images[k] ?? hero;
         return <g key={k}>
@@ -71,7 +99,9 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
           <text x={x} y={190} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
           <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
         </g>; })}
-      <text x={80} y={100} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
+      </g>
+      <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
+      <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
     </Stage>
   );
 };
@@ -191,6 +221,19 @@ const DocumentMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['Memoran
 export const DARK_REPORT: Look = { id: 'dark-report', title: 'Radar Discovery', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#0a0a0b', ground2: '#18181b', ink: '#ece8e1', paper: '#f5f1ea', accent: '#b8322a', dim: '#6b6760' }, feel: { ease: 'in-out', maxSpeed: 0.05 } };
 
+/** Air in the room: light shafts falling from the top left, dust drifting through them, optional rain. */
+const Atmos: React.FC<{ id: string; t: number; shafts?: number; dust?: number; rain?: number; x0?: number }> = ({ id, t, shafts = 3, dust = 50, rain = 0, x0 = W * 0.18 }) => (
+  <g style={{ mixBlendMode: 'screen' }} pointerEvents="none">
+    <defs><linearGradient id={`${id}-sh`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.16} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+      <filter id={`${id}-bl`}><feGaussianBlur stdDeviation={18} /></filter></defs>
+    <g filter={`url(#${id}-bl)`}>{Array.from({ length: shafts }, (_, i) => { const a = x0 + i * 210 + Math.sin(t * 0.3 + i) * 30, w = 90 + i * 40;
+      return <polygon key={i} points={`${a},-40 ${a + w},-40 ${a + w + 620},${H + 40} ${a + 380},${H + 40}`} fill={`url(#${id}-sh)`} opacity={0.75 + 0.25 * Math.sin(t * 0.7 + i * 2)} />; })}</g>
+    {Array.from({ length: dust }, (_, i) => { const x = (rnd(i) * W + t * (8 + rnd(i + 5) * 14)) % W, y = (rnd(i + 40) * H - t * (4 + rnd(i + 9) * 8) + H) % H;
+      return <circle key={i} cx={x} cy={y} r={1.2 + rnd(i + 3) * 2.4} fill="#fff" opacity={0.12 + 0.3 * rnd(i + 11) * (0.6 + 0.4 * Math.sin(t * 2 + i))} />; })}
+    {rain > 0 && <path d={Array.from({ length: rain }, (_, i) => { const x = rnd(i + 200) * (W + 200) - 100, y = ((rnd(i + 300) * H + t * 1400) % (H + 120)) - 60; return `M${x.toFixed(0)} ${y.toFixed(0)}l-12 46`; }).join('')} stroke="#cfd3d8" strokeWidth={2} opacity={0.28} />}
+  </g>
+);
+
 const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], title = '“We did not know what we had built.”', sub = 'an engineer, years later' }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const z = lerp(1.0, 1.12, inOut(t / 7));
@@ -208,17 +251,24 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
         <div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
         <div style={{ fontFamily: INTER, fontSize: 32, marginTop: 36, color: p.dim, letterSpacing: 2, opacity: ramp(t, 2.0, 1) }}>{sub}</div>
       </foreignObject>
+      <Atmos id="dd-a" t={t} />
       <Grain id="dd-g" seed={Math.floor(t * 12)} op={0.2} />
       <Vignette id="dd-v" op={0.8} />
     </Stage>
   );
 };
 
-const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two' }) => {
+const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two', images = [] }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   const n = Math.round(lerp(1900, Number(title) || 1947, ramp(t, 0.3, 1.4, inOut)));
   return (
     <Stage bg={p.ground}>
+      {images[0] && <Cam zoom={lerp(1.0, 1.08, inOut(t / 6))} cx={W / 2}>
+        <foreignObject x={0} y={0} width={W} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.15) brightness(0.55)' }} /></foreignObject>
+        <defs><radialGradient id="ds-dim" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor={p.ground} stopOpacity={0.75} /><stop offset="1" stopColor={p.ground} stopOpacity={0.35} /></radialGradient></defs>
+        <rect width={W} height={H} fill="url(#ds-dim)" />
+      </Cam>}
+      <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
       <line x1={W / 2 - 400 * ramp(t, 0.2, 0.8)} x2={W / 2 + 400 * ramp(t, 0.2, 0.8)} y1={H * 0.62} y2={H * 0.62} stroke={p.accent} strokeWidth={4} />
       <text x={W / 2} y={H * 0.55} textAnchor="middle" fontFamily={SERIF} fontSize={260} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{Number(title) ? n : title}</text>
       <text x={W / 2} y={H * 0.71} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{typed(sub, t, 1.4, 22)}</text>
@@ -254,8 +304,15 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
       </g>
       {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={p.dim}>{d}</text>; })}
       {/* the beam and its trail: thin wedges behind it, each fainter */}
+      {/* phosphor bloom: the beam glows into the glass, the scope face carries a faint green-grey cast and scanlines */}
+      <defs><filter id="rf-bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={14} /></filter>
+        <pattern id="rf-scan" width={4} height={4} patternUnits="userSpaceOnUse"><rect width={4} height={1.4} fill="#000" opacity={0.35} /></pattern></defs>
+      <g style={{ mixBlendMode: 'screen' }} filter="url(#rf-bloom)" opacity={0.9}>{Array.from({ length: 36 }, (_, i) => { const a0 = sweep - i * 2, a1 = a0 - 2.4, [x0, y0] = pt(a0, 1), [x1, y1] = pt(a1, 1);
+        return <polygon key={i} points={`${cx},${cy} ${x0},${y0} ${x1},${y1}`} fill={p.ink} opacity={0.22 * Math.pow(0.9, i)} />; })}</g>
       <g style={{ mixBlendMode: 'screen' }}>{Array.from({ length: 36 }, (_, i) => { const a0 = sweep - i * 2, a1 = a0 - 2.4, [x0, y0] = pt(a0, 1), [x1, y1] = pt(a1, 1);
         return <polygon key={i} points={`${cx},${cy} ${x0},${y0} ${x1},${y1}`} fill={p.ink} opacity={0.22 * Math.pow(0.9, i)} />; })}</g>
+      <circle cx={cx} cy={cy} r={R} fill="url(#rf-scan)" />
+      <circle cx={cx} cy={cy} r={R} fill="#9fb8a6" opacity={0.05} />
       {(() => { const [x, y] = pt(sweep, 1); return <line x1={cx} y1={cy} x2={x} y2={y} stroke={p.ink} strokeWidth={3} opacity={0.9} />; })()}
       {clutter.map((c, i) => { const g = glow(c.a) * 0.55; if (g < 0.02) return null; const [x, y] = pt(c.a, c.r); return <circle key={i} cx={x} cy={y} r={c.s} fill={p.ink} opacity={g} />; })}
       {(() => { const g = Math.max(glow(brg), found ? 0.55 : 0); return g > 0.02 && <circle cx={bx} cy={by} r={13} fill={found ? p.accent : p.ink} opacity={Math.min(1, g + (found ? 0.4 : 0))} />; })()}
@@ -272,6 +329,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
           <text x={1300} y={492} fontSize={36} fill={p.ink}>{`RNG ${km} KM`}</text>
         </g>
       </g>
+      <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />
       <Grain id="rf-grain" seed={Math.floor(t * 12)} op={0.14} />
       <Vignette id="rf-vig" op={0.7} />
     </Stage>
