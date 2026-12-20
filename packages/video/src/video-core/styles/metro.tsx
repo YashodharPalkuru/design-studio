@@ -231,7 +231,7 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
         {ring > 0 && ring < 1 && [C.blue, C.green].map((c, i) => <circle key={c} cx={1100} cy={1060} r={60 + 170 * easeOut(clamp(ring - i * 0.12))} fill="none" stroke={c} strokeWidth={12} opacity={1 - ring} />)}
         <Label s={{ ...find(GREEN, 'Esplanade'), side: 'ne' }} size={64} op={ramp(t, 2.4, 0.3)} />
         {['Park Street', 'Central', 'Mahakaran'].map((n) => <Label key={n} s={n === 'Mahakaran' ? find(GREEN, n) : find(BLUE, n)} op={0.95} />)}
-        <Callout at={[1170, 1300]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} />
+        <Callout at={[600, 1280]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} />
       </Paper>} />
     </AbsoluteFill>
   );
@@ -284,8 +284,8 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
         </g>}
         <g opacity={ramp(t, 2.3, 0.4)} style={{ clipPath: `inset(-300px ${(1 - ramp(t, 2.3, 0.5)) * 100}% -300px 0)` }}>
           <line x1={here.at[0] + 46} y1={here.at[1]} x2={here.at[0] + 120} y2={here.at[1]} stroke={C.ink} strokeWidth={8} />
-          <text x={here.at[0] + 140} y={here.at[1] - 34} fontFamily={SANS} fontWeight={700} fontSize={64} fill={accent} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{title}</text>
-          <text x={here.at[0] + 140} y={here.at[1] + 64} fontFamily={SANS} fontWeight={800} fontSize={92} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{here.name}</text>
+          <text x={here.at[0] + 140} y={here.at[1] + 30} fontFamily={SANS} fontWeight={800} fontSize={92} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{here.name}</text>
+          <text x={here.at[0] + 140} y={here.at[1] + 110} fontFamily={SANS} fontWeight={700} fontSize={64} fill={accent} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{title}</text>
         </g>
       </g>}>
         {LINES.map((l) => l.id === 'green' ? <GreenUnderRiver key={l.id} /> : <Full key={l.id} l={l} />)}
