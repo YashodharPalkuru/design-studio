@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.21.1 (2026-12-20)
+
+@studio/video-core 0.21.1.
+
+Also released: @studio/video-math 0.21.1, @studio/video-geo 0.21.1.
+
+### Changed
+- New styles round 1: Shadow Puppet leather hide (mottle, grain, cast shadow), knee joints, petal halo, punched rosettes; Cheriyal painted finish (gouache mottle, cloth weave, brush edges), cow, ornament, varied skin, grass strips; Crayon real mango + hand-lettered crayon words; Sketch Note doodle tints, coiled filament, smaller hand, marker ink wander
+
 ## video 0.21.0 (2026-12-20)
 
 @studio/video-core 0.21.0.
