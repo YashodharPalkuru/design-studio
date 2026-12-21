@@ -7,8 +7,9 @@
 //   two-circuits        two outlines on one board, each gas strikes in turn, then they alternate and one holds
 //   one-sign-left       the street switches off one sign per beat until only the message is lit, then a creep down to its reflection
 import React from 'react';
-import { W, H, Stage, clamp, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, Stage, clamp, fitTitle, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { NEON_SIGN } from './titles.tsx';
+import { isIndic } from './type.ts';
 
 const SANS = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif';
 const N = { night: '#07080c', wall: '#1a1c22', red: '#ff3a1a', blue: '#3d75ff', hero: '#1ff2d9', pink: '#ff3d9e', navy: '#0a1626', oxblood: '#2a0b0d', amber: '#ffb347' };
@@ -327,7 +328,8 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   const gases = [N.red, N.blue, N.pink, N.red, N.blue];
   const pos = [[280, 140], [1660, 130], [250, 470], [1690, 460], [960, 90]];
   const others: Sign[] = items.slice(0, 5).map((text, i) => ({ x: pos[i][0], y: pos[i][1], text, h: 56, color: gases[i], lit: t < 0.4 + i * beat ? 0.85 * shimmer(t, i) : t < 0.4 + i * beat + 0.1 ? 0.85 * (Math.floor(t * 30) % 2) : 0 }));
-  const mh = title.length > 10 ? 104 : 136;
+  // a Telugu or Hindi message is traced from the font, not the tube alphabet: its height is what fits the street
+  const mh0 = title.length > 10 ? 104 : 136, mh = isIndic(title) ? Math.min(mh0, fitTitle(title, mh0 * 1.45, 1480, { family: SANS, weight: 500 }, 0).size / 1.45) : mh0;
   const msg: Sign = { x: W / 2, y: 330, text: title, h: mh, color: hero, fig: 'walker', lit: shimmer(t, 7) };
   const creep = inOut(clamp((t - 2.5) / 3.0));
   return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} />;
