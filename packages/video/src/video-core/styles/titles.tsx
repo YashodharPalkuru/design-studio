@@ -81,7 +81,13 @@ export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Bold Grid', fonts: {
 const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the signal\nfinds you', label = '02', sub = 'CHAPTER', hero, items = ['Every phone talks', 'to a tower a few', 'kilometres away.'] }) => {
   const t = useT(at), p = usePalette(SWISS_GRID, palette);
   const cols = 12, gw = W / cols;
-  const lines = title.split('\n');
+  // The title fits its six and a half columns: a hand-broken title keeps its breaks at the size its longest line fits;
+  // an unbroken one is broken by fitTitle. The chapter mark fits the colour block (a number, or a word in any script).
+  const tf = { family: GROT, weight: 700, spacing: -3 }, tw = gw * 6.4; // the slow push-in grows the page 3.5%: keep that margin
+  const { lines, size: ts } = title.includes('\n') ? (() => { const ls = title.split('\n'); return { lines: ls, size: Math.min(...ls.map((l) => fitTitle(l, 118, tw, tf, 0).size)) }; })() : fitTitle(title, 118, tw, tf, 0.8);
+  const lf = fitTitle(label, 340, gw * 3.2, { family: GROT, weight: 700 }, 0.4), tag = [...sub].length <= 14 && !isIndic(sub), sfam = tag ? MONO : INTER, ssp = tag ? 10 : 0, sf = fitTitle(sub, tag ? 40 : 44, gw * 3.2, { family: sfam, weight: tag ? 700 : 500, spacing: ssp }, 1);
+  // the running caption up the block's edge is a short tag: a sentence sub leaves it out
+  const edge = `${sub} ${label}`, showEdge = [...edge].length <= 24, es = fitTitle(edge, 40, H * 0.86, { family: MONO, weight: 700, spacing: 8 }, 0.5).size;
   return (
     <Stage bg={p.ground}>
       <g transform={`translate(${W / 2} ${H / 2}) scale(${1 + 0.035 * inOut(clamp(t / 5.5))}) translate(${-W / 2} ${-H / 2})`}>
@@ -89,12 +95,12 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
       {/* a second beat: a pulse runs along the grid, column by column, after the poster has set */}
       {Array.from({ length: cols - 4 }, (_, k) => { const i = k + 5, u = clamp(1 - Math.abs(t - 2.6 - k * 0.08) / 0.18); return u > 0 && <rect key={`pl${i}`} x={i * gw - 3} y={0} width={6} height={H} fill={p.accent} opacity={0.55 * u} />; })}
       <rect x={0} y={0} width={gw * 4 * ramp(t, 0.25, 0.45)} height={H} fill={p.accent} />
-      <text x={gw * 0.5} y={H * 0.42} fontFamily={GROT} fontWeight={700} fontSize={340} fill={p.paper} opacity={ramp(t, 0.55, 0.3)} transform={`translate(0 ${lerp(60, 0, ramp(t, 0.55, 0.4))})`}>{label}</text>
-      <text x={gw * 0.55} y={H * 0.53} fontFamily={MONO} fontWeight={700} fontSize={40} letterSpacing={10} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{sub}</text>
+      {lf.lines.map((l, i) => <text key={`lb${i}`} x={gw * 0.5} y={H * 0.42 - (lf.lines.length - 1 - i) * lf.size * 0.95} fontFamily={GROT} fontWeight={700} fontSize={lf.size} fill={p.paper} opacity={ramp(t, 0.55, 0.3)} transform={`translate(0 ${lerp(60, 0, ramp(t, 0.55, 0.4))})`}>{l}</text>)}
+      {sf.lines.map((l, i) => <text key={`sb${i}`} x={gw * 0.55} y={H * 0.53 + i * sf.size * 1.3} fontFamily={sfam} fontWeight={tag ? 700 : 500} fontSize={sf.size} letterSpacing={ssp} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{l}</text>)}
       <line x1={gw * 5} x2={gw * 5 + gw * 6.5 * ramp(t, 0.9, 0.5)} y1={H * 0.3} y2={H * 0.3} stroke={p.ink} strokeWidth={10} />
       {lines.map((l, i) => (
         <g key={i} clipPath={`inset(0)`}>
-          <text x={gw * 5} y={H * 0.3 + 150 + i * 130} fontFamily={GROT} fontWeight={700} fontSize={118} letterSpacing={-3} fill={p.ink}
+          <text x={gw * 5} y={H * 0.3 + 32 + ts + i * ts * 1.1} fontFamily={GROT} fontWeight={700} fontSize={ts} letterSpacing={-3} fill={p.ink}
             opacity={ramp(t, 1.1 + i * 0.15, 0.25)} transform={`translate(${lerp(80, 0, ramp(t, 1.1 + i * 0.15, 0.45))} 0)`}>{l}</text>
         </g>
       ))}
@@ -107,7 +113,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
         {items.slice(0, 3).map((l, i) => <text key={i} x={gw * 0.55} y={H * 0.68 + i * 56} fontFamily={INTER} fontWeight={500} fontSize={44} fill={p.paper}>{l}</text>)}
         <line x1={gw * 0.55} x2={gw * 3.4} y1={H * 0.68 - 70} y2={H * 0.68 - 70} stroke={p.paper} strokeWidth={4} />
       </g>
-      <text transform={`translate(${gw * 3.75} ${H * 0.95}) rotate(-90)`} fontFamily={MONO} fontWeight={700} fontSize={40} letterSpacing={8} fill={p.paper} opacity={ramp(t, 1.7, 0.4)}>{`${sub} ${label}`}</text>
+      {showEdge && <text transform={`translate(${gw * 3.75} ${H * 0.95}) rotate(-90)`} fontFamily={MONO} fontWeight={700} fontSize={es} letterSpacing={8} fill={p.paper} opacity={ramp(t, 1.7, 0.4)}>{edge}</text>}
       <g fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink} opacity={ramp(t, 1.0, 0.4)}>
         {[5, 8, 11].map((c, i) => <text key={c} x={gw * c + 8} y={72}>{String(i + 1).padStart(2, '0')}</text>)}
       </g>

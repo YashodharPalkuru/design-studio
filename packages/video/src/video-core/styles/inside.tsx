@@ -210,7 +210,7 @@ const DocumentMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['Memoran
         {items.map((it, i) => <text key={i} x={580} y={300 + i * 150} fontFamily={MONO} fontSize={i ? 40 : 46} fontWeight={i ? 400 : 700} fill={p.ink} transform="rotate(-1.5 960 600)">{it}</text>)}
         {Array.from({ length: 6 }, (_, i) => <line key={i} x1={580} x2={580 + 700 * (0.6 + 0.4 * rnd(i))} y1={860 + i * 36} y2={860 + i * 36} stroke={p.dim} strokeWidth={10} opacity={0.5} transform="rotate(-1.5 960 600)" />)}
         <path d={d} fill="none" stroke={p.accent} strokeWidth={7} strokeLinecap="round" />
-        <text x={1360} y={500} fontFamily={HAND} fontWeight={600} fontSize={64} fill={p.accent} opacity={ramp(t, 2.4, 0.4)} transform="rotate(-6 1360 500)">{label}</text>
+        {(() => { const fl = fitTitle(label, 64, 480, { family: HAND, weight: 600 }, 0.75); return <g opacity={ramp(t, 2.4, 0.4)} transform="rotate(-6 1360 500)">{fl.lines.map((l, i) => <text key={i} x={1360} y={500 + i * fl.size * 1.1} fontFamily={HAND} fontWeight={600} fontSize={fl.size} fill={p.accent}>{l}</text>)}</g>; })()}
       </Cam>
       <Vignette id="dm-v" op={0.7} />
       <Grain id="dm-g" seed={Math.floor(t * 8)} op={0.1} />
