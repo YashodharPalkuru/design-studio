@@ -271,12 +271,13 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
 
 const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub = 'MURRAY HILL, NEW JERSEY', label = 'Chapter two', images = [] }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
-  const n = Math.round(lerp(1900, Number(title) || 1947, ramp(t, 0.3, 1.4, inOut)));
+  // the year rolls up over its last three decades, not from 1900: a long roll flashes years that never happened here
+  const yr = Number(title) || 1947, n = Math.round(lerp(yr - 30, yr, ramp(t, 0.3, 1.4, inOut)));
   return (
     <Stage bg={p.ground}>
       {images[0] && <Cam zoom={lerp(1.0, 1.08, inOut(t / 6))} cx={W / 2}>
-        <foreignObject x={0} y={0} width={W} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.15) brightness(0.55)' }} /></foreignObject>
-        <defs><radialGradient id="ds-dim" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor={p.ground} stopOpacity={0.75} /><stop offset="1" stopColor={p.ground} stopOpacity={0.35} /></radialGradient></defs>
+        <foreignObject x={0} y={0} width={W} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.15) brightness(0.64)' }} /></foreignObject>
+        <defs><radialGradient id="ds-dim" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor={p.ground} stopOpacity={0.66} /><stop offset="1" stopColor={p.ground} stopOpacity={0.3} /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#ds-dim)" />
       </Cam>}
       <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
@@ -284,8 +285,8 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
       {(() => { const ft = Number(title) ? { lines: [String(n)], size: 260 } : fitTitle(title, 260, W - 240, { family: SERIF }, 0.5), dls = isIndic(sub) ? 0 : 12, fs = fitTitle(sub, 40, W - 240, { family: INTER, weight: 500, spacing: dls }, 1);
         const y0 = H * 0.55 - (ft.lines.length - 1) * ft.size * 0.95; let before = 0, shown = typed(sub, t, 1.4, 22).length; return <>
         {ft.lines.map((l, i) => <text key={`t${i}`} x={W / 2} y={y0 + i * ft.size * 0.95} textAnchor="middle" fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{l}</text>)}
-        {fs.lines.map((l, i) => { const from = before; before += l.length + 1; return <text key={`s${i}`} x={W / 2} y={H * 0.71 + i * 56} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={fs.size} letterSpacing={dls} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{l.slice(0, Math.max(0, shown - from))}</text>; })}</>; })()}
-      <text x={W / 2} y={H * 0.25} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={p.dim} opacity={ramp(t, 0.6, 0.8)}>{label}</text>
+        {fs.lines.map((l, i) => { const from = before; before += l.length + 1; return <text key={`s${i}`} x={W / 2} y={H * 0.71 + i * 56} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={fs.size} letterSpacing={dls} fill={p.ink} opacity={0.82 * ramp(t, 1.4, 0.8)}>{l.slice(0, Math.max(0, shown - from))}</text>; })}</>; })()}
+      <text x={W / 2} y={H * 0.25} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={p.ink} opacity={0.7 * ramp(t, 0.6, 0.8)}>{label}</text>
       <Grade id="ds-c" wx={W * 0.5} wy={H * 0.45} warm={0.4} />
       <Grain id="ds-g" seed={Math.floor(t * 12)} op={0.2} />
       <Vignette id="ds-v" op={0.85} />
