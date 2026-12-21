@@ -246,20 +246,22 @@ const Grade: React.FC<{ id: string; wx: number; wy: number; warm?: number }> = (
 
 const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], title = '“We did not know what we had built.”', sub = 'an engineer, years later' }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
-  const z = lerp(1.0, 1.12, inOut(t / 7));
+  // the picture fills the frame's left edge at every moment: the push centres on the frame (it used to centre at 36%, which slid
+  // the picture 270 px right and left a black band); it starts at 1.03 so the drift never shows an edge
+  const z = lerp(1.03, 1.12, inOut(t / 7)), PW = W * 0.76;
   return (
     <Stage bg={p.ground}>
-      <Cam zoom={z} cx={W * 0.36 + Math.sin(t * 0.45) * 18} cy={H / 2 + Math.cos(t * 0.35) * 10}>
-        {images[0] ? <foreignObject x={0} y={0} width={W * 0.62} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.2) brightness(0.8)' }} /></foreignObject>
-          : <g><rect x={0} y={0} width={W * 0.62} height={H} fill="#1c1c1e" />
+      <Cam zoom={z} cx={W / 2 + Math.sin(t * 0.45) * 18} cy={H / 2 + Math.cos(t * 0.35) * 10}>
+        {images[0] ? <foreignObject x={0} y={0} width={PW} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.2) brightness(0.8)' }} /></foreignObject>
+          : <g><rect x={0} y={0} width={PW} height={H} fill="#1c1c1e" />
             <rect x={140} y={260} width={760} height={560} fill="#2a2a2c" /><rect x={180} y={300} width={300} height={480} fill="#111" />
             <circle cx={720} cy={420} r={110} fill="#3a3a3d" /><path d="M 560 820 Q 720 560 880 820 Z" fill="#3a3a3d" /></g>}
         <defs><linearGradient id="dd-fade" x1="0" x2="1"><stop offset="0.45" stopColor={p.ground} stopOpacity={0} /><stop offset="1" stopColor={p.ground} stopOpacity={1} /></linearGradient></defs>
-        <rect x={0} y={0} width={W * 0.62} height={H} fill="url(#dd-fade)" />
+        <rect x={0} y={0} width={PW} height={H} fill="url(#dd-fade)" />
       </Cam>
       <foreignObject x={W * 0.56} y={H * 0.3} width={W * 0.38} height={H * 0.5}>
         <div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
-        <div style={{ fontFamily: INTER, fontSize: 40, marginTop: 36, color: p.dim, letterSpacing: 2, opacity: ramp(t, 2.0, 1) }}>{sub}</div>
+        <div style={{ fontFamily: INTER, fontSize: 40, marginTop: 36, color: p.ink, letterSpacing: isIndic(sub) ? 0 : 2, opacity: 0.72 * ramp(t, 2.0, 1) }}>{sub}</div>
       </foreignObject>
       <Atmos id="dd-a" t={t} />
       <Grade id="dd-c" wx={W * 0.2} wy={H * 0.18} />
