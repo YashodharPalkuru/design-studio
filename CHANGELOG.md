@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.13 (2026-12-21)
+
+@studio/video-core 0.22.13.
+
+Also released: @studio/video-math 0.22.13, @studio/video-geo 0.22.13.
+
+### Changed
+- fitTitle sets Telugu and Hindi titles 1.2x larger
+
 ## video 0.22.12 (2026-12-21)
 
 @studio/video-core 0.22.12.
