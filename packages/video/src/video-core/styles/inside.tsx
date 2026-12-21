@@ -296,9 +296,10 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 
 /** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
  *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
-const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 18], title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3' }) => {
+const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3' }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
-  const [brg = 42, rr = 0.62, km = 18] = values;
+  // The bearing and range readout is data: shown only when the shot gives it (or in the bare demo), never the demo's numbers under a real title.
+  const [brg = 42, rr = 0.62, km = 18] = values ?? [], readout = (values?.length ?? 0) >= 3 || title === 'CONTACT';
   const cx = 760, cy = 560, R = 430, rpm = 110; // degrees a second
   const sweep = (t * rpm) % 360, turns = (t * rpm) / 360;
   const pt = (a: number, r: number) => [cx + Math.sin((a * Math.PI) / 180) * r * R, cy - Math.cos((a * Math.PI) / 180) * r * R];
@@ -344,8 +345,8 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
           {(() => { const ft = fitTitle(title, 96, W - 1360, { family: SERIF }), fs = fitTitle(sub, 40, W - 1360, { family: INTER }, 1), extra = (ft.lines.length - 1) * ft.size + (fs.lines.length - 1) * 48; return <>
             {ft.lines.map((l, i) => <text key={`t${i}`} x={1300} y={290 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink}>{l}</text>)}
             {fs.lines.map((l, i) => <text key={`s${i}`} x={1300} y={354 + (ft.lines.length - 1) * ft.size + i * 48} fontFamily={INTER} fontSize={fs.size} fill={p.dim}>{l}</text>)}
-            <text x={1300} y={446 + extra} fontSize={40} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
-            <text x={1300} y={500 + extra} fontSize={40} fill={p.ink}>{`RNG ${km} KM`}</text></>; })()}
+            {readout && <text x={1300} y={446 + extra} fontSize={40} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>}
+            {readout && <text x={1300} y={500 + extra} fontSize={40} fill={p.ink}>{`RNG ${km} KM`}</text>}</>; })()}
         </g>
       </g>
       <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />
