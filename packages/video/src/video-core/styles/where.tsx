@@ -10,7 +10,7 @@ import { project } from '../maps/projection.ts';
 import { WORLD_LAND } from './data/world-land.ts';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
+const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 const RAD = Math.PI / 180;
 
 // ------------------------------------------------------------------ Orbit View

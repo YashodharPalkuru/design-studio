@@ -3,7 +3,7 @@
 // type under 40 px. A fault counts when it holds in two of the three frames or in the last one (the held end state).
 //   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--json] [--strict]
 //   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
-// Writes out/lint/<mode>/report.json and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
+// Writes out/lint/<mode>/report.json (or out/lint/$LINT_OUT/) and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
@@ -28,7 +28,7 @@ execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' 
 const { SCENE_CATALOG } = await import(pathToFileURL(join(pkg, 'src/video-core/styles/catalog.ts')).href);
 const scenes = SCENE_CATALOG.filter((s) => !want.length || want.includes(s.style) || want.includes(`${s.style}/${s.id}`));
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
-const out = join(pkg, 'out/lint', stress ?? 'default'); mkdirSync(out, { recursive: true });
+const out = join(pkg, 'out/lint', process.env.LINT_OUT ?? stress ?? 'default'); mkdirSync(out, { recursive: true });
 const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
 
 const W = 1920, H = 1080;

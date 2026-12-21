@@ -7,8 +7,9 @@
 //   Neon Sign            neon letters flicker on; neon icons wired together
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { isIndic } from './type.ts';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
+const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
 // ------------------------------------------------------------------ Secret Agent Titles
 export const SECRET_AGENT: Look = { id: 'secret-agent', title: 'Spy Opener', fonts: { display: GROT, text: INTER, mono: MONO },
@@ -23,7 +24,8 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
   });
   const open = ramp(t, 2.0, 0.6, inOut), letters = ramp(t, 2.3, 1.2);
   const shown = Math.round(title.length * letters);
-  const ft = fitTitle(title, 168, W - 220, { family: GROT, weight: 700, spacing: 18 }), fs = fitTitle(sub, 44, W - 300, { family: MONO, weight: 700, spacing: 14 });
+  const tls = isIndic(title) ? 0 : 18, sls = isIndic(sub) ? 0 : 14; // letter spacing splits an Indic vowel sign from its consonant
+  const ft = fitTitle(title, 168, W - 220, { family: GROT, weight: 700, spacing: tls }), fs = fitTitle(sub, 44, W - 300, { family: MONO, weight: 700, spacing: sls });
   let before = 0;
   return (
     <Stage bg={p.ground}>
@@ -33,8 +35,8 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
         <rect width={W} height={H} fill={p.accent} />
         <rect x={0} y={H * 0.62} width={W} height={H * 0.38} fill={p.ground} opacity={0.9} />
         {ft.lines.map((l, i) => { const from = before; before += l.length + 1;
-          return <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.02} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={18} fill={p.ink}>{l.slice(0, Math.max(0, shown - from))}</text>; })}
-        <text x={W / 2} y={H * 0.76} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={fs.size} letterSpacing={14} fill={p.ink} opacity={ramp(t, 3.2, 0.4)}>{fs.lines.join(' ')}</text>
+          return <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.02} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={tls} fill={p.ink}>{l.slice(0, Math.max(0, shown - from))}</text>; })}
+        <text x={W / 2} y={H * 0.76} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={fs.size} letterSpacing={sls} fill={p.ink} opacity={ramp(t, 3.2, 0.4)}>{fs.lines.join(' ')}</text>
       </g>
       <Grain id="sa-g" seed={Math.floor(t * 12)} op={0.18} />
     </Stage>
@@ -309,14 +311,14 @@ const Glow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
 const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
   const t = useT(at), p = usePalette(NEON_SIGN, palette);
   const a = flick(t, 0.3, 1), b = flick(t, 1.1, 9);
-  const ft = fitTitle(title, 170, W - 240, { family: GROT, weight: 500, spacing: 14 }), fs = fitTitle(sub, 72, W - 240, { family: GROT, weight: 500 });
+  const nls = isIndic(title) ? 0 : 14, ft = fitTitle(title, 170, W - 240, { family: GROT, weight: 500, spacing: nls }), fs = fitTitle(sub, 72, W - 240, { family: GROT, weight: 500 });
   return (
     <Stage bg={p.ground}>
       <Glow id="ns-a" color={p.ink} /><Glow id="ns-b" color={p.paper} />
       <defs><pattern id="ns-brick" width={120} height={60} patternUnits="userSpaceOnUse"><rect width={120} height={60} fill={p.ground} /><path d="M 0 0 H 120 M 0 30 H 120 M 60 0 V 30 M 0 30 V 60" stroke={p.ground2} strokeWidth={4} /></pattern></defs>
       <rect width={W} height={H} fill="url(#ns-brick)" />
       <ellipse cx={W / 2} cy={H * 0.45} rx={900 * a} ry={300} fill={p.ink} opacity={0.08 * a} />
-      {ft.lines.map((l, i) => <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.05} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={ft.size} letterSpacing={14} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{l}</text>)}
+      {ft.lines.map((l, i) => <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.05} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={ft.size} letterSpacing={nls} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{l}</text>)}
       <text x={W / 2} y={H * 0.66} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={fs.size} fill="none" stroke={b > 0.5 ? '#d6fdff' : p.dim} strokeWidth={4} filter={b > 0.5 ? 'url(#ns-b)' : undefined}>{fs.lines.join(' ')}</text>
     </Stage>
   );
