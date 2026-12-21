@@ -4,6 +4,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.10 (2026-12-21)
+
+@studio/video-core 0.22.10.
+
+Also released: @studio/video-math 0.22.10, @studio/video-geo 0.22.10.
+
+### Changed
+- Long titles fit in holo, cutaway, screen, comic and sketch-note (FitLines in shared: shrink, then two lines, kept in frame; Indic set solid). Telugu/Devanagari fall back to Noto in circuit, comic, cutaway, holo and screen font stacks. Scene lint honours REMOTION_BROWSER.
+- Six more scenes fit a long title (Stop Time, Radar, Date Stamp, Zoom to Site, Imagery Dive, Panel Page); scene lint runs in CI
+
 ## video 0.22.9 (2026-12-21)
 
 @studio/video-core 0.22.9.
