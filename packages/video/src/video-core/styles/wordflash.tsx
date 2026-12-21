@@ -4,7 +4,7 @@
 // voice (its cards and its rail). Every flashed word is also held somewhere for reading time.
 import React from 'react';
 import { AbsoluteFill, useVideoConfig } from 'remotion';
-import { W, H, back, clamp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
+import { W, H, back, clamp, fitTitle, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { WORD_FLASH } from './titles.tsx';
 import { Person, POSES } from './silhouette.tsx';
 import { SERIF, fit, glyphs, isIndic } from './type.ts';
@@ -143,7 +143,7 @@ const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAI
           <Corridor p={p} />
           <Bust x={1180} y={640 + 12 * (1 - back(age / 0.15))} s={0.95} turn={1} p={p} life={t} />
           <rect x={0} y={760} width={W * clamp(age / 0.1)} height={240} fill={p.accent} />
-          {age > 0.1 && <Word text={title} x={90} y={920} size={fit(title, 150, 1700, 0.48)} fill={p.ground} u={(age - 0.1) / 0.08} />}
+          {age > 0.1 && <Word text={title} x={90} y={920} size={isIndic(title) ? fitTitle(title, 150, 1700, { family: SERIF, weight: 700 }, 0).size : fit(title, 150, 1700, 0.48)} fill={p.ground} u={(age - 0.1) / 0.08} />}
           {sub && age > 0.4 && <Small text={sub} x={96} y={980} fill={p.ground2} size={44} />}
         </g>}
       </svg>
@@ -198,7 +198,7 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
           <rect x={0} y={0} width={760} height={H} fill={p.ground2} />
           <Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} life={t - cut + 2.3} />
           {t > cut + 0.25 && <Word text={title} x={W - 70} anchor="end" y={640} size={fit(title, 430, 1050, 0.55)} fill={p.ground} u={(t - cut - 0.25) / 0.08} seed={3} />}
-          {t > cut + 0.7 && <Small text={sub} x={W - 76} y={760} anchor="end" fill={p.ground2} size={52} />}
+          {t > cut + 0.7 && <Small text={sub} x={W - 76} y={810} anchor="end" fill={p.ground2} size={52} />}
         </g>}
       </svg>
     </AbsoluteFill>
@@ -209,12 +209,12 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
  *  figure on the rail. */
 const ChapterCard: React.FC<SceneProps> = ({ palette, at = 0, title = 'PROMISE', sub = 'chapter one: what we owe each other', label = '01' }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette);
-  const bar = clamp((t - 0.35) / 0.1), size = isIndic(title) ? fit(title, 250, 1250, 1.05) : fit(title, 470, 1320, 0.6), walk = Math.floor(Math.max(0, t - 1.2) / 0.4), barY = 700;
+  const bar = clamp((t - 0.35) / 0.1), size = isIndic(title) ? fitTitle(title, 250, 1320, { family: SERIF, weight: 700 }, 0).size : fit(title, 470, 1320, 0.6), walk = Math.floor(Math.max(0, t - 1.2) / 0.4), barY = 700;
   return (
     <AbsoluteFill style={{ background: p.ground2 }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         <rect x={0} y={0} width={210} height={H} fill={p.ground} />
-        <text transform={`translate(160 ${H - 80}) rotate(-90)`} fontFamily={SERIF} fontWeight={700} fontSize={170} fill={p.ground2} stroke={p.ground2} strokeWidth={5}>{label}</text>
+        <text transform={`translate(160 ${H - 80}) rotate(-90)`} fontFamily={SERIF} fontWeight={700} fontSize={fitTitle(label, 170, H - 160, { family: SERIF, weight: 700 }, 0).size} fill={p.ground2} stroke={p.ground2} strokeWidth={5}>{label}</text>
         {/* a bare staircase climbs to the rail from the bottom right */}
         <path d={`M ${W} ${H} L ${W} ${barY + 120} ${Array.from({ length: 6 }, (_, i) => `L ${W - 90 - i * 90} ${barY + 120 + i * 60} L ${W - 90 - i * 90} ${barY + 180 + i * 60}`).join(' ')} L ${W - 630} ${H} Z`} fill={p.ground} />
         <rect x={210} y={barY} width={(W - 210) * bar} height={120} fill={p.accent} />
