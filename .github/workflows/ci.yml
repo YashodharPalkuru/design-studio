@@ -19,6 +19,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Scene lint: every scene a PR's changed style files register is rendered and its text measured (cut by the frame,
+  # overlapping). Faults a person used to catch by eye now fail the PR. Small type is reported, not failed.
+  scene-lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Changed style files
+        id: files
+        run: |
+          files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- 'packages/video/src/video-core/styles/*.tsx' | sed 's#^packages/video/##' | tr '\n' ' ')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.files.outputs.files != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/video/package-lock.json
+      - name: Install
+        if: steps.files.outputs.files != ''
+        run: |
+          npm ci
+          npm ci --prefix packages/video
+          sudo apt-get install -y fonts-noto-core
+      - name: Lint the changed scenes
+        if: steps.files.outputs.files != ''
+        working-directory: packages/video
+        run: node scripts/lint-scenes.mjs --files ${{ steps.files.outputs.files }} --strict
+      - name: Upload lint stills
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-lint
+          path: packages/video/out/lint
+          retention-days: 7
+
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

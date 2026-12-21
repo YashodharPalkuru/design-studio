@@ -2,18 +2,23 @@
 // faults a person used to catch by eye are caught by a script: text cut by the frame edge, labels on top of each other,
 // type under 40 px. A fault counts when it holds in two of the three frames or in the last one (the held end state).
 //   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--json] [--strict]
+//   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
 // Writes out/lint/<mode>/report.json and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const si = args.indexOf('--stress'), stress = si >= 0 ? args[si + 1] : null;
-const want = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stress');
+const fi = args.indexOf('--files');
+const loose = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stress');
+// --files: the scenes each changed file registers ('style/scene': Component); a run with files but no scenes lints nothing.
+const want = fi < 0 ? loose : loose.flatMap((f) => existsSync(f) ? [...readFileSync(f, 'utf8').matchAll(/^\s*'([a-z0-9-]+\/[a-z0-9-]+)':\s/gm)].map((m) => m[1]) : []);
+if (fi >= 0 && !want.length) { console.log('no style scenes in the changed files'); process.exit(0); }
 /** Hard but ordinary inputs a script writer gives: a long title and sub, a long label. Items stay the scene's own (their format differs per scene). */
 const STRESS = {
   latin: { title: 'The longest bridge over open sea in all of India', sub: 'and the nine years it took the people who built it', label: 'CHAPTER SEVENTEEN' },
