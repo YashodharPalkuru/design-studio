@@ -2,7 +2,7 @@
 // base, or calls one scene as a guest inside another style's video. The platform's style files (video-platform
 // templates/styles/<id>/style.json) carry the camera grammar, transitions, sound and "good for" tags.
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, continueRender, delayRender } from 'remotion';
+import { AbsoluteFill, continueRender, delayRender, staticFile } from 'remotion';
 import { loadFonts } from '../fonts.ts';
 import type { Look, SceneProps } from './shared.tsx';
 import { Pace } from './shared.tsx';
@@ -62,6 +62,16 @@ export const sceneOf = (styleName: string, id: string) => {
   return meta && STYLE_COMPONENTS[`${style}/${id}`] ? { ...meta, Component } : undefined;
 };
 
+/** A picture path from a storyboard ("media/bridge.jpg", "public/media/bridge.jpg") points into the project's public/
+ *  folder; a URL, a data URI or an already resolved path ("/..." from staticFile) is used as it is. */
+export const mediaSrc = (src: string) => (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) ? src : staticFile(src.replace(/^\.?\/?(?:public\/)?/, '')));
+/** The scene's `images` and `hero` with project paths resolved, so a channel's own photos (vp media get) draw. */
+export const resolveMedia = (props?: SceneProps): SceneProps => !props ? {} : {
+  ...props,
+  ...(props.images ? { images: props.images.map(mediaSrc) } : {}),
+  ...(props.hero ? { hero: mediaSrc(props.hero) } : {}),
+};
+
 /**
  * One library scene as a ready component for a channel's Remotion project: loads the kit fonts (copy them into the
  * project's public/ with copyFonts from '@studio/video-core/node'), then draws `<style>/<id>` with its props.
@@ -75,5 +85,5 @@ export const StyleScene: React.FC<{ scene: string; props?: SceneProps; /** The s
   if (!def) return <AbsoluteFill style={{ background: '#c62828', color: '#fff', fontSize: 48, padding: 80 }}>unknown style scene: {scene}</AbsoluteFill>;
   const C = def.Component;
   const pace = props?.pace && props.pace > 0 ? props.pace : 1;
-  return <Pace.Provider value={pace}><Finished finish={finishOf(def.style, finish, def.id)}><C {...(props ?? {})} /></Finished></Pace.Provider>;
+  return <Pace.Provider value={pace}><Finished finish={finishOf(def.style, finish, def.id)}><C {...resolveMedia(props)} /></Finished></Pace.Provider>;
 };
