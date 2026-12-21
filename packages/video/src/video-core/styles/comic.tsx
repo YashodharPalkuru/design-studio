@@ -277,7 +277,7 @@ const ReadingRow: React.FC<SceneProps> = ({ palette, at = 0, title = 'HOT!', sub
           <Cable from={[500, a.h * 0.78 - 106]} to={[a.w * 0.74, a.h * 0.7 + 92]} t={t} flow={clamp((t - beats[0] - 0.5) / 0.4)} p={p} />
           <Prop kind={label} x={a.w * 0.74} y={a.h * 0.7} s={0.48} p={p} glow={clamp((t - beats[0] - 0.6) / 0.3)} />
           <Letter x={a.w * 0.62} y={a.h * 0.55} text="ZZT" size={46} u={(t - beats[0] - 0.7) / 0.25} fill={WARM} ink={p.ink} rot={-12} />
-          <Caption x={18} y={18} text={items[0]} u={(t - beats[0]) / 1.2} p={p} size={36} max={560} />
+          <Caption x={18} y={18} text={items[0]} u={(t - beats[0]) / 1.2} p={p} size={38} max={560} />
           <Balloon x={a.w * 0.5} y={a.h * 0.27} text={sub} tx={a.w * 0.36} ty={a.h * 0.35} u={(t - beats[0] - 0.7) / 0.35} p={p} size={38} />
         </>} />
       <Panel x={b2.x} y={b2.y} w={b2.w} h={b2.h} on={beats[1] - 0.25} t={t} p={p}
@@ -289,14 +289,14 @@ const ReadingRow: React.FC<SceneProps> = ({ palette, at = 0, title = 'HOT!', sub
             : <Prop kind={label} x={b2.w * 0.62} y={b2.h * 0.52} s={0.7} p={p} glow={clamp((t - beats[1] - 0.3) / 0.6)} heat={clamp((t - beats[1] - 1) / 0.5) * 0.6} />}
           {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3) % 1; return t > beats[1] + 0.2 && <path key={i} d={`M ${b2.w * 0.62 - 210} ${b2.h * 0.75 - v * 120} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
           {[0, 1, 2].map((i) => { const v = ((t - beats[1]) * 1.3 + i / 3 + 0.5) % 1; return t > beats[1] + 0.2 && <path key={`r${i}`} d={`M ${b2.w * 0.62 + 175} ${b2.h * 0.75 - v * 120} l 18 -26 l 18 26`} fill="none" stroke={WARM} strokeWidth={10} strokeLinecap="round" opacity={1 - v} />; })}
-          <Caption x={18} y={18} text={items[1]} u={(t - beats[1]) / 1.2} p={p} size={36} max={460} />
+          <Caption x={18} y={18} text={items[1]} u={(t - beats[1]) / 1.2} p={p} size={38} max={460} />
         </>} />
       <Panel x={c.x} y={c.y} w={c.w} h={c.h} on={beats[2] - 0.25} t={t} p={p} tilt={-1.2}
         art={<><Room w={c.w} h={c.h} p={p} tone="#f2c9a8" shelf={700} floor={0.82} /><Rays cx={c.w * 0.3} cy={c.h * 0.5} r0={160} r1={900} u={(t - beats[2] - 0.2) / 0.3} ink={p.accent} /></>}
         cast={<Actor x={c.w * 0.62} y={c.h * 0.12} h={c.h * 0.78} pose="wow" expression="surprised" facing="left" />}
         over={<>
           <Prop kind={label} x={c.w * 0.82} y={c.h * 0.66} s={0.44} p={p} glow={1} heat={1} />
-          <Caption x={18} y={18} text={items[2]} u={(t - beats[2]) / 1.2} p={p} size={36} max={460} />
+          <Caption x={18} y={18} text={items[2]} u={(t - beats[2]) / 1.2} p={p} size={38} max={460} />
           <Burst x={c.w * 0.3} y={c.h * 0.6} rx={220} ry={92} u={(t - beats[2] - 0.5) / 0.3} fill={p.accent} ink={p.ink} seed={7} />
           <Letter x={c.w * 0.3} y={c.h * 0.6} text={title} size={92} u={(t - beats[2] - 0.55) / 0.3} fill="#fffaf0" ink={p.ink} rot={-5} />
         </>} />

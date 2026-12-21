@@ -100,7 +100,7 @@ const Cursor: React.FC<{ x: number; y: number; press: number }> = ({ x, y, press
   </g>
 );
 /** Frosted pills: the chapter (top left), the caption (bottom centre), a keystroke and a speed tag. */
-const Pill: React.FC<{ x: number; y: number; text: string; on: number; anchor?: 'start' | 'middle'; size?: number; dark?: boolean; accentDot?: boolean }> = ({ x, y, text, on, anchor = 'start', size = 30, dark = true, accentDot }) => {
+const Pill: React.FC<{ x: number; y: number; text: string; on: number; anchor?: 'start' | 'middle'; size?: number; dark?: boolean; accentDot?: boolean }> = ({ x, y, text, on, anchor = 'start', size = 38, dark = true, accentDot }) => {
   if (on <= 0) return null;
   const w = text.length * size * 0.56 + (accentDot ? 64 : 44), x0 = anchor === 'middle' ? x - w / 2 : x;
   return (
@@ -202,9 +202,9 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
         <Cursor x={cur[0]} y={cur[1]} press={press} />
         <Spot x={badge[0] - 14} y={badge[1] - 8} w={badge[2] + 28} h={68} on={spot} />
       </Cam>
-      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      <Pill x={70} y={84} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
       {t > typeAt && t < enter + 0.3 && <Pill x={W - 300} y={H - 60} text={t > enter - 0.05 ? '⏎ Enter' : `⌨ ${typedNow.slice(-1) || ' '}`} on={1} size={28} />}
-      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 2.6, 0.3)} anchor="middle" size={32} />
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 2.6, 0.3)} anchor="middle" size={40} />
     </Stage>
   );
 };
@@ -244,7 +244,7 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run 
         <Bot x={X + WW - 200} y={Y + jumpY} px={8} pose={mood} blink={frame % 70 < 4} look={-1} p={p} />
         <Sparkles x={X + WW - 200} y={Y - 50} u={(t - 3.85) / 0.7} p={p} />
       </Cam>
-      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      <Pill x={70} y={84} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
       {t > 0.5 && t < enter + 0.3 && <Pill x={W - 300} y={H - 60} text={t > enter - 0.05 ? '⏎ Enter' : `⌨ ${cmd.slice(-1) || ' '}`} on={1} size={28} />}
       {lapse > 0 && !done && <Pill x={W - 260} y={160} text="▶▶ ×8" on={ramp(t, 1.5, 0.2)} size={30} />}
       {done && (() => { const u = ramp(t, 3.95, 0.4, inOut), x = lerp(W + 20, W - 520, u);
@@ -252,7 +252,7 @@ const TerminalType: React.FC<SceneProps> = ({ palette, at = 0, title = 'npm run 
           <circle cx={x + 56} cy={175} r={24} fill="#1a7f37" /><path d={`M ${x + 45} 175 l 8 9 l 15 -18`} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
           <text x={x + 100} y={166} fontFamily={INTER} fontWeight={700} fontSize={26} fill="#1f2328">Build ready</text>
           <text x={x + 100} y={200} fontFamily={INTER} fontSize={20} fill={MUTED}>dist/ · 48 previews · 0 errors</text></g>; })()}
-      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.8, 0.3)} anchor="middle" size={32} />
+      <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.8, 0.3)} anchor="middle" size={40} />
     </Stage>
   );
 };
@@ -329,7 +329,7 @@ const StateTakeover: React.FC<SceneProps> = ({ palette, at = 0, sub = 'Every win
         <Bot x={botX} y={botY} px={8} pose={hop > 0.1 ? 'jump' : t > 1.1 && t < 1.25 ? 'crouch' : 'idle'} blink={frame % 75 < 4} look={cur[0] < botX - 40 ? -1 : 1} p={p} />
         <Cursor x={cur[0]} y={cur[1]} press={press} />
       </Cam>
-      <Pill x={70} y={76} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
+      <Pill x={70} y={84} text={label} on={ramp(t, 0.2, 0.3)} accentDot />
       <Pill x={W / 2} y={H - 56} text={sub} on={ramp(t, 1.9, 0.3)} anchor="middle" size={40} />
     </Stage>
   );
@@ -401,7 +401,7 @@ const SpotlightFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'Sendi
         <Spot x={toast.x - 6} y={toast.y - 6} w={toast.w + 12} h={toast.h + 12} on={spot} />
         <Cursor x={cur[0]} y={cur[1]} press={t < 1.3 ? pressSend : pressUndo} />
       </Cam>
-      <Pill x={70} y={76} text={label} on={ramp(tReal, 0.2, 0.3)} accentDot />
+      <Pill x={70} y={84} text={label} on={ramp(tReal, 0.2, 0.3)} accentDot />
       <Pill x={W / 2} y={H - 56} text={sub} on={ramp(tReal, fz0 - 0.1, 0.3)} anchor="middle" size={40} />
     </Stage>
   );

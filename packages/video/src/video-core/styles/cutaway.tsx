@@ -68,9 +68,9 @@ const Pin: React.FC<{ x: number; y: number; tx: number; ty: number; name: string
       <circle cx={x} cy={y} r={7} fill={hot ? p.accent : p.ink} />
       <path d={`M ${x} ${y} L ${ex} ${ey}`} stroke={p.ink} strokeWidth={2} />
       {lead >= 1 && <line x1={tx} y1={ty} x2={tx + (right ? 40 : -40)} y2={ty} stroke={p.ink} strokeWidth={2} />}
-      {num !== undefined && txt > 0 && <g><circle cx={tx + (right ? 70 : -70)} cy={ty} r={24} fill="none" stroke={p.ink} strokeWidth={2} /><text x={tx + (right ? 70 : -70)} y={ty + 9} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={26} fill={p.ink}>{num}</text></g>}
-      <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 14} textAnchor={right ? 'start' : 'end'} fontFamily={GROT} fontWeight={600} fontSize={44} fill={hot ? p.accent : p.ink}>{name.slice(0, n)}</text>
-      {spec && txt >= 1 && <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 60} textAnchor={right ? 'start' : 'end'} fontFamily={MONO} fontSize={30} fill={p.dim}>{spec}</text>}
+      {num !== undefined && txt > 0 && <g><circle cx={tx + (right ? 70 : -70)} cy={ty} r={28} fill="none" stroke={p.ink} strokeWidth={2} /><text x={tx + (right ? 70 : -70)} y={ty + 11} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={32} fill={p.ink}>{num}</text></g>}
+      <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 14} textAnchor={right ? 'start' : 'end'} fontFamily={GROT} fontWeight={600} fontSize={48} fill={hot ? p.accent : p.ink}>{name.slice(0, n)}</text>
+      {spec && txt >= 1 && <text x={tx + (right ? (num !== undefined ? 108 : 52) : (num !== undefined ? -108 : -52))} y={ty + 62} textAnchor={right ? 'start' : 'end'} fontFamily={MONO} fontSize={36} fill={p.dim}>{spec}</text>}
     </g>
   );
 };
