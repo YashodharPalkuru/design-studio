@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.9 (2026-12-21)
+
+@studio/video-core 0.22.9.
+
+Also released: @studio/video-math 0.22.9, @studio/video-geo 0.22.9.
+
+### Changed
+- fitTitle in styles/shared.tsx: titles shrink or split into two balanced lines (Iris Title, Press Reveal, Neon Title)
+
 ## video 0.22.8 (2026-12-21)
 
 @studio/video-core 0.22.8.
