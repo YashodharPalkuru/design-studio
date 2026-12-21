@@ -4,6 +4,16 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.3 (2026-12-21)
+
+@studio/video-core 0.22.3.
+
+Also released: @studio/video-math 0.22.3, @studio/video-geo 0.22.3.
+
+### Changed
+- Finish: ink option (hand-inked line boil); Comic uses it
+- Screen Walkthrough: windows show share, more and a signed-in person in the toolbar
+
 ## video 0.22.2 (2026-12-21)
 
 @studio/video-core 0.22.2.
