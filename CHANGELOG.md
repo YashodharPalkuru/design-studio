@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.4 (2026-12-21)
+
+@studio/video-core 0.22.4.
+
+Also released: @studio/video-math 0.22.4, @studio/video-geo 0.22.4.
+
+### Changed
+- Blueprint Cutaway: drawing-sheet frame with zone letters and numbers
+
 ## video 0.22.3 (2026-12-21)
 
 @studio/video-core 0.22.3.
