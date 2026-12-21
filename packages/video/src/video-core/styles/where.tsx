@@ -117,7 +117,8 @@ const HudFrame: React.FC<{ p: { ink: string; dim: string; accent: string }; line
   </g>
 );
 
-const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17.44], title = 'HYDERABAD', sub = 'INDIA' }) => {
+/** `images`: real imagery of the site (closest last); the last zoom step lands on it instead of the drawn town. */
+const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values = [78.38, 17.44], title = 'HYDERABAD', sub = 'INDIA' }) => {
   const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
   const [lon, lat] = [values[0] ?? 0, values[1] ?? 0];
   // establish: the globe turns to the place; focus: stepped zooms that snap; reveal: the town fades in
@@ -149,6 +150,8 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, values = [78.38, 17
       <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
       <Land pr={pr} r={R} ink={p.ink} op={landOp} imagery={{ id: 'zs-img', t, seed: 5, scale: clamp(380 / R, 0.05, 1), disc: R }} />
       <Town kpp={kpp} op={townOp} p={p} />
+      {images.length > 0 && (() => { const u = ramp(t, 3.75, 0.85, inOut); return u > 0 && <foreignObject x={0} y={0} width={W} height={H} opacity={u}>
+        <Img src={images[images.length - 1]} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${lerp(1.9, 1.0, ramp(t, 3.75, 1.4, inOut)) * (1 + 0.02 * Math.max(0, t - 5))})`, filter: 'grayscale(0.85) contrast(1.15) brightness(0.92)' }} /></foreignObject>; })()}
       {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
         <circle r={78} />
