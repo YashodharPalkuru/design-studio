@@ -49,12 +49,12 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
           <rect x={430} y={150} width={1060} height={780} fill="#000" opacity={0.4} transform="translate(18 22)" />
           <rect x={430} y={150} width={1060} height={780} fill={p.paper} />
           <rect x={430} y={150} width={1060} height={90} fill={p.ground2} />
-          <text x={470} y={210} fontFamily={MONO} fontWeight={700} fontSize={36} fill={p.paper} letterSpacing={6}>FILE 0417</text>
+          <text x={470} y={210} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.paper} letterSpacing={6}>FILE 0417</text>
           <rect x={470} y={290} width={260} height={320} fill={p.ground2} />
           {/* a silhouette instead of a face */}
           <g fill={p.ground}><circle cx={600} cy={400} r={62} /><path d="M 500 600 Q 600 450 700 600 Z" /></g>
           <text x={780} y={330} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ground}>{typed(title, t, 0.8, 22)}</text>
-          {items.map((it, i) => <text key={i} x={780} y={420 + i * 70} fontFamily={MONO} fontSize={36} fill={p.ground}>{typed(it, t, 1.3 + i * 0.45, 30)}</text>)}
+          {items.map((it, i) => <text key={i} x={780} y={420 + i * 70} fontFamily={MONO} fontSize={40} fill={p.ground}>{typed(it, t, 1.3 + i * 0.45, 30)}</text>)}
           {[0, 1, 2, 3].map((i) => <rect key={i} x={470} y={680 + i * 52} width={lerp(0, 900 - i * 140, ramp(t, 1.6 + i * 0.15, 0.4))} height={26} fill={p.ground} opacity={0.85} />)}
           {stamp > 0 && <g transform={`translate(1180 760) rotate(-14) scale(${lerp(2.2, 1, stamp)})`} opacity={stamp * 0.92}>
             <rect x={-300} y={-62} width={600} height={124} fill="none" stroke={p.accent} strokeWidth={10} />
@@ -85,7 +85,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
       {Array.from({ length: cols - 4 }, (_, k) => { const i = k + 5, u = clamp(1 - Math.abs(t - 2.6 - k * 0.08) / 0.18); return u > 0 && <rect key={`pl${i}`} x={i * gw - 3} y={0} width={6} height={H} fill={p.accent} opacity={0.55 * u} />; })}
       <rect x={0} y={0} width={gw * 4 * ramp(t, 0.25, 0.45)} height={H} fill={p.accent} />
       <text x={gw * 0.5} y={H * 0.42} fontFamily={GROT} fontWeight={700} fontSize={340} fill={p.paper} opacity={ramp(t, 0.55, 0.3)} transform={`translate(0 ${lerp(60, 0, ramp(t, 0.55, 0.4))})`}>{label}</text>
-      <text x={gw * 0.55} y={H * 0.53} fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={10} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{sub}</text>
+      <text x={gw * 0.55} y={H * 0.53} fontFamily={MONO} fontWeight={700} fontSize={40} letterSpacing={10} fill={p.paper} opacity={ramp(t, 0.8, 0.3)}>{sub}</text>
       <line x1={gw * 5} x2={gw * 5 + gw * 6.5 * ramp(t, 0.9, 0.5)} y1={H * 0.3} y2={H * 0.3} stroke={p.ink} strokeWidth={10} />
       {lines.map((l, i) => (
         <g key={i} clipPath={`inset(0)`}>

@@ -87,14 +87,14 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
       <Stars p={p} n={50} />
       {/* faint metre ruler */}
       {Array.from({ length: Math.floor((base - top) / k) + 2 }, (_, m) => <g key={m} opacity={0.6}>
-        <line x1={110} x2={W - 80} y1={base - m * k} y2={base - m * k} stroke={p.dim} strokeWidth={m % 5 ? 1 : 2} strokeDasharray={m % 5 ? '4 10' : undefined} />
-        {m % 5 === 0 && <text x={96} y={base - m * k + 10} textAnchor="end" fontFamily={MONO} fontSize={32} fill={p.ink}>{`${m} m`}</text>}</g>)}
+        <line x1={48} x2={W - 80} y1={base - m * k} y2={base - m * k} stroke={p.dim} strokeWidth={m % 5 ? 1 : 2} strokeDasharray={m % 5 ? '4 10' : undefined} />
+        {m % 5 === 0 && m > 0 && <text x={48} y={base - m * k - 14} fontFamily={MONO} fontSize={40} fill={p.ink}>{`${m} m`}</text>}</g>)}
       <rect x={0} y={base} width={W} height={H - base} fill={p.ground2} />
       {things.map((th, i) => { const grow = ramp(t, 0.5 + i * 0.7, 0.6, back), cx = 220 + slotW * (i + 0.5), hp = th.size * k * grow;
         return <g key={i}>
           <Thing kind={th.kind} h={Math.max(0.1, hp)} x={cx} base={base} col={FLAT[(i + 2) % FLAT.length]} ink={p.ground} />
           <g opacity={ramp(t, 1.0 + i * 0.7, 0.4)}>
-            <text x={cx} y={base - th.size * k - 40} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={38} fill={p.accent}>{sizeText(th.size)}</text>
+            <text x={cx} y={base - th.size * k - 40} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.accent}>{sizeText(th.size)}</text>
             <text x={cx} y={base + 80} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} fill={p.ink}>{th.name}</text>
           </g>
         </g>; })}
@@ -196,7 +196,7 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
               <rect x={-200} y={-90} width={400} height={180} fill={p.paper} stroke={p.ink} strokeWidth={8} />
               <rect x={-200} y={-90} width={400} height={70} fill={i === n - 1 ? p.accent : '#ffe14d'} stroke={p.ink} strokeWidth={8} />
               <text x={0} y={-38} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={48} fill={p.ink}>{year}</text>
-              <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 34 : 42} fill={p.ink}>{what.toUpperCase()}</text>
+              <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 38 : 44} fill={p.ink}>{what.toUpperCase()}</text>
             </g>
           </g>; })}
       </Cam>
@@ -271,7 +271,7 @@ const PanelPage: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE CHIP WA
             </g>
             <polygon points={pts} fill="none" stroke={p.ink} strokeWidth={9} />
             {items[i] && <g transform={`translate(${Number(pts.split(' ')[0].split(',')[0]) + 24} ${Number(pts.split(' ')[0].split(',')[1]) + 24})`}>
-              <rect width={items[i].length * 21 + 40} height={64} fill={p.paper} stroke={p.ink} strokeWidth={5} /><text x={20} y={44} fontFamily={INTER} fontWeight={700} fontSize={34} fill={p.ink}>{items[i]}</text></g>}
+              <rect width={items[i].length * 24 + 40} height={72} fill={p.paper} stroke={p.ink} strokeWidth={5} /><text x={20} y={50} fontFamily={INTER} fontWeight={700} fontSize={40} fill={p.ink}>{items[i]}</text></g>}
           </g>; })}
       </Cam>
     </Stage>
@@ -378,7 +378,7 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
           {stops.map((s, i) => { const [x, y] = path[s], on = prog >= s - 0.05; return <g key={i} shapeRendering="crispEdges">
             <rect x={x * T + 8} y={y * T - 40} width={8} height={72} fill={p.ink} /><rect x={x * T + 16} y={y * T - 40} width={36} height={24} fill={on ? '#b13e53' : p.dim} />
             <rect x={x * T - 20} y={y * T + 44} width={items[i] ? items[i].length * 22 + 24 : 0} height={40} fill={p.ground} opacity={0.85} />
-            <text x={x * T - 8} y={y * T + 74} fontFamily={MONO} fontWeight={700} fontSize={28} fill={p.ink}>{items[i]}</text></g>; })}
+            <text x={x * T - 8} y={y * T + 74} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{items[i]}</text></g>; })}
           <Sprite rows={HERO[Math.floor(ts * 6) % 2]} x={Math.round(hx * T)} y={Math.round(hy * T) - 40} px={6} col={HERO_COL} />
         </g>
       </Cam>

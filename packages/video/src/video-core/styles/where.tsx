@@ -259,16 +259,16 @@ const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', '
           {map.regions.map((r) => { const i = items.indexOf(r.id); const on = i < 0 ? 0 : ramp(t, 1.2 + i * 0.45, 0.4);
             return <path key={r.id} d={r.d} fill={i < 0 ? p.paper : `color-mix(in srgb, ${p.accent} ${Math.round(25 + 75 * (values[i] / max) * on)}%, ${p.paper})`} stroke={i < 0 ? p.dim : p.ink} strokeWidth={(i < 0 ? 1 : 2) / s * 1.5} />; })}
           {boxes.map((r, i) => { const on = ramp(t, 1.4 + i * 0.45, 0.3);
-            return <text key={r.id} x={r.label[0]} y={r.label[1]} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={22 / s * 0.9} fill={p.ink} opacity={on}>{values[i]}</text>; })}
+            return <text key={r.id} x={r.label[0]} y={r.label[1]} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={26 / s} fill={p.ink} stroke={p.paper} strokeWidth={3 / s} paintOrder="stroke" opacity={on}>{values[i]}</text>; })}
         </g>
       </Cam>
       <g transform="translate(90 150)">
         <text fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
-        {boxes.map((r, i) => { const on = ramp(t, 1.2 + i * 0.45, 0.4); const y = 110 + i * 92;
+        {boxes.map((r, i) => { const on = ramp(t, 1.2 + i * 0.45, 0.4); const y = 120 + i * 112;
           return <g key={r.id} opacity={on}><rect x={0} y={y} width={360 * (values[i] / max) * on} height={52} fill={p.accent} />
-            <text x={0} y={y - 10} fontFamily={INTER} fontWeight={600} fontSize={32} fill={p.ink}>{`${r.name.en}`}</text>
-            <text x={370 * (values[i] / max) * on + 16} y={y + 40} fontFamily={MONO} fontWeight={700} fontSize={34} fill={p.ink}>{values[i]}</text></g>; })}
-        <text y={150 + boxes.length * 92} fontFamily={INTER} fontStyle="italic" fontSize={28} fill={p.dim}>{label}</text>
+            <text x={0} y={y - 10} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{`${r.name.en}`}</text>
+            <text x={370 * (values[i] / max) * on + 16} y={y + 40} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{values[i]}</text></g>; })}
+        <text y={160 + boxes.length * 112} fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.dim}>{label}</text>
       </g>
       <Grain id="rf-g" seed={4} op={0.1} freq={0.7} />
     </Stage>
@@ -316,7 +316,7 @@ const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a mes
         const shared = net.some((m, mi) => mi !== li && m.stops.some((q) => q.name === s.name)), [lx, ly, anchor] = LABEL[s.side];
         return <g key={`${li}-${si}`} opacity={clamp(on)} transform={`translate(${s.x} ${s.y}) scale(${on})`}>
           <circle r={shared ? 30 : 20} fill={p.paper} stroke={p.ink} strokeWidth={shared ? 9 : 7} />
-          <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={36} fill={p.ink}>{s.name}</text>
+          <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{s.name}</text>
         </g>;
       }))}
       <text x={90} y={1000} fontFamily={INTER} fontWeight={700} fontSize={64} fill={p.ink} opacity={ramp(t, 0, 0.4)}>{title}</text>

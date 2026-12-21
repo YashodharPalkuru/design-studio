@@ -2,6 +2,7 @@
 import React from 'react';
 import { staticFile } from 'remotion';
 import { StyleScene, type SceneProps } from '../../video-core/styles/index.tsx';
+import { TextLint } from './TextLint.tsx';
 
 export const STYLE_FRAMES = 240;
 /** Preview-only inputs for scenes that need real media (credits in public/styles-preview/CREDITS.md). */
@@ -41,4 +42,7 @@ PREVIEW_PROPS['cheriyal-scroll/framed-one'] = () => ({ images: [hero('cheriyal-g
 for (const id of ['draw-explain', 'arrow-chain', 'circle-it', 'split-board']) PREVIEW_PROPS[`sketch-note/${id}`] = () => ({ hero: hero('sketch-hand') });
 PREVIEW_PROPS['dark-report/date-stamp'] = () => ({ images: [pic('dark-lab')] });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */
-export const StyleSheet: React.FC<{ demo: string; props?: SceneProps }> = ({ demo, props }) => <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
+export const StyleSheet: React.FC<{ demo: string; props?: SceneProps; lint?: boolean }> = ({ demo, props, lint }) => {
+  const scene = <StyleScene scene={demo} props={props ? { ...PREVIEW_PROPS[demo]?.(), ...props } : PREVIEW_PROPS[demo]?.()} />;
+  return lint ? <TextLint>{scene}</TextLint> : scene;
+};

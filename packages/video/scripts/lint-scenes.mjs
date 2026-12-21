@@ -1,0 +1,79 @@
+// Scene lint: render each style-library scene at three moments and measure its text in the browser (TextLint), so
+// faults a person used to catch by eye are caught by a script: text cut by the frame edge, labels on top of each other,
+// type under 40 px. A fault counts when it holds in two of the three frames or in the last one (the held end state).
+//   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--json] [--strict]
+// Writes out/lint/<mode>/report.json and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
+import { bundle } from '@remotion/bundler';
+import { renderStill, selectComposition } from '@remotion/renderer';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const si = args.indexOf('--stress'), stress = si >= 0 ? args[si + 1] : null;
+const want = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stress');
+/** Hard but ordinary inputs a script writer gives: a long title and sub, a long label. Items stay the scene's own (their format differs per scene). */
+const STRESS = {
+  latin: { title: 'The longest bridge over open sea in all of India', sub: 'and the nine years it took the people who built it', label: 'CHAPTER SEVENTEEN' },
+  telugu: { title: 'భారతదేశంలో సముద్రంపై అతి పొడవైన వంతెన', sub: 'దాన్ని కట్టడానికి పట్టిన తొమ్మిదేళ్లు', label: 'అధ్యాయం పదిహేడు' },
+};
+execFileSync('node', [join(pkg, 'scripts/sync-brands.mjs')], { stdio: 'inherit' });
+const { SCENE_CATALOG } = await import(pathToFileURL(join(pkg, 'src/video-core/styles/catalog.ts')).href);
+const scenes = SCENE_CATALOG.filter((s) => !want.length || want.includes(s.style) || want.includes(`${s.style}/${s.id}`));
+const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
+const out = join(pkg, 'out/lint', stress ?? 'default'); mkdirSync(out, { recursive: true });
+const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
+
+const W = 1920, H = 1080;
+const area = (b) => Math.max(0, b.w) * Math.max(0, b.h);
+const inter = (a, b) => area({ w: Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h: Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) });
+// Text under 20 px is texture (board silkscreen, map ticks), not words meant to be read; a single glyph is a sound
+// effect or a letter in motion. A word box includes the font's line gap, so full-bleed type reads 85-95% in frame: a
+// cut counts under 85%. Overlaps count only where they are on screen.
+const faults = (all) => {
+  const f = [], boxes = all.filter((b) => b.size >= 20);
+  const frame = { x: 0, y: 0, w: W, h: H };
+  for (const b of boxes) {
+    const inside = inter(b, { x: 0, y: 0, w: W, h: H }) / (area(b) || 1);
+    if (inside > 0.3 && inside < 0.85 && b.text.length > 1) f.push(`cut: "${b.text}" (${Math.round(inside * 100)}% in frame)`);
+    if (inside >= 0.97 && b.size > 0 && b.size < 39.5) f.push(`small: "${b.text}" ${Math.round(b.size)} px`);
+  }
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.text === b.text || a.text.length < 2 || b.text.length < 2) continue; // a shadow layer of the same words; sound-effect letters
+    const clip = (q) => ({ x: Math.max(0, q.x), y: Math.max(0, q.y), w: Math.min(W, q.x + q.w) - Math.max(0, q.x), h: Math.min(H, q.y + q.h) - Math.max(0, q.y) });
+    // A text box is the font's full line (ascent to descent); the ink sits in its middle 70%.
+    // A turned line's box is taller than its type by about its width times the sine of the turn: take that off first.
+    const ink = (q) => { const h = Math.max(q.h * 0.3, q.h - q.w * Math.abs(Math.sin(q.rot ?? 0))) * 0.7; return clip({ x: q.x, y: q.y + (q.h - h) / 2, w: q.w, h }); };
+    const o = inter(ink(a), ink(b)) / Math.min(area(ink(a)) || 1, area(ink(b)) || 1);
+    if (inter(a, frame) <= 0 || inter(b, frame) <= 0) continue;
+    if (o > 0.25) f.push(`overlap: "${a.text}" / "${b.text}"`);
+  }
+  return [...new Set(f)];
+};
+
+const report = [];
+for (const s of scenes) {
+  const demo = `${s.style}/${s.id}`, frames = [0.3, 0.6, 0.92].map((u) => Math.min(239, Math.round(s.seconds * 30 * u)));
+  const inputProps = { demo, lint: true, ...(stress ? { props: STRESS[stress] } : {}) };
+  const per = [];
+  try {
+    const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, chromiumOptions });
+    for (const frame of frames) {
+      let boxes = [];
+      await renderStill({ composition, serveUrl, inputProps, frame, scale: 0.5, chromiumOptions, output: join(out, `${s.style}--${s.id}-${frame}.png`),
+        onBrowserLog: (l) => { if (l.text.startsWith('TEXTLINT ')) boxes = JSON.parse(l.text.slice(9)); } });
+      per.push(faults(boxes));
+    }
+  } catch (e) { report.push({ scene: demo, error: String(e.message).split('\n')[0] }); console.log(`${demo}  ERROR ${String(e.message).split('\n')[0]}`); continue; }
+  const all = [...new Set(per.flat())];
+  const held = all.filter((f) => per.filter((p) => p.includes(f)).length >= 2 || per[per.length - 1].includes(f));
+  report.push({ scene: demo, faults: held });
+  console.log(`${demo}  ${held.length ? held.join('; ') : 'ok'}`);
+}
+writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));
+const bad = report.filter((r) => r.faults?.some((f) => !f.startsWith('small')));
+console.log(`\n${report.length} scenes, ${report.filter((r) => r.faults?.length).length} with faults (${bad.length} cut or overlap), ${report.filter((r) => r.error).length} errors -> ${join(out, 'report.json')}`);
+if (args.includes('--strict') && bad.length) process.exit(1);
