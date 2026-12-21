@@ -5,7 +5,32 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { continueRender, delayRender } from 'remotion';
 
-export type LintBox = { text: string; x: number; y: number; w: number; h: number; size: number; group: string; rot?: number };
+export type LintBox = { text: string; x: number; y: number; w: number; h: number; size: number; group: string; rot?: number; /** share of the box inside every clip-path around it (1: not clipped) */ clip?: number };
+
+/** The share of a text box left showing by the url(#id) clip paths around it: a card that clips its own title cuts it
+ *  the same as the frame edge would. A clip's shapes are measured in the space of the element it is set on. */
+const clipShare = (t: Element, r: DOMRect) => {
+  let share = 1;
+  for (let e: Element | null = t; e && e.tagName.toLowerCase() !== 'foreignobject' && e.tagName !== 'BODY'; e = e.parentElement) {
+    const ref = /url\(["']?#([^"')]+)["']?\)/.exec(e.getAttribute('clip-path') ?? '')?.[1];
+    const cp = ref ? document.getElementById(ref) : null;
+    if (!cp || cp.getAttribute('clipPathUnits') === 'objectBoundingBox') continue;
+    const m = (e as SVGGraphicsElement).getScreenCTM?.(); if (!m) continue;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    cp.querySelectorAll('rect,circle,ellipse,path,polygon').forEach((g) => {
+      const b = (g as SVGGraphicsElement).getBBox(), gm = (g as SVGGraphicsElement).transform?.baseVal?.consolidate()?.matrix;
+      for (const [px, py] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) {
+        const lx = gm ? gm.a * px + gm.c * py + gm.e : px, ly = gm ? gm.b * px + gm.d * py + gm.f : py;
+        const sx = m.a * lx + m.c * ly + m.e, sy = m.b * lx + m.d * ly + m.f;
+        x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy);
+      }
+    });
+    if (!isFinite(x0)) continue;
+    const iw = Math.max(0, Math.min(r.right, x1) - Math.max(r.left, x0)), ih = Math.max(0, Math.min(r.bottom, y1) - Math.max(r.top, y0));
+    share = Math.min(share, (iw * ih) / (r.width * r.height || 1));
+  }
+  return share;
+};
 
 const visible = (el: Element) => {
   let op = 1;
@@ -32,7 +57,7 @@ export const TextLint: React.FC<{ children: React.ReactNode }> = ({ children }) 
           const m = (t as SVGGraphicsElement).getScreenCTM(); if (!m || m.d < 0) return;
           const r = t.getBoundingClientRect(); if (!r.width || !r.height) return;
           const size = parseFloat(getComputedStyle(t).fontSize || '0') * Math.hypot(m.b, m.d) * k;
-          out.push({ text: s.slice(0, 40), x: (r.left - base.left) * k, y: (r.top - base.top) * k, w: r.width * k, h: r.height * k, size, group: t.parentElement?.closest('g[id],svg')?.id ?? '', rot: Math.atan2(m.b, m.a) });
+          out.push({ text: s.slice(0, 40), x: (r.left - base.left) * k, y: (r.top - base.top) * k, w: r.width * k, h: r.height * k, size, group: t.parentElement?.closest('g[id],svg')?.id ?? '', rot: Math.atan2(m.b, m.a), clip: clipShare(t, r) });
         });
         // HTML text inside foreignObject: the innermost elements that hold text directly.
         root.querySelectorAll('foreignObject div, foreignObject span').forEach((d) => {
