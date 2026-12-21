@@ -350,7 +350,7 @@ const TargetLock: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', s
         return on && <g key={i} opacity={i === cur ? 1 : 0.45}>
           <Lock b={b} t={t} at={when(i)} p={p} />
           <Leader x={b.cx} y={b.cy} tx={railX} ty={railY(i) + 66} on={ramp(t, when(i) + 0.15, 0.45, (u) => u)} p={p} />
-          <text x={b.x0 - 14} y={b.y0 - 14} fontFamily={MONO} fontSize={40} fill={p.ink} textAnchor="end">{String(i + 1).padStart(2, '0')}</text>
+          <text x={b.x0 - 14} y={b.y0 - 14} fontFamily={MONO} fontSize={26} fill={p.ink} textAnchor="end" opacity={0.85}>{String(i + 1).padStart(2, '0')}</text>
         </g>; })}
       {parsed.map(([n, v], i) => <Card key={i} x={railX} y={railY(i)} w={440} name={n} value={v ?? ''} on={ramp(t, when(i) + 0.5, 0.3)} t={t} at={when(i) + 0.55} frame={frame} p={p} />)}
       <g opacity={ramp(t, 0.1, 0.5)}>
