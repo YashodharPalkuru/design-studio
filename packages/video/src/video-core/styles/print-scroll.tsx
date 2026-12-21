@@ -7,7 +7,7 @@
 //   printed-again     a locked frame of one place; the top print peels from the corner onto the next year's print
 //   type-in-the-sky   the camera tilts up and the title is cut into an ink block in the sky, chips at the knife
 import React from 'react';
-import { W, H, Stage, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, Stage, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { PRINT_SCROLL } from './titles.tsx';
 import { BOOK, isIndic } from './type.ts';
 
@@ -195,7 +195,11 @@ const RedLamp: React.FC<{ x: number; y: number; s: number; u: number; k: Ink }> 
   </g>
 );
 /** A carved board on a post: ink board, paper letters cut into it; `u` cuts the letters left to right. */
-const Board: React.FC<{ x: number; y: number; w: number; lines: { text: string; size: number }[]; k: Ink; u: number; id: string; post?: number }> = ({ x, y, w, lines, k, u, id, post = 260 }) => {
+const Board: React.FC<{ x: number; y: number; w: number; lines: { text: string; size: number }[]; k: Ink; u: number; id: string; post?: number }> = ({ x, y, w: want, lines: given, k, u, id, post = 260 }) => {
+  // A board never runs off the frame: it is at most as wide as the space right of it, and each line fits inside
+  // (shrunk a little, then broken into two) so a long title or a Telugu line is carved whole.
+  const w = Math.min(want, W - Math.max(0, x) - 80);
+  const lines = given.flatMap((l) => { const f = fitTitle(l.text, l.size, w - 56, { family: SERIF, weight: 700 }, l.size <= 64 ? 1 : 0.6); return f.lines.map((text) => ({ text, size: f.size })); });
   const h = lines.reduce((a, l) => a + l.size * 1.12, 0) + 56;
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -372,7 +376,8 @@ const polyD = (p: [number, number][]) => p.length ? `M${p.map((q) => `${q[0].toF
 const PrintedAgain: React.FC<SceneProps> = ({ palette, at = 0, items = ['1975', '2025'], sub }) => {
   const t = useT(at), k = inksOf(palette);
   const peel = inOut(clamp((t - 1.8) / 1.8)), fresh = 1 - clamp((t - 3.4) / 1.6);
-  const year = (s: string, id: string) => <Board k={k} id={id} x={1400} y={640} w={420} lines={[{ text: s, size: 110 }, ...(sub ? [{ text: sub, size: 48 }] : [])]} u={1} post={260} />;
+  const wide = !!sub && [...sub].length > 14; // a sentence under the year gets a wider board, set further left
+  const year = (s: string, id: string) => <Board k={k} id={id} x={wide ? 1120 : 1400} y={640} w={wide ? 700 : 420} lines={[{ text: s, size: 110 }, ...(sub ? [{ text: sub, size: 48 }] : [])]} u={1} post={260} />;
   // fold line: perpendicular to the diagonal, travelling from the bottom-right corner to the top-left
   const diag = Math.hypot(W, H), nx = W / diag, ny = H / diag;
   const c = (W * nx + H * ny) - peel * (diag * 1.25) - 1;

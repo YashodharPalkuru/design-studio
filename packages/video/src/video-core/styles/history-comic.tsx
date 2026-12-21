@@ -13,9 +13,9 @@
 // images[2..5] can add the arm pieces as pictures: [upper arm A, forearm A, upper arm B, forearm B], each a cut-out
 // hanging straight down, its pin at the top (the forearm ends in the hand), so the arms match the printed coats.
 import React from 'react';
-import { W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { HISTORY_COMIC } from './worlds.tsx';
-import { ENGRAVED, HUMANIST } from './type.ts';
+import { ENGRAVED, HUMANIST, isIndic } from './type.ts';
 
 const SANS = HUMANIST;
 const C = { paper: '#f0e6cf', ink: '#2a2119', sea: '#a4c8cc', seaLine: '#7fa7ad', sideA: '#5f8fcf', sideB: '#c9874a', n1: '#c8b98c', n2: '#a9b494', caption: '#f6e8bf', pin: '#d6ae55', table: '#76665a', card: '#fbf4e2', skin: '#e2b48c', grey: '#b9b2a2' };
@@ -66,9 +66,12 @@ const Patch: React.FC<{ d: string; fill: string; id: string; rim?: boolean; stro
     <path d={d} fill="none" stroke={C.ink} strokeWidth={stroke} strokeLinejoin="round" />
   </g>
 );
-const Engraved: React.FC<{ text: string; x: number; y: number; size?: number }> = ({ text, x, y, size = 52 }) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily={ENGRAVED} fontSize={size} letterSpacing={size * 0.12} fill={C.ink} stroke={C.paper} strokeWidth={size * 0.12} paintOrder="stroke">{text.toUpperCase()}</text>
-);
+/** An engraved place name. With maxW it fits: shrinks a little, then breaks into two lines below the first. */
+const Engraved: React.FC<{ text: string; x: number; y: number; size?: number; maxW?: number }> = ({ text, x, y, size = 52, maxW }) => {
+  const up = text.toUpperCase(), sp = isIndic(up) ? 0 : 0.12; // spacing splits an Indic vowel sign from its letter
+  const f = maxW ? fitTitle(up, size, maxW, { family: ENGRAVED, spacing: size * sp }, 0.7) : { lines: [up], size };
+  return <>{f.lines.map((l, i) => <text key={i} x={x} y={y + i * f.size * 1.1} textAnchor="middle" fontFamily={ENGRAVED} fontSize={f.size} letterSpacing={f.size * sp} fill={C.ink} stroke={C.paper} strokeWidth={f.size * 0.12} paintOrder="stroke">{l}</text>)}</>;
+};
 const Compass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={62} fill={C.paper} stroke={C.ink} strokeWidth={3} /><circle r={50} fill="none" stroke={C.ink} strokeWidth={1.5} />
@@ -343,7 +346,7 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
             })}
             <g transform={`translate(0 ${-(n - 1) * 14 * tilt})`}>
               <circle cx={cx} cy={cy} r={22} fill={C.paper} stroke={C.ink} strokeWidth={6} /><circle cx={cx} cy={cy} r={8} fill={C.ink} />
-              <Engraved text={title} x={cx} y={cy + 96} size={62} />
+              <Engraved text={title} x={cx} y={cy + 110} size={84} maxW={820} />
             </g>
           </g>
         </g>
@@ -396,7 +399,8 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
   const push = inOut(clamp(t / 1.5)), fx = 44 + MAP_X + 900 * MAP_S, fy = 44 + MAP_Y + 560 * MAP_S;
   const drop = clamp((t - 1.5) / 0.45), unroll = easeOut(clamp((t - 2.0) / 0.8));
   const pinY = (1 - easeOut(drop)) * -240, sh = lerp(56, 4, easeOut(drop));
-  const lw = Math.max(title.length * 36, label.length * 30) + 90;
+  const tsp = isIndic(title) ? 0 : 6, ft = fitTitle(title.toUpperCase(), 64, 540, { family: ENGRAVED, spacing: tsp }, 0.8), fl = fitTitle(label, 52, 540, { family: ENGRAVED }, 0.8);
+  const lw = Math.min(630, Math.max(...ft.lines.map((l) => [...l].length * ft.size * 0.72), ...fl.lines.map((l) => [...l].length * fl.size * 0.6)) + 70), ch = 40 + ft.lines.length * ft.size * 1.15 + fl.lines.length * fl.size * 1.1;
   return (
     // the push stops where the frame still sits inside the map panel, so no page edge shows
     <PageCam cx={clamp(lerp(W / 2, fx + 60, push) + Math.sin(t * 0.6) * 5, 44 + W / 2 / lerp(1, 1.4, push), 1876 - W / 2 / lerp(1, 1.4, push))} cy={clamp(lerp(H / 2, fy - 10, push), 44 + H / 2 / lerp(1, 1.4, push), 1036 - H / 2 / lerp(1, 1.4, push))} zoom={lerp(1, 1.4, push)}>
@@ -418,14 +422,14 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
               <circle cx={0} cy={-62} r={22} fill={C.pin} stroke={C.ink} strokeWidth={4} /><circle cx={-7} cy={-69} r={6} fill="#fff3c8" />
             </g>
             {unroll > 0 && <g transform="translate(40 -20)">
-              <rect x={6} y={8} width={lw * unroll} height={150} fill="#000" opacity={0.22} />
-              <rect width={lw * unroll} height={150} fill={C.card} stroke={C.ink} strokeWidth={4} />
-              <clipPath id="hcn-l"><rect width={lw * unroll} height={150} /></clipPath>
+              <rect x={6} y={8} width={lw * unroll} height={ch} fill="#000" opacity={0.22} />
+              <rect width={lw * unroll} height={ch} fill={C.card} stroke={C.ink} strokeWidth={4} />
+              <clipPath id="hcn-l"><rect width={lw * unroll} height={ch} /></clipPath>
               <g clipPath="url(#hcn-l)">
-                <text x={30} y={66} fontFamily={ENGRAVED} fontSize={64} letterSpacing={6} fill={C.ink}>{title.toUpperCase()}</text>
-                <text x={30} y={130} fontFamily={ENGRAVED} fontSize={52} fill={C.ink}>{label}</text>
+                {ft.lines.map((l, i) => <text key={i} x={30} y={66 + i * ft.size * 1.15} fontFamily={ENGRAVED} fontSize={ft.size} letterSpacing={tsp} fill={C.ink}>{l}</text>)}
+                {fl.lines.map((l, i) => <text key={`l${i}`} x={30} y={66 + ft.lines.length * ft.size * 1.15 + i * fl.size * 1.1} fontFamily={ENGRAVED} fontSize={fl.size} fill={C.ink}>{l}</text>)}
               </g>
-              <ellipse cx={lw * unroll} cy={75} rx={14} ry={76} fill="#e3d6b8" stroke={C.ink} strokeWidth={3} opacity={unroll < 1 ? 1 : 0} />
+              <ellipse cx={lw * unroll} cy={ch / 2} rx={14} ry={ch / 2 + 1} fill="#e3d6b8" stroke={C.ink} strokeWidth={3} opacity={unroll < 1 ? 1 : 0} />
             </g>}
           </g>}
         </g>
