@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.12 (2026-12-21)
+
+@studio/video-core 0.22.12.
+
+Also released: @studio/video-math 0.22.12, @studio/video-geo 0.22.12.
+
+### Changed
+- StyleScene resolves project image paths (images, hero) through staticFile so a channel's own photos draw
+
 ## video 0.22.11 (2026-12-21)
 
 @studio/video-core 0.22.11.
