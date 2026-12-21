@@ -6,7 +6,7 @@
 //   Dark Report        a slow push on a grainy photo with a quote; a date stamp chapter
 import React from 'react';
 import { Img } from 'remotion';
-import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif', HAND = '"Caveat", cursive';
 
@@ -280,8 +280,10 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
       </Cam>}
       <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
       <line x1={W / 2 - 400 * ramp(t, 0.2, 0.8)} x2={W / 2 + 400 * ramp(t, 0.2, 0.8)} y1={H * 0.62} y2={H * 0.62} stroke={p.accent} strokeWidth={4} />
-      <text x={W / 2} y={H * 0.55} textAnchor="middle" fontFamily={SERIF} fontSize={260} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{Number(title) ? n : title}</text>
-      <text x={W / 2} y={H * 0.71} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{typed(sub, t, 1.4, 22)}</text>
+      {(() => { const ft = Number(title) ? { lines: [String(n)], size: 260 } : fitTitle(title, 260, W - 240, { family: SERIF }, 0.5), fs = fitTitle(sub, 40, W - 240, { family: INTER, weight: 500, spacing: 12 }, 1);
+        const y0 = H * 0.55 - (ft.lines.length - 1) * ft.size * 0.95; let before = 0, shown = typed(sub, t, 1.4, 22).length; return <>
+        {ft.lines.map((l, i) => <text key={`t${i}`} x={W / 2} y={y0 + i * ft.size * 0.95} textAnchor="middle" fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{l}</text>)}
+        {fs.lines.map((l, i) => { const from = before; before += l.length + 1; return <text key={`s${i}`} x={W / 2} y={H * 0.71 + i * 56} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={fs.size} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{l.slice(0, Math.max(0, shown - from))}</text>; })}</>; })()}
       <text x={W / 2} y={H * 0.25} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={p.dim} opacity={ramp(t, 0.6, 0.8)}>{label}</text>
       <Grade id="ds-c" wx={W * 0.5} wy={H * 0.45} warm={0.4} />
       <Grain id="ds-g" seed={Math.floor(t * 12)} op={0.2} />
@@ -338,10 +340,11 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
       <g fontFamily={MONO}>
         <text x={1300} y={160} fontSize={40} fill={p.dim}>{label}</text>
         <g opacity={lockOn}>
-          <text x={1300} y={290} fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
-          <text x={1300} y={354} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
-          <text x={1300} y={446} fontSize={40} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
-          <text x={1300} y={500} fontSize={40} fill={p.ink}>{`RNG ${km} KM`}</text>
+          {(() => { const ft = fitTitle(title, 96, W - 1360, { family: SERIF }), fs = fitTitle(sub, 40, W - 1360, { family: INTER }, 1), extra = (ft.lines.length - 1) * ft.size + (fs.lines.length - 1) * 48; return <>
+            {ft.lines.map((l, i) => <text key={`t${i}`} x={1300} y={290 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+            {fs.lines.map((l, i) => <text key={`s${i}`} x={1300} y={354 + (ft.lines.length - 1) * ft.size + i * 48} fontFamily={INTER} fontSize={fs.size} fill={p.dim}>{l}</text>)}
+            <text x={1300} y={446 + extra} fontSize={40} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
+            <text x={1300} y={500 + extra} fontSize={40} fill={p.ink}>{`RNG ${km} KM`}</text></>; })()}
         </g>
       </g>
       <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />

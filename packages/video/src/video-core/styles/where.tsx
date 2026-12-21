@@ -8,7 +8,7 @@ import { AbsoluteFill, Img } from 'remotion';
 import { MAPS } from '../maps/index.ts';
 import { project } from '../maps/projection.ts';
 import { WORLD_LAND } from './data/world-land.ts';
-import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
 const RAD = Math.PI / 180;
@@ -161,9 +161,12 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
       </g>
       {label > 0 && <g opacity={label} transform={`translate(${lerp(30, 0, label)} 0)`}>
         <line x1={1010} y1={470} x2={1150} y2={330} stroke={p.accent} strokeWidth={5} />
-        <rect x={1150} y={230} width={600} height={140} fill={p.accent} />
-        <text x={1180} y={292} fontFamily={MONO} fontWeight={700} fontSize={56} fill="#fff">{title}</text>
-        <text x={1180} y={345} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff">{`${sub} · ${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`}</text>
+        {(() => { const ll = `${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`, one = fitTitle(`${sub} · ${ll}`, 40, 700, { family: MONO, weight: 700 }, 1);
+          const ft = fitTitle(title, 56, 700, { family: MONO, weight: 700 }, 0.8), sl = one.lines.length === 1 ? one.lines : [...fitTitle(sub, 40, 700, { family: MONO, weight: 700 }, 1).lines, ll];
+          const h = 60 + ft.lines.length * ft.size * 1.05 + sl.length * 50; return <>
+          <rect x={1150} y={230} width={Math.min(760, Math.max(600, 60 + Math.max(...ft.lines.map((l) => l.length * ft.size * 0.62), ...sl.map((l) => l.length * 25))))} height={h} fill={p.accent} />
+          {ft.lines.map((l, i) => <text key={`t${i}`} x={1180} y={292 + i * ft.size * 1.05} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill="#fff">{l}</text>)}
+          {sl.map((l, i) => <text key={`s${i}`} x={1180} y={292 + ft.lines.length * ft.size * 1.05 + i * 50} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff">{l}</text>)}</>; })()}
       </g>}
       <HudFrame p={p} lines={['ORBIT VIEW', `FRAME ${frameKm >= 10 ? Math.round(frameKm).toLocaleString('en-US') : frameKm.toFixed(1)} KM`, fmtLL(lat0, 'N', 'S'), fmtLL(lon0, 'E', 'W')]} alert={moving > 0.1 ? 'ACQUIRING' : undefined} />
       <g transform="translate(1828 1000)" fontFamily={MONO} fontWeight={700} fill={p.ink}>
@@ -389,9 +392,10 @@ const ImageryDive: React.FC<SceneProps> = ({ palette, at = 0, images = [], value
           {lock < 0.05 && <g opacity={0.8}><line x1={-40} x2={40} /><line y1={-40} y2={40} /></g>}
         </g>
         <g opacity={tag} transform={`translate(${W / 2 + 140} ${H / 2 - 40})`} fontFamily={MONO} fontWeight={700}>
-          <rect x={0} y={-50} width={Math.max(title.length, sub.length) * 30 + 60} height={130} fill={p.ground} opacity={0.85} />
-          <text x={28} y={10} fontSize={52} fill={p.ink}>{title}</text>
-          <text x={28} y={62} fontSize={40} fill={p.dim}>{sub}</text>
+          {(() => { const ft = fitTitle(title, 52, 680, { family: MONO, weight: 700 }, 0.8), fs = fitTitle(sub, 40, 680, { family: MONO, weight: 700 }, 1), n = Math.max(...ft.lines.map((l) => l.length), ...fs.lines.map((l) => l.length));
+            return <><rect x={0} y={-50} width={Math.min(740, n * 30 + 60)} height={80 + ft.lines.length * ft.size + fs.lines.length * 50} fill={p.ground} opacity={0.85} />
+            {ft.lines.map((l, i) => <text key={`t${i}`} x={28} y={10 + i * ft.size} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+            {fs.lines.map((l, i) => <text key={`s${i}`} x={28} y={10 + ft.lines.length * ft.size + i * 50} fontSize={40} fill={p.dim}>{l}</text>)}</>; })()}
         </g>
         <HudFrame p={p} lines={[`SAT · ${label}`, `ALT ${alt >= 10 ? Math.round(alt) : alt.toFixed(1)} KM`, fmtLL(lat, 'N', 'S'), fmtLL(lon, 'E', 'W')]} alert={lock > 0.9 ? 'TARGET' : 'DESCENDING'} />
       </Stage>

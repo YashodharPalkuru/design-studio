@@ -101,17 +101,17 @@ export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number
 
 /**
  * A title that fits its box whatever the script gives it: one line at `size` when it fits, one line shrunk down to 72%
- * of `size` when that fits, else two balanced lines (split at a space) at the size the longer one fits. Measured in the
+ * of `size` when that fits (`minK`; 1 for body text, which wraps rather than shrinks), else two balanced lines (split at a space) at the size the longer one fits. Measured in the
  * browser with the scene's own font, so a long Telugu or English title neither runs off the frame nor needs a person to
  * trim it. `gap` is the line pitch as a share of the size.
  */
-export const fitTitle = (text: string, size: number, maxW: number, font: { family: string; weight?: number | string; spacing?: number; italic?: boolean }) => {
+export const fitTitle = (text: string, size: number, maxW: number, font: { family: string; weight?: number | string; spacing?: number; italic?: boolean }, minK = 0.72) => {
   const fits = (s: string) => fitText({ text: s, withinWidth: maxW, fontFamily: font.family, fontWeight: font.weight, letterSpacing: font.spacing ? `${font.spacing}px` : undefined, fontStyle: font.italic ? 'italic' : undefined } as Parameters<typeof fitText>[0]).fontSize;
   if (!text) return { lines: [text], size };
   const one = fits(text);
   if (one >= size) return { lines: [text], size };
   const words = text.split(' ');
-  if (one >= size * 0.72 || words.length < 2) return { lines: [text], size: one };
+  if (one >= size * minK || words.length < 2) return { lines: [text], size: one };
   let best = 1, bestW = Infinity;
   for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '); const w = Math.max([...a].length, [...b].length); if (w < bestW) { bestW = w; best = i; } }
   const lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
