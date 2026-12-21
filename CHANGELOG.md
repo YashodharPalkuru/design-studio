@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.6 (2026-12-21)
+
+@studio/video-core 0.22.6.
+
+Also released: @studio/video-math 0.22.6, @studio/video-geo 0.22.6.
+
+### Changed
+- Scene lint fixes in holo, circuit, cutaway, screen, cheriyal and comic: circuit power-path end shot and trace-flow C1 no longer cut by the frame; subs, captions, HUD labels and meters lifted to 40 px
+
 ## video 0.22.5 (2026-12-21)
 
 @studio/video-core 0.22.5.
