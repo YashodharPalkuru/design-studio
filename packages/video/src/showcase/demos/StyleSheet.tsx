@@ -7,6 +7,7 @@ export const STYLE_FRAMES = 240;
 /** Preview-only inputs for scenes that need real media (credits in public/styles-preview/CREDITS.md). */
 export const PREVIEW_PROPS: Record<string, () => SceneProps> = {
   'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
+  'orbit-view/zoom-to-site': () => ({ images: [staticFile('styles-preview/hyderabad-2.jpg')], values: [78.4867, 17.385] }),
 };
 /** Archive Desk previews: six NASA photographs of Goddard's rocket work (public/styles-preview/archive/CREDITS.md). */
 const ARCHIVE_SCANS = () => ({ images: ['msfc-9132833', 'msfc-9138033', 'gsfc-e002224', 'gsfc-e002225', 'gsfc-e002210', 'gsfc-e002202'].map((n) => staticFile(`styles-preview/archive/${n}.jpg`)) });
