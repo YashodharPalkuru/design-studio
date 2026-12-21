@@ -8,7 +8,7 @@
 import React from 'react';
 import { W, H, Stage, Cam, HeroImage, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+const GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", "Inter", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace';
 
 export const CIRCUIT_FLOW: Look = { id: 'circuit-flow', title: 'Circuit Flow', fonts: { display: GROT, text: INTER, mono: MONO },
   // ground = solder mask, ground2 = copper pour under mask, dim = trace under mask, ink = bare copper/gold,

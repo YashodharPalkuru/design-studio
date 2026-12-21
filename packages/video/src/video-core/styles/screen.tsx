@@ -6,9 +6,9 @@
 //   Terminal type  type a build command; output runs as a time-lapse with a speed tag; the mascot cheers at the end
 //   Spotlight freeze  undo a sent mail; the camera pushes on the "undone" toast, the rest darkens and holds still
 import React from 'react';
-import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { FitLines, W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
-const INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', GROT = '"Space Grotesk", "Inter", sans-serif';
+const INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", "Inter", sans-serif';
 
 export const SCREEN_WALKTHROUGH: Look = { id: 'screen-walkthrough', title: 'App Walkthrough', fonts: { display: INTER, text: INTER, mono: MONO },
   // ground = wallpaper, ground2 = wallpaper light, ink = UI text, paper = window, accent = the mascot, dim = UI lines
@@ -171,7 +171,7 @@ const BrowserWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Today', s
             <rect x={X + 36} y={Y + 106 + i * 60} width={16} height={16} rx={4} fill={i === 0 ? UI : '#c4c9d0'} />
             <text x={X + 66} y={Y + 121 + i * 60} fontFamily={INTER} fontWeight={i === 0 ? 600 : 500} fontSize={22} fill={i === 0 ? UI : '#424a53'}>{s}</text></g>)}
           <text x={X + 36} y={Y + HH - 40} fontFamily={INTER} fontWeight={500} fontSize={20} fill={MUTED}>+ New list</text>
-          <text x={mx} y={Y + 136} fontFamily={INTER} fontWeight={700} fontSize={48} fill={p.ink}>{title}</text>
+          <FitLines text={title} x={mx} y={Y + 136} size={48} maxW={Math.max(160, badge[0] - mx - 30)} family={INTER} weight={700} minK={0.5} fill={p.ink} />
           <rect x={badge[0]} y={badge[1] + 4} width={badge[2]} height={44} rx={22} fill={doneN ? '#e6f4ea' : '#eef1f4'} />
           <text x={badge[0] + badge[2] / 2} y={badge[1] + 34} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={22} fill={doneN ? '#1a7f37' : MUTED}>{`${doneN} of ${n + 1} done`}</text>
           <rect x={add[0] - 80} y={add[1] - 26} width={160} height={52} rx={12} fill={UI} opacity={press > 0 && press < 1 ? 0.85 : 1} />
@@ -388,7 +388,7 @@ const SpotlightFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'Sendi
             {undone ? <>
               <circle cx={toast.x + 44} cy={toast.y + 38} r={18} fill="#3fb950" />
               <path d={`M ${toast.x + 35} ${toast.y + 38} l 6 7 l 12 -14`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
-              <text x={toast.x + 80} y={toast.y + 47} fontFamily={INTER} fontWeight={700} fontSize={28} fill="#fff">{title}</text>
+              <FitLines text={title} x={toast.x + 80} y={toast.y + 47} size={28} maxW={toast.w - 300} family={INTER} weight={700} minK={0.6} fill="#fff" />
               <text x={toast.x + toast.w - 30} y={toast.y + 47} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={20} fill="#8b949e">draft restored</text>
             </> : <>
               <text x={toast.x + 30} y={toast.y + 47} fontFamily={INTER} fontWeight={500} fontSize={26} fill="#fff">Message sent</text>

@@ -7,9 +7,9 @@ import { AbsoluteFill } from 'remotion';
 import { VideoProvider } from '../context.tsx';
 import { Character } from '../rich/character.tsx';
 import type { Expression, PoseName } from '../rich/poses.ts';
-import { type Look, type Palette, type SceneProps, W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette } from './shared.tsx';
+import { fitTitle, type Look, type Palette, type SceneProps, W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette } from './shared.tsx';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+const GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", "Inter", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace';
 export const COMIC: Look = { id: 'comic', title: 'Comic Explainer', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#0b101c', ground2: '#1a2438', ink: '#15100c', paper: '#f3ead6', accent: '#d4553f', dim: '#e2d3b0' }, feel: { ease: 'overshoot', maxSpeed: 0.25 } };
 const NAVY = '#2b3b5e', SKY = '#cfdbe6', WARM = '#f6c66b';
@@ -317,7 +317,7 @@ const BigWord: React.FC<SceneProps> = ({ palette, at = 0, title = '1 BILLION', s
         over={<>
           <Prop kind={label} x={660} y={640} s={0.8} p={p} glow={clamp((t - land) / 0.3)} />
           <Burst x={1150} y={390} rx={560} ry={230} u={(t - land) / 0.3} fill={p.accent} ink={p.ink} seed={11} />
-          <Letter x={1150} y={380} text={title} size={150} u={(t - land - 0.05) / 0.3} fill="#fffaf0" ink={p.ink} rot={-4} />
+          {(() => { const ft = fitTitle(title, 150, 1100, { family: GROT, weight: 700 }, 0.62); return ft.lines.map((l, i) => <Letter key={i} x={1150} y={380 + (i - (ft.lines.length - 1) / 2) * ft.size * 1.02} text={l} size={ft.size} u={(t - land - 0.05 - i * 0.08) / 0.3} fill="#fffaf0" ink={p.ink} rot={-4} />); })()}
           <Caption x={1150 - 300} y={720} text={sub} u={(t - land - 0.6) / 1} p={p} size={44} max={640} />
         </>} />
     </Page>

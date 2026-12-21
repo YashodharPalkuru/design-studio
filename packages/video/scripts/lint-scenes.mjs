@@ -30,6 +30,8 @@ const scenes = SCENE_CATALOG.filter((s) => !want.length || want.includes(s.style
 const serveUrl = await bundle({ entryPoint: join(pkg, 'src/index.jsx'), publicDir: join(pkg, 'public') });
 const out = join(pkg, 'out/lint', stress ?? 'default'); mkdirSync(out, { recursive: true });
 const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
+// A machine without Remotion's own browser download (a locked-down container) points REMOTION_BROWSER at a local Chromium.
+const browserExecutable = process.env.REMOTION_BROWSER || null;
 
 const W = 1920, H = 1080;
 const area = (b) => Math.max(0, b.w) * Math.max(0, b.h);
@@ -65,10 +67,10 @@ for (const s of scenes) {
   const inputProps = { demo, lint: true, ...(stress ? { props: STRESS[stress] } : {}) };
   const per = [];
   try {
-    const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, chromiumOptions });
+    const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, chromiumOptions, browserExecutable });
     for (const frame of frames) {
       let boxes = [];
-      await renderStill({ composition, serveUrl, inputProps, frame, scale: 0.5, chromiumOptions, output: join(out, `${s.style}--${s.id}-${frame}.png`),
+      await renderStill({ composition, serveUrl, inputProps, frame, scale: 0.5, chromiumOptions, browserExecutable, output: join(out, `${s.style}--${s.id}-${frame}.png`),
         onBrowserLog: (l) => { if (l.text.startsWith('TEXTLINT ')) boxes = JSON.parse(l.text.slice(9)); } });
       per.push(faults(boxes));
     }
