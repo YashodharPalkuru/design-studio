@@ -49,7 +49,7 @@ const ScaleLadder: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a gr
   const lk = things.map((th) => Math.log10(target / th.size));
   const s = clamp((t - 0.5) / slot, 0, things.length - 1), i0 = Math.min(things.length - 2, Math.floor(s)), fr = s - i0;
   const logK = lerp(lk[i0], lk[i0 + 1], inOut(clamp(fr / move))), k = Math.pow(10, logK);
-  const cur = Math.round(i0 + inOut(clamp(fr / move)));
+  const pos = i0 + inOut(clamp(fr / move)), cur = Math.round(pos);
   const planet = things.find((th) => th.kind === 'planet'), pr = planet ? (planet.size / 2) * k : 0;
   // on the last step the planet rises from under the ground line to sit whole in frame
   const lift = planet && things[things.length - 1] === planet && i0 === things.length - 2 ? inOut(clamp(fr / move)) : 0, pcy = base + pr - 2 * pr * lift;
@@ -65,7 +65,8 @@ const ScaleLadder: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a gr
       })}
       <line x1={0} x2={W} y1={base} y2={base} stroke={p.ink} strokeOpacity={0.25} strokeWidth={2} />
       <text x={100} y={130} fontFamily={GROT} fontWeight={700} fontSize={54} fill={p.ink}>{title}</text>
-      {things.map((th, i) => { const on = clamp(1 - Math.abs(s - i) * 2.2); return on > 0 && (
+      {/* the name follows the camera, not the clock, so a thing is named for the whole time it is on screen */}
+      {things.map((th, i) => { const on = clamp(1 - Math.abs(pos - i) * 1.6); return on > 0 && (
         <g key={i} opacity={on} transform={`translate(100 ${230 + (1 - on) * 20})`}>
           <text fontFamily={GROT} fontWeight={700} fontSize={84} fill={FLAT[i % FLAT.length]}>{th.name}</text>
           <text y={64} fontFamily={MONO} fontSize={40} fill={p.ink}>{`≈ ${sizeText(th.size)}`}</text>
@@ -87,7 +88,7 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
       {/* faint metre ruler */}
       {Array.from({ length: Math.floor((base - top) / k) + 2 }, (_, m) => <g key={m} opacity={0.6}>
         <line x1={110} x2={W - 80} y1={base - m * k} y2={base - m * k} stroke={p.dim} strokeWidth={m % 5 ? 1 : 2} strokeDasharray={m % 5 ? '4 10' : undefined} />
-        {m % 5 === 0 && <text x={96} y={base - m * k + 10} textAnchor="end" fontFamily={MONO} fontSize={26} fill={p.ink}>{`${m} m`}</text>}</g>)}
+        {m % 5 === 0 && <text x={96} y={base - m * k + 10} textAnchor="end" fontFamily={MONO} fontSize={32} fill={p.ink}>{`${m} m`}</text>}</g>)}
       <rect x={0} y={base} width={W} height={H - base} fill={p.ground2} />
       {things.map((th, i) => { const grow = ramp(t, 0.5 + i * 0.7, 0.6, back), cx = 220 + slotW * (i + 0.5), hp = th.size * k * grow;
         return <g key={i}>
