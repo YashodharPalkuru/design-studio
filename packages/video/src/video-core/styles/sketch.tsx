@@ -107,11 +107,15 @@ const Hand: React.FC<{ x: number; y: number; cap?: string; lift?: number }> = ({
   </g>
 );
 /** Draws marks in order from `start` (seconds into the scene); the hand rides the active mark and leaves when done. */
-const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: string; ground: string }; id: string; children?: React.ReactNode; handOff?: number; hand?: string }> = ({ marks, t, start = 0.25, p, id, children, handOff, hand }) => {
+/** endBy: the board's last stroke lands by this time (s): longer content (four steps, long labels) is drawn faster so a
+ *  shot never ends mid-word. */
+const Board: React.FC<{ marks: Mark[]; t: number; start?: number; p: { ink: string; ground: string }; id: string; children?: React.ReactNode; handOff?: number; hand?: string; endBy?: number }> = ({ marks, t, start = 0.25, p, id, children, handOff, hand, endBy }) => {
+  const total = marks.reduce((a, m) => a + durOf(m), 0), k = endBy && total > endBy - start ? (endBy - start) / total : 1;
+  const durOf_ = (m: Mark) => durOf(m) * k;
   let clock = start, pen = null as Pt | null, cap = p.ink, last: Pt = [W + 300, H + 200];
   const drawn: React.ReactNode[] = [];
   marks.forEach((m, i) => {
-    const dur = durOf(m), u = dur ? clamp((t - clock) / dur) : t >= clock ? 1 : 0, active = t >= clock && t < clock + dur;
+    const dur = durOf_(m), u = dur ? clamp((t - clock) / dur) : t >= clock ? 1 : 0, active = t >= clock && t < clock + dur;
     if (m.kind === 'line' && u > 0) {
       const pts = m.pts, w = m.w ?? 7, path = m.smooth === false || pts.length < 3 ? pts.map(([x, y], k) => `${k ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') : blob(pts, false);
       drawn.push(<g key={i}>
@@ -192,7 +196,7 @@ const ArrowChain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title, items = 
     if (l2) marks.push({ kind: 'text', x: cx, y: 800, text: l2, size: 60, color: BLUE, anchor: 'middle' });
     if (i < n - 1) marks.push(...arrow([cx + 170, 480], [cx + gap - 170, 480], p.accent, 0.12));
   });
-  return <Board id="sa" marks={marks} t={t} p={p} hand={hero} />;
+  return <Board id="sa" marks={marks} t={t} p={p} hand={hero} endBy={6.2} />;
 };
 
 /** Circle it: a sentence is written, then its key word is highlighted and ringed in red, with a note. */
