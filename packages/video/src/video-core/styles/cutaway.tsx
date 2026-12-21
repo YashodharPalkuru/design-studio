@@ -6,9 +6,9 @@
 //                     and a dimension line measures it
 //   Layer lift        a phone in six layers rises one by one on dashed guides, each with a numbered pin
 import React from 'react';
-import { W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { FitLines, W, H, Stage, Cam, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+const GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", "Inter", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace';
 
 export const BLUEPRINT_CUTAWAY: Look = { id: 'blueprint-cutaway', title: 'Inside View', fonts: { display: GROT, text: INTER, mono: MONO },
   // ground = paper, ground2 = grid, ink = outline, paper = lightest fill, dim = graphite (thin lines, spec text)
@@ -239,8 +239,8 @@ const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, title = 'Where
           return <Pin key={i} x={x} y={y} tx={tx} ty={ty} name={name} spec={spec} on={ons[i] ?? 0} p={p} hot={i === 0 && flood > 0.5} />; })}
       </Cam>
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={190} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
-        <text x={110} y={250} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+        <FitLines text={title} x={110} y={190} size={64} maxW={820} family={GROT} weight={700} minK={0.75} fill={p.ink} />
+        <FitLines text={sub} x={110} y={250} size={40} maxW={820} family={INTER} minK={0.8} up={false} fill={p.dim} />
       </g>
       <Sheet p={p} no="01" name="section A-A" />
     </Stage>
@@ -275,8 +275,8 @@ const SpecSheet: React.FC<SceneProps> = ({ palette, at = 0, title = 'Four parts'
         <Dim x1={KX - RX(BASE_R) - 70} y1={ZY(0) + RY(BASE_R)} x2={KX - RX(BASE_R) - 70} y2={ZY(BODY_Z1) + lift[3] - 40} text={label} on={dimOn} p={p} />
       </Cam>
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={190} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
-        <text x={110} y={250} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+        <FitLines text={title} x={110} y={190} size={64} maxW={820} family={GROT} weight={700} minK={0.75} fill={p.ink} />
+        <FitLines text={sub} x={110} y={250} size={40} maxW={820} family={INTER} minK={0.8} up={false} fill={p.dim} />
       </g>
       <Sheet p={p} no="02" name="exploded view" />
     </Stage>
@@ -331,8 +331,8 @@ const RulerAtScale: React.FC<SceneProps> = ({ palette, at = 0, title = 'How big 
         </g>}
       </Cam>
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={170} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
-        <text x={110} y={230} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+        <FitLines text={title} x={110} y={170} size={64} maxW={820} family={GROT} weight={700} minK={0.75} fill={p.ink} />
+        <FitLines text={sub} x={110} y={230} size={40} maxW={820} family={INTER} minK={0.8} up={false} fill={p.dim} />
       </g>
       <Sheet p={p} no="03" name="scale 1:1 · mm" />
     </Stage>
@@ -423,8 +423,8 @@ const LayerLift: React.FC<SceneProps> = ({ palette, at = 0, title = 'Six layers'
           return <Pin key={k} x={x} y={y} tx={tx} ty={ty} name={n} spec={spec} num={j + 1} p={p} hot={k === 2} on={ramp(t, 0.45 + order[k] * 0.45 + 0.7, 0.8, (u) => u)} />; })}
       </Cam>
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={170} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
-        <text x={110} y={230} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+        <FitLines text={title} x={110} y={170} size={64} maxW={820} family={GROT} weight={700} minK={0.75} fill={p.ink} />
+        <FitLines text={sub} x={110} y={230} size={40} maxW={820} family={INTER} minK={0.8} up={false} fill={p.dim} />
       </g>
       <Sheet p={p} no="04" name="exploded view" />
     </Stage>

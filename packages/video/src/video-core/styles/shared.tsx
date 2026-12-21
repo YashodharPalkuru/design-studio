@@ -117,3 +117,21 @@ export const fitTitle = (text: string, size: number, maxW: number, font: { famil
   const lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
   return { lines, size: Math.min(size, ...lines.map(fits)) };
 };
+
+/**
+ * A title drawn with fitTitle: one line when it fits `maxW`, else shrunk, else two lines. Extra lines grow UP from `y`
+ * (the baseline of the last line stays put), so whatever the scene places under its title keeps its place.
+ */
+export const FitLines: React.FC<{ text: string; x: number; y: number; size: number; maxW: number; family: string; weight?: number | string; spacing?: number; italic?: boolean; minK?: number; gap?: number; up?: boolean } & Omit<React.SVGProps<SVGTextElement>, 'x' | 'y'>> = ({ text, x, y, size, maxW, family, weight, spacing, italic, minK, gap = 1.08, up = true, ...rest }) => {
+  // Letter spacing pulls Indic syllables apart (vowel signs leave their consonant): Telugu and Devanagari are set solid.
+  const indic = /[\u0900-\u0DFF]/.test(text), track = indic ? 0 : spacing;
+  const ft = fitTitle(text, size, maxW, { family, weight, spacing: track, italic }, minK), n = ft.lines.length;
+  // Lines grow up from y; when that would pass the top of the frame (cap 48 px from the edge) they get smaller instead.
+  const fs = up && n > 1 ? Math.min(ft.size, (y - 48) / ((n - 1) * gap + 0.78)) : ft.size, pitch = fs * gap;
+  const sp = track === undefined ? undefined : track * (fs / size);
+  return (
+    <text x={x} fontFamily={family} fontWeight={weight} fontStyle={italic ? 'italic' : undefined} fontSize={fs} letterSpacing={sp} {...rest}>
+      {ft.lines.map((l, i) => <tspan key={i} x={x} y={y + (up ? i - (n - 1) : i) * pitch}>{l}</tspan>)}
+    </text>
+  );
+};

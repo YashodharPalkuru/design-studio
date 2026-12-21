@@ -4,9 +4,9 @@
 //   HUD scan     the object builds from the pad, two parts get locked, the shell lifts off the battery
 //   Spec panels  the object turns; each part is locked in turn and its value rolls onto the rail; a loupe enlarges one
 import React from 'react';
-import { W, H, Stage, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { FitLines, W, H, Stage, clamp, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace';
+const GROT = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", "Inter", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace';
 
 export const HOLO_SPEC: Look = { id: 'holo-spec', title: 'Hologram Specs', fonts: { display: GROT, text: INTER, mono: MONO },
   // ground = stage, ground2 = text plate, ink = the cold hue, dim = hue at low level, paper = text, accent = values only
@@ -235,8 +235,8 @@ const HudScan: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', sub 
       {targets.map((b, i) => <Leader key={`l${i}`} x={b.cx} y={b.cy} tx={cardX} ty={cardY[i] + 75} on={ramp(t, locks[i] + 0.2, 0.45, (u) => u)} p={p} />)}
       {parsed.map(([n, v], i) => <Card key={i} x={cardX} y={cardY[i]} name={n} value={v ?? ''} on={ramp(t, locks[i] + 0.55, 0.3)} t={t} at={locks[i] + 0.6} frame={frame} p={p} />)}
       <g opacity={ramp(t, 0.2, 0.6)}>
-        <text x={110} y={190} fontFamily={GROT} fontWeight={500} fontSize={110} letterSpacing={26} fill={p.paper}>{title}</text>
-        <text x={116} y={252} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={p.ink}>{sub.toUpperCase()}</text>
+        <FitLines text={title} x={110} y={190} size={110} maxW={1240} family={GROT} weight={500} spacing={26} minK={0.6} fill={p.paper} />
+        <FitLines text={sub.toUpperCase()} x={116} y={252} size={40} maxW={1240} family={MONO} spacing={3} minK={0.75} up={false} fill={p.ink} />
       </g>
       <Furniture p={p} t={t} left="HOLO 01  ·  SPEC SCAN" right={`TARGET ${Math.min(3, locks.filter((l) => t > l).length)}/3`} />
     </Stage>
@@ -277,7 +277,7 @@ const SpecPanels: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', i
         <circle cx={lx} cy={ly} r={lr * loupeOn} fill="none" stroke={p.ink} strokeWidth={2.5} />
         <text x={lx} y={ly - lr - 16} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink} letterSpacing={2}>ZOOM ×3</text>
       </g>}
-      <text x={110} y={150} fontFamily={GROT} fontWeight={500} fontSize={80} letterSpacing={18} fill={p.paper} opacity={ramp(t, 0.1, 0.5)}>{title}</text>
+      <FitLines text={title} x={110} y={150} size={80} maxW={1240} family={GROT} weight={500} spacing={18} minK={0.6} fill={p.paper} opacity={ramp(t, 0.1, 0.5)} />
       <Furniture p={p} t={t} left="HOLO 02  ·  SPEC RAIL" right={`${Math.min(parts.length, Math.max(0, Math.floor((t - 0.5) / 0.85) + 1))}/${parts.length} LOCKED`} />
     </Stage>
   );
@@ -318,8 +318,8 @@ const VersionSwap: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 3|AE
           {t >= at0 - 0.25 && <text x={cardX + 420} y={250 + i * 190 + 42} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.paper} opacity={done ? 0.6 : 0.3} textDecoration="line-through">{a}</text>}
         </g>; })}
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={190} fontFamily={GROT} fontWeight={500} fontSize={110} letterSpacing={26} fill={p.paper}>{nameNow}</text>
-        <text x={116} y={252} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={p.ink}>{sub.toUpperCase()}</text>
+        <FitLines text={nameNow} x={110} y={190} size={110} maxW={1240} family={GROT} weight={500} spacing={26} minK={0.6} fill={p.paper} />
+        <FitLines text={sub.toUpperCase()} x={116} y={252} size={40} maxW={1240} family={MONO} spacing={3} minK={0.75} up={false} fill={p.ink} />
       </g>
       <Furniture p={p} t={t} left="HOLO 03  ·  VERSION SWAP" right={swapped ? 'V4 LOADED' : 'V3'} />
     </Stage>
@@ -354,8 +354,8 @@ const TargetLock: React.FC<SceneProps> = ({ palette, at = 0, title = 'AERO 4', s
         </g>; })}
       {parsed.map(([n, v], i) => <Card key={i} x={railX} y={railY(i)} w={440} name={n} value={v ?? ''} on={ramp(t, when(i) + 0.5, 0.3)} t={t} at={when(i) + 0.55} frame={frame} p={p} />)}
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={170} fontFamily={GROT} fontWeight={500} fontSize={96} letterSpacing={22} fill={p.paper}>{title}</text>
-        <text x={116} y={230} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={p.ink}>{sub.toUpperCase()}</text>
+        <FitLines text={title} x={110} y={170} size={96} maxW={1240} family={GROT} weight={500} spacing={22} minK={0.6} fill={p.paper} />
+        <FitLines text={sub.toUpperCase()} x={116} y={230} size={40} maxW={1240} family={MONO} spacing={3} minK={0.75} up={false} fill={p.ink} />
       </g>
       <g transform={`translate(110 ${H - 150})`}>
         <text fontFamily={MONO} fontWeight={700} fontSize={84} fill={locked === parts.length ? p.accent : p.paper}>{`${locked}/${parts.length}`}</text>
@@ -390,7 +390,7 @@ const RollingValue: React.FC<SceneProps> = ({ palette, at = 0, title = 'Top spee
       <Interference t={t} p={p} />
       {dock > 0 && <g opacity={dock}>
         <rect x={1390} y={300} width={470} height={200} fill={p.ground2} opacity={0.9} stroke={p.dim} strokeWidth={1.5} />
-        <text x={1414} y={358} fontFamily={MONO} fontSize={40} letterSpacing={2} fill={p.ink}>{title.toUpperCase()}</text>
+        <FitLines text={title.toUpperCase()} x={1414} y={358} size={40} maxW={420} family={MONO} spacing={2} minK={0.8} up={false} fill={p.ink} />
       </g>}
       {warm && t < done + 0.18 && <rect x={vx - 40} y={vy - big} width={big * value.length * 0.62 + 80} height={big * 1.15} fill={HOT} opacity={0.12} />}
       <g transform={`translate(${vx} ${vy})`}>
@@ -398,10 +398,10 @@ const RollingValue: React.FC<SceneProps> = ({ palette, at = 0, title = 'Top spee
         <text x={value.length * big * 0.6 + big * 0.12} y={0} fontFamily={MONO} fontSize={big * 0.4} fill={p.ink} opacity={ramp(t, done, 0.2)}>{unit}</text>
       </g>
       <g opacity={ramp(t, 0.1, 0.4) * (1 - dock)}>
-        <text x={W / 2} y={330} textAnchor="middle" fontFamily={MONO} fontSize={44} letterSpacing={8} fill={p.ink}>{title.toUpperCase()}</text>
+        <FitLines text={title.toUpperCase()} x={W / 2} y={330} size={44} maxW={W - 360} family={MONO} spacing={8} minK={0.8} textAnchor="middle" fill={p.ink} />
       </g>
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={H - 120} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={p.ink}>{sub.toUpperCase()}</text>
+        <FitLines text={sub.toUpperCase()} x={110} y={H - 120} size={40} maxW={W - 260} family={MONO} spacing={3} minK={0.75} fill={p.ink} />
       </g>
       <Furniture p={p} t={t} left="HOLO 05  ·  READOUT" right={warm ? 'LOCKED' : 'READING'} />
     </Stage>
@@ -438,8 +438,8 @@ const LocalExplode: React.FC<SceneProps> = ({ palette, at = 0, title = 'Why 34 m
         <Card x={cardX} y={330 + i * 190} w={440} name={n} value={v ?? ''} on={ramp(t, 2.1 + i * 0.4, 0.3) * (1 - ramp(t, 4.0, 0.3))} t={t} at={2.15 + i * 0.4} frame={frame} p={p} />
       </g>)}
       <g opacity={ramp(t, 0.1, 0.5)}>
-        <text x={110} y={170} fontFamily={GROT} fontWeight={500} fontSize={84} letterSpacing={12} fill={p.paper}>{title}</text>
-        <text x={116} y={230} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={p.ink}>{sub.toUpperCase()}</text>
+        <FitLines text={title} x={110} y={170} size={84} maxW={1240} family={GROT} weight={500} spacing={12} minK={0.6} fill={p.paper} />
+        <FitLines text={sub.toUpperCase()} x={116} y={230} size={40} maxW={1240} family={MONO} spacing={3} minK={0.75} up={false} fill={p.ink} />
       </g>
       <Furniture p={p} t={t} left="HOLO 06  ·  LOCAL EXPLODE" right={open > 0.5 ? 'SHELL OPEN' : 'SHELL CLOSED'} />
     </Stage>

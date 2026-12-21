@@ -197,7 +197,7 @@ const ArrowChain: React.FC<SceneProps> = ({ palette, at: a0 = 0, title, items = 
 
 /** Circle it: a sentence is written, then its key word is highlighted and ringed in red, with a note. */
 const CircleIt: React.FC<SceneProps> = ({ palette, at: a0 = 0, title = 'Charge to 80%, not 100%', label = '80%', sub = 'the battery lasts years longer' , hero}) => {
-  const p = usePalette(SKETCH_NOTE, palette), t = useT(a0), size = 118, tw = textW(title, size), x0 = W / 2 - tw / 2;
+  const p = usePalette(SKETCH_NOTE, palette), t = useT(a0), size = Math.min(118, 118 * (W - 240) / Math.max(1, textW(title, 118))), tw = textW(title, size), x0 = W / 2 - tw / 2; // a long line shrinks to fit the board
   const i0 = Math.max(0, title.indexOf(label)), kx0 = x0 + textW(title.slice(0, i0), size), kw = textW(label, size), kx = kx0 + kw / 2;
   const marks: Mark[] = [
     { kind: 'text', x: W / 2, y: 500, text: title, size, anchor: 'middle', dur: 1.3 },
