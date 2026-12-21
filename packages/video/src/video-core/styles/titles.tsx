@@ -68,6 +68,7 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
 };
 
 // ------------------------------------------------------------------ Swiss Grid
+const PAPER_SEED = 11;
 export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Bold Grid', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#f4f2ee', ground2: '#e6e2da', ink: '#111111', paper: '#ffffff', accent: '#e3241b', dim: '#9a968e' }, feel: { ease: 'out', maxSpeed: 0.6 } };
 
@@ -106,6 +107,9 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
         {[5, 8, 11].map((c, i) => <text key={c} x={gw * c + 8} y={72}>{String(i + 1).padStart(2, '0')}</text>)}
       </g>
       </g>
+      {/* printed, not rendered: a fixed paper tooth and a faint fibre over the flat inks */}
+      <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
+      <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
     </Stage>
   );
 };
@@ -134,6 +138,9 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
           <text x={x1} y={y + 74} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent} opacity={ramp(t, 3.1, 0.2)}>{items[1]}</text>
           <text x={x0 - 24} y={y - 52} fontFamily={INTER} fontWeight={500} fontSize={44} fill={p.paper} opacity={ramp(t, 3.2, 0.3)}>{sub}</text>
         </g>; })()}
+      {/* printed, not rendered: a fixed paper tooth and a faint fibre over the flat inks */}
+      <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
+      <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
     </Stage>
   );
 };
