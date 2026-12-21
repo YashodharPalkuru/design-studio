@@ -1,7 +1,8 @@
 // Scene lint: render each style-library scene at three moments and measure its text in the browser (TextLint), so
 // faults a person used to catch by eye are caught by a script: text cut by the frame edge, labels on top of each other,
 // type under 40 px. A fault counts when it holds in two of the three frames or in the last one (the held end state).
-//   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--json] [--strict]
+//   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--props shot.json] [--json] [--strict]
+//   --props: lint with a real shot's props (a JSON object: title, sub, images as data: URLs...), e.g. a video's own text
 //   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
 // Writes out/lint/<mode>/report.json (or out/lint/$LINT_OUT/) and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
 import { bundle } from '@remotion/bundler';
@@ -14,8 +15,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const si = args.indexOf('--stress'), stress = si >= 0 ? args[si + 1] : null;
+const pi = args.indexOf('--props'), given = pi >= 0 ? JSON.parse(readFileSync(args[pi + 1], 'utf8')) : null;
 const fi = args.indexOf('--files');
-const loose = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stress');
+const loose = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--stress' && args[i - 1] !== '--props');
 // --files: the scenes each changed file registers ('style/scene': Component); a run with files but no scenes lints nothing.
 const want = fi < 0 ? loose : loose.flatMap((f) => existsSync(f) ? [...readFileSync(f, 'utf8').matchAll(/^\s*'([a-z0-9-]+\/[a-z0-9-]+)':\s/gm)].map((m) => m[1]) : []);
 if (fi >= 0 && !want.length) { console.log('no style scenes in the changed files'); process.exit(0); }
@@ -66,7 +68,7 @@ const faults = (all) => {
 const report = [];
 for (const s of scenes) {
   const demo = `${s.style}/${s.id}`, frames = [0.3, 0.6, 0.92].map((u) => Math.min(239, Math.round(s.seconds * 30 * u)));
-  const inputProps = { demo, lint: true, ...(stress ? { props: STRESS[stress] } : {}) };
+  const inputProps = { demo, lint: true, ...(stress || given ? { props: { ...(stress ? STRESS[stress] : {}), ...(given ?? {}) } } : {}) };
   const per = [];
   try {
     const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, chromiumOptions, browserExecutable });
