@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.16 (2026-12-21)
+
+@studio/video-core 0.22.16.
+
+Also released: @studio/video-math 0.22.16, @studio/video-geo 0.22.16.
+
+### Changed
+- Sketch-note arrow-chain finishes writing its last label by 6.2 s, so a shot never ends mid-word
+
 ## video 0.22.15 (2026-12-21)
 
 @studio/video-core 0.22.15.
