@@ -5,7 +5,7 @@
 //   (Circuit Flow lives in circuit.tsx)
 //   (Screen Walkthrough lives in screen.tsx)
 import React from 'react';
-import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -104,8 +104,9 @@ const ScopeWave: React.FC<SceneProps> = ({ palette, at = 0, values = [1, 3], tit
       <Phosphor id="sc-p" color={p.ink} />
       <ScopeGrid p={p} />
       <path d={d} fill="none" stroke={p.paper} strokeWidth={5} filter="url(#sc-p)" />
-      <text x={200} y={180} fontFamily={MONO} fontWeight={700} fontSize={54} fill={p.ink} opacity={1 - showSub}>{title}</text>
-      <text x={200} y={180} fontFamily={MONO} fontWeight={700} fontSize={54} fill={p.accent} opacity={showSub}>{sub}</text>
+      {/* the formula and its change fit the space left of the readout; a long one breaks upward */}
+      {([[title, p.ink, 1 - showSub], [sub, p.accent, showSub]] as const).map(([s, fill, op], k) => { const f = fitTitle(s, 54, 1110, { family: MONO, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={`${k}-${i}`} x={200} y={180 - (f.lines.length - 1 - i) * f.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={fill} opacity={op}>{l}</text>); })}
       {/* the scope's measurements and a cursor that reads the trace */}
       {(() => { const cxp = 160 + 1600 * 0.62 * sweep, ph = ((cxp - 160) / 1600) * Math.PI * 4 * f + t * 2, cy = 540 - Math.sin(ph) * 300, on = ramp(t, 1.0, 0.4);
         return <g opacity={on}>

@@ -4,7 +4,7 @@
 // camera zooms evenly in log space; a round guide with a zoom lens for an eye leads the way. No grain.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
+import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { SCALE_ZOOM } from './worlds.tsx';
 import { SANS, blob, fit, isIndic } from './type.ts';
 
@@ -79,14 +79,15 @@ const p0 = SCALE_ZOOM.palette;
 /** A small tag above, one cream line below, joined to (tx, ty) by a thin leader; wipes in left to right. */
 const Label: React.FC<{ x: number; y: number; tx: number; ty: number; tag: string; line: string; u: number; p: Palette; plate?: boolean }> = ({ x, y, tx, ty, tag, line, u, p, plate }) => {
   if (u <= 0) return null;
-  const s = fit(line, 60, 620, 0.55), w = Math.max(tag.length * 26, line.length * s * 0.55) + 40;
+  // the line fits the room right of the label (measured, not guessed), breaking into two before it shrinks far
+  const fl = fitTitle(line, 60, Math.min(620, W - x - 60), { family: SANS, weight: 600 }, 0.75), s = fl.size, w = Math.max(tag.length * 26, Math.max(...fl.lines.map((l) => l.length)) * s * 0.55) + 40;
   return <g>
     {/* the leader meets the label on the side it comes from: above the tag, below the line, or at its left edge */}
-    <path d={`M ${tx} ${ty} L ${ty < y - 90 ? `${x + 24} ${y - 88}` : ty > y + 50 ? `${x + 24} ${y + 58}` : `${x - 26} ${ty > y ? y + 20 : y - 54}`}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
+    <path d={`M ${tx} ${ty} L ${ty < y - 90 ? `${x + 24} ${y - 88}` : ty > y + 50 ? `${x + 24} ${y + 58 + (fl.lines.length - 1) * s * 1.1}` : `${x - 26} ${ty > y ? y + 20 : y - 54}`}`} stroke={p.accent} strokeWidth={6} strokeLinecap="round" opacity={clamp(u * 3)} />
     <g style={{ clipPath: `inset(-20px ${100 - clamp(u) * 100}% -40px -20px)` }}>
       {plate && <rect x={x - 24} y={y - 92} width={w} height={170} rx={24} fill={p.ground} />}
       <text x={x} y={y - 40} fontFamily={SANS} fontWeight={700} fontSize={40} letterSpacing={isIndic(tag) ? 0 : 6} fill={p.accent}>{tag.toUpperCase()}</text>
-      <text x={x} y={y + 30} fontFamily={SANS} fontWeight={600} fontSize={s} fill={p.ink}>{line}</text>
+      {fl.lines.map((l, i) => <text key={i} x={x} y={y + 30 + i * s * 1.1} fontFamily={SANS} fontWeight={600} fontSize={s} fill={p.ink}>{l}</text>)}
     </g>
   </g>;
 };
