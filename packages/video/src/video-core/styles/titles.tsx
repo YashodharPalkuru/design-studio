@@ -6,7 +6,7 @@
 //   Print Scroll         one long take across a printed sheet; letterpress words stamp in
 //   Neon Sign            neon letters flicker on; neon icons wired together
 import React from 'react';
-import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif';
 
@@ -23,6 +23,8 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
   });
   const open = ramp(t, 2.0, 0.6, inOut), letters = ramp(t, 2.3, 1.2);
   const shown = Math.round(title.length * letters);
+  const ft = fitTitle(title, 168, W - 220, { family: GROT, weight: 700, spacing: 18 }), fs = fitTitle(sub, 44, W - 300, { family: MONO, weight: 700, spacing: 14 });
+  let before = 0;
   return (
     <Stage bg={p.ground}>
       <defs><clipPath id="sa-key"><circle cx={W / 2} cy={H / 2 - 60} r={lerp(90, 1300, open)} /><path d={`M ${W / 2 - lerp(55, 900, open)} ${H / 2 - 20} L ${W / 2 + lerp(55, 900, open)} ${H / 2 - 20} L ${W / 2 + lerp(90, 1200, open)} ${H / 2 + lerp(190, 900, open)} L ${W / 2 - lerp(90, 1200, open)} ${H / 2 + lerp(190, 900, open)} Z`} /></clipPath></defs>
@@ -30,8 +32,9 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
       <g clipPath="url(#sa-key)">
         <rect width={W} height={H} fill={p.accent} />
         <rect x={0} y={H * 0.62} width={W} height={H * 0.38} fill={p.ground} opacity={0.9} />
-        <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={168} letterSpacing={18} fill={p.ink}>{title.slice(0, shown)}</text>
-        <text x={W / 2} y={H * 0.76} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={14} fill={p.ink} opacity={ramp(t, 3.2, 0.4)}>{sub}</text>
+        {ft.lines.map((l, i) => { const from = before; before += l.length + 1;
+          return <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.02} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={18} fill={p.ink}>{l.slice(0, Math.max(0, shown - from))}</text>; })}
+        <text x={W / 2} y={H * 0.76} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={fs.size} letterSpacing={14} fill={p.ink} opacity={ramp(t, 3.2, 0.4)}>{fs.lines.join(' ')}</text>
       </g>
       <Grain id="sa-g" seed={Math.floor(t * 12)} op={0.18} />
     </Stage>
@@ -274,14 +277,17 @@ const PressReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Time is t
   const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
   const words = title.split(' ');
   const done = 0.3 + words.length * 0.35;
+  const ft = fitTitle(title, 150, W - 240, { family: SERIF }), fs = fitTitle(sub, 72, W - 240, { family: SERIF, italic: true });
+  const lineOf = ft.lines.map((l) => l.split(' ').length), y0 = H * 0.47 - (ft.lines.length - 1) * ft.size * 1.05;
   return (
     <Stage bg={p.paper}>
       <defs><filter id="pr-ink"><feTurbulence type="fractalNoise" baseFrequency={0.04} numOctaves={2} seed={7} /><feDisplacementMap in="SourceGraphic" scale={6} /></filter></defs>
-      <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={SERIF} fontSize={150} fill={p.ink} filter="url(#pr-ink)">
-        {words.map((w, i) => <tspan key={i} opacity={ramp(t, 0.3 + i * 0.35, 0.12)}>{w}{i < words.length - 1 ? ' ' : ''}</tspan>)}
-      </text>
+      {ft.lines.map((_, li) => { const first = lineOf.slice(0, li).reduce((a, b) => a + b, 0);
+        return <text key={li} x={W / 2} y={y0 + li * ft.size * 1.05} textAnchor="middle" fontFamily={SERIF} fontSize={ft.size} fill={p.ink} filter="url(#pr-ink)">
+          {words.slice(first, first + lineOf[li]).map((w, j) => { const i = first + j; return <tspan key={i} opacity={ramp(t, 0.3 + i * 0.35, 0.12)}>{w}{j < lineOf[li] - 1 ? ' ' : ''}</tspan>; })}
+        </text>; })}
       <rect x={W / 2 - 300} y={H * 0.56} width={600 * ramp(t, done, 0.4)} height={10} fill={p.accent} />
-      <text x={W / 2} y={H * 0.68} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={72} fill={p.dim} opacity={ramp(t, done + 0.4, 0.5)}>{sub}</text>
+      <text x={W / 2} y={H * 0.68} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={fs.size} fill={p.dim} opacity={ramp(t, done + 0.4, 0.5)}>{fs.lines.join(' ')}</text>
       <Grain id="pr-g" seed={5} op={0.14} freq={0.7} />
     </Stage>
   );
@@ -303,14 +309,15 @@ const Glow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
 const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
   const t = useT(at), p = usePalette(NEON_SIGN, palette);
   const a = flick(t, 0.3, 1), b = flick(t, 1.1, 9);
+  const ft = fitTitle(title, 170, W - 240, { family: GROT, weight: 500, spacing: 14 }), fs = fitTitle(sub, 72, W - 240, { family: GROT, weight: 500 });
   return (
     <Stage bg={p.ground}>
       <Glow id="ns-a" color={p.ink} /><Glow id="ns-b" color={p.paper} />
       <defs><pattern id="ns-brick" width={120} height={60} patternUnits="userSpaceOnUse"><rect width={120} height={60} fill={p.ground} /><path d="M 0 0 H 120 M 0 30 H 120 M 60 0 V 30 M 0 30 V 60" stroke={p.ground2} strokeWidth={4} /></pattern></defs>
       <rect width={W} height={H} fill="url(#ns-brick)" />
       <ellipse cx={W / 2} cy={H * 0.45} rx={900 * a} ry={300} fill={p.ink} opacity={0.08 * a} />
-      <text x={W / 2} y={H * 0.47} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={170} letterSpacing={14} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{title}</text>
-      <text x={W / 2} y={H * 0.66} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={72} fill="none" stroke={b > 0.5 ? '#d6fdff' : p.dim} strokeWidth={4} filter={b > 0.5 ? 'url(#ns-b)' : undefined}>{sub}</text>
+      {ft.lines.map((l, i) => <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.05} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={ft.size} letterSpacing={14} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{l}</text>)}
+      <text x={W / 2} y={H * 0.66} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={fs.size} fill="none" stroke={b > 0.5 ? '#d6fdff' : p.dim} strokeWidth={4} filter={b > 0.5 ? 'url(#ns-b)' : undefined}>{fs.lines.join(' ')}</text>
     </Stage>
   );
 };

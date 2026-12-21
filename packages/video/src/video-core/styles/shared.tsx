@@ -3,6 +3,7 @@
 // in its own viewBox, so it scales to any frame size.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { fitText } from '@remotion/layout-utils';
 
 export type Palette = { ground: string; ground2: string; ink: string; paper: string; accent: string; dim: string };
 export type Feel = { ease: 'in-out' | 'out' | 'linear' | 'overshoot' | 'stepped'; maxSpeed: number };
@@ -96,4 +97,23 @@ export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number
     </filter>
   );
   return <g opacity={opacity}>{filter && <defs>{filter}</defs>}<image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`${align} ${fit}`} filter={filter ? `url(#${id})` : undefined} style={treat === 'holo' || treat === 'blueprint' ? { mixBlendMode: 'screen' } : undefined} /></g>;
+};
+
+/**
+ * A title that fits its box whatever the script gives it: one line at `size` when it fits, one line shrunk down to 72%
+ * of `size` when that fits, else two balanced lines (split at a space) at the size the longer one fits. Measured in the
+ * browser with the scene's own font, so a long Telugu or English title neither runs off the frame nor needs a person to
+ * trim it. `gap` is the line pitch as a share of the size.
+ */
+export const fitTitle = (text: string, size: number, maxW: number, font: { family: string; weight?: number | string; spacing?: number; italic?: boolean }) => {
+  const fits = (s: string) => fitText({ text: s, withinWidth: maxW, fontFamily: font.family, fontWeight: font.weight, letterSpacing: font.spacing ? `${font.spacing}px` : undefined, fontStyle: font.italic ? 'italic' : undefined } as Parameters<typeof fitText>[0]).fontSize;
+  if (!text) return { lines: [text], size };
+  const one = fits(text);
+  if (one >= size) return { lines: [text], size };
+  const words = text.split(' ');
+  if (one >= size * 0.72 || words.length < 2) return { lines: [text], size: one };
+  let best = 1, bestW = Infinity;
+  for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '); const w = Math.max([...a].length, [...b].length); if (w < bestW) { bestW = w; best = i; } }
+  const lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+  return { lines, size: Math.min(size, ...lines.map(fits)) };
 };
