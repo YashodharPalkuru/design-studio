@@ -105,9 +105,13 @@ export const HeroImage: React.FC<{ href: string; x: number; y: number; w: number
  * browser with the scene's own font, so a long Telugu or English title neither runs off the frame nor needs a person to
  * trim it. `gap` is the line pitch as a share of the size.
  */
+const INDIC = /[\u0900-\u097F\u0C00-\u0C7F]/;
 export const fitTitle = (text: string, size: number, maxW: number, font: { family: string; weight?: number | string; spacing?: number; italic?: boolean }, minK = 0.72) => {
   const fits = (s: string) => fitText({ text: s, withinWidth: maxW, fontFamily: font.family, fontWeight: font.weight, letterSpacing: font.spacing ? `${font.spacing}px` : undefined, fontStyle: font.italic ? 'italic' : undefined } as Parameters<typeof fitText>[0]).fontSize;
   if (!text) return { lines: [text], size };
+  // Telugu and Devanagari letters sit smaller on the line than Latin at the same font size (short x-height, tall marks
+  // above and below): an Indic line starts a fifth larger, so it reads at the size of the English it replaces.
+  if (INDIC.test(text)) size = Math.round(size * 1.2);
   const one = fits(text);
   if (one >= size) return { lines: [text], size };
   const words = text.split(' ');
