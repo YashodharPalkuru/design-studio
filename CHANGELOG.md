@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.18 (2026-12-22)
+
+@studio/video-core 0.22.18.
+
+Also released: @studio/video-math 0.22.18, @studio/video-geo 0.22.18.
+
+### Changed
+- Dossier, silhouette-walk and canopy-peel fit long titles
+
 ## video 0.22.17 (2026-12-21)
 
 @studio/video-core 0.22.17.
