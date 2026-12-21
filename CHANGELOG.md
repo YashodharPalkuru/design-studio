@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.8 (2026-12-21)
+
+@studio/video-core 0.22.8.
+
+Also released: @studio/video-math 0.22.8, @studio/video-geo 0.22.8.
+
+### Changed
+- Cutaway: callout and layer-lift labels kept off the frame edges after the type lift
+
 ## video 0.22.7 (2026-12-21)
 
 @studio/video-core 0.22.7.
