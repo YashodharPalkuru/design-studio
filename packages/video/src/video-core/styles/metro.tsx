@@ -100,12 +100,14 @@ const Paper: React.FC<{ id: string; children?: React.ReactNode; veil?: number; a
       <rect width={SW} height={SH} fill={C.paper} />
       <path d={river.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')} fill="none" stroke={C.water} strokeWidth={RIVER_W} strokeLinejoin="round" />
       <rect x={960} y={1570} width={150} height={92} rx={30} fill={C.water} />
-      <text transform="translate(790 620) rotate(90)" fontFamily={SANS} fontStyle="italic" fontWeight={500} fontSize={44} letterSpacing="0.3em" fill="#5d8aa3">HOOGHLY</text>
+      <g data-lint="backdrop">
+      <text transform="translate(790 620) rotate(90)" fontFamily={SANS} fontStyle="italic" fontWeight={500} fontSize={60} letterSpacing="0.3em" fill="#5d8aa3">HOOGHLY</text>
       <g transform="translate(1720 1720)">
         <rect width={760} height={400} fill="none" stroke={C.ink} strokeWidth={5} />
         <text x={44} y={112} fontFamily={SANS} fontWeight={800} fontSize={76} fill={C.ink}>Kolkata Metro</text>
         <text x={44} y={184} fontFamily={SANS} fontWeight={500} fontSize={42} fill={C.grey}>Unofficial diagram · not to scale</text>
         {LINES.map((l, i) => <g key={l.id} transform={`translate(${44 + (i % 2) * 340} ${248 + Math.floor(i / 2) * 70})`}><rect width={70} height={16} y={-12} rx={8} fill={l.color} /><text x={92} y={4} fontFamily={SANS} fontWeight={600} fontSize={40} fill={C.ink}>{['Blue Line', 'Green Line', 'Purple Line', 'Orange Line'][i]}</text></g>)}
+      </g>
       </g>
       {children}
       {veil > 0 && <rect width={SW} height={SH} fill={C.paper} opacity={veil} />}
@@ -172,14 +174,17 @@ const GreenUnderRiver: React.FC = () => {
 };
 const HUBS: Array<{ at: P; vertical: boolean }> = [{ at: [1100, 1060], vertical: true }, { at: [1240, 2040], vertical: true }, { at: [1100, 500], vertical: false }, { at: [560, 1060], vertical: false }, { at: [1350, 1060], vertical: false }, { at: [2300, 930], vertical: false }, { at: [620, 2060], vertical: false }, { at: [900, 1620], vertical: false }, { at: [1440, 1440], vertical: false }];
 /** A callout printed on the sheet: big figure and one line of text, wiped on from its leader. */
-const Callout: React.FC<{ at: P; fig: string; text: string; wipe: number; dir?: 1 | -1 }> = ({ at, fig, text, wipe, dir = 1 }) => {
+/** `k` scales the type, for a camera tilted so steeply that the sheet's far half reads small. */
+const Callout: React.FC<{ at: P; fig: string; text: string; wipe: number; dir?: 1 | -1; k?: number }> = ({ at, fig, text, wipe, dir = 1, k = 1 }) => {
   if (wipe <= 0) return null;
   const x = at[0] + dir * 70, y = at[1];
+  // The line under the figure wraps at about 18 characters, so a long one stays on the sheet.
+  const lines = text.split(' ').reduce<string[]>((a, w) => { const l = a[a.length - 1]; if (l !== undefined && (l + ' ' + w).length <= 18) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
   return <g opacity={clamp(wipe * 1.5)}>
     <line x1={at[0] + dir * 18} y1={y} x2={at[0] + dir * lerp(18, 60, wipe)} y2={y} stroke={C.ink} strokeWidth={6} />
     <g style={{ clipPath: `inset(-200px ${dir > 0 ? (1 - wipe) * 100 : 0}% -200px ${dir < 0 ? (1 - wipe) * 100 : 0}%)` }}>
-      <text x={x} y={y + 8} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={900} fontSize={110} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{fig}</text>
-      <text x={x} y={y + 72} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={600} fontSize={50} fill={C.ink} stroke={C.paper} strokeWidth={12} paintOrder="stroke">{text}</text>
+      <text x={x} y={y + 8} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={900} fontSize={110 * k} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{fig}</text>
+      {lines.map((l, i) => <text key={i} x={x} y={y + (86 + i * 60) * k} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={600} fontSize={50 * k} fill={C.ink} stroke={C.paper} strokeWidth={12} paintOrder="stroke">{l}</text>)}
     </g>
   </g>;
 };
@@ -244,7 +249,7 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
         {ring > 0 && ring < 1 && [C.blue, C.green].map((c, i) => <circle key={c} cx={1100} cy={1060} r={60 + 170 * easeOut(clamp(ring - i * 0.12))} fill="none" stroke={c} strokeWidth={12} opacity={1 - ring} />)}
         <Label s={{ ...find(GREEN, 'Esplanade'), side: 'ne' }} size={64} op={ramp(t, 2.4, 0.3)} />
         {['Park Street', 'Central', 'Mahakaran'].map((n) => <Label key={n} s={n === 'Mahakaran' ? find(GREEN, n) : find(BLUE, n)} op={0.95} />)}
-        <Callout at={[600, 1280]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} />
+        <Callout at={[1130, 1230]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} />
       </Paper>} />
     </AbsoluteFill>
   );
@@ -269,9 +274,9 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Drawn l={GREEN} id={id} from={start} upTo={head} tip={1 - ramp(t, 3.9, 0.3)} t={t} speed={1} water />
         <Capsule at={[560, 1060]} vertical={false} k={ramp(t, 0.6, 0.3, back)} />
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
-        <Label s={find(GREEN, 'Mahakaran')} size={56} op={ramp(t, 3.9, 0.3)} />
+        <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
-        <Callout at={[640, 1270]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} />
+        <Callout at={[640, 1270]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
       </Paper>} />
     </AbsoluteFill>
   );
@@ -290,7 +295,7 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id} veil={veil} above={<g>
-        <g opacity={lit}><path d={seg} fill="none" stroke={C.blue} strokeWidth={LW} strokeLinecap="round" />{['Esplanade', 'Park Street', 'Maidan'].map((n) => <Dot key={n} s={find(BLUE, n)} k={1} />)}<Label s={{ ...find(BLUE, 'Esplanade'), side: 'w' }} size={60} op={1} /><Label s={{ ...find(BLUE, 'Maidan'), side: 'w' }} size={56} op={1} /></g>
+        <g opacity={lit}><path d={seg} fill="none" stroke={C.blue} strokeWidth={LW} strokeLinecap="round" />{['Esplanade', 'Park Street', 'Maidan'].map((n) => <Dot key={n} s={find(BLUE, n)} k={1} />)}<Label s={{ ...find(BLUE, 'Esplanade'), side: 'w' }} size={66} op={1} /><Label s={{ ...find(BLUE, 'Maidan'), side: 'w' }} size={64} op={1} /></g>
         {dotOn > 0 && <g transform={`translate(${here.at[0]} ${here.at[1]})`}>
           <circle r={34 + 60 * pulse} fill="none" stroke={accent} strokeWidth={10} opacity={(1 - pulse) * 0.8} />
           <circle r={34 * dotOn} fill={accent} stroke="#ffffff" strokeWidth={10} />
@@ -301,9 +306,12 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
           <text x={here.at[0] + 140} y={here.at[1] + 110} fontFamily={SANS} fontWeight={700} fontSize={64} fill={accent} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{title}</text>
         </g>
       </g>}>
+        <g data-lint="backdrop">
         {LINES.map((l) => l.id === 'green' ? <GreenUnderRiver key={l.id} /> : <Full key={l.id} l={l} />)}
         {HUBS.map((h, i) => <Capsule key={i} at={h.at} vertical={h.vertical} />)}
-        {LINES.flatMap((l) => l.stops.filter((s) => s.hub)).filter((s, i, arr) => arr.findIndex((q) => q.name === s.name) === i).map((s) => <Label key={s.name} s={s} op={1} />)}
+        {LINES.flatMap((l) => l.stops.filter((s) => s.hub)).filter((s, i, arr) => arr.findIndex((q) => q.name === s.name) === i)
+          .filter((s) => Math.hypot(s.at[0] - here.at[0], s.at[1] - here.at[1]) > 320).map((s) => <Label key={s.name} s={s} op={1} size={s.hub ? 66 : 52} />)}
+        </g>
       </Paper>} />
     </AbsoluteFill>
   );

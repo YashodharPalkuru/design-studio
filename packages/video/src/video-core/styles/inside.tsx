@@ -133,8 +133,8 @@ const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVE
       {pts}
       {sweep < 1 && <rect x={W / 2 + (sweep - 0.5) * 1500 * Math.cos(rot) - 4} y={140} width={8} height={860} fill={p.accent} opacity={0.6} />}
       <text x={80} y={110} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
-      <text x={80} y={160} fontFamily={MONO} fontSize={30} fill={p.dim}>{`${label} · ${Math.round(sweep * 100)}%`}</text>
-      <g transform="translate(1700 860)" fontFamily={MONO} fontSize={26} fill={p.ink}>{[0, 0.25, 0.5, 0.75, 1].map((h, i) => <g key={i}><rect x={0} y={-i * 40} width={40} height={36} fill={heightCol(h)} /><text x={56} y={-i * 40 + 26}>{`${Math.round(h * 80)} m`}</text></g>)}</g>
+      <text x={80} y={166} fontFamily={MONO} fontSize={40} fill={p.dim}>{`${label} · ${Math.round(sweep * 100)}%`}</text>
+      <g transform="translate(1660 860)" fontFamily={MONO} fontSize={40} fill={p.ink}>{[0, 0.25, 0.5, 0.75, 1].map((h, i) => <g key={i}><rect x={0} y={-i * 50} width={40} height={44} fill={heightCol(h)} /><text x={56} y={-i * 50 + 36}>{`${Math.round(h * 80)} m`}</text></g>)}</g>
     </Stage>
   );
 };
@@ -316,7 +316,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
         <line x1={cx - R} x2={cx + R} y1={cy} y2={cy} strokeWidth={1.2} /><line x1={cx} x2={cx} y1={cy - R} y2={cy + R} strokeWidth={1.2} />
         {Array.from({ length: 36 }, (_, i) => { const [x1, y1] = pt(i * 10, 1), [x2, y2] = pt(i * 10, i % 9 === 0 ? 1.06 : 1.03); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={2} />; })}
       </g>
-      {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={36} fill={p.dim}>{d}</text>; })}
+      {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.dim}>{d}</text>; })}
       {/* the beam and its trail: thin wedges behind it, each fainter */}
       {/* phosphor bloom: the beam glows into the glass, the scope face carries a faint green-grey cast and scanlines */}
       <defs><filter id="rf-bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={14} /></filter>
@@ -336,7 +336,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
       </g>
       {found && <line x1={bx + 40 * z} y1={by - 40 * z} x2={1300} y2={300} stroke={p.accent} strokeWidth={2} opacity={clamp(lockOn * 2)} />}
       <g fontFamily={MONO}>
-        <text x={1300} y={160} fontSize={36} fill={p.dim}>{label}</text>
+        <text x={1300} y={160} fontSize={40} fill={p.dim}>{label}</text>
         <g opacity={lockOn}>
           <text x={1300} y={290} fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
           <text x={1300} y={354} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
