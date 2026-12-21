@@ -239,7 +239,7 @@ const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'H
               return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink}>{items[i]}</text>; })()}</g>; })}
         <circle cx={head[0]} cy={head[1]} r={18} fill={p.accent} />
       </Cam>
-      <text x={90} y={150} fontFamily={SERIF} fontSize={96} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{title}</text>
+      {(() => { const ft = fitTitle(title, 96, 860, { family: SERIF }, 0.6); return ft.lines.map((l, i) => <text key={`tt${i}`} x={90} y={150 + i * ft.size * 1.1} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{l}</text>); })()}
       <line x1={90} x2={90 + 360 * ramp(t, 0.2, 0.6)} y1={185} y2={185} stroke={p.accent} strokeWidth={6} />
       <Grain id="ms-g" seed={2} op={0.1} freq={0.7} />
     </Stage>

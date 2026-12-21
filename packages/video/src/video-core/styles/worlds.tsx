@@ -475,7 +475,7 @@ const IslandOrbit: React.FC<SceneProps> = ({ palette, at = 0, title = 'One small
       <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
       {(() => { const pts = items.map((it, i) => { const [x, y] = projectPoint(spots[i % spots.length], yaw, pitch, s, cx, cy); return { x, y, text: it }; }), lifts = pinLifts(pts);
         return pts.map((q, i) => <Pin key={i} x={q.x} y={q.y} text={q.text} lift={lifts[i]} on={ramp(t, 1.4 + i * 0.6, 0.4, back)} p={p} />); })()}
-      <text x={110} y={150} fontFamily={GROT} fontWeight={700} fontSize={68} fill={p.ink} opacity={ramp(t, 0.2, 0.5)}>{title}</text>
+      {fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).lines.map((l, i, ls) => <text key={`tt${i}`} x={110} y={150 + i * 76} fontFamily={GROT} fontWeight={700} fontSize={fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).size} fill={p.ink} opacity={ramp(t, 0.2, 0.5)}>{l}</text>)}
     </Stage>
   );
 };
