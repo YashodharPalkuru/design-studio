@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.5 (2026-12-21)
+
+@studio/video-core 0.22.5.
+
+Also released: @studio/video-math 0.22.5, @studio/video-geo 0.22.5.
+
+### Changed
+- Look fixes from the Mac loop: Tiny World pin labels, Scale Zoom names follow the camera, Orbit View lands on real imagery, Dark Report radar lean-in, Swiss Grid paper tooth
+
 ## video 0.22.4 (2026-12-21)
 
 @studio/video-core 0.22.4.
