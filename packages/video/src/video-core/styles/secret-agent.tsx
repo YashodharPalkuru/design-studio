@@ -197,11 +197,11 @@ const StopTime: React.FC<SceneProps> = ({ palette, at = 0, title = '3 MINUTES', 
       <Piece k={1}><Agent x={1300} y={782} s={0.85} phase={tw * 1.9} scarf={hot} gap={SA.paper} t={tw} /></Piece>
       <Piece k={2}><Agent x={620} y={782} s={0.82} phase={tw * 1.9 + 0.5} gap={SA.paper} t={tw} /></Piece>
       {frozen && <rect width={W} height={H} fill={SA.paper} opacity={0.12} />}
-      {slap > 0 && <g transform={`translate(${W / 2} 250) rotate(-5) scale(${lerp(1.25, 1, slap)})`}>
-        <Piece k={1}><rect x={-cutWordWidth(title, 220) / 2 - 50} y={-210} width={cutWordWidth(title, 220) + 100} height={250} fill={SA.ink} /></Piece>
-        <CutWord text={title} x={0} y={0} size={220} fill={SA.warm} gap={SA.ink} anchor="middle" seed={9} />
-        <Piece k={2}><rect x={-(sub.length * 38) / 2 - 34} y={50} width={sub.length * 38 + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={56} letterSpacing={4} fill={SA.ink}>{sub}</text></Piece>
-      </g>}
+      {slap > 0 && <g transform={`translate(${W / 2} 250) rotate(-5) scale(${lerp(1.25, 1, slap)})`}>{(() => { const ts = Math.min(220, (220 * (W - 320)) / Math.max(1, cutWordWidth(title, 220))), ss = Math.max(40, Math.min(56, (56 * (W - 360)) / Math.max(1, sub.length * 38))), sw = (sub.length * 38 * ss) / 56; return <>
+        <Piece k={1}><rect x={-cutWordWidth(title, ts) / 2 - 50} y={-210 * ts / 220} width={cutWordWidth(title, ts) + 100} height={250 * ts / 220} fill={SA.ink} /></Piece>
+        <CutWord text={title} x={0} y={0} size={ts} fill={SA.warm} gap={SA.ink} anchor="middle" seed={9} />
+        <Piece k={2}><rect x={-sw / 2 - 34} y={50} width={sw + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={ss} letterSpacing={4} fill={SA.ink}>{sub}</text></Piece>
+      </>; })()}</g>}
     </Stage>
   );
 };

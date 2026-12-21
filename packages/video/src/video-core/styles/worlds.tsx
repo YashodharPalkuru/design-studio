@@ -5,7 +5,7 @@
 //   Pixel Diorama   pixel art with depth: parallax layers, light shafts, soft focus and a dialogue box; a quest map
 //   Low-poly World  a small faceted island seen from above that turns slowly; houses drop in one by one
 import React from 'react';
-import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif', HAND = '"Caveat", cursive';
 
@@ -267,7 +267,7 @@ const PanelPage: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE CHIP WA
               {i === 2 && <g><FocusLines cx={cx} cy={cy + 40} r={150} seed={Math.floor(t2 * 6)} ink={p.ink} n={90} /><text x={cx} y={cy + 110} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={260} fill={p.ink}>!</text></g>}
               {i === 3 && <g><rect x={700} y={494} width={1200} height={560} fill="url(#mp-tone)" opacity={0.5} />
                 <FocusLines cx={cx} cy={cy} r={260} seed={Math.floor(t2 * 6) + 3} ink={p.ink} n={120} />
-                <text x={cx} y={cy + 40} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={110} fill={p.ink} stroke={p.paper} strokeWidth={16} paintOrder="stroke" transform={`rotate(-4 ${cx} ${cy})`}>{title}</text></g>}
+                {(() => { const ft = fitTitle(title, 110, 940, { family: GROT, weight: 800 }); return ft.lines.map((l, k) => <text key={k} x={cx} y={cy + 40 + (k - (ft.lines.length - 1) / 2) * ft.size} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={ft.size} fill={p.ink} stroke={p.paper} strokeWidth={16} paintOrder="stroke" transform={`rotate(-4 ${cx} ${cy})`}>{l}</text>); })()}</g>}
             </g>
             <polygon points={pts} fill="none" stroke={p.ink} strokeWidth={9} />
             {items[i] && <g transform={`translate(${Number(pts.split(' ')[0].split(',')[0]) + 24} ${Number(pts.split(' ')[0].split(',')[1]) + 24})`}>
