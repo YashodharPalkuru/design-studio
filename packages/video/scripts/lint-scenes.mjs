@@ -45,6 +45,8 @@ const faults = (all) => {
   for (const b of boxes) {
     const inside = inter(b, { x: 0, y: 0, w: W, h: H }) / (area(b) || 1);
     if (inside > 0.3 && inside < 0.85 && b.text.length > 1) f.push(`cut: "${b.text}" (${Math.round(inside * 100)}% in frame)`);
+    // cut by its own card or panel (a clip-path), not the frame: a box mostly inside its clip that still loses an end
+    else if (inside >= 0.85 && (b.clip ?? 1) > 0.3 && (b.clip ?? 1) < 0.85 && b.text.length > 1) f.push(`cut: "${b.text}" (${Math.round(b.clip * 100)}% inside its clip)`);
     if (inside >= 0.97 && b.size > 0 && b.size < 39.5) f.push(`small: "${b.text}" ${Math.round(b.size)} px`);
   }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
