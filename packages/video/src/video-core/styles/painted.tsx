@@ -571,6 +571,8 @@ const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma
           tc.fillStyle = g; tc.fillRect(0, 0, W, H);
           c.drawImage(tmpCanvas(), 0, 0);
           c.save(); c.globalCompositeOperation = 'screen'; const g2 = c.createRadialGradient(lx, ly, 0, lx, ly, r * 0.6); g2.addColorStop(0, `rgba(255,170,70,${(0.35 * grow).toFixed(3)})`); g2.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H); c.restore();
+          // lamplight is warm where it lands and cools toward the dark: an overlay pass tints the lit ring amber, with the flame's flicker
+          c.save(); c.globalCompositeOperation = 'overlay'; const g3 = c.createRadialGradient(lx, ly, r * 0.05, lx, ly, r * 0.95); g3.addColorStop(0, `rgba(255,150,50,${(0.55 * grow * flick).toFixed(3)})`); g3.addColorStop(0.6, `rgba(230,120,40,${(0.3 * grow).toFixed(3)})`); g3.addColorStop(1, 'rgba(40,60,110,0)'); c.fillStyle = g3; c.fillRect(0, 0, W, H); c.restore();
         }
         const fh = (26 + 6 * Math.sin(t * 11)) * zoom * clamp(0.7 + grow * 2);
         c.save(); c.translate(lx, ly - 4 * zoom); const fg = c.createRadialGradient(0, -fh * 0.4, 0, 0, -fh * 0.4, fh * 1.6); fg.addColorStop(0, 'rgba(255,236,170,0.9)'); fg.addColorStop(1, 'rgba(255,160,60,0)'); c.fillStyle = fg; c.fillRect(-fh * 2, -fh * 2.2, fh * 4, fh * 3);
