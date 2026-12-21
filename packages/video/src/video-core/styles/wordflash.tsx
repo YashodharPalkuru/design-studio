@@ -198,7 +198,7 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
           <rect x={0} y={0} width={760} height={H} fill={p.ground2} />
           <Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} life={t - cut + 2.3} />
           {t > cut + 0.25 && <Word text={title} x={W - 70} anchor="end" y={640} size={fit(title, 430, 1050, 0.55)} fill={p.ground} u={(t - cut - 0.25) / 0.08} seed={3} />}
-          {t > cut + 0.7 && <Small text={sub} x={W - 76} y={760} anchor="end" fill={p.ground2} size={52} />}
+          {t > cut + 0.7 && <Small text={sub} x={W - 76} y={810} anchor="end" fill={p.ground2} size={52} />}
         </g>}
       </svg>
     </AbsoluteFill>
