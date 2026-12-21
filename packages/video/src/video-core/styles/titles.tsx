@@ -58,8 +58,10 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
           <rect x={470} y={290} width={260} height={320} fill={p.ground2} />
           {/* a silhouette instead of a face */}
           <g fill={p.ground}><circle cx={600} cy={400} r={62} /><path d="M 500 600 Q 600 450 700 600 Z" /></g>
-          <text x={780} y={330} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ground}>{typed(title, t, 0.8, 22)}</text>
-          {items.map((it, i) => <text key={i} x={780} y={420 + i * 70} fontFamily={MONO} fontSize={40} fill={p.ground}>{typed(it, t, 1.3 + i * 0.45, 30)}</text>)}
+          {/* the subject line wraps inside the file card; it types on across its lines */}
+          {(() => { const ft = fitTitle(title, 46, 1040, { family: MONO, weight: 700 }, 1), n = typed(title, t, 0.8, 22).length; let from = 0;
+            return ft.lines.map((l, i) => { const s = l.slice(0, Math.max(0, n - from)); from += l.length + 1; return <text key={`ti${i}`} x={780} y={330 + i * 56} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ground}>{s}</text>; }); })()}
+          {items.map((it, i) => <text key={i} x={780} y={420 + (fitTitle(title, 46, 1040, { family: MONO, weight: 700 }, 1).lines.length - 1) * 56 + i * 70} fontFamily={MONO} fontSize={40} fill={p.ground}>{typed(it, t, 1.3 + i * 0.45, 30)}</text>)}
           {[0, 1, 2, 3].map((i) => <rect key={i} x={470} y={680 + i * 52} width={lerp(0, 900 - i * 140, ramp(t, 1.6 + i * 0.15, 0.4))} height={26} fill={p.ground} opacity={0.85} />)}
           {stamp > 0 && <g transform={`translate(1180 760) rotate(-14) scale(${lerp(2.2, 1, stamp)})`} opacity={stamp * 0.92}>
             <rect x={-300} y={-62} width={600} height={124} fill="none" stroke={p.accent} strokeWidth={10} />
@@ -222,7 +224,8 @@ const SilhouetteWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'EVERY 
       {bands.map((c, i) => <rect key={i} x={0} y={H * (0.5 + i * 0.17)} width={W} height={H * 0.17 + 2} fill={c} />)}
       <circle cx={W * 0.78} cy={H * 0.32} r={170} fill={p.paper} opacity={0.9} />
       {[0, 1, 2].map((k) => <Walker key={k} x={((st * 160 + k * 640) % (W + 400)) - 200} y={H * 0.67 + k * 0} s={1.4 - k * 0.15} phase={st * Math.PI + k} fill={p.ink} />)}
-      <text x={80} y={H * 0.2} fontFamily={GROT} fontWeight={700} fontSize={96} letterSpacing={6} fill={p.ink}>{title.slice(0, Math.round(title.length * clamp(st / 2.5)))}</text>
+      {(() => { const sp = isIndic(title) ? 0 : 6, ft = fitTitle(title, 96, W - 160, { family: GROT, weight: 700, spacing: sp }, 0.75), n = Math.round(title.length * clamp(st / 2.5)); let from = 0;
+        return ft.lines.map((l, i) => { const s = l.slice(0, Math.max(0, n - from)); from += l.length + 1; return <text key={i} x={80} y={H * 0.2 + i * ft.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={sp} fill={p.ink}>{s}</text>; }); })()}
     </Stage>
   );
 };

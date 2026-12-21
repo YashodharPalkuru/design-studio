@@ -6,7 +6,7 @@
 // for the find and its measurement.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, clamp, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, clamp, fitTitle, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { LASER_SCAN } from './inside.tsx';
 import { JACKSBORO } from './data/relief.ts';
 import { Relief, fieldOf, ground, heightAt, pathOf, project, sunDir, traceValley, upTo, lengths, viewOf, type Field, type Layer } from './relief.tsx';
@@ -102,7 +102,11 @@ const CanopyPeel: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault vall
         {lit > 0 && <path d={pathOf(part.map(([x, z]) => ground(view, f, EX, x, z, 0.04, false)))} fill="none" stroke={C.accent} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}
         <g opacity={ramp(t, 4.5, 0.35)}>
           <line x1={nx + 14} y1={ny - 8} x2={nx + 90} y2={ny - 70} stroke={C.accent} strokeWidth={8} />
-          <text x={nx + 104} y={ny - 70} fontFamily={COND} fontWeight={600} fontSize={52} fill={C.ink}>{title}<tspan fontSize={44} fill={C.accent} dx={14}>{`(${label.toLowerCase()})`}</tspan></text>
+          {/* the callout fits the space right of its leader; a long name takes two lines, the note goes under it */}
+          {(() => { const room = W - (nx + 104) - 70, ft = fitTitle(title, 52, room, { family: COND, weight: 600 }, 0.8), note = `(${label.toLowerCase()})`, fn = fitTitle(note, 44, room, { family: COND, weight: 600 }, 0.8), one = ft.lines.length === 1 && fn.lines.length === 1 && [...title].length + [...note].length < 26;
+            return one ? <text x={nx + 104} y={ny - 70} fontFamily={COND} fontWeight={600} fontSize={52} fill={C.ink}>{title}<tspan fontSize={44} fill={C.accent} dx={14}>{note}</tspan></text>
+              : <g>{ft.lines.map((l, i) => <text key={`t${i}`} x={nx + 104} y={ny - 70 - (ft.lines.length - 1 - i) * ft.size * 1.05} fontFamily={COND} fontWeight={600} fontSize={ft.size} fill={C.ink}>{l}</text>)}
+                  {fn.lines.map((l, i) => <text key={`n${i}`} x={nx + 104} y={ny - 70 + (i + 1) * fn.size * 1.1} fontFamily={COND} fontWeight={600} fontSize={fn.size} fill={C.accent}>{l}</text>)}</g>; })()}
         </g>
         <Instruments f={f} />
         <Credit />
