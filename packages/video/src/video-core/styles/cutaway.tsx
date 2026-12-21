@@ -38,6 +38,15 @@ const Sheet: React.FC<{ p: Palette; no: string; name: string }> = ({ p, no, name
   <g fontFamily={MONO} fill={p.dim} opacity={0.75}>
     <text x={W - 70} y={64} textAnchor="end" fontSize={20} letterSpacing={2}>{`${name.toUpperCase()}  ·  SHEET ${no}  ·  MM`}</text>
     <line x1={W - 560} x2={W - 70} y1={78} y2={78} stroke={p.dim} strokeWidth={1} />
+    {/* the sheet's own frame: a heavy border inside a thin one, with zone letters and numbers in the margin */}
+    <rect x={14} y={14} width={W - 28} height={H - 28} fill="none" stroke={p.dim} strokeWidth={1} />
+    <rect x={30} y={30} width={W - 60} height={H - 60} fill="none" stroke={p.dim} strokeWidth={2.5} />
+    {Array.from({ length: 8 }, (_, i) => { const x = 30 + ((W - 60) / 8) * (i + 0.5), bx = 30 + ((W - 60) / 8) * i; return <g key={`zx${i}`}>
+      {i > 0 && <><line x1={bx} x2={bx} y1={14} y2={30} stroke={p.dim} strokeWidth={1} /><line x1={bx} x2={bx} y1={H - 30} y2={H - 14} stroke={p.dim} strokeWidth={1} /></>}
+      <text x={x} y={27} textAnchor="middle" fontSize={12}>{i + 1}</text><text x={x} y={H - 18} textAnchor="middle" fontSize={12}>{i + 1}</text></g>; })}
+    {Array.from({ length: 4 }, (_, i) => { const y = 30 + ((H - 60) / 4) * (i + 0.5), by = 30 + ((H - 60) / 4) * i; return <g key={`zy${i}`}>
+      {i > 0 && <><line x1={14} x2={30} y1={by} y2={by} stroke={p.dim} strokeWidth={1} /><line x1={W - 30} x2={W - 14} y1={by} y2={by} stroke={p.dim} strokeWidth={1} /></>}
+      <text x={22} y={y + 4} textAnchor="middle" fontSize={12}>{'ABCD'[i]}</text><text x={W - 22} y={y + 4} textAnchor="middle" fontSize={12}>{'ABCD'[i]}</text></g>; })}
   </g>
 );
 
