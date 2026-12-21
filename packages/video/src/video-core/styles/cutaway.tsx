@@ -219,7 +219,7 @@ const CutawayCallouts: React.FC<SceneProps> = ({ palette, at = 0, title = 'Where
   const left = KX - RX(BASE_R) - 200, right = KX + RX(BODY_R) + 220, sx = lerp(left, right, sweep);
   const path = ramp(t, 2.3, 0.9, (u) => u), flood = ramp(t, 3.15, 0.4);
   const at4 = [PART_AT.coil(), PART_AT.water(), PART_AT.thermostat(), PART_AT.contact()];
-  const tgt: [number, number][] = [[KX - 400, ZY(PLATE) - 40], [KX + 400, ZY(150)], [KX + 290, ZY(PLATE) + 60], [KX + 290, ZY(0) + 120]];
+  const tgt: [number, number][] = [[KX - 400, ZY(PLATE) - 40], [KX + 400, ZY(150)], [KX + 290, ZY(PLATE) + 60], [KX + 290, ZY(0) + 88]];
   const ons = [ramp(t, 3.3, 0.8, (u) => u), ramp(t, 2.2, 0.8, (u) => u), ramp(t, 3.9, 0.8, (u) => u), ramp(t, 1.9, 0.8, (u) => u)];
   const z = lerp(1, 1.05, ramp(t, 0, 5, inOut));
   return (
@@ -390,7 +390,7 @@ const LayerLift: React.FC<SceneProps> = ({ palette, at = 0, title = 'Six layers'
   // pins sit on each layer's own side face (the only part of a lower layer that is never covered)
   const B = [[0, 0, w, l], [4, 4, w - 4, 52], [6, 58, w - 6, l - 10], [0, 0, w, l], [1.5, 1.5, w - 1.5, l - 1.5], [0, 0, w, l]];
   const pinAt = (k: number): [number, number] => { const [x0, y0, x1, y1] = B[k]; return k % 2 ? pr(x1, lerp(y0, y1, 0.45), z(k) + th[k] / 2) : pr(lerp(x0, x1, 0.3), y1, z(k) + th[k] / 2); };
-  const target = (k: number): [number, number] => { const [x, y] = pinAt(k); return k % 2 ? [1440, ({ 5: 390, 3: 590, 1: 790 } as Record<number, number>)[k]] : [x - 230, y]; };
+  const target = (k: number): [number, number] => { const [x, y] = pinAt(k); return k % 2 ? [1440, ({ 5: 390, 3: 590, 1: 790 } as Record<number, number>)[k]] : [Math.max(x - 230, 650), y]; };
   return (
     <Stage bg={p.ground}>
       <Paper p={p} />
