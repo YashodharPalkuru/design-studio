@@ -299,7 +299,7 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 
 /** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
  *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
-const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3' }) => {
+const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3', images = [] }) => {
   const t = useT(at), p = usePalette(DARK_REPORT, palette);
   // The bearing and range readout is data: shown only when the shot gives it (or in the bare demo), never the demo's numbers under a real title.
   const [brg = 42, rr = 0.62, km = 18] = values ?? [], readout = (values?.length ?? 0) >= 3 || title === 'CONTACT';
@@ -320,6 +320,9 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CON
       <g transform={`translate(${bx} ${by}) scale(${z}) translate(${-bx} ${-by})`}>
       <defs><radialGradient id="rf-scope"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></radialGradient></defs>
       <circle cx={cx} cy={cy} r={R} fill="url(#rf-scope)" />
+      {/* a shot's picture (a chart or satellite view of the place) lies under the glass, grey and dim, so the beam and the contact stay the brightest things */}
+      {images[0] && <g><clipPath id="rf-glass"><circle cx={cx} cy={cy} r={R} /></clipPath>
+        <foreignObject x={cx - R} y={cy - R} width={R * 2} height={R * 2} clipPath="url(#rf-glass)"><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.3) brightness(0.5)', opacity: 0.45 }} /></foreignObject></g>}
       <g stroke={p.dim} fill="none" opacity={0.7}>
         {[0.25, 0.5, 0.75, 1].map((f) => <circle key={f} cx={cx} cy={cy} r={R * f} strokeWidth={f === 1 ? 3 : 1.5} />)}
         <line x1={cx - R} x2={cx + R} y1={cy} y2={cy} strokeWidth={1.2} /><line x1={cx} x2={cx} y1={cy - R} y2={cy + R} strokeWidth={1.2} />
