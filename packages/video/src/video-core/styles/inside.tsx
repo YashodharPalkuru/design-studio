@@ -7,8 +7,9 @@
 import React from 'react';
 import { Img } from 'remotion';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
+import { isIndic } from './type.ts';
 
-const GROT = '"Space Grotesk", "Inter", sans-serif', INTER = '"Inter", sans-serif', MONO = '"Space Mono", monospace', SERIF = '"Instrument Serif", serif', HAND = '"Caveat", cursive';
+const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
 // ------------------------------------------------------------------ Heat Vision
 export const HEAT_VISION: Look = { id: 'heat-vision', title: 'Heat Vision', fonts: { display: MONO, text: INTER, mono: MONO },
@@ -280,10 +281,10 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
       </Cam>}
       <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
       <line x1={W / 2 - 400 * ramp(t, 0.2, 0.8)} x2={W / 2 + 400 * ramp(t, 0.2, 0.8)} y1={H * 0.62} y2={H * 0.62} stroke={p.accent} strokeWidth={4} />
-      {(() => { const ft = Number(title) ? { lines: [String(n)], size: 260 } : fitTitle(title, 260, W - 240, { family: SERIF }, 0.5), fs = fitTitle(sub, 40, W - 240, { family: INTER, weight: 500, spacing: 12 }, 1);
+      {(() => { const ft = Number(title) ? { lines: [String(n)], size: 260 } : fitTitle(title, 260, W - 240, { family: SERIF }, 0.5), dls = isIndic(sub) ? 0 : 12, fs = fitTitle(sub, 40, W - 240, { family: INTER, weight: 500, spacing: dls }, 1);
         const y0 = H * 0.55 - (ft.lines.length - 1) * ft.size * 0.95; let before = 0, shown = typed(sub, t, 1.4, 22).length; return <>
         {ft.lines.map((l, i) => <text key={`t${i}`} x={W / 2} y={y0 + i * ft.size * 0.95} textAnchor="middle" fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.1, 0.6)}>{l}</text>)}
-        {fs.lines.map((l, i) => { const from = before; before += l.length + 1; return <text key={`s${i}`} x={W / 2} y={H * 0.71 + i * 56} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={fs.size} letterSpacing={12} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{l.slice(0, Math.max(0, shown - from))}</text>; })}</>; })()}
+        {fs.lines.map((l, i) => { const from = before; before += l.length + 1; return <text key={`s${i}`} x={W / 2} y={H * 0.71 + i * 56} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={fs.size} letterSpacing={dls} fill={p.dim} opacity={ramp(t, 1.4, 0.8)}>{l.slice(0, Math.max(0, shown - from))}</text>; })}</>; })()}
       <text x={W / 2} y={H * 0.25} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={56} fill={p.dim} opacity={ramp(t, 0.6, 0.8)}>{label}</text>
       <Grade id="ds-c" wx={W * 0.5} wy={H * 0.45} warm={0.4} />
       <Grain id="ds-g" seed={Math.floor(t * 12)} op={0.2} />
