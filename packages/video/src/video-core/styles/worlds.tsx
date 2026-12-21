@@ -432,14 +432,30 @@ const house = (x: number, z: number, y: number, w: number, d: number, h: number,
 };
 const TREES: [number, number][] = [[-0.5, -0.3], [-0.3, -0.55], [0.45, 0.35], [0.55, -0.1], [-0.6, 0.15], [0.2, -0.55], [0.05, 0.6], [-0.2, 0.45]];
 
-const Pin: React.FC<{ x: number; y: number; text: string; on: number; p: Palette }> = ({ x, y, text, on, p }) => (
+const Pin: React.FC<{ x: number; y: number; text: string; on: number; p: Palette; lift?: number }> = ({ x, y, text, on, p, lift = 0 }) => (
   <g opacity={clamp(on * 2)} transform={`translate(${x} ${y - 20 * on})`}>
-    <line x1={0} y1={0} x2={0} y2={-110} stroke={p.ink} strokeWidth={4} />
+    <line x1={0} y1={0} x2={0} y2={-110 - lift} stroke={p.ink} strokeWidth={4} />
     <circle cx={0} cy={0} r={9} fill={p.accent} />
-    <rect x={-text.length * 13 - 26} y={-176} width={text.length * 26 + 52} height={68} rx={34} fill={p.paper} />
-    <text x={0} y={-130} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={38} fill={p.ink}>{text}</text>
+    <g transform={`translate(0 ${-lift})`}>
+      <rect x={-text.length * 13 - 26} y={-176} width={text.length * 26 + 52} height={68} rx={34} fill={p.paper} stroke={p.ink} strokeOpacity={0.12} strokeWidth={2} />
+      <text x={0} y={-130} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={38} fill={p.ink}>{text}</text>
+    </g>
   </g>
 );
+/** Lifts for a row of pins so no label covers another: each overlap with an earlier label raises this one, smoothly, as the view turns. */
+const pinLifts = (pins: { x: number; y: number; text: string }[]) => {
+  const placed: { x: number; y: number; w: number }[] = [];
+  return pins.map((q) => {
+    const w = q.text.length * 26 + 52;
+    let lift = 0;
+    for (let pass = 0; pass < 3; pass++) for (const o of placed) {
+      const ox = clamp(((w + o.w) / 2 + 16 - Math.abs(q.x - o.x)) / 60), oy = clamp((84 - Math.abs(q.y - lift - o.y)) / 40);
+      if (ox > 0 && oy > 0) lift += 92 * ox * oy;
+    }
+    placed.push({ x: q.x, y: q.y - lift, w });
+    return lift;
+  });
+};
 
 const IslandOrbit: React.FC<SceneProps> = ({ palette, at = 0, title = 'One small island', items = ['Harbour', 'Hill', 'Forest'] }) => {
   const t = useT(at), p = usePalette(LOWPOLY_WORLD, palette), yaw = 0.5 + t * 0.18, pitch = 0.6, s = 470, cx = W / 2, cy = 600 + Math.sin(t * 1.2) * 6;
@@ -450,7 +466,8 @@ const IslandOrbit: React.FC<SceneProps> = ({ palette, at = 0, title = 'One small
       <defs><linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></linearGradient></defs>
       <rect width={W} height={H} fill="url(#lp-sky)" />
       <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
-      {items.map((it, i) => { const [x, y] = projectPoint(spots[i % spots.length], yaw, pitch, s, cx, cy); return <Pin key={i} x={x} y={y} text={it} on={ramp(t, 1.4 + i * 0.6, 0.4, back)} p={p} />; })}
+      {(() => { const pts = items.map((it, i) => { const [x, y] = projectPoint(spots[i % spots.length], yaw, pitch, s, cx, cy); return { x, y, text: it }; }), lifts = pinLifts(pts);
+        return pts.map((q, i) => <Pin key={i} x={q.x} y={q.y} text={q.text} lift={lifts[i]} on={ramp(t, 1.4 + i * 0.6, 0.4, back)} p={p} />); })()}
       <text x={110} y={150} fontFamily={GROT} fontWeight={700} fontSize={68} fill={p.ink} opacity={ramp(t, 0.2, 0.5)}>{title}</text>
     </Stage>
   );
