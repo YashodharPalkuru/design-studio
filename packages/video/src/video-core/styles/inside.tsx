@@ -302,15 +302,17 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CON
   // The bearing and range readout is data: shown only when the shot gives it (or in the bare demo), never the demo's numbers under a real title.
   const [brg = 42, rr = 0.62, km = 18] = values ?? [], readout = (values?.length ?? 0) >= 3 || title === 'CONTACT';
   const cx = 760, cy = 560, R = 430, rpm = 110; // degrees a second
-  const sweep = (t * rpm) % 360, turns = (t * rpm) / 360;
+  // the scope is already running when the shot opens: the beam starts where it reaches the contact at 1.4 s, so a short shot
+  // still lands its number while the line is spoken (before, the lock waited for the second turn, 3.6 s in)
+  const lockAt = 1.4, deg = t * rpm + (brg + 360 - lockAt * rpm), sweep = deg % 360, turns = deg / 360;
   const pt = (a: number, r: number) => [cx + Math.sin((a * Math.PI) / 180) * r * R, cy - Math.cos((a * Math.PI) / 180) * r * R];
   const since = (a: number) => ((sweep - a) % 360 + 360) % 360; // degrees since the beam passed bearing a
   const glow = (a: number, passes = 0) => (turns * 360 >= a + passes * 360 ? Math.exp(-since(a) / 140) : 0);
   const clutter = Array.from({ length: 26 }, (_, i) => ({ a: rnd(i + 3) * 360, r: 0.15 + rnd(i + 70) * 0.8, s: 4 + rnd(i + 9) * 6 }));
-  const found = turns * 360 >= brg + 360, lockOn = found ? ramp(t, (brg + 360) / rpm, 0.5, back) : 0;
+  const found = t >= lockAt, lockOn = found ? ramp(t, lockAt, 0.5, back) : 0;
   const [bx, by] = pt(brg, rr);
   // once the contact locks, the camera leans in on it: a slow push about the contact, the readout stays put
-  const push = found ? ramp(t, (brg + 360) / rpm + 0.25, 1.6, inOut) : 0, z = 1 + 0.24 * push;
+  const push = found ? ramp(t, lockAt + 0.25, 1.6, inOut) : 0, z = 1 + 0.24 * push;
   return (
     <Stage bg={p.ground}>
       <g transform={`translate(${bx} ${by}) scale(${z}) translate(${-bx} ${-by})`}>
