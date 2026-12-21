@@ -304,8 +304,11 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
   const clutter = Array.from({ length: 26 }, (_, i) => ({ a: rnd(i + 3) * 360, r: 0.15 + rnd(i + 70) * 0.8, s: 4 + rnd(i + 9) * 6 }));
   const found = turns * 360 >= brg + 360, lockOn = found ? ramp(t, (brg + 360) / rpm, 0.5, back) : 0;
   const [bx, by] = pt(brg, rr);
+  // once the contact locks, the camera leans in on it: a slow push about the contact, the readout stays put
+  const push = found ? ramp(t, (brg + 360) / rpm + 0.25, 1.6, inOut) : 0, z = 1 + 0.24 * push;
   return (
     <Stage bg={p.ground}>
+      <g transform={`translate(${bx} ${by}) scale(${z}) translate(${-bx} ${-by})`}>
       <defs><radialGradient id="rf-scope"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></radialGradient></defs>
       <circle cx={cx} cy={cy} r={R} fill="url(#rf-scope)" />
       <g stroke={p.dim} fill="none" opacity={0.7}>
@@ -313,7 +316,7 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
         <line x1={cx - R} x2={cx + R} y1={cy} y2={cy} strokeWidth={1.2} /><line x1={cx} x2={cx} y1={cy - R} y2={cy + R} strokeWidth={1.2} />
         {Array.from({ length: 36 }, (_, i) => { const [x1, y1] = pt(i * 10, 1), [x2, y2] = pt(i * 10, i % 9 === 0 ? 1.06 : 1.03); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={2} />; })}
       </g>
-      {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={p.dim}>{d}</text>; })}
+      {['N', 'E', 'S', 'W'].map((d, i) => { const [x, y] = pt(i * 90, 1.13); return <text key={d} x={x} y={y + 12} textAnchor="middle" fontFamily={MONO} fontSize={36} fill={p.dim}>{d}</text>; })}
       {/* the beam and its trail: thin wedges behind it, each fainter */}
       {/* phosphor bloom: the beam glows into the glass, the scope face carries a faint green-grey cast and scanlines */}
       <defs><filter id="rf-bloom" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={14} /></filter>
@@ -329,15 +332,16 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values = [42, 0.62, 
       {(() => { const g = Math.max(glow(brg), found ? 0.55 : 0); return g > 0.02 && <circle cx={bx} cy={by} r={13} fill={found ? p.accent : p.ink} opacity={Math.min(1, g + (found ? 0.4 : 0))} />; })()}
       {found && <g opacity={clamp(lockOn * 2)}>
         <rect x={bx - 38 * lerp(2, 1, lockOn)} y={by - 38 * lerp(2, 1, lockOn)} width={76 * lerp(2, 1, lockOn)} height={76 * lerp(2, 1, lockOn)} fill="none" stroke={p.accent} strokeWidth={4} />
-        <line x1={bx + 40} y1={by - 40} x2={1300} y2={300} stroke={p.accent} strokeWidth={2} />
       </g>}
+      </g>
+      {found && <line x1={bx + 40 * z} y1={by - 40 * z} x2={1300} y2={300} stroke={p.accent} strokeWidth={2} opacity={clamp(lockOn * 2)} />}
       <g fontFamily={MONO}>
-        <text x={1300} y={160} fontSize={30} fill={p.dim}>{label}</text>
+        <text x={1300} y={160} fontSize={36} fill={p.dim}>{label}</text>
         <g opacity={lockOn}>
           <text x={1300} y={290} fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
-          <text x={1300} y={350} fontFamily={INTER} fontSize={34} fill={p.dim}>{sub}</text>
-          <text x={1300} y={440} fontSize={36} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
-          <text x={1300} y={492} fontSize={36} fill={p.ink}>{`RNG ${km} KM`}</text>
+          <text x={1300} y={354} fontFamily={INTER} fontSize={40} fill={p.dim}>{sub}</text>
+          <text x={1300} y={446} fontSize={40} fill={p.ink}>{`BRG ${String(Math.round(brg)).padStart(3, '0')}°`}</text>
+          <text x={1300} y={500} fontSize={40} fill={p.ink}>{`RNG ${km} KM`}</text>
         </g>
       </g>
       <Atmos id="rf-a" t={t} shafts={2} dust={40} x0={W * 0.55} />
