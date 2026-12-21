@@ -45,13 +45,13 @@ const Border: React.FC<{ y: number; h?: number; u?: number; x0?: number; x1?: nu
 /** Words on a cream cartouche with inked double edges. */
 const Cartouche: React.FC<{ x: number; y: number; text: string; sub?: string; u: number; size?: number }> = ({ x, y, text, sub, u, size = 58 }) => {
   if (u <= 0) return null;
-  const s = fit(text, size, 1200, 0.6), w = Math.min(1500, Math.max(420, text.length * s * 0.6 + 120)), h = sub ? s + 80 : s + 46;
+  const s = fit(text, size, 1200, 0.6), ss = Math.max(40, s * 0.7), w = Math.min(1500, Math.max(420, text.length * s * 0.6 + 120, (sub?.length ?? 0) * ss * 0.5 + 120)), h = sub ? s + ss + 46 : s + 46;
   return (
     <g transform={`translate(${x} ${y}) scale(${lerp(0.9, 1, easeOut(u))})`} opacity={easeOut(u)}>
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={CREAM} stroke={K} strokeWidth={5} />
       <rect x={-w / 2 + 10} y={-h / 2 + 10} width={w - 20} height={h - 20} rx={6} fill="none" stroke={RED} strokeWidth={3} />
       <text x={0} y={sub ? -h / 2 + s + 16 : s * 0.34} textAnchor="middle" fontFamily={ENGRAVED} fontWeight={700} fontSize={s} fill={K}>{text}</text>
-      {sub && <text x={0} y={h / 2 - 26} textAnchor="middle" fontFamily={BOOK} fontSize={s * 0.55} fill={BROWN}>{sub}</text>}
+      {sub && <text x={0} y={h / 2 - 24} textAnchor="middle" fontFamily={BOOK} fontSize={ss} fill={BROWN}>{sub}</text>}
     </g>
   );
 };
@@ -257,7 +257,7 @@ const ScrollUnroll: React.FC<SceneProps> = ({ palette, at = 0, title = 'The well
         </g>
         {/* the rods: top fixed, bottom rolls down with the paper */}
         {[top - 10, top + hh - 10].map((y, i) => <g key={i}><rect x={x0 - 40} y={y} width={sw + 80} height={i ? 40 : 26} rx={14} fill="#8a5a2c" stroke={K} strokeWidth={6} />{[x0 - 60, x0 + sw + 40].map((cx) => <circle key={cx} cx={cx + 10} cy={y + (i ? 20 : 13)} r={i ? 26 : 18} fill={YEL} stroke={K} strokeWidth={6} />)}</g>)}
-        <Cartouche x={W / 2} y={top + full - 58} text={title} sub={sub} u={ramp(t, 2.2, 0.6)} size={50} />
+        <Cartouche x={W / 2} y={top + full - 76} text={title} sub={sub} u={ramp(t, 2.2, 0.6)} size={50} />
       </Gouache></svg>
     </AbsoluteFill>
   );
@@ -396,7 +396,7 @@ const FramedOne: React.FC<SceneProps> = ({ palette, at = 0, title = 'The keeper 
           </>}
         </g>
         <Border y={H - 150} h={150} />
-        <Cartouche x={W / 2} y={H - 75} text={title} sub={sub} u={ramp(t, 1.6, 0.6)} size={48} />
+        <Cartouche x={W / 2} y={H - 96} text={title} sub={sub} u={ramp(t, 1.6, 0.6)} size={48} />
       </Gouache></svg>
     </AbsoluteFill>
   );

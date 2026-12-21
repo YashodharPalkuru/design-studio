@@ -104,7 +104,8 @@ export const Trace: React.FC<{ pts: Pt[]; lit?: number; w?: number; p: Palette; 
 export const Silk: React.FC<{ x: number; y: number; text: string; sub?: string; size?: number; p: Palette; on?: number; anchor?: 'start' | 'middle' | 'end' }> = ({ x, y, text, sub, size = 30, p, on = 1, anchor = 'middle' }) => (
   <g opacity={clamp(on)} transform={`translate(0 ${(1 - clamp(on)) * 10})`}>
     <text x={x} y={y} textAnchor={anchor} fontFamily={GROT} fontWeight={500} fontSize={size} letterSpacing={size * 0.06} fill={p.paper}>{text}</text>
-    {sub && <text x={x} y={y + size * 0.62} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={size * 0.36} letterSpacing={size * 0.05} fill={p.paper} opacity={0.75}>{sub.toUpperCase()}</text>}
+    {sub && (() => { const fs = Math.max(40, size * 0.42); // a sub is read, never texture: 40 px floor
+      return <text x={x} y={y + size * 0.42 + fs * 0.74} textAnchor={anchor} fontFamily={INTER} fontWeight={500} fontSize={fs} letterSpacing={fs * 0.06} fill={p.paper} opacity={0.75}>{sub.toUpperCase()}</text>; })()}
   </g>
 );
 const SilkBox: React.FC<{ x: number; y: number; w: number; h: number; p: Palette; des?: string; dot?: boolean }> = ({ x, y, w, h, p, des, dot = true }) => (
@@ -159,7 +160,7 @@ export const Bridge: React.FC<PartProps> = ({ x, y, id, p, glow = 0 }) => {
     </g>
   );
 };
-export const Electrolytic: React.FC<PartProps & { r?: number }> = ({ x, y, id, p, glow = 0, r = 92 }) => (
+export const Electrolytic: React.FC<PartProps & { r?: number; tagBelow?: boolean }> = ({ x, y, id, p, glow = 0, r = 92, tagBelow = false }) => (
   <g>
     <Halo x={x} y={y} r={r * 1.6} p={p} id={id} glow={glow} />
     <circle cx={x} cy={y} r={r + 12} fill="none" stroke={p.paper} strokeWidth={2.5} opacity={0.8} />
@@ -169,7 +170,7 @@ export const Electrolytic: React.FC<PartProps & { r?: number }> = ({ x, y, id, p
     <path d={`M ${x - r * 0.5} ${y} H ${x + r * 0.5} M ${x} ${y - r * 0.5} V ${y + r * 0.5}`} stroke="#6b7178" strokeWidth={5} />
     <path d={`M ${x - r * 0.95} ${y - r * 0.3} A ${r} ${r} 0 0 1 ${x - r * 0.3} ${y - r * 0.95}`} fill="none" stroke="#cfd6e4" strokeWidth={10} opacity={0.5} />
     <rect x={x - r - 4} y={y - 5} width={14} height={10} fill={glow > 0.2 ? p.accent : '#6b7178'} opacity={0.6 + 0.4 * glow} />
-    <text x={x + r + 18} y={y - r} fontFamily={MONO} fontSize={18} fill={p.paper} opacity={0.8}>C1</text>
+    <text x={x + r + 18} y={tagBelow ? y + r + 24 : y - r} fontFamily={MONO} fontSize={18} fill={p.paper} opacity={0.8}>C1</text>
   </g>
 );
 export const Inductor: React.FC<PartProps> = ({ x, y, id, p, glow = 0 }) => (
@@ -242,12 +243,12 @@ const VoltPlot: React.FC<{ x0: number; x1: number; y: number; h: number; head: n
   }
   return (
     <g opacity={clamp(on)}>
-      <rect x={x0 - 140} y={y - 70} width={x1 - x0 + 280} height={h + 150} rx={18} fill={p.ground} opacity={0.72} stroke={p.dim} strokeWidth={4} />
+      <rect x={x0 - 140} y={y - 70} width={x1 - x0 + 280} height={h + 220} rx={18} fill={p.ground} opacity={0.72} stroke={p.dim} strokeWidth={4} />
       {[0, 0.5, 1].map((k) => <line key={k} x1={x0} x2={x1} y1={y + h * k} y2={y + h * k} stroke={p.paper} strokeWidth={2} opacity={0.15} strokeDasharray="10 14" />)}
       {xs.map((x, i) => <line key={i} x1={x} x2={x} y1={y - 20} y2={y + h + 20} stroke={p.paper} strokeWidth={2} opacity={0.12} />)}
       <path d={pts.join('')} fill="none" stroke={p.accent} strokeWidth={22} opacity={0.25} filter={`url(#${id}-soft)`} />
       <path d={pts.join('')} fill="none" stroke={p.accent} strokeWidth={8} strokeLinejoin="round" />
-      <text x={x0 - 110} y={y + h + 64} fontFamily={MONO} fontSize={44} fill={p.paper} opacity={0.7} letterSpacing={6}>VOLTS ALONG THE PATH</text>
+      <text x={x0 - 110} y={y + h + 120} fontFamily={MONO} fontSize={96} fill={p.paper} opacity={0.7} letterSpacing={8}>VOLTS ALONG THE PATH</text>
       {[[xs[0], volts[0]], [xs[3], volts[3]], [xs[5], volts[5]]].map(([x, v], i) => head >= x - 10 &&
         <text key={i} x={x + 30} y={Y(v) - 26} fontFamily={MONO} fontWeight={700} fontSize={84} fill={p.accent}>{`${v.toFixed(1)} V`}</text>)}
     </g>
@@ -262,7 +263,7 @@ const PowerPath: React.FC<SceneProps> = ({ palette, at = 0, items = PP_NAMES, va
   const k = clamp(Math.floor((t - 0.3) / seg), 0, n - 2), f = inOut(clamp((t - 0.3 - k * seg) / seg));
   const lit = t < 0.3 ? 0 : lerp(stops[k], stops[k + 1], f);
   const [hx, hy] = along(PP_PATH, lit);
-  const pull = ramp(t, 3.9, 0.9, inOut);
+  const pull = ramp(t, 3.85, 0.7, inOut);
   const cx = lerp(clamp(hx, 700, PP_W - 700), (PP_PARTS[0].x + PP_PARTS[PP_PARTS.length - 1].x) / 2, pull), cy = lerp(hy - 40, PP_H / 2 + 260, pull), zoom = lerp(1.25, 0.43, pull);
   const reached = (i: number) => clamp((lit - stops[i] + 0.015) * 70);
   const avoid = (x: number, y: number) => nearPath(PP_PATH, x, y, 170) || PP_PARTS.some((q) => Math.hypot(x - q.x, y - q.y) < 280) || PP_PARTS.some((q) => Math.abs(x - q.x) < 260 && y > q.y - 470 && y < q.y - 150);
@@ -288,9 +289,9 @@ const PowerPath: React.FC<SceneProps> = ({ palette, at = 0, items = PP_NAMES, va
       {(() => { const v = lit <= 0 ? 0 : (() => { let i = 0; while (i < n - 1 && lit >= stops[i + 1] - 0.002) i++; const nx = Math.min(n - 1, i + 1), u = clamp((lit - stops[i]) / Math.max(1e-3, stops[nx] - stops[i]));
           return i === 0 ? lerp(0, PP_VOLTS[0], clamp(u * 4)) : lerp(PP_VOLTS[i], PP_VOLTS[nx], clamp((u - 0.7) / 0.3)); })();
         return <g opacity={ramp(t, 0.3, 0.3) * (1 - pull)}>
-          <rect x={70} y={H - 170} width={360} height={110} rx={14} fill={p.ground} opacity={0.85} stroke={p.dim} strokeWidth={2} />
-          <text x={100} y={H - 128} fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.7} letterSpacing={2}>PROBE · MAIN RAIL</text>
-          <text x={100} y={H - 78} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.accent}>{`${v.toFixed(1)} V`}</text></g>; })()}
+          <rect x={70} y={H - 205} width={500} height={160} rx={14} fill={p.ground} opacity={0.85} stroke={p.dim} strokeWidth={2} />
+          <text x={100} y={H - 150} fontFamily={MONO} fontSize={40} fill={p.paper} opacity={0.75}>PROBE · MAIN RAIL</text>
+          <text x={100} y={H - 72} fontFamily={MONO} fontWeight={700} fontSize={60} fill={p.accent}>{`${v.toFixed(1)} V`}</text></g>; })()}
       <g opacity={pull}><Silk x={W / 2} y={150} text={title} sub={sub} size={64} p={p} /></g>
     </Stage>
   );
@@ -316,7 +317,7 @@ const TraceFlow: React.FC<SceneProps> = ({ palette, at = 0, title = 'Data in', s
         <BoardGround id={id} p={p} w={W} h={H} pours={[[60, 860, 560, 170], [1330, 60, 520, 150]]} />
         <Scatter w={W} h={H} n={90} p={p} avoid={avoid} />
         {[[90, 90], [W - 90, 90], [90, H - 90], [W - 90, H - 90]].map(([x, y], i) => <MountHole key={i} x={x} y={y} id={id} />)}
-        <Electrolytic x={560} y={150} id={id} p={p} r={58} glow={0} />
+        <Electrolytic x={560} y={150} id={id} p={p} r={58} glow={0} tagBelow />
         <Electrolytic x={1340} y={930} id={id} p={p} r={58} glow={0} />
         {BUSES.map((b, i) => <Trace key={i} pts={b} w={11} p={p} id={id} lit={litOf(i)} heat={1 - 0.75 * ramp(t, 0.35 + (i % 6) * 0.16 + (i >= 6 ? 1.15 : 0) + 0.8, 0.6)} packets={2} t={t} />)}
         {BUSES.map((b, i) => <text key={`n${i}`} x={i < 6 ? 250 : 1670} y={b[i < 6 ? 0 : 0][1] - 18} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.75}>{names[i]}</text>)}
@@ -443,9 +444,9 @@ const TimestampTags: React.FC<SceneProps> = ({ palette, at = 0, title = 'How fas
         </g>}
       </Cam>
       <g opacity={ramp(t, 0.2, 0.3)}>
-        <rect x={70} y={H - 170} width={360} height={110} rx={14} fill={p.ground} opacity={0.88} stroke={p.dim} strokeWidth={2} />
-        <text x={100} y={H - 128} fontFamily={MONO} fontSize={20} fill={p.paper} opacity={0.7} letterSpacing={2}>SCOPE · CH1 → CH2</text>
-        <text x={100} y={H - 78} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.accent}>{fmt(clock)}</text>
+        <rect x={70} y={H - 205} width={500} height={160} rx={14} fill={p.ground} opacity={0.88} stroke={p.dim} strokeWidth={2} />
+        <text x={100} y={H - 150} fontFamily={MONO} fontSize={40} fill={p.paper} opacity={0.75}>SCOPE · CH1 → CH2</text>
+        <text x={100} y={H - 72} fontFamily={MONO} fontWeight={700} fontSize={60} fill={p.accent}>{fmt(clock)}</text>
       </g>
       <Silk x={W / 2} y={118} text={title} sub={sub} size={66} p={p} on={ramp(t, 0.1, 0.5)} />
     </Stage>
@@ -488,7 +489,7 @@ const MapBoard: React.FC<SceneProps> = ({ palette, at = 0, title = 'A power grid
         {/* the river: a milled slot with plated edges, cut from the top down */}
         {river > 0 && (() => { const n = Math.max(2, Math.ceil(river * MB_RIVER.length)), pts = MB_RIVER.slice(0, n - 1).concat([along(MB_RIVER, river)]); const d = pathD(pts);
           return <g fill="none" strokeLinejoin="round" strokeLinecap="round"><path d={d} stroke={`url(#${id}-gold)`} strokeWidth={50} /><path d={d} stroke="#020a06" strokeWidth={38} />
-            <Silk x={1150} y={470} text="RIVER" size={26} p={p} anchor="end" on={ramp(t, 2.2, 0.3)} /></g>; })()}
+            <Silk x={1150} y={470} text="RIVER" size={40} p={p} anchor="end" on={ramp(t, 2.2, 0.3)} /></g>; })()}
         {/* corridors: buses of four parallel traces, lit last */}
         {MB_ROUTES.map(([from, pts], r) => <g key={r}>{[-1.5, -0.5, 0.5, 1.5].map((k) => <Trace key={k} pts={offsetPath(pts, k * 16)} w={7} p={p} id={id} lit={ramp(t, routeAt(r), 0.6, (u) => u)} heat={0.8} head={k === 0.5} />)}{void from}</g>)}
         {/* towns: test pads that light one per name */}
