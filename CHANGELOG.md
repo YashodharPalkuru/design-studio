@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.37 (2026-12-23)
+
+@studio/video-core 0.22.37.
+
+Also released: @studio/video-math 0.22.37, @studio/video-geo 0.22.37.
+
+### Changed
+- Dark Report radar-find: the locked contact blooms red, the scope sits behind curved glass
+
 ## video 0.22.36 (2026-12-23)
 
 @studio/video-core 0.22.36.
