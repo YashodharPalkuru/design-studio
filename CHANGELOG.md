@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.29 (2026-12-22)
+
+@studio/video-core 0.22.29.
+
+Also released: @studio/video-math 0.22.29, @studio/video-geo 0.22.29.
+
+### Changed
+- Orbit View zoom-to-site: the ground drains toward the photo's grey as the zoom closes in
+
 ## video 0.22.28 (2026-12-22)
 
 @studio/video-core 0.22.28.
