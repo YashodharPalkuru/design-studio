@@ -23,6 +23,7 @@ export const DEMO_ORDER: Record<string, string[]> = {
   'blueprint-cutaway': ['spec-sheet', 'cutaway-callouts', 'ruler-at-scale', 'layer-lift'], // kettle first, then the phone
   comic: ['reading-row', 'side-by-side', 'ink-count', 'big-word'],
   'dark-report': ['date-stamp', 'radar-find', 'slow-push-quote'], // the place and year, what was found, what it meant
+  'heat-vision': ['scan-to-heat', 'heat-reveal', 'heat-compare'], // see it plainly, see its heat, then measure two
   'orbit-view': ['zoom-to-site', 'range-line', 'imagery-dive'], // find the place from orbit, measure from it, then go down into it
 };
 

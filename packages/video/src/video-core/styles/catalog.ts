@@ -51,6 +51,7 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'blueprint-cutaway', id: 'layer-lift', title: 'Layer lift', fits: 'something built in layers: a phone, a road, a battery pack', intents: ['count', 'context'], seconds: 5, hits: [0.45, 0.9, 1.35, 1.8, 2.25, 2.7] },
   { family: 'inside', style: 'heat-vision', id: 'heat-reveal', title: 'Heat reveal', fits: 'where the heat is, what is hot', intents: ['reveal', 'focus'], seconds: 5 },
   { family: 'inside', style: 'heat-vision', id: 'heat-compare', title: 'Heat compare', fits: 'hot vs cool, two things side by side', intents: ['compare'], seconds: 5 },
+  { family: 'inside', style: 'heat-vision', id: 'scan-to-heat', title: 'Scan to heat', fits: 'the ordinary picture first, then the heat it hides', intents: ['reveal', 'establish'], seconds: 5.5 },
   { family: 'inside', style: 'laser-scan', id: 'point-sweep', title: 'Point sweep', fits: 'a place or object built from a scan', intents: ['establish', 'reveal'], seconds: 5 },
   { family: 'inside', style: 'laser-scan', id: 'scan-measure', title: 'Scan measure', fits: 'a size or distance measured exactly', intents: ['count', 'focus'], seconds: 5 },
   { family: 'inside', style: 'archive-table', id: 'photo-slide', title: 'Photo slide', fits: 'old photos and records of the past', intents: ['context', 'establish'], seconds: 5.5 },

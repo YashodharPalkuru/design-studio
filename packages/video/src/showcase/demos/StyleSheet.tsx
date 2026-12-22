@@ -23,6 +23,7 @@ for (const id of ['panel-strip', 'comic-timeline', 'cut-and-paste', 'layer-on-la
 const pic = (n: string) => staticFile(`styles-preview/heroes/${n}.jpg`);
 PREVIEW_PROPS['heat-vision/heat-reveal'] = () => ({ hero: pic('heat-laptop'), values: [92, 41, 58, 0.58, 0.55, 0.47, 0.7, 0.17, 0.44] });
 PREVIEW_PROPS['heat-vision/heat-compare'] = () => ({ hero: pic('heat-phone') });
+PREVIEW_PROPS['heat-vision/scan-to-heat'] = () => ({ hero: pic('heat-laptop'), title: 'LAPTOP, LID OPEN', items: ['CPU'], values: [92, 0.58, 0.55] });
 PREVIEW_PROPS['swiss-grid/grid-chapter'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/big-number'] = () => ({ hero: pic('swiss-moon') });
 PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
