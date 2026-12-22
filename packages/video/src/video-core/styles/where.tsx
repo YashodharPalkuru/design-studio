@@ -128,7 +128,8 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
   let logR = Math.log(380), moving = 0;
   for (const [s, r] of steps) { const u = ramp(t, s, 0.75, inOut); if (u <= 0) break; logR = lerp(logR, Math.log(r), u); if (u < 1) moving = Math.sin(u * Math.PI); }
   const R = Math.exp(logR), pr = ortho(lon0, lat0, R), kpp = 6371 / R;
-  const landOp = 1 - clamp((R - 30000) / 30000), townOp = clamp((R - 20000) / 60000);
+  // with a real picture the soft ground stays under it all the way down (the picture is the town), so the dive never shows a bare grid
+  const real = images.length > 0, landOp = real ? 1 : 1 - clamp((R - 30000) / 30000), townOp = real ? 0 : clamp((R - 20000) / 60000);
   const lock = ramp(t, 1.7, 0.35, back), label = ramp(t, 4.8, 0.4);
   const frameKm = kpp * W;
   const grat: string[] = [];
@@ -150,8 +151,14 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
       <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
       <Land pr={pr} r={R} ink={p.ink} op={landOp} imagery={{ id: 'zs-img', t, seed: 5, scale: clamp(380 / R, 0.05, 1), disc: R }} />
       <Town kpp={kpp} op={townOp} p={p} />
-      {images.length > 0 && (() => { const u = ramp(t, 3.75, 0.85, inOut); return u > 0 && <foreignObject x={0} y={0} width={W} height={H} opacity={u}>
-        <Img src={images[images.length - 1]} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${lerp(1.9, 1.0, ramp(t, 3.75, 1.4, inOut)) * (1 + 0.02 * Math.max(0, t - 5))})`, filter: 'grayscale(0.85) contrast(1.15) brightness(0.92)' }} /></foreignObject>; })()}
+      {/* the real picture sits on the ground at its true size: the frame it fills at the last step is about 13.6 km wide, so one zoom
+          earlier it is a sharp patch of real streets in the soft ground, and it grows with the zoom until it fills the frame */}
+      {images.length > 0 && (() => { const k = clamp(R / 900000), pw = W * k * (1 + 0.02 * Math.max(0, t - 5)), ph = (pw * H) / W, u = clamp((R - 20000) / 40000);
+        // a soft-edged oval while it is a patch in the ground; the square corners come in over the last 15% of the zoom
+        const mask = `radial-gradient(closest-side, #000 ${lerp(35, 80, k)}%, transparent 100%)`, sq = clamp((k - 0.85) / 0.15), st = { width: '100%', height: '100%', objectFit: 'cover' as const, filter: 'grayscale(0.85) contrast(1.15) brightness(0.92)' };
+        return u > 0 && <g opacity={u}>
+          <foreignObject x={W / 2 - pw / 2} y={H / 2 - ph / 2} width={pw} height={ph}><Img src={images[images.length - 1]} style={{ ...st, WebkitMaskImage: mask, maskImage: mask }} /></foreignObject>
+          {sq > 0 && <foreignObject x={W / 2 - pw / 2} y={H / 2 - ph / 2} width={pw} height={ph} opacity={sq}><Img src={images[images.length - 1]} style={st} /></foreignObject>}</g>; })()}
       {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
         <circle r={78} />
