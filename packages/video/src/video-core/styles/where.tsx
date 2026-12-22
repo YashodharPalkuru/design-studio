@@ -149,7 +149,9 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
       {R < 2000 && <circle cx={W / 2} cy={H / 2} r={R * 1.08} fill="url(#ov-atm)" />}
       <circle cx={W / 2} cy={H / 2} r={Math.min(R, 5e6)} fill={p.ground2} opacity={R < 2000 ? 1 : 0.6} />
       <g stroke={p.dim} strokeWidth={1.5} fill="none" opacity={0.45}>{grat.map((d, i) => <path key={i} d={d} />)}</g>
-      <Land pr={pr} r={R} ink={p.ink} op={landOp} imagery={{ id: 'zs-img', t, seed: 5, scale: clamp(380 / R, 0.05, 1), disc: R }} />
+      {/* with a real picture coming, the soft ground drains toward its grey as the zoom closes in, so the photo grows out of ground of the same tone */}
+      <g style={real ? { filter: `saturate(${lerp(1, 0.2, clamp((R - 4200) / 37800))})` } : undefined}>
+      <Land pr={pr} r={R} ink={p.ink} op={landOp} imagery={{ id: 'zs-img', t, seed: 5, scale: clamp(380 / R, 0.05, 1), disc: R }} /></g>
       <Town kpp={kpp} op={townOp} p={p} />
       {/* the real picture sits on the ground at its true size: the frame it fills at the last step is about 13.6 km wide, so one zoom
           earlier it is a sharp patch of real streets in the soft ground, and it grows with the zoom until it fills the frame */}
