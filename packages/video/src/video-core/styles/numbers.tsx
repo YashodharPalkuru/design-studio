@@ -5,6 +5,7 @@
 //   (Circuit Flow lives in circuit.tsx)
 //   (Screen Walkthrough lives in screen.tsx)
 import React from 'react';
+import { measureText } from '@remotion/layout-utils';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
@@ -17,11 +18,21 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
   const t = useT(at), p = usePalette(CHART_STORY, palette);
   const max = Math.max(...values), x0 = 220, y0 = 900, cw = 1480, ch = 600, bw = (cw / items.length) * 0.62;
   const hot = values.indexOf(max), call = ramp(t, 2.6, 0.4, back);
-  const ticks = [0.25, 0.5, 0.75, 1].map((f) => Math.round(max * f));
+  // round grid steps (25, 50, 75, not 24, 49, 73), stopping below the top bar so no tick repeats its number
+  const mag = 10 ** Math.floor(Math.log10(max / 4)), stepV = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((v) => max / v <= 4.5) ?? 10 * mag;
+  const ticks = Array.from({ length: Math.floor(max / stepV) }, (_, i) => +((i + 1) * stepV).toPrecision(6)).filter((v) => v < max * 0.97);
+  const dp = Math.max(...values.map((v) => (String(v).split('.')[1] ?? '').length));
+  // once the call-out lands, the camera leans in on the bar that matters
+  const lean = ramp(t, 2.8, 2.4, inOut), hx = x0 + (hot + 0.5) * (cw / items.length), hy = y0 - ((values[hot] / max) * ch) / 2;
+  // the call-out takes the room left of the hot bar: one line if it fits, else two, measured not guessed
+  const room = hx - (cw / items.length) * 0.31 - (x0 + 40) - 150, fc = fitTitle(sub, 56, Math.max(400, room), { family: GROT, weight: 700 }, 0.8);
   return (
     <Stage bg={p.ground}>
-      <text x={x0} y={150} fontFamily={GROT} fontWeight={700} fontSize={72} fill={p.ink}>{title}</text>
+      {/* the heading stays put (and fits the width); the chart under it leans in */}
+      {(() => { const ft = fitTitle(title, 72, W - x0 - 120, { family: GROT, weight: 700 }, 0.75), up = (ft.lines.length - 1) * ft.size * 1.05; return <>
+        {ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}</>; })()}
       <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
+      <g transform={`translate(${hx} ${hy}) scale(${1 + 0.05 * lean}) translate(${-hx} ${-hy})`}>
       {ticks.map((v, i) => <g key={i} opacity={ramp(t, 0.1, 0.4)}><line x1={x0} x2={x0 + cw} y1={y0 - (v / max) * ch} y2={y0 - (v / max) * ch} stroke={p.ground2} strokeWidth={2} />
         <text x={x0 - 20} y={y0 - (v / max) * ch + 10} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.dim}>{v}</text></g>)}
       <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
@@ -31,14 +42,15 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
         return <g key={i}>
           <rect x={x} y={y0 - h} width={bw} height={h} fill={isHot ? p.accent : p.ink} opacity={isHot || call <= 0 ? 1 : 1 - 0.6 * clamp(call)} />
           <text x={x + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink}>{items[i]}</text>
-          <text x={x + bw / 2} y={y0 - h - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={isHot ? p.accent : p.ink} opacity={ramp(t, 0.6 + i * 0.22, 0.3)}>{Math.round(v * u)}</text>
+          <text x={x + bw / 2} y={y0 - h - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={isHot ? p.accent : p.ink} opacity={ramp(t, 0.6 + i * 0.22, 0.3)}>{(v * u).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</text>
         </g>;
       })}
       {call > 0 && (() => { const bx = x0 + (hot + 0.19) * (cw / items.length), by = y0 - (values[hot] / max) * ch;
         return <g opacity={clamp(call)}>
-          <text x={x0 + 40} y={y0 - ch + 70} fontFamily={GROT} fontWeight={700} fontSize={56} fill={p.accent}>{sub}</text>
-          <path d={`M ${x0 + 60 + sub.length * 29} ${y0 - ch + 50} Q ${bx - 120} ${y0 - ch + 40} ${bx - 24} ${by + 60}`} fill="none" stroke={p.accent} strokeWidth={5} />
+          {fc.lines.map((l, i) => <text key={i} x={x0 + 40} y={y0 - ch + 70 + i * fc.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={fc.size} fill={p.accent}>{l}</text>)}
+          <path d={`M ${x0 + 60 + Math.min(Math.max(400, room), Math.max(...fc.lines.map((l) => measureText({ text: l, fontFamily: GROT, fontSize: fc.size, fontWeight: '700' }).width)))} ${y0 - ch + 50 + (fc.lines.length - 1) * fc.size * 1.1} Q ${bx - 120} ${y0 - ch + 40 + (fc.lines.length - 1) * fc.size * 1.1} ${bx - 24} ${by + 60}`} fill="none" stroke={p.accent} strokeWidth={5} />
         </g>; })()}
+      </g>
     </Stage>
   );
 };
