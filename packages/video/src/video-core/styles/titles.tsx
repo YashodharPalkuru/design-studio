@@ -141,7 +141,11 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
   const ns = Math.min(fitTitle(fin, 300, room, { family: GROT, weight: 700, spacing: -8 }, 0.4).size, Math.floor(room / (fin.length * 0.6)));
   return (
     <Stage bg={p.ink}>
-      {hero && <g opacity={ramp(t, 0.1, 0.8)}><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="duotone" dark={p.ink} light="#8e8e8e" id="sg-num-hero" /></g>}
+      {hero && <g opacity={ramp(t, 0.1, 0.8)}><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="duotone" dark={p.ink} light="#8e8e8e" id="sg-num-hero" />
+        {/* printed, not projected: the picture is screened through a fine dot, like a poster's halftone, so the grey reads as ink */}
+        <defs><pattern id="sg-num-dot" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={4.5} cy={4.5} r={2.6} fill="#000" /></pattern>
+          <mask id="sg-num-m"><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="mono" id="sg-num-mm" /></mask></defs>
+        <rect x={gw * 6.6} y={0} width={gw * 5.2} height={H} fill="url(#sg-num-dot)" opacity={0.45} mask="url(#sg-num-m)" style={{ mixBlendMode: 'multiply' }} /></g>}
       {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 20 - 170 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : '#222'} />)}
       <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={ns} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</text>
       <text x={gw * 0.7} y={H * 0.5 + 105} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
