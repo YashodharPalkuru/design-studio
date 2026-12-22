@@ -89,17 +89,22 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
     <Stage bg={ironHex(0.05)}>
       <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter></defs>
       <g transform={handheld(t)}>
-      {[0, 1].map((k) => { const v = (values[k] ?? 50) / 100, warm = ramp(t, 0.4 + k * 0.5, 1.6, inOut), x = k ? 1260 : 660;
+      {[0, 1].map((k) => { const v = (values[k] ?? 50) / 100, warm = ramp(t, 0.4 + k * 0.5, 1.6, inOut), x = k ? 1270 : 650;
         const pic = images[k] ?? hero;
         return <g key={k}>
-          {pic ? <HeroImage href={pic} x={x - 220} y={220} w={440} h={740} treat="thermal" id={`hc-pic${k}`} />
-            : <rect x={x - 200} y={230} width={400} height={720} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
-          <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined}>
+          {/* bigger panels, and the heat stays inside its own panel instead of bleeding across the gap */}
+          <clipPath id={`hc-clip${k}`}><rect x={x - 260} y={230} width={520} height={740} rx={pic ? 0 : 50} /></clipPath>
+          {pic ? <HeroImage href={pic} x={x - 260} y={230} w={520} h={740} treat="thermal" id={`hc-pic${k}`} />
+            : <rect x={x - 240} y={230} width={480} height={740} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
+          <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`}>
             <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
             <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" /></g>
-          <text x={x} y={212} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
+          <text x={x} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
           <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
         </g>; })}
+      {/* the difference is the point of the shot: once both have warmed, it lands between them */}
+      {(() => { const d = Math.round((values[1] ?? 0) - (values[0] ?? 0)), u = ramp(t, 2.7, 0.4, back); return u > 0 && d !== 0 && <g opacity={clamp(u)} transform={`translate(960 1020) scale(${lerp(0.7, 1, clamp(u))})`}>
+        <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)} °C`}</text></g>; })()}
       </g>
       <text x={110} y={118} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
       <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
