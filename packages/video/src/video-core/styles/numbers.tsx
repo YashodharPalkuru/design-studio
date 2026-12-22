@@ -55,7 +55,7 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
   );
 };
 
-const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 5, 7, 6, 8, 12, 19, 31, 52, 70], title = 'Compute used to train AI', sub = '2012: deep learning on GPUs', label = 'relative to 2006', items = ['10|2020: one model, 175 B weights', '4|2010: big image sets arrive'] }) => {
+const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 5, 7, 6, 8, 12, 19, 31, 52, 70], title = 'Compute used to train AI', sub = '2012: deep learning on GPUs', label = 'relative to 2003', items = ['11|2014: deeper nets, bigger runs', '7|2010: big image sets arrive', 'axis|2003|2014'] }) => {
   const t = useT(at), p = usePalette(CHART_STORY, palette);
   const max = Math.max(...values), x0 = 220, y0 = 900, cw = 1480, ch = 620, n = values.length;
   const pts = values.map((v, i) => [x0 + (i / (n - 1)) * cw, y0 - (v / max) * ch] as [number, number]);
@@ -77,11 +77,19 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
       <circle cx={head[0]} cy={head[1]} r={14} fill={p.accent} />
       {/* editorial notes: items "index|note" pinned to points as the line reaches them */}
       {items.map((it, i) => { const [k, note] = it.split('|'), idx = Math.min(n - 1, Number(k)); if (!note || !(idx >= 0)) return null;
-        const q = pts[idx], on = ramp(t, 0.3 + (idx / (n - 1)) * 2.4, 0.35), up = i % 2 === 0;
+        const q = pts[idx], on = ramp(t, 0.3 + (idx / (n - 1)) * 2.4, 0.35), flip = i % 2 !== 0 && q[1] + 140 > y0 - 20, high = q[1] - 122 < 260, up = i % 2 === 0 || flip, left = q[0] > W * 0.68 || flip; // a note never drops onto the axis years; a lifted one reads back over the flat run, away from the climb; one at the top of the chart sits beside its point, clear of the heading
         return <g key={`n${i}`} opacity={on}><circle cx={q[0]} cy={q[1]} r={9} fill={p.ground} stroke={p.ink} strokeWidth={4} />
+          {high && up ? <text x={q[0] - 34} y={q[1] + 14} textAnchor="end" fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.ink}>{note}</text> : <>
           <line x1={q[0]} y1={q[1] + (up ? -16 : 16)} x2={q[0]} y2={q[1] + (up ? -110 : 110) * on} stroke={p.ink} strokeWidth={2} strokeDasharray="6 6" />
-          <text x={q[0] + (q[0] > W * 0.68 ? -12 : 12)} y={q[1] + (up ? -122 : 140)} textAnchor={q[0] > W * 0.68 ? 'end' : 'start'} fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.ink}>{note}</text></g>; })}
+          <text x={q[0] + (left ? -12 : 12)} y={q[1] + (up ? -122 : 140)} textAnchor={left ? 'end' : 'start'} fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.ink}>{note}</text></>}</g>; })}
       {Array.from({ length: n }, (_, i) => <line key={`tk${i}`} x1={pts[i][0]} x2={pts[i][0]} y1={y0} y2={y0 + 14} stroke={p.ink} strokeWidth={3} />)}
+      {/* the time axis: items "axis|first|last" names the first and last point; years are spaced so no two labels are closer
+          than 150 px, the first and last always shown, each appearing as the line passes it */}
+      {(() => { const ax = items.find((it) => it.startsWith('axis|'))?.split('|'), a = Number(ax?.[1]), b = Number(ax?.[2]);
+        if (!ax || !Number.isFinite(a) || !Number.isFinite(b) || n < 2) return null;
+        const gap = cw / (n - 1), stride = Math.max(1, Math.ceil(160 / gap)), yr = (i: number) => Math.round(lerp(a, b, i / (n - 1)));
+        const show = Array.from({ length: n }, (_, i) => i).filter((i) => i % stride === 0 || i === n - 1).filter((i, _, all) => i === n - 1 || n - 1 - i >= stride || all.length < 2);
+        return show.map((i) => <text key={`yr${i}`} x={pts[i][0]} y={y0 + 60} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} fill={p.dim} opacity={ramp(t, 0.3 + (i / (n - 1)) * 2.4, 0.3)}>{yr(i)}</text>); })()}
       {call > 0 && <g opacity={clamp(call)}><circle cx={tp[0]} cy={tp[1]} r={46 * call} fill="none" stroke={p.accent} strokeWidth={6} />
         <line x1={tp[0] - 40} y1={tp[1] - 50} x2={tp[0] - 180} y2={tp[1] - 200} stroke={p.accent} strokeWidth={5} />
         <text x={tp[0] - 190} y={tp[1] - 215} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent}>{sub}</text></g>}
