@@ -51,9 +51,21 @@ const BarBuild: React.FC<SceneProps> = ({ palette, at = 0, items = ['2019', '202
           <path d={`M ${x0 + 60 + Math.min(Math.max(400, room), Math.max(...fc.lines.map((l) => measureText({ text: l, fontFamily: GROT, fontSize: fc.size, fontWeight: '700' }).width)))} ${y0 - ch + 50 + (fc.lines.length - 1) * fc.size * 1.1} Q ${bx - 120} ${y0 - ch + 40 + (fc.lines.length - 1) * fc.size * 1.1} ${bx - 24} ${by + 60}`} fill="none" stroke={p.accent} strokeWidth={5} />
         </g>; })()}
       </g>
+      {/* printed, not rendered: a fixed paper tooth, a faint fibre and light falling off toward the corners, so the chart sits on a page */}
+      <ChartPaper id="cs-bb" />
     </Stage>
   );
 };
+
+/** The chart's page: fixed (not boiling) paper tooth and fibre, and a soft fall-off of the light toward the corners. */
+const ChartPaper: React.FC<{ id: string }> = ({ id }) => (
+  <g pointerEvents="none">
+    <Grain id={`${id}-tooth`} seed={7} op={0.16} freq={0.8} />
+    <Grain id={`${id}-fibre`} seed={4} op={0.06} freq={0.05} />
+    <defs><radialGradient id={`${id}-fall`} cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stopColor="#6b5a3a" stopOpacity={0} /><stop offset="1" stopColor="#6b5a3a" stopOpacity={0.14} /></radialGradient></defs>
+    <rect width={W} height={H} fill={`url(#${id}-fall)`} style={{ mixBlendMode: 'multiply' }} />
+  </g>
+);
 
 const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 5, 7, 6, 8, 12, 19, 31, 52, 70], title = 'Compute used to train AI', sub = '2012: deep learning on GPUs', label = 'relative to 2003', items = ['11|2014: deeper nets, bigger runs', '7|2010: big image sets arrive', 'axis|2003|2014'] }) => {
   const t = useT(at), p = usePalette(CHART_STORY, palette);
@@ -93,6 +105,8 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
       {call > 0 && <g opacity={clamp(call)}><circle cx={tp[0]} cy={tp[1]} r={46 * call} fill="none" stroke={p.accent} strokeWidth={6} />
         <line x1={tp[0] - 40} y1={tp[1] - 50} x2={tp[0] - 180} y2={tp[1] - 200} stroke={p.accent} strokeWidth={5} />
         <text x={tp[0] - 190} y={tp[1] - 215} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent}>{sub}</text></g>}
+      {/* printed, not rendered: a fixed paper tooth, a faint fibre and light falling off toward the corners, so the chart sits on a page */}
+      <ChartPaper id="cs-lr" />
     </Stage>
   );
 };
