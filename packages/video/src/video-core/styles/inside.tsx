@@ -415,6 +415,14 @@ const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CON
       {(() => { const [x, y] = pt(sweep, 1); return <line x1={cx} y1={cy} x2={x} y2={y} stroke={p.ink} strokeWidth={3} opacity={0.9} />; })()}
       {clutter.map((c, i) => { const g = glow(c.a) * 0.55; if (g < 0.02) return null; const [x, y] = pt(c.a, c.r); return <circle key={i} cx={x} cy={y} r={c.s} fill={p.ink} opacity={g} />; })}
       {(() => { const g = Math.max(glow(brg), found ? 0.55 : 0); return g > 0.02 && <circle cx={bx} cy={by} r={13} fill={found ? p.accent : p.ink} opacity={Math.min(1, g + (found ? 0.4 : 0))} />; })()}
+      {/* the locked contact burns into the phosphor: a soft red bloom under the dot, so it reads as light on glass, not a flat disc */}
+      {found && <g style={{ mixBlendMode: 'screen' }} opacity={0.75 * clamp(lockOn * 2) * (0.85 + 0.15 * Math.sin(t * 7))}>
+        <defs><radialGradient id="rf-hot"><stop offset="0" stopColor={p.accent} stopOpacity={0.9} /><stop offset="0.35" stopColor={p.accent} stopOpacity={0.35} /><stop offset="1" stopColor={p.accent} stopOpacity={0} /></radialGradient></defs>
+        <circle cx={bx} cy={by} r={70} fill="url(#rf-hot)" /></g>}
+      {/* the scope is behind curved glass: a faint cool reflection across its upper left, and the rim catches the room light */}
+      <defs><linearGradient id="rf-glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#dfe8ee" stopOpacity={0.10} /><stop offset="0.4" stopColor="#dfe8ee" stopOpacity={0.03} /><stop offset="0.55" stopColor="#dfe8ee" stopOpacity={0} /></linearGradient></defs>
+      <circle cx={cx} cy={cy} r={R} fill="url(#rf-glare)" />
+      <circle cx={cx} cy={cy} r={R + 4} fill="none" stroke="#dfe8ee" strokeOpacity={0.12} strokeWidth={6} strokeDasharray={`${R * 1.4} ${R * 5}`} transform={`rotate(-150 ${cx} ${cy})`} />
       {found && <g opacity={clamp(lockOn * 2)}>
         <rect x={bx - 38 * lerp(2, 1, lockOn)} y={by - 38 * lerp(2, 1, lockOn)} width={76 * lerp(2, 1, lockOn)} height={76 * lerp(2, 1, lockOn)} fill="none" stroke={p.accent} strokeWidth={4} />
       </g>}
