@@ -209,8 +209,15 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
         return <g key={i} opacity={clamp(on)}><circle cx={x as number} cy={y as number} r={16 * on} fill={p.accent} /><circle cx={x as number} cy={y as number} r={34 * on} fill="none" stroke={p.ink} strokeWidth={4} />
           <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{n as string}</text></g>;
       })}
-      <g opacity={ramp(t, 0.8, 0.3)}><rect x={hx - 380} y={hy - 42} width={330} height={84} fill={p.accent} />
-        <text x={hx - 360} y={hy + 16} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>
+      {/* the count rides the line's head while it grows, then settles beside the middle of the line, on the side away
+          from the place names, like a dimension on a drawing; a short tick ties it to the line */}
+      {(() => { const st = ramp(t, 3.2, 0.6, inOut), mx = (ax + bx) / 2, my = (ay + by) / 2, side = nx > 0 ? -1 : 1;
+        const ox = side * 70 * nx, oy = side * 70 * ny, tx = mx + ox - (side * nx < 0 ? 330 : 0), ty = my + oy - 42;
+        const bx0 = lerp(hx - 380, tx, st), by0 = lerp(hy - 42, ty, st);
+        return <g opacity={ramp(t, 0.8, 0.3)}>
+          {st > 0 && <line x1={mx} y1={my} x2={mx + ox * st} y2={my + oy * st} stroke={p.accent} strokeWidth={4} />}
+          <rect x={bx0} y={by0} width={330} height={84} fill={p.accent} />
+          <text x={bx0 + 20} y={by0 + 58} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>; })()}
       <HudFrame p={p} lines={['RANGE', 'STRAIGHT LINE', fmtLL(nLat, 'N', 'S'), fmtLL(nLon, 'E', 'W')]} />
     </Stage>
   );
