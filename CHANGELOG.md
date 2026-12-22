@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.35 (2026-12-23)
+
+@studio/video-core 0.22.35.
+
+Also released: @studio/video-math 0.22.35, @studio/video-geo 0.22.35.
+
+### Changed
+- Orbit View range-line: the distance box settles beside the middle of the line
+
 ## video 0.22.34 (2026-12-23)
 
 @studio/video-core 0.22.34.
