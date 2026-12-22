@@ -89,6 +89,54 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
   );
 };
 
+/** The ordinary picture, then the heat behind it: a scan line with a thin white edge crosses left to right and leaves the
+ *  thermal view behind it; the scale slides in and the hottest reading lands. `hero`: the photo (without one, a drawn
+ *  machine stands in). values = [temperature, x, y] (x, y as fractions of the frame); items[0] names the hot spot. */
+const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE EYE MISSES', items = ['CPU'], values = [92, 0.58, 0.55], hero }) => {
+  const t = useT(at), p = usePalette(HEAT_VISION, palette);
+  const temp = values[0] ?? 80, hx = (values[1] ?? 0.5) * W, hy = (values[2] ?? 0.5) * H, v = clamp(temp / 100);
+  const sx = lerp(-40, W + 40, ramp(t, 1.5, 2.0, inOut)), warm = ramp(t, 1.6, 2.4, inOut), band = 14;
+  const push = `translate(${W / 2} ${H / 2}) scale(${1 + 0.03 * ramp(t, 0, 5.5)}) translate(${-W / 2} ${-H / 2})`;
+  const drawn = (fill: (k: number) => string) => <><rect x={360} y={330} width={1080} height={540} rx={26} fill={fill(0.22)} />
+    <rect x={420} y={380} width={960} height={420} rx={12} fill={fill(0.18)} /><rect x={440} y={790} width={140} height={60} rx={10} fill={fill(0.3)} /></>;
+  const plain = (k: number) => `rgb(${Math.round(60 + k * 300)},${Math.round(60 + k * 300)},${Math.round(66 + k * 300)})`;
+  const on = ramp(t, 3.5, 0.4), lean = ramp(t, 3.9, 1.6, inOut);
+  return (
+    <Stage bg={hero ? '#111' : '#202024'}>
+      <defs><radialGradient id="sh-spot">{Array.from({ length: band }, (_, k) => <stop key={k} offset={`${(k / (band - 1)) * 100}%`} stopColor={ironHex(v * warm * (1 - k / (band - 1)) + 0.1)} stopOpacity={1 - k / (band - 1)} />)}</radialGradient>
+        <filter id="sh-blur"><feGaussianBlur stdDeviation={3} /></filter>
+        <clipPath id="sh-behind"><rect x={0} y={0} width={Math.max(0, sx)} height={H} /></clipPath>
+        <clipPath id="sh-ahead"><rect x={Math.max(0, sx)} y={0} width={W} height={H} /></clipPath></defs>
+      <g transform={`translate(${hx} ${hy}) scale(${1 + 0.06 * lean}) translate(${-hx} ${-hy})`}><g transform={push}><g transform={handheld(t)}>
+        {/* ahead of the scan: the world as the eye sees it */}
+        <g clipPath="url(#sh-ahead)">{hero ? <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="none" id="sh-plain" /> : drawn(plain)}</g>
+        {/* behind it: the same world in heat */}
+        <g clipPath="url(#sh-behind)">
+          <rect width={W} height={H} fill={ironHex(0.08)} />
+          {hero ? <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="sh-heat" /> : drawn(ironHex)}
+          <g filter="url(#sh-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
+            <circle cx={hx} cy={hy} r={280 * lerp(0.4, 1, warm) * (1 + 0.04 * Math.sin(t * 2.6))} fill="url(#sh-spot)" /></g>
+        </g>
+      </g></g></g>
+      {/* the scan front: a thin white edge with a soft glow, only while it crosses */}
+      {sx > 0 && sx < W && <g><rect x={sx - 60} y={0} width={60} height={H} fill="#fff" opacity={0.12} /><rect x={sx - 3} y={0} width={6} height={H} fill="#fff" opacity={0.95} /></g>}
+      <g opacity={on} transform={`translate(${lerp(90, 0, on)} 0)`}>
+        <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
+          <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">100°</text>
+          <text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">20°</text></g>
+      </g>
+      {(() => { const r = ramp(t, 3.7, 0.35), label = fitTitle(items[0] ?? '', 40, 300, { family: MONO, weight: 700 }, 0.6);
+        const lx = hx + 50 + 360 > W - 220 ? hx - 50 - 340 : hx + 50;
+        return <g opacity={r}><circle cx={hx} cy={hy} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={hx - 46} x2={hx + 46} y1={hy} y2={hy} stroke={p.ink} strokeWidth={3} /><line y1={hy - 46} y2={hy + 46} x1={hx} x2={hx} stroke={p.ink} strokeWidth={3} />
+          <rect x={lx} y={hy - 132} width={340} height={126} fill="#000" opacity={0.6} />
+          <text x={lx + 20} y={hy - 86} fontFamily={MONO} fontWeight={700} fontSize={label.size} fill={p.ink}>{label.lines[0]}</text>
+          <text x={lx + 20} y={hy - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round(temp * clamp(ramp(t, 3.7, 0.8)))} °C`}</text></g>; })()}
+      {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
+      <ThermalCam id="sh-cam" t={t} ink={p.ink} max={20 + (temp - 20) * warm} centre={false} />
+    </Stage>
+  );
+};
+
 /** A `hero` picture (or `images` [left, right]) stands in each card through the thermal palette, its heat laid over it. */
 const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'Same phone, two loads', hero, images = [] }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
@@ -394,6 +442,7 @@ export const INSIDE_LOOKS = [HEAT_VISION, LASER_SCAN, ARCHIVE_TABLE, DARK_REPORT
 export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'heat-vision/heat-reveal': HeatReveal,
   'heat-vision/heat-compare': HeatCompare,
+  'heat-vision/scan-to-heat': ScanToHeat,
   'laser-scan/point-sweep': PointSweep,
   'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
