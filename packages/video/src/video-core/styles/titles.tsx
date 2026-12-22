@@ -107,9 +107,12 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
         </g>
       ))}
       {hero && <g clipPath={`inset(0 ${(1 - ramp(t, 1.3, 0.7, inOut)) * 100}% 0 0)`}>
-        <svg x={gw * 5} y={H * 0.6} width={gw * 6.5} height={H * 0.32} viewBox={`0 0 ${gw * 6.5} ${H * 0.32}`}>
-          <HeroImage href={hero} x={0} y={-H * 0.02 * ramp(t, 1.3, 3, inOut)} w={gw * 6.5} h={H * 0.36} fit="slice" treat="mono" id="sg-hero" /></svg></g>}
-      <rect x={gw * 11} y={H * 0.84} width={gw * 0.6} height={gw * 0.6 * ramp(t, 1.6, 0.3, back)} fill={p.ink} />
+        <svg x={gw * 5} y={H * 0.6} width={gw * 6.5} height={H * 0.35} viewBox={`0 0 ${gw * 6.5} ${H * 0.35}`} style={{ filter: 'contrast(1.7) brightness(1.2)' }}>
+          {/* printed in the page's own two inks: black ink on the paper, so the sky is the paper and not a grey slab */}
+          <HeroImage href={hero} x={0} y={-H * 0.02 * ramp(t, 1.3, 3, inOut)} w={gw * 6.5} h={H * 0.39} fit="slice" treat="duotone" dark={p.ink} light={p.ground} id="sg-hero" /></svg></g>}
+      {/* the signal colour overprinted on the picture's last two columns, the way a second ink lands on a poster: the photo shows through it */}
+      {hero && <rect x={gw * 9.5} y={H * 0.6} width={gw * 2} height={H * 0.35 * ramp(t, 1.9, 0.45, inOut)} fill={p.accent} style={{ mixBlendMode: 'multiply' }} />}
+      {!hero && <rect x={gw * 11} y={H * 0.84} width={gw * 0.6} height={gw * 0.6 * ramp(t, 1.6, 0.3, back)} fill={p.ink} />}
       {/* a poster, not a slide: a short body set on the colour block, a running caption up its edge, column marks along the top */}
       <g opacity={ramp(t, 1.5, 0.4)} transform={`translate(0 ${lerp(24, 0, ramp(t, 1.5, 0.5))})`}>
         {items.slice(0, 3).map((l, i) => <text key={i} x={gw * 0.55} y={H * 0.68 + i * 56} fontFamily={INTER} fontWeight={500} fontSize={44} fill={p.paper}>{l}</text>)}
