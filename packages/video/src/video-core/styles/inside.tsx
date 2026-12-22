@@ -56,10 +56,15 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
     return hero && fx != null && fy != null ? [fx * W, fy * H, clamp((values[i] ?? 50) / 100)] : d;
   });
   const band = 14;
+  // once the readings are up, the camera leans in on the hottest spot, and a marker on the scale climbs to its temperature
+  const vals = items.map((_, i) => values[i] ?? 0), hot = vals.indexOf(Math.max(...vals)), [hx, hy] = spots[hot] ?? spots[0];
+  const push = ramp(t, 1.6 + n * 0.4 + 0.3, 2.2, inOut), lean = `translate(${hx} ${hy}) scale(${1 + 0.08 * push}) translate(${-hx} ${-hy})`;
+  const cur = lerp(20, Math.max(20, Math.min(100, vals[hot])), warm), my = 200 + (1 - (cur - 20) / 80) * 680;
   return (
     <Stage bg={ironHex(0.08)}>
       <defs>{spots.map(([, , v], i) => <radialGradient key={i} id={`hv-${i}`}>{Array.from({ length: band }, (_, k) => <stop key={k} offset={`${(k / (band - 1)) * 100}%`} stopColor={ironHex(v * warm * (1 - k / (band - 1)) + 0.1)} stopOpacity={1 - k / (band - 1)} />)}</radialGradient>)}
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
+      <g transform={lean}>
       <g transform={handheld(t)}>
       {hero && <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="hv-hero" />}
       <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
@@ -74,8 +79,10 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
           <rect x={x + 50} y={y - 132} width={340} height={126} fill="#000" opacity={0.6} />
           <text x={x + 70} y={y - 86} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{it}</text>
           <text x={x + 70} y={y - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
+      </g>
       <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
         <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>20°</text></g>
+      <path d={`M 1836 ${my} l 26 -16 v 32 Z`} fill={p.ink} opacity={ramp(t, 0.3, 0.4)} />
       <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
       <ThermalCam id="hv-cam" t={t} ink={p.ink} max={20 + 72 * warm} />
     </Stage>
