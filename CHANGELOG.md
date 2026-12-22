@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.23 (2026-12-22)
+
+@studio/video-core 0.22.23.
+
+Also released: @studio/video-math 0.22.23, @studio/video-geo 0.22.23.
+
+### Changed
+- Radar Find takes images: a dim map view under the scope
+
 ## video 0.22.22 (2026-12-22)
 
 @studio/video-core 0.22.22.
