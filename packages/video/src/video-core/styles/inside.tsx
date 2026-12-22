@@ -293,7 +293,20 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
         <foreignObject x={0} y={0} width={W} height={H}><Img src={images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.15) brightness(0.64)' }} /></foreignObject>
         <defs><radialGradient id="ds-dim" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stopColor={p.ground} stopOpacity={0.66} /><stop offset="1" stopColor={p.ground} stopOpacity={0.3} /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#ds-dim)" />
+        {/* night, not grey: the photo's tones carried in a cold blue-teal, the way noir prints its shadows */}
+        <rect width={W} height={H} fill="#2f6b7a" opacity={0.45} style={{ mixBlendMode: 'color' }} />
       </Cam>}
+      {/* one warm practical: a sodium lamp just off frame left, its pool on the wall and its smear on the wet street. It warms
+          up after the year lands, so the place and the time arrive first. Works on any photo: it lights from outside it. */}
+      {images[0] && (() => { const u = ramp(t, 1.0, 1.6, inOut) * (1 - 0.06 * Math.max(0, Math.sin(t * 9) * Math.sin(t * 23))); return <g style={{ mixBlendMode: 'screen' }} opacity={u} pointerEvents="none">
+        <defs>
+          <radialGradient id="ds-lamp" cx={-0.04} cy={0.42} r={0.5}><stop offset="0" stopColor="#ff9a3c" stopOpacity={0.55} /><stop offset="0.45" stopColor="#c8621e" stopOpacity={0.18} /><stop offset="1" stopColor="#c8621e" stopOpacity={0} /></radialGradient>
+          <linearGradient id="ds-smear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff9a3c" stopOpacity={0} /><stop offset="0.35" stopColor="#ff9a3c" stopOpacity={0.32} /><stop offset="1" stopColor="#ff9a3c" stopOpacity={0} /></linearGradient>
+          <filter id="ds-smear-b"><feGaussianBlur stdDeviation="18 6" /></filter>
+        </defs>
+        <rect width={W} height={H} fill="url(#ds-lamp)" />
+        <rect x={W * 0.05} y={H * 0.72} width={W * 0.07} height={H * 0.28} fill="url(#ds-smear)" filter="url(#ds-smear-b)" />
+      </g>; })()}
       <Atmos id="ds-a" t={t} shafts={images[0] ? 0 : 3} rain={images[0] ? 140 : 0} dust={images[0] ? 0 : 40} />
       <line x1={W / 2 - 400 * ramp(t, 0.2, 0.8)} x2={W / 2 + 400 * ramp(t, 0.2, 0.8)} y1={H * 0.62} y2={H * 0.62} stroke={p.accent} strokeWidth={4} />
       {(() => { const ft = Number(title) ? { lines: [String(n)], size: 260 } : fitTitle(title, 260, W - 240, { family: SERIF }, 0.5), dls = isIndic(sub) ? 0 : 12, fs = fitTitle(sub, 40, W - 240, { family: INTER, weight: 500, spacing: dls }, 1);
