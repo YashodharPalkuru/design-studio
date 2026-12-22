@@ -22,6 +22,7 @@ export const DEMO_ORDER: Record<string, string[]> = {
   'screen-walkthrough': ['browser-walk', 'terminal-type', 'state-takeover', 'spotlight-freeze'], // the scenes number their steps 1-4
   'blueprint-cutaway': ['spec-sheet', 'cutaway-callouts', 'ruler-at-scale', 'layer-lift'], // kettle first, then the phone
   comic: ['reading-row', 'side-by-side', 'ink-count', 'big-word'],
+  'dark-report': ['date-stamp', 'radar-find', 'slow-push-quote'], // the place and year, what was found, what it meant
 };
 
 /** Story films: one subject carried through every shot (numbers illustrative). They replace the plain scene run. */
