@@ -132,12 +132,16 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
   const t = useT(at), p = usePalette(SWISS_GRID, palette);
   const v = values[0] ?? 0, dp = Math.min(2, (String(v).split('.')[1] ?? '').length), n = v * ramp(t, 0.3, 1.6, inOut); // 21.8 counts up as 21.8, not 22
   const gw = W / 12;
+  // the number is sized once, on its final value, to the room left of the picture (or the frame): it never runs into the Moon
+  // (digits are near-monospaced, so a width of 0.6 em a figure is a safe cap even before the display font has loaded for measuring)
+  const fin = v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }), room = (hero ? gw * 6.1 : W - gw * 0.6) - gw * 0.6 - 30;
+  const ns = Math.min(fitTitle(fin, 300, room, { family: GROT, weight: 700, spacing: -8 }, 0.4).size, Math.floor(room / (fin.length * 0.6)));
   return (
     <Stage bg={p.ink}>
       {hero && <g opacity={ramp(t, 0.1, 0.8)}><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="duotone" dark={p.ink} light="#8e8e8e" id="sg-num-hero" /></g>}
       {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 20 - 170 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : '#222'} />)}
-      <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={300} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</text>
-      <text x={gw * 0.7} y={H * 0.5 + 140} fontFamily={MONO} fontWeight={700} fontSize={64} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
+      <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={ns} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</text>
+      <text x={gw * 0.7} y={H * 0.5 + 105} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
       <line x1={gw * 0.6} x2={gw * 0.6 + gw * 9 * ramp(t, 0.1, 0.6)} y1={H * 0.2} y2={H * 0.2} stroke={p.paper} strokeWidth={6} />
       <text x={gw * 0.6} y={H * 0.2 - 30} fontFamily={INTER} fontWeight={600} fontSize={44} fill={p.paper} opacity={ramp(t, 0.4, 0.3)}>{title}</text>
       {/* the number as a scale: from one end to the other, measured in the first */}
