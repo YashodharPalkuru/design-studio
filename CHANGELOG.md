@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.36 (2026-12-23)
+
+@studio/video-core 0.22.36.
+
+Also released: @studio/video-math 0.22.36, @studio/video-geo 0.22.36.
+
+### Changed
+- Swiss Grid big-number: the picture is screened through a fine halftone dot
+
 ## video 0.22.35 (2026-12-23)
 
 @studio/video-core 0.22.35.
