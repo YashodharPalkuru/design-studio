@@ -188,3 +188,14 @@ SCENE_CATALOG.push(
   { family: 'theatre', style: 'cheriyal-scroll', id: 'procession', title: 'Procession', fits: 'many people going somewhere together, counted', intents: ['count', 'context'], seconds: 6, hits: [2.17, 2.87, 3.57, 4.27, 4.97] },
   { family: 'theatre', style: 'cheriyal-scroll', id: 'framed-one', title: 'Framed one', fits: 'one god, hero or elder who matters most', intents: ['focus', 'punchline'], seconds: 5.5, hits: [1.6] },
 );
+// School maths as light (night-glow.tsx).
+SCENE_CATALOG.push(
+  { family: 'numbers', style: 'night-glow', id: 'wheels-write', title: 'Wheels that write', fits: 'an opener that looks impossible: turning circles draw a letter or a sign', intents: ['establish', 'reveal'], seconds: 6, hits: [5] },
+  { family: 'numbers', style: 'night-glow', id: 'circle-wave', title: 'Circle to wave', fits: 'sine, cosine, rhythm: anything that goes round and comes back', intents: ['cause', 'focus'], seconds: 6, hits: [0.7, 3.1] },
+  { family: 'numbers', style: 'night-glow', id: 'slices-unroll', title: 'Slices unroll', fits: 'an area found by cutting a round shape up and laying it flat', intents: ['cause', 'reveal'], seconds: 6.5, hits: [3, 3.75, 4.6] },
+  { family: 'numbers', style: 'night-glow', id: 'square-split', title: 'Square split', fits: 'a product of two sums, shown as pieces of one square', intents: ['cause', 'count'], seconds: 6, hits: [2, 3.3] },
+  { family: 'numbers', style: 'night-glow', id: 'formula-turns', title: 'Formula turns', fits: 'the line learnt by heart, struck out and turned into what it means', intents: ['punchline', 'compare'], seconds: 5.5, hits: [1.5, 3.45] },
+  { family: 'numbers', style: 'night-glow', id: 'waves-paint', title: 'Waves paint', fits: 'a photo or a picture built up from simple waves: where the maths is used', intents: ['reveal', 'count'], seconds: 5 },
+  { family: 'numbers', style: 'night-glow', id: 'number-turn', title: 'Number turn', fits: 'minus times minus, or the square root of minus one, as turns on the number line', intents: ['cause', 'focus'], seconds: 5.5, hits: [1.95, 3.4] },
+  { family: 'numbers', style: 'night-glow', id: 'slope-zoom', title: 'Slope zoom', fits: 'slope at a point: a curve that turns straight when you zoom in', intents: ['focus', 'reveal'], seconds: 6, hits: [3.5] },
+);

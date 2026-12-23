@@ -44,7 +44,7 @@ export function Root() {
       <Still id="ShowcaseGround" component={GroundSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
-      <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter' }} />
+      <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter', tall: false }} calculateMetadata={({ props }) => (props.tall ? { width: 1080, height: 1920 } : {})} />
       <Composition id="ShowcaseAllStyles" component={AllStyles} width={1920} height={1080} fps={30} durationInFrames={ALL_FRAMES} defaultProps={{}} />
       <Composition id="ShowcaseStyleDemo" component={StyleDemo} width={1920} height={1080} fps={30} durationInFrames={demoFrames('comic')} defaultProps={{ style: 'comic' }} calculateMetadata={({ props }) => ({ durationInFrames: demoFrames(props.style) })} />
       <Composition id="ShowcaseStyleReel" component={StyleReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ flat: false }} calculateMetadata={({ props }) => ({ durationInFrames: props.flat ? FLAT_FRAMES : REEL_FRAMES })} />
