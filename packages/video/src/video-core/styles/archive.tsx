@@ -211,7 +211,7 @@ const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['1
         <path d={`M${W / 2 + (b.x - cam.x) * cam.z} ${H / 2 + (b.y - b.h / 2 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inB * (1 - 0.6 * strike)} />
         <g transform={`translate(${lerp(-40, 0, inA)} 0)`}><Card x={70} y={110} w={880} label={label} reading={items[0]} source="MSFC 9132833" on={inA} crop={crop(a.src)} /></g>
         <g transform={`translate(${lerp(40, 0, inB)} 0)`} opacity={1 - 0.45 * strike}><Card x={970} y={110} w={880} label={label} reading={items[1]} source={strike > 0.5 ? sub : 'GSFC e002224'} on={inB} crop={crop(b.src)} struck={strike} /></g>
-        <text x={W / 2} y={H - 30} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={C.paperWhite} stroke={C.desk} strokeWidth={10} paintOrder="stroke" opacity={ramp(t, 1.2, 0.4) * 0.9}>same photograph · two catalogue records</text>
+        <text x={W / 2} y={H - 48} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={C.paperWhite} stroke={C.desk} strokeWidth={10} paintOrder="stroke" opacity={ramp(t, 1.2, 0.4) * 0.9}>same photograph · two catalogue records</text>
       </svg>
     </AbsoluteFill>
   );
