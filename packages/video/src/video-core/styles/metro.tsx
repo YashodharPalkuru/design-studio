@@ -269,7 +269,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
   const v = (a - start) / 1.4;
   const head = t < 1.4 ? start + v * t : t < 3.4 ? a + ((b - a) * (t - 1.4)) / 2.0 : Math.min(mk, b + v * (t - 3.4));
   const hp = pointAt(tr, head), drop = ramp(t, 0, 1.0, inOut);
-  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7), y: 1060, z: lerp(1.25, 1.45, drop), tilt: lerp(30, 50, drop), rot: -4, focus: 0.5, blur: 6 };
+  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7), y: 1060, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop), rot: -4, focus: 0.5, blur: 6 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
@@ -280,7 +280,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
         <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
-        <Callout at={[640, 1270]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
+        <Callout at={[520, 1250]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
       </Paper>} />
     </AbsoluteFill>
   );
