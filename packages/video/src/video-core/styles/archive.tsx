@@ -125,7 +125,9 @@ const NegativeDevelops: React.FC<SceneProps> = ({ palette, at = 0, images, title
   const sx = plate.x + (0.79 - 0.5) * plate.w, sy = plate.y + (0.62 - 0.5) * plate.h;
   // 0-0.4 s the lens drops; 0.4-1.5 s push in; 1.5-3.5 s develop front from the centre; 3.5 s the name lands; hold
   const drop = ramp(t, 0, 0.4, easeOut), push = ramp(t, 0.4, 1.1, inOut), dev = ramp(t, 1.5, 2.0, inOut);
-  const cam: Cam = { x: lerp(1550, sx - 60, push), y: lerp(1080, sy, push), z: lerp(0.62, 1.55, push) + 0.02 * t, roll: lerp(-2, 0, push) };
+  // after the push the lens keeps drifting across the plate while it develops, a hand on the loupe
+  const drift = ramp(t, 1.5, 3.4, inOut);
+  const cam: Cam = { x: lerp(1550, sx - 60, push) + 50 * drift + 5 * Math.sin(t * 1.2), y: lerp(1080, sy, push) - 20 * drift + 4 * Math.sin(t * 0.8), z: lerp(0.62, 1.55, push) + 0.02 * t + 0.08 * drift, roll: lerp(-2, 0, push) + 0.6 * drift };
   const R = 250, d = { r: dev * (R / 2.5) * 1.06, cx: sx - plate.x, cy: sy - plate.y };
   const content = (dv: typeof d | null) => <><Table /><Scan o={far} id="nd-f" /><Scan o={side} id="nd-s" /><Scan o={plate} id={dv ? 'nd-pl' : 'nd-p'} dev={dv} /></>;
   return (
