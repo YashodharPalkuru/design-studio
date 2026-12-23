@@ -6,7 +6,7 @@
 // for the find and its measurement.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, clamp, fitTitle, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, fitTitle, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { LASER_SCAN } from './inside.tsx';
 import { JACKSBORO } from './data/relief.ts';
 import { Relief, fieldOf, ground, heightAt, pathOf, project, sunDir, traceValley, upTo, lengths, viewOf, type Field, type Layer } from './relief.tsx';
@@ -34,13 +34,19 @@ const Defs: React.FC = () => (
   </defs>
 );
 /** A reading in the right third: label above, the figure large. */
-const Reading: React.FC<{ x: number; y: number; label: string; value: string; unit?: string; op: number; sub?: string }> = ({ x, y, label, value, unit, op, sub }) => (
-  <g opacity={op} transform={`translate(${x} ${y}) scale(${lerp(0.92, 1, op)})`}>
-    <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.12em" fill={C.accent}>{label}</text>
-    <text y={118} fontFamily={COND} fontWeight={600} fontSize={116} fill={C.ink}>{value}{unit && <tspan fontSize={52} dx={12}>{unit}</tspan>}</text>
-    {sub && <text y={174} fontFamily={TEXT} fontSize={40} fill={C.dim}>{sub}</text>}
-  </g>
-);
+/** A reading: label, big value with its unit, and a sub-line, each fitted to `w`. A unit too long to sit beside the
+ *  value takes its own line under it (`readingRows` says how many rows the reading needs, for its plate). */
+const unitWraps = (value: string, unit = '', w = 560) => fitTitle(value, 116, w, { family: COND, weight: 600 }).lines.length > 1 || (value.length * 0.5 * 116 + 12 + unit.length * 0.52 * 52) > w;
+const readingRows = (value: string, unit?: string, sub?: string, w = 560) => (unit && unitWraps(value, unit, w) ? 1 : 0) + (sub ? 1 : 0);
+const Reading: React.FC<{ x: number; y: number; label: string; value: string; unit?: string; op: number; sub?: string; w?: number }> = ({ x, y, label, value, unit, op, sub, w = 560 }) => {
+  const own = !!unit && unitWraps(value, unit, w);
+  return <g opacity={op} transform={`translate(${x} ${y}) scale(${lerp(0.92, 1, op)})`}>
+    <FitLines text={label} x={0} y={0} size={44} maxW={w} family={COND} weight={600} spacing={5.3} fill={C.accent} />
+    <text y={118} fontFamily={COND} fontWeight={600} fontSize={116} fill={C.ink}>{value}{unit && !own && <tspan fontSize={52} dx={12}>{unit}</tspan>}</text>
+    {own && <FitLines text={unit!} x={0} y={180} size={52} maxW={w} family={COND} weight={600} fill={C.ink} />}
+    {sub && <FitLines text={sub} x={0} y={own ? 236 : 174} size={40} maxW={w} family={TEXT} minK={0.5} fill={C.dim} />}
+  </g>;
+};
 
 // ---------------------------------------------------------------- photo-to-points
 
@@ -150,7 +156,7 @@ const Condense: React.FC<SceneProps> = ({ palette, at = 0, title = 'Summits', la
             <line x1={x + (left ? -22 : 22)} y1={y - 16} x2={x + (left ? -90 : 90)} y2={y - 80} stroke={C.accent} strokeWidth={8} />
             <text x={x + (left ? -102 : 102)} y={y - 82} textAnchor={left ? 'end' : 'start'} fontFamily={COND} fontWeight={600} fontSize={48} fill={C.ink}>{`${Math.round(s.m).toLocaleString('en-US')} m`}</text>
           </g>; })}
-        <g opacity={ramp(t, 3.4, 0.4)}><rect x={W - 720} y={96} width={620} height={230} rx={10} fill={C.void} opacity={0.8} /><Reading x={W - 690} y={150} label={label} value={`${found.length}`} unit={title.toLowerCase()} op={1} /></g>
+        <g opacity={ramp(t, 3.4, 0.4)}><rect x={W - 720} y={96} width={620} height={230 + 62 * readingRows(`${found.length}`, title.toLowerCase())} rx={10} fill={C.void} opacity={0.8} /><Reading x={W - 690} y={150} label={label} value={`${found.length}`} unit={title.toLowerCase()} op={1} /></g>
         <Instruments f={f} />
         <Credit />
       </svg>
