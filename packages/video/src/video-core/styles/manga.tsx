@@ -325,17 +325,19 @@ const SpreadMerge: React.FC<SceneProps> = ({ palette, at = 0, title = 'DHAAM', s
 /** A hard cut to one wide panel on a bare page: the subject at rest, no lettering, the boil stopped, a slow push. */
 const QuietPanel: React.FC<SceneProps> = ({ palette, at = 0, hero, images }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), hz = 610, sx = 1420;
+  // the quiet beat still breathes: the sun sinks toward the horizon and its rays turn, clouds drift, the birds cross
+  const u = clamp(t / 5), sunY = hz + 46 * inOut(u), turn = 4 * u;
   return (
-    <Page p={p} push={1 + 0.05 * inOut(t / 5)} cx={W / 2 + 40 * inOut(t / 5)}>
+    <Page p={p} push={1 + 0.08 * inOut(u)} cx={W / 2 + 60 * inOut(u)}>
       <Panel id="qp" t={t} on={-1} p={p} flash={false} pts={[[90, 190], [1830, 190], [1830, 890], [90, 890]]}>
         {/* evening sky as a dot gradient; the light is drawn by taking dots away */}
         <rect x={90} y={190} width={1740} height={hz - 190} fill="url(#ma-t1)" />
         <rect x={90} y={190} width={1740} height={150} fill="url(#ma-t2)" />
         <rect x={90} y={190} width={1740} height={60} fill="url(#ma-t3)" />
-        {Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + 0.5) * (Math.PI / 9), w = 0.06; return <polygon key={i} points={`${sx},${hz} ${sx + Math.cos(a - w) * 1400},${hz + Math.sin(a - w) * 1400} ${sx + Math.cos(a + w) * 1400},${hz + Math.sin(a + w) * 1400}`} fill={p.paper} />; })}
-        <circle cx={sx} cy={hz} r={110} fill={p.paper} stroke={p.ink} strokeWidth={6} />
-        {[[300, 300, 180], [760, 260, 240], [1120, 330, 150]].map(([x, y, w], i) => <path key={i} d={blob([[x, y], [x + w * 0.3, y - 34], [x + w * 0.6, y - 20], [x + w, y], [x + w * 0.5, y + 16]])} fill={p.paper} stroke={p.ink} strokeWidth={5} />)}
-        {[[560, 250], [610, 236], [650, 262]].map(([x, y], i) => <path key={i} d={`M ${x} ${y} q 12 -12 22 0 q 10 -12 22 0`} fill="none" stroke={p.ink} strokeWidth={5} strokeLinecap="round" />)}
+        {Array.from({ length: 9 }, (_, i) => { const a = Math.PI + (i + 0.5) * (Math.PI / 9) + (turn * Math.PI) / 180, w = 0.06; return <polygon key={i} points={`${sx},${hz} ${sx + Math.cos(a - w) * 1400},${hz + Math.sin(a - w) * 1400} ${sx + Math.cos(a + w) * 1400},${hz + Math.sin(a + w) * 1400}`} fill={p.paper} />; })}
+        <circle cx={sx} cy={sunY} r={110} fill={p.paper} stroke={p.ink} strokeWidth={6} />
+        {[[300, 300, 180], [760, 260, 240], [1120, 330, 150]].map(([x0, y, w], i) => { const x = x0 + (24 + 18 * i) * t; return <path key={i} d={blob([[x, y], [x + w * 0.3, y - 34], [x + w * 0.6, y - 20], [x + w, y], [x + w * 0.5, y + 16]])} fill={p.paper} stroke={p.ink} strokeWidth={5} />; })}
+        {[[560, 250], [610, 236], [650, 262]].map(([x0, y0], i) => { const x = x0 + 70 * t, y = y0 - 8 * t, f = Math.floor(t * 6 + i * 2) % 2 ? 12 : 4; return <path key={i} d={`M ${x} ${y} q 12 ${-f} 22 0 q 10 ${-f} 22 0`} fill="none" stroke={p.ink} strokeWidth={5} strokeLinecap="round" />; })}
         {/* far trees and a floodlight on the horizon */}
         <path d={`M 90 ${hz} ${Array.from({ length: 22 }, (_, i) => `Q ${120 + i * 50} ${hz - 70 - 40 * rnd(i)} ${140 + i * 50} ${hz - 10}`).join(' ')} L 1240 ${hz} Z`} fill="url(#ma-t3)" stroke={p.ink} strokeWidth={5} />
         <path d={`M 1700 ${hz} L 1712 ${hz - 250} L 1724 ${hz}`} fill={p.ink} /><rect x={1670} y={hz - 300} width={84} height={54} fill={p.paper} stroke={p.ink} strokeWidth={6} />
