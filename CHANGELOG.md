@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.41 (2026-12-23)
+
+@studio/video-core 0.22.41.
+
+Also released: @studio/video-math 0.22.41, @studio/video-geo 0.22.41.
+
+### Changed
+- Heat Vision heat-compare: camera moves panel to panel; heat plumes rise off the hot spots
+
 ## video 0.22.40 (2026-12-23)
 
 @studio/video-core 0.22.40.
