@@ -53,3 +53,19 @@ test('renamed library styles still resolve', async () => {
   const { STYLE_ALIASES } = await import('../src/video-core/styles/catalog.ts');
   for (const [old, now] of Object.entries(STYLE_ALIASES)) { assert.ok(lookIds.includes(now), `${old} -> ${now}`); assert.ok(!lookIds.includes(old), old); }
 });
+
+test('song scenes: every note gets a petal, and the picture reads the same at a cut as inside a phrase', async () => {
+  const { DEMO_SONG, notesIn, petals, scoreOf, TELUGU, ENGLISH } = await import('../src/video-core/styles/song-notes.ts');
+  for (const n of [0, 1, 8, 9, 17, 40]) {
+    const p = petals(n); assert.equal(p.length, n);
+    for (const x of p) assert.ok(x.k < x.of && x.of <= 12);
+    assert.equal(new Set(p.map((x) => `${x.ring}/${x.k}`)).size, n);
+  }
+  const sc = scoreOf(DEMO_SONG), first = DEMO_SONG.notes[0];
+  assert.equal(sc.at(first.t - 0.1), -1); assert.equal(sc.at(first.t), 0); assert.equal(sc.at(99), DEMO_SONG.notes.length - 1);
+  assert.ok(Math.abs(sc.pitch(4.5) - 12) < 0.4, 'the high Sa'); assert.equal(scoreOf({ notes: [], rate: 30, line: [], loud: [] }).pitch(1), 0);
+  // a cut between two notes gives each to one scene; a note held across the cut is in both
+  assert.equal(notesIn(DEMO_SONG.notes, 0, 1.9).length + notesIn(DEMO_SONG.notes, 1.9, 99).length, DEMO_SONG.notes.length);
+  assert.equal(notesIn(DEMO_SONG.notes, 4.5, 99)[0].semi, 12);
+  assert.deepEqual(Object.keys(TELUGU), Object.keys(ENGLISH));
+});

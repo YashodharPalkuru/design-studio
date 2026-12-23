@@ -1,5 +1,5 @@
 // Scene metadata (no JSX, so node scripts can read it): what each scene fits, its intents and length.
-export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string; /** Seconds into the scene where something lands: a stamp, a click, a label (the sound step puts an effect there). */ hits?: number[] };
+export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string; /** Seconds into the scene where something lands: a stamp, a click, a label (the sound step puts an effect there). */ hits?: number[]; /** Draws a sung voice's notes (`song` in its props) and runs for as long as its shot, never paced. */ song?: true };
 export const SCENE_CATALOG: SceneMeta[] = [
   { family: 'titles', style: 'secret-agent', id: 'iris-title', title: 'Iris title', fits: 'the opening title or a big reveal', intents: ['section', 'reveal'], seconds: 4.5 },
   { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 , hits: [3.2] },
@@ -187,4 +187,11 @@ SCENE_CATALOG.push(
   { family: 'theatre', style: 'cheriyal-scroll', id: 'panel-to-panel', title: 'Panel to panel', fits: 'three moments of a story in order', intents: ['cause', 'context'], seconds: 6.5, hits: [0.25, 2.4, 4.6] },
   { family: 'theatre', style: 'cheriyal-scroll', id: 'procession', title: 'Procession', fits: 'many people going somewhere together, counted', intents: ['count', 'context'], seconds: 6, hits: [2.17, 2.87, 3.57, 4.27, 4.97] },
   { family: 'theatre', style: 'cheriyal-scroll', id: 'framed-one', title: 'Framed one', fits: 'one god, hero or elder who matters most', intents: ['focus', 'punchline'], seconds: 5.5, hits: [1.6] },
+);
+// Song styles: the notes a voice sings, for music lessons and songs (Dusk River: a line of light over a temple tank; Muggu: a rice-flour floor drawing).
+SCENE_CATALOG.push(
+  { family: 'song', style: 'dusk-river', id: 'river-line', title: 'River line', fits: 'a sung phrase, note by note: the voice draws its own line', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'dusk-river', id: 'held-note', title: 'Held note', fits: 'one long sung note', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'muggu', id: 'petals', title: 'Petals', fits: 'a sung phrase as a floor drawing: one petal for each note', intents: ['establish', 'focus', 'context'], seconds: 8, song: true },
+  { family: 'song', style: 'muggu', id: 'bloom', title: 'Bloom', fits: 'one long sung note that opens like a flower', intents: ['reveal', 'breath'], seconds: 4, song: true },
 );

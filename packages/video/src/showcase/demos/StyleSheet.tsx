@@ -1,5 +1,6 @@
 // One style-library scene per render: composition ShowcaseStyle, prop demo = "<style>/<scene>".
 import React from 'react';
+import { DEMO_SONG } from '../../video-core/styles/song-notes.ts';
 import { staticFile } from 'remotion';
 import { StyleScene, type SceneProps } from '../../video-core/styles/index.tsx';
 import { TextLint } from './TextLint.tsx';
@@ -43,6 +44,8 @@ PREVIEW_PROPS['crayon-book/count-along'] = () => ({ images: [hero('crayon-mango'
 PREVIEW_PROPS['crayon-book/wash-reveal'] = () => ({ images: [hero('crayon-owl')] });
 PREVIEW_PROPS['cheriyal-scroll/procession'] = () => ({ images: [hero('cheriyal-man'), hero('cheriyal-woman')] });
 PREVIEW_PROPS['cheriyal-scroll/framed-one'] = () => ({ images: [hero('cheriyal-god')] });
+// Song scenes play a built-in scale; the held ones start where its long high note does, beside a singer.
+for (const id of ['dusk-river/held-note', 'muggu/bloom']) PREVIEW_PROPS[id] = () => ({ song: { ...DEMO_SONG, from: 3.8, beside: true } });
 for (const id of ['draw-explain', 'arrow-chain', 'circle-it', 'split-board']) PREVIEW_PROPS[`sketch-note/${id}`] = () => ({ hero: hero('sketch-hand') });
 PREVIEW_PROPS['dark-report/date-stamp'] = () => ({ images: [pic('dark-lab')] });
 /** `props` (optional) overrides the preview inputs, e.g. to check a scene with a channel's own subject or Telugu text. */

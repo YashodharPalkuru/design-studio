@@ -52,6 +52,8 @@ export const FINISH: Record<string, Finish> = {
   'shadow-puppet': { grain: 0.07, vignette: 0.35, drift: 0.25, grade: { contrast: 1.04, saturate: 1.06 } },
   'sketch-note': { grain: 0.02, vignette: 0.1, drift: 0.15, light: { x: 0.25, y: 0.1, color: '#ffffff', op: 0.12 } },
   'cheriyal-scroll': { paper: 0.2, grain: 0.03, vignette: 0.28, drift: 0.25, light: { x: 0.3, y: 0.15, color: '#fff2d0', op: 0.16 } },
+  'dusk-river': { grain: 0.08, vignette: 0.45, drift: 0 }, // drawn from the song's clock: a camera drift would jump at every cut
+  'muggu': { grain: 0.08, vignette: 0.35, drift: 0 },
   'lowpoly-world': { grain: 0.04, vignette: 0.3, drift: 0.4, light: { x: 0.7, y: 0.15, color: '#fff0d0', op: 0.3 } },
 };
 /** A scene that needs its own finish over its style's (a 3D set that draws its own bloom, a lit painting). Key: style/id. */
