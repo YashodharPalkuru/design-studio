@@ -2,7 +2,7 @@
 //   node scripts/showcase-render.mjs [--lang en,te] [--ground paper] [--stills-only] [--story src/showcase/stories/demo.json]
 // Files for a story other than the demo get its id as a prefix (templates-solar-en-hook.png).
 // Voice timing is read from public/showcase/voice/<story>.<lang>.json (make it with scripts/showcase-voice.mjs); without it, durations are estimated.
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';

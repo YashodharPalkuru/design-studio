@@ -1,6 +1,6 @@
 // Review stills for every ground (src/video-core/grounds.ts): out/showcase/grounds/<ground>.png + contact sheet.
 //   node scripts/preview-grounds.mjs
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';

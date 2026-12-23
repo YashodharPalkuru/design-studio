@@ -1,6 +1,6 @@
 // Review stills for the hand-made layer: out/showcase/rich/<demo>-<frame>.png.
 //   node scripts/preview-rich.mjs [demo ...]
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';

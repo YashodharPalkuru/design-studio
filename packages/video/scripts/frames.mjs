@@ -1,6 +1,6 @@
 // Contact sheet: render chosen moments of a composition as PNG stills (fast review without a full render).
 // Usage: node scripts/frames.mjs --id SampleVideo --brand monodot --at 1200,4000,8000 [--mode light] [--guides] [--out out/sheet.png]
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';

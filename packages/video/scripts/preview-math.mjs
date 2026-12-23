@@ -1,7 +1,7 @@
 // Review renders for the maths animation prototype.
 //   node scripts/preview-math.mjs [--stills-only]
 // Out: out/showcase/math/ (math-demo.mp4 + key-frame stills, on the ink ground).
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
