@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.53 (2026-12-24)
+
+@studio/video-core 0.22.53.
+
+Also released: @studio/video-math 0.22.53, @studio/video-geo 0.22.53.
+
+### Changed
+- Archive Desk motion: lens drifts over the negative; photo-slide leans toward a hovering loupe
+
 ## video 0.22.52 (2026-12-24)
 
 @studio/video-core 0.22.52.
