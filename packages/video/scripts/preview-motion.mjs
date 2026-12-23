@@ -1,7 +1,7 @@
 // Review renders for video-core motion presets + caption styles, and .srt/.vtt from the storyboard voice timing.
 //   node scripts/preview-motion.mjs [--stills-only] [--lang en,hi,te]
 // Out: out/showcase/motion/ (reel mp4, transition stills, caption stills per style x lang, Shorts mp4s, srt/vtt).
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -5,7 +5,7 @@
 //   --props: lint with a real shot's props (a JSON object: title, sub, images as data: URLs...), e.g. a video's own text
 //   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
 // Writes out/lint/<mode>/report.json (or out/lint/$LINT_OUT/) and a still per frame. Exit 1 with --strict when a cut or an overlap is found.
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

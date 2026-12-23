@@ -2,7 +2,7 @@
 //   node scripts/preview-numbers.mjs [--lang en,hi,te] [--ground light,ink] [--story ...] [--at 0.3] [--only map-india]
 // --at: a fraction of each scene instead of its end (to check motion mid-way); --only: comma list of scene ids.
 // Writes out/showcase/numbers/<lang>-<ground>-<scene>.png. Durations come from voice timing if present, else the estimate.
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';

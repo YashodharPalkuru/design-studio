@@ -39,3 +39,9 @@ test('no first-channel topic content, owner name or reference channels in the pu
     .map((f) => `${relative(src, f)}: ${readFileSync(f, 'utf8').match(TOPIC)[0]}`);
   assert.deepEqual(hits, []);
 });
+
+test('scripts bundle through scripts/bundle.mjs, which clears its copy of public/ when the run ends', () => {
+  const scripts = resolve(src, '../scripts');
+  const bad = readdirSync(scripts).filter((f) => f.endsWith('.mjs') && f !== 'bundle.mjs' && readFileSync(join(scripts, f), 'utf8').includes('@remotion/bundler'));
+  assert.deepEqual(bad, []);
+});

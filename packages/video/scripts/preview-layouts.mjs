@@ -1,6 +1,6 @@
 // Review stills for the eight media layouts: out/showcase/layouts/<layout>.png.
 //   node scripts/preview-layouts.mjs
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';

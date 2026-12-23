@@ -1,7 +1,7 @@
 // Style library previews: out/showcase/styles/<style>--<scene>-<n>.png (stills) and, with --video, a 5 s mp4 per scene.
 //   node scripts/preview-styles.mjs [style ...] [--video] [--frames 30,75,130]
 //   node scripts/preview-styles.mjs style ... --demo   -> out/showcase/styles/<style>--demo.mp4 (every scene of the style, joined)
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';

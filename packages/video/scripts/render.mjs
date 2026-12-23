@@ -1,7 +1,7 @@
 // Render sample videos and thumbnails for one or more brands into out/<brand>/.
 // Usage: node scripts/render.mjs [--brands monodot,inkfold] [--only ThumbWords,SampleShort] [--mode dark] [--scale 3] [--root <other checkout>]
 // Uses the Chromium from PLAYWRIGHT/REMOTION_BROWSER if set; otherwise Remotion downloads its own headless shell.
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';

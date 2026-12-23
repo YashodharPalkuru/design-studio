@@ -1,6 +1,6 @@
 // Review stills for media treatments on three grounds: out/showcase/media/<ground>.png.
 //   node scripts/preview-media.mjs
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';

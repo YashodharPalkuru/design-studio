@@ -1,7 +1,7 @@
 // Meaning-driven motion prototype: stills or full clips of ShowcaseMeaning into out/showcase/meaning/.
 //   node scripts/preview-meaning.mjs stills [wall|lock] [seconds ...]
 //   node scripts/preview-meaning.mjs video [wall|lock]
-import { bundle } from '@remotion/bundler';
+import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
