@@ -43,7 +43,9 @@ const IrisTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEYHOLD
   );
 };
 
-const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE LASER', items = ['FIRST LIT: 1960', 'LIGHT: ONE COLOUR', 'USES: SURGERY TO SCANNERS'], label = 'CLASSIFIED' }) => {
+/** `hero`: a photo of the subject clipped into the file's photo slot, printed in two inks, with a paper clip; it
+ *  develops in from the ground colour as the subject line types. Without it the slot keeps a silhouette. */
+const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE LASER', items = ['FIRST LIT: 1960', 'LIGHT: ONE COLOUR', 'USES: SURGERY TO SCANNERS'], label = 'CLASSIFIED', hero }) => {
   const t = useT(at), p = usePalette(SECRET_AGENT, palette);
   const slide = ramp(t, 0, 0.7, back), stamp = ramp(t, 2.6, 0.18, easeOut);
   const push = 1 + 0.04 * inOut(t / 5);
@@ -56,8 +58,13 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
           <rect x={430} y={150} width={1060} height={90} fill={p.ground2} />
           <text x={470} y={210} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.paper} letterSpacing={6}>FILE 0417</text>
           <rect x={470} y={290} width={260} height={320} fill={p.ground2} />
-          {/* a silhouette instead of a face */}
-          <g fill={p.ground}><circle cx={600} cy={400} r={62} /><path d="M 500 600 Q 600 450 700 600 Z" /></g>
+          {/* a silhouette instead of a face, or the subject's photo printed in the file's two inks */}
+          {hero ? <g>
+            <HeroImage href={hero} x={470} y={290} w={260} h={320} fit="slice" treat="duotone" dark={p.ground} light={p.paper} id="sa-dossier" />
+            <rect x={470} y={290} width={260} height={320} fill={p.ground2} opacity={1 - ramp(t, 0.7, 1.1, inOut)} />
+            <rect x={470} y={290} width={260} height={320} fill="none" stroke={p.ground} strokeWidth={4} />
+            <path d="M 690 268 L 690 330 Q 690 344 676 344 Q 662 344 662 330 L 662 282 Q 662 272 672 272 Q 682 272 682 282 L 682 326" fill="none" stroke="#9aa0a6" strokeWidth={5} strokeLinecap="round" />
+          </g> : <g fill={p.ground}><circle cx={600} cy={400} r={62} /><path d="M 500 600 Q 600 450 700 600 Z" /></g>}
           {/* the subject line wraps inside the file card; it types on across its lines */}
           {(() => { const ft = fitTitle(title, 46, 1040, { family: MONO, weight: 700 }, 1), n = typed(title, t, 0.8, 22).length; let from = 0;
             return ft.lines.map((l, i) => { const s = l.slice(0, Math.max(0, n - from)); from += l.length + 1; return <text key={`ti${i}`} x={780} y={330 + i * 56} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ground}>{s}</text>; }); })()}
