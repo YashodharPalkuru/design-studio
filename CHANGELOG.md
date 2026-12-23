@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.50 (2026-12-23)
+
+@studio/video-core 0.22.50.
+
+Also released: @studio/video-math 0.22.50, @studio/video-geo 0.22.50.
+
+### Changed
+- Manga Action panel-page: manga lettering (slammed title, serif narration boxes)
+
 ## video 0.22.49 (2026-12-23)
 
 @studio/video-core 0.22.49.
