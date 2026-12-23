@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.0 (2026-12-24)
+
+@studio/video-core 0.23.0.
+
+Also released: @studio/video-math 0.23.0, @studio/video-geo 0.23.0.
+
+### Added
+- Night Glow style (night-glow), school maths drawn as light: 8 scenes (wheels-write, circle-wave, slices-unroll, square-split, formula-turns, waves-paint, number-turn, slope-zoom) that also lay out for a 1080x1920 frame.
+
 ## video 0.22.53 (2026-12-24)
 
 @studio/video-core 0.22.53.
