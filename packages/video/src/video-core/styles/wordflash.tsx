@@ -65,7 +65,11 @@ const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette
   </g>);
   const prof = (<g>
     <path d="M -64 -238 C -96 -226 -110 -196 -112 -172 L -150 -118 L -118 -104 C -126 -94 -124 -86 -114 -80 C -124 -72 -118 -62 -110 -60 C -110 -40 -100 -28 -76 -22 C -40 -14 -10 -8 20 -10 L 70 -30 L 70 -220 Z" fill={skin} {...(sil ? {} : line)} />
-    {!sil && <><path d="M 20 -60 C 0 -30 -40 -18 -70 -24 L -40 -14 C -10 -10 20 -30 30 -60 Z" fill={skinS} />
+    {!sil && <><path d="M 70 -220 L 70 -30 L 22 -12 C 36 -50 30 -96 0 -126 C -14 -160 -2 -196 28 -224 Z" fill={skinS} />
+      <path d="M 20 -60 C 0 -30 -40 -18 -70 -24 L -40 -14 C -10 -10 20 -30 30 -60 Z" fill={skinS} />
+      <ellipse cx={-62} cy={-112} rx={24} ry={11} fill="#e9a184" opacity={0.55} />
+      <path d="M -114 -74 Q -104 -66 -92 -70" fill="none" stroke={skinS} strokeWidth={6} strokeLinecap="round" />
+      <path d="M -146 -122 L -128 -112" fill="none" stroke="#fff3e6" strokeWidth={4} strokeLinecap="round" opacity={0.8} />
       {blink ? <path d="M -112 -160 Q -90 -150 -66 -160" fill="none" {...line} strokeWidth={4} /> : <><path d="M -112 -158 Q -94 -150 -66 -160 Q -84 -176 -112 -158 Z" fill={p.ground2} {...line} strokeWidth={3} />
       <circle cx={-94} cy={-160} r={10} fill={ink} /><circle cx={-97} cy={-164} r={3} fill={p.ground2} /></>}
       <path d="M -118 -160 Q -92 -184 -60 -164 L -58 -170 Q -92 -192 -120 -166 Z" fill={ink} />
@@ -83,7 +87,13 @@ const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path d="M -50 -40 L -56 70 L 56 70 L 44 -40 Z" fill={skinS} {...(sil ? {} : line)} />
       <g transform={`translate(0 ${-breath})`}><path d="M -420 520 C -400 200 -250 110 -110 70 L -60 30 L 0 90 L 60 30 L 110 70 C 250 110 400 200 420 520 Z" fill={ink} /></g>
-      {!sil && <path d="M -60 30 L 0 90 L 60 30" fill="none" stroke={LIFT} strokeWidth={10} />}
+      {!sil && <g transform={`translate(0 ${-breath})`}>
+        <path d="M -60 30 L 0 90 L 60 30" fill="none" stroke={LIFT} strokeWidth={10} />
+        <path d="M -406 470 C -380 220 -250 128 -112 86" fill="none" stroke={p.accent} strokeWidth={9} strokeLinecap="round" opacity={0.9} />
+        <path d="M -200 200 C -190 300 -170 380 -160 470" fill="none" stroke={LIFT} strokeWidth={8} strokeLinecap="round" />
+        <path d="M 210 190 C 220 280 250 360 270 450" fill="none" stroke={LIFT} strokeWidth={8} strokeLinecap="round" />
+        <path d="M -20 120 L -20 470" fill="none" stroke={LIFT} strokeWidth={6} strokeLinecap="round" />
+      </g>}
       {ghosts.map((g, i) => <g key={i} transform={`translate(${-g * 40} ${-6 * g}) rotate(${-g * 14})`} opacity={1}><path d={g < 0.5 ? 'M -128 -120 C -150 -260 -40 -320 20 -316 C 120 -310 160 -230 140 -120 C 130 -40 90 0 40 10 L -50 10 C -100 -10 -122 -60 -128 -120 Z' : 'M -70 -238 C -90 -300 40 -340 110 -290 C 170 -240 160 -140 130 -70 L -110 -60 L -150 -118 Z'} fill={p.dim} /></g>)}
       {turn < 0.5 ? back : prof}
     </g>
