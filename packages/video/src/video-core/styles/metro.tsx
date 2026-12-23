@@ -235,7 +235,11 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
   const tr = track(GREEN), esp = distOf(tr, [1100, 1060]), start = distOf(tr, [880, 1060]) - 40;
   const head = lerp(start, esp, ramp(t, 0, 2.0, (u) => 1 - Math.pow(1 - clamp(u), 2)));
   const fall = ramp(t, 2.0, 0.4, (u) => clamp(u) ** 2), ring = clamp((t - 2.4) / 0.9);
-  const cam: MCam = { x: 1060 + 10 * t, y: 1080, z: 1.32 + 0.01 * t, tilt: 32, rot: -8, focus: 0.55, blur: 5 };
+  // the camera rides with the line as it is drawn, then the capsule's drop lands as a small jolt (a quick push in that
+  // settles), and the sheet keeps easing toward a flatter view while the callout reads
+  const follow = ramp(t, 0, 2.0, inOut), jolt = t > 2.0 ? Math.sin(Math.PI * clamp((t - 2.0) / 0.5)) * Math.exp(-3 * Math.max(0, t - 2.25)) : 0;
+  const cam: MCam = { x: lerp(990, 1080, follow) + 8 * t, y: lerp(1095, 1080, follow), z: lerp(1.26, 1.33, follow) + 0.05 * jolt + 0.006 * t,
+    tilt: lerp(37, 30, ramp(t, 0, 3.2, inOut)), rot: lerp(-10, -7, ramp(t, 0, 4, inOut)), focus: 0.55, blur: 5 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
@@ -265,7 +269,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
   const v = (a - start) / 1.4;
   const head = t < 1.4 ? start + v * t : t < 3.4 ? a + ((b - a) * (t - 1.4)) / 2.0 : Math.min(mk, b + v * (t - 3.4));
   const hp = pointAt(tr, head), drop = ramp(t, 0, 1.0, inOut);
-  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7), y: 1060, z: lerp(1.25, 1.45, drop), tilt: lerp(30, 50, drop), rot: -4, focus: 0.5, blur: 6 };
+  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7), y: 1060, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop), rot: -4, focus: 0.5, blur: 6 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
@@ -276,7 +280,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
         <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
-        <Callout at={[640, 1270]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
+        <Callout at={[520, 1250]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
       </Paper>} />
     </AbsoluteFill>
   );
