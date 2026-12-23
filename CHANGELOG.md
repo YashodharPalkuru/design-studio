@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.40 (2026-12-23)
+
+@studio/video-core 0.22.40.
+
+Also released: @studio/video-math 0.22.40, @studio/video-geo 0.22.40.
+
+### Changed
+- Metro Map: interchange-drop camera rides the line and lands with a jolt; under-water end framing eased, callout clear of the edge
+
 ## video 0.22.39 (2026-12-23)
 
 @studio/video-core 0.22.39.
