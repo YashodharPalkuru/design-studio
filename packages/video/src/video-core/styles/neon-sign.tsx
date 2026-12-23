@@ -224,6 +224,12 @@ const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number;
         {world}
         <Wet kerb={kerb} t={t} x0={x0} x1={x1}>{world}</Wet>
       </g>
+      {/* rain between us and the wall: thin streaks that fall fast and slide past quicker than the facade (nearer),
+          so the dolly has depth and the frame is never still */}
+      <g stroke="#b9c6d8" strokeLinecap="round" opacity={0.22}>{Array.from({ length: 70 }, (_, i) => {
+        const sp = 1400 + rnd(i * 3) * 900, y = ((rnd(i * 5) * (H + 200) + t * sp) % (H + 200)) - 100;
+        const x = ((((rnd(i * 7) * (W + 400) - camX * zoom * 1.35) % (W + 400)) + W + 400) % (W + 400)) - 200, l = 26 + rnd(i * 9) * 30;
+        return <line key={i} x1={x} y1={y} x2={x - l * 0.12} y2={y + l} strokeWidth={1.4 + rnd(i * 11) * 1.2} />; })}</g>
     </Stage>
   );
 };
@@ -247,8 +253,12 @@ const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA
   // the track follows the strikes and stops on the last sign
   // frame the sign just struck with the one before it, both whole (the view is W / zoom wide)
   const camFor = (i: number) => (i === 0 ? xs[0] - W / 2 + Math.min(300, ws[0] / 2) : (xs[i - 1] - ws[i - 1] / 2 + xs[i] + ws[i] / 2) / 2 - W / 2);
-  const ft = (t - 1.0) / beat, i0 = Math.floor(clamp(ft, 0, n - 1)), i1 = Math.min(n - 1, i0 + 1);
-  const camX = t < 1.0 ? lerp(camFor(0) - 120, camFor(0), inOut(t)) : lerp(camFor(i0), camFor(i1), inOut(clamp(ft - i0)));
+  // one continuous dolly, not a stop-start per beat: the track runs through each framing at an even pace (sampled and
+  // averaged over a beat, so it never jerks at a sign), then eases to rest on the last sign
+  const track = (f: number) => { const u = clamp(f, 0, n - 1), i = Math.floor(u), j = Math.min(n - 1, i + 1); return lerp(camFor(i), camFor(j), u - i); };
+  const ft = (t - 1.0) / beat, K = 9, eased = (n - 1) * (1 - Math.pow(1 - clamp(ft / (n - 1 + 0.6)), 1.8));
+  const camRun = Array.from({ length: K }, (_, k) => track(eased - 0.5 + k / (K - 1))).reduce((a, b) => a + b, 0) / K;
+  const camX = t < 1.0 ? lerp(camFor(0) - 120, camRun, inOut(t)) : camRun;
   return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} walker={lerp(xs[0] - 260, xs[n - 1] - ws[n - 1] / 2 - 160, clamp(t / 5.5))} />;
 };
 
