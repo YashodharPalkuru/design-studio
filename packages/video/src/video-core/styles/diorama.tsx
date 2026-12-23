@@ -304,8 +304,8 @@ const LightsOneByOne: React.FC<SceneProps> = ({ at: a = 0, sub = 'One by one, th
       <Lane t={t} lit={(i) => on(order.indexOf(i))} lamp={(i) => on(2 + i * 1.6)} temple={clamp((t - 0.3) / 0.6)} camYaw={yawOf(az)} />
       {/* a man walks home down the lane (4-frame walk at 8 fps); a child and a mother wait at their doors */}
       <Sprite tex={fig('n', NANNA, [1, 2, 3, 2][Math.floor(t * 8) % 4])} pos={[lerp(-4, 3.2, clamp(t / 5.5)), 0, 0.3]} h={2.1} yaw={yawOf(az)} lift={[0, 0.04, 0, 0.04][Math.floor(t * 8) % 4]} />
-      <Sprite tex={fig('k', KID, 0)} pos={[2.5, 0, -1.0]} h={1.5} yaw={yawOf(az)} />
-      <Sprite tex={fig('a', AMMA, 0)} pos={[6.2, 0, 0.9]} h={2.2} yaw={yawOf(az)} />
+      <Sprite tex={fig('k', KID, 0)} pos={[2.5, 0, -1.0]} h={1.5} yaw={yawOf(az)} lift={0.04 * Math.max(0, Math.sin(t * 3.4))} />
+      <Sprite tex={fig('a', AMMA, 0)} pos={[6.2, 0, 0.9]} h={2.2} yaw={yawOf(az)} lift={0.02 * Math.max(0, Math.sin(t * 2.2 + 2))} />
     </Set>
   );
 };
@@ -315,15 +315,17 @@ const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub 
   const t = useT(a), az = lerp(172, 182, inOut(t / 5.5)), lamp = clamp((t - 1.5) / 0.35);
   return (
     <Set bg="#141c30" focus={0.5} blur={5} overlay={<Dialogue name={label} text={sub} t={t} at={2.2} dur={1.8} />}>
-      <Cam az={az} elev={52} dist={17} target={[-2.4, 0.9, 1.5]} />
+      {/* the camera comes in as the match is struck: a slow push and a slight crane down to the lamp's height, so the
+          shadows swing round while we close on the family */}
+      <Cam az={az} elev={lerp(54, 48, ramp(t, 0.6, 2.6, inOut))} dist={lerp(17.5, 15.5, ramp(t, 0.6, 2.6, inOut))} target={[-2.4, lerp(0.95, 0.85, ramp(t, 0.6, 2.6, inOut)), 1.5]} />
       <Atmos fog="#232c48" near={26} far={60} />
       <Moon level={0.75} />
       <Lane t={t} lit={(i) => (i === 5 ? lamp * 0.8 : 0)} lamp={() => 0} temple={0} camYaw={yawOf(az)} />
       <TulasiKota x={-2.4} z={1.0} />
       <Practical pos={[-2.4, 1.05, 0.5]} level={lamp * 1.15} t={t} shadow range={9} />
-      <Sprite tex={fig('hero', HERO, 0)} pos={[-1.5, 0, 0.6]} h={2.1} yaw={yawOf(az)} />
-      <Sprite tex={fig('amma', AMMA, 0)} pos={[-3.5, 0, 1.4]} h={2.2} yaw={yawOf(az)} />
-      <Sprite tex={fig('kid', KID, 0)} pos={[-3.1, 0, 0.3]} h={1.5} yaw={yawOf(az)} />
+      <Sprite tex={fig('hero', HERO, 0)} pos={[-1.5, 0, 0.6]} h={2.1} yaw={yawOf(az)} lift={0.025 * Math.max(0, Math.sin(t * 2.6))} />
+      <Sprite tex={fig('amma', AMMA, 0)} pos={[-3.5, 0, 1.4]} h={2.2} yaw={yawOf(az)} lift={0.02 * Math.max(0, Math.sin(t * 2.2 + 1.3))} />
+      <Sprite tex={fig('kid', KID, 0)} pos={[-3.1, 0, 0.3]} h={1.5} yaw={yawOf(az)} lift={0.04 * Math.max(0, Math.sin(t * 3.4 + 0.5))} />
     </Set>
   );
 };
