@@ -109,10 +109,13 @@ const Town: React.FC<{ kpp: number; op: number; p: { ink: string; dim: string; g
 const HudFrame: React.FC<{ p: { ink: string; dim: string; accent: string }; lines: [string, string, string, string]; alert?: string }> = ({ p, lines, alert }) => (
   <g fontFamily={MONO} fontWeight={700} fill={p.ink} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">
     <path d="M 60 150 V 60 H 150 M 1770 60 H 1860 V 150 M 60 930 V 1020 H 150 M 1860 930 V 1020 H 1770" stroke={p.ink} strokeWidth={6} fill="none" />
-    <text x={92} y={122} fontSize={44}>{lines[0]}</text>
-    <text x={92} y={176} fontSize={40} fill={p.ink} opacity={0.72}>{lines[1]}</text>
-    <text x={1828} y={122} fontSize={44} textAnchor="end">{lines[2]}</text>
-    <text x={1828} y={176} fontSize={40} textAnchor="end">{lines[3]}</text>
+    {/* a set, like an instrument panel: the name in bold tracked caps over a hairline, the reading under it in a lighter
+        weight; the coordinates set right in a lighter weight too, so the eye reads name, then numbers */}
+    <text x={92} y={122} fontSize={44} letterSpacing={5}>{lines[0]}</text>
+    <line x1={92} x2={420} y1={140} y2={140} stroke={p.ink} strokeOpacity={0.45} strokeWidth={2} />
+    <text x={92} y={186} fontSize={40} fontWeight={400} letterSpacing={2} fill={p.ink} opacity={0.78}>{lines[1]}</text>
+    <text x={1828} y={122} fontSize={44} fontWeight={400} letterSpacing={1} textAnchor="end">{lines[2]}</text>
+    <text x={1828} y={176} fontSize={44} fontWeight={400} letterSpacing={1} textAnchor="end">{lines[3]}</text>
     {alert && <g><rect x={W / 2 - 230} y={958} width={460} height={66} fill={p.accent} /><text x={W / 2} y={1005} textAnchor="middle" fontSize={40} fill="#fff">{alert}</text></g>}
   </g>
 );
@@ -207,7 +210,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
       {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {
         const on = ramp(t, s as number, 0.3, back);
         return <g key={i} opacity={clamp(on)}><circle cx={x as number} cy={y as number} r={16 * on} fill={p.accent} /><circle cx={x as number} cy={y as number} r={34 * on} fill="none" stroke={p.ink} strokeWidth={4} />
-          <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{n as string}</text></g>;
+          <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={4} fill={p.ink} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">{n as string}</text></g>;
       })}
       {/* the count rides the line's head while it grows, then settles beside the middle of the line, on the side away
           from the place names, like a dimension on a drawing; a short tick ties it to the line */}
