@@ -6,6 +6,7 @@
 //   Low-poly World  a small faceted island seen from above that turns slowly; houses drop in one by one
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
+import { BOOK, DISPLAY, glyphs, isIndic, wrapWords } from './type.ts';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -273,11 +274,18 @@ const PanelPage: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE CHIP WA
               {i === 2 && <g><FocusLines cx={cx} cy={cy + 40} r={150} seed={Math.floor(t2 * 6)} ink={p.ink} n={90} /><text x={cx} y={cy + 110} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={260} fill={p.ink}>!</text></g>}
               {i === 3 && <g><rect x={700} y={494} width={1200} height={560} fill="url(#mp-tone)" opacity={0.5} />
                 <FocusLines cx={cx} cy={cy} r={260} seed={Math.floor(t2 * 6) + 3} ink={p.ink} n={120} />
-                {(() => { const ft = fitTitle(title, 110, 940, { family: GROT, weight: 800 }); return ft.lines.map((l, k) => <text key={k} x={cx} y={cy + 40 + (k - (ft.lines.length - 1) / 2) * ft.size} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={ft.size} fill={p.ink} stroke={p.paper} strokeWidth={16} paintOrder="stroke" transform={`rotate(-4 ${cx} ${cy})`}>{l}</text>); })()}</g>}
+                {(() => { const ft = fitTitle(title, 150, 940, { family: DISPLAY, weight: isIndic(title) ? 700 : 400 }), slam = 1 + 0.35 * (1 - easeOut(ramp(t2, 2.9, 0.25)));
+                  // slammed lettering, as the sound effects: an ink outline, a paper outline, ink letters, landing big then settling
+                  return <g transform={`translate(${cx} ${cy}) rotate(-4) scale(${slam}) translate(${-cx} ${-cy})`}>{ft.lines.map((l, k) => [[p.ink, ft.size * 0.3], [p.paper, ft.size * 0.17], [null, 0]].map(([c2, sw], j) => <text key={`${k}-${j}`} x={cx} y={cy + (k - (ft.lines.length - 1) / 2) * ft.size * 1.02} textAnchor="middle" dominantBaseline="central" fontFamily={DISPLAY} fontWeight={isIndic(title) ? 700 : 400} fontSize={ft.size} fill={c2 ? c2 as string : p.ink} stroke={(c2 as string) ?? 'none'} strokeWidth={sw as number} strokeLinejoin="round">{l}</text>))}</g>; })()}</g>}
             </g>
             <polygon points={pts} fill="none" stroke={p.ink} strokeWidth={9} />
-            {items[i] && <g transform={`translate(${Number(pts.split(' ')[0].split(',')[0]) + 24} ${Number(pts.split(' ')[0].split(',')[1]) + 24})`}>
-              <rect width={items[i].length * 24 + 40} height={72} fill={p.paper} stroke={p.ink} strokeWidth={5} /><text x={20} y={50} fontFamily={INTER} fontWeight={700} fontSize={40} fill={p.ink}>{items[i]}</text></g>}
+            {items[i] && (() => {
+              // a narration box as in the other manga scenes: serif lettering, ink border, offset ink shadow, typed on
+              const size = 42, k = isIndic(items[i]) ? 0.82 : 0.58, max = i === 1 ? 560 : 640, lines = wrapWords(items[i], Math.floor((max - 50) / (size * k)));
+              const w = Math.min(max, Math.max(...lines.map(glyphs)) * size * k + 54), h = lines.length * size * 1.25 + 34, wipe = clamp((t - 0.35 - i * 0.9) / 0.3);
+              return <g transform={`translate(${Number(pts.split(' ')[0].split(',')[0]) + 34} ${Number(pts.split(' ')[0].split(',')[1]) + 30})`}>
+                <rect x={10} y={10} width={w} height={h} fill={p.ink} /><rect width={w} height={h} fill={p.paper} stroke={p.ink} strokeWidth={6} />
+                <g style={{ clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>{lines.map((l, j) => <text key={j} x={26} y={17 + size * (1 + j * 1.25) - size * 0.12} fontFamily={BOOK} fontWeight={700} fontSize={size} fill={p.ink}>{l}</text>)}</g></g>; })()}
           </g>; })}
       </Cam>
     </Stage>
