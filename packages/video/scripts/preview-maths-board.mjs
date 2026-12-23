@@ -1,7 +1,7 @@
 // Maths board sample: stills or the whole film.
 //   node scripts/preview-maths-board.mjs --at 5,18,46     -> out/showcase/maths-board/<seconds>.png
 //   node scripts/preview-maths-board.mjs                  -> out/showcase/maths-board/lesson.mp4
-// Add --look sparkler|muggu|poster for the maths short instead (out/showcase/maths-short/<look>/).
+// Add --look night-glow|muggu|poster for the maths short instead (out/showcase/maths-short/<look>/).
 import { bundle } from './bundle.mjs';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'node:child_process';

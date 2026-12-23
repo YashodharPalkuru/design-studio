@@ -19,7 +19,7 @@ export type Look = {
   cell(x: number, y: number, size: number, v: number, a: number): void;
   finish(t: number): void;
 };
-export type LookName = 'sparkler' | 'muggu' | 'poster';
+export type LookName = 'night-glow' | 'muggu' | 'poster';
 
 export const W = 1080, H = 1920;
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
@@ -38,8 +38,8 @@ function layCaption(c: CanvasRenderingContext2D, s: string, font: (px: number) =
 const popIn = (c: CanvasRenderingContext2D, pop: number, y: number) => { const k = pop < 1 ? 0.8 + 0.2 * (1 + 1.6 * (1 - pop)) * pop + 0 : 1; c.translate(540, y); c.scale(k, k); c.translate(-540, -y); c.globalAlpha = Math.min(1, pop * 3); };
 const CAP_Y = 1420;
 
-/** Night, and every line is burning light: a Diwali sparkler. */
-export function sparkler(c: CanvasRenderingContext2D): Look {
+/** Night, and every line is light: a calm glowing line led by one bright point. */
+export function nightGlow(c: CanvasRenderingContext2D): Look {
   const COL: Record<Role, string> = { main: '#FFB03A', second: '#5FD8FF', third: '#FF5F8F', guide: '#8E7CF0', ink: '#FFF4DF' };
   const F = (px: number) => `700 ${px}px "Space Grotesk", "Inter", sans-serif`;
   const small = canvas(W / 4, H / 4), sc = small.getContext('2d')!;
@@ -68,17 +68,11 @@ export function sparkler(c: CanvasRenderingContext2D): Look {
     },
     wheel(x, y, r, i, a = 1) { if (r < 2) return; c.globalCompositeOperation = 'lighter'; c.strokeStyle = COL.guide; c.globalAlpha = a * (0.32 + 0.3 * Math.min(1, r / 200)); c.lineWidth = r > 60 ? 4 : 2.5; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.globalAlpha = a * 0.045; c.fillStyle = COL.guide; c.fill(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; },
     dot(x, y, r, role, a = 1) { c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.25, COL[role]); g.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3, 0, 7); c.fill(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; },
-    tip(x, y, t, a = 1) {
-      if (a <= 0) return; c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-      const f = Math.floor(t * 30);
-      for (let i = 0; i < 90; i++) { // short straight sparks, new every frame, some falling
-        const s = f * 90 + i, an = rnd(s) * 6.283, L = 24 + 150 * rnd(s + 0.3) ** 2.4, st = 8 + 30 * rnd(s + 0.6) * (L / 150), x0 = x + Math.cos(an) * st, y0 = y + Math.sin(an) * st, x1 = x + Math.cos(an) * L, y1 = y + Math.sin(an) * L + L * 0.12;
-        c.strokeStyle = ['#FFF2C9', '#FFC45A', '#FF8A3A'][i % 3]; c.globalAlpha = a * (0.35 + 0.65 * rnd(s + 0.9)); c.lineWidth = 1.5 + 2.5 * rnd(s + 0.2); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
-        if (L > 95) { c.lineWidth = 2; for (let k = -1; k < 2; k++) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 + Math.cos(an + k * 0.9) * 13, y1 + Math.sin(an + k * 0.9) * 13); c.stroke(); } }
-      }
-      for (let i = 0; i < 40; i++) { const life = 0.9, b = (t + i * life / 40) % life, id = Math.floor((t + i * life / 40) / life) * 40 + i, vx = (rnd(id) - 0.5) * 260, vy = -160 * rnd(id + 0.4); c.globalAlpha = a * (1 - b / life) * 0.8; c.fillStyle = '#FFB648'; c.beginPath(); c.arc(x + vx * b, y + vy * b + 520 * b * b, 3.2 * (1 - b / life) + 0.6, 0, 7); c.fill(); }
-      const g = c.createRadialGradient(x, y, 0, x, y, 90); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.18, '#FFE6A8'); g.addColorStop(1, 'rgba(255,140,40,0)'); c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, 90, 0, 7); c.fill();
-      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    tip(x, y, t, a = 1) { // a small bright point in a soft halo that breathes
+      if (a <= 0) return; const r = 62 + 6 * Math.sin(t * 5), g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(255,240,205,.95)'); g.addColorStop(0.22, 'rgba(255,196,96,.55)'); g.addColorStop(1, 'rgba(255,150,50,0)');
+      c.globalCompositeOperation = 'lighter'; c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
+      c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(x, y, 13, 0, 7); c.fill(); c.globalAlpha = 1;
     },
     fill(pts, role, a = 1) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = a * 0.16; c.fillStyle = COL[role]; path(c, pts); c.fill(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; },
     text(s, x, y, size, role, a = 1, align = 'center') { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = F(size); c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = COL[role]; c.shadowColor = COL[role]; c.shadowBlur = 18; c.fillText(s, x, y); c.restore(); },
@@ -154,4 +148,4 @@ export function poster(c: CanvasRenderingContext2D): Look {
     finish() { c.globalAlpha = 0.05; c.fillStyle = K; for (let i = 0; i < 700; i++) c.fillRect(rnd(i) * W, rnd(i + 0.5) * H, 2 + 3 * rnd(i + 0.2), 2 + 3 * rnd(i + 0.7)); c.globalAlpha = 1; },
   };
 }
-export const LOOKS: Record<LookName, (c: CanvasRenderingContext2D) => Look> = { sparkler, muggu, poster };
+export const LOOKS: Record<LookName, (c: CanvasRenderingContext2D) => Look> = { 'night-glow': nightGlow, muggu, poster };

@@ -61,8 +61,8 @@ export function Root() {
       <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
       {/* Maths board sample lesson (review only): what an eigenvector means. */}
       <Composition id="ShowcaseMathsBoard" component={MathsBoard} width={1920} height={1080} fps={30} durationInFrames={MATHS_BOARD_FRAMES} defaultProps={{ voice: true }} />
-      {/* Maths short, one story in three looks: --props='{"look":"muggu"}' (sparkler, muggu, poster). */}
-      <Composition id="ShowcaseMathsShort" component={MathsShort} width={1080} height={1920} fps={30} durationInFrames={MATHS_SHORT_FRAMES} defaultProps={{ look: 'sparkler' }} />
+      {/* Maths short, one story in three looks: --props='{"look":"muggu"}' (night-glow, muggu, poster). */}
+      <Composition id="ShowcaseMathsShort" component={MathsShort} width={1080} height={1920} fps={30} durationInFrames={MATHS_SHORT_FRAMES} defaultProps={{ look: 'night-glow' }} />
       {/* Meaning-driven motion prototype (review only): --props='{"run":"lock"}' */}
       <Composition id="ShowcaseMeaning" component={MeaningDemo} width={1920} height={1080} fps={30} durationInFrames={meaningFrames('wall')} calculateMetadata={({ props }) => ({ durationInFrames: meaningFrames(props.run ?? 'wall') })} defaultProps={{ run: 'wall', voice: true }} />
       <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{}} />
