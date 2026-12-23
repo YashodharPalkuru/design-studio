@@ -288,7 +288,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
 
 // ---------------------------------------------------------------- you-are-here
 
-const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are here', label = 'Park Street' }) => {
+const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are here', label = 'Park Street', hero }) => {
   const t = useT(at), p = usePalette(METRO_MAP, palette);
   const accent = palette?.accent ?? C.accent;
   void p;
@@ -300,6 +300,18 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id} veil={veil} above={<g>
         <g opacity={lit}><path d={seg} fill="none" stroke={C.blue} strokeWidth={LW} strokeLinecap="round" />{['Esplanade', 'Park Street', 'Maidan'].map((n) => <Dot key={n} s={find(BLUE, n)} k={1} />)}<Label s={{ ...find(BLUE, 'Esplanade'), side: 'w' }} size={66} op={1} /><Label s={{ ...find(BLUE, 'Maidan'), side: 'w' }} size={64} op={1} /></g>
+        {/* a shot's picture of the place is a print laid on the map beside the marker, opposite its name: it drops onto
+            the sheet with its shadow, a strip of tape holds it, and a pencil line ties it to the dot */}
+        {hero && (() => { const u = ramp(t, 2.55, 0.45, easeOut), pw = 440, ph = 310, px = here.at[0] - 330 - pw, py = here.at[1] + 78;
+          return u > 0 && <g opacity={clamp(u * 1.6)}>
+            <line x1={here.at[0] - 44} y1={here.at[1]} x2={px + pw + 10} y2={py + 20} stroke={C.ink} strokeWidth={5} strokeDasharray="14 10" opacity={0.7 * u} />
+            <g transform={`translate(${px + pw / 2} ${py + ph / 2}) rotate(${lerp(-9, -4, u)}) scale(${lerp(1.08, 1, u)}) translate(${-(px + pw / 2)} ${-(py + ph / 2)})`}>
+              <rect x={px + 10} y={py + 16} width={pw} height={ph + 60} fill="#000" opacity={0.18 * u} style={{ filter: 'blur(10px)' }} />
+              <rect x={px - 16} y={py - 16} width={pw + 32} height={ph + 72} fill="#fbf8f1" stroke="#d9d3c4" strokeWidth={2} />
+              <clipPath id="yah-pic"><rect x={px} y={py} width={pw} height={ph} /></clipPath>
+              <image href={hero} x={px} y={py} width={pw} height={ph} preserveAspectRatio="xMidYMid slice" clipPath="url(#yah-pic)" style={{ filter: 'saturate(0.85) contrast(1.05)' }} />
+              <rect x={px + pw / 2 - 70} y={py - 34} width={140} height={44} fill="#efe6c8" opacity={0.85} transform={`rotate(3 ${px + pw / 2} ${py - 12})`} />
+            </g></g>; })()}
         {dotOn > 0 && <g transform={`translate(${here.at[0]} ${here.at[1]})`}>
           <circle r={34 + 60 * pulse} fill="none" stroke={accent} strokeWidth={10} opacity={(1 - pulse) * 0.8} />
           <circle r={34 * dotOn} fill={accent} stroke="#ffffff" strokeWidth={10} />

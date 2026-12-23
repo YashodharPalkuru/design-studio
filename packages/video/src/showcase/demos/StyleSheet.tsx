@@ -25,6 +25,7 @@ PREVIEW_PROPS['heat-vision/heat-reveal'] = () => ({ hero: pic('heat-laptop'), va
 PREVIEW_PROPS['heat-vision/heat-compare'] = () => ({ hero: pic('heat-phone') });
 PREVIEW_PROPS['heat-vision/scan-to-heat'] = () => ({ hero: pic('heat-laptop'), title: 'LAPTOP, LID OPEN', items: ['CPU'], values: [92, 0.58, 0.55] });
 PREVIEW_PROPS['neon-sign/strike-in-sequence'] = () => ({ hero: pic('dark-engineer') });
+PREVIEW_PROPS['metro-map/you-are-here'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/grid-chapter'] = () => ({ hero: pic('swiss-tower') });
 PREVIEW_PROPS['swiss-grid/big-number'] = () => ({ hero: pic('swiss-moon') });
 PREVIEW_PROPS['dark-report/slow-push-quote'] = () => ({ images: [pic('dark-engineer')] });
