@@ -213,9 +213,9 @@ const Walker: React.FC<{ x: number; kerb: number; t: number; rim: string }> = ({
   );
 };
 
-const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number; zoom?: number; kerb?: number; x0?: number; x1?: number; walker?: number }> = ({ signs, t, camX = 0, camY = 0, zoom = 1, kerb = 760, x0 = -400, x1 = 3600, walker }) => {
+const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number; zoom?: number; kerb?: number; x0?: number; x1?: number; walker?: number; extra?: React.ReactNode }> = ({ signs, t, camX = 0, camY = 0, zoom = 1, kerb = 760, x0 = -400, x1 = 3600, walker, extra }) => {
   const near = walker === undefined ? undefined : signs.reduce((b, s) => { const L = (q: Sign) => (typeof q.lit === 'number' ? q.lit : 0.5); return Math.abs(s.x - walker) * (1.2 - L(s)) < Math.abs(b.x - walker) * (1.2 - L(b)) ? s : b; }, signs[0]);
-  const world = (<><Facade x0={x0} x1={x1} kerb={kerb} />{signs.map((s, i) => <SignBoard key={i} s={s} />)}
+  const world = (<><Facade x0={x0} x1={x1} kerb={kerb} />{extra}{signs.map((s, i) => <SignBoard key={i} s={s} />)}
     {walker !== undefined && near && <Walker x={walker} kerb={kerb} t={t} rim={near.color} />}</>);
   return (
     <Stage bg={N.night}>
@@ -238,8 +238,30 @@ const Street: React.FC<{ signs: Sign[]; t: number; camX?: number; camY?: number;
 
 const boardW = (text: string, h: number, fig?: string) => tubeWidth(text, h) + (fig ? h * 1.6 : 0) + 120;
 
+/** A backlit lightbox poster on the wall: the shot's picture behind diffused glass in a metal frame, spilling warm light
+ *  onto the brick (and so into the wet street below). `on` takes it from a dim box to fully lit. */
+const Lightbox: React.FC<{ href: string; x: number; y: number; w: number; h: number; on: number; t: number }> = ({ href, x, y, w, h, on, t }) => {
+  const lit = on * (0.94 + 0.06 * Math.sin(t * 37) * Math.sin(t * 5.3));
+  return (
+    <g>
+      <defs><filter id="nn-lb-spill" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={60} /></filter>
+        <clipPath id="nn-lb-clip"><rect x={x - w / 2} y={y - h / 2} width={w} height={h} /></clipPath></defs>
+      <rect x={x - w / 2 - 40} y={y - h / 2 - 40} width={w + 80} height={h + 80} fill="#ffe2b8" opacity={0.32 * lit} filter="url(#nn-lb-spill)" style={{ mixBlendMode: 'screen' }} />
+      <rect x={x - w / 2 - 18} y={y - h / 2 - 18} width={w + 36} height={h + 36} fill="#17191e" stroke="#3a3d44" strokeWidth={6} />
+      <g clipPath="url(#nn-lb-clip)">
+        <rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill="#0d0e12" />
+        <image href={href} x={x - w / 2} y={y - h / 2} width={w} height={h} preserveAspectRatio="xMidYMid slice" opacity={0.25 + 0.75 * lit} style={{ filter: `brightness(${0.55 + 0.6 * lit}) saturate(1.1)` }} />
+        {/* diffused glass: a soft bright core where the tubes sit behind it, and a cool streak of reflected street light */}
+        <rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill="#fff6e6" opacity={0.10 * lit} style={{ mixBlendMode: 'screen' }} />
+        <path d={`M ${x - w / 2} ${y - h / 2 + h * 0.15} L ${x - w / 2 + w * 0.35} ${y - h / 2} L ${x - w / 2 + w * 0.47} ${y - h / 2} L ${x - w / 2} ${y - h / 2 + h * 0.3} Z`} fill="#c8d6e8" opacity={0.08} />
+      </g>
+      <rect x={x - 8} y={y + h / 2 + 18} width={16} height={60} fill="#121419" />
+    </g>
+  );
+};
+
 /** Strike in sequence: the camera tracks along the facade; one sign strikes per beat; the last (hero) holds lit. */
-const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA', 'BOOKS', 'RADIO', 'CYCLES', 'HOME'] }) => {
+const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA', 'BOOKS', 'RADIO', 'CYCLES', 'HOME'], hero: pic }) => {
   const t = useT(at), hero = heroOf(palette), n = Math.min(items.length, 6), beat = 0.55, kerb = 720, zoom = 0.86;
   const gases = [N.red, N.blue, N.pink, N.red, N.blue], figs = ['cup', 'book', 'bulb', 'arrow', 'heart'];
   const hs = items.slice(0, n).map((_, i) => (i === n - 1 ? 150 : 104));
@@ -259,7 +281,11 @@ const StrikeInSequence: React.FC<SceneProps> = ({ palette, at = 0, items = ['TEA
   const ft = (t - 1.0) / beat, K = 9, eased = (n - 1) * (1 - Math.pow(1 - clamp(ft / (n - 1 + 0.6)), 1.8));
   const camRun = Array.from({ length: K }, (_, k) => track(eased - 0.5 + k / (K - 1))).reduce((a, b) => a + b, 0) / K;
   const camX = t < 1.0 ? lerp(camFor(0) - 120, camRun, inOut(t)) : camRun;
-  return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} walker={lerp(xs[0] - 260, xs[n - 1] - ws[n - 1] / 2 - 160, clamp(t / 5.5))} />;
+  // a shot's picture hangs as a backlit poster high on the wall over the last two signs, in the final framing; it
+  // glows dim as the track arrives and comes fully on with the last sign
+  const lbX = n > 1 ? (xs[n - 2] - ws[n - 2] / 2 + xs[n - 1] + ws[n - 1] / 2) / 2 : xs[0], lastAt = 1.0 + (n - 1) * beat;
+  const extra = pic ? <Lightbox href={pic} x={lbX - 70} y={108} w={370} h={206} on={lerp(0.25, 1, strikeLit(t, lastAt + 0.15))} t={t} /> : undefined;
+  return <Street signs={signs} t={t} camX={camX} kerb={kerb} zoom={zoom} x0={-800} x1={xs[n - 1] + 1600} walker={lerp(xs[0] - 260, xs[n - 1] - ws[n - 1] / 2 - 160, clamp(t / 5.5))} extra={extra} />;
 };
 
 /** Crack and drain: a full sign lit; a flash and a gap in the tube; it pales; the glow retreats one section per beat. */
