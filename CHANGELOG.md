@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.38 (2026-12-23)
+
+@studio/video-core 0.22.38.
+
+Also released: @studio/video-math 0.22.38, @studio/video-geo 0.22.38.
+
+### Changed
+- Orbit View HUD: a type hierarchy for its readouts
+
 ## video 0.22.37 (2026-12-23)
 
 @studio/video-core 0.22.37.
