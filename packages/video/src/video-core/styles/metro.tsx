@@ -235,7 +235,11 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
   const tr = track(GREEN), esp = distOf(tr, [1100, 1060]), start = distOf(tr, [880, 1060]) - 40;
   const head = lerp(start, esp, ramp(t, 0, 2.0, (u) => 1 - Math.pow(1 - clamp(u), 2)));
   const fall = ramp(t, 2.0, 0.4, (u) => clamp(u) ** 2), ring = clamp((t - 2.4) / 0.9);
-  const cam: MCam = { x: 1060 + 10 * t, y: 1080, z: 1.32 + 0.01 * t, tilt: 32, rot: -8, focus: 0.55, blur: 5 };
+  // the camera rides with the line as it is drawn, then the capsule's drop lands as a small jolt (a quick push in that
+  // settles), and the sheet keeps easing toward a flatter view while the callout reads
+  const follow = ramp(t, 0, 2.0, inOut), jolt = t > 2.0 ? Math.sin(Math.PI * clamp((t - 2.0) / 0.5)) * Math.exp(-3 * Math.max(0, t - 2.25)) : 0;
+  const cam: MCam = { x: lerp(990, 1080, follow) + 8 * t, y: lerp(1095, 1080, follow), z: lerp(1.26, 1.33, follow) + 0.05 * jolt + 0.006 * t,
+    tilt: lerp(37, 30, ramp(t, 0, 3.2, inOut)), rot: lerp(-10, -7, ramp(t, 0, 4, inOut)), focus: 0.55, blur: 5 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
