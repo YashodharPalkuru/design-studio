@@ -6,7 +6,7 @@
 // The preview passes six NASA photographs of Robert Goddard's rocket work (public/styles-preview/archive/CREDITS.md).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
-import { W, H, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { ARCHIVE_TABLE } from './inside.tsx';
 
 const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
@@ -193,7 +193,8 @@ const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['1
   useScans(images ?? []);
   // the cards hold the top of the frame, so the prints sit below them, whole
   const a = obj(images, 'msfc-9132833', 1150, 1500, 1100, { rot: -2 }), b = obj(images, 'gsfc-e002224', 2450, 1500, 1100, { rot: 2 });
-  const cam: Cam = { x: 1800 + 6 * t, y: 1100, z: 0.5 + 0.004 * t };
+  // a slow handheld push across the table, then it leans toward the surviving record as the other is struck
+  const cam: Cam = { x: 1800 + 14 * t - 160 * ramp(t, 3.6, 1.2, inOut) + 6 * Math.sin(t * 1.3), y: 1100 + 5 * Math.sin(t * 0.9), z: 0.5 + 0.008 * t };
   // 0-1 s two cards slide in from their objects' leaders; held while both are read; 3.6-4.1 s the wrong one is
   // struck through in orange; hold on the survivor.
   const inA = ramp(t, 0.2, 0.8, inOut), inB = ramp(t, 0.45, 0.8, inOut), strike = ramp(t, 3.6, 0.5, inOut);
@@ -242,10 +243,18 @@ const TableIndex: React.FC<SceneProps> = ({ palette, at = 0, images, title = 'Go
         <Defs />
         <g transform={camT(cam)}>
           <Table light={1 - 0.75 * dimT} />
-          {rows.map((r, i) => <Scan key={i} o={r.o} id={`ti-${i}`} dim={i === rows.length - 1 ? 1 : 1 - 0.7 * dimT} />)}
+          {rows.map((r, i) => {
+            // each print lifts off the light box while its tag flies to the index, its shadow spreading, then settles
+            const lift = Math.sin(Math.PI * ramp(t, 1.5 + i * 0.45, 0.65, inOut)), k = 1 + 0.06 * lift;
+            return <g key={i} transform={`translate(${r.o.x} ${r.o.y}) scale(${k}) rotate(${-1.5 * lift}) translate(${-r.o.x} ${-r.o.y})`}>
+              {lift > 0.01 && <rect x={r.o.x - r.o.w / 2 + 30 * lift} y={r.o.y - r.o.h / 2 + 40 * lift} width={r.o.w} height={r.o.h} fill="#000" opacity={0.35 * lift} filter="url(#at-shadow)" />}
+              <Scan o={r.o} id={`ti-${i}`} dim={i === rows.length - 1 ? 1 : 1 - 0.7 * dimT} />
+            </g>;
+          })}
         </g>
         <rect x={LX - 50} y={LY - 150} width={W - LX + 30} height={RH * rows.length + 200} rx={12} fill={C.plate} opacity={0.93 * ramp(t, 1.3, 0.4)} />
-        <text x={LX} y={LY - 66} fontFamily={MONO} fontSize={42} fill={C.paperWhite} opacity={ramp(t, 1.4, 0.4) * 0.75}>{`INDEX · ${title.toUpperCase()}`}</text>
+        {/* a long archive name shrinks, then takes two lines growing up inside the panel */}
+        <FitLines text={`INDEX · ${title.toUpperCase()}`} x={LX} y={LY - 66} size={42} maxW={W - LX - 50} family={MONO} fill={C.paperWhite} opacity={ramp(t, 1.4, 0.4) * 0.75} />
         {rows.map((r, i) => {
           const fly = ramp(t, 1.6 + i * 0.45, 0.45, inOut), [ox, oy] = S(r.o.x - r.o.w / 2, r.o.y + r.o.h / 2 + 40);
           const x = lerp(ox, LX + 40, fly), y = lerp(oy, LY + i * RH + 40, fly), on = clamp((t - 1.5 - i * 0.45) * 4);
