@@ -51,7 +51,7 @@ const PhotoToPoints: React.FC<SceneProps> = ({ palette, at = 0, label = 'SHADED 
   // 2.9-4.4 s the camera cranes down to a low oblique so the points stand up; hold.
   const scan = ramp(t, 1.2, 2.0, (u) => clamp(u)), crane = ramp(t, 2.9, 1.5, inOut);
   const frontX = lerp(-0.5, f.kmX + 0.5, scan);
-  const cam = { target: [cx, 0.5, cz] as [number, number, number], dist: lerp(lerp(30, 28, ramp(t, 0, 1.2)), 22, crane), yaw: lerp(0, -28, crane), pitch: lerp(89.6, 32, crane), fov: 34 };
+  const cam = { target: [cx, 0.5, cz] as [number, number, number], dist: lerp(lerp(29, 26.5, ramp(t, 0, 2.9, inOut)), 22, crane), yaw: lerp(lerp(4, 0, ramp(t, 0, 2.9, inOut)), -28, crane) - 6 * ramp(t, 4.4, 1.2, inOut), pitch: lerp(89.6, 32, crane), fov: 34 };
   const view = viewOf(cam), sun = sunDir(315, 35);
   const layers: Layer[] = [
     { kind: 'surface', grey: 1, axis: [-1, 0], front: -frontX, land: ['#6d6d6d', '#a7a7a7', '#e2e2e2'] },
@@ -83,7 +83,7 @@ const CanopyPeel: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault vall
   // just above the valley floor; 4.1-5 s the valley it leaves lights up along its length and its name lands.
   const top = f.max, stop = 560, step = clamp(Math.floor((t - 1) / 0.5) + 1, 0, 6), sub = clamp(((t - 1) % 0.5) / 0.18);
   const plane = t < 1 ? top + 20 : lerp(top - ((top - stop) * (step - 1)) / 6, top - ((top - stop) * step) / 6, inOut(sub));
-  const cam = { target: [f.kmX * 0.56, 0.5, f.kmZ * 0.5] as [number, number, number], dist: 27 - 2 * ramp(t, 0, 5, (u) => clamp(u)), yaw: -32, pitch: 36, fov: 34 };
+  const cam = { target: [f.kmX * 0.56, 0.5, f.kmZ * 0.5] as [number, number, number], dist: 27 - 2.5 * ramp(t, 0, 5, inOut), yaw: lerp(-42, -24, ramp(t, 0, 5, inOut)), pitch: lerp(39, 34, ramp(t, 0, 5, inOut)), fov: 34 };
   const view = viewOf(cam), sun = sunDir(315, 35);
   const lit = ramp(t, 4.1, 0.8, (u) => clamp(u)), part = upTo(route, total * lit);
   const ruler = (m: number) => lerp(H - 170, 250, (m - f.min) / (top - f.min));
