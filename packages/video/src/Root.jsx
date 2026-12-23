@@ -6,8 +6,6 @@ import { StoryVideo, calculateStoryMetadata } from './showcase/StoryVideo.tsx';
 import demo from './showcase/stories/demo.json';
 import { MotionReel, REEL_FRAMES } from './showcase/demos/MotionReel.tsx';
 import { MathDemo, MATH_DEMO_FRAMES } from './showcase/demos/MathDemo.tsx';
-import { MathsShort, MATHS_SHORT_FRAMES } from './showcase/demos/maths-short/MathsShort.tsx';
-import { MathsBoard, MATHS_BOARD_FRAMES } from './showcase/demos/MathsBoard.tsx';
 import { CaptionPreview, calculateCaptionPreview } from './showcase/demos/CaptionsPreview.tsx';
 import { IconSheet } from './showcase/demos/IconSheet.tsx';
 import { GroundSheet } from './showcase/demos/GroundSheet.tsx';
@@ -46,7 +44,7 @@ export function Root() {
       <Still id="ShowcaseGround" component={GroundSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseMedia" component={MediaSheet} width={1920} height={1080} defaultProps={{ ground: 'paper' }} />
       <Still id="ShowcaseLayout" component={LayoutSheet} width={1920} height={1080} defaultProps={{ layout: 'split' }} />
-      <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter' }} />
+      <Composition id="ShowcaseStyle" component={StyleSheet} width={1920} height={1080} fps={30} durationInFrames={STYLE_FRAMES} defaultProps={{ demo: 'swiss-grid/grid-chapter', tall: false }} calculateMetadata={({ props }) => (props.tall ? { width: 1080, height: 1920 } : {})} />
       <Composition id="ShowcaseAllStyles" component={AllStyles} width={1920} height={1080} fps={30} durationInFrames={ALL_FRAMES} defaultProps={{}} />
       <Composition id="ShowcaseStyleDemo" component={StyleDemo} width={1920} height={1080} fps={30} durationInFrames={demoFrames('comic')} defaultProps={{ style: 'comic' }} calculateMetadata={({ props }) => ({ durationInFrames: demoFrames(props.style) })} />
       <Composition id="ShowcaseStyleReel" component={StyleReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{ flat: false }} calculateMetadata={({ props }) => ({ durationInFrames: props.flat ? FLAT_FRAMES : REEL_FRAMES })} />
@@ -59,10 +57,6 @@ export function Root() {
       {/* video-core motion presets + caption styles (review only). --props='{"lang":"te","style":"build"}' */}
       {/* Maths animation prototype (review only): equations, step transforms, graph, camera. */}
       <Composition id="ShowcaseMath" component={MathDemo} width={1920} height={1080} fps={30} durationInFrames={MATH_DEMO_FRAMES} defaultProps={{ ground: 'ink' }} />
-      {/* Maths board sample lesson (review only): what an eigenvector means. */}
-      <Composition id="ShowcaseMathsBoard" component={MathsBoard} width={1920} height={1080} fps={30} durationInFrames={MATHS_BOARD_FRAMES} defaultProps={{ voice: true }} />
-      {/* Maths short, one story in three looks: --props='{"look":"muggu"}' (night-glow, muggu, poster). */}
-      <Composition id="ShowcaseMathsShort" component={MathsShort} width={1080} height={1920} fps={30} durationInFrames={MATHS_SHORT_FRAMES} defaultProps={{ look: 'night-glow' }} />
       {/* Meaning-driven motion prototype (review only): --props='{"run":"lock"}' */}
       <Composition id="ShowcaseMeaning" component={MeaningDemo} width={1920} height={1080} fps={30} durationInFrames={meaningFrames('wall')} calculateMetadata={({ props }) => ({ durationInFrames: meaningFrames(props.run ?? 'wall') })} defaultProps={{ run: 'wall', voice: true }} />
       <Composition id="ShowcaseMotion" component={MotionReel} width={1920} height={1080} fps={30} durationInFrames={REEL_FRAMES} defaultProps={{}} />
