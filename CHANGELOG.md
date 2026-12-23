@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.3 (2026-12-24)
+
+@studio/video-core 0.23.3.
+
+Also released: @studio/video-math 0.23.3, @studio/video-geo 0.23.3.
+
+### Changed
+- Spy Opener agent: trench coat cut into the silhouette, flapping back skirt
+
 ## video 0.23.2 (2026-12-24)
 
 @studio/video-core 0.23.2.
