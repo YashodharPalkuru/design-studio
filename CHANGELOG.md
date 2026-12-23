@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.51 (2026-12-24)
+
+@studio/video-core 0.22.51.
+
+Also released: @studio/video-math 0.22.51, @studio/video-geo 0.22.51.
+
+### Changed
+- Archive Desk type: leaders stop under date cards, caption on a plate, index rows fit their panel
+
 ## video 0.22.50 (2026-12-23)
 
 @studio/video-core 0.22.50.
