@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.45 (2026-12-23)
+
+@studio/video-core 0.22.45.
+
+Also released: @studio/video-math 0.22.45, @studio/video-geo 0.22.45.
+
+### Changed
+- Word Flash: the cel figure gets a shaded face, jacket folds and a red rim light
+
 ## video 0.22.44 (2026-12-23)
 
 @studio/video-core 0.22.44.
