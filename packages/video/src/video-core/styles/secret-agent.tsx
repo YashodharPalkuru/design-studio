@@ -76,8 +76,14 @@ export const cutWordWidth = (text: string, size: number) => (latin(text) ? text.
 const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: boolean; scarf?: string; gap: string; facing?: 1 | -1; hat?: boolean; t?: number }> = ({ x, y, s = 1, phase = 0, run = true, scarf, gap, facing = 1, hat = true, t = 0 }) => {
   const f = Math.floor(phase * 8) % 8, a = (f / 8) * Math.PI * 2;
   const sw = run ? 1 : 0.15;
-  const th1 = Math.sin(a) * 38 * sw, th2 = -th1, kn1 = (Math.cos(a) > 0 ? 50 : 12) * sw, kn2 = (Math.cos(a) < 0 ? 50 : 12) * sw;
-  const ar1 = -Math.sin(a) * 45 * sw, ar2 = -ar1, bob = run ? Math.abs(Math.cos(a)) * 10 : 0, lean = run ? 15 : 3;
+  void a;
+  // A keyed run cycle on eights, like a cut-out animator would pose it: contact, down, push, toe-off, a flight with the
+  // back heel kicked high, recovery, passing and reach. The far leg runs four keys behind; arms swing against the legs
+  // with the elbow tucked on the forward swing, and the body drops on the down key and rises in flight.
+  const TH = [-44, -22, 6, 30, 26, -4, -38, -54], KN = [10, 34, 18, 14, 92, 112, 70, 24], BOB = [4, 0, 6, 12, 16, 12, 6, 4];
+  const g = (k: number) => (f + k) % 8;
+  const th1 = TH[g(0)] * sw, th2 = TH[g(4)] * sw, kn1 = (run ? KN[g(0)] : 12), kn2 = (run ? KN[g(4)] : 12);
+  const ar1 = -th2 * 1.15 * sw, ar2 = -th1 * 1.15 * sw, bob = run ? BOB[f] : 0, lean = run ? 10 + (f % 4 === 1 ? 3 : 0) : 3;
   const I = SA.ink;
   const leg = (th: number, kn: number) => (
     <g transform={`rotate(${th} 0 -205)`}>
@@ -88,7 +94,7 @@ const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: 
   const arm = (r: number, front: boolean) => (
     <g transform={`rotate(${r} 0 -338)`}>
       <path d="M -12 -342 L 12 -342 L 9 -262 L -9 -262 Z" fill={I} />
-      <g transform={`rotate(${-30 - Math.abs(r) * 0.4} 0 -264)`}><path d="M -9 -266 L 9 -266 L 6 -196 L 0 -176 L -6 -196 Z" fill={I} /></g>
+      <g transform={`rotate(${-24 - (r < 0 ? Math.abs(r) * 1.1 : Math.abs(r) * 0.2)} 0 -264)`}><path d="M -9 -266 L 9 -266 L 6 -196 L 0 -176 L -6 -196 Z" fill={I} /></g>
       {front && <path d="M -10 -340 L 10 -338" stroke={gap} strokeWidth={2.5} />}
     </g>
   );
