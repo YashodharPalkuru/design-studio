@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.22.39 (2026-12-23)
+
+@studio/video-core 0.22.39.
+
+Also released: @studio/video-math 0.22.39, @studio/video-geo 0.22.39.
+
+### Changed
+- Neon Sign: strike-in-sequence on one continuous dolly; rain in front of the street scenes
+
 ## video 0.22.38 (2026-12-23)
 
 @studio/video-core 0.22.38.
