@@ -84,7 +84,7 @@ const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: 
   const g = (k: number) => (f + k) % 8;
   const th1 = TH[g(0)] * sw, th2 = TH[g(4)] * sw, kn1 = (run ? KN[g(0)] : 12), kn2 = (run ? KN[g(4)] : 12);
   const ar1 = -th2 * 1.15 * sw, ar2 = -th1 * 1.15 * sw, bob = run ? BOB[f] : 0, lean = run ? 10 + (f % 4 === 1 ? 3 : 0) : 3;
-  const I = SA.ink;
+  const I = SA.ink, flap = run ? BOB[f] * 0.9 + 4 : 2;
   const leg = (th: number, kn: number) => (
     <g transform={`rotate(${th} 0 -205)`}>
       <path d="M -17 -212 L 17 -212 L 13 -110 L -13 -110 Z" fill={I} />
@@ -104,7 +104,14 @@ const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: 
           {arm(ar2, false)}{leg(th2, kn2)}
           {scarf && <path d={`M 10 -378 L ${sc.join(' L ')} L ${-20 - 5 * 26 - 10} ${-350 + 12} L ${-20} -360 Z`} fill={scarf} />}
           {leg(th1, kn1)}
+          {/* the coat's back skirt flares and flaps with the stride */}
+          <path d={`M -40 -236 L ${-58 - flap} -150 L ${-74 - flap * 1.6} ${-160 + flap * 0.4} L -46 -240 Z`} fill={I} />
           <path d="M -34 -352 Q 0 -366 30 -352 L 38 -230 L 50 -150 L 18 -156 L -10 -150 L -54 -146 L -42 -230 Z" fill={I} />
+          {/* cut lines in the paper: a turned-up collar, the lapel, the belt and buckle, the coat's front edge */}
+          <path d="M -20 -362 L -34 -390 L -6 -372 Z" fill={I} />
+          <path d="M -12 -358 L 6 -316 L 22 -354" fill="none" stroke={gap} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d="M -41 -246 L 36 -246" stroke={gap} strokeWidth={3} /><rect x={4} y={-253} width={14} height={14} fill="none" stroke={gap} strokeWidth={2.5} />
+          <path d="M 8 -316 L 14 -246 M 14 -238 L 24 -156" stroke={gap} strokeWidth={2.5} />
           <path d="M -18 -360 L 14 -360 L 12 -378 L -16 -378 Z" fill={I} />
           <path d="M -24 -400 Q -26 -434 2 -436 Q 28 -434 26 -404 L 30 -396 L 22 -392 Q 18 -374 -2 -372 Q -22 -374 -24 -400 Z" fill={I} />
           {hat && <path d="M -46 -420 Q 0 -428 46 -418 L 44 -412 L 26 -414 Q 26 -452 0 -456 Q -24 -452 -24 -416 L -46 -414 Z" fill={I} />}
