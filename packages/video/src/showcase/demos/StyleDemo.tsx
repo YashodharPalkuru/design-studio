@@ -21,7 +21,7 @@ export const DEMO_ORDER: Record<string, string[]> = {
   'holo-spec': ['hud-scan', 'target-lock', 'local-explode', 'spec-panels', 'rolling-value', 'version-swap'],
   'screen-walkthrough': ['browser-walk', 'terminal-type', 'state-takeover', 'spotlight-freeze'], // the scenes number their steps 1-4
   'blueprint-cutaway': ['spec-sheet', 'cutaway-callouts', 'ruler-at-scale', 'layer-lift'], // kettle first, then the phone
-  'night-glow': ['wheels-write', 'circle-wave', 'formula-turns', 'slices-unroll', 'square-split', 'number-turn', 'slope-zoom', 'waves-paint'], // the format's own order: wow, look inside, the click, more ideas, where it is used
+  'night-glow': ['wheels-write', 'circle-wave', 'formula-turns', 'slices-unroll', 'square-split', 'number-turn', 'slope-zoom', 'speed-dial', 'tiny-steps', 'strips-add', 'waves-paint'], // the format's own order: wow, look inside, the click, more ideas, where it is used
   comic: ['reading-row', 'side-by-side', 'ink-count', 'big-word'],
   'dark-report': ['date-stamp', 'radar-find', 'slow-push-quote'], // the place and year, what was found, what it meant
   'heat-vision': ['scan-to-heat', 'heat-reveal', 'heat-compare'], // see it plainly, see its heat, then measure two

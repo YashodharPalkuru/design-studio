@@ -198,4 +198,7 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'night-glow', id: 'waves-paint', title: 'Waves paint', fits: 'a photo or a picture built up from simple waves: where the maths is used', intents: ['reveal', 'count'], seconds: 5 },
   { family: 'numbers', style: 'night-glow', id: 'number-turn', title: 'Number turn', fits: 'minus times minus, or the square root of minus one, as turns on the number line', intents: ['cause', 'focus'], seconds: 5.5, hits: [1.95, 3.4] },
   { family: 'numbers', style: 'night-glow', id: 'slope-zoom', title: 'Slope zoom', fits: 'slope at a point: a curve that turns straight when you zoom in', intents: ['focus', 'reveal'], seconds: 6, hits: [3.5] },
+  { family: 'numbers', style: 'night-glow', id: 'speed-dial', title: 'Speed dial', fits: 'how fast something goes right now: a glowing speedometer', intents: ['establish', 'focus'], seconds: 5, hits: [2.1] },
+  { family: 'numbers', style: 'night-glow', id: 'tiny-steps', title: 'Tiny steps', fits: 'the rate at one moment: the same triangle over a smaller and smaller step until the answer settles', intents: ['cause', 'count'], seconds: 7.5, hits: [1.2, 3, 4.6, 6] },
+  { family: 'numbers', style: 'night-glow', id: 'strips-add', title: 'Strips add up', fits: 'a total of something that keeps changing: thin strips under a line, added', intents: ['cause', 'count'], seconds: 7, hits: [1.4, 3.4, 5] },
 );
