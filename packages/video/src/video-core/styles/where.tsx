@@ -129,7 +129,9 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
   const lon0 = lerp(lon - 75, lon, turn), lat0 = lerp(lat - 20, lat, turn);
   const steps: [number, number][] = [[1.9, 4200], [2.9, 42000], [3.9, 900000]];
   let logR = Math.log(380), moving = 0;
-  for (const [s, r] of steps) { const u = ramp(t, s, 0.75, inOut); if (u <= 0) break; logR = lerp(logR, Math.log(r), u); if (u < 1) moving = Math.sin(u * Math.PI); }
+  // each step is a lens snap: it lands a touch past its mark and settles back (a third of a back-ease mixed into the in-out)
+  const snapEase = (x: number) => lerp(inOut(x), back(x), 0.35);
+  for (const [s, r] of steps) { const lin = clamp((t - s) / 0.75), u = lin <= 0 ? 0 : lin >= 1 ? 1 : snapEase(lin); if (lin <= 0) break; logR = lerp(logR, Math.log(r), u); if (lin < 1) moving = Math.sin(lin * Math.PI); }
   const R = Math.exp(logR), pr = ortho(lon0, lat0, R), kpp = 6371 / R;
   // with a real picture the soft ground stays under it all the way down (the picture is the town), so the dive never shows a bare grid
   const real = images.length > 0, landOp = real ? 1 : 1 - clamp((R - 30000) / 30000), townOp = real ? 0 : clamp((R - 20000) / 60000);
@@ -165,6 +167,10 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
           <foreignObject x={W / 2 - pw / 2} y={H / 2 - ph / 2} width={pw} height={ph}><Img src={images[images.length - 1]} style={{ ...st, WebkitMaskImage: mask, maskImage: mask }} /></foreignObject>
           {sq > 0 && <foreignObject x={W / 2 - pw / 2} y={H / 2 - ph / 2} width={pw} height={ph} opacity={sq}><Img src={images[images.length - 1]} style={st} /></foreignObject>}</g>; })()}
       {moving > 0.25 && <rect width={W} height={H} fill={p.ink} opacity={moving * 0.06} />}
+      {/* while a step is moving, the frame streaks outward from the centre like a fast zoom, strongest mid-move */}
+      {moving > 0.05 && <g stroke={p.ink} strokeLinecap="round" opacity={0.28 * moving}>{Array.from({ length: 48 }, (_, i) => {
+        const a = (i / 48) * Math.PI * 2 + rnd(i * 3) * 0.12, r0 = 300 + rnd(i * 5) * 260, len = (120 + rnd(i * 7) * 220) * moving;
+        return <line key={i} x1={W / 2 + Math.cos(a) * r0} y1={H / 2 + Math.sin(a) * r0} x2={W / 2 + Math.cos(a) * (r0 + len)} y2={H / 2 + Math.sin(a) * (r0 + len)} strokeWidth={2 + rnd(i * 9) * 2} />; })}</g>}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${lerp(2.4, 1, lock)})`} opacity={clamp(lock)} stroke={p.accent} strokeWidth={6} fill="none">
         <circle r={78} />
         <path d="M -140 0 H -92 M 92 0 H 140 M 0 -140 V -92 M 0 92 V 140" />
