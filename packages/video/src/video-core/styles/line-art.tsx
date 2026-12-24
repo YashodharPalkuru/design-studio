@@ -56,6 +56,12 @@ const Stage: React.FC<{ bg: string; zoom?: number; cx?: number; cy?: number; chi
       </defs>
       <rect width={W} height={H} fill="url(#la-lift)" />
       <rect width={W} height={H} filter="url(#la-grain)" />
+      {/* a drafting board: a faint 60 px construction grid and corner crop marks, so the plain black reads as a sheet
+          being drawn on rather than an empty screen */}
+      <defs><pattern id="la-grid" width={60} height={60} patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="#fff" strokeOpacity={0.035} strokeWidth={2} /></pattern></defs>
+      <rect width={W} height={H} fill="url(#la-grid)" />
+      {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) =>
+        <path key={i} d={`M ${x} ${y + sy * 44} L ${x} ${y} L ${x + sx * 44} ${y}`} fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={3} />)}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-cx} ${-cy})`}>{children}</g>{fixed}
     </svg>
   </AbsoluteFill>
