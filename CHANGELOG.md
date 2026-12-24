@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.8 (2026-12-25)
+
+@studio/video-core 0.24.8.
+
+Also released: @studio/video-math 0.24.8, @studio/video-geo 0.24.8.
+
+### Changed
+- Map Story line-ignites: the camera settles closer and lower so the traced valley fills the frame
+
 ## video 0.24.7 (2026-12-25)
 
 @studio/video-core 0.24.7.
