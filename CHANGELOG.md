@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.6 (2026-12-25)
+
+@studio/video-core 0.24.6.
+
+Also released: @studio/video-math 0.24.6, @studio/video-geo 0.24.6.
+
+### Changed
+- Line Art: the board becomes a drafting sheet (faint construction grid, corner crop marks)
+
 ## video 0.24.5 (2026-12-25)
 
 @studio/video-core 0.24.5.
