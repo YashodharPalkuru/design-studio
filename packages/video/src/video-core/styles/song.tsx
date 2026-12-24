@@ -1,63 +1,15 @@
 // Song styles: a voice's own notes as the picture, for music lessons and songs. Dusk River writes the sung pitch as a
 // line of light over a temple tank; Muggu draws a rice-flour floor drawing, one petal for each note. The scenery is a
 // canvas (painted once, then moved), the letters are text. Every scene draws from the song's clock (song-notes.ts).
-import React, { useLayoutEffect, useMemo, useRef } from 'react';
-import { AbsoluteFill, useVideoConfig } from 'remotion';
-import { W, H, clamp, inOut, back, lerp, rnd, useT, type Look, type SceneProps } from './shared.tsx';
-import { DEMO_SONG, ENGLISH, TELUGU, notesIn, petals, scoreOf, type Score, type Song, type SongNote } from './song-notes.ts';
+import React, { useMemo } from 'react';
+import { AbsoluteFill } from 'remotion';
+import { W, H, clamp, inOut, back, lerp, rnd, type Look, type SceneProps } from './shared.tsx';
+import { Canvas, EN, glow, lamp, layer, Letter, Letters, TAU, TE, useSong, type Ctx } from './song-canvas.tsx';
+import { notesIn, petals, type Score, type SongNote } from './song-notes.ts';
 
-const TE = '"Ramabhadra", "Noto Sans Telugu", sans-serif', EN = '"Tiro Telugu", "Noto Serif", serif';
-const TAU = Math.PI * 2;
-type Ctx = CanvasRenderingContext2D;
 
 export const DUSK_RIVER: Look = { id: 'dusk-river', title: 'Dusk River', palette: { ground: '#171038', ground2: '#b23f5c', ink: '#fffaf0', paper: '#ffc078', accent: '#ffb040', dim: '#3a1846' }, fonts: { display: TE, text: EN, mono: EN }, feel: { ease: 'in-out', maxSpeed: 430 } };
 export const MUGGU: Look = { id: 'muggu', title: 'Muggu', palette: { ground: '#7d3220', ground2: '#3a0f0a', ink: '#fff7e6', paper: '#f2b632', accent: '#ffd890', dim: '#ffe0a6' }, fonts: { display: TE, text: EN, mono: EN }, feel: { ease: 'out', maxSpeed: 300 } };
-
-// ---------------------------------------------------------------- canvas plumbing
-const Canvas: React.FC<{ draw: (c: Ctx) => void }> = ({ draw }) => {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => { const c = ref.current?.getContext('2d'); if (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); draw(c); } });
-  return <canvas ref={ref} width={W} height={H} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />;
-};
-const layers = new Map<string, HTMLCanvasElement>();
-/** A picture painted once and kept. */
-const layer = (key: string, w: number, h: number, paint: (c: Ctx) => void) => {
-  let cv = layers.get(key);
-  if (!cv) { cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d')!); layers.set(key, cv); }
-  return cv;
-};
-const glow = (c: Ctx, x: number, y: number, r: number, col: string, a = 1) => {
-  const s = layer(`glow ${col}`, 256, 256, (q) => { const k = q.createRadialGradient(128, 128, 0, 128, 128, 128); k.addColorStop(0, col); k.addColorStop(0.25, `${col}99`); k.addColorStop(1, `${col}00`); q.fillStyle = k; q.fillRect(0, 0, 256, 256); });
-  c.save(); c.globalAlpha *= clamp(a); c.globalCompositeOperation = 'lighter'; c.drawImage(s, x - r, y - r, 2 * r, 2 * r); c.restore();
-};
-/** A small clay lamp; `s` 1 = 120 px wide. */
-const lamp = (c: Ctx, x: number, y: number, s: number, flicker: number) => {
-  const oval = (dx: number, dy: number, rx: number, ry: number, col: string) => { c.fillStyle = col; c.beginPath(); c.ellipse(x + dx * s, y + dy * s, rx * s, ry * s, 0, 0, TAU); c.fill(); };
-  glow(c, x, y - 30 * s, 210 * s * flicker, '#ffa336', 0.75);
-  oval(0, 3, 60, 24, '#4d1c10'); oval(0, 0, 54, 18, '#b0552f'); oval(0, 0, 38, 10, '#e8a33a'); oval(0, -24, 11, 27 * flicker, '#ffd560'); oval(0, -17, 6, 14 * flicker, '#fffbe0');
-};
-
-/** The song on this scene's clock: `t` in song seconds, `u` in scene seconds. */
-const useSong = (song: Song = DEMO_SONG, at?: number) => {
-  const { durationInFrames, fps } = useVideoConfig(), u = useT(at), from = song.from ?? 0;
-  const score = useMemo(() => scoreOf(song), [song]);
-  return { song, score, u, t: from + u, from, to: from + (song.length ?? durationInFrames / fps), letters: song.letters ?? 'both' };
-};
-
-/** A note's letter: Telugu, English or both, with the dot that marks a higher or lower octave. `y` is the baseline. */
-const Letter: React.FC<{ note: SongNote; x: number; y: number; size: number; letters: 'te' | 'en' | 'both'; fill: string; op?: number; small?: { y: number; size: number; fill: string } }> = ({ note, x, y, size, letters, fill, op = 1, small }) => {
-  if (op <= 0.01 || size < 1) return null;
-  const big = letters === 'en' ? ENGLISH[note.n] : TELUGU[note.n], k = letters === 'en' ? 0.86 : 1;
-  const dots = Array.from({ length: Math.min(2, Math.abs(note.oct)) }, (_, i) => (i - (Math.abs(note.oct) - 1) / 2) * size * 0.2);
-  return (
-    <g opacity={op}>
-      <text x={x} y={y} textAnchor="middle" fontFamily={letters === 'en' ? EN : TE} fontSize={size * k} fill={fill}>{big}</text>
-      {dots.map((dx) => <circle key={dx} cx={x + dx} cy={note.oct > 0 ? y - size * 0.82 : y + size * 0.2} r={size * 0.06} fill={fill} />)}
-      {letters === 'both' && small && <text x={x} y={small.y} textAnchor="middle" fontFamily={EN} fontSize={small.size} fill={small.fill}>{ENGLISH[note.n]}</text>}
-    </g>
-  );
-};
-const Letters: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>{children}</svg>;
 
 // ---------------------------------------------------------------- Dusk River
 const HZ = 770; // the waterline

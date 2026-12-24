@@ -16,7 +16,7 @@ export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: stri
   /** Playback speed of the whole scene for calmer channels: 0.5 plays it at half speed (give the shot twice the scene's length). Default 1. */ pace?: number;
   /** Who a style's drawn people are: 'everyday' (default) or 'epic' (myth and legend: crowns, dhotis, bows), where the style draws people. */ cast?: 'everyday' | 'epic';
   /** The hero object as a real or generated cut-out (PNG with transparency, or a photo): scenes with a hero spot draw it there in the style's treatment instead of their built-in drawing. */ hero?: string;
-  /** A sung voice's notes and pitch line, for the song styles (dusk-river, muggu). The platform fills it from the recording. */ song?: Song };
+  /** A sung voice's notes and pitch line, for the song styles, with a lesson's parts, words and beats. The platform fills it from the recording. */ song?: Song };
 
 export const W = 1920, H = 1080;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));

@@ -4,8 +4,15 @@
 
 export type Swara = 'S' | 'R' | 'G' | 'M' | 'P' | 'D' | 'N';
 /** One sung note. `semi`: semitones above Sa; `oct`: 0 the middle octave, 1 above, -1 below; `t`, `d`: seconds in the song. */
-export type SongNote = { n: Swara; oct: number; semi: number; t: number; d: number };
+export type SongNote = { n: Swara; oct: number; semi: number; t: number; d: number;
+  /** The word sung on it. */ w?: { en: string; te: string }; /** Semitones off its step, when that is what the lesson shows. */ off?: number };
+/** A named stretch of a lesson. `notes`: its first note in the list and one past its last. */
+export type SongPart = {
+  kind: 'listen' | 'sing' | 'line' | 'speed' | 'up' | 'down' | 'tune' | 'wrong' | 'right' | 'whole'; from: number; to: number; te: string; en: string; notes: [number, number];
+  /** The learner's turn: the singer sang the same this many seconds earlier. */ back?: number; /** A line's words in plain English. */ meaning?: string; /** Notes in a beat. */ rate?: number };
+export type SongBeat = { t: number; /** 0-based place in the tala. */ n: number; hand: string };
 export type Song = {
+  /** A lesson of known notes also has these. */ title?: { en: string; te: string }; tala?: { en: string; te: string; beats: number }; parts?: SongPart[]; beats?: SongBeat[];
   notes: SongNote[];
   /** `rate` readings a second from 0 s: the pitch in semitones above Sa (null = silent) and the loudness 0-1. */
   rate: number; line: (number | null)[]; loud: number[];
@@ -48,15 +55,53 @@ export const petals = (n: number): { ring: number; k: number; of: number }[] => 
   return out;
 };
 
+/** The part of a lesson at `t`; -1 when the song has none. */
+export const partAt = (song: Pick<Song, 'parts'>, t: number) => { const p = song.parts ?? []; let k = p.length ? 0 : -1; for (let i = 0; i < p.length && p[i].from <= t; i++) k = i; return k; };
+/** The notes to show together at `t`, at most `most`: those of the part, or of the row the song has reached. Indices [first, one past the last]. */
+export const rowAt = (song: Song, t: number, most = 8): [number, number] => {
+  const p = song.parts?.[partAt(song, t)], [a, b] = p?.notes ?? [0, song.notes.length], clock = t - (p?.back ?? 0);
+  let k = a; for (let i = a; i < b && song.notes[i].t <= clock; i++) k = i;
+  const rows = Math.ceil((b - a) / most), each = Math.ceil((b - a) / Math.max(1, rows)), r = Math.floor((k - a) / Math.max(1, each));
+  return [a + r * each, Math.min(b, a + (r + 1) * each)];
+};
+/** Every pitch the song uses, low to high, each with its name. */
+export const stepsOf = (notes: SongNote[]): SongNote[] => [...new Map(notes.map((n) => [n.semi, n])).values()].sort((a, b) => a.semi - b.semi);
+
+/** Notes one after another as a song: [swara, semitones above Sa, seconds, rest after it]. For previews. */
+const sung = (v: [Swara, number, number, number?, Partial<SongNote>?][], rest = 0.6, start = 0.4): Song => {
+  const notes: SongNote[] = []; let t = start;
+  for (const [n, semi, d, gap = 0, more] of v) { notes.push({ n, semi, oct: Math.floor(semi / 12), t: +t.toFixed(3), d, ...more }); t += d + gap; }
+  const rate = 30, count = Math.ceil((t + rest) * rate);
+  const cur = (x: number) => notes.find((n) => x >= n.t && x < n.t + n.d);
+  return { notes, rate,
+    line: Array.from({ length: count }, (_, i) => { const x = i / rate, n = cur(x); return n ? n.semi + (n.off ?? 0) + (n.d > 1 ? 0.25 * Math.sin((x - n.t) * 32) : 0) : null; }),
+    loud: Array.from({ length: count }, (_, i) => { const x = i / rate, n = cur(x); return n ? 0.35 + 0.6 * Math.sin(Math.PI * clamp01(((x - n.t) / n.d) * 0.9 + 0.08)) : 0; }) };
+};
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const UP: [Swara, number][] = [['S', 0], ['R', 1], ['G', 4], ['M', 5], ['P', 7], ['D', 8], ['N', 11], ['S', 12]];
+
 /** A short scale up and down, for previews: S R G M P D N S' and back. */
-export const DEMO_SONG: Song = (() => {
-  const steps: [Swara, number, number][] = [['S', 0, 0], ['R', 1, 0], ['G', 4, 0], ['M', 5, 0], ['P', 7, 0], ['D', 8, 0], ['N', 11, 0], ['S', 12, 1]];
-  const notes: SongNote[] = []; let t = 0.4;
-  for (const [i, s] of [...steps, ...[...steps].reverse()].entries()) { const d = i === 7 || i === 15 ? 1.6 : 0.5; notes.push({ n: s[0], semi: s[1], oct: s[2], t: +t.toFixed(2), d }); t += d; }
-  const rate = 30, count = Math.ceil((t + 0.5) * rate), cur = (x: number) => { let k = 0; notes.forEach((n, i) => { if (x >= n.t) k = i; }); return notes[k]; };
-  return {
-    notes, rate,
-    line: Array.from({ length: count }, (_, i) => { const x = i / rate, n = cur(x); return x < notes[0].t || x > t ? null : n.semi + (n.d > 1 ? 0.25 * Math.sin((x - n.t) * 32) : 0); }),
-    loud: Array.from({ length: count }, (_, i) => { const x = i / rate, n = cur(x), u = (x - n.t) / n.d; return x < notes[0].t || x > t ? 0 : 0.35 + 0.6 * Math.sin(Math.PI * Math.min(1, Math.max(0, u * 0.9 + 0.08))); }),
-  };
-})();
+export const DEMO_SONG: Song = sung([...UP, ...[...UP].reverse()].map(([n, semi], i) => [n, semi, i === 7 || i === 15 ? 1.6 : 0.5]), 0.5);
+
+/** One small lesson for each kind, for previews and for a scene that is given no song. */
+export const DEMO_LESSON = {
+  turns: ((): Song => { const s = sung(UP.slice(0, 4).map(([n, semi], i) => [n, semi, i === 3 ? 1 : 0.6]), 4); return { ...s, parts: [{ kind: 'listen', te: 'వినండి', en: 'Listen', from: 0, to: 3.4, notes: [0, 4] }, { kind: 'sing', te: 'మీరు పాడండి', en: 'Now you sing', from: 3.4, to: 7, notes: [0, 4], back: 3.3 }] }; })(),
+  words: ((): Song => {
+    const w = (en: string, te: string) => ({ w: { en, te } });
+    return { ...sung([['G', 4, 0.5, 0, w('va', 'వ')], ['G', 4, 0.5, 0, w('ra', 'ర')], ['P', 7, 0.9, 0, w('vee', 'వీ')], ['P', 7, 0.9, 0, w('naa', 'ణా')], ['D', 9, 0.5, 0, w('mru', 'మృ')], ['P', 7, 0.5, 0, w('du', 'దు')], ['S', 12, 0.9, 0, w('paa', 'పా')], ['S', 12, 1.3, 0, w('ni', 'ణి')]]),
+      parts: [{ kind: 'line', te: '1', en: 'Line 1', from: 0, to: 7, notes: [0, 8], meaning: 'She whose soft hands hold the fine veena' }] };
+  })(),
+  beats: ((): Song => {
+    const eight = [...UP, ...[...UP].reverse()], hands = ['clap', 'little finger', 'ring finger', 'middle finger', 'clap', 'wave', 'clap', 'wave'], B = 0.75;
+    return { ...sung(eight.map(([n, semi]) => [n, semi, B / 2]), 1), title: { en: 'Sarali 1', te: 'సరళి వరుస 1' }, tala: { en: 'Adi tala', te: 'ఆది తాళం', beats: 8 }, beats: hands.map((hand, n) => ({ t: 0.4 + n * B, n, hand })),
+      parts: [{ kind: 'speed', te: 'రెండో కాలం', en: '2 notes a beat', rate: 2, from: 0, to: 7.4, notes: [0, 16] }] };
+  })(),
+  raga: ((): Song => {
+    const up: [Swara, number][] = [['S', 0], ['R', 2], ['G', 4], ['P', 7], ['D', 9], ['S', 12]];
+    return { ...sung(up.map(([n, semi], i) => [n, semi, i === 5 ? 2 : 0.7]), 1), title: { en: 'Mohana', te: 'మోహన రాగం' }, parts: [{ kind: 'up', te: 'ఆరోహణ', en: 'Going up', from: 0, to: 7, notes: [0, 6] }] };
+  })(),
+  offs: ((): Song => {
+    const s = sung([['S', 0, 0.5], ['R', 1, 0.5], ['G', 4, 1.3, 0.7, { off: -0.75 }], ['S', 0, 0.5], ['R', 1, 0.5], ['G', 4, 1.3]], 1);
+    return { ...s, parts: [{ kind: 'wrong', te: 'కొంచెం తక్కువ', en: 'Ga is too low', from: 0, to: 3.2, notes: [0, 3] }, { kind: 'right', te: 'ఇదీ సరి', en: 'This is right', from: 3.2, to: 7, notes: [3, 6] }] };
+  })(),
+} satisfies Record<string, Song>;

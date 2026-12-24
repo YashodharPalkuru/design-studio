@@ -69,3 +69,16 @@ test('song scenes: every note gets a petal, and the picture reads the same at a 
   assert.equal(notesIn(DEMO_SONG.notes, 4.5, 99)[0].semi, 12);
   assert.deepEqual(Object.keys(TELUGU), Object.keys(ENGLISH));
 });
+
+test('song notes: the part on screen, the row of notes shown and the steps of a raga', async () => {
+  const { DEMO_LESSON, partAt, rowAt, stepsOf } = await import('../src/video-core/styles/song-notes.ts');
+  for (const [name, song] of Object.entries(DEMO_LESSON)) {
+    for (const [i, p] of (song.parts ?? []).entries()) {
+      assert.equal(partAt(song, (p.from + p.to) / 2), i, `${name}: part ${i}`);
+      const [a, b] = rowAt(song, (p.from + p.to) / 2, 8);
+      assert.ok(a >= p.notes[0] && b <= p.notes[1] && b - a <= 8, `${name}: a row stays inside its part`);
+    }
+    const steps = stepsOf(song.notes);
+    assert.ok(steps.length > 1, name);
+  }
+});

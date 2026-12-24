@@ -22,7 +22,7 @@ const faces: Array<[family: string, pkg: string, slug: string, weights: number[]
   ['Alegreya Sans', 'alegreya-sans', 'alegreya-sans', [400, 700], [['latin', LATIN]]], // humanist sans (comic speech, captions)
   ['Anton', 'anton', 'anton', [400], [['latin', LATIN]]], // condensed display (sound effects, shouts)
   ['Ramabhadra', 'ramabhadra', 'ramabhadra', [400], [['telugu', TELUGU]]], // big sung letters in Telugu (song styles)
-  ['Tiro Telugu', 'tiro-telugu', 'tiro-telugu', [400], [['latin', LATIN]]], // their names in English
+  ['Tiro Telugu', 'tiro-telugu', 'tiro-telugu', [400], [['latin', LATIN], ['telugu', TELUGU]]], // their names in English, and a song's words cut in a leaf
   ['Noto Sans Telugu', 'noto-sans-telugu', 'noto-sans-telugu', [400, 500, 600, 700], [['telugu', TELUGU]]],
   ['Noto Sans Devanagari', 'noto-sans-devanagari', 'noto-sans-devanagari', [400, 500, 600, 700], [['devanagari', DEVANAGARI]]],
 ];

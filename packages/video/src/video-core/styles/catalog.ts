@@ -194,6 +194,17 @@ SCENE_CATALOG.push(
   { family: 'song', style: 'dusk-river', id: 'held-note', title: 'Held note', fits: 'one long sung note', intents: ['reveal', 'breath'], seconds: 4, song: true },
   { family: 'song', style: 'muggu', id: 'petals', title: 'Petals', fits: 'a sung phrase as a floor drawing: one petal for each note', intents: ['establish', 'focus', 'context'], seconds: 8, song: true },
   { family: 'song', style: 'muggu', id: 'bloom', title: 'Bloom', fits: 'one long sung note that opens like a flower', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  // Music lessons: turns, words, beats, a raga's shape and a note that misses.
+  { family: 'song', style: 'old-radio', id: 'dial', title: 'Dial', fits: 'a sung phrase and the turn to sing it back: the voice moves the needle over the notes', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'old-radio', id: 'tuned-in', title: 'Tuned in', fits: 'one long sung note, big on the radio', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'palm-leaf', id: 'cut-in-leaf', title: 'Cut in the leaf', fits: 'a line of a song: each word cut in as it is sung, its note above, the meaning below', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'palm-leaf', id: 'one-word', title: 'One word', fits: 'one long sung word or note, filling the leaf', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'lamp-hall', id: 'beat-lamps', title: 'Beat lamps', fits: 'an exercise on a tala: a lamp for each beat, the notes sung on it underneath', intents: ['establish', 'focus', 'count'], seconds: 7.4, song: true },
+  { family: 'song', style: 'lamp-hall', id: 'all-lit', title: 'All lit', fits: 'one long sung note that lights every lamp', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'star-path', id: 'raga-shape', title: 'Raga shape', fits: 'a raga: its own notes light up and join into a shape', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'star-path', id: 'one-star', title: 'One star', fits: 'one long sung note as a star', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'paper-steps', id: 'climb', title: 'Climb', fits: 'notes as steps: a parrot lands where the voice lands, and misses when the note is off', intents: ['establish', 'focus', 'compare'], seconds: 7, song: true },
+  { family: 'song', style: 'paper-steps', id: 'landing', title: 'Landing', fits: 'one long sung note, landed on its step', intents: ['reveal', 'breath'], seconds: 4, song: true },
 );
 // School maths as light (night-glow.tsx).
 SCENE_CATALOG.push(
