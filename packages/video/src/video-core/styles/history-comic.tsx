@@ -82,7 +82,7 @@ const Compass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 
 // ---------------------------------------------------------------- cut-paper puppets
 
-type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?: number; legB?: number; lean?: number; hop?: number; hat?: number; pop?: number };
+export type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?: number; legB?: number; lean?: number; hop?: number; hat?: number; pop?: number };
 /** A cut-paper puppet in profile (about 330 px tall at s = 1, feet at the origin): card parts with a cream cut edge,
  *  brass split pins at the joints, era dress in its side's printed colour. Side A wears a turban and sash; side B a
  *  tricorn and a long coat. `shadow` is its height above the paper. */
@@ -94,7 +94,7 @@ const PuppetArt = React.createContext<(string | undefined)[]>([]);
 /** An arm piece picture in the drawn piece's place: as long as it from the pin down, centred on the pin line. */
 const ArmArt: React.FC<{ href: string; top: number; len: number }> = ({ href, top, len }) =>
   <image href={href} x={-len * 0.3} y={top} width={len * 0.6} height={len} preserveAspectRatio="xMidYMin meet" />;
-const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
+export const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
   const arts = React.useContext(PuppetArt), art = arts[side === 'A' ? 0 : 1], [upArt, foreArt] = side === 'A' ? [arts[2], arts[3]] : [arts[4], arts[5]];
   const col = side === 'A' ? C.sideA : C.sideB, deep = lighten(col, -0.3), { arm = 20, fore = -20, arm2 = -10, fore2 = -30, legA = 8, legB = -8, lean = 0, hop = 0, hat = 0, pop = 1 } = pose;
   const part = (d: string, fill: string, k?: string | number) => <g key={k}><path d={d} fill={fill} stroke={C.card} strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" /><path d={d} fill="none" stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round" /></g>;
@@ -442,7 +442,7 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
 };
 
 /** Hands the scene's puppet pictures to every puppet in it. */
-const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
+export const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
   const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, ...(props.images?.slice(1) ?? [])]}><Scene {...props} /></PuppetArt.Provider>;
   return WithArt;
 };

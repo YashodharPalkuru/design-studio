@@ -7,6 +7,7 @@
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 import { BOOK, DISPLAY, glyphs, isIndic, wrapWords } from './type.ts';
+import { Puppet, withArt } from './history-comic.tsx';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -112,18 +113,6 @@ const Halftone: React.FC<{ id: string; color: string; size?: number }> = ({ id, 
   <defs><pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={size / 2} cy={size / 2} r={size * 0.26} fill={color} /></pattern></defs>
 );
 
-/** A cartoon person: round head, dot eyes, a coat; `arm` raises one arm (0..1). */
-const Toon: React.FC<{ x: number; y: number; s: number; coat: string; ink: string; arm?: number; hat?: boolean }> = ({ x, y, s, coat, ink, arm = 0, hat }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} stroke={ink} strokeWidth={6} strokeLinejoin="round">
-    <path d="M -55 0 L -45 -150 Q 0 -175 45 -150 L 55 0 Z" fill={coat} />
-    <path d={`M 40 -140 Q ${70 + 20 * arm} ${-110 - 90 * arm} ${80 + 10 * arm} ${-60 - 130 * arm}`} fill="none" />
-    <path d="M -40 -140 Q -70 -100 -62 -50" fill="none" />
-    <circle cx={0} cy={-205} r={52} fill="#f6d2a8" />
-    <circle cx={-17} cy={-210} r={6} fill={ink} stroke="none" /><circle cx={19} cy={-210} r={6} fill={ink} stroke="none" />
-    <path d="M -14 -183 Q 2 -172 18 -184" fill="none" strokeWidth={5} />
-    {hat && <path d="M -62 -238 L 62 -238 M -38 -238 L -34 -290 L 34 -290 L 38 -238" fill={ink} />}
-  </g>
-);
 
 const Bubble: React.FC<{ x: number; y: number; w: number; text: string; tail: [number, number]; ink: string; paper: string; on: number }> = ({ x, y, w, text, tail, ink, paper, on }) => {
   const words = text.split(' '), lines: string[] = []; let cur = '';
@@ -165,11 +154,12 @@ const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A ca
               <rect width={pw} height={ph} fill={cols[i]} /><rect width={pw} height={ph * 0.6} fill={`url(#hc-sky${i})`} />
               <path d={`M 0 ${ph - 170} Q ${pw / 2} ${ph - 210} ${pw} ${ph - 160} L ${pw} ${ph} L 0 ${ph} Z`} fill={shade(cols[i], 0.72)} stroke={p.ink} strokeWidth={5} />
               <Prop kind={i} x={pw * 0.72} y={ph - 175} ink={p.ink} accent={p.accent} glow={ramp(t, 1.1 + i * 1.2, 0.4)} />
-              <Toon x={pw * 0.3} y={ph - 150} s={1.15} coat={['#5a7bb0', '#7a5a3a', '#3d7a5a'][i]} ink={p.ink} arm={i === 2 ? ramp(t, 1.0 + i * 1.2, 0.4, back) : 0} hat={i === 1} />
+              {/* the cut-paper puppets of the other History Comic scenes, so the strip matches them (they were flat stick toons) */}
+              <Puppet x={pw * 0.3} y={ph - 150} s={0.86} side={i % 2 ? 'B' : 'A'} shadow={6} pose={{ arm: i === 2 ? lerp(20, -130, ramp(t, 1.0 + i * 1.2, 0.4, back)) : 20, fore: i === 2 ? -10 : -20, hop: 6 * Math.max(0, Math.sin(t * 2.6 + i)) }} />
             </g>
             <rect width={pw} height={ph} fill="none" stroke={p.ink} strokeWidth={9} />
             <g transform="translate(-14 -14)"><rect width={170} height={70} fill="#ffe14d" stroke={p.ink} strokeWidth={6} /><text x={85} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={42} fill={p.ink}>{year}</text></g>
-            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-80, 150]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
+            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-90, 95]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
           </g>; })}
       </Cam>
       <Grain id="hc-grain" seed={Math.floor(t * 12)} op={0.1} />
@@ -518,7 +508,7 @@ export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORA
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/size-ladder': ScaleLadder,
   'scale-zoom/size-compare': SizeCompare,
-  'history-comic/panel-strip': PanelStrip,
+  'history-comic/panel-strip': withArt(PanelStrip),
   'history-comic/comic-timeline': ComicTimeline,
   'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
