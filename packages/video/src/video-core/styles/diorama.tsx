@@ -298,8 +298,9 @@ const LightsOneByOne: React.FC<SceneProps> = ({ at: a = 0, sub = 'One by one, th
   const order = [0, 5, 2, 7, 1, 4, 3, 6], on = (k: number) => clamp((t - (0.9 + k * 0.38)) / 0.2);
   return (
     <Set bg="#1e2640" focus={0.5} overlay={<Subtitle text={sub} u={ramp(t, 0.5, 0.5)} />}>
-      <Cam az={az} elev={46} dist={dist} target={[2.4, 0, 0]} />
-      <Atmos fog="#1e2640" near={30} far={58} />
+      {/* wide while the first houses light, then the camera comes down the lane to meet the man walking home */}
+      <Cam az={az} elev={lerp(46, 44, ramp(t, 2.2, 3.0, inOut))} dist={lerp(dist, 25, ramp(t, 2.2, 3.0, inOut))} target={[lerp(2.4, 2.8, ramp(t, 2.2, 3.0, inOut)), lerp(0, 0.8, ramp(t, 2.2, 3.0, inOut)), 0]} />
+      <Atmos fog="#1e2640" near={lerp(30, 20, ramp(t, 2.2, 3.0, inOut))} far={58} />
       <Moon level={0.8} dusk={0.25} />
       <Lane t={t} lit={(i) => on(order.indexOf(i))} lamp={(i) => on(2 + i * 1.6)} temple={clamp((t - 0.3) / 0.6)} camYaw={yawOf(az)} />
       {/* a man walks home down the lane (4-frame walk at 8 fps); a child and a mother wait at their doors */}
