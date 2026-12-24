@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.0 (2026-12-24)
+
+@studio/video-core 0.24.0.
+
+Also released: @studio/video-math 0.24.0, @studio/video-geo 0.24.0.
+
+### Added
+- Night Glow gets three scenes: speed-dial, tiny-steps and strips-add. A scene that counts in steps reads `beats`, the second each step lands, so numbers wait for their spoken word.
+
 ## video 0.23.17 (2026-12-24)
 
 @studio/video-core 0.23.17.
