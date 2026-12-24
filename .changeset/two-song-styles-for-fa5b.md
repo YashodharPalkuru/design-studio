@@ -1,0 +1,5 @@
+---
+"@studio/video-core": minor
+---
+
+Added: seven song styles for singing lessons. Dusk River (river-line, held-note), Muggu (petals, bloom), Old Radio (dial, tuned-in), Palm Leaf (cut-in-leaf, one-word), Lamp Hall (beat-lamps, all-lit), Star Path (raga-shape, one-star) and Paper Steps (climb, landing). Their scenes draw a sung voice's own notes, in Telugu and English letters, from the new `song` prop, which can also carry a lesson's parts, words and beats; the catalogue marks them `song: true`. New fonts: Ramabhadra and Tiro Telugu.

@@ -1,5 +1,5 @@
 // Scene metadata (no JSX, so node scripts can read it): what each scene fits, its intents and length.
-export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string; /** Seconds into the scene where something lands: a stamp, a click, a label (the sound step puts an effect there). */ hits?: number[] };
+export type SceneMeta = { style: string; id: string; title: string; fits: string; intents: string[]; seconds: number; family: string; /** Seconds into the scene where something lands: a stamp, a click, a label (the sound step puts an effect there). */ hits?: number[]; /** Draws a sung voice's notes (`song` in its props) and runs for as long as its shot, never paced. */ song?: true };
 export const SCENE_CATALOG: SceneMeta[] = [
   { family: 'titles', style: 'secret-agent', id: 'iris-title', title: 'Iris title', fits: 'the opening title or a big reveal', intents: ['section', 'reveal'], seconds: 4.5 },
   { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 , hits: [3.2] },
@@ -187,6 +187,24 @@ SCENE_CATALOG.push(
   { family: 'theatre', style: 'cheriyal-scroll', id: 'panel-to-panel', title: 'Panel to panel', fits: 'three moments of a story in order', intents: ['cause', 'context'], seconds: 6.5, hits: [0.25, 2.4, 4.6] },
   { family: 'theatre', style: 'cheriyal-scroll', id: 'procession', title: 'Procession', fits: 'many people going somewhere together, counted', intents: ['count', 'context'], seconds: 6, hits: [2.17, 2.87, 3.57, 4.27, 4.97] },
   { family: 'theatre', style: 'cheriyal-scroll', id: 'framed-one', title: 'Framed one', fits: 'one god, hero or elder who matters most', intents: ['focus', 'punchline'], seconds: 5.5, hits: [1.6] },
+);
+// Song styles: the notes a voice sings, for music lessons and songs (Dusk River: a line of light over a temple tank; Muggu: a rice-flour floor drawing).
+SCENE_CATALOG.push(
+  { family: 'song', style: 'dusk-river', id: 'river-line', title: 'River line', fits: 'a sung phrase, note by note: the voice draws its own line', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'dusk-river', id: 'held-note', title: 'Held note', fits: 'one long sung note', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'muggu', id: 'petals', title: 'Petals', fits: 'a sung phrase as a floor drawing: one petal for each note', intents: ['establish', 'focus', 'context'], seconds: 8, song: true },
+  { family: 'song', style: 'muggu', id: 'bloom', title: 'Bloom', fits: 'one long sung note that opens like a flower', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  // Music lessons: turns, words, beats, a raga's shape and a note that misses.
+  { family: 'song', style: 'old-radio', id: 'dial', title: 'Dial', fits: 'a sung phrase and the turn to sing it back: the voice moves the needle over the notes', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'old-radio', id: 'tuned-in', title: 'Tuned in', fits: 'one long sung note, big on the radio', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'palm-leaf', id: 'cut-in-leaf', title: 'Cut in the leaf', fits: 'a line of a song: each word cut in as it is sung, its note above, the meaning below', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'palm-leaf', id: 'one-word', title: 'One word', fits: 'one long sung word or note, filling the leaf', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'lamp-hall', id: 'beat-lamps', title: 'Beat lamps', fits: 'an exercise on a tala: a lamp for each beat, the notes sung on it underneath', intents: ['establish', 'focus', 'count'], seconds: 7.4, song: true },
+  { family: 'song', style: 'lamp-hall', id: 'all-lit', title: 'All lit', fits: 'one long sung note that lights every lamp', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'star-path', id: 'raga-shape', title: 'Raga shape', fits: 'a raga: its own notes light up and join into a shape', intents: ['establish', 'focus', 'context'], seconds: 7, song: true },
+  { family: 'song', style: 'star-path', id: 'one-star', title: 'One star', fits: 'one long sung note as a star', intents: ['reveal', 'breath'], seconds: 4, song: true },
+  { family: 'song', style: 'paper-steps', id: 'climb', title: 'Climb', fits: 'notes as steps: a parrot lands where the voice lands, and misses when the note is off', intents: ['establish', 'focus', 'compare'], seconds: 7, song: true },
+  { family: 'song', style: 'paper-steps', id: 'landing', title: 'Landing', fits: 'one long sung note, landed on its step', intents: ['reveal', 'breath'], seconds: 4, song: true },
 );
 // School maths as light (night-glow.tsx).
 SCENE_CATALOG.push(
