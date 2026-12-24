@@ -130,7 +130,7 @@ const WheelsWrite: React.FC<SceneProps> = ({ palette, at, title = 'Only circles 
   const n = Math.round(values[0] ?? 70);
   return <Glow p={{ palette, at }} town={1} draw={(L, t, F) => {
     const T = label ? seriesOf(label) : STROKE_A.terms, end = label ? 1 : STROKE_A.pen, u = end * Math.min(1, (t + 0.35) / 5.2), done = ramp(t, 4.95, 0.6, inOut);
-    const arms = armsAt(T, u, n), pen = arms[arms.length - 1], close = F.tall ? 1.1 : 0.6, zoom = 1 + close * (1 - ramp(t, 0.3, 2.6, inOut)), k = clamp((zoom - 1) / close), U = F.R * 0.98;
+    const arms = armsAt(T, u, n), pen = arms[arms.length - 1], close = label ? 0 : F.tall ? 1.1 : 0.6, zoom = 1 + close * (1 - ramp(t, 0.3, 2.6, inOut)), k = close ? clamp((zoom - 1) / close) : 0, U = F.R * 0.98;
     const S = ([x, y]: P): P => [F.cx + (x - pen[0] * k) * U * zoom, F.cy + (y - pen[1] * k) * U * zoom];
     for (let i = 1; i < arms.length - 1; i++) { const [x, y] = S(arms[i]); L.wheel(x, y, Math.hypot(T[i][1], T[i][2]) * U * zoom, 1 - done); }
     const steps = Math.max(2, Math.ceil(520 * u)); L.trail(Array.from({ length: steps + 1 }, (_, i) => { const a = armsAt(T, (u * i) / steps, n); return S(a[a.length - 1]); }), 11 * Math.sqrt(zoom) + 4 * done);
@@ -257,6 +257,72 @@ const WavesPaint: React.FC<SceneProps> = ({ palette, at, title = 'A photo is wav
     {(t, F, pal) => <Words F={F} t={t} pal={pal} title={title} sub={sub ?? `${countWaves(cutAt(t))} ${items[0]}`} subAt={0.5} />}</Glow>;
 };
 
+// ------------------------------------------------------------- a speedometer: how fast, right now
+
+/** `values`: [reading, full scale, reading at the start, seconds the needle takes]; `items`: [the unit]. */
+const SpeedDial: React.FC<SceneProps> = ({ palette, at, title = 'How fast, right now?', sub, items = ['km/h'], values = [36, 80, 0, 1.6] }) => {
+  const [to, full = 80, from = 0, took = 1.6] = values, read = (t: number) => lerp(from, to, ramp(t, 0.5, took, took > 3 ? clamp : inOut));
+  const ang = (v: number) => ((210 - (240 * v) / full) * Math.PI) / 180, on = (F: Frame, v: number, r: number): P => [F.cx + r * Math.cos(ang(v)), F.cy - r * Math.sin(ang(v))];
+  const arc = (F: Frame, a: number, b: number, r: number): P[] => Array.from({ length: 61 }, (_, i) => on(F, lerp(a, b, i / 60), r)), marks = Array.from({ length: 9 }, (_, i) => (full * i) / 8);
+  return <Glow p={{ palette, at }} town={9} draw={(L, t, F) => {
+    const R = F.R, open = ramp(t, 0, 0.7, inOut), v = read(t) + (t > 0.5 + took ? 0.35 * Math.sin(t * 9) * Math.sin(t * 2.3) : 0), [x, y] = on(F, v, R * 0.98);
+    L.line(arc(F, 0, full * open, R), 'guide', 8, 0.7); for (const m of marks) if (m <= full * open) L.line([on(F, m, R * 0.86), on(F, m, R * 0.95)], 'ink', 7, 0.8);
+    for (let i = 0; i < 40; i++) { const m = (full * (i + 0.5)) / 40; if (m <= full * open) L.line([on(F, m, R * 0.91), on(F, m, R * 0.95)], 'guide', 3, 0.6); }
+    if (v > 0.2) L.line(arc(F, 0, v, R), 'main', 16); L.line([on(F, v, R * 0.5), on(F, v, R * 0.84)], 'third', 14, open); L.tip(x, y, t, open);
+    const held = t - 0.7 - took; if (held > 0) L.tip(...on(F, v * inOut((held / 1.5) % 1), R), t, Math.sin(Math.PI * ((held / 1.5) % 1)), 'third'); // a held reading stays alive: a light keeps running up to it
+  }}>{(t, F, pal) => <><Words F={F} t={t} pal={pal} title={title} sub={sub} />
+    {marks.filter((_, i) => i % 2 === 0).map((m) => { const [x, y] = on(F, m, F.R * 0.72); return <Tag key={m} x={x} y={y} text={`${Math.round(m)}`} color={pal.dim} a={ramp(t, 0.5, 0.5) * (Math.abs(m - read(t)) < full * 0.07 ? 0 : 1)} size={46} />; })}
+    <Tag x={F.cx} y={F.cy + F.R * 0.06} text={`${Math.round(read(t))}`} color={pal.accent} a={ramp(t, 0.3, 0.4)} size={190} /><Tag x={F.cx} y={F.cy + F.R * 0.45} text={items[0]} color={pal.ink} a={ramp(t, 0.5, 0.4)} size={60} /></>}</Glow>;
+};
+
+// ------------------------------------------------------------- a rate over a smaller and smaller step
+
+const tidy = (v: number, d = 4) => `${+v.toFixed(d)}`;
+/** Distance = x². `values`: [the moment, then each step]; `beats`: when each step lands, then when the answer settles; `items`: [step unit, rise unit, rate unit]. */
+const TinySteps: React.FC<SceneProps> = ({ palette, at, title = 'A smaller step of time', sub, items = ['s', 'm', 'm/s'], values = [5, 1, 0.1, 0.01], beats = [1.2, 3, 4.6, 6] }) => {
+  const [x0, ...steps] = values, f = (x: number) => x * x, [us, um, ur] = items, settle = beats[steps.length] ?? (beats[beats.length - 1] ?? 0) + 1.4;
+  // The step on screen: between two beats it shrinks evenly in log space, so each dive feels the same.
+  const stepAt = (t: number) => steps.slice(1).reduce((h, s, i) => h * Math.pow(s / steps[i], ramp(t, (beats[i + 1] ?? 3) - 1.1, 1.1, inOut)), steps[0]);
+  const now = (t: number) => steps.reduce((n, _, i) => (t >= (beats[i] ?? 0) ? i : n), -1), rate = (h: number) => (f(x0 + h) - f(x0)) / h;
+  const geo = (t: number, F: Frame) => { const h = stepAt(t), run = F.tall ? 380 : 400, rise = F.tall ? 400 : 420, px = F.cx - run * (F.tall ? 0.68 : 0.55), py = F.cy + rise * 0.5, k = rise / rate(steps[0]) / steps[0]; return { h, run, px, py, X: (x: number) => px + ((x - x0) / h) * run, Y: (y: number) => py - ((y - f(x0)) / h) * k * steps[0] }; };
+  return <Glow p={{ palette, at }} town={10} draw={(L, t, F) => {
+    const { h, px, py, X, Y } = geo(t, F), lead = ramp(t, 0, 1, inOut), l = F.tall ? 60 : 800, r = F.tall ? 1020 : 1840, top = F.cy - F.R * 0.92, low = F.cy + F.R * 0.92, dive = Math.log10(steps[0] / h), fine = dive - Math.floor(dive), g = steps[0] * 10 ** -Math.floor(dive);
+    for (const [gap, a] of [[g / 10, fine], [g, 1]] as const) for (let i = Math.ceil((l - px) / ((gap / h) * (X(x0 + h) - px))); X(x0 + i * gap) <= r; i++) L.line([[X(x0 + i * gap), top], [X(x0 + i * gap), low]], 'guide', 2, 0.42 * a * lead);
+    const a = x0 + ((l - px) / (X(x0 + h) - px)) * h, b = x0 + ((r - px) / (X(x0 + h) - px)) * h, pts = Array.from({ length: 161 }, (_, i) => { const x = a + ((b - a) * lead * i) / 160; return [X(x), Y(f(x))] as P; }).filter((q) => q[1] >= top && q[1] <= low); L.line(pts, 'ink', 9, 0.85);
+    const on = ramp(t, (beats[0] ?? 1.2) - 0.5, 0.5), qx = X(x0 + h), qy = Y(f(x0 + h)); L.glass([[px, py], [qx, py], [qx, qy]], 'main', 0.4 * on);
+    L.line([[px, py], [lerp(px, qx, on), py]], 'second', 12, on); L.line([[qx, py], [qx, lerp(py, qy, on)]], 'third', 12, on); L.line([[px, py], [qx, qy]], 'main', 13, on); L.tip(px, py, t, lead); L.tip(qx, qy, t, on, 'third');
+    const held = t - settle - 0.6; if (held > 0) { const u = (held / 1.5) % 1; L.tip(lerp(px, qx, inOut(u)), lerp(py, qy, inOut(u)), t, Math.sin(Math.PI * u)); } // the answer is the steepness: a light keeps climbing it
+  }}>{(t, F, pal) => { const { px, py, X, Y, h } = geo(t, F), n = now(t), s = steps[Math.max(0, n)], done = t >= settle, a = n >= 0 ? 1 : 0, wake = n >= 0 ? ramp(t, done ? settle : beats[n] ?? 0, 0.35) : 0, qx = X(x0 + h), qy = Y(f(x0 + h));
+    return <><Words F={F.tall ? F : { ...F, titleY: 420, subY: 800 }} t={t} pal={pal} title={title} sub={sub} />
+      <Tag x={(px + qx) / 2} y={py + 58} text={done ? `→ 0 ${us}` : `${tidy(s)} ${us}`} color={BLUE} a={a * wake} size={64} /><Tag x={qx + 34} y={(py + qy) / 2} text={`${tidy(f(x0 + s) - f(x0))} ${um}`} color={PINK} a={done ? 0 : a * wake} size={64} anchor="start" />
+      <Tag x={F.tall ? F.cx : F.x} y={F.tall ? 1300 : 640} text={done ? `${tidy(2 * x0)} ${ur}` : `${tidy(rate(s), 3)} ${ur}`} color={done ? pal.accent : pal.ink} a={a * (0.35 + 0.65 * wake)} size={done ? 150 + 16 * (1 - wake) : 130} anchor={F.tall ? 'middle' : 'start'} /></>; }}</Glow>;
+};
+
+// ------------------------------------------------------------- strips that add up to an area
+
+/** Speed = slope × time. `values`: [slope, end time, then how many pieces at each beat]; the last beat is the whole area. `items`: [upright axis, flat axis, total's unit]. */
+const StripsAdd: React.FC<SceneProps> = ({ palette, at, title = 'Cut it up, then add', sub, items = ['speed', 'time', 'metres'], values = [2, 5, 5, 50], beats: said = [1.4, 3.4, 5] }) => {
+  const [m, T, ...cuts] = values, [up, along, unit] = items, sum = (n: number) => (m * T * T * (n - 1)) / (2 * n), whole = (m * T * T) / 2;
+  // One beat more than there are steps: the first cut is made on it, and its sum waits for the next beat.
+  const early = said.length > cuts.length + 1 ? said[0] : undefined, beats = early === undefined ? said : said.slice(1);
+  const step = (t: number) => beats.reduce((n, b, i) => (t >= b ? i : n), -1), box = (F: Frame) => { const w = F.tall ? 760 : 860, h = F.tall ? 700 : 660; return { w, h, x: F.cx - w / 2 + (F.tall ? 20 : 0), y: F.cy + h / 2 - (F.tall ? 30 : 0) }; };
+  return <Glow p={{ palette, at }} town={11} draw={(L, t, F) => {
+    const { w, h, x, y } = box(F), lead = ramp(t, 0, 0.9, inOut), sum1 = step(t), k = sum1 < 0 && early !== undefined && t >= early ? 0 : sum1, n = cuts[k];
+    L.line([[x, y - h * 1.04 * lead], [x, y], [x + w * 1.05 * lead, y]], 'guide', 7, 0.8);
+    if (k >= 0) { const b = k === 0 && early !== undefined ? early : beats[k], flash = 1 - ramp(t, beats[k] > t ? b : beats[k], 0.7);
+      if (n) for (let i = 1; i < n; i++) { // each piece keeps the speed it started with
+        const u = ramp(t, b - 0.05 + (i / n) * 0.7, 0.35), hi = (h * i * u) / n, a = x + (w * i) / n, c = x + (w * (i + 1)) / n, q: P[] = [[a, y], [a, y - hi], [c, y - hi], [c, y]];
+        L.glass(q, i % 2 ? 'main' : 'third', 0.62 + 0.3 * flash); if (n <= 12) L.line(q, 'ink', 5, 0.7 * u); }
+      else { L.glass([[x, y], [x + w, y], [x + w, y - h]], 'main', 0.8 + 0.2 * flash); L.line([[x + w, y], [x + w, y - h]], 'main', 8); } }
+    L.line([[x, y], [x + w * lead, y - h * lead]], 'ink', 12); const go = k < 0 ? lead : 0.5 + 0.5 * Math.sin((t - (early ?? beats[0])) * 1.7 + Math.PI / 2);
+    // the speed at each moment, sweeping the area it adds
+    if (k >= 0) L.line([[x + w * go, y], [x + w * go, y - h * go]], 'ink', 6, 0.75); L.tip(x + w * go, y - h * go, t);
+  }}>{(t, F, pal) => { const { w, h, x, y } = box(F), k = step(t), end = k >= cuts.length, wake = k >= 0 ? ramp(t, beats[k], 0.6) : 0, was = k > 0 ? sum(cuts[k - 1]) : 0, total = k < 0 ? 0 : lerp(was, end ? whole : sum(cuts[k]), wake), on = ramp(t, 0.7, 0.4);
+    return <><Words F={F.tall ? { ...F, titleY: 300 } : { ...F, titleY: 420, subY: 800 }} t={t} pal={pal} title={title} sub={sub} />
+      <Tag x={x + 28} y={y - h * 1.0} text={up} color={BLUE} a={on} size={56} anchor="start" /><Tag x={x + w} y={y + 56} text={along} color={BLUE} a={on} size={56} anchor="end" />
+      <Tag x={F.tall ? F.cx : F.x} y={F.tall ? 1315 : 640} text={`${tidy(total, 1)} ${unit}`} color={end ? pal.accent : pal.ink} a={k < 0 ? 0 : 1} size={(end ? 140 + 14 * (1 - wake) : 124) * (F.tall ? 1 : 0.8)} anchor={F.tall ? 'middle' : 'start'} /></>; }}</Glow>;
+};
+
 // ------------------------------------------------------------- multiplying by a minus is half a turn
 
 /** `values`: the turns, in quarter turns (2 = times −1, 1 = times i); `items`: the label at the start and after each turn. */
@@ -301,4 +367,7 @@ export const NIGHT_GLOW_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'night-glow/waves-paint': WavesPaint,
   'night-glow/number-turn': NumberTurn,
   'night-glow/slope-zoom': SlopeZoom,
+  'night-glow/speed-dial': SpeedDial,
+  'night-glow/tiny-steps': TinySteps,
+  'night-glow/strips-add': StripsAdd,
 };
