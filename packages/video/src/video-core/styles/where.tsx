@@ -261,7 +261,7 @@ const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'H
         {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3, back) : ramp(t, 0.6 + i * per - 0.05, 0.3, back);
           return <g key={i} opacity={clamp(on)}><circle cx={x} cy={y} r={14 * on} fill={p.ink} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={p.ink} strokeWidth={3} />
             {(() => { const left = pts.some(([qx, qy], j) => j !== i && qx > x && qx - x < 320 && Math.abs(qy - y) < 70);
-              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink}>{items[i]}</text>; })()}</g>; })}
+              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink} stroke={p.paper} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">{items[i]}</text>; })()}</g>; })}
         <circle cx={head[0]} cy={head[1]} r={18} fill={p.accent} />
       </Cam>
       {(() => { const ft = fitTitle(title, 96, 860, { family: SERIF }, 0.6); return ft.lines.map((l, i) => <text key={`tt${i}`} x={90} y={150 + i * ft.size * 1.1} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{l}</text>); })()}
