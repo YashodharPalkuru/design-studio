@@ -372,7 +372,16 @@ const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
         {l.stops.map((s, si) => { const passed = us[si] <= u + 1e-3;
           return <g key={si}><circle cx={s.x} cy={s.y} r={20} fill={p.paper} stroke={passed ? p.ink : p.dim} strokeWidth={7} />
             <text x={s.x} y={s.y + 64} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={32} fill={passed ? p.ink : p.dim}>{s.name}</text></g>; })}
-        <rect x={hx - 34} y={hy - 18} width={68} height={36} rx={18} fill={p.ink} />
+        {/* the train itself: two cars that each follow the line (round the bends too), windows lit, a headlight ahead */}
+        {(() => { const len = l.pts.slice(1).reduce((acc, q, i) => acc + Math.hypot(q[0] - l.pts[i][0], q[1] - l.pts[i][1]), 0) || 1;
+          const car = (c: number) => { const uc = Math.max(0, u - (c * 88) / len), [x0, y0] = along(l.pts, Math.max(0, uc - 30 / len)), [x1, y1] = along(l.pts, Math.min(1, uc + 30 / len));
+            return { p: along(l.pts, Math.max(0, uc - 2 / len)), a: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI || 0 }; };
+          return [1, 0].map((c) => { const { p: [cx, cy], a } = car(c);
+            return <g key={c} transform={`translate(${cx - 42 * Math.cos((a * Math.PI) / 180)} ${cy - 42 * Math.sin((a * Math.PI) / 180)}) rotate(${a})`}>
+              <rect x={-40} y={-21} width={80} height={42} rx={c ? 10 : 20} fill={p.ink} />
+              <rect x={-40} y={8} width={80} height={6} fill={l.color} />
+              {[-26, -6, 14].map((wx, wi) => <rect key={wi} x={wx} y={-12} width={14} height={13} rx={3} fill={p.paper} opacity={0.85} />)}
+              {!c && <circle cx={36} cy={-2} r={5} fill="#fff6c8" />}</g>; }); })()}
       </Cam>
       <rect x={0} y={0} width={W} height={130} fill={p.ink} />
       <rect x={60} y={33} width={64} height={64} rx={32} fill={l.color} />
