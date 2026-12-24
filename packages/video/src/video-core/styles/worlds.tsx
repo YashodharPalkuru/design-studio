@@ -179,8 +179,9 @@ const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A ca
 
 const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How light got cheap', items = ['1820|Candles', '1850|Gas lamps', '1879|First bulb', '1962|First LED', '2014|LED in every home'] }) => {
   const t = useT(at), p = usePalette(HISTORY_COMIC, palette);
-  const step = 520, y = 600, n = items.length, travel = inOut(clamp((t - 0.6) / (n * 0.85)));
-  const camX = lerp(W / 2 - 200, 300 + (n - 1) * step - 300, travel);
+  // The pan ends by 4 s and rests on the last three cards, all whole (it used to be still travelling, cards cut at the edge).
+  const step = 520, y = 600, n = items.length, travel = inOut(clamp((t - 0.6) / (Math.max(1, n - 1) * 0.85)));
+  const camX = lerp(W / 2 - 200, 300 + Math.max(0, n - 2) * step, travel);
   return (
     <Stage bg={p.ground}>
       <Halftone id="ht-dots" color={p.ground2} size={16} />
