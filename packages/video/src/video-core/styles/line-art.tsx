@@ -122,7 +122,7 @@ const YouDot: React.FC<SceneProps> = ({ palette, at = 0, title = 'From rain to y
   const d = (a: number, dd = 0.6) => ramp(t, a, dd, (u) => u);
   // stop positions along the path (arc length) and a schedule: travel 0.7 s, rest 0.55 s
   const stopS = STOPS.map((i) => pathLen(DOT_PATH.slice(0, i + 1)));
-  const t0 = 0.9, travel = 0.6, rest = 0.5;
+  const t0 = 0.8, travel = 0.5, rest = 0.4; // every label is whole by ~4 s, so the held frame names all four stops
   let s = 0, reached = 0;
   for (let k = 0; k < stopS.length; k++) {
     const arrive = t0 + k * (travel + rest) - (k === 0 ? travel : 0);
@@ -156,8 +156,8 @@ const YouDot: React.FC<SceneProps> = ({ palette, at = 0, title = 'From rain to y
       {/* the drop: the accent, the one subject */}
       <circle cx={dx} cy={dy} r={20} fill={p.accent} opacity={clamp((t - 0.4) * 3)} />
       {reached >= 4 && <path d="M 1580 800 q -12 18 0 30 q 12 -12 0 -30" fill={p.accent} opacity={clamp((t - lblAt(3)) * 3)} />}
-      <Lbl x={460} y={250} to={[340, 300]} text={items[0]} u={ramp(t, lblAt(0) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
-      <Lbl x={560} y={520} to={[720, 690]} text={items[1]} u={ramp(t, lblAt(1) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
+      <Lbl x={470} y={250} to={[436, 262]} text={items[0]} u={ramp(t, lblAt(0) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
+      <Lbl x={700} y={960} to={[770, 760]} text={items[1]} u={ramp(t, lblAt(1) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1400} y={420} to={[1350, 490]} text={items[2]} u={ramp(t, lblAt(2) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1440} y={960} to={[1560, 800]} text={items[3]} u={ramp(t, lblAt(3) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
     </Stage>
