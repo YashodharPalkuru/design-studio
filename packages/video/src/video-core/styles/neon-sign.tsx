@@ -368,7 +368,8 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   const mh0 = title.length > 10 ? 104 : 136, mh = isIndic(title) ? Math.min(mh0, fitTitle(title, mh0 * 1.45, 1480, { family: SANS, weight: 500 }, 0).size / 1.45) : mh0;
   const msg: Sign = { x: W / 2, y: 330, text: title, h: mh, color: hero, fig: 'walker', lit: shimmer(t, 7) };
   const creep = inOut(clamp((t - 2.5) / 3.0));
-  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} />;
+  // a passer-by crosses under the signs as they go out, rim-lit by whichever is still on, and ends under the last one
+  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} walker={lerp(220, 1180, clamp(t / 5.5))} />;
 };
 
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
