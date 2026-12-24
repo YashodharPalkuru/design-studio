@@ -34,7 +34,8 @@ const Lbl: React.FC<{ x: number; y: number; to: [number, number]; text: string; 
       <circle cx={to[0]} cy={to[1]} r={9} fill={ink} />
       <clipPath id={id}><rect x={anchor === 'start' ? x - 4 : x - tw * wipe} y={y - size * 1.2} width={tw * wipe + 8} height={size * (sub ? 2.6 : 1.6)} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        <text x={x} y={y} textAnchor={anchor} fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={ls(text, 2)} fill={ink}>{text}</text>
+        {/* two voices: what a thing is (its name) is set in the grotesk of the title; measures and units stay mono */}
+        <text x={x} y={y} textAnchor={anchor} fontFamily={GROT} fontWeight={600} fontSize={size} letterSpacing={ls(text, 1.5)} fill={ink}>{text}</text>
         {sub && <text x={x} y={y + size * 1.15} textAnchor={anchor} fontFamily={MONO} fontSize={size * 0.95} fill={dim}>{sub}</text>}
       </g>
     </g>
@@ -238,8 +239,8 @@ const PairCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'Which is 
         <path d={`M ${dimX2} ${B - h1 * u} L ${dimX2} ${lerp(B - h1 * u, B - h2 * u, inOut(accU))}`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />
         <text x={dimX2 + 32} y={B - ((h1 + h2) / 2) * u + 18} fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent} opacity={clamp(accU * 2 - 1)}>+{diff} m</text>
       </g>}
-      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n1, 2)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
-      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n2, 2)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
+      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n1, 1.5)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
+      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n2, 1.5)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
     </Stage>
   );
 };
