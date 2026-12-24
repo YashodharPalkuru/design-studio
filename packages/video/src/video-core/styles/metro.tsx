@@ -277,6 +277,8 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Capsule at={[1100, 1060]} />
         <Drawn l={GREEN} id={id} from={start} upTo={head} tip={1 - ramp(t, 3.9, 0.3)} t={t} speed={1} water />
         <Capsule at={[560, 1060]} vertical={false} k={ramp(t, 0.6, 0.3, back)} />
+        {/* the first train follows the pen under the river and pulls in at Mahakaran as the figure lands */}
+        <Train tr={tr} d={Math.max(start + 150, head - 190 * (1 - ramp(t, 3.9, 1.1, inOut)))} op={ramp(t, 1.5, 0.4)} />
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
         <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
