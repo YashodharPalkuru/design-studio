@@ -385,7 +385,8 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
       <defs><filter id="qm-blur"><feGaussianBlur stdDeviation={6} /></filter>
         <linearGradient id="qm-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.28" stopColor="#fff" /><stop offset="0.72" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
         <mask id="qm-mask"><rect width={W} height={H} fill="url(#qm-band)" /></mask></defs>
-      <Cam cx={lerp(800, hx * T + 32, 0.6)} cy={lerp(540, hy * T, 0.4)} zoom={1.15}>
+      {/* follow the hero in close, then pull back to the whole map as the guide speaks, so every stop is named in frame */}
+      <Cam cx={lerp(lerp(800, hx * T + 32, 0.6), W / 2, ramp(t, 3.0, 1.2, inOut))} cy={lerp(lerp(540, hy * T, 0.4), H / 2, ramp(t, 3.0, 1.2, inOut))} zoom={lerp(1.15, 1, ramp(t, 3.0, 1.2, inOut))}>
         <g filter="url(#qm-blur)">{Map}</g>
         <g mask="url(#qm-mask)">{Map}
           <g shapeRendering="crispEdges">{path.slice(0, -1).flatMap(([x1, y1], s) => { const [x2, y2] = path[s + 1], n = Math.round(Math.hypot(x2 - x1, y2 - y1) * 2);
@@ -397,7 +398,7 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
           <Sprite rows={HERO[Math.floor(ts * 6) % 2]} x={Math.round(hx * T)} y={Math.round(hy * T) - 40} px={6} col={HERO_COL} />
         </g>
       </Cam>
-      <DialogueBox name={label} text={sub} t={t} at={3.6} p={p} />
+      <DialogueBox name={label} text={sub} t={t} at={3.0} p={p} />
       <Vignette id="qm-vig" op={0.5} />
     </Stage>
   );
