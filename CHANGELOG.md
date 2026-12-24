@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.17 (2026-12-24)
+
+@studio/video-core 0.23.17.
+
+Also released: @studio/video-math 0.23.17, @studio/video-geo 0.23.17.
+
+### Changed
+- Map Story cut-open: a ferry crosses above the trench; the wall sits lower in frame
+
 ## video 0.23.16 (2026-12-24)
 
 @studio/video-core 0.23.16.
