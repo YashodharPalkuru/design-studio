@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.6 (2026-12-24)
+
+@studio/video-core 0.23.6.
+
+Also released: @studio/video-math 0.23.6, @studio/video-geo 0.23.6.
+
+### Changed
+- Circuit Flow: straight traces glow (a flat trace's glow filter drew nothing; map-board's straight bus)
+
 ## video 0.23.5 (2026-12-24)
 
 @studio/video-core 0.23.5.
