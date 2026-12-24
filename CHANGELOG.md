@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.5 (2026-12-25)
+
+@studio/video-core 0.24.5.
+
+Also released: @studio/video-math 0.24.5, @studio/video-geo 0.24.5.
+
+### Changed
+- Line Art you-dot labels every stop by 4 s with cleaner leaders; History Comic timeline walker passes behind the cards
+
 ## video 0.24.4 (2026-12-25)
 
 @studio/video-core 0.24.4.
