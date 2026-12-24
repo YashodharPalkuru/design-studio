@@ -42,7 +42,7 @@ const regionD = (r: number[]) => { const pts: Pt[] = []; r.forEach((v, k) => { c
 const LAND = (() => { const pts: Pt[] = []; const cx = 690, cy = 520; for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2, r = 470 + Math.sin(a * 3 + 1) * 70 + Math.sin(a * 7) * 28 + (rnd(i) - 0.5) * 30; pts.push([cx + Math.cos(a) * r * 1.22, cy + Math.sin(a) * r * 0.95]); } return `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}Z`; })();
 
 /** The printed old map: sea with engraved ripples off the coast, graticule, regions with lighter rims, compass, scale. */
-const MapPrint: React.FC<{ fills: string[]; id: string; names?: { text: string; x: number; y: number }[]; skip?: number }> = ({ fills, id, names = [], skip = -1 }) => (
+const MapPrint: React.FC<{ fills: string[]; id: string; names?: { text: string; x: number; y: number; size?: number }[]; skip?: number }> = ({ fills, id, names = [], skip = -1 }) => (
   <g>
     <rect x={-200} y={-200} width={2400} height={1700} fill={C.sea} />
     {[110, 86, 62, 40, 20].map((w, i) => <path key={i} d={LAND} fill="none" stroke={i % 2 ? C.sea : C.seaLine} strokeWidth={w} opacity={i % 2 ? 1 : 0.55 + i * 0.1} strokeLinejoin="round" />)}
