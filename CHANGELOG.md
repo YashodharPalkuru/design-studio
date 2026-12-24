@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.11 (2026-12-24)
+
+@studio/video-core 0.23.11.
+
+Also released: @studio/video-math 0.23.11, @studio/video-geo 0.23.11.
+
+### Changed
+- Neon Sign crack-and-drain: a passer-by walks under the sign as it cracks
+
 ## video 0.23.10 (2026-12-24)
 
 @studio/video-core 0.23.10.
