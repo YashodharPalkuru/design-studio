@@ -85,13 +85,18 @@ const Bundles: React.FC<{ boxes: [number, number, number, number][]; p: Palette;
 /** A trace: dull under the mask; lit from its start up to `lit` (0-1) with a hot head. */
 export const Trace: React.FC<{ pts: Pt[]; lit?: number; w?: number; p: Palette; id: string; head?: boolean; heat?: number; packets?: number; t?: number }> = ({ pts, lit = 0, w = 10, p, id, head = true, heat = 1, packets = 0, t = 0 }) => {
   const d = pathD(pts), on = clamp(lit), [hx, hy] = along(pts, on);
+  // A straight horizontal or vertical trace has a flat box, and a filter sized by that box (the default) draws nothing:
+  // such a trace glows through its own filter, sized in user space around the line.
+  const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const flat = x1 - x0 < 0.5 || y1 - y0 < 0.5, m = w + 60, glow = flat ? `${id}-gl-${Math.round(x0)}-${Math.round(y0)}-${Math.round(x1)}-${Math.round(y1)}` : `${id}-glow`;
   return (
     <g>
+      {flat && on > 0 && <defs><filter id={glow} filterUnits="userSpaceOnUse" x={x0 - m} y={y0 - m} width={x1 - x0 + 2 * m} height={y1 - y0 + 2 * m}><feGaussianBlur stdDeviation={9} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>}
       <path d={d} fill="none" stroke="#061a11" strokeWidth={w + 6} strokeLinejoin="round" strokeLinecap="round" opacity={0.45} />
       <path d={d} fill="none" stroke={p.dim} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke="#fff" strokeOpacity={0.08} strokeWidth={w * 0.3} strokeLinejoin="round" transform={`translate(${-w * 0.15} ${-w * 0.15})`} />
       {on > 0 && <>
-        <path d={d} pathLength={1} strokeDasharray={`${on} 2`} fill="none" stroke={p.ink} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" filter={`url(#${id}-glow)`} opacity={0.35 + 0.55 * heat} />
+        <path d={d} pathLength={1} strokeDasharray={`${on} 2`} fill="none" stroke={p.ink} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" filter={`url(#${glow})`} opacity={0.35 + 0.55 * heat} />
         <path d={d} pathLength={1} strokeDasharray={`${on} 2`} fill="none" stroke={p.accent} strokeWidth={w * 0.35} strokeLinejoin="round" strokeLinecap="round" opacity={0.25 + 0.6 * heat} />
         {on >= 1 && Array.from({ length: packets }, (_, k) => { const [px, py] = along(pts, ((t * 0.45 + k / packets + rnd(pts[0][1]) ) % 1)); return <circle key={k} cx={px} cy={py} r={w * 0.7} fill="#fff" filter={`url(#${id}-glow)`} />; })}
         {head && on < 1 && <><circle cx={hx} cy={hy} r={w * 3.2} fill={p.accent} opacity={0.35} filter={`url(#${id}-soft)`} /><circle cx={hx} cy={hy} r={w * 0.9} fill="#fff" filter={`url(#${id}-glow)`} /></>}
