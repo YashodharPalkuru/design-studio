@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.5 (2026-12-24)
+
+@studio/video-core 0.23.5.
+
+Also released: @studio/video-math 0.23.5, @studio/video-geo 0.23.5.
+
+### Changed
+- Neon Sign neon-wires: the wires draw as sagging tubes, glyphs in the signs, slow push
+
 ## video 0.23.4 (2026-12-24)
 
 @studio/video-core 0.23.4.
