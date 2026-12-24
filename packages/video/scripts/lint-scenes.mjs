@@ -1,6 +1,6 @@
 // Scene lint: render each style-library scene at three moments and measure its text in the browser (TextLint), so
 // faults a person used to catch by eye are caught by a script: text cut by the frame edge, labels on top of each other,
-// type under 40 px. A fault counts when it holds in two of the three frames or in the last one (the held end state).
+// type under 40 px, and a glow filter on a flat line, which draws nothing. A fault counts when it holds in two of the three frames or in the last one (the held end state).
 //   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--props shot.json] [--json] [--strict]
 //   --props: lint with a real shot's props (a JSON object: title, sub, images as data: URLs...), e.g. a video's own text
 //   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
@@ -42,7 +42,8 @@ const inter = (a, b) => area({ w: Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x,
 // effect or a letter in motion. A word box includes the font's line gap, so full-bleed type reads 85-95% in frame: a
 // cut counts under 85%. Overlaps count only where they are on screen.
 const faults = (all) => {
-  const f = [], boxes = all.filter((b) => b.size >= 20);
+  const f = [], boxes = all.filter((b) => b.size >= 20 && b.group !== 'flat');
+  for (const b of all.filter((b) => b.group === 'flat')) f.push(`invisible: a ${b.text} glow on a flat shape draws nothing (curve it, or give the filter filterUnits="userSpaceOnUse")`);
   const frame = { x: 0, y: 0, w: W, h: H };
   for (const b of boxes) {
     const inside = inter(b, { x: 0, y: 0, w: W, h: H }) / (area(b) || 1);

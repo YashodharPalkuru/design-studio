@@ -127,14 +127,14 @@ const Toon: React.FC<{ x: number; y: number; s: number; coat: string; ink: strin
 
 const Bubble: React.FC<{ x: number; y: number; w: number; text: string; tail: [number, number]; ink: string; paper: string; on: number }> = ({ x, y, w, text, tail, ink, paper, on }) => {
   const words = text.split(' '), lines: string[] = []; let cur = '';
-  for (const wd of words) { if ((cur + ' ' + wd).trim().length > Math.floor(w / 22)) { lines.push(cur.trim()); cur = wd; } else cur += ' ' + wd; }
+  for (const wd of words) { if ((cur + ' ' + wd).trim().length > Math.floor(w / 26)) { lines.push(cur.trim()); cur = wd; } else cur += ' ' + wd; }
   if (cur.trim()) lines.push(cur.trim());
-  const h = 40 + lines.length * 44;
+  const h = 40 + lines.length * 50; // 42 px speech: over the 40 px floor on screen
   return <g opacity={clamp(on * 3)} transform={`translate(${x} ${y}) scale(${lerp(0.6, 1, on)})`}>
     <path d={`M ${-w / 2 + 40} ${h / 2} L ${tail[0]} ${tail[1]} L ${-w / 2 + 100} ${h / 2}`} fill={paper} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2.4} fill={paper} stroke={ink} strokeWidth={5} />
     <rect x={-w / 2 + 34} y={h / 2 - 8} width={72} height={14} fill={paper} />
-    {lines.map((l, i) => <text key={i} x={0} y={-h / 2 + 58 + i * 44} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={36} fill={ink}>{l.toUpperCase()}</text>)}
+    {lines.map((l, i) => <text key={i} x={0} y={-h / 2 + 62 + i * 50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={42} fill={ink}>{l.toUpperCase()}</text>)}
   </g>;
 };
 
@@ -151,12 +151,12 @@ const Prop: React.FC<{ kind: number; x: number; y: number; ink: string; accent: 
 
 const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A candle was the only light at night.', '1870|Wires began to carry messages.', '1879|Then a glass bulb glowed for hours!'] }) => {
   const t = useT(at), p = usePalette(HISTORY_COMIC, palette);
-  const pw = 560, ph = 760, gap = 40, x0 = (W - (pw * 3 + gap * 2)) / 2, y0 = 160;
+  const pw = 540, ph = 760, gap = 36, x0 = (W - (pw * 3 + gap * 2)) / 2, y0 = 160; // the year tags sit whole inside the frame through the drift
   return (
     <Stage bg={p.ground}>
       <Halftone id="hc-dots" color={p.ground2} size={16} />
       <rect width={W} height={H} fill="url(#hc-dots)" />
-      <Cam cx={W / 2 + lerp(-30, 30, inOut(t / 6))} zoom={1.02}>
+      <Cam cx={W / 2 + lerp(-20, 20, inOut(t / 6))} zoom={1.02}>
         {items.slice(0, 3).map((it, i) => { const [year, line = ''] = it.split('|'), on = ramp(t, 0.3 + i * 1.2, 0.5, back), x = x0 + i * (pw + gap);
           const cols = ['#cfe4f2', '#f6d9a8', '#f2c6c0'];
           return <g key={i} opacity={clamp(on * 2)} transform={`translate(${x + pw / 2} ${y0 + ph / 2}) rotate(${(1 - on) * (i % 2 ? 4 : -4)}) scale(${lerp(0.85, 1, on)}) translate(${-pw / 2} ${-ph / 2})`}>
@@ -169,7 +169,7 @@ const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A ca
             </g>
             <rect width={pw} height={ph} fill="none" stroke={p.ink} strokeWidth={9} />
             <g transform="translate(-14 -14)"><rect width={170} height={70} fill="#ffe14d" stroke={p.ink} strokeWidth={6} /><text x={85} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={42} fill={p.ink}>{year}</text></g>
-            <Bubble x={pw / 2} y={200} w={460} text={line} tail={[-80, 150]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
+            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-80, 150]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
           </g>; })}
       </Cam>
       <Grain id="hc-grain" seed={Math.floor(t * 12)} op={0.1} />
@@ -179,8 +179,9 @@ const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A ca
 
 const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How light got cheap', items = ['1820|Candles', '1850|Gas lamps', '1879|First bulb', '1962|First LED', '2014|LED in every home'] }) => {
   const t = useT(at), p = usePalette(HISTORY_COMIC, palette);
-  const step = 520, y = 600, n = items.length, travel = inOut(clamp((t - 0.6) / (n * 0.85)));
-  const camX = lerp(W / 2 - 200, 300 + (n - 1) * step - 300, travel);
+  // The pan ends by 4 s and rests on the last three cards, all whole (it used to be still travelling, cards cut at the edge).
+  const step = 520, y = 600, n = items.length, travel = inOut(clamp((t - 0.6) / (Math.max(1, n - 1) * 0.85)));
+  const camX = lerp(W / 2 - 200, 300 + Math.max(0, n - 2) * step, travel);
   return (
     <Stage bg={p.ground}>
       <Halftone id="ht-dots" color={p.ground2} size={16} />

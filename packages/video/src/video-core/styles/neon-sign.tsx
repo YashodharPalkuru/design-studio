@@ -316,11 +316,16 @@ const CrackAndDrain: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN LA
       <path d={`M ${gx - 22} ${gy - 8} l 9 6 l -6 8 l 10 3 M ${gx + 22} ${gy + 8} l -9 -4 l 7 -8 l -10 -3`} stroke="#dfe6ee" strokeWidth={4} fill="none" />
       {[0, 1, 2, 3].map((k) => <rect key={k} x={gx - 30 + k * 18} y={gy + 40 + (t - crackAt) * 380 * (0.6 + rnd(k) * 0.6)} width={6} height={4} fill="#cfd8e2" opacity={t < crackAt + 1 ? 1 : 0} />)}
     </g>; })()}
+    {/* a passer-by heading home under the sign; it cracks over their head */}
+    <Walker x={lerp(1600, 1020, clamp(t / 5.5))} kerb={kerb} t={t} rim={t < crackAt ? color : N.blue} />
   </>);
   return (
     <Stage bg={N.night}>
       <Defs />
-      <g transform={`translate(0 ${-t * 5})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>
+      {/* the camera leans in on the sign while it holds, jolts when the tube cracks, then backs off as it drains */}
+      {(() => { const z = 1 + 0.05 * inOut(clamp(t / crackAt)) - 0.04 * inOut(clamp((t - crackAt - 0.3) / 2.2)), since = t - crackAt;
+        const jx = since > 0 ? 9 * Math.exp(-since * 6) * Math.sin(since * 70) : 0, jy = since > 0 ? 6 * Math.exp(-since * 6) * Math.cos(since * 55) : 0;
+        return <g transform={`translate(${W / 2 + jx} ${335 + jy - t * 5}) scale(${z}) translate(${-W / 2} -335)`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>; })()}
       {flash > 0 && <rect width={W} height={H} fill="#fff" opacity={0.85} />}
     </Stage>
   );
@@ -353,7 +358,9 @@ const TwoCircuits: React.FC<SceneProps> = ({ at = 0, items = ['NIGHT', 'DAY'] })
   return (
     <Stage bg={N.night}>
       <Defs />
-      <g transform={`translate(${W / 2} ${H / 2}) scale(${1 + t * 0.006}) translate(${-W / 2} ${-H / 2})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>
+      {/* a slow push, and the frame leans toward whichever circuit is lit (the moon left, the sun right) */}
+      {(() => { const lean = which < 0 ? 0 : which === 0 ? -1 : 1, sway = 34 * lean * inOut(clamp((t - swapAt) / 0.9)) + 34 * (swapAt > 1 ? -lean : 0) * (1 - inOut(clamp((t - swapAt) / 0.9))), z = 1 + 0.06 * inOut(clamp(t / 5.5));
+        return <g transform={`translate(${W / 2 - sway} ${H / 2}) scale(${z}) translate(${-W / 2} ${-H / 2})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>; })()}
     </Stage>
   );
 };
@@ -368,7 +375,8 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   const mh0 = title.length > 10 ? 104 : 136, mh = isIndic(title) ? Math.min(mh0, fitTitle(title, mh0 * 1.45, 1480, { family: SANS, weight: 500 }, 0).size / 1.45) : mh0;
   const msg: Sign = { x: W / 2, y: 330, text: title, h: mh, color: hero, fig: 'walker', lit: shimmer(t, 7) };
   const creep = inOut(clamp((t - 2.5) / 3.0));
-  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} />;
+  // a passer-by crosses under the signs as they go out, rim-lit by whichever is still on, and ends under the last one
+  return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} walker={lerp(220, 1180, clamp(t / 5.5))} />;
 };
 
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {

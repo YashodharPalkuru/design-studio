@@ -102,7 +102,8 @@ const CanopyPeel: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault vall
         <g>
           <line x1={W - 150} x2={W - 150} y1={250} y2={H - 170} stroke={C.dim} strokeWidth={6} />
           {[400, 600, 800, 1000].filter((m) => Math.abs(ruler(m) - ruler(Math.min(plane, top))) > 60).map((m) => <g key={m}><line x1={W - 170} x2={W - 150} y1={ruler(m)} y2={ruler(m)} stroke={C.dim} strokeWidth={6} /><text x={W - 184} y={ruler(m) + 14} textAnchor="end" fontFamily={MONO} fontSize={40} fill={C.dim}>{m}</text></g>)}
-          <line x1={W - 210} x2={W - 120} y1={ruler(Math.min(plane, top))} y2={ruler(Math.min(plane, top))} stroke={C.front} strokeWidth={8} filter="url(#ls-glow)" />
+          {/* a filled bar, not a line: a flat line under the glow filter has no box and drew nothing */}
+          <rect x={W - 210} width={90} y={ruler(Math.min(plane, top)) - 4} height={8} rx={4} fill={C.front} filter="url(#ls-glow)" />
           <text x={W - 110} y={ruler(Math.min(plane, top)) - 22} textAnchor="end" fontFamily={MONO} fontSize={40} fill={C.front}>{`${Math.round(Math.min(plane, top))} m`}</text>
         </g>
         {lit > 0 && <path d={pathOf(part.map(([x, z]) => ground(view, f, EX, x, z, 0.04, false)))} fill="none" stroke={C.accent} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}
@@ -190,7 +191,7 @@ const SectionCut: React.FC<SceneProps> = ({ palette, at = 0, title = 'Across the
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         <Defs />
         {cross > 0 && <path d={pathOf(cutPts)} fill="none" stroke={C.accent} strokeWidth={9} strokeLinejoin="round" filter="url(#ls-glow)" />}
-        {cross > 0 && cross < 1 && (() => { const p = prof[shownN], [x, y] = project(view, [p.x, (p.m / 1000) * EX + 0.03, p.z]), [, yt] = project(view, [p.x, (p.m / 1000) * EX + 1.4, p.z]); return <line x1={x} y1={y} x2={x} y2={yt} stroke={C.front} strokeWidth={6} filter="url(#ls-glow)" />; })()}
+        {cross > 0 && cross < 1 && (() => { const p = prof[shownN], [x, y] = project(view, [p.x, (p.m / 1000) * EX + 0.03, p.z]), [, yt] = project(view, [p.x, (p.m / 1000) * EX + 1.4, p.z]); return <rect x={x - 3} width={6} y={Math.min(y, yt)} height={Math.abs(y - yt)} fill={C.front} filter="url(#ls-glow)" />; })()}
         {chart > 0 && <g>
           <rect x={cx0 - 40} y={cy0 - 460} width={cw + 200} height={560} fill={C.void} opacity={0.72} />
           <line x1={cx0} x2={cx0 + cw} y1={cy0 + 30} y2={cy0 + 30} stroke={C.dim} strokeWidth={6} />
