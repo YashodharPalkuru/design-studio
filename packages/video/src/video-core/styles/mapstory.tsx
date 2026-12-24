@@ -185,7 +185,7 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
   // settles with the water line; 3.4-4.1 s the sounding drops and the depth lands.
   const mark = ramp(t, 0.1, 0.8, inOut), sweep = ramp(t, 1.0, 1.0, inOut), crane = ramp(t, 1.1, 2.1, inOut);
   const cutX = lerp(-1, f.kmX + 1, sweep), mx = (x0 + x1) / 2;
-  const cam = { target: [mx, lerp(0, -3.6, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane), yaw: lerp(-10, 0, crane), pitch: lerp(44, 12, crane), fov: 34 };
+  const cam = { target: [mx, lerp(0, -0.8, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane), yaw: lerp(-10, 0, crane), pitch: lerp(44, 12, crane), fov: 34 };
   const view = viewOf(cam), sun = sunDir(200, 22);
   const N = 260, prof = Array.from({ length: N + 1 }, (_, i) => { const x = lerp(0, f.kmX, i / N); return [x, heightAt(f, x, cutZ)] as [number, number]; });
   let deepest = prof[0]; for (const p of prof) if (p[0] > x0 && p[0] < x1 && p[1] < deepest[1]) deepest = p;
@@ -221,6 +221,16 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
         {settle > 0 && <g opacity={settle}>
           {ticks.map((m) => { const [ax, ay] = P(deepest[0], yOf(-m)); return <g key={m}><line x1={ax - 22} x2={ax + 22} y1={ay} y2={ay} stroke={C.boundary} strokeWidth={6} /><text x={ax - 36} y={ay + 14} textAnchor="end" fontFamily={COND} fontWeight={500} fontSize={40} fill={C.boundary}>{`−${m} m`}</text></g>; })}
         </g>}
+        {/* a ferry on the strait gives the depth a scale: it slows to a stop above the trench as the sounding drops */}
+        {settle > 0 && (() => { const fx = lerp(x0 + (x1 - x0) * 0.04, deepest[0] + (x1 - x0) * 0.1, ramp(t, 1.8, 2.6, inOut)), [px, py] = P(fx, 0), k = 1.5, bob = 2 * Math.sin(t * 2.4);
+          return <g opacity={settle} transform={`translate(${px} ${py + bob}) scale(${k})`}>
+            <path d="M -70 -2 L 66 -2 L 54 14 L -60 14 Z" fill="#e9e2d2" />
+            <rect x={-40} y={-20} width={70} height={18} rx={2} fill="#e9e2d2" />
+            <rect x={-26} y={-34} width={36} height={14} rx={2} fill="#e9e2d2" />
+            <rect x={-2} y={-46} width={8} height={12} fill={C.core} />
+            {[-32, -18, -4, 10].map((wx) => <rect key={wx} x={wx} y={-15} width={8} height={6} fill="#24323a" />)}
+            <path d="M -66 16 q 34 6 70 0 t 60 0" fill="none" stroke="#cfe3e3" strokeWidth={2} opacity={0.6} />
+          </g>; })()}
         {sound > 0 && <g>
           <line x1={dx} y1={dyTop} x2={dx} y2={lerp(dyTop, dyBot, sound)} stroke={C.core} strokeWidth={8} strokeDasharray="16 10" />
           <circle cx={dx} cy={lerp(dyTop, dyBot, sound)} r={11} fill={C.core} />
