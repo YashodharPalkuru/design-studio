@@ -179,7 +179,12 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
       <Cam cx={camX} cy={H / 2}>
         <path d={`M -400 ${y} L ${300 + n * step} ${y}`} stroke={p.ink} strokeWidth={14} strokeLinecap="round" />
         <path d={`M -400 ${y} L ${lerp(-400, 300 + n * step, travel + 0.08)} ${y}`} stroke={p.accent} strokeWidth={8} strokeLinecap="round" />
-        {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = 300 + i * step, up = i % 2 === 0;
+        {/* a cut-paper puppet (the style's own figure) walks the line with the camera and stops between the last two
+            dates, so the timeline has someone living through it. It is drawn under the cards: passing a card it goes
+            behind it, never over its words; it stops in the gap between nodes, clear of them */}
+        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step / 2, 300 + (n - 1.6) * step, travel);
+          return <Puppet x={px} y={y - 8} s={0.64} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
+              {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = 300 + i * step, up = i % 2 === 0;
           const on = ramp(t, 0.5 + i * 0.85 * (n / (n + 0.4)), 0.45, back), cy = up ? y - 230 : y + 230;
           return <g key={i}>
             <circle cx={x} cy={y} r={26} fill={p.paper} stroke={p.ink} strokeWidth={7} />
@@ -191,11 +196,7 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
               <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 38 : 44} fill={p.ink}>{what.toUpperCase()}</text>
             </g>
           </g>; })}
-        {/* a cut-paper puppet (the style's own figure) walks the line with the camera and stops between the last two
-            dates, so the timeline has someone living through it; the gap between nodes keeps it clear of the cards */}
-        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step / 2, 300 + (n - 1.6) * step, travel);
-          return <Puppet x={px} y={y - 8} s={0.64} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
-      </Cam>
+</Cam>
       <g transform="translate(70 70)"><rect width={title.length * 36 + 70} height={96} fill={p.paper} stroke={p.ink} strokeWidth={8} /><text x={30} y={66} fontFamily={GROT} fontWeight={800} fontSize={54} fill={p.ink}>{title.toUpperCase()}</text></g>
       <Grain id="ht-grain" seed={Math.floor(t * 12)} op={0.1} />
     </Stage>
