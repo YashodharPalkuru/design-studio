@@ -334,8 +334,11 @@ const LABEL: Record<Stop['side'], [number, number, 'middle' | 'start' | 'end']> 
 const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a message travels' }) => {
   const t = useT(at), p = usePalette(METRO_MAP, palette);
   const net = NETWORK(p);
+  // the camera eases back as the network grows and keeps a slow drift, so the map never sits frozen
+  const grow = ramp(t, 0, 4.4, inOut);
   return (
     <Stage bg={p.ground}>
+      <Cam zoom={lerp(1.05, 1, grow) + 0.01 * Math.sin(t * 1.1)} cx={W / 2 + 12 * Math.sin(t * 0.7)} cy={lerp(H / 2 + 40, H / 2, grow)}>
       {net.map((l, li) => { const u = ramp(t, 0.3 + li * 0.9, 1.3, inOut); return <path key={li} d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />; })}
       {net.map((l, li) => l.stops.map((s, si) => {
         const first = net.findIndex((m) => m.stops.some((q) => q.name === s.name));
@@ -347,6 +350,7 @@ const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a mes
           <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{s.name}</text>
         </g>;
       }))}
+      </Cam>
       <text x={90} y={1000} fontFamily={INTER} fontWeight={700} fontSize={64} fill={p.ink} opacity={ramp(t, 0, 0.4)}>{title}</text>
     </Stage>
   );
