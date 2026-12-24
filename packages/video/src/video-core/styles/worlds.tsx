@@ -191,6 +191,10 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
               <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 38 : 44} fill={p.ink}>{what.toUpperCase()}</text>
             </g>
           </g>; })}
+        {/* a cut-paper puppet (the style's own figure) walks the line with the camera and stops between the last two
+            dates, so the timeline has someone living through it; the gap between nodes keeps it clear of the cards */}
+        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step / 2, 300 + (n - 1.6) * step, travel);
+          return <Puppet x={px} y={y - 8} s={0.64} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
       </Cam>
       <g transform="translate(70 70)"><rect width={title.length * 36 + 70} height={96} fill={p.paper} stroke={p.ink} strokeWidth={8} /><text x={30} y={66} fontFamily={GROT} fontWeight={800} fontSize={54} fill={p.ink}>{title.toUpperCase()}</text></g>
       <Grain id="ht-grain" seed={Math.floor(t * 12)} op={0.1} />
@@ -509,7 +513,7 @@ export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/size-ladder': ScaleLadder,
   'scale-zoom/size-compare': SizeCompare,
   'history-comic/panel-strip': withArt(PanelStrip),
-  'history-comic/comic-timeline': ComicTimeline,
+  'history-comic/comic-timeline': withArt(ComicTimeline),
   'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
   'pixel-diorama/pixel-walk': PixelWalk,
