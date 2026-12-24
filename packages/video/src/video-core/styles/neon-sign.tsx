@@ -320,7 +320,10 @@ const CrackAndDrain: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN LA
   return (
     <Stage bg={N.night}>
       <Defs />
-      <g transform={`translate(0 ${-t * 5})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>
+      {/* the camera leans in on the sign while it holds, jolts when the tube cracks, then backs off as it drains */}
+      {(() => { const z = 1 + 0.05 * inOut(clamp(t / crackAt)) - 0.04 * inOut(clamp((t - crackAt - 0.3) / 2.2)), since = t - crackAt;
+        const jx = since > 0 ? 9 * Math.exp(-since * 6) * Math.sin(since * 70) : 0, jy = since > 0 ? 6 * Math.exp(-since * 6) * Math.cos(since * 55) : 0;
+        return <g transform={`translate(${W / 2 + jx} ${335 + jy - t * 5}) scale(${z}) translate(${-W / 2} -335)`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>; })()}
       {flash > 0 && <rect width={W} height={H} fill="#fff" opacity={0.85} />}
     </Stage>
   );
@@ -353,7 +356,9 @@ const TwoCircuits: React.FC<SceneProps> = ({ at = 0, items = ['NIGHT', 'DAY'] })
   return (
     <Stage bg={N.night}>
       <Defs />
-      <g transform={`translate(${W / 2} ${H / 2}) scale(${1 + t * 0.006}) translate(${-W / 2} ${-H / 2})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>
+      {/* a slow push, and the frame leans toward whichever circuit is lit (the moon left, the sun right) */}
+      {(() => { const lean = which < 0 ? 0 : which === 0 ? -1 : 1, sway = 34 * lean * inOut(clamp((t - swapAt) / 0.9)) + 34 * (swapAt > 1 ? -lean : 0) * (1 - inOut(clamp((t - swapAt) / 0.9))), z = 1 + 0.06 * inOut(clamp(t / 5.5));
+        return <g transform={`translate(${W / 2 - sway} ${H / 2}) scale(${z}) translate(${-W / 2} ${-H / 2})`}>{world}<Wet kerb={kerb} t={t} x0={-200} x1={2200}>{world}</Wet></g>; })()}
     </Stage>
   );
 };
