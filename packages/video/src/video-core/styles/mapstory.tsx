@@ -5,7 +5,7 @@
 // same camera, beside what it names, never on it.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { MAP_STORY } from './where.tsx';
 import { WORLD_LAND } from './data/world-land.ts';
 import { JACKSBORO, SALISH } from './data/relief.ts';
@@ -53,7 +53,7 @@ const Beside: React.FC<{ x: number; y: number; text: string; side?: 'e' | 'w' | 
 /** A dark grade at the top of the frame where readings sit (a grade, not a panel). */
 const Scrim: React.FC<{ h?: number; op?: number }> = ({ h = 520, op = 0.7 }) => <><defs><linearGradient id="ms-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b1218" stopOpacity={op} /><stop offset="1" stopColor="#0b1218" stopOpacity={0} /></linearGradient></defs><rect width={W} height={h} fill="url(#ms-scrim)" /></>;
 const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => (
-  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={24} letterSpacing="0.06em" fill={light ? '#e8eef2' : C.landInk} opacity={0.7}>{text}</text>
+  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={30} letterSpacing="0.05em" fill={light ? '#e8eef2' : C.landInk} opacity={0.78}>{text}</text>
 );
 
 // ---------------------------------------------------------------- orbit-dive
@@ -114,7 +114,10 @@ const OrbitDive: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of G
         {fade > 0.5 && <g opacity={nameOn}>
           <circle cx={sx} cy={sy} r={12} fill={C.core} filter="url(#od-g)" />
           {[0, 0.5].map((k) => { const u = ((t * 0.8 + k) % 1); return <circle key={k} cx={sx} cy={sy} r={16 + 50 * u} fill="none" stroke={C.core} strokeWidth={6} opacity={(1 - u) * 0.8} />; })}
-          <Beside x={sx} y={sy} side="ne" text={title.toUpperCase()} size={fit(title, 64, 700, 0.62)} color="#f3efe6" track={0.12} />
+          {/* a short name sits on one line beside the pin; a long one takes two lines growing up, not a shrunken single line */}
+          {fit(title, 64, 700, 0.62) >= 46 ? <Beside x={sx} y={sy} side="ne" text={title.toUpperCase()} size={fit(title, 64, 700, 0.62)} color="#f3efe6" track={0.12} />
+            : <><Beside x={sx} y={sy} side="ne" text="" size={56} color="#f3efe6" />
+              <FitLines text={title.toUpperCase()} x={sx + 50} y={sy - 30 + 20} size={56} maxW={860} minK={0.75} family={COND} weight={600} fill="#f3efe6" /></>}
           <text x={sx + 52} y={sy - 30 + 74} fontFamily={COND} fontWeight={500} fontSize={44} letterSpacing="0.2em" fill={C.seaType}>{label}</text>
         </g>}
         {fade > 0.5 && <>
