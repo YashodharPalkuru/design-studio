@@ -144,7 +144,7 @@ const LineIgnites: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault val
   const settle = ramp(t, 3.6, 1.4, inOut);
   const mid = route[Math.floor(route.length * 0.62)];
   const tx = lerp(lerp(head[0], aim[0], 0.5), mid[0], settle), tz = lerp(lerp(head[1], aim[1], 0.5), mid[1], settle);
-  const cam = { target: [tx, (heightAt(f, tx, tz) / 1000) * EX, tz] as [number, number, number], dist: lerp(11, 30, settle), yaw: lerp(-62, -72, ramp(t, 0, 5, inOut)), pitch: lerp(24, 44, settle), fov: 36 };
+  const cam = { target: [tx, (heightAt(f, tx, tz) / 1000) * EX, tz] as [number, number, number], dist: lerp(11, 24, settle), yaw: lerp(-62, -78, ramp(t, 0, 5, inOut)), pitch: lerp(24, 38, settle), fov: 36 };
   const view = viewOf(cam), sun = sunDir(120, 18);
   const pp = (pts: Array<[number, number]>, lift = 0.02) => pts.map(([x, z]) => ground(view, f, EX, x, z, lift, false));
   const lineD = pathOf(pp(drawn)), [hx, hy] = ground(view, f, EX, head[0], head[1], 0.02, false);
