@@ -76,7 +76,7 @@ const Compass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={62} fill={C.paper} stroke={C.ink} strokeWidth={3} /><circle r={50} fill="none" stroke={C.ink} strokeWidth={1.5} />
     {[0, 90, 180, 270].map((a) => <path key={a} d="M 0 -58 L 11 0 L 0 8 L -11 0 Z" fill={a === 0 ? C.ink : C.paper} stroke={C.ink} strokeWidth={2.5} transform={`rotate(${a})`} />)}
-    <text y={-70} textAnchor="middle" fontFamily={ENGRAVED} fontSize={34} fill={C.ink}>N</text>
+    <text y={-72} textAnchor="middle" fontFamily={ENGRAVED} fontSize={46} fill={C.ink}>N</text>
   </g>
 );
 
@@ -203,12 +203,14 @@ const YearTag: React.FC<{ x: number; y: number; year: string; name?: string; u: 
 /** The narration caption: pale yellow box at the bottom of a panel, one line, 44 px. */
 const Caption: React.FC<{ x: number; y: number; text: string; u: number; max?: number }> = ({ x, y, text, u, max = 1100 }) => {
   if (u <= 0 || !text) return null;
-  const size = 44, w = Math.min(max, text.length * size * 0.54 + 50);
+  // a long caption wraps to two lines (growing up, so the box keeps its bottom edge) before it shrinks, never past its box
+  const f = fitTitle(text, 44, max - 50, { family: SANS, weight: 600 }, 0.9), size = f.size, n = f.lines.length;
+  const w = Math.min(max, Math.max(...f.lines.map((l) => l.length)) * size * 0.54 + 50), h = size + 34 + (n - 1) * size * 1.15;
   return (
-    <g transform={`translate(${x} ${y})`} opacity={clamp(u * 4)}>
-      <rect x={5} y={6} width={w} height={size + 34} fill="#000" opacity={0.2} />
-      <rect width={w} height={size + 34} fill={C.caption} stroke={C.ink} strokeWidth={4} />
-      <text x={25} y={size + 6} fontFamily={SANS} fontWeight={600} fontSize={size} fill={C.ink}>{text}</text>
+    <g transform={`translate(${x} ${y - (n - 1) * size * 1.15})`} opacity={clamp(u * 4)}>
+      <rect x={5} y={6} width={w} height={h} fill="#000" opacity={0.2} />
+      <rect width={w} height={h} fill={C.caption} stroke={C.ink} strokeWidth={4} />
+      {f.lines.map((l, i) => <text key={i} x={25} y={size + 6 + i * size * 1.15} fontFamily={SANS} fontWeight={600} fontSize={size} fill={C.ink}>{l}</text>)}
     </g>
   );
 };
@@ -306,7 +308,7 @@ const CutAndPaste: React.FC<SceneProps> = ({ palette, at = 0, title = 'Midland',
           {/* the dashed cut line, printed, then followed by the scissors */}
           {t < 3.2 && <g clipPath="url(#hcp-land)"><path d={borderD} fill="none" stroke={P.accent} strokeWidth={9} strokeDasharray="24 14" strokeLinecap="round" opacity={dash} /></g>}
           {snip > 0 && t < 3.0 && <path clipPath="url(#hcp-land)" d={`M${BORDER.slice(0, Math.max(1, Math.floor(BORDER.length * lerp(0.1, 0.92, snip)))).map((p) => p.join(' ')).join('L')}`} fill="none" stroke={C.card} strokeWidth={5} />}
-          <Engraved text={title} x={470} y={650 + (drop > 0 && !landed ? dropY : 0)} size={64} />
+          <Engraved text={title} x={470} y={650 + (drop > 0 && !landed ? dropY : 0)} size={64} maxW={760} />
           {snip > 0 && t < 3.0 && <Scissors x={sc.p[0]} y={sc.p[1]} a={sc.a} open={Math.abs(Math.sin(t * 13))} accent={P.accent} s={1.5} />}
           <Puppet x={170} y={1000} s={0.95} side="A" pose={aPose} shadow={8} />
           <Puppet x={1240} y={1000} s={0.95} side="B" facing={-1} pose={bPose} shadow={8} />
@@ -332,7 +334,7 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
       <Panel id="hcl-m" {...MP}>
         <g transform={`translate(${MP.w / 2} ${MP.h / 2 + 40 * tilt}) matrix(1 0 ${-0.4 * tilt} ${1 - 0.45 * tilt} 0 0) translate(${-MP.w / 2} ${-MP.h / 2})`}>
           <g transform={`translate(${MAP_X} ${MAP_Y}) scale(${MAP_S})`}>
-            <MapPrint id="hcl" fills={[C.n2, C.n1, lighten(C.n1, 0.15), C.n2]} names={[{ text: 'Eastfold', x: 1100, y: 330 }]} />
+            <MapPrint id="hcl" fills={[C.n2, C.n1, lighten(C.n1, 0.15), C.n2]} names={[{ text: 'Eastfold', x: 1100, y: 330, size: 80 }]} />
             {Array.from({ length: n }, (_, i) => {
               const u = clamp((t - pasteAt(i)) / 0.4); if (u <= 0) return null;
               const fall = (1 - easeOut(u)) * -150, sh = u < 1 ? lerp(36, 5, easeOut(u)) : 4, stackY = -i * 14 * tilt;
@@ -383,7 +385,7 @@ const WontLieFlat: React.FC<SceneProps> = ({ palette, at = 0, title = 'Eastfold'
           <Patch d={body} fill={lighten(C.sideA, 0.1)} id="hcw-p" />
           <path d={body} fill="none" stroke={C.card} strokeWidth={4} strokeDasharray="14 10" />
           {peel > 0.02 && <g><path d={flap} fill="#000" opacity={0.25} transform="translate(-12 16)" /><path d={flap} fill="#e9dcc0" stroke={C.ink} strokeWidth={4} strokeLinejoin="round" /></g>}
-          <Engraved text={title} x={px + pw / 2 - 30} y={py + ph / 2 + 20} size={64} />
+          <Engraved text={title} x={px + pw / 2 - 30} y={py + ph / 2 + 20} size={64} maxW={760} />
           <Puppet x={px + pw + 150} y={py + ph + 240} s={1.45} side="A" facing={-1} pose={pose} shadow={8} />
         </g>
         <Caption x={36} y={MP.h - 120} text={sub} u={ramp(t, 3.9, 0.3)} max={MP.w - 72} />
