@@ -210,13 +210,14 @@ const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVE
 
 const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [42.6], title = 'RIDGE TO ROOF' }) => {
   const t = useT(at), p = usePalette(LASER_SCAN, palette);
-  const rot = 0.1, N = 60, pts: React.ReactNode[] = [];
+  // the cloud turns slowly the whole scene, so the measure is read on a model that is alive
+  const orbit = ramp(t, 0, 5, inOut), rot = lerp(-0.02, 0.22, orbit), N = 60, pts: React.ReactNode[] = [];
   const P = (x: number, z: number) => { const h = terrain(x, z), X = (x - 0.5) * 1500, Z = (z - 0.5) * 1100; const xr = X * Math.cos(rot) - Z * Math.sin(rot), zr = X * Math.sin(rot) + Z * Math.cos(rot); return [W / 2 + xr, H * 0.62 + zr * 0.42 - h * 420, h] as const; };
   for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) { const [sx, sy, h] = P(i / (N - 1), k / (N - 1)); pts.push(<rect key={`${i}-${k}`} x={sx} y={sy} width={4} height={4} fill={heightCol(h)} opacity={0.75} />); }
   const [ax, ay] = P(0.3, 0.6), [bx, by] = P(0.68, 0.38), u = ramp(t, 0.8, 1.2, inOut);
   return (
     <Stage bg={p.ground}>
-      <Cam zoom={lerp(1, 1.25, ramp(t, 0, 2, inOut))} cx={(ax + bx) / 2} cy={(ay + by) / 2 + 60}>
+      <Cam zoom={lerp(1, 1.25, ramp(t, 0, 2, inOut)) + 0.06 * orbit} cx={(ax + bx) / 2} cy={(ay + by) / 2 + 60}>
         {pts}
         <line x1={ax} y1={ay} x2={lerp(ax, bx, u)} y2={lerp(ay, by, u)} stroke={p.paper} strokeWidth={6} strokeDasharray="16 10" />
         {[[ax, ay, 0.4], [bx, by, 1.9]].map(([x, y, s], i) => <g key={i} opacity={ramp(t, s, 0.2)}><circle cx={x} cy={y} r={20} fill="none" stroke={p.accent} strokeWidth={6} /><circle cx={x} cy={y} r={6} fill={p.accent} /></g>)}
@@ -247,18 +248,21 @@ const PhotoCard: React.FC<{ src?: string; x: number; y: number; w: number; h: nu
 const PhotoSlide: React.FC<SceneProps> = ({ palette, at = 0, images = [], items = ['Bell Labs, 1947', 'The first transistor', 'Notebook page'], title = 'From the archive' }) => {
   const t = useT(at), p = usePalette(ARCHIVE_TABLE, palette);
   const cards = [[620, 470, -6], [1080, 560, 4], [1420, 420, -2]];
-  const loupe = ramp(t, 2.4, 0.6, inOut);
+  const loupe = ramp(t, 2.4, 0.6, inOut), lean = ramp(t, 0, 5, inOut);
+  // the camera leans in toward the loupe the whole time; the loupe itself hovers in the hand
   return (
     <Stage bg={p.ground}>
       <defs><radialGradient id="at-lamp" cx="45%" cy="40%" r="70%"><stop offset="0%" stopColor="#fff3d6" stopOpacity={0.55} /><stop offset="60%" stopColor="#fff3d6" stopOpacity={0.08} /><stop offset="100%" stopColor="#000" stopOpacity={0.5} /></radialGradient></defs>
       <rect width={W} height={H} fill={p.ground2} />
+      <Cam zoom={lerp(1, 1.12, lean)} cx={lerp(W / 2, 1060, lean)} cy={lerp(H / 2, 540, lean)}>
       {cards.map(([x, y, r], i) => { const s = ramp(t, 0.2 + i * 0.45, 0.6, easeOut);
         return <g key={i} transform={`translate(${lerp(i % 2 ? 1400 : -900, 0, s)} ${lerp(-200, 0, s)})`}>
           <PhotoCard src={images[i]} x={x} y={y} w={460} h={560} rot={r + (1 - s) * 12} seed={i * 9} p={p} />
           <text x={x} y={y + 245} textAnchor="middle" fontFamily={HAND} fontWeight={600} fontSize={46} fill={p.ink} transform={`rotate(${r} ${x} ${y})`} opacity={ramp(t, 0.6 + i * 0.45, 0.3)}>{items[i]}</text>
         </g>; })}
-      {loupe > 0 && <g opacity={loupe} transform={`translate(${lerp(1300, 1060, loupe)} ${lerp(800, 520, loupe)})`}>
+      {loupe > 0 && <g opacity={loupe} transform={`translate(${lerp(1300, 1060, loupe) + 10 * Math.sin(t * 1.7)} ${lerp(800, 520, loupe) + 7 * Math.cos(t * 1.3)})`}>
         <circle r={170} fill="#fff" opacity={0.12} /><circle r={170} fill="none" stroke="#1a1410" strokeWidth={18} /><line x1={120} y1={120} x2={250} y2={250} stroke="#1a1410" strokeWidth={30} strokeLinecap="round" /></g>}
+      </Cam>
       <rect width={W} height={H} fill="url(#at-lamp)" />
       <text x={90} y={130} fontFamily={SERIF} fontSize={84} fill={p.paper}>{title}</text>
       <Grain id="at-g" seed={Math.floor(t * 8)} op={0.12} />

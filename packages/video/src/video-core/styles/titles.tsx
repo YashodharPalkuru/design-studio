@@ -358,19 +358,32 @@ const NeonWires: React.FC<SceneProps> = ({ palette, at = 0, items = ['PHONE', 'T
   return (
     <Stage bg={p.ground}>
       <Glow id="nw-0" color={cols[0]} /><Glow id="nw-1" color={cols[1]} /><Glow id="nw-2" color={cols[2]} />
+      {/* a slow push in while the signs strike and the wires run */}
+      <Cam zoom={lerp(1, 1.08, ramp(t, 0, 4.5, inOut))} cx={W / 2 + 10 * Math.sin(t * 0.8)} cy={H / 2 + 30}>
       {xs.slice(0, -1).map((x, i) => {
-        const u = ramp(t, 0.8 + i * 0.7, 0.6, inOut), x2 = lerp(x + 140, xs[i + 1] - 140, u);
-        const pulse = (t * 0.8 + i * 0.3) % 1;
-        return <g key={i}><line x1={x + 140} x2={x2} y1={H / 2} y2={H / 2} stroke="#fff6d6" strokeWidth={6} filter="url(#nw-2)" />
-          {u >= 1 && <circle cx={lerp(x + 140, xs[i + 1] - 140, pulse)} cy={H / 2} r={12} fill="#fff" filter="url(#nw-2)" />}</g>;
+        // each wire is a glowing tube that sags between its signs (a curve, so the glow filter has a box to draw in;
+        // a flat line has none and drew nothing); it runs out from the left sign, then a spark travels along it
+        const u = ramp(t, 0.8 + i * 0.7, 0.6, inOut), a = x + 140, b = xs[i + 1] - 140, sag = 46;
+        const q = (v: number) => { const mx = (a + b) / 2, my = H / 2 + sag * 2; return [(1 - v) ** 2 * a + 2 * (1 - v) * v * mx + v * v * b, (1 - v) ** 2 * (H / 2) + 2 * (1 - v) * v * my + v * v * (H / 2)]; };
+        const d = Array.from({ length: 25 }, (_, k) => { const [px, py] = q((k / 24) * u); return `${k ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`; }).join(' ');
+        const pulse = (t * 0.8 + i * 0.3) % 1, [sx, sy] = q(pulse);
+        return <g key={i}><path d={d} fill="none" stroke="#fff6d6" strokeWidth={7} strokeLinecap="round" filter="url(#nw-2)" opacity={0.9 + 0.1 * Math.sin(t * 40 + i)} />
+          {u >= 1 && <circle cx={sx} cy={sy} r={13} fill="#fff" filter="url(#nw-2)" />}</g>;
       })}
       {items.map((it, i) => {
         const on = flick(t, 0.1 + i * 0.5, i * 5);
         return <g key={i} filter={on > 0.5 ? `url(#nw-${i % 3})` : undefined} stroke={on > 0.5 ? '#ffffff' : p.dim} strokeWidth={6} fill="none">
           <rect x={xs[i] - 130} y={H / 2 - 130} width={260} height={260} rx={40} />
+          {/* a tube glyph inside each sign: a handset, a mast with waves, a cloud (the default chain); other items keep the frame */}
+          {['PHONE', 'TOWER', 'CLOUD'].includes(it.toUpperCase()) && <g transform={`translate(${xs[i]} ${H / 2})`} strokeLinecap="round" strokeLinejoin="round">
+            {it.toUpperCase() === 'PHONE' && <><rect x={-42} y={-74} width={84} height={148} rx={16} /><path d="M -14 52 L 14 52" /></>}
+            {it.toUpperCase() === 'TOWER' && <><path d="M -36 74 L 0 -40 L 36 74 M -22 30 L 22 30" /><path d="M -40 -62 Q -56 -40 -40 -18 M 40 -62 Q 56 -40 40 -18 M -64 -78 Q -88 -40 -64 -2 M 64 -78 Q 88 -40 64 -2" /></>}
+            {it.toUpperCase() === 'CLOUD' && <path d="M -70 34 Q -92 34 -92 10 Q -92 -16 -64 -16 Q -58 -56 -16 -56 Q 22 -56 32 -24 Q 76 -28 80 8 Q 82 34 56 34 Z" />}
+          </g>}
           <text x={xs[i]} y={H / 2 + 230} textAnchor="middle" fontFamily={GROT} fontSize={56} strokeWidth={3} letterSpacing={8}>{it}</text>
         </g>;
       })}
+      </Cam>
     </Stage>
   );
 };

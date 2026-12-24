@@ -261,7 +261,7 @@ const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'H
         {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3, back) : ramp(t, 0.6 + i * per - 0.05, 0.3, back);
           return <g key={i} opacity={clamp(on)}><circle cx={x} cy={y} r={14 * on} fill={p.ink} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={p.ink} strokeWidth={3} />
             {(() => { const left = pts.some(([qx, qy], j) => j !== i && qx > x && qx - x < 320 && Math.abs(qy - y) < 70);
-              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink}>{items[i]}</text>; })()}</g>; })}
+              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink} stroke={p.paper} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">{items[i]}</text>; })()}</g>; })}
         <circle cx={head[0]} cy={head[1]} r={18} fill={p.accent} />
       </Cam>
       {(() => { const ft = fitTitle(title, 96, 860, { family: SERIF }, 0.6); return ft.lines.map((l, i) => <text key={`tt${i}`} x={90} y={150 + i * ft.size * 1.1} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{l}</text>); })()}
@@ -334,8 +334,11 @@ const LABEL: Record<Stop['side'], [number, number, 'middle' | 'start' | 'end']> 
 const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a message travels' }) => {
   const t = useT(at), p = usePalette(METRO_MAP, palette);
   const net = NETWORK(p);
+  // the camera eases back as the network grows and keeps a slow drift, so the map never sits frozen
+  const grow = ramp(t, 0, 4.4, inOut);
   return (
     <Stage bg={p.ground}>
+      <Cam zoom={lerp(1.05, 1, grow) + 0.01 * Math.sin(t * 1.1)} cx={W / 2 + 12 * Math.sin(t * 0.7)} cy={lerp(H / 2 + 40, H / 2, grow)}>
       {net.map((l, li) => { const u = ramp(t, 0.3 + li * 0.9, 1.3, inOut); return <path key={li} d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />; })}
       {net.map((l, li) => l.stops.map((s, si) => {
         const first = net.findIndex((m) => m.stops.some((q) => q.name === s.name));
@@ -347,6 +350,7 @@ const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a mes
           <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{s.name}</text>
         </g>;
       }))}
+      </Cam>
       <text x={90} y={1000} fontFamily={INTER} fontWeight={700} fontSize={64} fill={p.ink} opacity={ramp(t, 0, 0.4)}>{title}</text>
     </Stage>
   );
@@ -368,7 +372,16 @@ const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
         {l.stops.map((s, si) => { const passed = us[si] <= u + 1e-3;
           return <g key={si}><circle cx={s.x} cy={s.y} r={20} fill={p.paper} stroke={passed ? p.ink : p.dim} strokeWidth={7} />
             <text x={s.x} y={s.y + 64} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={32} fill={passed ? p.ink : p.dim}>{s.name}</text></g>; })}
-        <rect x={hx - 34} y={hy - 18} width={68} height={36} rx={18} fill={p.ink} />
+        {/* the train itself: two cars that each follow the line (round the bends too), windows lit, a headlight ahead */}
+        {(() => { const len = l.pts.slice(1).reduce((acc, q, i) => acc + Math.hypot(q[0] - l.pts[i][0], q[1] - l.pts[i][1]), 0) || 1;
+          const car = (c: number) => { const uc = Math.max(0, u - (c * 88) / len), [x0, y0] = along(l.pts, Math.max(0, uc - 30 / len)), [x1, y1] = along(l.pts, Math.min(1, uc + 30 / len));
+            return { p: along(l.pts, Math.max(0, uc - 2 / len)), a: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI || 0 }; };
+          return [1, 0].map((c) => { const { p: [cx, cy], a } = car(c);
+            return <g key={c} transform={`translate(${cx - 42 * Math.cos((a * Math.PI) / 180)} ${cy - 42 * Math.sin((a * Math.PI) / 180)}) rotate(${a})`}>
+              <rect x={-40} y={-21} width={80} height={42} rx={c ? 10 : 20} fill={p.ink} />
+              <rect x={-40} y={8} width={80} height={6} fill={l.color} />
+              {[-26, -6, 14].map((wx, wi) => <rect key={wi} x={wx} y={-12} width={14} height={13} rx={3} fill={p.paper} opacity={0.85} />)}
+              {!c && <circle cx={36} cy={-2} r={5} fill="#fff6c8" />}</g>; }); })()}
       </Cam>
       <rect x={0} y={0} width={W} height={130} fill={p.ink} />
       <rect x={60} y={33} width={64} height={64} rx={32} fill={l.color} />

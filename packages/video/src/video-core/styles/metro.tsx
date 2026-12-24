@@ -5,7 +5,7 @@
 // leaves one segment and the red "you are here" dot (you-are-here). Names are placed once against the finished map.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, back, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, back, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { METRO_MAP } from './where.tsx';
 
 const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
@@ -269,7 +269,7 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
   const v = (a - start) / 1.4;
   const head = t < 1.4 ? start + v * t : t < 3.4 ? a + ((b - a) * (t - 1.4)) / 2.0 : Math.min(mk, b + v * (t - 3.4));
   const hp = pointAt(tr, head), drop = ramp(t, 0, 1.0, inOut);
-  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7), y: 1060, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop), rot: -4, focus: 0.5, blur: 6 };
+  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7) + 110 * drop, y: 1060, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop), rot: -4, focus: 0.5, blur: 6 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
@@ -277,6 +277,8 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Capsule at={[1100, 1060]} />
         <Drawn l={GREEN} id={id} from={start} upTo={head} tip={1 - ramp(t, 3.9, 0.3)} t={t} speed={1} water />
         <Capsule at={[560, 1060]} vertical={false} k={ramp(t, 0.6, 0.3, back)} />
+        {/* the first train follows the pen under the river and pulls in at Mahakaran as the figure lands */}
+        <Train tr={tr} d={Math.max(start + 150, head - 190 * (1 - ramp(t, 3.9, 1.1, inOut)))} op={ramp(t, 1.5, 0.4)} />
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
         <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
@@ -295,7 +297,7 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
   const veil = 0.7 * ramp(t, 0, 1.0, inOut), lit = ramp(t, 1.0, 0.6);
   const here = find(BLUE, label) ?? find(BLUE, 'Park Street'), dotOn = ramp(t, 2.0, 0.25, back), pulse = t > 2 ? ((t - 2) % 1.2) / 1.2 : 0;
   const tr = track(BLUE), seg = partPath(tr, distOf(tr, [1100, 1060]), distOf(tr, [1100, 1200]));
-  const cam: MCam = { x: lerp(1380, 1180, ramp(t, 0, 5, inOut)), y: lerp(1220, 1150, ramp(t, 0, 5, inOut)), z: lerp(0.56, 0.78, ramp(t, 0, 5, inOut)), tilt: 24, rot: -6, focus: 0.5, blur: 4 };
+  const cam: MCam = { x: lerp(1380, 1290, ramp(t, 0, 5, inOut)), y: lerp(1220, 1190, ramp(t, 0, 5, inOut)), z: lerp(0.56, 0.78, ramp(t, 0, 5, inOut)), tilt: 24, rot: -6, focus: 0.5, blur: 4 };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id} veil={veil} above={<g>
@@ -318,8 +320,8 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
         </g>}
         <g opacity={ramp(t, 2.3, 0.4)} style={{ clipPath: `inset(-300px ${(1 - ramp(t, 2.3, 0.5)) * 100}% -300px 0)` }}>
           <line x1={here.at[0] + 46} y1={here.at[1]} x2={here.at[0] + 120} y2={here.at[1]} stroke={C.ink} strokeWidth={8} />
-          <text x={here.at[0] + 140} y={here.at[1] + 30} fontFamily={SANS} fontWeight={800} fontSize={92} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{here.name}</text>
-          <text x={here.at[0] + 140} y={here.at[1] + 110} fontFamily={SANS} fontWeight={700} fontSize={64} fill={accent} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{title}</text>
+          <FitLines text={here.name} x={here.at[0] + 140} y={here.at[1] + 30} size={92} maxW={700} family={SANS} weight={800} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke" />
+          <FitLines text={title} x={here.at[0] + 140} y={here.at[1] + 116} size={64} maxW={700} minK={0.6} up={false} family={SANS} weight={700} fill={accent} stroke={C.paper} strokeWidth={14} paintOrder="stroke" />
         </g>
       </g>}>
         <g data-lint="backdrop">

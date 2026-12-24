@@ -12,6 +12,7 @@ export type Look = { id: string; title: string; palette: Palette; fonts: { displ
 
 /** Every scene takes these: colours from the host, a start offset (seconds) and its own words. */
 export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: string; sub?: string; items?: string[]; values?: number[]; label?: string; /** Real pictures (paths or URLs) for styles built on photos; without them the scene draws stand-ins. */ images?: string[];
+  /** Seconds into the scene when each step lands, so a picture can wait for its spoken word (scenes that count or cut in steps read it). */ beats?: number[];
   /** Playback speed of the whole scene for calmer channels: 0.5 plays it at half speed (give the shot twice the scene's length). Default 1. */ pace?: number;
   /** Who a style's drawn people are: 'everyday' (default) or 'epic' (myth and legend: crowns, dhotis, bows), where the style draws people. */ cast?: 'everyday' | 'epic';
   /** The hero object as a real or generated cut-out (PNG with transparency, or a photo): scenes with a hero spot draw it there in the style's treatment instead of their built-in drawing. */ hero?: string;

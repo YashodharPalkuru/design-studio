@@ -4,6 +4,226 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.2 (2026-12-24)
+
+@studio/video-core 0.24.2.
+
+Also released: @studio/video-math 0.24.2, @studio/video-geo 0.24.2.
+
+### Changed
+- History Comic: long captions and titles fit; compass N and Eastfold readable; MapPrint names take an optional size
+
+## video 0.24.1 (2026-12-24)
+
+@studio/video-core 0.24.1.
+
+Also released: @studio/video-math 0.24.1, @studio/video-geo 0.24.1.
+
+### Changed
+- Pixel Diorama lights-one-by-one: the camera comes down the lane to the family
+
+## video 0.24.0 (2026-12-24)
+
+@studio/video-core 0.24.0.
+
+Also released: @studio/video-math 0.24.0, @studio/video-geo 0.24.0.
+
+### Added
+- Night Glow gets three scenes: speed-dial, tiny-steps and strips-add. A scene that counts in steps reads `beats`, the second each step lands, so numbers wait for their spoken word.
+
+### Changed
+- Pixel Diorama quest-map: the camera pulls back to the whole map as the guide speaks, so every stop is named in frame.
+
+## video 0.23.17 (2026-12-24)
+
+@studio/video-core 0.23.17.
+
+Also released: @studio/video-math 0.23.17, @studio/video-geo 0.23.17.
+
+### Changed
+- Map Story cut-open: a ferry crosses above the trench; the wall sits lower in frame
+
+## video 0.23.16 (2026-12-24)
+
+@studio/video-core 0.23.16.
+
+Also released: @studio/video-math 0.23.16, @studio/video-geo 0.23.16.
+
+### Changed
+- Map Story: long orbit-dive names take two lines; relief credits 30 px
+
+## video 0.23.15 (2026-12-24)
+
+@studio/video-core 0.23.15.
+
+Also released: @studio/video-math 0.23.15, @studio/video-geo 0.23.15.
+
+### Changed
+- Map Story route-draw: city names on a paper halo
+
+## video 0.23.14 (2026-12-24)
+
+@studio/video-core 0.23.14.
+
+Also released: @studio/video-math 0.23.14, @studio/video-geo 0.23.14.
+
+### Changed
+- History Comic panel-strip: speech at 42 px, year tags inside the frame
+
+## video 0.23.13 (2026-12-24)
+
+@studio/video-core 0.23.13.
+
+Also released: @studio/video-math 0.23.13, @studio/video-geo 0.23.13.
+
+### Changed
+- History Comic comic-timeline: the pan rests on whole cards by 4 s
+
+## video 0.23.12 (2026-12-24)
+
+@studio/video-core 0.23.12.
+
+Also released: @studio/video-math 0.23.12, @studio/video-geo 0.23.12.
+
+### Changed
+- Metro Map under-water: the first train follows the pen under the river
+
+## video 0.23.11 (2026-12-24)
+
+@studio/video-core 0.23.11.
+
+Also released: @studio/video-math 0.23.11, @studio/video-geo 0.23.11.
+
+### Changed
+- Neon Sign crack-and-drain: a passer-by walks under the sign as it cracks
+
+## video 0.23.10 (2026-12-24)
+
+@studio/video-core 0.23.10.
+
+Also released: @studio/video-math 0.23.10, @studio/video-geo 0.23.10.
+
+### Changed
+- Metro Map type: end framings keep station names whole; you-are-here fits long names
+
+## video 0.23.9 (2026-12-24)
+
+@studio/video-core 0.23.9.
+
+Also released: @studio/video-math 0.23.9, @studio/video-geo 0.23.9.
+
+### Changed
+- Neon Sign camera: crack-and-drain leans and jolts; two-circuits pushes toward the lit circuit
+
+## video 0.23.8 (2026-12-24)
+
+@studio/video-core 0.23.8.
+
+Also released: @studio/video-math 0.23.8, @studio/video-geo 0.23.8.
+
+### Changed
+- Metro Map line-journey: a two-car train runs the line
+
+## video 0.23.7 (2026-12-24)
+
+@studio/video-core 0.23.7.
+
+Also released: @studio/video-math 0.23.7, @studio/video-geo 0.23.7.
+
+### Changed
+- Neon Sign one-sign-left: a passer-by crosses under the signs
+
+## video 0.23.6 (2026-12-24)
+
+@studio/video-core 0.23.6.
+
+Also released: @studio/video-math 0.23.6, @studio/video-geo 0.23.6.
+
+### Changed
+- Circuit Flow: straight traces glow (a flat trace's glow filter drew nothing; map-board's straight bus)
+- Scene lint catches a glow on a flat shape; 3D Scan height marker and section line fixed
+
+## video 0.23.5 (2026-12-24)
+
+@studio/video-core 0.23.5.
+
+Also released: @studio/video-math 0.23.5, @studio/video-geo 0.23.5.
+
+### Changed
+- Neon Sign neon-wires: the wires draw as sagging tubes, glyphs in the signs, slow push
+
+## video 0.23.4 (2026-12-24)
+
+@studio/video-core 0.23.4.
+
+Also released: @studio/video-math 0.23.4, @studio/video-geo 0.23.4.
+
+### Changed
+- Metro Map network-grow: camera eases back and drifts
+
+## video 0.23.3 (2026-12-24)
+
+@studio/video-core 0.23.3.
+
+Also released: @studio/video-math 0.23.3, @studio/video-geo 0.23.3.
+
+### Changed
+- Spy Opener agent: trench coat cut into the silhouette, flapping back skirt
+
+## video 0.23.2 (2026-12-24)
+
+@studio/video-core 0.23.2.
+
+Also released: @studio/video-math 0.23.2, @studio/video-geo 0.23.2.
+
+### Changed
+- 3D Scan scan-measure: the point cloud turns through the scene
+
+## video 0.23.1 (2026-12-24)
+
+@studio/video-core 0.23.1.
+
+Also released: @studio/video-math 0.23.1, @studio/video-geo 0.23.1.
+
+### Changed
+- Manga Action quiet-panel motion: sun sinks, clouds drift, birds cross
+
+## video 0.23.0 (2026-12-24)
+
+@studio/video-core 0.23.0.
+
+Also released: @studio/video-math 0.23.0, @studio/video-geo 0.23.0.
+
+### Added
+- Night Glow style (night-glow), school maths drawn as light: 8 scenes (wheels-write, circle-wave, slices-unroll, square-split, formula-turns, waves-paint, number-turn, slope-zoom) that also lay out for a 1080x1920 frame.
+
+## video 0.22.53 (2026-12-24)
+
+@studio/video-core 0.22.53.
+
+Also released: @studio/video-math 0.22.53, @studio/video-geo 0.22.53.
+
+### Changed
+- Archive Desk motion: lens drifts over the negative; photo-slide leans toward a hovering loupe
+
+## video 0.22.52 (2026-12-24)
+
+@studio/video-core 0.22.52.
+
+Also released: @studio/video-math 0.22.52, @studio/video-geo 0.22.52.
+
+### Changed
+- 3D Scan readings fit their plates; a long unit takes its own line
+
+## video 0.22.51 (2026-12-24)
+
+@studio/video-core 0.22.51.
+
+Also released: @studio/video-math 0.22.51, @studio/video-geo 0.22.51.
+
+### Changed
+- Archive Desk type: leaders stop under date cards, caption on a plate, index rows fit their panel
+
 ## video 0.22.50 (2026-12-23)
 
 @studio/video-core 0.22.50.

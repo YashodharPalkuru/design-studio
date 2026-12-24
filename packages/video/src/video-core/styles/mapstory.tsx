@@ -5,7 +5,7 @@
 // same camera, beside what it names, never on it.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { MAP_STORY } from './where.tsx';
 import { WORLD_LAND } from './data/world-land.ts';
 import { JACKSBORO, SALISH } from './data/relief.ts';
@@ -53,7 +53,7 @@ const Beside: React.FC<{ x: number; y: number; text: string; side?: 'e' | 'w' | 
 /** A dark grade at the top of the frame where readings sit (a grade, not a panel). */
 const Scrim: React.FC<{ h?: number; op?: number }> = ({ h = 520, op = 0.7 }) => <><defs><linearGradient id="ms-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b1218" stopOpacity={op} /><stop offset="1" stopColor="#0b1218" stopOpacity={0} /></linearGradient></defs><rect width={W} height={h} fill="url(#ms-scrim)" /></>;
 const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => (
-  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={24} letterSpacing="0.06em" fill={light ? '#e8eef2' : C.landInk} opacity={0.7}>{text}</text>
+  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={30} letterSpacing="0.05em" fill={light ? '#e8eef2' : C.landInk} opacity={0.78}>{text}</text>
 );
 
 // ---------------------------------------------------------------- orbit-dive
@@ -114,7 +114,10 @@ const OrbitDive: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of G
         {fade > 0.5 && <g opacity={nameOn}>
           <circle cx={sx} cy={sy} r={12} fill={C.core} filter="url(#od-g)" />
           {[0, 0.5].map((k) => { const u = ((t * 0.8 + k) % 1); return <circle key={k} cx={sx} cy={sy} r={16 + 50 * u} fill="none" stroke={C.core} strokeWidth={6} opacity={(1 - u) * 0.8} />; })}
-          <Beside x={sx} y={sy} side="ne" text={title.toUpperCase()} size={fit(title, 64, 700, 0.62)} color="#f3efe6" track={0.12} />
+          {/* a short name sits on one line beside the pin; a long one takes two lines growing up, not a shrunken single line */}
+          {fit(title, 64, 700, 0.62) >= 46 ? <Beside x={sx} y={sy} side="ne" text={title.toUpperCase()} size={fit(title, 64, 700, 0.62)} color="#f3efe6" track={0.12} />
+            : <><Beside x={sx} y={sy} side="ne" text="" size={56} color="#f3efe6" />
+              <FitLines text={title.toUpperCase()} x={sx + 50} y={sy - 30 + 20} size={56} maxW={860} minK={0.75} family={COND} weight={600} fill="#f3efe6" /></>}
           <text x={sx + 52} y={sy - 30 + 74} fontFamily={COND} fontWeight={500} fontSize={44} letterSpacing="0.2em" fill={C.seaType}>{label}</text>
         </g>}
         {fade > 0.5 && <>
@@ -182,7 +185,7 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
   // settles with the water line; 3.4-4.1 s the sounding drops and the depth lands.
   const mark = ramp(t, 0.1, 0.8, inOut), sweep = ramp(t, 1.0, 1.0, inOut), crane = ramp(t, 1.1, 2.1, inOut);
   const cutX = lerp(-1, f.kmX + 1, sweep), mx = (x0 + x1) / 2;
-  const cam = { target: [mx, lerp(0, -3.6, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane), yaw: lerp(-10, 0, crane), pitch: lerp(44, 12, crane), fov: 34 };
+  const cam = { target: [mx, lerp(0, -0.8, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane), yaw: lerp(-10, 0, crane), pitch: lerp(44, 12, crane), fov: 34 };
   const view = viewOf(cam), sun = sunDir(200, 22);
   const N = 260, prof = Array.from({ length: N + 1 }, (_, i) => { const x = lerp(0, f.kmX, i / N); return [x, heightAt(f, x, cutZ)] as [number, number]; });
   let deepest = prof[0]; for (const p of prof) if (p[0] > x0 && p[0] < x1 && p[1] < deepest[1]) deepest = p;
@@ -218,6 +221,16 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
         {settle > 0 && <g opacity={settle}>
           {ticks.map((m) => { const [ax, ay] = P(deepest[0], yOf(-m)); return <g key={m}><line x1={ax - 22} x2={ax + 22} y1={ay} y2={ay} stroke={C.boundary} strokeWidth={6} /><text x={ax - 36} y={ay + 14} textAnchor="end" fontFamily={COND} fontWeight={500} fontSize={40} fill={C.boundary}>{`−${m} m`}</text></g>; })}
         </g>}
+        {/* a ferry on the strait gives the depth a scale: it slows to a stop above the trench as the sounding drops */}
+        {settle > 0 && (() => { const fx = lerp(x0 + (x1 - x0) * 0.04, deepest[0] + (x1 - x0) * 0.1, ramp(t, 1.8, 2.6, inOut)), [px, py] = P(fx, 0), k = 1.5, bob = 2 * Math.sin(t * 2.4);
+          return <g opacity={settle} transform={`translate(${px} ${py + bob}) scale(${k})`}>
+            <path d="M -70 -2 L 66 -2 L 54 14 L -60 14 Z" fill="#e9e2d2" />
+            <rect x={-40} y={-20} width={70} height={18} rx={2} fill="#e9e2d2" />
+            <rect x={-26} y={-34} width={36} height={14} rx={2} fill="#e9e2d2" />
+            <rect x={-2} y={-46} width={8} height={12} fill={C.core} />
+            {[-32, -18, -4, 10].map((wx) => <rect key={wx} x={wx} y={-15} width={8} height={6} fill="#24323a" />)}
+            <path d="M -66 16 q 34 6 70 0 t 60 0" fill="none" stroke="#cfe3e3" strokeWidth={2} opacity={0.6} />
+          </g>; })()}
         {sound > 0 && <g>
           <line x1={dx} y1={dyTop} x2={dx} y2={lerp(dyTop, dyBot, sound)} stroke={C.core} strokeWidth={8} strokeDasharray="16 10" />
           <circle cx={dx} cy={lerp(dyTop, dyBot, sound)} r={11} fill={C.core} />

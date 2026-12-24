@@ -68,6 +68,14 @@ export const TextLint: React.FC<{ children: React.ReactNode }> = ({ children }) 
           const size = parseFloat(getComputedStyle(d).fontSize || '0') * (m ? Math.hypot(m.b, m.d) : 1) * k;
           out.push({ text: own.slice(0, 40), x: (r.left - base.left) * k, y: (r.top - base.top) * k, w: r.width * k, h: r.height * k, size, group: 'html' });
         });
+        // A shape under a filter whose region is set by its own box (the default, objectBoundingBox) draws nothing when
+        // that box is flat: a straight horizontal or vertical line with a glow vanishes. Logged as a 'flat' box.
+        root.querySelectorAll('[filter]').forEach((el) => {
+          const id = /url\(["']?#([^"')]+)["']?\)/.exec(el.getAttribute('filter') ?? '')?.[1], fl = id ? document.getElementById(id) : null;
+          if (!fl || fl.getAttribute('filterUnits') === 'userSpaceOnUse' || visible(el) < 0.35 || !el.querySelector('*') && el.tagName.toLowerCase() === 'g') return; // an empty group draws nothing anyway
+          const b = (el as SVGGraphicsElement).getBBox?.(); if (!b || (b.width >= 0.5 && b.height >= 0.5)) return;
+          out.push({ text: `${el.tagName.toLowerCase()} #${id}`, x: 0, y: 0, w: 0, h: 0, size: 0, group: 'flat' });
+        });
       }
       console.log('TEXTLINT ' + JSON.stringify(out));
       continueRender(handle);

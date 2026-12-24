@@ -125,7 +125,9 @@ const NegativeDevelops: React.FC<SceneProps> = ({ palette, at = 0, images, title
   const sx = plate.x + (0.79 - 0.5) * plate.w, sy = plate.y + (0.62 - 0.5) * plate.h;
   // 0-0.4 s the lens drops; 0.4-1.5 s push in; 1.5-3.5 s develop front from the centre; 3.5 s the name lands; hold
   const drop = ramp(t, 0, 0.4, easeOut), push = ramp(t, 0.4, 1.1, inOut), dev = ramp(t, 1.5, 2.0, inOut);
-  const cam: Cam = { x: lerp(1550, sx - 60, push), y: lerp(1080, sy, push), z: lerp(0.62, 1.55, push) + 0.02 * t, roll: lerp(-2, 0, push) };
+  // after the push the lens keeps drifting across the plate while it develops, a hand on the loupe
+  const drift = ramp(t, 1.5, 3.4, inOut);
+  const cam: Cam = { x: lerp(1550, sx - 60, push) + 50 * drift + 5 * Math.sin(t * 1.2), y: lerp(1080, sy, push) - 20 * drift + 4 * Math.sin(t * 0.8), z: lerp(0.62, 1.55, push) + 0.02 * t + 0.08 * drift, roll: lerp(-2, 0, push) + 0.6 * drift };
   const R = 250, d = { r: dev * (R / 2.5) * 1.06, cx: sx - plate.x, cy: sy - plate.y };
   const content = (dv: typeof d | null) => <><Table /><Scan o={far} id="nd-f" /><Scan o={side} id="nd-s" /><Scan o={plate} id={dv ? 'nd-pl' : 'nd-p'} dev={dv} /></>;
   return (
@@ -192,9 +194,9 @@ const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['1
   const t = useT(at); usePalette(ARCHIVE_TABLE, palette);
   useScans(images ?? []);
   // the cards hold the top of the frame, so the prints sit below them, whole
-  const a = obj(images, 'msfc-9132833', 1150, 1500, 1100, { rot: -2 }), b = obj(images, 'gsfc-e002224', 2450, 1500, 1100, { rot: 2 });
+  const a = obj(images, 'msfc-9132833', 1150, 1500, 880, { rot: -2 }), b = obj(images, 'gsfc-e002224', 2450, 1500, 880, { rot: 2 });
   // a slow handheld push across the table, then it leans toward the surviving record as the other is struck
-  const cam: Cam = { x: 1800 + 14 * t - 160 * ramp(t, 3.6, 1.2, inOut) + 6 * Math.sin(t * 1.3), y: 1100 + 5 * Math.sin(t * 0.9), z: 0.5 + 0.008 * t };
+  const cam: Cam = { x: 1800 + 14 * t - 160 * ramp(t, 3.6, 1.2, inOut) + 6 * Math.sin(t * 1.3), y: 1010 + 5 * Math.sin(t * 0.9), z: 0.5 + 0.008 * t };
   // 0-1 s two cards slide in from their objects' leaders; held while both are read; 3.6-4.1 s the wrong one is
   // struck through in orange; hold on the survivor.
   const inA = ramp(t, 0.2, 0.8, inOut), inB = ramp(t, 0.45, 0.8, inOut), strike = ramp(t, 3.6, 0.5, inOut);
@@ -207,11 +209,13 @@ const TwoRecords: React.FC<SceneProps> = ({ palette, at = 0, images, items = ['1
           <Table />
           <Scan o={a} id="tr-a" /><Scan o={b} id="tr-b" />
         </g>
-        <path d={`M${W / 2 + (a.x - cam.x) * cam.z} ${H / 2 + (a.y - a.h / 2 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inA} />
-        <path d={`M${W / 2 + (b.x - cam.x) * cam.z} ${H / 2 + (b.y - b.h / 2 - cam.y) * cam.z} V${180}`} stroke={C.accent} strokeWidth={6} opacity={inB * (1 - 0.6 * strike)} />
+        <path d={`M${W / 2 + (a.x - cam.x) * cam.z} ${H / 2 + (a.y - a.h / 2 - cam.y) * cam.z} V${530}`} stroke={C.accent} strokeWidth={6} opacity={inA} />
+        <path d={`M${W / 2 + (b.x - cam.x) * cam.z} ${H / 2 + (b.y - b.h / 2 - cam.y) * cam.z} V${530}`} stroke={C.accent} strokeWidth={6} opacity={inB * (1 - 0.6 * strike)} />
         <g transform={`translate(${lerp(-40, 0, inA)} 0)`}><Card x={70} y={110} w={880} label={label} reading={items[0]} source="MSFC 9132833" on={inA} crop={crop(a.src)} /></g>
         <g transform={`translate(${lerp(40, 0, inB)} 0)`} opacity={1 - 0.45 * strike}><Card x={970} y={110} w={880} label={label} reading={items[1]} source={strike > 0.5 ? sub : 'GSFC e002224'} on={inB} crop={crop(b.src)} struck={strike} /></g>
-        <text x={W / 2} y={H - 48} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={C.paperWhite} stroke={C.desk} strokeWidth={10} paintOrder="stroke" opacity={ramp(t, 1.2, 0.4) * 0.9}>same photograph · two catalogue records</text>
+        {/* the caption sits on a plate, as the cards do, under the prints */}
+        <g opacity={ramp(t, 1.2, 0.4)}><rect x={W / 2 - 470} y={H - 82} width={940} height={64} rx={8} fill={C.plate} opacity={0.94} />
+          <FitLines text="same photograph · two catalogue records" x={W / 2} y={H - 36} size={40} maxW={900} family={MONO} fill={C.paperWhite} textAnchor="middle" /></g>
       </svg>
     </AbsoluteFill>
   );
@@ -252,7 +256,7 @@ const TableIndex: React.FC<SceneProps> = ({ palette, at = 0, images, title = 'Go
             </g>;
           })}
         </g>
-        <rect x={LX - 50} y={LY - 150} width={W - LX + 30} height={RH * rows.length + 200} rx={12} fill={C.plate} opacity={0.93 * ramp(t, 1.3, 0.4)} />
+        <rect x={LX - 50} y={LY - 150} width={W - LX + 10} height={RH * rows.length + 200} rx={12} fill={C.plate} opacity={0.93 * ramp(t, 1.3, 0.4)} />
         {/* a long archive name shrinks, then takes two lines growing up inside the panel */}
         <FitLines text={`INDEX · ${title.toUpperCase()}`} x={LX} y={LY - 66} size={42} maxW={W - LX - 50} family={MONO} fill={C.paperWhite} opacity={ramp(t, 1.4, 0.4) * 0.75} />
         {rows.map((r, i) => {
@@ -261,7 +265,7 @@ const TableIndex: React.FC<SceneProps> = ({ palette, at = 0, images, title = 'Go
           if (on <= 0) return null;
           return <g key={i} opacity={on}>
             <text x={x} y={y} fontFamily={MONO} fontWeight={700} fontSize={44} fill={fly < 1 ? C.ink : C.paperWhite}>{r.date}</text>
-            {fly >= 1 && <><text x={LX + 350} y={y} fontFamily={MONO} fontSize={40} fill={C.paperWhite}>{r.what}</text><text x={LX + 350} y={y + 48} fontFamily={MONO} fontSize={40} fill={C.paperWhite} opacity={0.65}>{r.id}</text>
+            {fly >= 1 && <><FitLines text={r.what} x={LX + 350} y={y} size={40} maxW={W - LX - 420} family={MONO} fill={C.paperWhite} /><FitLines text={r.id} x={LX + 350} y={y + 48} size={40} maxW={W - LX - 420} family={MONO} fill={C.paperWhite} opacity={0.65} />
               <path d={`M${LX - 22} ${y - 16} l12 12 l22 -26`} fill="none" stroke={C.paperWhite} strokeWidth={6} opacity={ramp(t, 2.05 + i * 0.45, 0.2)} /></>}
           </g>;
         })}
