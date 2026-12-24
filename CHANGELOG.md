@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.16 (2026-12-24)
+
+@studio/video-core 0.23.16.
+
+Also released: @studio/video-math 0.23.16, @studio/video-geo 0.23.16.
+
+### Changed
+- Map Story: long orbit-dive names take two lines; relief credits 30 px
+
 ## video 0.23.15 (2026-12-24)
 
 @studio/video-core 0.23.15.
