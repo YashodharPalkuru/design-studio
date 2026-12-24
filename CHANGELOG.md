@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.4 (2026-12-25)
+
+@studio/video-core 0.24.4.
+
+Also released: @studio/video-math 0.24.4, @studio/video-geo 0.24.4.
+
+### Changed
+- History Comic comic-timeline: a cut-paper puppet walks the line with the camera and points to the last date
+
 ## video 0.24.3 (2026-12-25)
 
 @studio/video-core 0.24.3.
