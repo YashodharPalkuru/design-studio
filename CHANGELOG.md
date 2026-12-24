@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.23.10 (2026-12-24)
+
+@studio/video-core 0.23.10.
+
+Also released: @studio/video-math 0.23.10, @studio/video-geo 0.23.10.
+
+### Changed
+- Metro Map type: end framings keep station names whole; you-are-here fits long names
+
 ## video 0.23.9 (2026-12-24)
 
 @studio/video-core 0.23.9.
