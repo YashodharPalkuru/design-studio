@@ -316,6 +316,8 @@ const CrackAndDrain: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN LA
       <path d={`M ${gx - 22} ${gy - 8} l 9 6 l -6 8 l 10 3 M ${gx + 22} ${gy + 8} l -9 -4 l 7 -8 l -10 -3`} stroke="#dfe6ee" strokeWidth={4} fill="none" />
       {[0, 1, 2, 3].map((k) => <rect key={k} x={gx - 30 + k * 18} y={gy + 40 + (t - crackAt) * 380 * (0.6 + rnd(k) * 0.6)} width={6} height={4} fill="#cfd8e2" opacity={t < crackAt + 1 ? 1 : 0} />)}
     </g>; })()}
+    {/* a passer-by heading home under the sign; it cracks over their head */}
+    <Walker x={lerp(1600, 1020, clamp(t / 5.5))} kerb={kerb} t={t} rim={t < crackAt ? color : N.blue} />
   </>);
   return (
     <Stage bg={N.night}>
