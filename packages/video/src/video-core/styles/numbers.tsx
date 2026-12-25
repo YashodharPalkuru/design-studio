@@ -186,11 +186,58 @@ const Lissajous: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 2], tit
   );
 };
 
+/** epicycles: circles on circles build a square wave. One circle writes a plain sine; each new circle (odd harmonics,
+ *  radius 1/k) grows from the last tip with a flash and the trace squares up; the readout counts N; the target shape
+ *  waits faintly behind so the eye sees the chain closing on it. */
+const Epicycles: React.FC<SceneProps> = ({ palette, at = 0, values = [7], title = 'square wave = sum of sines', sub = 'more circles, sharper corners' }) => {
+  const t = useT(at), p = usePalette(SCOPE_MATHS, palette);
+  const maxN = Math.max(1, Math.min(12, Math.round(values[0] ?? 7)));
+  // circle k (1-based) arrives at arrive(k): the first at 0.2 s, the second at 1.5 s, then each gap 0.8 times the last
+  const arrive = (k: number) => (k === 1 ? 0.2 : 1.5 + (0.6 * (1 - Math.pow(0.8, k - 2))) / 0.2);
+  const grow = (k: number) => ramp(t, arrive(k), 0.4, inOut);
+  const N = Array.from({ length: maxN }, (_, i) => i + 1).filter((k) => t >= arrive(k)).length;
+  const R = 210, cx = 470, cy = 540, w = 2.4, th = t * w;
+  const term = (k: number, a: number) => { const n = 2 * k - 1; return [Math.cos(n * a) * (R * 4 / (Math.PI * n)) * grow(k), Math.sin(n * a) * (R * 4 / (Math.PI * n)) * grow(k)]; };
+  const chain: Array<[number, number, number]> = []; let x = cx, y = cy;
+  for (let k = 1; k <= maxN; k++) { if (grow(k) <= 0) break; const [dx, dy] = term(k, th); chain.push([x, y, Math.hypot(dx, dy)]); x += dx; y -= dy; }
+  const tip: [number, number] = [x, y], x0 = 880, span = 860, steps = 320;
+  const yAt = (a: number) => { let v = 0; for (let k = 1; k <= maxN; k++) v += term(k, a)[1]; return cy - v; };
+  let d = '';
+  for (let i = 0; i <= steps; i++) { const a = th - (i / steps) * Math.PI * 4; d += `${i ? 'L' : 'M'}${(x0 + (i / steps) * span).toFixed(1)} ${yAt(a).toFixed(1)}`; }
+  // the target: a square wave of the same height, faint and dashed, phase-locked to the trace
+  let sq = '';
+  for (let i = 0; i <= steps; i++) { const a = th - (i / steps) * Math.PI * 4, v = Math.sin(a) >= 0 ? R : -R; sq += `${i ? 'L' : 'M'}${(x0 + (i / steps) * span).toFixed(1)} ${(cy - v).toFixed(1)}`; }
+  const flash = Math.max(0, ...Array.from({ length: maxN }, (_, i) => 1 - clamp((t - arrive(i + 1)) / 0.35)).filter((_, i) => t >= arrive(i + 1)));
+  const fT = fitTitle(title, 54, 1110, { family: MONO, weight: 700 }, 0.75), showSub = ramp(t, 4.4, 0.4);
+  return (
+    <Stage bg={p.ground}>
+      <Phosphor id="ep-p" color={p.ink} />
+      <ScopeGrid p={p} />
+      <path d={sq} fill="none" stroke={p.ink} strokeWidth={3} strokeDasharray="14 12" opacity={0.35 * ramp(t, 2.0, 0.8)} />
+      {chain.map(([ax, ay, r], i) => <g key={i}><circle cx={ax} cy={ay} r={r} fill="none" stroke={p.ink} strokeWidth={i ? 2.5 : 3.5} opacity={i ? 0.75 : 0.9} />
+        <line x1={ax} y1={ay} x2={i + 1 < chain.length ? chain[i + 1][0] : tip[0]} y2={i + 1 < chain.length ? chain[i + 1][1] : tip[1]} stroke={p.paper} strokeWidth={3} opacity={0.8} /></g>)}
+      <line x1={tip[0]} y1={tip[1]} x2={x0} y2={yAt(th)} stroke={p.accent} strokeWidth={2} strokeDasharray="8 8" opacity={0.8} />
+      <path d={d} fill="none" stroke={p.paper} strokeWidth={5} filter="url(#ep-p)" />
+      <circle cx={tip[0]} cy={tip[1]} r={11 + 18 * flash} fill={p.accent} opacity={0.9} filter="url(#ep-p)" />
+      {fT.lines.map((l, i) => <text key={i} x={200} y={180 - (fT.lines.length - 1 - i) * fT.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={fT.size} fill={p.ink}>{l}</text>)}
+      <g fontFamily={MONO} fontSize={40} fill={p.ink} opacity={ramp(t, 0.4, 0.4)}>
+        <rect x={1330} y={130} width={410} height={126} rx={10} fill={p.ground} opacity={0.8} />
+        <text x={1360} y={186} fill={flash > 0.2 ? p.accent : p.ink}>{`N     ${N}`}</text>
+        <text x={1360} y={236}>{`TERMS odd k`}</text>
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 46, 1000, { family: MONO, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={i} x={1740} y={920 - (f.lines.length - 1 - i) * f.size * 1.1} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={showSub}>{l}</text>); })()}
+      <Vignette id="ep-v" op={0.8} />
+    </Stage>
+  );
+};
+
 export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
   'chart-story/line-reveal': LineReveal,
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
+  'scope-maths/epicycles': Epicycles,
 };
 void SERIF; void easeOut; void stepped;
