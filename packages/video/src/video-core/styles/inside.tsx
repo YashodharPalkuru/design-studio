@@ -385,6 +385,15 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 /** The report's cold light: echo lines are the blue of a radar return, the moving front is white. */
 const ECHO = '#b0d8ff', FRONT = '#ffffff';
 
+/** The report column: a hairline down the right third with a tick every 90 px, so the readout sits in a ruled margin
+ *  beside the instrument rather than floating on black. */
+const ReportRule: React.FC<{ t: number; dim: string }> = ({ t, dim }) => (
+  <g opacity={0.55 * ramp(t, 0, 0.6)}>
+    <line x1={1320} x2={1320} y1={130} y2={H - 130} stroke={dim} strokeWidth={1.5} />
+    {Array.from({ length: Math.floor((H - 260) / 90) + 1 }, (_, i) => <line key={i} x1={1320} x2={i % 3 === 0 ? 1340 : 1330} y1={130 + i * 90} y2={130 + i * 90} stroke={dim} strokeWidth={1.5} />)}
+  </g>
+);
+
 /** radial-ping: a source alone, rimmed; a ping, and a ring of light runs out across the ground; each range ring flashes as
  *  it is crossed and its distance is scanned on; up to three pings 1.2 s apart; the last ring holds as the camera pulls back.
  *  items = the range rings' labels (1-3), values[0] = how many pings. */
@@ -434,8 +443,13 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
       <g fontFamily={MONO}>
         <text x={1360} y={190} fontSize={36} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
         {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
-        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 10 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, lastEnd - 0.4 + i * 0.6, 26)}</text>)}
+        {/* the reach, in one big reading: the outermost ring's distance, landing as the last front crosses it */}
+        {(() => { const reach = items[n - 1] ?? '', fr = fitTitle(reach, 120, W - 1360 - 80, { family: MONO }, 0.5), at0 = cross(n - 1, 0);
+          return <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={p.ink} opacity={ramp(t, at0, 0.3)}>{fr.lines[0]}</text>; })()}
+        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 220 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, lastEnd - 0.4 + i * 0.6, 26)}</text>)}
       </g>
+      <ReportRule t={t} dim={p.dim} />
+      <Grade id="rp-c" wx={sx} wy={sy - 306} warm={0.35} />
       <Atmos id="rp-a" t={t} shafts={0} dust={30} />
       <Grain id="rp-g" seed={Math.floor(t * 12)} op={0.18} />
       <Vignette id="rp-v" op={0.8} />
@@ -492,6 +506,7 @@ const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '
         <g opacity={ramp(t, 5.3, 0.5)}><text x={140} y={250} fill={ECHO} opacity={0.7}>{`THEN  ${old}`}</text></g>
       </g>
       {(() => { const f = fitTitle(sub, 44, W - 280, { family: INTER }, 1); return f.lines.map((l, i) => <text key={i} x={140} y={gy + 150 + i * 54} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85}>{typed(l, t, 5.4 + i * 0.5, 30)}</text>); })()}
+      <Grade id="rt-c" wx={Math.max(0, fx - 300)} wy={600} warm={0.25 * ramp(t, 2, 0.5)} />
       <Grain id="rt-g" seed={Math.floor(t * 12)} op={0.18} />
       <Vignette id="rt-v" op={0.8} />
     </Stage>
@@ -550,6 +565,8 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={p.ink} opacity={ramp(t, 4.4, 0.3)}>{`${t >= 4.4 ? travel : 0}\u00b0`}</text>
         {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 210 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, 4.7 + i * 0.5, 28)}</text>)}
       </g>
+      <ReportRule t={t} dim={p.dim} />
+      <Grade id="me-c" wx={px} wy={py - 200} warm={0.3} />
       <Atmos id="me-a" t={t} shafts={2} dust={30} x0={W * 0.1} />
       <Grain id="me-g" seed={Math.floor(t * 12)} op={0.18} />
       <Vignette id="me-v" op={0.8} />
