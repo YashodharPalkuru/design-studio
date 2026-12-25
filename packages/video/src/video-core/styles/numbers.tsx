@@ -200,6 +200,94 @@ const EmptyCell: React.FC<SceneProps> = ({ palette, at = 0, items = ['2020', '20
   );
 };
 
+/** break-frame: the series climbs normally, a mark per beat; the pencil hesitates; the next mark tears through the top
+ *  of the plot (a paper rip, a two-frame punch-in, a shake that decays); the axis ratchets to the new range in four
+ *  clicks; hold on the scar left at the old top and the pinned value in red. */
+const BreakFrame: React.FC<SceneProps> = ({ palette, at = 0, items = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values = [12, 14, 13, 16, 18, 17, 96], title = 'Views of one short video', label = 'thousands per day', sub = 'then it went viral' }) => {
+  const t = useT(at), p = usePalette(CHART_STORY, palette);
+  const n = Math.max(3, Math.min(values.length, items.length)), v = values.slice(0, n), last = v[n - 1];
+  const x0 = 220, y0 = 900, cw = 1480, ch = 560, top = y0 - ch, gap = cw / (n - 1);
+  const oldMax = Math.max(...v.slice(0, -1)) * 1.4, newMax = last * 1.12, rat = stepped(clamp((t - 3.0) / 1.5), 4), m = lerp(oldMax, newMax, rat);
+  const tick = (i: number) => (i < n - 1 ? 0.25 + i * 0.3 : 2.5), shown = v.map((_, i) => t >= tick(i));
+  const pts = v.map((val, i) => [x0 + i * gap, y0 - (val / m) * ch] as [number, number]);
+  const tearU = ramp(t, 2.5, 0.12), shake = t >= 2.5 && t < 3 ? Math.sin(t * 95) * 14 * (1 - (t - 2.5) / 0.5) : 0, punch = t >= 2.5 && t < 2.57 ? 1.05 : 1;
+  // where the climb crossed the old top: the scar stays there, on the paper, after the axis has moved on
+  const [ax, ay] = [x0 + (n - 2) * gap, y0 - (v[n - 2] / oldMax) * ch], [bx, by] = [x0 + (n - 1) * gap, y0 - (last / oldMax) * ch];
+  const sx = ax + (bx - ax) * ((ay - top) / Math.max(1, ay - by));
+  const mag = 10 ** Math.floor(Math.log10(m / 4)), stepV = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s0) => m / s0 <= 4.5) ?? 10 * mag;
+  const ticks = Array.from({ length: Math.floor(m / stepV) }, (_, i) => +((i + 1) * stepV).toPrecision(6)).filter((x) => x < m * 0.98);
+  const k = shown.lastIndexOf(true), drawn = pts.slice(0, k + 1), lastSeg = k === n - 1 ? tearU : 1;
+  const path = drawn.map(([x, y], i) => { const [px, py] = i ? drawn[i - 1] : [x, y], u = i === n - 1 ? lastSeg : 1; return `${i ? 'L' : 'M'}${lerp(px, x, u).toFixed(1)} ${lerp(py, y, u).toFixed(1)}`; }).join(' ');
+  const hes = t >= 1.95 && t < 2.5, pen = k < n - 1 ? [pts[Math.max(0, k)][0] + 4 + (hes ? Math.sin(t * 50) * 3 : 0), pts[Math.max(0, k)][1] - 4 + (hes ? Math.cos(t * 43) * 2 : 0)] : null;
+  const ft = fitTitle(title, 72, W - x0 - 120, { family: GROT, weight: 700 }, 0.75), up = (ft.lines.length - 1) * ft.size * 1.05;
+  return (
+    <Stage bg={p.ground}>
+      {ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+      <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
+      <g transform={`translate(${W / 2 + shake} ${H / 2}) scale(${punch}) translate(${-W / 2} ${-H / 2})`}>
+        <clipPath id="bf-c"><rect x={x0 - 60} y={t < 2.5 ? top : 0} width={cw + 120} height={H} /></clipPath>
+        {ticks.map((x, i) => <g key={`${i}-${x}`}><line x1={x0} x2={x0 + cw} y1={y0 - (x / m) * ch} y2={y0 - (x / m) * ch} stroke={p.ground2} strokeWidth={2} />
+          <text x={x0 - 20} y={y0 - (x / m) * ch + 12} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.dim}>{x}</text></g>)}
+        {/* the old top of the plot, a hard rule the series was never meant to cross */}
+        <line x1={x0} x2={x0 + cw} y1={top} y2={top} stroke={p.ink} strokeWidth={3} opacity={1 - rat * 0.6} />
+        <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
+        <path d={path} fill="none" stroke={p.ink} strokeWidth={6} strokeLinejoin="round" clipPath="url(#bf-c)" />
+        {pts.map(([x, y], i) => shown[i] && (i < n - 1 || tearU >= 1) && <circle key={i} cx={x} cy={y} r={i === n - 1 ? 14 : 10} fill={i === n - 1 ? p.accent : p.ink} />)}
+        {items.slice(0, n).map((l, i) => <text key={i} x={x0 + i * gap} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink} opacity={shown[i] ? 1 : 0.35}>{l}</text>)}
+        {/* the scar: a torn notch in the paper where the line went through the old top */}
+        {tearU > 0 && <g transform={`translate(${sx} ${top})`}>
+          <path d="M -46 0 L -30 -14 L -18 6 L -6 -18 L 6 4 L 18 -16 L 30 8 L 46 0 L 30 20 L 12 10 L 0 26 L -14 12 L -30 22 Z" fill={p.ground2} stroke={p.ink} strokeWidth={2.5} />
+        </g>}
+        {t >= 4.5 && <g opacity={ramp(t, 4.5, 0.3)}>
+          {/* the pinned value sits left of and below the new top mark, clear of the scar on the old top */}
+          <line x1={pts[n - 1][0]} x2={pts[n - 1][0] - 50} y1={pts[n - 1][1]} y2={pts[n - 1][1] + 50} stroke={p.accent} strokeWidth={4} />
+          <text x={pts[n - 1][0] - 62} y={pts[n - 1][1] + 92} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.accent}>{last}</text>
+        </g>}
+        {pen && <ChartPencil x={pen[0]} y={pen[1]} ink={p.ink} op={ramp(t, 0.15, 0.2)} />}
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 56, 900, { family: GROT, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={i} x={x0 + 40} y={top + 80 + i * f.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.8, 0.4)}>{l}</text>); })()}
+      <ChartPaper id="cs-bf" />
+    </Stage>
+  );
+};
+
+/** morph: the bars held a beat; then each, in turn, sweeps into a grid of units (one square, one thing), its label fading
+ *  as it goes; the last unit lands and the total lands with it; hold on the new form. */
+const Morph: React.FC<SceneProps> = ({ palette, at = 0, items = ['Teachers', 'Nurses', 'Doctors'], values = [14, 9, 5], title = 'Every 28 people the town hired', label = 'one square, one person', sub = '28 people' }) => {
+  const t = useT(at), p = usePalette(CHART_STORY, palette);
+  const n = Math.max(1, Math.min(4, values.length, items.length)), vals = values.slice(0, n).map((x) => Math.max(1, Math.min(40, Math.round(x)))), total = vals.reduce((a, b) => a + b, 0);
+  const cols = 8, cell = Math.min(84, 560 / Math.ceil(total / cols)), gx0 = 1060, gy0 = 900 - Math.ceil(total / cols) * cell;
+  const x0 = 220, y0 = 900, bw = 150, slot = 230, unitH = Math.min(cell, 600 / Math.max(...vals)), fills = [p.ink, '#55504a', p.accent, '#2f5fa8'];
+  const ft = fitTitle(title, 72, W - x0 - 120, { family: GROT, weight: 700 }, 0.75), up = (ft.lines.length - 1) * ft.size * 1.05;
+  let idx = 0;
+  const cells = vals.flatMap((val, b) => Array.from({ length: val }, (_, j) => { const g = idx++, start = 1.0 + b * 1.0 + j * (0.7 / val);
+    const u = ramp(t, start, 0.55, inOut), fx = x0 + b * slot, fy = y0 - (j + 1) * unitH, tx = gx0 + (g % cols) * cell, ty = gy0 + Math.floor(g / cols) * cell;
+    return { b, u, x: lerp(fx, tx, u), y: lerp(fy, ty, u), w: lerp(bw, cell - 8, u), h: lerp(unitH, cell - 8, u) }; }));
+  const done = ramp(t, 1.0 + (n - 1) * 1.0 + 1.2, 0.4);
+  return (
+    <Stage bg={p.ground}>
+      {ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+      <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
+      <line x1={x0 - 20} x2={x0 + n * slot - 60} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
+      {vals.map((val, b) => { const gone = ramp(t, 1.0 + b * 1.0, 0.6);
+        return <g key={b} opacity={1 - gone * 0.75}>
+          <text x={x0 + b * slot + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} fill={p.ink}>{items[b]}</text>
+          <text x={x0 + b * slot + bw / 2} y={y0 - val * unitH - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={fills[b]} opacity={1 - gone}>{val}</text>
+        </g>; })}
+      {/* a paper sweep under the units in flight */}
+      {cells.map((c, i) => <rect key={i} x={c.x} y={c.y + (c.u > 0 && c.u < 1 ? 0 : 0)} width={c.w} height={c.h - (c.u < 0.02 ? 2 : 0)} fill={fills[c.b]} />)}
+      {/* the legend of the new form, one swatch per group, and the total */}
+      <g opacity={done}>
+        {vals.map((val, b) => <g key={b}><rect x={gx0 + b * 220} y={gy0 - 76} width={30} height={30} fill={fills[b]} /><text x={gx0 + b * 220 + 44} y={gy0 - 50} fontFamily={INTER} fontWeight={500} fontSize={40} fill={p.ink}>{val}</text></g>)}
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 72, 760, { family: GROT, weight: 700 }, 0.7);
+        return f.lines.map((l, i) => <text key={i} x={x0} y={420 + i * f.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={done}>{l}</text>); })()}
+      <ChartPaper id="cs-mo" />
+    </Stage>
+  );
+};
+
 // ------------------------------------------------------------------ Scope Maths
 export const SCOPE_MATHS: Look = { id: 'scope-maths', title: 'Signal Scope', fonts: { display: MONO, text: MONO, mono: MONO },
   palette: { ground: '#030806', ground2: '#0b1a12', ink: '#7dffb0', paper: '#d8ffe6', accent: '#ffcf3f', dim: '#1f4a33' }, feel: { ease: 'linear', maxSpeed: 1 } };
@@ -463,6 +551,8 @@ export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/line-reveal': LineReveal,
   'chart-story/one-mark': OneMark,
   'chart-story/empty-cell': EmptyCell,
+  'chart-story/break-frame': BreakFrame,
+  'chart-story/morph': Morph,
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
   'scope-maths/epicycles': Epicycles,
