@@ -282,6 +282,53 @@ const CursorMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [3], ti
   );
 };
 
+/** knob-zoom: a slow wave with a tiny spike; an amber box marks it, then the timebase dives three detents of 10x each
+ *  (a click and an amber flash on the readout each time), the spike opening into a ringing burst that fills the
+ *  screen; the measured value lands beside it. */
+const KnobZoom: React.FC<SceneProps> = ({ palette, at = 0, values = [2.5], title = 'what is inside the spike?', sub = 'it rings' }) => {
+  const t = useT(at), p = usePalette(SCOPE_MATHS, palette);
+  const kHz = Math.max(1, Math.min(9, values[0] ?? 2.5)), T0 = 1.27, X0 = 160, SPAN = 1600, Y = 540, A = 230;
+  const det = [1.0, 2.0, 3.0], z = det.reduce((m, d) => m + ramp(t, d, 0.55, inOut), 0), win = 2 / Math.pow(10, z);
+  // the burst: zoomed out, a scope cannot resolve the ringing, so it shows as a bright band (the envelope), at least a
+  // few pixels wide so the spike reads at 1x; zoomed in, the band gives way to the ringing line itself
+  const sw = Math.max(0.0007, win / 400), env = (s: number) => { const u = (s - T0) / sw; return 0.9 * Math.exp(-u * u); };
+  const slow = (s: number) => 0.6 * Math.sin(2 * Math.PI * s), ring = (s: number) => Math.sin(2 * Math.PI * kHz * 1000 * (s - T0));
+  const resolve = ramp(z, 1.3, 0.5), left = T0 - win / 2, xs = (s: number) => X0 + ((s - left) / win) * SPAN;
+  let d = '', up = '', dn = '';
+  for (let i = 0; i <= 900; i++) { const s = left + (i / 900) * win, x = (X0 + (i / 900) * SPAN).toFixed(1), e = env(s), b = slow(s);
+    d += `${i ? 'L' : 'M'}${x} ${(Y - (b + e * ring(s) * resolve) * A).toFixed(1)}`;
+    up += `${i ? 'L' : 'M'}${x} ${(Y - (b + e) * A).toFixed(1)}`; dn = `L${x} ${(Y - (b - e) * A).toFixed(1)}` + dn; }
+  const step = Math.min(3, Math.floor(z + 0.001)), next = win / 10, boxOn = step < 3 ? clamp(ramp(t, 0.4, 0.4)) * (1 - clamp((z - step) * 3)) : 0;
+  const div = 2 / Math.pow(10, Math.round(z)) / 10, unit = div >= 0.1 ? `${Math.round(div * 1000)} ms` : div >= 0.001 ? `${+(div * 1000).toPrecision(2)} ms` : `${Math.round(div * 1e6)} \u00b5s`;
+  const flash = Math.max(0, ...det.map((dd) => (t >= dd + 0.5 ? 1 - clamp((t - dd - 0.5) / 0.4) : 0)));
+  const val = ramp(t, 3.8, 0.4), fT = fitTitle(title, 54, 1110, { family: MONO, weight: 700 }, 0.75);
+  return (
+    <Stage bg={p.ground}>
+      <Phosphor id="kz-p" color={p.ink} />
+      <ScopeGrid p={p} />
+      <clipPath id="kz-c"><rect x={160} y={110} width={1600} height={860} rx={40} /></clipPath>
+      {resolve < 1 && <path d={`${up} ${dn} Z`} fill={p.paper} opacity={0.75 * (1 - resolve)} filter="url(#kz-p)" clipPath="url(#kz-c)" />}
+      <path d={d} fill="none" stroke={p.paper} strokeWidth={5} strokeLinejoin="round" filter="url(#kz-p)" clipPath="url(#kz-c)" />
+      {boxOn > 0 && (() => { const bw = Math.max(40, (next / win) * SPAN), bx = xs(T0) - bw / 2;
+        return <rect x={bx} y={Y - A - 90} width={bw} height={2 * A + 180} fill="none" stroke={p.accent} strokeWidth={4} rx={6} opacity={boxOn} />; })()}
+      {fT.lines.map((l, i) => <text key={i} x={200} y={180 - (fT.lines.length - 1 - i) * fT.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={fT.size} fill={p.ink}>{l}</text>)}
+      <g fontFamily={MONO} fontSize={40} fontWeight={700}>
+        <rect x={1330} y={130} width={410} height={126} rx={10} fill={p.ground} opacity={0.85} stroke={flash > 0.05 ? p.accent : 'none'} strokeWidth={3} />
+        <text x={1360} y={186} fill={flash > 0.05 ? p.accent : p.ink}>{`${unit}/div`}</text>
+        <text x={1360} y={236} fill={p.ink}>{`ZOOM  ${Math.pow(10, Math.round(z))}\u00d7`}</text>
+      </g>
+      {val > 0 && <g opacity={val} fontFamily={MONO} fontWeight={700}>
+        <rect x={200} y={800} width={440} height={124} rx={10} fill={p.ground} opacity={0.88} />
+        <text x={224} y={852} fontSize={48} fill={p.accent}>{`${kHz.toFixed(1)} kHz`}</text>
+        <text x={224} y={904} fontSize={40} fill={p.ink}>{`period ${(1000 / kHz).toFixed(0)} \u00b5s`}</text>
+      </g>}
+      {sub && (() => { const f = fitTitle(sub, 46, 1000, { family: MONO, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={i} x={1740} y={904 - (f.lines.length - 1 - i) * f.size * 1.1} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.2, 0.4)}>{l}</text>); })()}
+      <Vignette id="kz-v" op={0.8} />
+    </Stage>
+  );
+};
+
 export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
@@ -290,5 +337,6 @@ export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scope-maths/lissajous': Lissajous,
   'scope-maths/epicycles': Epicycles,
   'scope-maths/cursor-measure': CursorMeasure,
+  'scope-maths/knob-zoom': KnobZoom,
 };
 void SERIF; void easeOut; void stepped;

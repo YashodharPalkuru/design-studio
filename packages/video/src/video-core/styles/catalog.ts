@@ -30,6 +30,7 @@ SCENE_CATALOG.push(
   { family: 'numbers', style: 'scope-maths', id: 'lissajous', title: 'Lissajous', fits: 'two signals combined, a pattern', intents: ['reveal', 'breath'], seconds: 5 },
   { family: 'numbers', style: 'scope-maths', id: 'epicycles', title: 'Epicycles', fits: 'a complex shape built from simple parts: circles on circles, a sum of waves', intents: ['reveal', 'cause'], seconds: 6 },
   { family: 'numbers', style: 'scope-maths', id: 'cursor-measure', title: 'Cursor measure', fits: 'a value read off a signal: a period, a gap, a delay, a rise', intents: ['focus', 'count'], seconds: 6 },
+  { family: 'numbers', style: 'scope-maths', id: 'knob-zoom', title: 'Knob zoom', fits: 'a detail hidden at a finer scale: what is inside a spike, a glitch, a tiny part', intents: ['reveal', 'focus'], seconds: 6 },
   { family: 'numbers', style: 'holo-spec', id: 'hud-scan', title: 'HUD scan', fits: 'a device and its key specs', intents: ['focus', 'context'], seconds: 5 },
   { family: 'numbers', style: 'holo-spec', id: 'spec-panels', title: 'Spec panels', fits: 'several readings at once', intents: ['count', 'compare'], seconds: 4 },
   { family: 'numbers', style: 'holo-spec', id: 'version-swap', title: 'Version swap', fits: 'old versus new model of one product', intents: ['compare', 'reveal'], seconds: 5, hits: [0.6, 1.4, 2.7, 3.3, 3.9] },
