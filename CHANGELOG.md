@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.31.2 (2026-12-26)
+
+@studio/video-core 0.31.2.
+
+Also released: @studio/video-math 0.31.2, @studio/video-geo 0.31.2.
+
+### Changed
+- Dark Report: labels at 40 px spaced, a red report mark under each key reading, halation on the readings
+
 ## video 0.31.1 (2026-12-26)
 
 @studio/video-core 0.31.1.
