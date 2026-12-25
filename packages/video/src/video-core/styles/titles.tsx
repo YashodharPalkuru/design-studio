@@ -470,6 +470,62 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
   );
 };
 
+/** programme: rules land on the left page one per bar; the poster on the right obeys each as it lands (one red shape,
+ *  everything snaps to the grid, sizes in thirds); then the camera pulls back and the same rules have made a wall of nine
+ *  posters, all different, all plainly one system. */
+const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules', sub = 'nine posters, one system', items = ['One shape in red', 'Everything on the grid', 'Sizes in thirds'] }) => {
+  const t = useT(at), p = usePalette(SWISS_GRID, palette);
+  const cols = 12, gw = W / cols, rules = items.slice(0, 3), r = (k: number) => ramp(t, 0.6 + k * 0.9, 0.35, inOut);
+  const red = r(0), snap = r(1), thirds = r(2), pull = ramp(t, 3.6, 1.2, inOut), TS = 600, cx = gw * 8.5, cy = 560;
+  const tf = fitTitle(title, 96, gw * 4.2, { family: GROT, weight: 700, spacing: -2 }, 0.6);
+  const rf = { family: GROT, weight: 700 }, rs = Math.min(...rules.map((l) => fitTitle(l, 60, gw * 3.6, rf, 0.6).size));
+  // one poster: a square, a circle and a bar on a 3x3 module grid. Seed k picks the layout; the rules bring it to order:
+  // free sizes and loose placement first, then on the grid, then sizes in thirds (the square two modules, the bar the
+  // full measure), laid out so no two shapes ever share a module
+  const Poster: React.FC<{ k: number }> = ({ k }) => { const M = TS / 3, pad = 30, q = M * 0.08;
+    const bx = Math.floor(rnd(k * 7 + 1) * 2), by = Math.floor(rnd(k * 7 + 2) * 2), cc = bx === 0 ? 2 : 0, cr = by + Math.floor(rnd(k * 7 + 3) * 2), br = by === 0 ? 2 : 0;
+    const j8 = (n: number) => lerp((rnd(k * 31 + n) - 0.5) * 110, 0, snap);
+    const sq = lerp(M * (0.55 + rnd(k * 5) * 0.3), 2 * M - 2 * q, thirds), ci = lerp(M * (0.4 + rnd(k * 5 + 1) * 0.4), M - 2 * q, thirds);
+    const bw = lerp(M * (0.9 + rnd(k * 5 + 2) * 0.5), 3 * M - 2 * q, thirds), bh = lerp(M * 0.22, M * 0.34, thirds);
+    const shapes = [
+      { x: bx * M + q + j8(1), y: by * M + q + j8(2), w: sq, h: sq },
+      { x: cc * M + q + j8(3), y: cr * M + q + j8(4), w: ci, h: ci },
+      { x: q + lerp(M * 0.4, 0, thirds) + j8(5), y: br * M + (M - bh) / 2 + j8(6), w: bw, h: bh },
+    ];
+    const hot = k % 3;
+    return <g>
+      <rect x={-pad} y={-pad} width={TS + pad * 2} height={TS + pad * 2} fill={p.paper} />
+      {snap > 0 && Array.from({ length: 4 }, (_, i) => <g key={i} stroke={p.ground2} strokeWidth={2} opacity={snap}><line x1={i * M} x2={i * M} y1={0} y2={TS} /><line y1={i * M} y2={i * M} x1={0} x2={TS} /></g>)}
+      {shapes.map((sh, j) => { const fill = j === hot && red > 0.5 ? p.accent : p.ink;
+        return j === 1 ? <circle key={j} cx={sh.x + sh.w / 2} cy={sh.y + sh.h / 2} r={sh.w / 2} fill={fill} />
+          : <rect key={j} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={fill} />; })}
+    </g>; };
+  const sc = lerp(1, 0.4, pull), gap = 90;
+  return (
+    <Stage bg={p.ground}>
+      {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
+      {/* the wall: the centre poster is the one we watched; the other eight fade in as the camera pulls back */}
+      <g transform={`translate(${cx} ${cy}) scale(${sc}) translate(${-TS / 2} ${-TS / 2})`}>
+        {Array.from({ length: 9 }, (_, i) => i).map((i) => { const gx = (i % 3) - 1, gy = Math.floor(i / 3) - 1, centre = i === 4;
+          return <g key={i} opacity={centre ? ramp(t, 0.1, 0.4) : pull} transform={`translate(${gx * (TS + gap)} ${gy * (TS + gap)})`}><Poster k={centre ? 4 : i + 10} /></g>; })}
+      </g>
+      <rect x={0} y={0} width={gw * 4.75} height={H} fill={p.ground} />
+      <line x1={gw * 0.5} x2={gw * 0.5 + gw * 3.8 * ramp(t, 0.2, 0.5)} y1={190} y2={190} stroke={p.ink} strokeWidth={10} />
+      {tf.lines.map((l, i) => <text key={i} x={gw * 0.5} y={230 + tf.size + i * tf.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={tf.size} letterSpacing={-2} fill={p.ink} opacity={ramp(t, 0.3, 0.25)}>{l}</text>)}
+      {rules.map((l, k) => { const y = 230 + tf.size * (tf.lines.length + 0.2) * 1.05 + 70 + k * (rs * 1.9);
+        return <g key={k} opacity={ramp(t, 0.6 + k * 0.9, 0.12)} transform={`translate(${lerp(-30, 0, ramp(t, 0.6 + k * 0.9, 0.25))} 0)`}>
+          <text x={gw * 0.5} y={y} fontFamily={MONO} fontWeight={700} fontSize={40} fill={k === 0 ? p.accent : p.dim}>{String(k + 1).padStart(2, '0')}</text>
+          <text x={gw * 0.5 + 100} y={y} fontFamily={GROT} fontWeight={700} fontSize={rs} fill={p.ink}>{l}</text>
+          <line x1={gw * 0.5} x2={gw * 4.3} y1={y + rs * 0.6} y2={y + rs * 0.6} stroke={p.ink} strokeWidth={2} />
+        </g>; })}
+      {sub && (() => { const f = fitTitle(sub, 44, gw * 4, { family: INTER, weight: 500 }, 0.8);
+        return f.lines.map((l, i) => <text key={i} x={gw * 0.5} y={H - 80 - (f.lines.length - 1 - i) * f.size * 1.2} fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.6, 0.3)}>{l}</text>); })()}
+      <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
+      <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
+    </Stage>
+  );
+};
+
 export const TITLE_LOOKS = [SECRET_AGENT, SWISS_GRID, WORD_FLASH, SILHOUETTE_BEAT, PRINT_SCROLL, NEON_SIGN];
 export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'secret-agent/iris-title': IrisTitle,
@@ -478,6 +534,7 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'swiss-grid/big-number': BigNumber,
   'swiss-grid/the-exception': TheException,
   'swiss-grid/knife-delete': KnifeDelete,
+  'swiss-grid/programme': Programme,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
   'silhouette-beat/silhouette-walk': SilhouetteWalk,
