@@ -83,6 +83,26 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
 
 // ------------------------------------------------------------------ Swiss Grid
 const PAPER_SEED = 11;
+/** Printed, not rendered: the Swiss Grid's press. The signal red is pulled out as its own plate and laid down 2 px off
+ *  register (a sliver of paper where it missed, overprinting what it lands on when `over` is multiply), and every ink
+ *  edge is roughened a pixel or two by the paper, so flat shapes read as ink pressed into a sheet. `paper` is the ground
+ *  the red was printed on. */
+const SwissPress: React.FC<{ id: string; paper: string; over?: 'multiply' | 'normal'; children: React.ReactNode }> = ({ id, paper, over = 'multiply', children }) => (
+  <>
+    <defs><filter id={id} x={0} y={0} width={W} height={H} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.89  0 0 0 0 0.14  0 0 0 0 0.11  1.6 -1.6 -0.4 0 0" result="redU" />
+      {/* the matrix sees unpremultiplied colour, so a glyph's soft edge would read as solid red: weigh it by its own alpha */}
+      <feComposite in="redU" in2="SourceGraphic" operator="in" result="red" />
+      <feFlood floodColor={paper} result="pap" /><feComposite in="pap" in2="red" operator="in" result="hole" />
+      <feMerge result="base"><feMergeNode in="SourceGraphic" /><feMergeNode in="hole" /></feMerge>
+      <feOffset in="red" dx={2} dy={1.5} result="plate" />
+      {over === 'multiply' ? <feBlend in="plate" in2="base" mode="multiply" result="press" /> : <feMerge result="press"><feMergeNode in="base" /><feMergeNode in="plate" /></feMerge>}
+      <feTurbulence type="fractalNoise" baseFrequency={0.9} numOctaves={2} seed={PAPER_SEED} result="tooth" />
+      <feDisplacementMap in="press" in2="tooth" scale={2.4} xChannelSelector="R" yChannelSelector="G" />
+    </filter></defs>
+    <g filter={`url(#${id})`}>{children}</g>
+  </>
+);
 export const SWISS_GRID: Look = { id: 'swiss-grid', title: 'Bold Grid', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#f4f2ee', ground2: '#e6e2da', ink: '#111111', paper: '#ffffff', accent: '#e3241b', dim: '#9a968e' }, feel: { ease: 'out', maxSpeed: 0.6 } };
 
@@ -99,6 +119,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
   const edge = `${sub} ${label}`, showEdge = [...edge].length <= 24, es = fitTitle(edge, 40, H * 0.86, { family: MONO, weight: 700, spacing: 8 }, 0.5).size;
   return (
     <Stage bg={p.ground}>
+      <SwissPress id="sg-press-gridchapter" paper={p.ground} over="multiply">
       <g transform={`translate(${W / 2} ${H / 2}) scale(${1 + 0.035 * inOut(clamp(t / 5.5))}) translate(${-W / 2} ${-H / 2})`}>
       {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.03, 0.5)} stroke={p.ground2} strokeWidth={2} />)}
       {/* a second beat: a pulse runs along the grid, column by column, after the poster has set */}
@@ -130,6 +151,7 @@ const GridChapter: React.FC<SceneProps> = ({ palette, at = 0, title = 'How the s
         {[5, 8, 11].map((c, i) => <text key={c} x={gw * c + 8} y={72}>{String(i + 1).padStart(2, '0')}</text>)}
       </g>
       </g>
+      </SwissPress>
       {/* printed, not rendered: a fixed paper tooth and a faint fibre over the flat inks */}
       <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
       <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
@@ -148,6 +170,7 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
   const ns = Math.min(fitTitle(fin, 300, room, { family: GROT, weight: 700, spacing: -8 }, 0.4).size, Math.floor(room / (fin.length * 0.6)));
   return (
     <Stage bg={p.ink}>
+      <SwissPress id="sg-press-bignumber" paper={p.ink} over="normal">
       {hero && <g opacity={ramp(t, 0.1, 0.8)}><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="duotone" dark={p.ink} light="#8e8e8e" id="sg-num-hero" />
         {/* printed, not projected: the picture is screened through a fine dot, like a poster's halftone, so the grey reads as ink */}
         <defs><pattern id="sg-num-dot" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={4.5} cy={4.5} r={2.6} fill="#000" /></pattern>
@@ -169,6 +192,7 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
           <text x={x1} y={y + 74} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent} opacity={ramp(t, 3.1, 0.2)}>{items[1]}</text>
           <text x={x0 - 24} y={y - 52} fontFamily={INTER} fontWeight={500} fontSize={44} fill={p.paper} opacity={ramp(t, 3.2, 0.3)}>{sub}</text>
         </g>; })()}
+      </SwissPress>
       {/* printed, not rendered: a fixed paper tooth and a faint fibre over the flat inks */}
       <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
       <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
@@ -404,6 +428,7 @@ const TheException: React.FC<SceneProps> = ({ palette, at = 0, title = 'One of t
   const off = ramp(t, 4.0, 0.15), tf = fitTitle(title, 84, gw * 4.2, { family: GROT, weight: 700, spacing: -2 }, 0.6);
   return (
     <Stage bg={p.ground}>
+      <SwissPress id="sg-press-theexception" paper={p.ground} over="multiply">
       {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
       {Array.from({ length: R + 1 }, (_, i) => <line key={`r${i}`} x1={gx0 - 20} x2={W - 20} y1={gy0 + i * m - (m - bs) / 2} y2={gy0 + i * m - (m - bs) / 2} stroke={p.ground2} strokeWidth={2} opacity={ramp(t, 0.2, 0.3)} />)}
       {/* the title in the left four columns, a rule above it, set like the other scenes */}
@@ -423,6 +448,7 @@ const TheException: React.FC<SceneProps> = ({ palette, at = 0, title = 'One of t
       </g>
       {sub && (() => { const f = fitTitle(sub, 44, gw * 3.6, { family: INTER, weight: 500 }, 0.8);
         return f.lines.map((l, i) => <text key={i} x={W - gw * 0.5} y={H - 70 - (f.lines.length - 1 - i) * f.size * 1.2} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.2, 0.3)}>{l}</text>); })()}
+      </SwissPress>
       <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
       <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
     </Stage>
@@ -441,6 +467,7 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
   const left = gone ? n - 1 : n;
   return (
     <Stage bg={p.ground}>
+      <SwissPress id="sg-press-knifedelete" paper={p.ground} over="multiply">
       {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
       <line x1={gw * 0.5} x2={gw * 0.5 + gw * 3.8 * ramp(t, 0.2, 0.5)} y1={y0 - 30} y2={y0 - 30} stroke={p.ink} strokeWidth={10} />
       {tf.lines.map((l, i) => <text key={i} x={gw * 0.5} y={y0 + 40 + tf.size + i * tf.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={tf.size} letterSpacing={-2} fill={p.ink} opacity={ramp(t, 0.3 + i * 0.12, 0.25)}>{l}</text>)}
@@ -464,6 +491,7 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
       </g>
       {sub && (() => { const f = fitTitle(sub, 44, gw * 5.5, { family: INTER, weight: 500 }, 0.8);
         return f.lines.map((l, i) => <text key={i} x={W - gw * 0.5} y={H - 70 - (f.lines.length - 1 - i) * f.size * 1.2} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 3.6, 0.3)}>{l}</text>); })()}
+      </SwissPress>
       <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
       <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
     </Stage>
@@ -503,6 +531,7 @@ const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules
   const sc = lerp(1, 0.4, pull), gap = 90;
   return (
     <Stage bg={p.ground}>
+      <SwissPress id="sg-press-programme" paper={p.ground} over="multiply">
       {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
       {/* the wall: the centre poster is the one we watched; the other eight fade in as the camera pulls back */}
       <g transform={`translate(${cx} ${cy}) scale(${sc}) translate(${-TS / 2} ${-TS / 2})`}>
@@ -520,6 +549,7 @@ const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules
         </g>; })}
       {sub && (() => { const f = fitTitle(sub, 44, gw * 4, { family: INTER, weight: 500 }, 0.8);
         return f.lines.map((l, i) => <text key={i} x={gw * 0.5} y={H - 80 - (f.lines.length - 1 - i) * f.size * 1.2} fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.6, 0.3)}>{l}</text>); })()}
+      </SwissPress>
       <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
       <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
     </Stage>
