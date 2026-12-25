@@ -349,6 +349,16 @@ const PixelWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Chapter 1',
       {Array.from({ length: 6 }, (_, i) => { const x = ((i * 410 - scroll * 0.7) % (W + 400) + W + 400) % (W + 400) - 200; return <PixelTree key={i} x={Math.round(x / PX) * PX} y={800} dark="#257179" light="#38b764" />; })}
       <g shapeRendering="crispEdges"><rect y={800} width={W} height={H - 800} fill="#a7f070" /><rect y={808} width={W} height={H - 808} fill="#38b764" />
         {Array.from({ length: 40 }, (_, i) => <rect key={i} x={((i * 97 - scroll) % W + W) % W} y={830 + (i % 4) * 40} width={PX * 2} height={PX} fill="#257179" />)}</g>
+      {/* the old mill the line speaks of: it rolls in on the mid-ground with the scroll and stands ahead of Ravi by the
+          time he names it, sails turning in stepped frames */}
+      {(() => { const mx = Math.round((1760 - scroll * 0.7) / PX) * PX, a = stepped(t, 6) * 40;
+        return <g shapeRendering="crispEdges">
+          <rect x={mx - 60} y={600} width={120} height={200} fill="#c2c3c7" /><rect x={mx - 60} y={600} width={24} height={200} fill="#94b0c2" />
+          <rect x={mx - 20} y={720} width={40} height={80} fill="#5d275d" />
+          {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={mx - 72 + k * 12} y={588 - k * 14} width={144 - k * 24} height={14} fill="#b13e53" />)}
+          <g transform={`translate(${mx} ${560}) rotate(${a})`}>{[0, 90, 180, 270].map((r) => <g key={r} transform={`rotate(${r})`}><rect x={-6} y={-150} width={12} height={150} fill="#333c57" /><rect x={6} y={-140} width={40} height={110} fill="#f4f4f4" opacity={0.9} /></g>)}</g>
+          <rect x={mx - 10} y={550} width={20} height={20} fill="#333c57" />
+        </g>; })()}
       <Sprite rows={HERO[frame]} x={720} y={800 - 14 * PX * 1.5} px={PX * 1.5} col={HERO_COL} />
       <Shafts t={t} color="#ffcd75" />
       {/* near foreground leaves, out of focus */}
