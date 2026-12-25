@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.27.0 (2026-12-25)
+
+@studio/video-core 0.27.0.
+
+Also released: @studio/video-math 0.27.0, @studio/video-geo 0.27.0.
+
+### Changed
+- Maths Scope: new scenes knob-zoom (timebase dives into a ringing spike) and text-to-shape (the word unwinds into the wave)
+
 ## video 0.26.0 (2026-12-25)
 
 @studio/video-core 0.26.0.
