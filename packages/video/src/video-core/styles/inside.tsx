@@ -413,7 +413,7 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
   return (
     <Stage bg={p.ground}>
       <g transform={`translate(${sx} ${sy - 120}) scale(${z}) translate(${-sx} ${-(sy - 120)})`}>
-        <defs><filter id="rp-bl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={10} /></filter>
+        <defs><filter id="rp-bl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={10} /></filter><filter id="rp-hal" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={9} /></filter>
           <radialGradient id="rp-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={ECHO} stopOpacity={0.14} /><stop offset="1" stopColor={ECHO} stopOpacity={0} /></radialGradient></defs>
         {/* the ground: bearing lines and range rings, laid in perspective */}
         <ellipse cx={sx} cy={sy} rx={RX * 1.15} ry={RY * 1.15} fill="url(#rp-pool)" />
@@ -438,14 +438,17 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
         {/* each ring's distance, scanned on the first time a front crosses it */}
         {Array.from({ length: n }, (_, k) => { const c = cross(k, 0), x = sx + RX * rr(k) * 0.71, y = sy - RY * rr(k) * 0.71, txt = typed(items[k], t, c, 18);
           return t >= c && <g key={k}><line x1={x} y1={y} x2={x + 18} y2={y - 34} stroke={ECHO} strokeWidth={1.6} />
-            <text x={x + 24} y={y - 42} fontFamily={MONO} fontSize={36} fill={ECHO}>{txt}</text></g>; })}
+            <text x={x + 24} y={y - 42} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={ECHO}>{txt}</text></g>; })}
       </g>
       <g fontFamily={MONO}>
-        <text x={1360} y={190} fontSize={36} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
+        <text x={1360} y={190} fontSize={40} letterSpacing={3} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
         {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
         {/* the reach, in one big reading: the outermost ring's distance, landing as the last front crosses it */}
         {(() => { const reach = items[n - 1] ?? '', fr = fitTitle(reach, 120, W - 1360 - 80, { family: MONO }, 0.5), at0 = cross(n - 1, 0);
-          return <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={p.ink} opacity={ramp(t, at0, 0.3)}>{fr.lines[0]}</text>; })()}
+          return <g opacity={ramp(t, at0, 0.3)}>
+            <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={ECHO} opacity={0.35} filter="url(#rp-hal)">{fr.lines[0]}</text>
+            <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={p.ink}>{fr.lines[0]}</text>
+            <line x1={1360} x2={1360 + 160 * ramp(t, at0 + 0.2, 0.5, inOut)} y1={300 + ft.lines.length * ft.size + 168} y2={300 + ft.lines.length * ft.size + 168} stroke={p.accent} strokeWidth={4} /></g>; })()}
         {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 220 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, lastEnd - 0.4 + i * 0.6, 26)}</text>)}
       </g>
       <ReportRule t={t} dim={p.dim} />
@@ -500,7 +503,8 @@ const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '
       {/* the dates: then wipes as the front passes it, now is scanned on; at the end both are held, then small and dim */}
       {fx < W - 140 && <g clipPath="url(#rt-old)">{fd.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fd.size} textAnchor="end" fontFamily={SERIF} fontSize={fd.size} fill={p.ink}>{l}</text>)}</g>}
       {t >= 5 && fn.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fn.size} textAnchor="end" fontFamily={SERIF} fontSize={fn.size} fill={p.ink}>{typed(l, t, 5 + i * 0.3, 10)}</text>)}
-      <g fontFamily={MONO} fontSize={36}>
+      {t >= 5 && <line x1={W - 140 - 220 * ramp(t, 5.4, 0.5, inOut)} x2={W - 140} y1={250 + (fn.lines.length - 1) * fn.size + 34} y2={250 + (fn.lines.length - 1) * fn.size + 34} stroke={p.accent} strokeWidth={4} />}
+      <g fontFamily={MONO} fontSize={40} letterSpacing={3}>
         <text x={W - 140} y={250 - fn.size * 0.85} textAnchor="end" fill={ECHO} opacity={ramp(t, 5.4, 0.4)}>NOW</text>
         {fitTitle(title, 36, W - 280 - 760, { family: MONO }, 0.8).lines.slice(0, 1).map((l, i) => <text key={i} x={140} y={190} fill={p.dim}>{l}</text>)}
         <g opacity={ramp(t, 5.3, 0.5)}><text x={140} y={250} fill={ECHO} opacity={0.7}>{`THEN  ${old}`}</text></g>
@@ -540,6 +544,7 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         {/* the stop: a hatched block at the end of travel */}
         <g transform={`translate(${sx} ${sy}) rotate(${-(a1 + 4) - 90})`}>
           <rect x={-46} y={-14} width={92} height={28} fill={p.ground2} stroke={p.ink} strokeOpacity={0.5} strokeWidth={2} />
+          <line x1={-46} x2={46} y1={-14} y2={-14} stroke={p.accent} strokeWidth={4} />
           {[-30, -10, 10, 30].map((u) => <line key={u} x1={u - 8} y1={14} x2={u + 8} y2={-14} stroke={p.dim} strokeWidth={2} />)}
         </g>
         {/* after-images: a cold line every quarter second, each fading over a second */}
@@ -556,13 +561,18 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         <circle cx={px} cy={py} r={52} fill="#262b31" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
         <circle cx={px} cy={py} r={16} fill={p.ground} />
         {clank > 0.02 && <g style={{ mixBlendMode: 'screen' }}><circle cx={sx} cy={sy} r={30 + 90 * (1 - clank)} fill="none" stroke={FRONT} strokeWidth={3} opacity={clank} />
-          <circle cx={sx} cy={sy} r={50} fill={ECHO} opacity={0.6 * clank} filter="url(#me-bl)" /></g>}
+          <circle cx={sx} cy={sy} r={50} fill={p.accent} opacity={0.55 * clank} filter="url(#me-bl)" /></g>}
       </g>
       <g fontFamily={MONO}>
-        <text x={1360} y={190} fontSize={36} fill={p.dim}>{label}</text>
+        <text x={1360} y={190} fontSize={40} letterSpacing={3} fill={p.dim}>{label}</text>
         {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
         {/* the reading lands as the last after-images clear */}
-        <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={p.ink} opacity={ramp(t, 4.4, 0.3)}>{`${t >= 4.4 ? travel : 0}\u00b0`}</text>
+        <defs><filter id="me-hal" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={9} /></filter></defs>
+        <g opacity={ramp(t, 4.4, 0.3)}>
+          <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={ECHO} opacity={0.35} filter="url(#me-hal)">{`${travel}\u00b0`}</text>
+          <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={p.ink}>{`${travel}\u00b0`}</text>
+          <line x1={1360} x2={1360 + 160 * ramp(t, 4.6, 0.5, inOut)} y1={300 + ft.lines.length * ft.size + 158} y2={300 + ft.lines.length * ft.size + 158} stroke={p.accent} strokeWidth={4} />
+        </g>
         {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 210 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, 4.7 + i * 0.5, 28)}</text>)}
       </g>
       <ReportRule t={t} dim={p.dim} />
