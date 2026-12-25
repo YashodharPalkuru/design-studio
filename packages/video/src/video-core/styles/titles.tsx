@@ -83,6 +83,9 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
 
 // ------------------------------------------------------------------ Swiss Grid
 const PAPER_SEED = 11;
+/** A tint of the spot colour, the second value a two-ink poster gets for free: `k` of `ink` laid over `paper`. */
+const tintOf = (ink: string, paper: string, k: number) => { const h = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const [a, b] = [h(ink), h(paper)]; return `#${a.map((v, i) => Math.round(b[i] + (v - b[i]) * k).toString(16).padStart(2, '0')).join('')}`; };
 /** Printed, not rendered: the Swiss Grid's press. The signal red is pulled out as its own plate and laid down 2 px off
  *  register (a sliver of paper where it missed, overprinting what it lands on when `over` is multiply), and every ink
  *  edge is roughened a pixel or two by the paper, so flat shapes read as ink pressed into a sheet. `paper` is the ground
@@ -176,7 +179,7 @@ const BigNumber: React.FC<SceneProps> = ({ palette, at = 0, values = [384400], l
         <defs><pattern id="sg-num-dot" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={4.5} cy={4.5} r={2.6} fill="#000" /></pattern>
           <mask id="sg-num-m"><HeroImage href={hero} x={gw * 6.6} y={H * 0.08 - 20 * ramp(t, 0, 4)} w={gw * 5.2} h={H * 0.78} treat="mono" id="sg-num-mm" /></mask></defs>
         <rect x={gw * 6.6} y={0} width={gw * 5.2} height={H} fill="url(#sg-num-dot)" opacity={0.45} mask="url(#sg-num-m)" style={{ mixBlendMode: 'multiply' }} /></g>}
-      {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 20 - 170 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : '#222'} />)}
+      {Array.from({ length: 6 }, (_, i) => <rect key={i} x={gw * 2 * i} y={H - 20 - 170 * rnd(i + 3) * ramp(t, 0.2 + i * 0.08, 0.6)} width={gw * 1.6} height={300} fill={i === 3 ? p.accent : tintOf(p.accent, p.ink, 0.22)} />)}
       <text x={gw * 0.6} y={H * 0.5} fontFamily={GROT} fontWeight={700} fontSize={ns} letterSpacing={-8} fill={p.paper}>{n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}</text>
       <text x={gw * 0.7} y={H * 0.5 + 105} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.accent} opacity={ramp(t, 1.8, 0.3)}>{label.toUpperCase()}</text>
       <line x1={gw * 0.6} x2={gw * 0.6 + gw * 9 * ramp(t, 0.1, 0.6)} y1={H * 0.2} y2={H * 0.2} stroke={p.paper} strokeWidth={6} />
@@ -436,7 +439,8 @@ const TheException: React.FC<SceneProps> = ({ palette, at = 0, title = 'One of t
       {tf.lines.map((l, i) => <text key={i} x={gw * 0.5} y={gy0 + 40 + tf.size + i * tf.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={tf.size} letterSpacing={-2} fill={p.ink} opacity={ramp(t, 0.4 + i * 0.12, 0.25)}>{l}</text>)}
       {cells.map((c, k) => { const on = t >= at8(k), x = gx0 + (c % C) * m, y = gy0 + Math.floor(c / C) * m, s = on ? 1 + 0.06 * (1 - clamp((t - at8(k)) / 0.12)) : 0;
         return on && <rect key={c} x={x + bs * (1 - s) / 2} y={y + bs * (1 - s) / 2} width={bs * s} height={bs * s} fill={p.ink} />; })}
-      {/* the empty cell, marked by crop corners, waiting */}
+      {/* the empty cell, marked by crop corners and a tint of the red: the place the rule says it should go */}
+      <rect x={hx} y={hy} width={bs} height={bs} fill={tintOf(p.accent, p.ground, 0.22)} opacity={ramp(t, 2.0, 0.3)} />
       <g stroke={p.dim} strokeWidth={3} fill="none" opacity={ramp(t, 2.0, 0.3)}>
         {[[0, 0, 1, 1], [bs, 0, -1, 1], [0, bs, 1, -1], [bs, bs, -1, -1]].map(([x, y, dx, dy], i) => <path key={i} d={`M ${hx + x} ${hy + y + dy * 24} L ${hx + x} ${hy + y} L ${hx + x + dx * 24} ${hy + y}`} />)}
       </g>
@@ -478,7 +482,7 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
         const isCut = i === cut, sy = isCut ? squash : 1, mid = y + rh / 2;
         if (isCut && sy <= 0.001) return null;
         return <g key={i} opacity={on} transform={`translate(0 ${mid}) scale(1 ${sy}) translate(0 ${-mid})`}>
-          {isCut && t >= 0.9 && <rect x={x0} y={y + 6} width={(x1 - x0) * ramp(t, 0.9, 0.35, inOut)} height={rh - 12} fill={p.ground2} />}
+          {isCut && t >= 0.9 && <rect x={x0} y={y + 6} width={(x1 - x0) * ramp(t, 0.9, 0.35, inOut)} height={rh - 12} fill={tintOf(p.accent, p.ground, 0.2)} />}
           <text x={x0 + 12} y={y + rh / 2 + 14} fontFamily={MONO} fontWeight={700} fontSize={40} fill={isCut ? p.accent : p.dim}>{String(i + 1).padStart(2, '0')}</text>
           <text x={x0 + gw * 1.1} y={y + rh / 2 + ls * 0.36} fontFamily={GROT} fontWeight={700} fontSize={ls} letterSpacing={-1} fill={p.ink}>{r}</text>
           <line x1={x0} x2={x1} y1={y + rh} y2={y + rh} stroke={p.ink} strokeWidth={2} />
@@ -510,7 +514,7 @@ const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules
   // one poster: a square, a circle and a bar on a 3x3 module grid. Seed k picks the layout; the rules bring it to order:
   // free sizes and loose placement first, then on the grid, then sizes in thirds (the square two modules, the bar the
   // full measure), laid out so no two shapes ever share a module
-  const Poster: React.FC<{ k: number }> = ({ k }) => { const M = TS / 3, pad = 30, q = M * 0.08;
+  const Poster: React.FC<{ k: number; mark?: number }> = ({ k, mark = 0 }) => { const M = TS / 3, pad = 30, q = M * 0.08;
     const bx = Math.floor(rnd(k * 7 + 1) * 2), by = Math.floor(rnd(k * 7 + 2) * 2), cc = bx === 0 ? 2 : 0, cr = by + Math.floor(rnd(k * 7 + 3) * 2), br = by === 0 ? 2 : 0;
     const j8 = (n: number) => lerp((rnd(k * 31 + n) - 0.5) * 110, 0, snap);
     const sq = lerp(M * (0.55 + rnd(k * 5) * 0.3), 2 * M - 2 * q, thirds), ci = lerp(M * (0.4 + rnd(k * 5 + 1) * 0.4), M - 2 * q, thirds);
@@ -523,6 +527,8 @@ const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules
     const hot = k % 3;
     return <g>
       <rect x={-pad} y={-pad} width={TS + pad * 2} height={TS + pad * 2} fill={p.paper} />
+      {/* the poster we watched being made keeps a tint of the red behind it in the wall, so the eye finds it among the nine */}
+      {mark > 0 && <rect x={-pad} y={-pad} width={TS + pad * 2} height={TS + pad * 2} fill={tintOf(p.accent, p.paper, 0.2)} opacity={mark} />}
       {snap > 0 && Array.from({ length: 4 }, (_, i) => <g key={i} stroke={p.ground2} strokeWidth={2} opacity={snap}><line x1={i * M} x2={i * M} y1={0} y2={TS} /><line y1={i * M} y2={i * M} x1={0} x2={TS} /></g>)}
       {shapes.map((sh, j) => { const fill = j === hot && red > 0.5 ? p.accent : p.ink;
         return j === 1 ? <circle key={j} cx={sh.x + sh.w / 2} cy={sh.y + sh.h / 2} r={sh.w / 2} fill={fill} />
@@ -536,7 +542,7 @@ const Programme: React.FC<SceneProps> = ({ palette, at = 0, title = 'Three rules
       {/* the wall: the centre poster is the one we watched; the other eight fade in as the camera pulls back */}
       <g transform={`translate(${cx} ${cy}) scale(${sc}) translate(${-TS / 2} ${-TS / 2})`}>
         {Array.from({ length: 9 }, (_, i) => i).map((i) => { const gx = (i % 3) - 1, gy = Math.floor(i / 3) - 1, centre = i === 4;
-          return <g key={i} opacity={centre ? ramp(t, 0.1, 0.4) : pull} transform={`translate(${gx * (TS + gap)} ${gy * (TS + gap)})`}><Poster k={centre ? 4 : i + 10} /></g>; })}
+          return <g key={i} opacity={centre ? ramp(t, 0.1, 0.4) : pull} transform={`translate(${gx * (TS + gap)} ${gy * (TS + gap)})`}><Poster k={centre ? 4 : i + 10} mark={centre ? pull : 0} /></g>; })}
       </g>
       <rect x={0} y={0} width={gw * 4.75} height={H} fill={p.ground} />
       <line x1={gw * 0.5} x2={gw * 0.5 + gw * 3.8 * ramp(t, 0.2, 0.5)} y1={190} y2={190} stroke={p.ink} strokeWidth={10} />
