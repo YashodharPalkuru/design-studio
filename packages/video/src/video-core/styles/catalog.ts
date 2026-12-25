@@ -5,6 +5,7 @@ export const SCENE_CATALOG: SceneMeta[] = [
   { family: 'titles', style: 'secret-agent', id: 'dossier', title: 'Dossier card', fits: 'facts about one subject, a profile', intents: ['context', 'count'], seconds: 4.5 , hits: [3.2] },
   { family: 'titles', style: 'swiss-grid', id: 'grid-chapter', title: 'Grid chapter card', fits: 'a new chapter', intents: ['section'], seconds: 3.5 },
   { family: 'titles', style: 'swiss-grid', id: 'big-number', title: 'Big number', fits: 'one number that matters', intents: ['count', 'punchline'], seconds: 3.5 },
+  { family: 'titles', style: 'swiss-grid', id: 'the-exception', title: 'The exception', fits: 'the one that breaks the rule: an outlier, the odd case, the thing that does not fit', intents: ['focus', 'compare'], seconds: 6 },
   { family: 'titles', style: 'word-flash', id: 'word-cuts', title: 'Word cuts', fits: 'a hook or punchline said fast', intents: ['punchline'], seconds: 3 },
   { family: 'titles', style: 'word-flash', id: 'word-stack', title: 'Word stack', fits: 'a short statement to land', intents: ['punchline', 'breath'], seconds: 3 },
   { family: 'titles', style: 'silhouette-beat', id: 'silhouette-walk', title: 'Silhouette walk', fits: 'an opener on music, people moving', intents: ['establish', 'section'], seconds: 4 },

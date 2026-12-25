@@ -388,12 +388,54 @@ const NeonWires: React.FC<SceneProps> = ({ palette, at = 0, items = ['PHONE', 'T
   );
 };
 
+/** the-exception: black modules snap onto the grid one per eighth note; one module in the signal red drifts in
+ *  linearly, pauses halfway, and settles just off the grid beside the cell left for it; the corner readout turns from
+ *  ON GRID to OFF GRID. The one thing that breaks the rule is the point. */
+const TheException: React.FC<SceneProps> = ({ palette, at = 0, title = 'One of these does not follow the rule', sub = 'the outlier', values = [23] }) => {
+  const t = useT(at), p = usePalette(SWISS_GRID, palette);
+  const cols = 12, gw = W / cols, m = gw, bs = gw * 0.72, gx0 = gw * 5.5 + (m - bs) / 2, gy0 = 260, R = 4, C = 6;
+  const n = Math.max(8, Math.min(23, Math.round(values[0] ?? 23))), hole = 15; // the cell left for the exception
+  const cells = Array.from({ length: R * C }, (_, i) => i).filter((i) => i !== hole).slice(0, n);
+  const at8 = (k: number) => 0.3 + k * 0.075; // one per sixteenth at 200 bpm: the field sets in under two seconds
+  const hx = gx0 + (hole % C) * m, hy = gy0 + Math.floor(hole / C) * m;
+  // the drift: linear in from beyond the right edge, a held pause at half way, then on to just off the cell
+  const ex = hx + bs * 0.17, ey = hy - bs * 0.15, sx = W + 40, sy = ey - 180;
+  const a = ramp(t, 2.2, 0.7), b = ramp(t, 3.3, 0.7), u = a * 0.5 + b * 0.5, rx = lerp(sx, ex, u), ry = lerp(sy, ey, u), rot = lerp(-18, 7, u);
+  const off = ramp(t, 4.0, 0.15), tf = fitTitle(title, 84, gw * 4.2, { family: GROT, weight: 700, spacing: -2 }, 0.6);
+  return (
+    <Stage bg={p.ground}>
+      {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
+      {Array.from({ length: R + 1 }, (_, i) => <line key={`r${i}`} x1={gx0 - 20} x2={W - 20} y1={gy0 + i * m - (m - bs) / 2} y2={gy0 + i * m - (m - bs) / 2} stroke={p.ground2} strokeWidth={2} opacity={ramp(t, 0.2, 0.3)} />)}
+      {/* the title in the left four columns, a rule above it, set like the other scenes */}
+      <line x1={gw * 0.5} x2={gw * 0.5 + gw * 3.8 * ramp(t, 0.2, 0.5)} y1={gy0 - 30} y2={gy0 - 30} stroke={p.ink} strokeWidth={10} />
+      {tf.lines.map((l, i) => <text key={i} x={gw * 0.5} y={gy0 + 40 + tf.size + i * tf.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={tf.size} letterSpacing={-2} fill={p.ink} opacity={ramp(t, 0.4 + i * 0.12, 0.25)}>{l}</text>)}
+      {cells.map((c, k) => { const on = t >= at8(k), x = gx0 + (c % C) * m, y = gy0 + Math.floor(c / C) * m, s = on ? 1 + 0.06 * (1 - clamp((t - at8(k)) / 0.12)) : 0;
+        return on && <rect key={c} x={x + bs * (1 - s) / 2} y={y + bs * (1 - s) / 2} width={bs * s} height={bs * s} fill={p.ink} />; })}
+      {/* the empty cell, marked by crop corners, waiting */}
+      <g stroke={p.dim} strokeWidth={3} fill="none" opacity={ramp(t, 2.0, 0.3)}>
+        {[[0, 0, 1, 1], [bs, 0, -1, 1], [0, bs, 1, -1], [bs, bs, -1, -1]].map(([x, y, dx, dy], i) => <path key={i} d={`M ${hx + x} ${hy + y + dy * 24} L ${hx + x} ${hy + y} L ${hx + x + dx * 24} ${hy + y}`} />)}
+      </g>
+      {t >= 2.2 && <rect x={rx} y={ry} width={bs} height={bs} fill={p.accent} transform={`rotate(${rot} ${rx + bs / 2} ${ry + bs / 2})`} />}
+      {/* the corner readout: on grid until the red lands, then off grid */}
+      <g fontFamily={MONO} fontWeight={700} fontSize={40} opacity={ramp(t, 0.6, 0.3)}>
+        <text x={gw * 0.5} y={H - 90} fill={off > 0.5 ? p.accent : p.ink}>{off > 0.5 ? 'OFF GRID  1' : `ON GRID  ${cells.filter((_, k) => t >= at8(k)).length}`}</text>
+        <rect x={gw * 0.5} y={H - 150} width={gw * 3.2} height={6} fill={off > 0.5 ? p.accent : p.ink} />
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 44, gw * 3.6, { family: INTER, weight: 500 }, 0.8);
+        return f.lines.map((l, i) => <text key={i} x={W - gw * 0.5} y={H - 70 - (f.lines.length - 1 - i) * f.size * 1.2} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.2, 0.3)}>{l}</text>); })()}
+      <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
+      <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
+    </Stage>
+  );
+};
+
 export const TITLE_LOOKS = [SECRET_AGENT, SWISS_GRID, WORD_FLASH, SILHOUETTE_BEAT, PRINT_SCROLL, NEON_SIGN];
 export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'secret-agent/iris-title': IrisTitle,
   'secret-agent/dossier': Dossier,
   'swiss-grid/grid-chapter': GridChapter,
   'swiss-grid/big-number': BigNumber,
+  'swiss-grid/the-exception': TheException,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
   'silhouette-beat/silhouette-walk': SilhouetteWalk,
