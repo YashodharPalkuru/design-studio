@@ -29,6 +29,8 @@ SCENE_CATALOG.push(
 SCENE_CATALOG.push(
   { family: 'numbers', style: 'chart-story', id: 'bar-build', title: 'Bar build', fits: 'numbers over time, the one that stands out', intents: ['count', 'compare'], seconds: 4.5 , hits: [0.3, 0.52, 0.74, 0.96, 1.18, 1.4, 2.6] },
   { family: 'numbers', style: 'chart-story', id: 'line-reveal', title: 'Line reveal', fits: 'a trend and the moment it turned', intents: ['cause', 'reveal'], seconds: 4.5 , hits: [2.0] },
+  { family: 'numbers', style: 'chart-story', id: 'one-mark', title: 'One mark', fits: 'one fact with a life behind it: the first case, the first store, your own value', intents: ['focus', 'establish'], seconds: 6 },
+  { family: 'numbers', style: 'chart-story', id: 'empty-cell', title: 'Empty cell', fits: 'the value nobody knows yet: next year, the next launch', intents: ['focus', 'breath'], seconds: 6.5 },
   { family: 'numbers', style: 'scope-maths', id: 'scope-wave', title: 'Scope wave', fits: 'a wave or signal changing', intents: ['focus', 'cause'], seconds: 4.5 },
   { family: 'numbers', style: 'scope-maths', id: 'lissajous', title: 'Lissajous', fits: 'two signals combined, a pattern', intents: ['reveal', 'breath'], seconds: 5 },
   { family: 'numbers', style: 'scope-maths', id: 'epicycles', title: 'Epicycles', fits: 'a complex shape built from simple parts: circles on circles, a sum of waves', intents: ['reveal', 'cause'], seconds: 6 },
