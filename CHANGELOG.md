@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.31.1 (2026-12-26)
+
+@studio/video-core 0.31.1.
+
+Also released: @studio/video-math 0.31.1, @studio/video-geo 0.31.1.
+
+### Changed
+- Dark Report: a ruled report column, the reach as one big reading, a warm practical in the cold; demo story order
+
 ## video 0.31.0 (2026-12-25)
 
 @studio/video-core 0.31.0.
