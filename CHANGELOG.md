@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.29.1 (2026-12-25)
+
+@studio/video-core 0.29.1.
+
+Also released: @studio/video-math 0.29.1, @studio/video-geo 0.29.1.
+
+### Changed
+- Swiss Grid: a print press for all five scenes (red plate off register, overprint, pressed ink edges)
+
 ## video 0.29.0 (2026-12-25)
 
 @studio/video-core 0.29.0.
