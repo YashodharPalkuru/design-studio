@@ -232,6 +232,56 @@ const Epicycles: React.FC<SceneProps> = ({ palette, at = 0, values = [7], title 
   );
 };
 
+/** cursor-measure: the trace runs, STOP freezes it, two amber cursors land on neighbouring peaks, an arrow grows
+ *  between them and the measured period (and the frequency it means) lands. The screen spans 2 s across. */
+const CursorMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [3], title = 'y = sin(2\u03c0 \u00b7 3t)', sub = 'one period' }) => {
+  const t = useT(at), p = usePalette(SCOPE_MATHS, palette);
+  const fq = Math.max(1.5, Math.min(8, values[0] ?? 3)), X0 = 160, SPAN = 1600, SEC = 2, Y = 520, A = 250;
+  const stopAt = 1.0, run = Math.min(t, stopAt), frozen = t >= stopAt;
+  const xs = (sec: number) => X0 + (sec / SEC) * SPAN, yOf = (sec: number) => Y - Math.sin(2 * Math.PI * fq * sec + run * 5) * A;
+  let d = ''; for (let i = 0; i <= 480; i++) { const sec = (i / 480) * SEC; d += `${i ? 'L' : 'M'}${xs(sec).toFixed(1)} ${yOf(sec).toFixed(1)}`; }
+  // the peaks of the frozen trace: sin(...) = 1 where 2 pi f s + phase = pi/2 + 2 pi k
+  const ph = stopAt * 5, peak = (k: number) => ((Math.PI / 2 + 2 * Math.PI * k - ph) / (2 * Math.PI * fq));
+  let k0 = 0; while (peak(k0) < 0.35) k0++;
+  const p1 = peak(k0), p2 = peak(k0 + 1), c1 = ramp(t, 1.4, 0.6, inOut), c2 = ramp(t, 2.3, 0.6, inOut), arr = ramp(t, 3.1, 0.6, inOut), val = ramp(t, 3.6, 0.3);
+  const cx1 = lerp(X0 + 40, xs(p1), c1), cx2 = lerp(X0 + SPAN - 40, xs(p2), c2), dt = p2 - p1, top = Y - A - 70;
+  const fT = fitTitle(title, 54, 1110, { family: MONO, weight: 700 }, 0.75), BY = Y + A + 22;
+  const bxR = xs(p2) + 36 + 400 > 1740, bx = bxR ? xs(p1) - 36 - 400 : xs(p2) + 36;
+  return (
+    <Stage bg={p.ground}>
+      <Phosphor id="cm-p" color={p.ink} />
+      <ScopeGrid p={p} />
+      <path d={d} fill="none" stroke={p.paper} strokeWidth={5} filter="url(#cm-p)" opacity={frozen ? 0.92 : 1} />
+      {fT.lines.map((l, i) => <text key={i} x={200} y={180 - (fT.lines.length - 1 - i) * fT.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={fT.size} fill={p.ink}>{l}</text>)}
+      <g fontFamily={MONO} fontWeight={700} fontSize={40}>
+        <rect x={1500} y={130} width={240} height={70} rx={8} fill={frozen ? '#3a1010' : p.ground} stroke={frozen ? '#ff5a4a' : p.dim} strokeWidth={3} />
+        <text x={1620} y={180} textAnchor="middle" fill={frozen ? '#ff8a7a' : p.ink}>{frozen ? 'STOP' : 'RUN'}</text>
+      </g>
+      {[[cx1, c1], [cx2, c2]].map(([x, u], i) => u > 0 && <g key={i} opacity={clamp(u * 3)}>
+        <line x1={x} x2={x} y1={110} y2={970} stroke={p.accent} strokeWidth={3} strokeDasharray="12 8" />
+        <circle cx={x} cy={Y - A} r={10 + 10 * (1 - clamp((t - (i ? 2.9 : 2.0)) / 0.3))} fill={p.accent} filter="url(#cm-p)" opacity={u >= 1 ? 1 : 0} />
+        <rect x={x - 32} y={922} width={64} height={48} rx={6} fill={p.accent} /><text x={x} y={960} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ground}>{i ? 'B' : 'A'}</text>
+      </g>)}
+      {arr > 0 && (() => { const xa = xs(p1), xb = lerp(xa, xs(p2), arr);
+        return <g stroke={p.accent} strokeWidth={5} fill={p.accent}>
+          <line x1={xa} x2={xb} y1={top} y2={top} />
+          <path d={`M ${xa + 18} ${top - 12} L ${xa} ${top} L ${xa + 18} ${top + 12}`} fill="none" />
+          {arr >= 1 && <path d={`M ${xb - 18} ${top - 12} L ${xb} ${top} L ${xb - 18} ${top + 12}`} fill="none" />}
+        </g>; })()}
+      {/* the reading sits under the troughs beside cursor B (left of A when B is far right), clear of the formula however long */}
+      {val > 0 && (() => { const s1 = `\u0394t ${dt.toFixed(2)} s`, s2 = `= ${(1 / dt).toFixed(1)} Hz`;
+        return <g opacity={val} fontFamily={MONO} fontWeight={700}>
+          <rect x={bx} y={BY} width={400} height={124} rx={10} fill={p.ground} opacity={0.88} />
+          <text x={bx + 24} y={BY + 52} fontSize={48} fill={p.accent}>{s1}</text>
+          <text x={bx + 24} y={BY + 104} fontSize={40} fill={p.ink}>{s2}</text>
+        </g>; })()}
+      {sub && (() => { const left = bxR ? 200 : bx + 440, f = fitTitle(sub, 46, 1740 - left, { family: MONO, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={i} x={bxR ? 200 : 1740} y={BY + 52 - (f.lines.length - 1 - i) * f.size * 1.1} textAnchor={bxR ? 'start' : 'end'} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.0, 0.4)}>{l}</text>); })()}
+      <Vignette id="cm-v" op={0.8} />
+    </Stage>
+  );
+};
+
 export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
@@ -239,5 +289,6 @@ export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
   'scope-maths/epicycles': Epicycles,
+  'scope-maths/cursor-measure': CursorMeasure,
 };
 void SERIF; void easeOut; void stepped;
