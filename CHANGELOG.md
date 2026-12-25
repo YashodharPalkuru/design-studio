@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.26.0 (2026-12-25)
+
+@studio/video-core 0.26.0.
+
+Also released: @studio/video-math 0.26.0, @studio/video-geo 0.26.0.
+
+### Changed
+- Maths Scope: new scene cursor-measure (cursors on neighbouring peaks read off period and frequency)
+
 ## video 0.25.0 (2026-12-25)
 
 @studio/video-core 0.25.0.
