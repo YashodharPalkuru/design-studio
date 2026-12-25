@@ -329,6 +329,45 @@ const KnobZoom: React.FC<SceneProps> = ({ palette, at = 0, values = [2.5], title
   );
 };
 
+/** text-to-shape: the beam writes the word glyph by glyph (a tick per glyph, the beam dot riding the edge), it flashes
+ *  white-hot, then its strokes unwind into one looping beam that straightens into the subject's curve, which starts
+ *  running at its true rate. */
+const TextToShape: React.FC<SceneProps> = ({ palette, at = 0, values = [2], title = 'pulse', sub = 'the word becomes the wave' }) => {
+  const t = useT(at), p = usePalette(SCOPE_MATHS, palette);
+  const cyc = Math.max(1, Math.min(6, values[0] ?? 2)), word = title || 'wave';
+  const f = fitTitle(word, 220, 1300, { family: MONO, weight: 700 }, 0.5), size = f.size, line = f.lines.join(' ');
+  const tw = Math.min(1400, measureText({ text: line, fontFamily: MONO, fontSize: size, fontWeight: '700' }).width), tx0 = W / 2 - tw / 2;
+  const glyphs = Math.max(1, [...line].length), reveal = stepped(clamp((t - 0.2) / 1.6) * glyphs, 1) / glyphs;
+  const flash = ramp(t, 2.0, 0.15) * (1 - ramp(t, 2.25, 0.4)), m = ramp(t, 2.3, 1.7, inOut), wordOp = 1 - ramp(t, 2.3, 0.5);
+  // the unwinding beam: loops over the word (a prolate cycloid, the shape of joined-up writing) easing into the wave
+  const N = 500, loops = Math.max(3, glyphs * 1.4), r = size * 0.32, run = Math.max(0, t - 4.0) * 5;
+  const pt = (k: number): [number, number] => { const sA = k / N;
+    const ax = tx0 + sA * tw - r * 0.6 * Math.sin(sA * loops * 2 * Math.PI), ay = H / 2 - size * 0.32 - r * Math.cos(sA * loops * 2 * Math.PI);
+    const bx = 160 + sA * 1600, by = H / 2 - Math.sin(sA * cyc * 2 * Math.PI - run) * 260;
+    return [lerp(ax, bx, m), lerp(ay, by, m)]; };
+  let d = ''; if (m > 0) for (let k = 0; k <= N; k++) { const [x, y] = pt(k); d += `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }
+  const edge = tx0 + tw * reveal;
+  return (
+    <Stage bg={p.ground}>
+      <Phosphor id="tt-p" color={p.ink} />
+      <ScopeGrid p={p} />
+      <clipPath id="tt-c"><rect x={tx0 - 20} y={0} width={Math.max(0, edge - tx0 + 20)} height={H} /></clipPath>
+      {wordOp > 0 && <g opacity={wordOp}>
+        <text x={W / 2} y={H / 2} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={size} fill="none" stroke={flash > 0.1 ? '#ffffff' : p.paper} strokeWidth={4 + 6 * flash} clipPath="url(#tt-c)" filter="url(#tt-p)">{line}</text>
+        {reveal < 1 && t > 0.2 && <circle cx={edge} cy={H / 2 - size * 0.35} r={12} fill={p.accent} filter="url(#tt-p)" />}
+      </g>}
+      {m > 0 && <path d={d} fill="none" stroke={p.paper} strokeWidth={5} strokeLinejoin="round" filter="url(#tt-p)" opacity={clamp(m * 4)} />}
+      <g fontFamily={MONO} fontSize={40} fill={p.ink} opacity={ramp(t, 4.0, 0.4)}>
+        <rect x={1330} y={130} width={410} height={76} rx={10} fill={p.ground} opacity={0.8} />
+        <text x={1360} y={184}>{`CYCLES  ${cyc}`}</text>
+      </g>
+      {sub && (() => { const fs = fitTitle(sub, 46, 1100, { family: MONO, weight: 700 }, 0.75);
+        return fs.lines.map((l, i) => <text key={i} x={200} y={920 - (fs.lines.length - 1 - i) * fs.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={fs.size} fill={p.accent} opacity={ramp(t, 4.3, 0.4)}>{l}</text>); })()}
+      <Vignette id="tt-v" op={0.8} />
+    </Stage>
+  );
+};
+
 export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
@@ -338,5 +377,6 @@ export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scope-maths/epicycles': Epicycles,
   'scope-maths/cursor-measure': CursorMeasure,
   'scope-maths/knob-zoom': KnobZoom,
+  'scope-maths/text-to-shape': TextToShape,
 };
 void SERIF; void easeOut; void stepped;
