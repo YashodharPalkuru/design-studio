@@ -111,6 +111,95 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
   );
 };
 
+/** The pencil that keeps the chart: graphite tip at (x, y), body up and to the right, so the hand is off the page. */
+const ChartPencil: React.FC<{ x: number; y: number; ink: string; op?: number; rot?: number }> = ({ x, y, ink, op = 1, rot = -32 }) => (
+  <g opacity={op} transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <path d="M 0 0 L 22 -11 L 22 11 Z" fill="#3b3732" />
+    <path d="M 22 -11 L 62 -18 L 62 18 L 22 11 Z" fill="#e9d9b8" />
+    <rect x={62} y={-18} width={360} height={36} fill="#e0b33a" />
+    <rect x={62} y={-18} width={360} height={10} fill="#f0c95a" />
+    <rect x={422} y={-18} width={34} height={36} fill="#9aa0a6" /><rect x={456} y={-18} width={44} height={36} rx={8} fill="#e58a8a" />
+    <path d="M 0 0 L 6 -3 L 6 3 Z" fill={ink} />
+  </g>
+);
+
+/** one-mark: an empty sheet, one beat; the pencil lands a single mark with a tap and writes the note beside it, held in
+ *  extreme close-up; then the camera eases back just enough to show the empty axis it sits on, the rest still to come. */
+const OneMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['2003', '2024'], values = [1, 60], title = 'Stores opened', label = 'count', sub = 'the first shop, a garage in Pune' }) => {
+  const t = useT(at), p = usePalette(CHART_STORY, palette);
+  const x0 = 220, y0 = 900, cw = 1480, ch = 600, max = Math.max(1, values[1] ?? (values[0] ?? 1) * 10), v = values[0] ?? 1;
+  const mx = x0 + 60, my = y0 - (v / max) * ch, land = ramp(t, 1.0, 0.15), tap = clamp((t - 1.0) / 0.4);
+  const write = clamp((t - 1.2) / 1.8), back = ramp(t, 4.6, 1.3, inOut), z = lerp(2.2, 1, back);
+  // the camera frames the mark and its note at 2.2x, then eases back to the page
+  const fx = lerp(mx + 360, W / 2, back), fy = lerp(my - 40, H / 2, back);
+  const fn = fitTitle(sub, 46, 600, { family: INTER, weight: 500, italic: true }, 0.75);
+  const pen = t < 1.0 ? [lerp(mx + 260, mx, ramp(t, 0.3, 0.7, inOut)), lerp(my - 220, my, ramp(t, 0.3, 0.7, inOut))] : t < 3.2 ? [mx + 40 + 620 * write, my - 34 + fn.size * 1.1 * (fn.lines.length - 1) * write + Math.sin(t * 40) * 3] : [lerp(mx + 640, mx + 900, ramp(t, 3.2, 0.8, inOut)), lerp(my - 34, my - 400, ramp(t, 3.2, 0.8, inOut))];
+  return (
+    <Stage bg={p.ground}>
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${z}) translate(${-fx} ${-fy})`}>
+        {/* the axis it sits on: drawn faint from the start, only seen once the camera backs off */}
+        <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
+        <line x1={x0} x2={x0} y1={y0} y2={y0 - ch} stroke={p.ground2} strokeWidth={3} />
+        {[0.25, 0.5, 0.75, 1].map((k) => <line key={k} x1={x0} x2={x0 + cw} y1={y0 - k * ch} y2={y0 - k * ch} stroke={p.ground2} strokeWidth={2} />)}
+        <text x={mx} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink}>{items[0]}</text>
+        {items[1] && <text x={x0 + cw - 40} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.dim} opacity={back}>{items[1]}</text>}
+        <text x={x0 - 20} y={y0 - ch + 10} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.dim} opacity={back}>{max}</text>
+        {/* the mark: one dot, a tap ring as it lands */}
+        {land > 0 && <><circle cx={mx} cy={my} r={14 * land} fill={p.accent} /><circle cx={mx} cy={my} r={14 + 40 * tap} fill="none" stroke={p.accent} strokeWidth={3} opacity={1 - tap} /></>}
+        {land > 0 && <text x={mx} y={my - 34} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={p.accent} opacity={ramp(t, 1.1, 0.2)}>{v}</text>}
+        {/* the note, written left to right as the pencil moves, a scratch under it */}
+        <clipPath id="om-w"><rect x={mx + 36} y={my - 140} width={780 * write + 4} height={260} /></clipPath>
+        <g clipPath="url(#om-w)">
+          {fn.lines.map((l, i) => <text key={i} x={mx + 40} y={my - 34 + i * fn.size * 1.15} fontFamily={INTER} fontStyle="italic" fontWeight={500} fontSize={fn.size} fill={p.ink}>{l}</text>)}
+          <path d={`M ${mx + 40} ${my - 18 + (fn.lines.length - 1) * fn.size * 1.15} q 160 8 320 -2 t 300 4`} fill="none" stroke={p.accent} strokeWidth={3} />
+        </g>
+        {/* the pencil keeps its size on screen whatever the camera does */}
+        <g transform={`translate(${pen[0]} ${pen[1]}) scale(${1 / z}) translate(${-pen[0]} ${-pen[1]})`}><ChartPencil x={pen[0]} y={pen[1]} ink={p.ink} op={1 - ramp(t, 3.8, 0.4)} /></g>
+      </g>
+      {/* the heading arrives only with the page, so the close-up is the mark alone */}
+      <g opacity={back}>
+        {(() => { const ft = fitTitle(title, 72, W - x0 - 120, { family: GROT, weight: 700 }, 0.75), up = (ft.lines.length - 1) * ft.size * 1.05;
+          return ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>); })()}
+        <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
+      </g>
+      <ChartPaper id="cs-om" />
+    </Stage>
+  );
+};
+
+/** empty-cell: the last real bar lands; a dashed empty slot draws itself after it; the pencil hovers over the slot,
+ *  trembling, then lifts out of frame and leaves the question with the viewer. */
+const EmptyCell: React.FC<SceneProps> = ({ palette, at = 0, items = ['2020', '2021', '2022', '2023', '2024', '2025'], values = [3, 5, 8, 13, 21], title = 'Satellites launched by the startup', label = 'per year', sub = 'and next year?' }) => {
+  const t = useT(at), p = usePalette(CHART_STORY, palette);
+  const n = Math.max(2, Math.min(items.length, values.length + 1)), vals = values.slice(0, n - 1), max = Math.max(...vals) * 1.6;
+  const x0 = 220, y0 = 900, cw = 1480, ch = 600, slot = cw / n, bw = slot * 0.62, k = n - 1;
+  const sx = x0 + (k + 0.19) * slot, draw = ramp(t, 1.5, 1.0, inOut), sh = ch * 0.8, per = 2 * (bw + sh);
+  const hover = t >= 2.5 && t < 5, lift = ramp(t, 5.0, 0.8, inOut);
+  const px = sx + bw / 2 + Math.sin(t * 23) * 2.5 * (hover ? 1 : 0), py = lerp(y0 - sh * 0.62, y0 - sh * 0.62 - 900, lift) + Math.sin(t * 31) * 2 * (hover ? 1 : 0);
+  return (
+    <Stage bg={p.ground}>
+      {(() => { const ft = fitTitle(title, 72, W - x0 - 120, { family: GROT, weight: 700 }, 0.75), up = (ft.lines.length - 1) * ft.size * 1.05;
+        return ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>); })()}
+      <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
+      <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
+      {vals.map((v, i) => { const u = i < k - 1 ? 1 : ramp(t, 0.4, 0.8, back), h = (v / max) * ch * (i < k - 1 ? ramp(t, 0.05 * i, 0.4) : u), x = x0 + (i + 0.19) * slot;
+        return <g key={i}>
+          <rect x={x} y={y0 - h} width={bw} height={h} fill={i === k - 1 ? p.accent : p.ink} />
+          <text x={x + bw / 2} y={y0 - h - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={i === k - 1 ? p.accent : p.ink}>{Math.round(v * (i < k - 1 ? 1 : u))}</text>
+          <text x={x + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink}>{items[i]}</text>
+        </g>; })}
+      {/* the slot: drawn as one dashed stroke round its edge, its year under it, nothing inside */}
+      <rect x={sx} y={y0 - sh} width={bw} height={sh} fill="none" stroke={p.ink} strokeWidth={4} strokeDasharray={`16 12`} pathLength={per} style={{ strokeDashoffset: 0 }} clipPath="url(#ec-c)" />
+      <clipPath id="ec-c"><rect x={sx - 10} y={y0 - sh * draw - 10} width={bw + 20} height={sh * draw + 20} /></clipPath>
+      <text x={sx + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.dim} opacity={ramp(t, 2.0, 0.4)}>{items[k]}</text>
+      <ChartPencil x={px} y={py} ink={p.ink} op={ramp(t, 2.2, 0.3)} rot={-58} />
+      {sub && (() => { const f = fitTitle(sub, 56, sx - x0 - 80, { family: GROT, weight: 700 }, 0.75);
+        return f.lines.map((l, i) => <text key={i} x={x0 + 40} y={y0 - ch + 70 + i * f.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 5.4, 0.4)}>{l}</text>); })()}
+      <ChartPaper id="cs-ec" />
+    </Stage>
+  );
+};
+
 // ------------------------------------------------------------------ Scope Maths
 export const SCOPE_MATHS: Look = { id: 'scope-maths', title: 'Signal Scope', fonts: { display: MONO, text: MONO, mono: MONO },
   palette: { ground: '#030806', ground2: '#0b1a12', ink: '#7dffb0', paper: '#d8ffe6', accent: '#ffcf3f', dim: '#1f4a33' }, feel: { ease: 'linear', maxSpeed: 1 } };
@@ -372,6 +461,8 @@ export const NUMBER_LOOKS = [CHART_STORY, SCOPE_MATHS];
 export const NUMBER_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'chart-story/bar-build': BarBuild,
   'chart-story/line-reveal': LineReveal,
+  'chart-story/one-mark': OneMark,
+  'chart-story/empty-cell': EmptyCell,
   'scope-maths/scope-wave': ScopeWave,
   'scope-maths/lissajous': Lissajous,
   'scope-maths/epicycles': Epicycles,
