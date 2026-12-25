@@ -69,6 +69,9 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'archive-table', id: 'document-mark', title: 'Document mark', fits: 'a key line in a real document', intents: ['focus', 'reveal'], seconds: 5 },
   { family: 'inside', style: 'dark-report', id: 'slow-push-quote', title: 'Slow push quote', fits: 'a serious quote or turning point', intents: ['breath', 'punchline'], seconds: 5.5 },
   { family: 'inside', style: 'dark-report', id: 'radar-find', title: 'Radar find', fits: 'searching, then finding the thing that matters', intents: ['reveal', 'focus'], seconds: 5.5 },
+  { family: 'inside', style: 'dark-report', id: 'radial-ping', title: 'Radial ping', fits: 'a source reaching out: a transmitter, a searcher, a beacon', intents: ['count', 'context'], seconds: 7.5 },
+  { family: 'inside', style: 'dark-report', id: 'rewrite-time', title: 'Rewrite time', fits: 'one place in two times: then and now, before and after', intents: ['compare', 'reveal'], seconds: 7 },
+  { family: 'inside', style: 'dark-report', id: 'motion-echo', title: 'Motion echo', fits: 'a machine moving against a limit: an arm, a dish turning, a lander settling', intents: ['cause', 'focus'], seconds: 6.5 },
   { family: 'inside', style: 'dark-report', id: 'date-stamp', title: 'Date stamp', fits: 'when and where it happened', intents: ['establish', 'section'], seconds: 4.5 },
 );
 SCENE_CATALOG.push(

@@ -382,6 +382,181 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 };
 
 
+/** The report's cold light: echo lines are the blue of a radar return, the moving front is white. */
+const ECHO = '#b0d8ff', FRONT = '#ffffff';
+
+/** radial-ping: a source alone, rimmed; a ping, and a ring of light runs out across the ground; each range ring flashes as
+ *  it is crossed and its distance is scanned on; up to three pings 1.2 s apart; the last ring holds as the camera pulls back.
+ *  items = the range rings' labels (1-3), values[0] = how many pings. */
+const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '10 KM', '15 KM'], values = [3], title = 'ONE BEACON', sub = 'heard fifteen kilometres out', label = 'PING' }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const n = Math.max(1, Math.min(3, items.length)), pings = Math.max(1, Math.min(3, Math.round(values[0] ?? n)));
+  const sx = 660, sy = 700, RX = 600, RY = 230, run = 1.5;
+  const t0s = Array.from({ length: pings }, (_, i) => 1 + i * 1.2), lastEnd = t0s[pings - 1] + run;
+  const pull = ramp(t, lastEnd, 2.2, inOut), z = lerp(1.14, 1, pull);
+  const rr = (k: number) => (k + 1) / n;
+  // when each ring is first crossed, and how bright it is now: a flash that decays after every crossing
+  const cross = (k: number, i: number) => t0s[i] + run * rr(k);
+  const flash = (k: number) => Math.max(0, ...t0s.map((_, i) => (t >= cross(k, i) ? Math.exp(-(t - cross(k, i)) * 3) : 0)));
+  const count = t0s.filter((x) => t >= x).length;
+  const beacon = Math.max(0, ...t0s.map((x) => (t >= x ? Math.exp(-(t - x) * 5) : 0)));
+  const ft = fitTitle(title, 84, W - 1360 - 80, { family: SERIF }, 0.6), fs = fitTitle(sub, 40, W - 1360 - 80, { family: INTER }, 1);
+  return (
+    <Stage bg={p.ground}>
+      <g transform={`translate(${sx} ${sy - 120}) scale(${z}) translate(${-sx} ${-(sy - 120)})`}>
+        <defs><filter id="rp-bl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={10} /></filter>
+          <radialGradient id="rp-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={ECHO} stopOpacity={0.14} /><stop offset="1" stopColor={ECHO} stopOpacity={0} /></radialGradient></defs>
+        {/* the ground: bearing lines and range rings, laid in perspective */}
+        <ellipse cx={sx} cy={sy} rx={RX * 1.15} ry={RY * 1.15} fill="url(#rp-pool)" />
+        {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <line key={i} x1={sx} y1={sy} x2={sx + Math.cos(a) * RX * 1.08} y2={sy + Math.sin(a) * RY * 1.08} stroke={p.dim} strokeWidth={1} opacity={0.35} />; })}
+        {Array.from({ length: n }, (_, k) => { const f = flash(k); return <g key={k}>
+          <ellipse cx={sx} cy={sy} rx={RX * rr(k)} ry={RY * rr(k)} fill="none" stroke={p.dim} strokeWidth={1.6} opacity={0.6} />
+          {f > 0.01 && <ellipse cx={sx} cy={sy} rx={RX * rr(k)} ry={RY * rr(k)} fill="none" stroke={ECHO} strokeWidth={3} opacity={0.25 + 0.75 * f} />}
+        </g>; })}
+        {/* the fronts: a hard white ring with a blue bloom, thinning as it travels */}
+        {t0s.map((x, i) => { const u = (t - x) / run; if (u < 0 || u > 1.15) return null; const f = Math.min(u, 1.12), op = 1 - clamp((u - 0.9) / 0.25);
+          return <g key={i} style={{ mixBlendMode: 'screen' }} opacity={op}>
+            <ellipse cx={sx} cy={sy} rx={RX * f} ry={RY * f} fill="none" stroke={ECHO} strokeWidth={22} opacity={0.5} filter="url(#rp-bl)" />
+            <ellipse cx={sx} cy={sy} rx={RX * f} ry={RY * f} fill="none" stroke={FRONT} strokeWidth={lerp(4, 2, f)} />
+          </g>; })}
+        {/* the source: a mast, its edge caught by the light, its lamp flaring with each ping */}
+        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300} L ${sx + 6} ${sy - 300} L ${sx + 26} ${sy} Z`} fill={p.ground2} />
+        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300}`} stroke={ECHO} strokeWidth={2} opacity={0.7} />
+        {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={sx - 26 + 20 * k} x2={sx + 26 - 20 * k} y1={sy - 300 * k} y2={sy - 300 * k} stroke={ECHO} strokeWidth={1.2} opacity={0.35} />)}
+        <circle cx={sx} cy={sy - 306} r={9} fill={p.accent} />
+        <circle cx={sx} cy={sy - 306} r={9 + 60 * beacon} fill={p.accent} opacity={0.5 * beacon} filter="url(#rp-bl)" />
+        <ellipse cx={sx} cy={sy} rx={40} ry={14} fill={ECHO} opacity={0.18 + 0.5 * beacon} filter="url(#rp-bl)" />
+        {/* each ring's distance, scanned on the first time a front crosses it */}
+        {Array.from({ length: n }, (_, k) => { const c = cross(k, 0), x = sx + RX * rr(k) * 0.71, y = sy - RY * rr(k) * 0.71, txt = typed(items[k], t, c, 18);
+          return t >= c && <g key={k}><line x1={x} y1={y} x2={x + 18} y2={y - 34} stroke={ECHO} strokeWidth={1.6} />
+            <text x={x + 24} y={y - 42} fontFamily={MONO} fontSize={36} fill={ECHO}>{txt}</text></g>; })}
+      </g>
+      <g fontFamily={MONO}>
+        <text x={1360} y={190} fontSize={36} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
+        {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
+        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 10 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, lastEnd - 0.4 + i * 0.6, 26)}</text>)}
+      </g>
+      <Atmos id="rp-a" t={t} shafts={0} dust={30} />
+      <Grain id="rp-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="rp-v" op={0.8} />
+    </Stage>
+  );
+};
+
+/** A row of buildings drawn from a seed: old = low and outlined in cold echo lines, new = tall with lit windows. */
+const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string }> = ({ y, mode, ink }) => {
+  const N = 16, gap = (W - 240) / N;
+  return <g>{Array.from({ length: N }, (_, i) => { const x = 120 + i * gap + rnd(i + 5) * 10, w = gap * (0.55 + rnd(i + 8) * 0.3);
+    if (mode === 'old') { const h = 40 + rnd(i + 11) * 90; return <g key={i} fill="none" stroke={ECHO} strokeWidth={2}>
+      <path d={`M ${x} ${y} L ${x} ${y - h} L ${x + w / 2} ${y - h - 30} L ${x + w} ${y - h} L ${x + w} ${y}`} />
+      <rect x={x + w * 0.4} y={y - 34} width={w * 0.2} height={34} /></g>; }
+    const h = 150 + rnd(i + 31) * 360; return <g key={i}>
+      <rect x={x} y={y - h} width={w} height={h} fill="#14171b" stroke={ink} strokeOpacity={0.35} strokeWidth={1.5} />
+      {Array.from({ length: Math.floor(h / 34) * 3 }, (_, k) => { const cx = k % 3, cy = Math.floor(k / 3); return rnd(i * 97 + k) > 0.45 &&
+        <rect key={k} x={x + 10 + cx * (w - 20) / 3} y={y - h + 14 + cy * 34} width={(w - 20) / 3 - 8} height={14} fill="#ffcf8a" opacity={0.35 + 0.5 * rnd(i * 31 + k)} />; })}
+    </g>; })}</g>;
+};
+
+/** rewrite-time: the old state held with its date; a sweep crosses and behind it the new state appears while ahead of it
+ *  the old keeps fading; the old date wipes as the front reaches it and the new date is scanned on at 5 s; hold on both.
+ *  items = [old date, new date]; images = [old picture, new picture], else a drawn skyline then and now. */
+const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '2024'], title = 'THE SAME SHORE', sub = 'a fishing village became a port', images = [] }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const go = ramp(t, 2, 3, inOut), fx = lerp(-60, W + 60, go), gy = 800, old = items[0] ?? '', now = items[1] ?? '';
+  const fade = 1 - 0.55 * ramp(t, 2, 3), live = t > 1.95 && t < 5.1;
+  const pic = (src: string, cold: boolean) => <foreignObject x={0} y={0} width={W} height={H}><Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: cold ? 'grayscale(1) contrast(1.2) brightness(0.5)' : 'grayscale(0.6) contrast(1.1) brightness(0.62)' }} /></foreignObject>;
+  const fd = fitTitle(old, 150, 700, { family: SERIF }, 0.5), fn = fitTitle(now, 150, 700, { family: SERIF }, 0.5);
+  return (
+    <Stage bg={p.ground}>
+      <defs>
+        <clipPath id="rt-new"><rect x={0} y={0} width={Math.max(0, fx)} height={H} /></clipPath>
+        <clipPath id="rt-old"><rect x={fx} y={0} width={Math.max(0, W - fx)} height={H} /></clipPath>
+        <linearGradient id="rt-fr" x1="0" x2="1"><stop offset="0" stopColor={ECHO} stopOpacity={0} /><stop offset="0.8" stopColor={ECHO} stopOpacity={0.35} /><stop offset="1" stopColor={FRONT} stopOpacity={0.8} /></linearGradient>
+      </defs>
+      {/* then: ahead of the front, fading as it waits */}
+      <g clipPath="url(#rt-old)" opacity={fade}>
+        {images[0] ? pic(images[0], true) : <><Skyline y={gy} mode="old" ink={p.ink} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.12}><Skyline y={gy} mode="old" ink={p.ink} /></g></>}
+      </g>
+      {/* now: behind the front */}
+      <g clipPath="url(#rt-new)">
+        {images[1] ? pic(images[1], false) : <><Skyline y={gy} mode="new" ink={p.ink} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.14}><Skyline y={gy} mode="new" ink={p.ink} /></g></>}
+      </g>
+      <line x1={0} x2={W} y1={gy} y2={gy} stroke={ECHO} strokeWidth={2} opacity={0.5} />
+      {live && <g style={{ mixBlendMode: 'screen' }}><rect x={fx - 220} y={0} width={220} height={H} fill="url(#rt-fr)" /><line x1={fx} x2={fx} y1={0} y2={H} stroke={FRONT} strokeWidth={3} /></g>}
+      {/* the dates: then wipes as the front passes it, now is scanned on; at the end both are held, then small and dim */}
+      {fx < W - 140 && <g clipPath="url(#rt-old)">{fd.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fd.size} textAnchor="end" fontFamily={SERIF} fontSize={fd.size} fill={p.ink}>{l}</text>)}</g>}
+      {t >= 5 && fn.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fn.size} textAnchor="end" fontFamily={SERIF} fontSize={fn.size} fill={p.ink}>{typed(l, t, 5 + i * 0.3, 10)}</text>)}
+      <g fontFamily={MONO} fontSize={36}>
+        <text x={W - 140} y={250 - fn.size * 0.85} textAnchor="end" fill={ECHO} opacity={ramp(t, 5.4, 0.4)}>NOW</text>
+        {fitTitle(title, 36, W - 280 - 760, { family: MONO }, 0.8).lines.slice(0, 1).map((l, i) => <text key={i} x={140} y={190} fill={p.dim}>{l}</text>)}
+        <g opacity={ramp(t, 5.3, 0.5)}><text x={140} y={250} fill={ECHO} opacity={0.7}>{`THEN  ${old}`}</text></g>
+      </g>
+      {(() => { const f = fitTitle(sub, 44, W - 280, { family: INTER }, 1); return f.lines.map((l, i) => <text key={i} x={140} y={gy + 150 + i * 54} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85}>{typed(l, t, 5.4 + i * 0.5, 30)}</text>); })()}
+      <Grain id="rt-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="rt-v" op={0.8} />
+    </Stage>
+  );
+};
+
+/** motion-echo: the machine at rest, a small anticipation; the part moves on a long ease leaving a line after-image every
+ *  0.25 s that fades over 1 s; it bumps against its stop with a clank; the travel reading lands as the after-images clear.
+ *  values = [start angle, end angle] in degrees, counter-clockwise from pointing right. */
+const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], title = 'THE ARM SWINGS OUT', sub = 'and stops hard at its limit', label = 'JOINT 2' }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const a0 = values[0] ?? 0, a1 = Math.max(a0 + 20, Math.min(a0 + 170, values[1] ?? 118)), px = 700, py = 800, L = 480;
+  const angAt = (tt: number) => { const ant = tt > 0.7 && tt < 1 ? -6 * Math.sin(((tt - 0.7) / 0.3) * Math.PI) : 0;
+    const u = tt < 1 ? 0 : tt >= 4 ? 1 : inOut((tt - 1) / 3), bump = tt >= 4 ? -4 * Math.exp(-(tt - 4) * 7) * Math.cos((tt - 4) * 38) : 0;
+    return lerp(a0, a1, u) + ant + bump; };
+  const tip = (a: number, r = L) => [px + Math.cos((a * Math.PI) / 180) * r, py - Math.sin((a * Math.PI) / 180) * r];
+  const a = angAt(t), shake = t >= 4 && t < 4.3 ? Math.sin(t * 120) * 8 * (1 - (t - 4) / 0.3) : 0, clank = t >= 4 ? Math.exp(-(t - 4) * 5) : 0;
+  const ghosts = Array.from({ length: 13 }, (_, k) => 1 + k * 0.25).filter((tk) => t >= tk && t - tk < 1);
+  const [sx, sy] = tip(a1 + 4, L * 0.92);
+  const arc = (r: number, from: number, to: number) => { const [x0, y0] = tip(from, r), [x1, y1] = tip(to, r); return `M ${x0} ${y0} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 0 ${x1} ${y1}`; };
+  const ft = fitTitle(title, 84, W - 1360 - 80, { family: SERIF }, 0.6), fs = fitTitle(sub, 40, W - 1360 - 80, { family: INTER }, 1);
+  const travel = Math.round(a1 - a0);
+  return (
+    <Stage bg={p.ground}>
+      <g transform={`translate(${shake} ${shake * 0.4})`}>
+        <defs><filter id="me-bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={12} /></filter></defs>
+        {/* the gauge: its scale, and the travel so far lit along it */}
+        <path d={arc(L + 70, a0, a1 + 8)} fill="none" stroke={p.dim} strokeWidth={2} opacity={0.6} />
+        {Array.from({ length: Math.floor((a1 - a0) / 10) + 1 }, (_, i) => { const [x0, y0] = tip(a0 + i * 10, L + 58), [x1, y1] = tip(a0 + i * 10, L + (i % 3 === 0 ? 92 : 80)); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={p.dim} strokeWidth={2} />; })}
+        {a > a0 + 0.5 && <path d={arc(L + 70, a0, Math.min(a, a1))} fill="none" stroke={ECHO} strokeWidth={5} />}
+        {/* the stop: a hatched block at the end of travel */}
+        <g transform={`translate(${sx} ${sy}) rotate(${-(a1 + 4) - 90})`}>
+          <rect x={-46} y={-14} width={92} height={28} fill={p.ground2} stroke={p.ink} strokeOpacity={0.5} strokeWidth={2} />
+          {[-30, -10, 10, 30].map((u) => <line key={u} x1={u - 8} y1={14} x2={u + 8} y2={-14} stroke={p.dim} strokeWidth={2} />)}
+        </g>
+        {/* after-images: a cold line every quarter second, each fading over a second */}
+        {ghosts.map((tk) => { const [x, y] = tip(angAt(tk)); return <line key={tk} x1={px} y1={py} x2={x} y2={y} stroke={ECHO} strokeWidth={3} opacity={0.55 * (1 - (t - tk))} />; })}
+        {/* the arm: a tapered beam, rim-lit on its upper edge, on a hub and pedestal */}
+        <g transform={`translate(${px} ${py}) rotate(${-a})`}>
+          <path d={`M 0 -30 L ${L} -14 L ${L} 14 L 0 30 Z`} fill="#1d2126" />
+          <path d={`M 0 -30 L ${L} -14`} stroke={ECHO} strokeWidth={2.5} opacity={0.8} />
+          <rect x={L - 10} y={-24} width={46} height={48} rx={6} fill="#262b31" stroke={ECHO} strokeOpacity={0.5} strokeWidth={2} />
+          {[0.3, 0.55, 0.8].map((k) => <circle key={k} cx={L * k} cy={0} r={6} fill={p.ground} />)}
+        </g>
+        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py} L ${px + 60} ${py} L ${px + 110} ${py + 160} Z`} fill="#15181c" />
+        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py}`} stroke={ECHO} strokeWidth={2} opacity={0.5} />
+        <circle cx={px} cy={py} r={52} fill="#262b31" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
+        <circle cx={px} cy={py} r={16} fill={p.ground} />
+        {clank > 0.02 && <g style={{ mixBlendMode: 'screen' }}><circle cx={sx} cy={sy} r={30 + 90 * (1 - clank)} fill="none" stroke={FRONT} strokeWidth={3} opacity={clank} />
+          <circle cx={sx} cy={sy} r={50} fill={ECHO} opacity={0.6 * clank} filter="url(#me-bl)" /></g>}
+      </g>
+      <g fontFamily={MONO}>
+        <text x={1360} y={190} fontSize={36} fill={p.dim}>{label}</text>
+        {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
+        {/* the reading lands as the last after-images clear */}
+        <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={p.ink} opacity={ramp(t, 4.4, 0.3)}>{`${t >= 4.4 ? travel : 0}\u00b0`}</text>
+        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 210 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, 4.7 + i * 0.5, 28)}</text>)}
+      </g>
+      <Atmos id="me-a" t={t} shafts={2} dust={30} x0={W * 0.1} />
+      <Grain id="me-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="me-v" op={0.8} />
+    </Stage>
+  );
+};
+
 /** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
  *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
 const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3', images = [] }) => {
@@ -470,5 +645,8 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'dark-report/slow-push-quote': SlowPushQuote,
   'dark-report/date-stamp': DateStamp,
   'dark-report/radar-find': RadarFind,
+  'dark-report/radial-ping': RadialPing,
+  'dark-report/rewrite-time': RewriteTime,
+  'dark-report/motion-echo': MotionEcho,
 };
 void back;
