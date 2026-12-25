@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.24.9 (2026-12-25)
+
+@studio/video-core 0.24.9.
+
+Also released: @studio/video-math 0.24.9, @studio/video-geo 0.24.9.
+
+### Changed
+- Pixel Diorama pixel-walk: the old mill rolls in on the mid-ground, sails turning in stepped frames
+
 ## video 0.24.8 (2026-12-25)
 
 @studio/video-core 0.24.8.
