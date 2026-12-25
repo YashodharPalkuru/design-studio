@@ -111,15 +111,43 @@ const LineReveal: React.FC<SceneProps> = ({ palette, at = 0, values = [3, 4, 4, 
   );
 };
 
-/** The pencil that keeps the chart: graphite tip at (x, y), body up and to the right, so the hand is off the page. */
-const ChartPencil: React.FC<{ x: number; y: number; ink: string; op?: number; rot?: number }> = ({ x, y, ink, op = 1, rot = -32 }) => (
-  <g opacity={op} transform={`translate(${x} ${y}) rotate(${rot})`}>
-    <path d="M 0 0 L 22 -11 L 22 11 Z" fill="#3b3732" />
-    <path d="M 22 -11 L 62 -18 L 62 18 L 22 11 Z" fill="#e9d9b8" />
-    <rect x={62} y={-18} width={360} height={36} fill="#e0b33a" />
-    <rect x={62} y={-18} width={360} height={10} fill="#f0c95a" />
-    <rect x={422} y={-18} width={34} height={36} fill="#9aa0a6" /><rect x={456} y={-18} width={44} height={36} rx={8} fill="#e58a8a" />
-    <path d="M 0 0 L 6 -3 L 6 3 Z" fill={ink} />
+/** Graphite: what the pencil lays down is not a vector line. Fine tooth noise thins the stroke where the paper's grain
+ *  stands up and nudges its edge a pixel, so a pencilled mark reads as drawn. userSpaceOnUse, so flat lines keep a region. */
+const Graphite: React.FC<{ id: string; seed?: number }> = ({ id, seed = 3 }) => (
+  <filter id={id} filterUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={seed} result="n" />
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.45" result="a" />
+    <feComposite in="SourceGraphic" in2="a" operator="in" result="g" />
+    <feDisplacementMap in="g" in2="n" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+);
+
+/** The pencil that keeps the chart: graphite tip at (x, y), body up and to the right, so the hand is off the page.
+ *  A hexagonal barrel in three lit faces, shaved wood with its grain, a graphite point with a sheen, a metal ferrule
+ *  with its ribs, and a soft shadow on the paper so it hovers rather than sits as a sticker. */
+const ChartPencil: React.FC<{ x: number; y: number; ink: string; op?: number; rot?: number }> = ({ x, y, op = 1, rot = -32 }) => (
+  <g opacity={op}>
+    <g transform={`translate(${x + 16} ${y + 20}) rotate(${rot})`} opacity={0.16} style={{ filter: 'blur(5px)' }}>
+      <path d="M 10 0 L 62 -16 L 500 -16 L 500 16 L 62 16 Z" fill="#3a2c18" />
+    </g>
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d="M 0 0 L 22 -11 L 22 11 Z" fill="#2e2b28" />
+      <path d="M 0 0 L 22 -11 L 22 -4 Z" fill="#6f6a64" />
+      <path d="M 22 -11 L 62 -18 L 62 18 L 22 11 Z" fill="#e6d2ad" />
+      <path d="M 22 -11 L 62 -18 L 62 -6 L 22 -3.5 Z" fill="#f1e2c4" />
+      <path d="M 22 11 L 62 18 L 62 8 L 22 4 Z" fill="#cdb38a" />
+      {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={22 + 40 * k} x2={62} y1={-11 + 2 * k} y2={-14 + 26 * k} stroke="#b89a6c" strokeWidth={0.8} opacity={0.6} />)}
+      <path d="M 62 -18 Q 66 -12 62 -6 Q 66 0 62 6 Q 66 12 62 18" fill="none" stroke="#c99a2e" strokeWidth={2} />
+      <rect x={64} y={-18} width={358} height={12} fill="#f3cc5c" />
+      <rect x={64} y={-6} width={358} height={12} fill="#e2b53c" />
+      <rect x={64} y={6} width={358} height={12} fill="#c99a2a" />
+      <rect x={64} y={-16} width={358} height={2.5} fill="#fff1c0" opacity={0.7} />
+      <rect x={422} y={-18} width={34} height={36} fill="#a9aeb3" />
+      <rect x={422} y={-18} width={34} height={10} fill="#d3d7da" />
+      {[430, 440, 450].map((u) => <line key={u} x1={u} x2={u} y1={-18} y2={18} stroke="#7c8186" strokeWidth={1.5} />)}
+      <rect x={456} y={-18} width={44} height={36} rx={8} fill="#e58a8a" />
+      <rect x={456} y={-18} width={40} height={11} rx={5} fill="#f0aaaa" />
+    </g>
   </g>
 );
 
@@ -148,10 +176,10 @@ const OneMark: React.FC<SceneProps> = ({ palette, at = 0, items = ['2003', '2024
         {land > 0 && <><circle cx={mx} cy={my} r={14 * land} fill={p.accent} /><circle cx={mx} cy={my} r={14 + 40 * tap} fill="none" stroke={p.accent} strokeWidth={3} opacity={1 - tap} /></>}
         {land > 0 && <text x={mx} y={my - 34} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={p.accent} opacity={ramp(t, 1.1, 0.2)}>{v}</text>}
         {/* the note, written left to right as the pencil moves, a scratch under it */}
-        <clipPath id="om-w"><rect x={mx + 36} y={my - 140} width={780 * write + 4} height={260} /></clipPath>
+        <Graphite id="om-g" seed={5} /><clipPath id="om-w"><rect x={mx + 36} y={my - 140} width={780 * write + 4} height={260} /></clipPath>
         <g clipPath="url(#om-w)">
           {fn.lines.map((l, i) => <text key={i} x={mx + 40} y={my - 34 + i * fn.size * 1.15} fontFamily={INTER} fontStyle="italic" fontWeight={500} fontSize={fn.size} fill={p.ink}>{l}</text>)}
-          <path d={`M ${mx + 40} ${my - 18 + (fn.lines.length - 1) * fn.size * 1.15} q 160 8 320 -2 t 300 4`} fill="none" stroke={p.accent} strokeWidth={3} />
+          <path d={`M ${mx + 40} ${my - 18 + (fn.lines.length - 1) * fn.size * 1.15} q 160 8 320 -2 t 300 4`} fill="none" stroke={p.accent} strokeWidth={4} filter="url(#om-g)" />
         </g>
         {/* the pencil keeps its size on screen whatever the camera does */}
         <g transform={`translate(${pen[0]} ${pen[1]}) scale(${1 / z}) translate(${-pen[0]} ${-pen[1]})`}><ChartPencil x={pen[0]} y={pen[1]} ink={p.ink} op={1 - ramp(t, 3.8, 0.4)} /></g>
@@ -189,7 +217,8 @@ const EmptyCell: React.FC<SceneProps> = ({ palette, at = 0, items = ['2020', '20
           <text x={x + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink}>{items[i]}</text>
         </g>; })}
       {/* the slot: drawn as one dashed stroke round its edge, its year under it, nothing inside */}
-      <rect x={sx} y={y0 - sh} width={bw} height={sh} fill="none" stroke={p.ink} strokeWidth={4} strokeDasharray={`16 12`} pathLength={per} style={{ strokeDashoffset: 0 }} clipPath="url(#ec-c)" />
+      <rect x={sx} y={y0 - sh} width={bw} height={sh} fill="none" stroke={p.ink} strokeWidth={4} strokeDasharray={`16 12`} pathLength={per} style={{ strokeDashoffset: 0 }} clipPath="url(#ec-c)" filter="url(#ec-g)" />
+      <Graphite id="ec-g" seed={9} />
       <clipPath id="ec-c"><rect x={sx - 10} y={y0 - sh * draw - 10} width={bw + 20} height={sh * draw + 20} /></clipPath>
       <text x={sx + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.dim} opacity={ramp(t, 2.0, 0.4)}>{items[k]}</text>
       <ChartPencil x={px} y={py} ink={p.ink} op={ramp(t, 2.2, 0.3)} rot={-58} />
@@ -231,7 +260,8 @@ const BreakFrame: React.FC<SceneProps> = ({ palette, at = 0, items = ['Mon', 'Tu
         {/* the old top of the plot, a hard rule the series was never meant to cross */}
         <line x1={x0} x2={x0 + cw} y1={top} y2={top} stroke={p.ink} strokeWidth={3} opacity={1 - rat * 0.6} />
         <line x1={x0} x2={x0 + cw} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
-        <path d={path} fill="none" stroke={p.ink} strokeWidth={6} strokeLinejoin="round" clipPath="url(#bf-c)" />
+        <Graphite id="bf-g" seed={2} />
+        <g clipPath="url(#bf-c)"><path d={path} fill="none" stroke={p.ink} strokeWidth={6} strokeLinejoin="round" filter="url(#bf-g)" /></g>
         {pts.map(([x, y], i) => shown[i] && (i < n - 1 || tearU >= 1) && <circle key={i} cx={x} cy={y} r={i === n - 1 ? 14 : 10} fill={i === n - 1 ? p.accent : p.ink} />)}
         {items.slice(0, n).map((l, i) => <text key={i} x={x0 + i * gap} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink} opacity={shown[i] ? 1 : 0.35}>{l}</text>)}
         {/* the scar: a torn notch in the paper where the line went through the old top */}
