@@ -429,6 +429,47 @@ const TheException: React.FC<SceneProps> = ({ palette, at = 0, title = 'One of t
   );
 };
 
+/** knife-delete: a list set on the grid; the row being removed is held, an 8 px knife line in the signal red crosses
+ *  it in 0.25 s, it collapses to its midline, and the rows below close the gap nearest first. Counts down in the corner. */
+const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we cut', sub = 'one step fewer', items = ['Sign up', 'Confirm email', 'Choose a plan', 'Add a card', 'Start'], values = [1] }) => {
+  const t = useT(at), p = usePalette(SWISS_GRID, palette);
+  const cols = 12, gw = W / cols, rows = items.slice(0, 6), n = rows.length, cut = Math.max(0, Math.min(n - 1, Math.round(values[0] ?? 1)));
+  const rh = Math.min(160, 720 / Math.max(1, n)), y0 = 220, x0 = gw * 5, x1 = W - gw * 0.5;
+  const knife = ramp(t, 1.5, 0.25), squash = 1 - ramp(t, 1.75, 0.5, inOut), gone = t >= 2.25;
+  const lf = { family: GROT, weight: 700, spacing: -1 }, ls = Math.min(...rows.map((r) => fitTitle(r, 84, x1 - x0 - gw * 1.2, lf, 0.6).size));
+  const tf = fitTitle(title, 96, gw * 4.2, { family: GROT, weight: 700, spacing: -2 }, 0.6);
+  const left = gone ? n - 1 : n;
+  return (
+    <Stage bg={p.ground}>
+      {Array.from({ length: cols + 1 }, (_, i) => <line key={i} x1={i * gw} x2={i * gw} y1={0} y2={H * ramp(t, i * 0.02, 0.4)} stroke={p.ground2} strokeWidth={2} />)}
+      <line x1={gw * 0.5} x2={gw * 0.5 + gw * 3.8 * ramp(t, 0.2, 0.5)} y1={y0 - 30} y2={y0 - 30} stroke={p.ink} strokeWidth={10} />
+      {tf.lines.map((l, i) => <text key={i} x={gw * 0.5} y={y0 + 40 + tf.size + i * tf.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={tf.size} letterSpacing={-2} fill={p.ink} opacity={ramp(t, 0.3 + i * 0.12, 0.25)}>{l}</text>)}
+      <line x1={x0} x2={x0 + (x1 - x0) * ramp(t, 0.2, 0.5)} y1={y0} y2={y0} stroke={p.ink} strokeWidth={6} />
+      {rows.map((r, i) => {
+        // rows below the cut close the gap, nearest first; the cut row itself collapses to its midline
+        const close = i > cut ? ramp(t, 2.25 + (i - cut - 1) * 0.15, 0.5, inOut) : 0, y = y0 + i * rh - close * rh, on = ramp(t, 0.4 + i * 0.1, 0.25);
+        const isCut = i === cut, sy = isCut ? squash : 1, mid = y + rh / 2;
+        if (isCut && sy <= 0.001) return null;
+        return <g key={i} opacity={on} transform={`translate(0 ${mid}) scale(1 ${sy}) translate(0 ${-mid})`}>
+          {isCut && t >= 0.9 && <rect x={x0} y={y + 6} width={(x1 - x0) * ramp(t, 0.9, 0.35, inOut)} height={rh - 12} fill={p.ground2} />}
+          <text x={x0 + 12} y={y + rh / 2 + 14} fontFamily={MONO} fontWeight={700} fontSize={40} fill={isCut ? p.accent : p.dim}>{String(i + 1).padStart(2, '0')}</text>
+          <text x={x0 + gw * 1.1} y={y + rh / 2 + ls * 0.36} fontFamily={GROT} fontWeight={700} fontSize={ls} letterSpacing={-1} fill={p.ink}>{r}</text>
+          <line x1={x0} x2={x1} y1={y + rh} y2={y + rh} stroke={p.ink} strokeWidth={2} />
+        </g>; })}
+      {/* the knife: an 8 px line in the signal red, across the held row at its midline, left to right in a quarter second */}
+      {t >= 1.5 && squash > 0 && (() => { const mid = y0 + cut * rh + rh / 2; return <rect x={x0 - 30} y={mid - 4} width={(x1 - x0 + 60) * knife} height={8} fill={p.accent} />; })()}
+      <g fontFamily={MONO} fontWeight={700} fontSize={40} opacity={ramp(t, 0.6, 0.3)}>
+        <text x={gw * 0.5} y={H - 90} fill={gone ? p.accent : p.ink}>{`${left} OF ${n}`}</text>
+        <rect x={gw * 0.5} y={H - 150} width={gw * 3.2} height={6} fill={gone ? p.accent : p.ink} />
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 44, gw * 5.5, { family: INTER, weight: 500 }, 0.8);
+        return f.lines.map((l, i) => <text key={i} x={W - gw * 0.5} y={H - 70 - (f.lines.length - 1 - i) * f.size * 1.2} textAnchor="end" fontFamily={INTER} fontWeight={500} fontSize={f.size} fill={p.accent} opacity={ramp(t, 3.6, 0.3)}>{l}</text>); })()}
+      <Grain id={`sg-paper-${PAPER_SEED}`} seed={PAPER_SEED} op={0.22} freq={0.75} />
+      <Grain id="sg-fibre" seed={3} op={0.08} freq={0.06} />
+    </Stage>
+  );
+};
+
 export const TITLE_LOOKS = [SECRET_AGENT, SWISS_GRID, WORD_FLASH, SILHOUETTE_BEAT, PRINT_SCROLL, NEON_SIGN];
 export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'secret-agent/iris-title': IrisTitle,
@@ -436,6 +477,7 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'swiss-grid/grid-chapter': GridChapter,
   'swiss-grid/big-number': BigNumber,
   'swiss-grid/the-exception': TheException,
+  'swiss-grid/knife-delete': KnifeDelete,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
   'silhouette-beat/silhouette-walk': SilhouetteWalk,
