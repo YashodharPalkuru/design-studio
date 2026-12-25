@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.29.2 (2026-12-25)
+
+@studio/video-core 0.29.2.
+
+Also released: @studio/video-math 0.29.2, @studio/video-geo 0.29.2.
+
+### Changed
+- Swiss Grid: a tint of the spot red as a second value (waiting cell, held row, original poster; big-number bars in dark red)
+
 ## video 0.29.1 (2026-12-25)
 
 @studio/video-core 0.29.1.
