@@ -11,11 +11,12 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { type SceneProps, W, H, clamp, inOut, lerp, ramp, rnd, useT } from './shared.tsx';
 import { PIXEL_DIORAMA } from './worlds.tsx';
+import { ENGRAVED } from './type.ts';
 
 const SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
 /** The inscriptional capitals of style.md (name plates, chapter titles, gauges, place names): Alegreya SC, the bundled
  *  engraved small caps standing in for Marcellus SC, so every plate reads as carved in the same metal. */
-export const CAPS = '"Alegreya SC", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
+const CAPS = ENGRAVED;
 const P = { ink: '#1d1512', night: '#1c2840', fog: '#56688a', stone: '#8a8478', wood: '#6b4a32', lamp: '#ffb85a', hero: '#e0405a', metal: '#d6b46a', paper: '#f4ecdc', plate: 'rgba(18,15,20,0.86)' };
 
 // ---------------------------------------------------------------- pixel textures (deterministic, drawn once)

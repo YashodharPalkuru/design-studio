@@ -6,9 +6,10 @@
 //   Low-poly World  a small faceted island seen from above that turns slowly; houses drop in one by one
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
-import { BOOK, DISPLAY, glyphs, isIndic, wrapWords } from './type.ts';
+import { BOOK, DISPLAY, ENGRAVED as CAPS, glyphs, isIndic, wrapWords } from './type.ts';
 import { Puppet, withArt } from './history-comic.tsx';
-import { CAPS } from './diorama.tsx';
+// CAPS comes from type.ts, not diorama.tsx: diorama imports PIXEL_DIORAMA from here, so importing back would be a cycle
+// that leaves PIXEL_DIORAMA unset when the built package loads diorama first.
 const QUEST_TEXT = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
