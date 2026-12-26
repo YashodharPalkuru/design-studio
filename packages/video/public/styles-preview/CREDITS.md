@@ -4,4 +4,6 @@
 
 Contains modified Copernicus Sentinel data 2024. Use is free under the Copernicus data licence, with this attribution.
 
-They are used only by the Orbit View "imagery-dive" preview (`npm run preview:styles orbit-view`).
+`hyderabad-west.jpg` is `hyderabad-0.jpg` with the tile's no-data edge cropped off its left side (71 km wide, centre 2.9 km east of the city), used by the Orbit View "colour-returns" preview.
+
+The first three are used by the Orbit View "imagery-dive" preview (`npm run preview:styles orbit-view`).

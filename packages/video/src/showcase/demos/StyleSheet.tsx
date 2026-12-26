@@ -9,9 +9,9 @@ export const STYLE_FRAMES = 240;
 export const PREVIEW_PROPS: Record<string, () => SceneProps> = {
   'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
   'orbit-view/zoom-to-site': () => ({ images: [staticFile('styles-preview/hyderabad-2.jpg')], values: [78.4867, 17.385] }),
-  // colour-returns on the real 76.8 km Sentinel-2 crop: Osman Sagar, the reservoir west of the city, gets its colour back;
+  // colour-returns on the real Sentinel-2 crop (71 km, the tile's black edge cropped off): Osman Sagar, the reservoir west of the city, gets its colour back;
   // the labels name what the frame shows and claim no change, since the preview has one date only
-  'orbit-view/colour-returns': () => ({ images: [staticFile('styles-preview/hyderabad-0.jpg')], values: [0.232, 0.52, 0.07, 0.12], title: 'WEST OF HYDERABAD', items: ['OSMAN SAGAR'], sub: 'Sentinel-2, Feb 2024' }),
+  'orbit-view/colour-returns': () => ({ images: [staticFile('styles-preview/hyderabad-west.jpg')], values: [0.17, 0.522, 0.076, 0.13], title: 'WEST OF HYDERABAD', items: ['OSMAN SAGAR'], sub: 'Sentinel-2, Feb 2024' }),
 };
 /** Archive Desk previews: six NASA photographs of Goddard's rocket work (public/styles-preview/archive/CREDITS.md). */
 const ARCHIVE_SCANS = () => ({ images: ['msfc-9132833', 'msfc-9138033', 'gsfc-e002224', 'gsfc-e002225', 'gsfc-e002210', 'gsfc-e002202'].map((n) => staticFile(`styles-preview/archive/${n}.jpg`)) });
