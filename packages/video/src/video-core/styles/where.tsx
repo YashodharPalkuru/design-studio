@@ -180,10 +180,10 @@ const ZoomToSite: React.FC<SceneProps> = ({ palette, at = 0, images = [], values
       {label > 0 && <g opacity={label} transform={`translate(${lerp(30, 0, label)} 0)`}>
         <line x1={1010} y1={470} x2={1150} y2={330} stroke={p.accent} strokeWidth={5} />
         {(() => { const ll = `${fmtLL(lat, 'N', 'S')} ${fmtLL(lon, 'E', 'W')}`, one = fitTitle(`${sub} · ${ll}`, 40, 700, { family: MONO, weight: 700 }, 1);
-          const ft = fitTitle(title, 56, 700, { family: MONO, weight: 700 }, 0.8), sl = one.lines.length === 1 ? one.lines : [...fitTitle(sub, 40, 700, { family: MONO, weight: 700 }, 1).lines, ll];
+          const ft = fitTitle(title, 60, 700, { family: GROT, weight: 700 }, 0.8), sl = one.lines.length === 1 ? one.lines : [...fitTitle(sub, 40, 700, { family: MONO, weight: 700 }, 1).lines, ll];
           const h = 60 + ft.lines.length * ft.size * 1.05 + sl.length * 50; return <>
           <rect x={1150} y={230} width={Math.min(760, Math.max(600, 60 + Math.max(...ft.lines.map((l) => l.length * ft.size * 0.62), ...sl.map((l) => l.length * 25))))} height={h} fill={p.accent} />
-          {ft.lines.map((l, i) => <text key={`t${i}`} x={1180} y={292 + i * ft.size * 1.05} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill="#fff">{l}</text>)}
+          {ft.lines.map((l, i) => <text key={`t${i}`} x={1180} y={292 + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={2} fill="#fff">{l}</text>)}
           {sl.map((l, i) => <text key={`s${i}`} x={1180} y={292 + ft.lines.length * ft.size * 1.05 + i * 50} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff">{l}</text>)}</>; })()}
       </g>}
       <HudFrame p={p} lines={['ORBIT VIEW', `FRAME ${frameKm >= 10 ? Math.round(frameKm).toLocaleString('en-US') : frameKm.toFixed(1)} KM`, fmtLL(lat0, 'N', 'S'), fmtLL(lon0, 'E', 'W')]} alert={moving > 0.1 ? 'ACQUIRING' : undefined} />
@@ -216,7 +216,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
       {[[ax, ay, items[0], 0.2], [bx, by, items[1], 3.0]].map(([x, y, n, s], i) => {
         const on = ramp(t, s as number, 0.3, back);
         return <g key={i} opacity={clamp(on)}><circle cx={x as number} cy={y as number} r={16 * on} fill={p.accent} /><circle cx={x as number} cy={y as number} r={34 * on} fill="none" stroke={p.ink} strokeWidth={4} />
-          <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={4} fill={p.ink} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">{n as string}</text></g>;
+          <text x={(x as number) + 50} y={(y as number) + 14} fontFamily={GROT} fontWeight={700} fontSize={52} letterSpacing={3} fill={p.ink} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">{n as string}</text></g>;
       })}
       {/* the count rides the line's head while it grows, then settles beside the middle of the line, on the side away
           from the place names, like a dimension on a drawing; a short tick ties it to the line */}
@@ -226,7 +226,7 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
         return <g opacity={ramp(t, 0.8, 0.3)}>
           {st > 0 && <line x1={mx} y1={my} x2={mx + ox * st} y2={my + oy * st} stroke={p.accent} strokeWidth={4} />}
           <rect x={bx0} y={by0} width={330} height={84} fill={p.accent} />
-          <text x={bx0 + 20} y={by0 + 58} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>; })()}
+          <text x={bx0 + 20} y={by0 + 62} fontFamily={GROT} fontWeight={700} fontSize={58} fill="#fff">{`${Math.round(km * u)} KM`}</text></g>; })()}
       <HudFrame p={p} lines={['RANGE', 'STRAIGHT LINE', fmtLL(nLat, 'N', 'S'), fmtLL(nLon, 'E', 'W')]} />
     </Stage>
   );
@@ -323,7 +323,7 @@ const TimeRings: React.FC<SceneProps> = ({ palette, at = 0, items = ['1990', '20
           return <g opacity={clamp(u)} transform={`translate(${x} ${y}) scale(${lerp(0.8, 1, clamp(u))})`}>
             <line x1={-40} y1={60} x2={0} y2={60} stroke={p.accent} strokeWidth={4} />
             <rect x={0} y={0} width={420} height={150} fill={p.accent} />
-            <text x={24} y={66} fontFamily={MONO} fontWeight={700} fontSize={56} fill="#fff">{`−${lost} KM²`}</text>
+            <text x={24} y={70} fontFamily={GROT} fontWeight={700} fontSize={64} fill="#fff">{`−${lost} KM²`}</text>
             <text x={24} y={122} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff" opacity={0.9}>{`${pct}% SINCE ${items[0]}`}</text></g>; })()}
         <HudFrame p={p} lines={[fitTitle(title, 44, 600, { family: MONO, weight: 700 }, 0.7).lines[0], `PLATE ${cur + 1} OF ${n}`, 'TIME SERIES', `${items[0]}–${items[n - 1]}`]} />
       </Stage>
@@ -357,13 +357,13 @@ const ColourReturns: React.FC<SceneProps> = ({ palette, at = 0, values = [0.46, 
         <path d={outline} fill="none" stroke={p.accent} strokeWidth={5} strokeDasharray={`${perim * draw} ${perim}`} />
         <path d={outline} fill="none" stroke="#06101f" strokeWidth={11} strokeDasharray={`${perim * draw} ${perim}`} opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
       </g>
-      {land > 0 && (() => { const right = cx + rx * 1.15 * creep + 70, y = cy - 120, f = fitTitle(items[0] ?? '', 64, 640, { family: MONO, weight: 700 }, 0.7), fs = fitTitle(sub, 40, 640, { family: MONO }, 1), w = 700, xh = (fs.lines.length - 1) * 48;
+      {land > 0 && (() => { const right = cx + rx * 1.15 * creep + 70, y = cy - 120, f = fitTitle(items[0] ?? '', 68, 640, { family: GROT, weight: 700 }, 0.7), fs = fitTitle(sub, 40, 640, { family: MONO }, 1), w = 700, xh = (fs.lines.length - 1) * 48;
         // the tag sits beside the subject on whichever side has room, so it never covers what it names
         const flip = right + w > W - 80, x = flip ? cx - rx * 1.15 * creep - 70 - w : right;
         return <g opacity={clamp(land)} transform={`translate(${Math.max(80, x)} ${y}) scale(${lerp(0.85, 1, clamp(land))})`}>
           <line x1={flip ? w : -60} y1={70} x2={flip ? w + 60 : 0} y2={70} stroke={p.accent} strokeWidth={4} />
           <rect x={0} y={0} width={w} height={170 + xh} fill={p.accent} />
-          <text x={26} y={78} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill="#fff">{f.lines[0]}</text>
+          <text x={26} y={80} fontFamily={GROT} fontWeight={700} fontSize={f.size} letterSpacing={2} fill="#fff">{f.lines[0]}</text>
           {fs.lines.map((l, i) => <text key={i} x={26} y={138 + i * 48} fontFamily={MONO} fontSize={fs.size} fill="#fff" opacity={0.92}>{l}</text>)}</g>; })()}
       <HudFrame p={p} lines={[fitTitle(title, 44, 600, { family: MONO, weight: 700 }, 0.7).lines[0], flood >= 1 ? 'TRUE COLOUR · SUBJECT' : 'ANALYST GREY', 'CHANGE', flood > 0 ? 'DETECTED' : 'SCANNING']} />
       <Grain id="cr-grain" seed={Math.floor(t * 15)} op={0.14} /><Vignette id="cr-vig" op={0.5} />
@@ -540,7 +540,9 @@ const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
 const ImageryDive: React.FC<SceneProps> = ({ palette, at = 0, images = [], values = [78.38, 17.44, 640], title = 'HYDERABAD', sub = 'INDIA', label = 'PASS 2' }) => {
   const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
   const [lon, lat, alt0 = 640] = values;
-  const levels = Math.max(2, images.length || 4), per = Math.min(1.6, 3.6 / (levels - 1)), u = clamp((t - 0.3) / per, 0, levels - 1 - 1e-6);
+  // the dive opens a touch in (x1.17, u0 = log4 1.17) so a real tile's no-data edge, up to 7% a side, never shows;
+  // the altitude follows the scale actually shown
+  const U0 = 0.113, levels = Math.max(2, images.length || 4), per = Math.min(1.6, 3.6 / (levels - 1)), u = clamp(U0 + (t - 0.3) / per, U0, levels - 1 - 1e-6);
   const k = Math.floor(u), s = Math.pow(4, u - k), alt = alt0 / Math.pow(4, u);
   const fadeNext = clamp((u - k - 0.72) / 0.28);
   const lock = ramp(t, 0.3 + (levels - 1) * per - 0.2, 0.35, back), tag = ramp(t, 0.3 + (levels - 1) * per + 0.2, 0.4);
@@ -569,9 +571,9 @@ const ImageryDive: React.FC<SceneProps> = ({ palette, at = 0, images = [], value
           {lock < 0.05 && <g opacity={0.8}><line x1={-40} x2={40} /><line y1={-40} y2={40} /></g>}
         </g>
         <g opacity={tag} transform={`translate(${W / 2 + 140} ${H / 2 - 40})`} fontFamily={MONO} fontWeight={700}>
-          {(() => { const ft = fitTitle(title, 52, 680, { family: MONO, weight: 700 }, 0.8), fs = fitTitle(sub, 40, 680, { family: MONO, weight: 700 }, 1), n = Math.max(...ft.lines.map((l) => l.length), ...fs.lines.map((l) => l.length));
+          {(() => { const ft = fitTitle(title, 60, 680, { family: GROT, weight: 700 }, 0.8), fs = fitTitle(sub, 40, 680, { family: MONO, weight: 700 }, 1), n = Math.max(...ft.lines.map((l) => l.length), ...fs.lines.map((l) => l.length));
             return <><rect x={0} y={-50} width={Math.min(740, n * 30 + 60)} height={80 + ft.lines.length * ft.size + fs.lines.length * 50} fill={p.ground} opacity={0.85} />
-            {ft.lines.map((l, i) => <text key={`t${i}`} x={28} y={10 + i * ft.size} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+            {ft.lines.map((l, i) => <text key={`t${i}`} x={28} y={10 + i * ft.size} fontFamily={GROT} fontSize={ft.size} letterSpacing={2} fill={p.ink}>{l}</text>)}
             {fs.lines.map((l, i) => <text key={`s${i}`} x={28} y={10 + ft.lines.length * ft.size + i * 50} fontSize={40} fill={p.dim}>{l}</text>)}</>; })()}
         </g>
         <HudFrame p={p} lines={[`SAT · ${label}`, `ALT ${alt >= 10 ? Math.round(alt) : alt.toFixed(1)} KM`, fmtLL(lat, 'N', 'S'), fmtLL(lon, 'E', 'W')]} alert={lock > 0.9 ? 'TARGET' : 'DESCENDING'} />
