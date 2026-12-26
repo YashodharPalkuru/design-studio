@@ -64,6 +64,18 @@ const SpotTag: React.FC<{ x: number; y: number; label: string; temp: number; sho
     <text x={tx + 30} y={ty + 114} fontFamily={MONO} fontWeight={700} fontSize={64} fill={ink}>{num}<tspan fontSize={34} dx={6} dy={-24}>°C</tspan></text>
   </g>;
 };
+/** The scene's photo as a thermal camera really sees it: brightness is not heat, so the whole picture sits in the cold
+ *  third of the iron palette (bare metal and glass read cold, as they do on a real camera) and only the heat drawn over
+ *  it climbs to orange and white. A soft emissivity edge keeps the object's outline readable. */
+const ThermalBase: React.FC<{ href: string; x: number; y: number; w: number; h: number; id: string; fit?: 'meet' | 'slice' }> = ({ href, x, y, w, h, id, fit = 'slice' }) => (
+  <g><defs><filter id={id} colorInterpolationFilters="sRGB">
+    <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l" />
+    <feComponentTransfer in="l" result="c"><feFuncR type="table" tableValues="0.04 0.16 0.36 0.54 0.62" /><feFuncG type="table" tableValues="0.02 0.03 0.05 0.09 0.14" /><feFuncB type="table" tableValues="0.14 0.30 0.40 0.39 0.36" /></feComponentTransfer>
+    <feConvolveMatrix in="l" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha result="e" />
+    <feColorMatrix in="e" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.25  0 0 0 0 0.75  0.5 0.3 0.1 0 0" result="eg" />
+    <feMerge><feMergeNode in="c" /><feMergeNode in="eg" /></feMerge></filter></defs>
+    <image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`xMidYMid ${fit}`} filter={`url(#${id})`} /></g>
+);
 /** A hand-held camera: a slow drift and a little shake. */
 const handheld = (t: number) => `translate(${(Math.sin(t * 0.9) * 10 + Math.sin(t * 5.3) * 1.6).toFixed(2)} ${(Math.cos(t * 0.7) * 7 + Math.sin(t * 6.1) * 1.4).toFixed(2)}) rotate(${(Math.sin(t * 0.5) * 0.25).toFixed(3)} ${W / 2} ${H / 2})`;
 
@@ -88,8 +100,8 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
       <g transform={lean}>
       <g transform={handheld(t)}>
-      {hero && <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="hv-hero" />}
-      <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
+      {hero && <ThermalBase href={hero} x={-30} y={-20} w={W + 60} h={H + 40} id="hv-hero" />}
+      <g filter="url(#hv-blur)" opacity={hero ? 0.95 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
         {!hero && <><rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
           <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
           <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} /></>}
@@ -132,8 +144,8 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
         {/* behind it: the same world in heat */}
         <g clipPath="url(#sh-behind)">
           <rect width={W} height={H} fill={ironHex(0.08)} />
-          {hero ? <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="sh-heat" /> : drawn(ironHex)}
-          <g filter="url(#sh-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
+          {hero ? <ThermalBase href={hero} x={-30} y={-20} w={W + 60} h={H + 40} id="sh-heat" /> : drawn(ironHex)}
+          <g filter="url(#sh-blur)" opacity={hero ? 0.95 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
             <circle cx={hx} cy={hy} r={280 * lerp(0.4, 1, warm) * (1 + 0.04 * Math.sin(t * 2.6))} fill="url(#sh-spot)" /></g>
         </g>
       </g></g></g>
@@ -170,7 +182,7 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
           {/* bigger panels, and the heat stays inside its own panel instead of bleeding across the gap */}
           <clipPath id={`hc-clip${k}`}><rect x={x - 260} y={230} width={520} height={740} rx={pic ? 0 : 50} /></clipPath>
           {pic && <mask id={`hc-m${k}`} maskUnits="userSpaceOnUse" x={x - 260} y={230} width={520} height={740}><image href={pic} x={x - 260} y={230} width={520} height={740} preserveAspectRatio="xMidYMid meet" filter="url(#hc-mf)" /></mask>}
-          {pic ? <HeroImage href={pic} x={x - 260} y={230} w={520} h={740} treat="thermal" id={`hc-pic${k}`} />
+          {pic ? <ThermalBase href={pic} x={x - 260} y={230} w={520} h={740} fit="meet" id={`hc-pic${k}`} />
             : <rect x={x - 240} y={230} width={480} height={740} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
           <g opacity={pic ? 0.92 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`} mask={pic ? `url(#hc-m${k})` : undefined}>
             {/* masked to the object, the heat can spread the way it does through a phone's frame: wide and soft from the chip */}
