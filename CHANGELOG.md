@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.2 (2026-12-26)
+
+@studio/video-core 0.33.2.
+
+Also released: @studio/video-math 0.33.2, @studio/video-geo 0.33.2.
+
+### Changed
+- Orbit View: colour-returns preview on a real orbit crop; its reading tag flips to the side with room
+
 ## video 0.33.1 (2026-12-26)
 
 @studio/video-core 0.33.1.
