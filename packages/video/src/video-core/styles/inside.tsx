@@ -28,9 +28,12 @@ const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; ce
   return (
     <g pointerEvents="none">
       <defs><filter id={`${id}-n`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={f % 37} /><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.7  0 0 0 1.6 -0.55" /></filter>
+        <radialGradient id={`${id}-vg`} cx="50%" cy="50%" r="72%"><stop offset="55%" stopColor="#06030f" stopOpacity={0} /><stop offset="100%" stopColor="#06030f" stopOpacity={0.55} /></radialGradient>
         <pattern id={`${id}-px`} width={7.5} height={7.5} patternUnits="userSpaceOnUse"><path d="M 7.5 0 L 0 0 0 7.5" fill="none" stroke="#000" strokeWidth={1.2} opacity={0.22} /></pattern></defs>
       <rect width={W} height={H} filter={`url(#${id}-n)`} opacity={0.16} style={{ mixBlendMode: 'screen' }} />
       <rect width={W} height={H} fill={`url(#${id}-px)`} />
+      {/* the germanium lens falls off at its edges: a soft cold vignette, as every thermal core shows */}
+      <rect width={W} height={H} fill={`url(#${id}-vg)`} />
       <g stroke={ink} strokeWidth={5} fill="none" opacity={0.85}>
         {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 70} L ${x} ${y} L ${x + sx * 70} ${y}`} />)}
         {centre && <path d={`M ${W / 2 - 34} ${H / 2} h 22 M ${W / 2 + 12} ${H / 2} h 22 M ${W / 2} ${H / 2 - 34} v 22 M ${W / 2} ${H / 2 + 12} v 22`} strokeWidth={3} />}
@@ -42,6 +45,24 @@ const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; ce
       </g>
     </g>
   );
+};
+/** A spot meter's reading, as a thermal camera prints it: a crosshair on the point, a solid tag beside it with a strip of
+ *  the iron colour at that temperature, the part's name in spaced caps and the figure large with a small unit.
+ *  `side` -1 puts the tag left of the point (it flips by itself near the right edge). `shown` counts the figure up. */
+const SpotTag: React.FC<{ x: number; y: number; label: string; temp: number; shown?: number; ink: string; side?: 1 | -1; cross?: boolean }> = ({ x, y, label, temp, shown = temp, ink, side = 1, cross = true }) => {
+  const f = fitTitle(label.toUpperCase(), 40, 460, { family: MONO, weight: 700, spacing: 3 }, 1);
+  const num = `${Math.round(shown)}`, nw = measureText({ text: num, fontFamily: MONO, fontSize: 64, fontWeight: '700' }).width;
+  const lw = measureText({ text: f.lines[0], fontFamily: MONO, fontSize: f.size, fontWeight: '700', letterSpacing: '3px' }).width;
+  const w = Math.max(lw, nw + 64) + 56, h = 132, sd = side === 1 ? (x + 52 + w > W - 230 ? -1 : 1) : (x - 52 - w < 90 ? 1 : -1), tx = sd === 1 ? x + 52 : x - 52 - w, ty = y - h - 8;
+  return <g>
+    {cross && <g stroke={ink} fill="none"><circle cx={x} cy={y} r={26} strokeWidth={4} stroke="#000" opacity={0.5} /><circle cx={x} cy={y} r={26} strokeWidth={3} />
+      <path d={`M ${x - 44} ${y} h 26 M ${x + 18} ${y} h 26 M ${x} ${y - 44} v 26 M ${x} ${y + 18} v 26`} strokeWidth={3} /></g>}
+    <path d={`M ${x + sd * 20} ${y - 20} L ${sd === 1 ? tx : tx + w} ${ty + h}`} stroke={ink} strokeWidth={2} opacity={0.8} />
+    <rect x={tx} y={ty} width={w} height={h} fill="#05020b" opacity={0.86} />
+    <rect x={tx} y={ty} width={12} height={h} fill={ironHex(clamp((temp - 20) / 80))} />
+    <text x={tx + 32} y={ty + 44} fontFamily={MONO} fontWeight={700} fontSize={f.size} letterSpacing={3} fill={ink} opacity={0.82}>{f.lines[0]}</text>
+    <text x={tx + 30} y={ty + 114} fontFamily={MONO} fontWeight={700} fontSize={64} fill={ink}>{num}<tspan fontSize={34} dx={6} dy={-24}>°C</tspan></text>
+  </g>;
 };
 /** A hand-held camera: a slow drift and a little shake. */
 const handheld = (t: number) => `translate(${(Math.sin(t * 0.9) * 10 + Math.sin(t * 5.3) * 1.6).toFixed(2)} ${(Math.cos(t * 0.7) * 7 + Math.sin(t * 6.1) * 1.4).toFixed(2)}) rotate(${(Math.sin(t * 0.5) * 0.25).toFixed(3)} ${W / 2} ${H / 2})`;
@@ -76,10 +97,7 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
       </g>
       </g>
       {items.map((it, i) => { const [x, y] = spots[i] ?? spots[0], on = ramp(t, 1.6 + i * 0.4, 0.3);
-        return <g key={i} opacity={on}><circle cx={x} cy={y} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={x - 46} x2={x + 46} y1={y} y2={y} stroke={p.ink} strokeWidth={3} /><line y1={y - 46} y2={y + 46} x1={x} x2={x} stroke={p.ink} strokeWidth={3} />
-          <rect x={x + 50} y={y - 132} width={340} height={126} fill="#000" opacity={0.6} />
-          <text x={x + 70} y={y - 86} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{it}</text>
-          <text x={x + 70} y={y - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
+        return <g key={i} opacity={on}><SpotTag x={x} y={y} label={it} temp={values[i] ?? 0} shown={(values[i] ?? 0) * clamp(warm + 0.2)} ink={p.ink} side={i === 2 ? -1 : 1} /></g>; })}
       </g>
       <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
         <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>20°</text></g>
@@ -126,12 +144,7 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
           <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">100°</text>
           <text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">20°</text></g>
       </g>
-      {(() => { const r = ramp(t, 3.7, 0.35), label = fitTitle(items[0] ?? '', 40, 300, { family: MONO, weight: 700 }, 0.6);
-        const lx = hx + 50 + 360 > W - 220 ? hx - 50 - 340 : hx + 50;
-        return <g opacity={r}><circle cx={hx} cy={hy} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={hx - 46} x2={hx + 46} y1={hy} y2={hy} stroke={p.ink} strokeWidth={3} /><line y1={hy - 46} y2={hy + 46} x1={hx} x2={hx} stroke={p.ink} strokeWidth={3} />
-          <rect x={lx} y={hy - 132} width={340} height={126} fill="#000" opacity={0.6} />
-          <text x={lx + 20} y={hy - 86} fontFamily={MONO} fontWeight={700} fontSize={label.size} fill={p.ink}>{label.lines[0]}</text>
-          <text x={lx + 20} y={hy - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round(temp * clamp(ramp(t, 3.7, 0.8)))} °C`}</text></g>; })()}
+      {(() => { const r = ramp(t, 3.7, 0.35); return <g opacity={r}><SpotTag x={hx} y={hy} label={items[0] ?? ''} temp={temp} shown={temp * clamp(ramp(t, 3.7, 0.8))} ink={p.ink} /></g>; })()}
       {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
       <ThermalCam id="sh-cam" t={t} ink={p.ink} max={20 + (temp - 20) * warm} centre={false} />
     </Stage>
@@ -139,11 +152,13 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
 };
 
 /** A `hero` picture (or `images` [left, right]) stands in each card through the thermal palette, its heat laid over it. */
-const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'Same phone, two loads', hero, images = [] }) => {
+const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'SAME PHONE, TWO LOADS', hero, images = [] }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
   return (
     <Stage bg={ironHex(0.05)}>
-      <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter></defs>
+      <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter>
+        {/* the object's own outline: heat glows from the thing, not the air beside it */}
+        <filter id="hc-mf" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" /><feComponentTransfer><feFuncR type="table" tableValues="0 1 1 1" /><feFuncG type="table" tableValues="0 1 1 1" /><feFuncB type="table" tableValues="0 1 1 1" /></feComponentTransfer><feGaussianBlur stdDeviation={3} /></filter></defs>
       {/* the eye is led: the frame leans toward the first panel as it warms, drifts across to the second as it climbs past it,
           then settles back to centre, a touch wider, when the difference lands between them */}
       <g transform={(() => { const across = ramp(t, 0.9, 1.6, inOut), back2 = ramp(t, 2.5, 0.8, inOut), fx = lerp(lerp(-50, 50, across), 0, back2), z = lerp(1.06, 1.0, back2);
@@ -154,23 +169,26 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
         return <g key={k}>
           {/* bigger panels, and the heat stays inside its own panel instead of bleeding across the gap */}
           <clipPath id={`hc-clip${k}`}><rect x={x - 260} y={230} width={520} height={740} rx={pic ? 0 : 50} /></clipPath>
+          {pic && <mask id={`hc-m${k}`} maskUnits="userSpaceOnUse" x={x - 260} y={230} width={520} height={740}><image href={pic} x={x - 260} y={230} width={520} height={740} preserveAspectRatio="xMidYMid meet" filter="url(#hc-mf)" /></mask>}
           {pic ? <HeroImage href={pic} x={x - 260} y={230} w={520} h={740} treat="thermal" id={`hc-pic${k}`} />
             : <rect x={x - 240} y={230} width={480} height={740} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
-          <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`}>
+          <g opacity={pic ? 0.92 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`} mask={pic ? `url(#hc-m${k})` : undefined}>
+            {/* masked to the object, the heat can spread the way it does through a phone's frame: wide and soft from the chip */}
+            {pic && <ellipse cx={x} cy={470} rx={200} ry={300} fill={ironHex(v * warm * 0.75)} filter="url(#hc-b)" />}
             <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
             <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" />
             {/* heat rises off the hot spot: soft plumes drift up and spread, more and brighter the hotter the panel */}
             {Array.from({ length: 6 }, (_, i) => { const ph = (t * 0.75 + i / 6 + k * 0.37) % 1, s2 = v * warm;
               return <ellipse key={i} cx={x + Math.sin(ph * 5 + i * 2.1) * 34} cy={420 - ph * 230} rx={40 + ph * 70} ry={30 + ph * 50} fill={ironHex(Math.min(1, s2 * (1 - 0.5 * ph)))} opacity={0.42 * s2 * Math.sin(Math.PI * ph)} filter="url(#hc-b)" />; })}</g>
           <text x={x} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
-          <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
+          <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)}°C`}</text>
         </g>; })}
       {/* the difference is the point of the shot: once both have warmed, it lands between them */}
       {(() => { const d = Math.round((values[1] ?? 0) - (values[0] ?? 0)), u = ramp(t, 2.7, 0.4, back); return u > 0 && d !== 0 && <g opacity={clamp(u)} transform={`translate(960 1020) scale(${lerp(0.7, 1, clamp(u))})`}>
-        <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)} °C`}</text></g>; })()}
+        <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)}°C`}</text></g>; })()}
       </g>
       </g>
-      <text x={110} y={118} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
+      {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
       <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
     </Stage>
   );
@@ -229,14 +247,7 @@ const TravellingSplit: React.FC<SceneProps> = ({ palette, at = 0, title = 'BEHIN
       </g>
       {/* the hidden part, labelled once it is on the heat side */}
       {t >= 3 && px <= sx + 2 && <g opacity={clamp(lab)}>
-        <circle cx={px} cy={py} r={14} fill="none" stroke={p.ink} strokeWidth={4} />
-        {/* the label reads toward the line, on a solid backing so it holds over heat and plain alike */}
-        <path d={`M ${px + 12} ${py - 12} L ${px + 90} ${py - 90} L ${px + 150} ${py - 90}`} fill="none" stroke={p.ink} strokeWidth={3} />
-        {(() => { const f = fitTitle(items[0] ?? '', 40, 420, { family: MONO, weight: 700 }, 0.8), w = Math.max(240, ...f.lines.map((l) => measureText({ text: l, fontFamily: MONO, fontSize: f.size, fontWeight: '700' }).width)) + 40;
-          return <g transform={`translate(${px + 150} ${py - 90 - 62 - (f.lines.length - 1) * f.size})`}>
-            <rect width={w} height={130 + (f.lines.length - 1) * f.size} fill="#000" opacity={0.85} />
-            {f.lines.map((l, i) => <text key={i} x={20} y={48 + i * f.size} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.ink}>{l}</text>)}
-            <text x={20} y={110 + (f.lines.length - 1) * f.size} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round(temp * clamp(lab))} °C`}</text></g>; })()}
+        <SpotTag x={px} y={py} label={items[0] ?? ''} temp={temp} shown={temp * clamp(lab)} ink={p.ink} />
       </g>}
       <IronScale x={1790} y={240} h={560} ink={p.ink} />
       {(() => { const f = fitTitle(title, 44, sx - 260, { family: MONO, weight: 700 }, 0.8); return f.lines.map((l, i) => <text key={i} x={200} y={150 + i * f.size} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{l}</text>); })()}
