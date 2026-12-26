@@ -8,6 +8,8 @@ import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 import { BOOK, DISPLAY, glyphs, isIndic, wrapWords } from './type.ts';
 import { Puppet, withArt } from './history-comic.tsx';
+import { CAPS } from './diorama.tsx';
+const QUEST_TEXT = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -325,8 +327,8 @@ const DialogueBox: React.FC<{ name: string; text: string; t: number; at: number;
     <rect x={160} y={H - 300} width={W - 320} height={220} fill={p.ground} opacity={0.92} />
     <rect x={160} y={H - 300} width={W - 320} height={220} fill="none" stroke={p.ink} strokeWidth={8} />
     <rect x={172} y={H - 288} width={W - 344} height={196} fill="none" stroke={p.dim} strokeWidth={4} />
-    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 296} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ground}>{name}</text>
-    <text x={220} y={H - 200} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{typed(text, t, at + 0.3, 30)}</text>
+    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 294} fontFamily={CAPS} fontWeight={700} fontSize={40} letterSpacing={3} fill={p.ground}>{name}</text>
+    <text x={220} y={H - 190} fontFamily={QUEST_TEXT} fontSize={56} fill={p.ink}>{typed(text, t, at + 0.3, 30)}</text>
     {Math.floor(t * 3) % 2 === 0 && typed(text, t, at + 0.3, 30).length === text.length && <polygon points={`${W - 220},${H - 130} ${W - 196},${H - 130} ${W - 208},${H - 114}`} fill={p.accent} />}
   </g>;
 };
@@ -364,8 +366,8 @@ const PixelWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Chapter 1',
       {/* near foreground leaves, out of focus */}
       <g filter="url(#pd-near)">{[0, 1].map((i) => { const x = ((i * 1100 + 300 - scroll * 1.6) % (W + 800) + W + 800) % (W + 800) - 400; return <PixelTree key={i} x={x} y={H + 160} s={3} dark="#1a1c2c" light="#333c57" />; })}</g>
       <g opacity={ramp(t, 0.3, 0.3) * (1 - ramp(t, 2.4, 0.3))} shapeRendering="crispEdges">
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={96} fill={p.ground} opacity={0.6} transform="translate(6 6)">{title.toUpperCase()}</text>
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={96} fill={p.ink}>{title.toUpperCase()}</text>
+        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ground} opacity={0.6} transform="translate(6 6)">{title.toUpperCase()}</text>
+        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ink}>{title.toUpperCase()}</text>
       </g>
       <DialogueBox name={label} text={sub} t={t} at={2.6} p={p} />
       <Vignette id="pd-vig" op={0.45} />
@@ -399,7 +401,7 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
           {stops.map((s, i) => { const [x, y] = path[s], on = prog >= s - 0.05; return <g key={i} shapeRendering="crispEdges">
             <rect x={x * T + 8} y={y * T - 40} width={8} height={72} fill={p.ink} /><rect x={x * T + 16} y={y * T - 40} width={36} height={24} fill={on ? '#b13e53' : p.dim} />
             <rect x={x * T - 20} y={y * T + 44} width={items[i] ? items[i].length * 22 + 24 : 0} height={40} fill={p.ground} opacity={0.85} />
-            <text x={x * T - 8} y={y * T + 74} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{items[i]}</text></g>; })}
+            <text x={x * T - 8} y={y * T + 74} fontFamily={CAPS} fontWeight={700} fontSize={44} fill={p.ink}>{items[i]}</text></g>; })}
           <Sprite rows={HERO[Math.floor(ts * 6) % 2]} x={Math.round(hx * T)} y={Math.round(hy * T) - 40} px={6} col={HERO_COL} />
         </g>
       </Cam>
