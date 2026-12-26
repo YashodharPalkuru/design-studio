@@ -20,6 +20,8 @@ export const SCENE_CATALOG: SceneMeta[] = [
 SCENE_CATALOG.push(
   { family: 'where', style: 'orbit-view', id: 'zoom-to-site', title: 'Zoom to site', fits: 'a place on Earth: where something is', intents: ['establish', 'focus', 'reveal'], seconds: 6 },
   { family: 'where', style: 'orbit-view', id: 'range-line', title: 'Range line', fits: 'the distance between two places', intents: ['compare', 'count'], seconds: 4.5 },
+  { family: 'where', style: 'orbit-view', id: 'time-rings', title: 'Time rings', fits: 'how a place changed over years: a lake shrinking, a city spreading', intents: ['reveal', 'compare'], seconds: 7.5 },
+  { family: 'where', style: 'orbit-view', id: 'colour-returns', title: 'Colour returns', fits: 'one patch that changed: replanted, flooded, built on', intents: ['reveal', 'punchline'], seconds: 6.5 },
   { family: 'where', style: 'map-story', id: 'route-draw', title: 'Route draw', fits: 'a journey or a route through cities', intents: ['cause', 'context'], seconds: 5 },
   { family: 'where', style: 'map-story', id: 'region-fill', title: 'Region fill', fits: 'a number per region, which places lead', intents: ['compare', 'count'], seconds: 5 },
   { family: 'where', style: 'orbit-view', id: 'imagery-dive', title: 'Imagery dive', fits: 'a real place from orbit down to the street, on real imagery', intents: ['establish', 'focus', 'reveal'], seconds: 5.5 },

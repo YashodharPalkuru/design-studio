@@ -25,7 +25,7 @@ export const DEMO_ORDER: Record<string, string[]> = {
   comic: ['reading-row', 'side-by-side', 'ink-count', 'big-word'],
   'dark-report': ['date-stamp', 'radar-find', 'radial-ping', 'motion-echo', 'rewrite-time', 'slow-push-quote'], // the place and year, what was found, how far it reached, the machine that moved, the place changed, what it meant
   'heat-vision': ['scan-to-heat', 'heat-reveal', 'travelling-split', 'heat-compare', 'isotherm-alarm'], // see it plainly, see its heat, find what hides, measure two, then count what is over the limit
-  'orbit-view': ['zoom-to-site', 'range-line', 'imagery-dive'], // find the place from orbit, measure from it, then go down into it
+  'orbit-view': ['zoom-to-site', 'range-line', 'imagery-dive', 'time-rings', 'colour-returns'], // find the place from orbit, measure from it, go down into it, watch it change over years, then see the one patch that came back
 };
 
 /** Story films: one subject carried through every shot (numbers illustrative). They replace the plain scene run. */

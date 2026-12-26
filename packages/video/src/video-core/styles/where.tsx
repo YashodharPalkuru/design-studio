@@ -232,6 +232,129 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
   );
 };
 
+/** Satellite ground seen straight down, without a globe: terrain and fields from noise, in analyst grey (`grey`) or in
+ *  true colour; `id` keeps the defs apart. */
+const Ground: React.FC<{ id: string; seed?: number; grey?: boolean; tone?: 'earth' | 'forest' }> = ({ id, seed = 5, grey = false, tone = 'earth' }) => {
+  const m = tone === 'forest' ? '0.22 0.14 0 0 0.01  0.3 0.36 0 0 0.04  0.1 0.12 0.04 0 0.0  0 0 0 0 1' : '0.95 0.35 0 0 -0.1  0.55 0.62 0 0 -0.1  0.25 0.3 0.1 0 -0.08  0 0 0 0 1';
+  return <g>
+    <defs><filter id={`${id}-g`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0026" numOctaves={5} seed={seed} result="lo" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.022" numOctaves={3} seed={seed + 4} result="hi0" />
+      <feComponentTransfer in="hi0" result="hi"><feFuncR type="linear" slope={0.35} intercept={0.55} /><feFuncG type="linear" slope={0.35} intercept={0.55} /><feFuncB type="linear" slope={0.35} intercept={0.55} /></feComponentTransfer>
+      <feBlend in="lo" in2="hi" mode="multiply" />
+      <feColorMatrix type="matrix" values={m} />
+      {grey && <feColorMatrix type="saturate" values="0" />}
+      {grey && <feComponentTransfer><feFuncR type="linear" slope={0.95} intercept={0.03} /><feFuncG type="linear" slope={0.95} intercept={0.04} /><feFuncB type="linear" slope={0.95} intercept={0.07} /></feComponentTransfer>}
+    </filter></defs>
+    <rect x={-60} y={-60} width={W + 120} height={H + 120} filter={`url(#${id}-g)`} />
+    <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#0c1424" opacity={0.22} />
+    {/* field boundaries and tracks, the grain that says this is the ground seen from orbit */}
+    <g stroke={grey ? '#0d1320' : '#2a2014'} strokeOpacity={0.28} strokeWidth={2} fill="none">
+      {Array.from({ length: 11 }, (_, j) => <path key={j} d={`M ${-80} ${rnd(j * 7 + seed) * H} Q ${W / 2} ${rnd(j * 3 + seed + 2) * H} ${W + 80} ${rnd(j * 5 + seed + 1) * H}`} />)}
+    </g>
+  </g>;
+};
+/** A lake's shoreline: a lobed closed curve, scaled by sqrt(area) so the drawn area tracks the number. */
+const shore = (cx: number, cy: number, r: number, seed = 1) => {
+  let d = '';
+  for (let i = 0; i <= 72; i++) { const a = (i / 72) * Math.PI * 2, k = 1 + 0.17 * Math.sin(3 * a + seed) + 0.09 * Math.sin(5 * a + seed * 2.3) + 0.05 * Math.sin(9 * a + seed);
+    d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r * 1.35 * k).toFixed(1)} ${(cy + Math.sin(a) * r * 0.85 * k).toFixed(1)}`; }
+  return d + 'Z';
+};
+
+/** time-rings: a locked frame; the oldest plate with its year, then each later plate scans in north to south and leaves
+ *  the shoreline it replaced as a thin ring; the gaps shrink so time speeds up; on the last year the band lost between
+ *  the first and last ring flashes once and the area lands. items = years (2-5), values = the area for each year (km²),
+ *  `images` = optional real plates, one per year, oldest first. */
+const TimeRings: React.FC<SceneProps> = ({ palette, at = 0, items = ['1990', '2002', '2014', '2024'], values = [620, 540, 430, 330], title = 'THE LAKE', images = [] }) => {
+  const t = useT(at), p = usePalette(ORBIT_VIEW, palette), n = Math.max(2, Math.min(5, items.length));
+  const durs = [1.5, 1.2, 0.9, 0.7], starts = [0]; for (let k = 1; k < n; k++) starts.push(starts[k - 1] + (k === 1 ? 1 : durs[k - 2]));
+  const scanDur = 1.2, scan = (k: number) => k === 0 ? 1 : clamp((t - starts[k]) / scanDur);
+  const end = starts[n - 1] + scanDur, a0 = values[0] ?? 1;
+  const R = 330, geo = (k: number) => { const f = Math.sqrt(Math.max(0.05, (values[k] ?? a0) / a0)); return { r: R * f, cx: W * 0.48 - (1 - f) * 160, cy: H * 0.55 + (1 - f) * 70 }; };
+  const path = (k: number) => { const g = geo(k); return shore(g.cx, g.cy, g.r, 1.3); };
+  const cur = Array.from({ length: n }, (_, k) => k).filter((k) => scan(k) > 0).pop() ?? 0;
+  const flash = t >= end ? Math.exp(-(t - end) * 5) : 0, band = ramp(t, end, 0.3);
+  const lost = Math.round(a0 - (values[n - 1] ?? a0)), pct = Math.round((lost / a0) * 100);
+  const plate = (k: number) => images[k]
+    ? <Img src={images[k]} style={{ width: W, height: H, objectFit: 'cover', filter: 'grayscale(1) contrast(1.1)' }} />
+    : null;
+  return (
+    <AbsoluteFill style={{ background: '#111' }}>
+      {Array.from({ length: n }, (_, k) => scan(k) > 0 && images[k] && <AbsoluteFill key={`i${k}`} style={{ clipPath: `inset(0 0 ${(1 - scan(k)) * 100}% 0)` }}>{plate(k)}</AbsoluteFill>)}
+      <Stage bg="transparent">
+        <defs>{Array.from({ length: n }, (_, k) => <clipPath key={k} id={`tr-c${k}`}><rect x={0} y={0} width={W} height={H * scan(k)} /></clipPath>)}
+          <filter id="tr-w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={2} seed={4} /><feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0 0.13  0 0 0 0.35 0.75" /></filter></defs>
+        {!images.length && <Ground id="tr-gr" seed={8} grey />}
+        {/* each plate: the water of its year, scanned in from the north over the last */}
+        {Array.from({ length: n }, (_, k) => scan(k) > 0 && <g key={k} clipPath={`url(#tr-c${k})`}>
+          {!images[k] && <><Ground id={`tr-g${k}`} seed={8} grey /><path d={path(k)} fill="#0b121c" />
+            <clipPath id={`tr-s${k}`}><path d={path(k)} /></clipPath><g clipPath={`url(#tr-s${k})`}><rect width={W} height={H} filter="url(#tr-w)" opacity={0.6} /></g>
+            {/* a pale fringe of exposed bed along the shore, as the water stands back from it */}
+            <path d={path(k)} fill="none" stroke="#9aa3ad" strokeWidth={6} opacity={0.35} /></>}
+        </g>)}
+        {/* the scan front */}
+        {cur > 0 && scan(cur) < 1 && <g><rect x={0} y={H * scan(cur) - 40} width={W} height={40} fill={p.ink} opacity={0.08} /><line x1={0} x2={W} y1={H * scan(cur)} y2={H * scan(cur)} stroke={p.ink} strokeWidth={3} opacity={0.9} /></g>}
+        {/* the shorelines each later plate replaced, kept as thin rings; the oldest a touch stronger */}
+        {Array.from({ length: n - 1 }, (_, k) => scan(k + 1) >= 1 && <path key={k} d={path(k)} fill="none" stroke={p.ink} strokeWidth={k === 0 ? 4 : 2.5} strokeDasharray={k === 0 ? undefined : '14 8'} opacity={k === 0 ? 0.9 : 0.6} />)}
+        {/* the band lost between the first and the last ring: one flash, then a steady tint */}
+        {band > 0 && <path d={`${path(0)} ${path(n - 1)}`} fillRule="evenodd" fill={p.accent} opacity={0.28 * band + 0.5 * flash} />}
+        {band > 0 && <path d={path(n - 1)} fill="none" stroke={p.accent} strokeWidth={4} opacity={band} />}
+        {/* the year in the corner: the plate on screen */}
+        <g fontFamily={MONO} fontWeight={700} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">
+          <text x={92} y={980} fontSize={110} fill={p.ink}>{items[cur] ?? ''}</text>
+          <g>{Array.from({ length: n }, (_, k) => <rect key={k} x={96 + k * 64} y={1000} width={52} height={10} fill={k <= cur ? p.ink : p.dim} stroke="none" />)}</g>
+        </g>
+        {band > 0 && (() => { const g = geo(0), x = g.cx + g.r * 1.45 + 40, y = g.cy - 90, u = ramp(t, end + 0.1, 0.35, back);
+          return <g opacity={clamp(u)} transform={`translate(${x} ${y}) scale(${lerp(0.8, 1, clamp(u))})`}>
+            <line x1={-40} y1={60} x2={0} y2={60} stroke={p.accent} strokeWidth={4} />
+            <rect x={0} y={0} width={420} height={150} fill={p.accent} />
+            <text x={24} y={66} fontFamily={MONO} fontWeight={700} fontSize={56} fill="#fff">{`−${lost} KM²`}</text>
+            <text x={24} y={122} fontFamily={MONO} fontWeight={700} fontSize={40} fill="#fff" opacity={0.9}>{`${pct}% SINCE ${items[0]}`}</text></g>; })()}
+        <HudFrame p={p} lines={[fitTitle(title, 44, 600, { family: MONO, weight: 700 }, 0.7).lines[0], `PLATE ${cur + 1} OF ${n}`, 'TIME SERIES', `${items[0]}–${items[n - 1]}`]} />
+      </Stage>
+      <Stage bg="transparent"><Grain id="tr-grain" seed={Math.floor(t * 15)} op={0.14} /><Vignette id="tr-vig" op={0.5} /></Stage>
+    </AbsoluteFill>
+  );
+};
+
+/** colour-returns: the grey frame held with a creep, the subject outlined; a beat; then only inside the outline true
+ *  colour floods back from one edge while the rest stays analyst grey; the reading lands beside it.
+ *  values = [cx, cy, rx, ry] (fractions of the frame) for the subject; items[0] = the reading; title, sub = the place and
+ *  what changed; images[0] = an optional real frame (grey outside, true colour inside). */
+const ColourReturns: React.FC<SceneProps> = ({ palette, at = 0, values = [0.46, 0.55, 0.2, 0.22], items = ['+1,240 HA'], title = 'ARAVALLI RIDGE', sub = 'replanted since 2016', images = [] }) => {
+  const t = useT(at), p = usePalette(ORBIT_VIEW, palette);
+  const cx = (values[0] ?? 0.46) * W, cy = (values[1] ?? 0.55) * H, rx = (values[2] ?? 0.2) * W, ry = (values[3] ?? 0.22) * H;
+  const outline = (() => { let d = ''; for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, k = 1 + 0.12 * Math.sin(4 * a + 0.7) + 0.06 * Math.sin(7 * a + 2); d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * rx * k).toFixed(1)} ${(cy + Math.sin(a) * ry * k).toFixed(1)}`; } return d + 'Z'; })();
+  const draw = ramp(t, 0.3, 1.2, inOut), flood = ramp(t, 2.3, 1.2, inOut), creep = 1 + 0.035 * ramp(t, 0, 6.5), land = ramp(t, 3.5, 0.35, back);
+  const fx = lerp(cx - rx * 1.3, cx + rx * 1.3, flood), perim = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) * 1.1;
+  const img = images[0];
+  return (
+    <Stage bg="#111">
+      <defs><clipPath id="cr-in"><path d={outline} /></clipPath><clipPath id="cr-fl"><rect x={-100} y={-100} width={Math.max(0, fx + 100)} height={H + 200} /></clipPath>
+        <filter id="cr-grey" colorInterpolationFilters="sRGB"><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncR type="linear" slope={1.15} intercept={0.03} /><feFuncG type="linear" slope={1.15} intercept={0.04} /><feFuncB type="linear" slope={1.15} intercept={0.07} /></feComponentTransfer></filter></defs>
+      <g transform={`translate(${cx} ${cy}) scale(${creep}) translate(${-cx} ${-cy})`}>
+        {img ? <image href={img} x={0} y={0} width={W} height={H} preserveAspectRatio="xMidYMid slice" filter="url(#cr-grey)" /> : <Ground id="cr-g0" seed={13} grey />}
+        {/* inside the outline only, true colour floods back from the west edge */}
+        {flood > 0 && <g clipPath="url(#cr-in)"><g clipPath="url(#cr-fl)">
+          {img ? <image href={img} x={0} y={0} width={W} height={H} preserveAspectRatio="xMidYMid slice" /> : <Ground id="cr-g1" seed={13} tone="forest" />}
+        </g></g>}
+        {flood > 0 && flood < 1 && <g clipPath="url(#cr-in)"><line x1={fx} x2={fx} y1={0} y2={H} stroke="#fff" strokeWidth={4} opacity={0.85} /></g>}
+        <path d={outline} fill="none" stroke={p.accent} strokeWidth={5} strokeDasharray={`${perim * draw} ${perim}`} />
+        <path d={outline} fill="none" stroke="#06101f" strokeWidth={11} strokeDasharray={`${perim * draw} ${perim}`} opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
+      </g>
+      {land > 0 && (() => { const x = cx + rx * 1.15 * creep + 70, y = cy - 120, f = fitTitle(items[0] ?? '', 64, 640, { family: MONO, weight: 700 }, 0.7), fs = fitTitle(sub, 40, 640, { family: MONO }, 1), w = 700, xh = (fs.lines.length - 1) * 48;
+        return <g opacity={clamp(land)} transform={`translate(${Math.min(x, W - w - 80)} ${y}) scale(${lerp(0.85, 1, clamp(land))})`}>
+          <line x1={-60} y1={70} x2={0} y2={70} stroke={p.accent} strokeWidth={4} />
+          <rect x={0} y={0} width={w} height={170 + xh} fill={p.accent} />
+          <text x={26} y={78} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill="#fff">{f.lines[0]}</text>
+          {fs.lines.map((l, i) => <text key={i} x={26} y={138 + i * 48} fontFamily={MONO} fontSize={fs.size} fill="#fff" opacity={0.92}>{l}</text>)}</g>; })()}
+      <HudFrame p={p} lines={[fitTitle(title, 44, 600, { family: MONO, weight: 700 }, 0.7).lines[0], flood >= 1 ? 'TRUE COLOUR · SUBJECT' : 'ANALYST GREY', 'CHANGE', flood > 0 ? 'DETECTED' : 'SCANNING']} />
+      <Grain id="cr-grain" seed={Math.floor(t * 15)} op={0.14} /><Vignette id="cr-vig" op={0.5} />
+    </Stage>
+  );
+};
+
 // ------------------------------------------------------------------ Map Story
 export const MAP_STORY: Look = { id: 'map-story', title: '3D Map', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe7d6', ground2: '#e2d6bd', ink: '#2a2620', paper: '#f8f2e4', accent: '#c8402c', dim: '#a49980' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
@@ -446,6 +569,8 @@ export const WHERE_LOOKS = [ORBIT_VIEW, MAP_STORY, METRO_MAP];
 export const WHERE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'orbit-view/zoom-to-site': ZoomToSite,
   'orbit-view/range-line': RangeLine,
+  'orbit-view/time-rings': TimeRings,
+  'orbit-view/colour-returns': ColourReturns,
   'orbit-view/imagery-dive': ImageryDive,
   'map-story/route-draw': RouteDraw,
   'map-story/region-fill': RegionFill,
