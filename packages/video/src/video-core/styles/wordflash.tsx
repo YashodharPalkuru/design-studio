@@ -51,7 +51,22 @@ const WindowWall: React.FC<{ p: Palette }> = ({ p }) => <g>
 
 /** Head and shoulders in flat cel colour, thin even black lines. turn 0 = seen from behind, 1 = profile looking back
  *  over the left shoulder. Ghost heads (grey) trail a fast turn. `sil` draws it all black (the far state). */
-const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette; sil?: boolean; ghosts?: number[]; life?: number }> = ({ x, y, s, turn, p, sil, ghosts = [], life }) => {
+/** The figure from drawn art: `images` = [back, three-quarter, profile] cel cut-outs on one canvas (same framing, chest
+ *  cut at the bottom, transparent ground), so a turn steps through three real drawings. As a far silhouette the same
+ *  drawings are flooded with the ground ink. Placed on the drawn bust's own frame: neck at (x, y), head top at -320. */
+const ArtBust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette; sil?: boolean; ghosts?: number[]; life?: number; images: string[] }> = ({ x, y, s, turn, p, sil, ghosts = [], life, images }) => {
+  const lt = life === undefined ? 0 : Math.floor(life * 12) / 12, breath = life === undefined ? 0 : Math.sin(lt * 2.2) * 5;
+  const pick = (u: number) => images[u < 0.34 ? 0 : u < 0.67 ? 1 : 2], k = 1.02, size = 1024 * k;
+  const art = (u: number) => <image href={pick(u)} x={-size / 2} y={-320 - 100 * k} width={size} height={size} filter={sil ? 'url(#wf-sil)' : undefined} />;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <defs><filter id="wf-sil" colorInterpolationFilters="sRGB"><feFlood floodColor={p.ground} /><feComposite in2="SourceAlpha" operator="in" /></filter></defs>
+    {ghosts.map((g, i) => <g key={i} transform={`translate(${-g * 40} ${-6 * g}) rotate(${-g * 14})`} opacity={0.4}>{art(g)}</g>)}
+    <g transform={`translate(0 ${-breath})`}>{art(turn)}</g>
+  </g>;
+};
+
+const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette; sil?: boolean; ghosts?: number[]; life?: number; images?: string[] }> = ({ x, y, s, turn, p, sil, ghosts = [], life, images }) => {
+  if (images && images.length >= 3) return <ArtBust x={x} y={y} s={s} turn={turn} p={p} sil={sil} ghosts={ghosts} life={life} images={images} />;
   // life: seconds, for breathing, hair in the wind and a blink, animated on twos like cel
   const lt = life === undefined ? 0 : Math.floor(life * 12) / 12, breath = life === undefined ? 0 : Math.sin(lt * 2.2) * 5;
   const sway = life === undefined ? 0 : Math.sin(lt * 3.1) * 2.2 + Math.sin(lt * 7.3) * 0.8, blink = life !== undefined && ((lt % 2.6) > 2.45);
@@ -100,6 +115,11 @@ const Bust: React.FC<{ x: number; y: number; s: number; turn: number; p: Palette
   );
 };
 
+/** The close fragment from drawn art: the profile drawing pushed in until its eye fills the frame (the art's eye sits
+ *  at about 33% across and 34% down, the convention for these cut-outs). */
+const ArtEye: React.FC<{ src: string }> = ({ src }) => { const z = 5.2, size = 1024 * z;
+  return <g><rect width={W} height={H} fill="#f2efe8" /><image href={src} x={W * 0.5 - 0.335 * size} y={H * 0.5 - 0.34 * size} width={size} height={size} /></g>; };
+
 /** The close fragment: one eye filling the frame, flat cel. */
 const Eye: React.FC<{ p: Palette; look?: number }> = ({ p, look = 0 }) => (
   <g>
@@ -135,7 +155,7 @@ const Card: React.FC<{ word: string; p: Palette; age: number; side?: 'left' | 'r
 
 /** Card, place, card, place: giant word cards of a few frames between short place shots on the beat, the shots
  *  shortening, then the whole line held on a red rail for reading time. */
-const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAID', 'WAIT', 'WAIT.'], title = 'They said: wait.', sub }) => {
+const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAID', 'WAIT', 'WAIT.'], title = 'They said: wait.', sub, images }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette), { fps } = useVideoConfig();
   const places = [<Stairs key="s" p={p} />, <Corridor key="c" p={p} />, <WindowWall key="w" p={p} />, <Stairs key="s2" p={p} inv flip />];
   const far = (k: number) => <g key={`f${k}`}>{places[k % places.length]}<Person x={k % 2 ? 1180 : 640 + k * 60} y={k % 2 ? 800 : 980 - (k % 4) * 104} h={k % 2 ? 300 : 260} pose={k % 3 ? POSES.stand : POSES.walkA} fill={k % 4 === 3 ? p.ground2 : p.ground} front={k % 2 ? 0.8 : 0} flip={k > 1} /></g>;
@@ -151,7 +171,7 @@ const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAI
         {!last && (i % 2 === 0 ? <Card word={items[i / 2]} p={p} age={age} side={(i / 2) % 2 ? 'right' : 'left'} seed={i} /> : cur.draw)}
         {last && <g>
           <Corridor p={p} />
-          <Bust x={1180} y={640 + 12 * (1 - back(age / 0.15))} s={0.95} turn={1} p={p} life={t} />
+          <Bust x={1180} y={640 + 12 * (1 - back(age / 0.15))} s={0.95} turn={1} p={p} life={t} images={images} />
           <rect x={0} y={760} width={W * clamp(age / 0.1)} height={240} fill={p.accent} />
           {age > 0.1 && <Word text={title} x={90} y={920} size={isIndic(title) ? fitTitle(title, 150, 1700, { family: SERIF, weight: 700 }, 0).size : fit(title, 150, 1700, 0.48)} fill={p.ground} u={(age - 0.1) / 0.08} />}
           {sub && age > 0.4 && <Small text={sub} x={96} y={980} fill={p.ground2} size={44} />}
@@ -162,16 +182,16 @@ const FlashSaw: React.FC<SceneProps> = ({ palette, at = 0, items = ['THEY', 'SAI
 };
 
 /** A full-height column at one edge in the speaker's colour holds the line while the picture beside it keeps cutting. */
-const SpeakerRail: React.FC<SceneProps> = ({ palette, at = 0, items = ['NOBODY', 'TOLD', 'ME', 'THE', 'RULES.'], sub = 'Nobody told me the rules.' }) => {
+const SpeakerRail: React.FC<SceneProps> = ({ palette, at = 0, items = ['NOBODY', 'TOLD', 'ME', 'THE', 'RULES.'], sub = 'Nobody told me the rules.', images }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette), { fps } = useVideoConfig();
   const RW = 600, in3 = clamp(t / 0.1);
   const pics: Shot[] = [
     { f: 22, draw: <g><Corridor p={p} /><Person x={1180} y={800} h={300} pose={POSES.stand} fill={p.ground} front={0.8} /></g> },
-    { f: 18, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1260} y={700} s={1.15} turn={1} p={p} life={t} /></g> },
+    { f: 18, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1260} y={700} s={1.15} turn={1} p={p} life={t} images={images} /></g> },
     { f: 14, draw: <g><Stairs p={p} /><Person x={1060} y={644} h={240} pose={POSES.walkB} fill={p.ground2} /></g> },
-    { f: 12, draw: <Eye p={p} look={-0.3} /> },
+    { f: 12, draw: images && images.length >= 3 ? <ArtEye src={images[2]} /> : <Eye p={p} look={-0.3} /> },
     { f: 20, draw: <g><WindowWall p={p} /><Person x={1300} y={1000} h={420} pose={POSES.stand} fill={p.ground} front={0.5} flip /></g> },
-    { f: 600, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1240} y={640} s={1.35} turn={1} p={p} life={t} /></g> },
+    { f: 600, draw: <g><rect width={W} height={H} fill={p.ground2} /><Bust x={1240} y={640} s={1.35} turn={1} p={p} life={t} images={images} /></g> },
   ];
   const { i } = useCut(pics, t, fps);
   const size = Math.min(150, ...items.map((w) => (RW - 110) / (glyphs(w) * (isIndic(w) ? 0.75 : 0.56))));
@@ -191,7 +211,7 @@ const SpeakerRail: React.FC<SceneProps> = ({ palette, at = 0, items = ['NOBODY',
 
 /** A back-turned silhouette whips its head over the shoulder with ghost heads, settles, and cuts hard to colour with
  *  a red swap and the word. */
-const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub = 'It was always you.', values = [1.4, 2.3] }) => {
+const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub = 'It was always you.', values = [1.4, 2.3], images }) => {
   const t = useT(at), p = usePalette(WORD_FLASH, palette), [whip, cut] = [values[0] ?? 1.4, values[1] ?? 2.3];
   const g = (t - whip) / 0.18, turn = t < whip ? 0 : clamp(g), step = t < 0.8 ? 0 : 1;
   const ghosts = g > 0 && g < 1.6 ? [0.25, 0.5, 0.75].filter((k) => k < g) : [];
@@ -202,11 +222,12 @@ const HeadTurn: React.FC<SceneProps> = ({ palette, at = 0, title = 'YOU.', sub =
         {!colour ? <g>
           <rect width={W} height={H} fill={p.ground} />
           <rect x={560} y={60} width={800} height={1020} fill={p.ground2} />
-          <Bust x={980} y={720 - step * 30} s={1.25 + step * 0.15} turn={turn} p={p} sil ghosts={ghosts} life={t} />
+          <Bust x={980} y={720 - step * 30} s={1.25 + step * 0.15} turn={turn} p={p} sil ghosts={ghosts} life={t} images={images} />
         </g> : <g>
           <rect width={W} height={H} fill={t - cut < 0.1 ? p.ground : p.accent} />
           <rect x={0} y={0} width={760} height={H} fill={p.ground2} />
-          <Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} life={t - cut + 2.3} />
+          {/* after the cut, the reverse angle: she faces her word instead of the frame edge */}
+          <g transform={`translate(${2 * (closer ? 560 : 520)} 0) scale(-1 1)`}><Bust x={closer ? 560 : 520} y={closer ? 760 : 700} s={closer ? 1.75 : 1.4} turn={1} p={p} life={t - cut + 2.3} images={images} /></g>
           {t > cut + 0.25 && <Word text={title} x={W - 70} anchor="end" y={640} size={fit(title, 430, 1050, 0.55)} fill={p.ground} u={(t - cut - 0.25) / 0.08} seed={3} />}
           {t > cut + 0.7 && <Small text={sub} x={W - 76} y={810} anchor="end" fill={p.ground2} size={52} />}
         </g>}

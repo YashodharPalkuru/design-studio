@@ -7,6 +7,7 @@ Generated with Google Gemini image generation (Nano Banana) for the Manga Action
 - `hc-{up,fore}{A,B}.png`: matching arm pieces (upper arm, forearm with hand), hanging straight down, pin at the top.
 - `heat-laptop.jpg`, `heat-phone.jpg`: studio photos shown through Heat Vision's thermal palette.
 - `dark-engineer.jpg`: an archive-style lab photograph for Dark Report (generated, not a real archive record).
+- `wf-back.png`, `wf-turn.png`, `wf-profile.png`: one flat-cel heroine for Word Flash in three views of a turn (from behind, three-quarter, profile facing left), on one 1024 px canvas with the same framing, keyed to transparent without cropping so the three stay registered (generated 27 Dec 2026).
 - `swiss-tower.jpg`, `swiss-moon.jpg`: black-and-white photos for the Swiss Grid chapter card and big number.
 
 For the four storybook and theatre styles (generated with Google Gemini image generation, keyed with `scripts/hero-cutout.mjs`; preview-only):
