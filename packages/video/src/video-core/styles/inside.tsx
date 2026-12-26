@@ -6,6 +6,7 @@
 //   Dark Report        a slow push on a grainy photo with a quote; a date stamp chapter
 import React from 'react';
 import { Img } from 'remotion';
+import { measureText } from '@remotion/layout-utils';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 import { isIndic } from './type.ts';
 
@@ -171,6 +172,128 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
       </g>
       <text x={110} y={118} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
       <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
+    </Stage>
+  );
+};
+
+/** The thermal scale, a strip of the iron palette with its two ends written. */
+const IronScale: React.FC<{ x: number; y: number; h?: number; lo?: number; hi?: number; ink: string }> = ({ x, y, h = 680, lo = 20, hi = 100, ink }) => (
+  <g transform={`translate(${x} ${y})`}>{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={(k * h) / 40} width={50} height={h / 40 + 1} fill={ironHex(1 - k / 39)} />)}
+    <g fontFamily={MONO} fontSize={40} fill={ink} stroke="#000" strokeWidth={6} paintOrder="stroke"><text x={-14} y={18} textAnchor="end">{`${hi}°`}</text><text x={-14} y={h + 10} textAnchor="end">{`${lo}°`}</text></g>
+    <rect x={-1} y={-1} width={52} height={h + 2} fill="none" stroke="#000" strokeWidth={2} opacity={0.6} /></g>
+);
+
+/** travelling-split: a vertical split drops in at the frame centre; the camera trucks sideways at an even tenth of the
+ *  frame a second so the world slides from plain sight (right) into heat (left) across the line; at 3 s the hidden part
+ *  crosses and gets its leader label; the truck eases out and holds with it on the heat side.
+ *  items[0] names the hidden part, values[0] is its temperature. */
+const TravellingSplit: React.FC<SceneProps> = ({ palette, at = 0, title = 'BEHIND THE WALL', items = ['HOT WATER PIPE'], values = [61] }) => {
+  const t = useT(at), p = usePalette(HEAT_VISION, palette), temp = values[0] ?? 61;
+  const drop = ramp(t, 0, 0.5, back), sx = W / 2;
+  // an even truck at 0.1 W a second from 0.5 s, easing out over the last 1.5 s
+  const off = t < 0.5 ? 0 : t < 5 ? 0.1 * W * (t - 0.5) : 0.45 * W + 0.1 * W * 0.75 * (1 - (1 - clamp((t - 5) / 1.5)) ** 2);
+  const pipeX = sx + 0.1 * W * 2.5; // world x of the hidden part: it reaches the line at 3 s
+  const wall = (heat: boolean) => {
+    const c = (v: number, plain: string) => (heat ? ironHex(v) : plain);
+    return <g transform={`translate(${-off} 0)`}>
+      <rect x={-200} y={0} width={W * 2.4} height={H} fill={c(0.16, '#cfc7ba')} />
+      <rect x={-200} y={860} width={W * 2.4} height={220} fill={c(0.12, '#8d8577')} />
+      <rect x={-200} y={840} width={W * 2.4} height={24} fill={c(0.14, '#efe9df')} />
+      {/* a framed print, a socket, the hidden pipe, a radiator, a window */}
+      <rect x={380} y={300} width={300} height={220} fill={c(0.22, '#f4efe6')} stroke={c(0.24, '#5b4d3c')} strokeWidth={14} />
+      {!heat && <path d="M 400 500 L 500 400 L 560 450 L 660 360 L 660 500 Z" fill="#9db1a8" />}
+      <rect x={1060} y={700} width={70} height={100} rx={8} fill={c(0.42, '#f6f3ee')} stroke={c(0.4, '#b9b2a6')} strokeWidth={3} />
+      {heat && <circle cx={1095} cy={750} r={70} fill={ironHex(0.45)} filter="url(#ts-b)" opacity={0.8} />}
+      {heat && <g filter="url(#ts-b)"><rect x={pipeX - 70} y={-40} width={140} height={H + 80} fill={ironHex(0.5)} opacity={0.8} />
+        <rect x={pipeX - 32} y={-40} width={64} height={H + 80} fill={ironHex(0.82)} /><rect x={pipeX - 12} y={-40} width={24} height={H + 80} fill={ironHex(0.95)} /></g>}
+      <g>{Array.from({ length: 9 }, (_, k) => <rect key={k} x={1900 + k * 46} y={600} width={34} height={230} rx={10} fill={c(0.88 - (k % 2) * 0.05, '#eeeae4')} stroke={c(0.7, '#c9c2b7')} strokeWidth={3} />)}</g>
+      {heat && <ellipse cx={2100} cy={520} rx={320} ry={160} fill={ironHex(0.6)} filter="url(#ts-b)" opacity={0.7} />}
+      <rect x={2500} y={240} width={360} height={440} fill={c(0.04, '#c9dbe8')} stroke={c(0.1, '#f7f3ec')} strokeWidth={20} />
+    </g>;
+  };
+  const [px, py] = [pipeX - off, 420], lab = ramp(t, 3, 0.35, back);
+  return (
+    <Stage bg={p.ground}>
+      <defs><filter id="ts-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
+        <clipPath id="ts-l"><rect x={0} y={0} width={sx} height={H} /></clipPath><clipPath id="ts-r"><rect x={sx} y={0} width={W - sx} height={H} /></clipPath></defs>
+      <g transform={handheld(t * 0.6)}>
+        <g clipPath="url(#ts-r)">{wall(false)}</g>
+        <g clipPath="url(#ts-l)">{wall(true)}</g>
+      </g>
+      {/* the split: a hard white line dropping in from the top, a hairline glow either side */}
+      <line x1={sx} x2={sx} y1={0} y2={H * drop} stroke={p.ink} strokeWidth={4} />
+      <line x1={sx} x2={sx} y1={0} y2={H * drop} stroke={p.ink} strokeWidth={18} opacity={0.15} />
+      <g fontFamily={MONO} fontSize={40} letterSpacing={3} opacity={ramp(t, 0.4, 0.4)} stroke="#000" strokeWidth={6} paintOrder="stroke">
+        <text x={sx - 24} y={H - 150} textAnchor="end" fill={p.ink}>THERMAL</text>
+        <text x={sx + 24} y={H - 150} fill="#1d1a16" stroke="none">VISIBLE</text>
+      </g>
+      {/* the hidden part, labelled once it is on the heat side */}
+      {t >= 3 && px <= sx + 2 && <g opacity={clamp(lab)}>
+        <circle cx={px} cy={py} r={14} fill="none" stroke={p.ink} strokeWidth={4} />
+        {/* the label reads toward the line, on a solid backing so it holds over heat and plain alike */}
+        <path d={`M ${px + 12} ${py - 12} L ${px + 90} ${py - 90} L ${px + 150} ${py - 90}`} fill="none" stroke={p.ink} strokeWidth={3} />
+        {(() => { const f = fitTitle(items[0] ?? '', 40, 420, { family: MONO, weight: 700 }, 0.8), w = Math.max(240, ...f.lines.map((l) => measureText({ text: l, fontFamily: MONO, fontSize: f.size, fontWeight: '700' }).width)) + 40;
+          return <g transform={`translate(${px + 150} ${py - 90 - 62 - (f.lines.length - 1) * f.size})`}>
+            <rect width={w} height={130 + (f.lines.length - 1) * f.size} fill="#000" opacity={0.85} />
+            {f.lines.map((l, i) => <text key={i} x={20} y={48 + i * f.size} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.ink}>{l}</text>)}
+            <text x={20} y={110 + (f.lines.length - 1) * f.size} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round(temp * clamp(lab))} °C`}</text></g>; })()}
+      </g>}
+      <IronScale x={1790} y={240} h={560} ink={p.ink} />
+      {(() => { const f = fitTitle(title, 44, sx - 260, { family: MONO, weight: 700 }, 0.8); return f.lines.map((l, i) => <text key={i} x={200} y={150 + i * f.size} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{l}</text>); })()}
+      <ThermalCam id="ts-cam" t={t} ink={p.ink} max={temp} centre={false} />
+    </Stage>
+  );
+};
+
+/** isotherm-alarm: the frame held with the threshold written beside the scale; a 0.4 s silence; at 1.9 s everything
+ *  above the threshold turns isotherm green at once; a box meter lands on each green area, one per count; hold on the
+ *  worst one's maximum. values = [threshold, temperature per breaker...] (up to 12); items = optional labels. */
+const IsothermAlarm: React.FC<SceneProps> = ({ palette, at = 0, title = 'BREAKER PANEL', items = [], values = [60, 34, 41, 78, 36, 38, 66, 33, 40, 35, 94, 37, 39], sub = 'three circuits over the limit' }) => {
+  const t = useT(at), p = usePalette(HEAT_VISION, palette);
+  const thr = values[0] ?? 60, temps = values.slice(1, 13), n = Math.max(1, temps.length), cols = Math.min(4, n), rows = Math.ceil(n / cols);
+  const cw = 250, ch = Math.min(190, 600 / rows - 26), gap = 26, x0 = 440, y0 = 230 + (640 - rows * (ch + gap)) / 2;
+  const norm = (v: number) => clamp((v - 20) / 80), GREEN = '#3dff7e', alarm = t >= 1.9 ? 1 : 0, flash = t >= 1.9 ? Math.exp(-(t - 1.9) * 6) : 0;
+  const over = temps.map((v, i) => ({ v, i })).filter((o) => o.v > thr), worst = over.reduce((a, b) => (b.v > a.v ? b : a), over[0] ?? { v: 0, i: -1 });
+  const per = over.length ? 2 / over.length : 0, meterAt = (k: number) => 2 + k * per;
+  const cell = (i: number) => [x0 + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap)];
+  const label = (i: number) => items[i] ?? `C${i + 1}`;
+  const ty = 240 + (1 - norm(thr)) * 680;
+  return (
+    <Stage bg={ironHex(0.08)}>
+      <defs><filter id="ia-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={16} /></filter>
+        <filter id="ia-e" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={2} seed={4} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={26} /><feGaussianBlur stdDeviation={1.5} /></filter></defs>
+      <g transform={handheld(t * 0.5)}>
+        {/* the panel and its breakers, seen in heat: each breaker's warmth pooled at its terminal */}
+        <rect x={x0 - 60} y={y0 - 60} width={cols * (cw + gap) - gap + 120} height={rows * (ch + gap) - gap + 120} rx={14} fill={ironHex(0.14)} />
+        {temps.map((v, i) => { const [x, y] = cell(i), hot = v > thr;
+          return <g key={i}>
+            <rect x={x} y={y} width={cw} height={ch} rx={8} fill={ironHex(norm(v) * 0.45 + 0.12)} />
+            <ellipse cx={x + cw / 2} cy={y + ch * 0.38} rx={cw * 0.32} ry={ch * 0.3} fill={ironHex(norm(v))} filter="url(#ia-b)" />
+            <rect x={x + cw * 0.4} y={y + ch * 0.55} width={cw * 0.2} height={ch * 0.3} rx={4} fill={ironHex(norm(v) * 0.6 + 0.1)} />
+            {/* isotherm: the pixels over the limit, not a badge: the hot pool's own shape, soft-edged, in flat green */}
+            {hot && alarm > 0 && <ellipse cx={x + cw / 2} cy={y + ch * 0.38} rx={cw * 0.3 * lerp(0.75, 1, norm(v))} ry={ch * 0.27 * lerp(0.75, 1, norm(v))} fill={GREEN} opacity={0.92} filter="url(#ia-e)" />}
+          </g>; })}
+        {flash > 0.02 && <rect width={W} height={H} fill={GREEN} opacity={0.18 * flash} />}
+        {/* box meters, one per green area, landing in turn */}
+        {over.map((o, k) => { const [x, y] = cell(o.i), u = ramp(t, meterAt(k), 0.25, back), isW = o.i === worst.i && t >= 4;
+          return t >= meterAt(k) && <g key={k} opacity={clamp(u)}>
+            <rect x={x - 8} y={y - 8} width={cw + 16} height={ch + 16} fill="none" stroke={p.ink} strokeWidth={isW ? 7 : 4} strokeDasharray={isW ? undefined : '28 10'} />
+            <rect x={x} y={y + ch - 50} width={cw} height={50} fill="#000" opacity={0.7} />
+            <text x={x + 12} y={y + ch - 12} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{`${label(o.i).slice(0, 4)} ${o.v.toFixed(0)}°`}</text>
+          </g>; })}
+      </g>
+      {/* the scale, the threshold written beside it, and the green band above it once the alarm is on */}
+      <IronScale x={1790} y={240} ink={p.ink} />
+      {alarm > 0 && <rect x={1790} y={240} width={50} height={ty - 240} fill={GREEN} opacity={0.9} />}
+      <path d={`M 1780 ${ty} l -26 -16 v 32 Z`} fill={p.ink} opacity={ramp(t, 0.3, 0.4)} />
+      <text x={1740} y={ty + 14} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={ramp(t, 0.4, 0.5)}>{`LIMIT ${thr}°`}</text>
+      <text x={110} y={150} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
+      <g fontFamily={MONO} fontWeight={700} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">
+        <text x={170} y={H - 150} fontSize={44} opacity={ramp(t, 2.1, 0.3)}>{`${over.filter((_, k) => t >= meterAt(k)).length} OVER ${thr}°`}</text>
+        {worst.i >= 0 && <text x={170} y={H - 90} fontSize={56} opacity={ramp(t, 4, 0.3)}>{`MAX ${worst.v.toFixed(1)}°`}</text>}
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 40, 1100, { family: INTER }, 1); return <text x={720} y={H - 98} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85 * ramp(t, 4.3, 0.4)} stroke="#000" strokeWidth={5} paintOrder="stroke">{f.lines[0]}</text>; })()}
+      <ThermalCam id="ia-cam" t={t} ink={p.ink} max={Math.max(...temps)} centre={false} />
     </Stage>
   );
 };
@@ -677,6 +800,8 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'heat-vision/heat-reveal': HeatReveal,
   'heat-vision/heat-compare': HeatCompare,
   'heat-vision/scan-to-heat': ScanToHeat,
+  'heat-vision/travelling-split': TravellingSplit,
+  'heat-vision/isotherm-alarm': IsothermAlarm,
   'laser-scan/point-sweep': PointSweep,
   'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
