@@ -235,23 +235,37 @@ const RangeLine: React.FC<SceneProps> = ({ palette, at = 0, values = [78.48, 17.
 /** Satellite ground seen straight down, without a globe: terrain and fields from noise, in analyst grey (`grey`) or in
  *  true colour; `id` keeps the defs apart. */
 const Ground: React.FC<{ id: string; seed?: number; grey?: boolean; tone?: 'earth' | 'forest' }> = ({ id, seed = 5, grey = false, tone = 'earth' }) => {
-  const m = tone === 'forest' ? '0.22 0.14 0 0 0.01  0.3 0.36 0 0 0.04  0.1 0.12 0.04 0 0.0  0 0 0 0 1' : '0.95 0.35 0 0 -0.1  0.55 0.62 0 0 -0.1  0.25 0.3 0.1 0 -0.08  0 0 0 0 1';
   return <g>
     <defs><filter id={`${id}-g`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.0026" numOctaves={5} seed={seed} result="lo" />
       <feTurbulence type="fractalNoise" baseFrequency="0.05 0.022" numOctaves={3} seed={seed + 4} result="hi0" />
       <feComponentTransfer in="hi0" result="hi"><feFuncR type="linear" slope={0.35} intercept={0.55} /><feFuncG type="linear" slope={0.35} intercept={0.55} /><feFuncB type="linear" slope={0.35} intercept={0.55} /></feComponentTransfer>
       <feBlend in="lo" in2="hi" mode="multiply" />
-      <feColorMatrix type="matrix" values={m} />
-      {grey && <feColorMatrix type="saturate" values="0" />}
-      {grey && <feComponentTransfer><feFuncR type="linear" slope={0.95} intercept={0.03} /><feFuncG type="linear" slope={0.95} intercept={0.04} /><feFuncB type="linear" slope={0.95} intercept={0.07} /></feComponentTransfer>}
+      <feColorMatrix type="matrix" values="0.9 0 0 0 0.15  0.9 0 0 0 0.15  0.9 0 0 0 0.15  0 0 0 0 1" />
+      <feColorMatrix type="matrix" values="1.2 0 0 0 0.25  1.2 0 0 0 0.25  1.2 0 0 0 0.25  0 0 0 0 1" />
     </filter></defs>
-    <rect x={-60} y={-60} width={W + 120} height={H + 120} filter={`url(#${id}-g)`} />
-    <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#0c1424" opacity={0.22} />
-    {/* field boundaries and tracks, the grain that says this is the ground seen from orbit */}
-    <g stroke={grey ? '#0d1320' : '#2a2014'} strokeOpacity={0.28} strokeWidth={2} fill="none">
-      {Array.from({ length: 11 }, (_, j) => <path key={j} d={`M ${-80} ${rnd(j * 7 + seed) * H} Q ${W / 2} ${rnd(j * 3 + seed + 2) * H} ${W + 80} ${rnd(j * 5 + seed + 1) * H}`} />)}
-    </g>
+    {/* the land is parcelled: fields in a skewed grid, each its own tone, the way farmland reads from orbit; a forest is
+        canopy instead, crowns packed with shadow between them */}
+    {tone === 'forest'
+      ? <g><rect x={-60} y={-60} width={W + 120} height={H + 120} fill={grey ? '#3a4150' : '#1f3a1c'} />
+          {Array.from({ length: 2600 }, (_, k) => { const x = rnd(k * 3 + seed) * (W + 80) - 40, y = rnd(k * 5 + seed + 1) * (H + 80) - 40, r = 5 + rnd(k + seed * 7) * 7, l = rnd(k * 11 + seed) * 0.6;
+            return <circle key={k} cx={x} cy={y} r={r} fill={grey ? `rgb(${80 + l * 60},${86 + l * 60},${98 + l * 60})` : `rgb(${38 + l * 40},${70 + l * 55},${30 + l * 25})`} />; })}</g>
+      : <g transform={`rotate(-8 ${W / 2} ${H / 2})`}>
+          <rect x={-300} y={-300} width={W + 600} height={H + 600} fill={grey ? '#6d7482' : '#8a7a5c'} />
+          {/* fields in strips of uneven width, butted edge to edge with a hairline between, tones close together */}
+          {Array.from({ length: 13 }, (_, r) => { let x = -300 + rnd(r * 13 + seed) * 120; const out: React.ReactNode[] = [], ch = 95 + rnd(r + seed * 3) * 50, y = -260 + r * 118;
+            for (let c = 0; x < W + 300; c++) { const k = r * 40 + c, w = 70 + rnd(k * 7 + seed) * 190, l = rnd(k * 5 + seed + 2);
+              const g = grey ? `rgb(${Math.round(92 + l * 52)},${Math.round(98 + l * 52)},${Math.round(110 + l * 50)})` : (l < 0.3 ? `rgb(${Math.round(96 + l * 50)},${Math.round(112 + l * 50)},${Math.round(66 + l * 30)})` : `rgb(${Math.round(138 + l * 40)},${Math.round(120 + l * 34)},${Math.round(88 + l * 24)})`);
+              out.push(<rect key={k} x={x} y={y} width={w - 2} height={ch} fill={g} />); x += w; }
+            return <g key={r}>{out}</g>; })}
+        </g>}
+    {/* texture over it: soil, crop rows and haze, multiplied in so the parcels keep their tone */}
+    <rect x={-60} y={-60} width={W + 120} height={H + 120} filter={`url(#${id}-g)`} style={{ mixBlendMode: 'multiply' }} opacity={0.9} />
+    <rect x={-60} y={-60} width={W + 120} height={H + 120} fill="#0c1424" opacity={0.18} />
+    {/* tracks and a road, pale against the fields */}
+    {tone !== 'forest' && <g stroke={grey ? '#c9ced6' : '#d6ccb4'} strokeOpacity={0.3} fill="none">
+      {Array.from({ length: 3 }, (_, j) => <path key={j} strokeWidth={j === 0 ? 6 : 2.5} d={`M ${-80} ${rnd(j * 7 + seed) * H} Q ${W / 2} ${rnd(j * 3 + seed + 2) * H} ${W + 80} ${rnd(j * 5 + seed + 1) * H}`} />)}
+    </g>}
   </g>;
 };
 /** A lake's shoreline: a lobed closed curve, scaled by sqrt(area) so the drawn area tracks the number. */
