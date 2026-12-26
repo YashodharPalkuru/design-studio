@@ -7,6 +7,8 @@ import { TextLint } from './TextLint.tsx';
 export const STYLE_FRAMES = 240;
 /** Preview-only inputs for scenes that need real media (credits in public/styles-preview/CREDITS.md). */
 export const PREVIEW_PROPS: Record<string, () => SceneProps> = {
+  // Word Flash: one cel-drawn heroine in three views (back, three-quarter, profile) on one canvas
+  ...Object.fromEntries(['flash-saw', 'speaker-rail', 'head-turn'].map((n) => [`word-flash/${n}`, () => ({ images: ['back', 'turn', 'profile'].map((v) => staticFile(`styles-preview/heroes/wf-${v}.png`)) })])),
   'orbit-view/imagery-dive': () => ({ images: [0, 1, 2].map((i) => staticFile(`styles-preview/hyderabad-${i}.jpg`)), label: 'SENTINEL-2', values: [78.4867, 17.385, 786] }),
   'orbit-view/zoom-to-site': () => ({ images: [staticFile('styles-preview/hyderabad-2.jpg')], values: [78.4867, 17.385] }),
   // colour-returns on the real Sentinel-2 crop (71 km, the tile's black edge cropped off): Osman Sagar, the reservoir west of the city, gets its colour back;
