@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.7 (2026-12-27)
+
+@studio/video-core 0.33.7.
+
+Also released: @studio/video-math 0.33.7, @studio/video-geo 0.33.7.
+
+### Changed
+- Manga Action: panel-burst plays through and the ball breaks out; slammed titles wrap instead of shrinking
+
 ## video 0.33.6 (2026-12-26)
 
 @studio/video-core 0.33.6.
