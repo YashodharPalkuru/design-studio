@@ -402,7 +402,7 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
   const n = Math.max(1, Math.min(3, items.length)), pings = Math.max(1, Math.min(3, Math.round(values[0] ?? n)));
   const sx = 660, sy = 700, RX = 600, RY = 230, run = 1.5;
   const t0s = Array.from({ length: pings }, (_, i) => 1 + i * 1.2), lastEnd = t0s[pings - 1] + run;
-  const pull = ramp(t, lastEnd, 2.2, inOut), z = lerp(1.14, 1, pull);
+  const pull = ramp(t, lastEnd, 2.2, inOut), z = lerp(1.06, 1, pull);
   const rr = (k: number) => (k + 1) / n;
   // when each ring is first crossed, and how bright it is now: a flash that decays after every crossing
   const cross = (k: number, i: number) => t0s[i] + run * rr(k);
@@ -429,16 +429,22 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
             <ellipse cx={sx} cy={sy} rx={RX * f} ry={RY * f} fill="none" stroke={FRONT} strokeWidth={lerp(4, 2, f)} />
           </g>; })}
         {/* the source: a mast, its edge caught by the light, its lamp flaring with each ping */}
-        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300} L ${sx + 6} ${sy - 300} L ${sx + 26} ${sy} Z`} fill={p.ground2} />
+        <defs><linearGradient id="rp-mast" x1="0" x2="1"><stop offset="0" stopColor="#3a4048" /><stop offset="0.35" stopColor="#1c2026" /><stop offset="1" stopColor="#0c0e11" /></linearGradient>
+          <pattern id="rp-dots" width={18} height={18} patternUnits="userSpaceOnUse"><circle cx={9} cy={9} r={1.1} fill={ECHO} opacity={0.22} /></pattern>
+          <clipPath id="rp-gnd"><ellipse cx={sx} cy={sy} rx={RX * 1.12} ry={RY * 1.12} /></clipPath></defs>
+        {/* the ground's phosphor tooth: a fine dot screen inside the plot, densest where the light is */}
+        <rect x={sx - RX * 1.2} y={sy - RY * 1.2} width={RX * 2.4} height={RY * 2.4} fill="url(#rp-dots)" clipPath="url(#rp-gnd)" />
+        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300} L ${sx + 6} ${sy - 300} L ${sx + 26} ${sy} Z`} fill="url(#rp-mast)" />
         <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300}`} stroke={ECHO} strokeWidth={2} opacity={0.7} />
         {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={sx - 26 + 20 * k} x2={sx + 26 - 20 * k} y1={sy - 300 * k} y2={sy - 300 * k} stroke={ECHO} strokeWidth={1.2} opacity={0.35} />)}
         <circle cx={sx} cy={sy - 306} r={9} fill={p.accent} />
         <circle cx={sx} cy={sy - 306} r={9 + 60 * beacon} fill={p.accent} opacity={0.5 * beacon} filter="url(#rp-bl)" />
         <ellipse cx={sx} cy={sy} rx={40} ry={14} fill={ECHO} opacity={0.18 + 0.5 * beacon} filter="url(#rp-bl)" />
         {/* each ring's distance, scanned on the first time a front crosses it */}
-        {Array.from({ length: n }, (_, k) => { const c = cross(k, 0), x = sx + RX * rr(k) * 0.71, y = sy - RY * rr(k) * 0.71, txt = typed(items[k], t, c, 18);
-          return t >= c && <g key={k}><line x1={x} y1={y} x2={x + 18} y2={y - 34} stroke={ECHO} strokeWidth={1.6} />
-            <text x={x + 24} y={y - 42} fontFamily={MONO} fontSize={40} letterSpacing={3} fill={ECHO}>{txt}</text></g>; })}
+        {Array.from({ length: n }, (_, k) => { const c = cross(k, 0), x = sx - RX * rr(k) * 0.5, y = sy - RY * rr(k) * 0.87, txt = typed(items[k], t, c, 18);
+          // on the left of the mast, away from the report column, so the camera's push never walks them into the readout
+          return t >= c && <g key={k}><line x1={x} y1={y} x2={x - 18} y2={y - 34} stroke={ECHO} strokeWidth={1.6} />
+            <text x={x - 24} y={y - 42} textAnchor="end" fontFamily={MONO} fontSize={40} letterSpacing={3} fill={ECHO}>{txt}</text></g>; })}
       </g>
       <g fontFamily={MONO}>
         <text x={1360} y={190} fontSize={40} letterSpacing={3} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
@@ -463,12 +469,13 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
 /** A row of buildings drawn from a seed: old = low and outlined in cold echo lines, new = tall with lit windows. */
 const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string }> = ({ y, mode, ink }) => {
   const N = 16, gap = (W - 240) / N;
-  return <g>{Array.from({ length: N }, (_, i) => { const x = 120 + i * gap + rnd(i + 5) * 10, w = gap * (0.55 + rnd(i + 8) * 0.3);
+  return <g><defs><linearGradient id="sk-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#222831" /><stop offset="1" stopColor="#0d1014" /></linearGradient></defs>{Array.from({ length: N }, (_, i) => { const x = 120 + i * gap + rnd(i + 5) * 10, w = gap * (0.55 + rnd(i + 8) * 0.3);
     if (mode === 'old') { const h = 40 + rnd(i + 11) * 90; return <g key={i} fill="none" stroke={ECHO} strokeWidth={2}>
       <path d={`M ${x} ${y} L ${x} ${y - h} L ${x + w / 2} ${y - h - 30} L ${x + w} ${y - h} L ${x + w} ${y}`} />
       <rect x={x + w * 0.4} y={y - 34} width={w * 0.2} height={34} /></g>; }
     const h = 150 + rnd(i + 31) * 360; return <g key={i}>
-      <rect x={x} y={y - h} width={w} height={h} fill="#14171b" stroke={ink} strokeOpacity={0.35} strokeWidth={1.5} />
+      <rect x={x} y={y - h} width={w} height={h} fill="url(#sk-b)" stroke={ink} strokeOpacity={0.35} strokeWidth={1.5} />
+      <rect x={x + w * 0.62} y={y - h} width={w * 0.38} height={h} fill="#000" opacity={0.28} />
       {Array.from({ length: Math.floor(h / 34) * 3 }, (_, k) => { const cx = k % 3, cy = Math.floor(k / 3); return rnd(i * 97 + k) > 0.45 &&
         <rect key={k} x={x + 10 + cx * (w - 20) / 3} y={y - h + 14 + cy * 34} width={(w - 20) / 3 - 8} height={14} fill="#ffcf8a" opacity={0.35 + 0.5 * rnd(i * 31 + k)} />; })}
     </g>; })}</g>;
@@ -551,14 +558,19 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         {ghosts.map((tk) => { const [x, y] = tip(angAt(tk)); return <line key={tk} x1={px} y1={py} x2={x} y2={y} stroke={ECHO} strokeWidth={3} opacity={0.55 * (1 - (t - tk))} />; })}
         {/* the arm: a tapered beam, rim-lit on its upper edge, on a hub and pedestal */}
         <g transform={`translate(${px} ${py}) rotate(${-a})`}>
-          <path d={`M 0 -30 L ${L} -14 L ${L} 14 L 0 30 Z`} fill="#1d2126" />
+          <defs><linearGradient id="me-arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#363d46" /><stop offset="0.45" stopColor="#1d2126" /><stop offset="1" stopColor="#0d0f12" /></linearGradient></defs>
+          <path d={`M 0 -30 L ${L} -14 L ${L} 14 L 0 30 Z`} fill="url(#me-arm)" />
+          <path d={`M 0 22 L ${L} 10`} stroke="#000" strokeWidth={2} opacity={0.5} />
           <path d={`M 0 -30 L ${L} -14`} stroke={ECHO} strokeWidth={2.5} opacity={0.8} />
           <rect x={L - 10} y={-24} width={46} height={48} rx={6} fill="#262b31" stroke={ECHO} strokeOpacity={0.5} strokeWidth={2} />
           {[0.3, 0.55, 0.8].map((k) => <circle key={k} cx={L * k} cy={0} r={6} fill={p.ground} />)}
         </g>
-        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py} L ${px + 60} ${py} L ${px + 110} ${py + 160} Z`} fill="#15181c" />
+        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py} L ${px + 60} ${py} L ${px + 110} ${py + 160} Z`} fill="url(#me-ped)" />
         <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py}`} stroke={ECHO} strokeWidth={2} opacity={0.5} />
-        <circle cx={px} cy={py} r={52} fill="#262b31" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
+        <defs><radialGradient id="me-hub" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#4a525c" /><stop offset="0.6" stopColor="#22272d" /><stop offset="1" stopColor="#0e1013" /></radialGradient>
+          <linearGradient id="me-ped" x1="0" x2="1"><stop offset="0" stopColor="#2a3038" /><stop offset="0.4" stopColor="#15181c" /><stop offset="1" stopColor="#090a0c" /></linearGradient></defs>
+        <circle cx={px} cy={py} r={52} fill="url(#me-hub)" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
+        {Array.from({ length: 6 }, (_, k) => { const a = (k * Math.PI) / 3; return <circle key={k} cx={px + Math.cos(a) * 36} cy={py + Math.sin(a) * 36} r={3.5} fill="#0b0c0e" />; })}
         <circle cx={px} cy={py} r={16} fill={p.ground} />
         {clank > 0.02 && <g style={{ mixBlendMode: 'screen' }}><circle cx={sx} cy={sy} r={30 + 90 * (1 - clank)} fill="none" stroke={FRONT} strokeWidth={3} opacity={clank} />
           <circle cx={sx} cy={sy} r={50} fill={p.accent} opacity={0.55 * clank} filter="url(#me-bl)" /></g>}
