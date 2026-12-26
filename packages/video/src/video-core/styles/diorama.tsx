@@ -337,15 +337,23 @@ const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub 
 
 /** carried-light: the girl walks the lane at night; her lantern is the key light and the gauge, dimming as the oil runs low. */
 const CarriedLight: React.FC<SceneProps> = ({ at: a = 0, label = 'Lamp oil', sub = 'The oil was running out.', values = [1, 0.25] }) => {
-  const t = useT(a), x = lerp(-8, 3.5, clamp(t / 5.5)), v = lerp(values[0] ?? 1, values[1] ?? 0.25, inOut((t - 0.8) / 4));
+  // she lights each lane lamp from her own as she passes it (a light comes up over 0.5 s with a small flare), and every
+  // lamp she lights is paid for from her oil: the gauge steps down once per lamp, so the light she leaves behind is the
+  // light she has lost. The camera rides with her, then eases back and up so the trail of lit lamps reads at the end.
+  const t = useT(a), x = lerp(-8, 3.5, clamp(t / 5.5));
+  const passed = LAMPS.map(([lx]) => (lx - 0.6 + 8) / 11.5 * 5.5).filter((tp) => tp > 0.3 && tp < 5.4); // when her lamp reaches each post
+  const lampOn = (i: number) => { const tp = (LAMPS[i][0] - 0.6 + 8) / 11.5 * 5.5; if (!passed.includes(tp)) return 0; const u = clamp((t - tp) / 0.5); return u * (1 + 0.35 * Math.sin(Math.PI * u)); };
+  const spent = passed.reduce((n, tp) => n + inOut(clamp((t - tp) / 0.5)), 0);
+  const v = lerp(values[0] ?? 1, values[1] ?? 0.25, passed.length ? spent / passed.length : clamp(t / 5));
   const frame = Math.floor(t * 8) % 4 + 0; // 4-frame walk at 8 fps
+  const back = ramp(t, 4.0, 1.5, inOut);
   return (
     <Set bg="#0f1526" focus={0.55} overlay={<><Gauge label={label} v={v} u={ramp(t, 0.3, 0.4)} /><Subtitle text={sub} u={ramp(t, 1.2, 0.5)} /></>}>
-      <Cam az={8} elev={60} dist={13.5} target={[x + 1.0, 0.8, -0.9]} />
-      <Atmos fog="#1a2340" near={16} far={40} />
+      <Cam az={lerp(8, 14, back)} elev={lerp(60, 52, back)} dist={lerp(13.5, 21, back)} target={[lerp(x + 1.0, x - 1.6, back), 0.8, -0.9]} />
+      <Atmos fog="#1a2340" near={lerp(16, 22, back)} far={44} />
       <Moon level={0.55} />
-      <Lane t={t} lit={() => 0} lamp={() => 0} temple={0.35} camYaw={yawOf(8)} />
-      <Sprite tex={fig('hero-lamp', { ...HERO, carry: 'lamp' }, [1, 2, 3, 2][frame] ?? 0)} pos={[x, 0, 0.2]} h={2.1} yaw={yawOf(8)} lift={[0, 0.04, 0, 0.04][frame]} />
+      <Lane t={t} lit={() => 0} lamp={lampOn} temple={0.35} camYaw={yawOf(lerp(8, 14, back))} />
+      <Sprite tex={fig('hero-lamp', { ...HERO, carry: 'lamp' }, [1, 2, 3, 2][frame] ?? 0)} pos={[x, 0, 0.2]} h={2.1} yaw={yawOf(lerp(8, 14, back))} lift={[0, 0.04, 0, 0.04][frame]} />
       <Practical pos={[x + 0.6, 1.2, 0.55]} level={0.4 + v * 0.75} t={t} shadow range={6 + v * 7} />
     </Set>
   );
