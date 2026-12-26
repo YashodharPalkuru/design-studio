@@ -169,6 +169,27 @@ const LineIgnites: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault val
           <text y={118} fontFamily={COND} fontWeight={600} fontSize={120} fill="#f6f1e7">{km}<tspan fontSize={48} dx={14}>km</tspan></text>
           <text y={178} fontFamily={TEXT} fontSize={40} fill="#e8eef2" opacity={0.85}>{label.toLowerCase().replace(/^./, (c) => c.toUpperCase())}</text>
         </g>
+        {/* the subject is the valley itself: once the line has landed, a section across it at the line's midpoint draws
+            in under the reading, from the same elevation, so the viewer sees why the line runs where it does */}
+        {(() => { const on = ramp(t, 4.4, 0.6, inOut); if (on <= 0) return null;
+          const i = Math.floor(route.length * 0.55), m = route[i], q = route[Math.min(route.length - 1, i + 3)], r = route[Math.max(0, i - 3)];
+          const dx = q[0] - r[0], dz = q[1] - r[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, half = 2.5, N = 64;
+          const hs = Array.from({ length: N + 1 }, (_, k) => { const o = lerp(-half, half, k / N); return heightAt(f, m[0] + nx * o, m[1] + nz * o); });
+          const lo = Math.min(...hs), hi = Math.max(...hs), mid = hs[N / 2], ridge = Math.min(Math.max(...hs.slice(0, N / 2)), Math.max(...hs.slice(N / 2)));
+          const pw = 560, ph = 150, X = (k: number) => 30 + (k / N) * (pw - 60), Y = (h: number) => 70 + ph - ((h - lo) / Math.max(1, hi - lo)) * ph;
+          const shown = Math.round(N * on), line = hs.slice(0, shown + 1).map((h, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(h).toFixed(1)}`).join(' ');
+          // the same section marked on the ground: a short bar across the line where the panel cuts
+          const cut = Array.from({ length: 9 }, (_, k) => { const o = lerp(-half, half, k / 8) * on; return ground(view, f, EX, m[0] + nx * o, m[1] + nz * o, 0.04, false); });
+          return <g>
+            <path d={pathOf(cut)} fill="none" stroke={C.core} strokeWidth={5} opacity={on} filter="url(#li-g)" />
+          <g transform="translate(110 440)">
+            <rect width={pw} height={ph + 150} fill="#0b1218" opacity={0.72 * on} rx={6} />
+            <text x={30} y={50} fontFamily={COND} fontWeight={600} fontSize={40} letterSpacing="0.12em" fill={C.core} opacity={on}>ACROSS THE VALLEY</text>
+            {shown > 0 && <path d={`${line} L ${X(shown)} ${70 + ph} L ${X(0)} ${70 + ph} Z`} fill={C.landLight} opacity={0.18 * on} />}
+            {shown > 0 && <path d={line} fill="none" stroke={C.landLight} strokeWidth={4} opacity={on} />}
+            {on > 0.5 && <g opacity={ramp(t, 4.8, 0.3)}><line x1={X(N / 2)} x2={X(N / 2)} y1={Y(ridge)} y2={Y(mid)} stroke={C.core} strokeWidth={3} strokeDasharray="8 6" /><circle cx={X(N / 2)} cy={Y(mid)} r={9} fill={C.core} filter="url(#li-g)" />
+              <text x={30} y={ph + 126} fontFamily={TEXT} fontSize={40} fill="#e8eef2" opacity={0.9}>{`floor ${Math.round(ridge - mid)} m below the ridges`}</text></g>}
+          </g></g>; })()}
         <Credit text={`ELEVATION ${f.credit.toUpperCase()} · VERTICAL ×${EX} · LINE TRACED, SCHEMATIC`} />
       </svg>
     </AbsoluteFill>
