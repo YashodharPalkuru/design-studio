@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.6 (2026-12-26)
+
+@studio/video-core 0.33.6.
+
+Also released: @studio/video-math 0.33.6, @studio/video-geo 0.33.6.
+
+### Changed
+- Orbit View: place names and readings in Space Grotesk; imagery-dive opens past a tile's blank edge
+
 ## video 0.33.5 (2026-12-26)
 
 @studio/video-core 0.33.5.
