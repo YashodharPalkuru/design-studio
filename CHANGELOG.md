@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.9 (2026-12-27)
+
+@studio/video-core 0.33.9.
+
+Also released: @studio/video-math 0.33.9, @studio/video-geo 0.33.9.
+
+### Changed
+- Archive Table: card source lines at 40 px and wrapping; the reading fits its card
+
 ## video 0.33.8 (2026-12-27)
 
 @studio/video-core 0.33.8.
