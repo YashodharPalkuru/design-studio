@@ -63,6 +63,8 @@ SCENE_CATALOG.push(
   { family: 'inside', style: 'heat-vision', id: 'heat-reveal', title: 'Heat reveal', fits: 'where the heat is, what is hot', intents: ['reveal', 'focus'], seconds: 5 },
   { family: 'inside', style: 'heat-vision', id: 'heat-compare', title: 'Heat compare', fits: 'hot vs cool, two things side by side', intents: ['compare'], seconds: 5 },
   { family: 'inside', style: 'heat-vision', id: 'scan-to-heat', title: 'Scan to heat', fits: 'the ordinary picture first, then the heat it hides', intents: ['reveal', 'establish'], seconds: 5.5 },
+  { family: 'inside', style: 'heat-vision', id: 'travelling-split', title: 'Travelling split', fits: 'a hidden cause found by passing over it: a pipe in a wall, a fault in a line', intents: ['cause', 'compare'], seconds: 7 },
+  { family: 'inside', style: 'heat-vision', id: 'isotherm-alarm', title: 'Isotherm alarm', fits: 'how many are over the limit: breakers, servers, panels', intents: ['punchline', 'count'], seconds: 6.5 },
   { family: 'inside', style: 'laser-scan', id: 'point-sweep', title: 'Point sweep', fits: 'a place or object built from a scan', intents: ['establish', 'reveal'], seconds: 5 },
   { family: 'inside', style: 'laser-scan', id: 'scan-measure', title: 'Scan measure', fits: 'a size or distance measured exactly', intents: ['count', 'focus'], seconds: 5 },
   { family: 'inside', style: 'archive-table', id: 'photo-slide', title: 'Photo slide', fits: 'old photos and records of the past', intents: ['context', 'establish'], seconds: 5.5 },
