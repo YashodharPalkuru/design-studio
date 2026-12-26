@@ -357,9 +357,11 @@ const ColourReturns: React.FC<SceneProps> = ({ palette, at = 0, values = [0.46, 
         <path d={outline} fill="none" stroke={p.accent} strokeWidth={5} strokeDasharray={`${perim * draw} ${perim}`} />
         <path d={outline} fill="none" stroke="#06101f" strokeWidth={11} strokeDasharray={`${perim * draw} ${perim}`} opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
       </g>
-      {land > 0 && (() => { const x = cx + rx * 1.15 * creep + 70, y = cy - 120, f = fitTitle(items[0] ?? '', 64, 640, { family: MONO, weight: 700 }, 0.7), fs = fitTitle(sub, 40, 640, { family: MONO }, 1), w = 700, xh = (fs.lines.length - 1) * 48;
-        return <g opacity={clamp(land)} transform={`translate(${Math.min(x, W - w - 80)} ${y}) scale(${lerp(0.85, 1, clamp(land))})`}>
-          <line x1={-60} y1={70} x2={0} y2={70} stroke={p.accent} strokeWidth={4} />
+      {land > 0 && (() => { const right = cx + rx * 1.15 * creep + 70, y = cy - 120, f = fitTitle(items[0] ?? '', 64, 640, { family: MONO, weight: 700 }, 0.7), fs = fitTitle(sub, 40, 640, { family: MONO }, 1), w = 700, xh = (fs.lines.length - 1) * 48;
+        // the tag sits beside the subject on whichever side has room, so it never covers what it names
+        const flip = right + w > W - 80, x = flip ? cx - rx * 1.15 * creep - 70 - w : right;
+        return <g opacity={clamp(land)} transform={`translate(${Math.max(80, x)} ${y}) scale(${lerp(0.85, 1, clamp(land))})`}>
+          <line x1={flip ? w : -60} y1={70} x2={flip ? w + 60 : 0} y2={70} stroke={p.accent} strokeWidth={4} />
           <rect x={0} y={0} width={w} height={170 + xh} fill={p.accent} />
           <text x={26} y={78} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill="#fff">{f.lines[0]}</text>
           {fs.lines.map((l, i) => <text key={i} x={26} y={138 + i * 48} fontFamily={MONO} fontSize={fs.size} fill="#fff" opacity={0.92}>{l}</text>)}</g>; })()}
