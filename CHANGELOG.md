@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.8 (2026-12-27)
+
+@studio/video-core 0.33.8.
+
+Also released: @studio/video-math 0.33.8, @studio/video-geo 0.33.8.
+
+### Changed
+- Word Flash: the figure from drawn art in three views (images), a real cel turn, a reverse angle and an art close-up
+
 ## video 0.33.7 (2026-12-27)
 
 @studio/video-core 0.33.7.
