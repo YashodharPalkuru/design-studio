@@ -12,6 +12,7 @@ Also released: @studio/video-math 0.33.12, @studio/video-geo 0.33.12.
 
 ### Changed
 - History Comic: its look is defined in history-comic.tsx, ending the last import cycle in the kit (newer Node refused it)
+- Telugu: Neon Sign measures typeset sign words; Dark Report labels set solid, subject at 40 px, a long typed line finishes in time (#404)
 
 ## video 0.33.11 (2026-12-27)
 
