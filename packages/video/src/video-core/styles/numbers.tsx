@@ -439,6 +439,19 @@ const Epicycles: React.FC<SceneProps> = ({ palette, at = 0, values = [7], title 
   );
 };
 
+/** A line under the trace that reads at a scope's distance: fitTitle's one or two lines while they stay at `floor` px or
+ *  more, else wrapped by measured width onto as many lines as it needs at `floor`, so a long line never shrinks to a whisper. */
+const readLines = (text: string, size: number, maxW: number, family: string, minK = 0.75, floor = 42) => {
+  const f = fitTitle(text, size, maxW, { family, weight: 700 }, minK);
+  if (f.size >= floor) return f;
+  const w = (l: string) => measureText({ text: l, fontFamily: family, fontWeight: '700', fontSize: floor }).width;
+  const wrap = (m: number) => text.split(' ').reduce<string[]>((a, word) => { const l = a[a.length - 1]; if (l && w(l + ' ' + word) <= m) a[a.length - 1] = l + ' ' + word; else a.push(word); return a; }, []);
+  // balanced: the narrowest measure that keeps the same number of lines, so no line is left with one short word
+  const n = wrap(maxW).length; let lo = maxW / n, hi = maxW;
+  for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; }
+  return { lines: wrap(hi), size: floor };
+};
+
 /** cursor-measure: the trace runs, STOP freezes it, two amber cursors land on neighbouring peaks, an arrow grows
  *  between them and the measured period (and the frequency it means) lands. The screen spans 2 s across. */
 const CursorMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [3], title = 'y = sin(2\u03c0 \u00b7 3t)', sub = 'one period' }) => {
@@ -482,8 +495,10 @@ const CursorMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [3], ti
           <text x={bx + 24} y={BY + 52} fontSize={48} fill={p.accent}>{s1}</text>
           <text x={bx + 24} y={BY + 104} fontSize={40} fill={p.ink}>{s2}</text>
         </g>; })()}
-      {sub && (() => { const left = bxR ? 200 : bx + 440, f = fitTitle(sub, 46, 1740 - left, { family: MONO, weight: 700 }, 0.75);
-        return f.lines.map((l, i) => <text key={i} x={bxR ? 200 : 1740} y={BY + 52 - (f.lines.length - 1 - i) * f.size * 1.1} textAnchor={bxR ? 'start' : 'end'} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.0, 0.4)}>{l}</text>); })()}
+      {sub && (() => { const left = bxR ? 200 : bx + 440, f = readLines(sub, 46, 1740 - left, MONO);
+        // a long line wraps over the trace: it gets the readout's dark plate, so the wave does not run through the words
+        const pw = Math.max(...f.lines.map((l) => measureText({ text: l, fontFamily: MONO, fontWeight: '700', fontSize: f.size }).width)) + 48, ph = f.lines.length * f.size * 1.1 + 30;
+        return [f.lines.length > 2 && <rect key="pl" x={bxR ? 176 : 1764 - pw} y={BY + 52 - (f.lines.length - 1) * f.size * 1.1 - f.size - 8} width={pw} height={ph} rx={10} fill={p.ground} opacity={0.88 * ramp(t, 4.0, 0.4)} />, ...f.lines.map((l, i) => <text key={i} x={bxR ? 200 : 1740} y={BY + 52 - (f.lines.length - 1 - i) * f.size * 1.1} textAnchor={bxR ? 'start' : 'end'} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 4.0, 0.4)}>{l}</text>)]; })()}
       <Vignette id="cm-v" op={0.8} />
     </Stage>
   );
@@ -568,7 +583,7 @@ const TextToShape: React.FC<SceneProps> = ({ palette, at = 0, values = [2], titl
         <rect x={1330} y={130} width={410} height={76} rx={10} fill={p.ground} opacity={0.8} />
         <text x={1360} y={184}>{`CYCLES  ${cyc}`}</text>
       </g>
-      {sub && (() => { const fs = fitTitle(sub, 46, 1100, { family: MONO, weight: 700 }, 0.75);
+      {sub && (() => { const fs = readLines(sub, 46, 1100, MONO);
         return fs.lines.map((l, i) => <text key={i} x={200} y={920 - (fs.lines.length - 1 - i) * fs.size * 1.1} fontFamily={MONO} fontWeight={700} fontSize={fs.size} fill={p.accent} opacity={ramp(t, 4.3, 0.4)}>{l}</text>); })()}
       <Vignette id="tt-v" op={0.8} />
     </Stage>
