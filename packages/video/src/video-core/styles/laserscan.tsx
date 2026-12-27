@@ -212,9 +212,45 @@ const SectionCut: React.FC<SceneProps> = ({ palette, at = 0, title = 'Across the
   );
 };
 
+// ---------------------------------------------------------------- point-sweep
+
+/** A survey sweep on the real grid: a scan front crosses the valley west to east, every sample it passes standing up as
+ *  a point coloured by its measured height, while the camera drifts round; the title and progress sit low left, a
+ *  height key in real metres low right. */
+const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVEY', label = 'POINTS SWEPT' }) => {
+  const t = useT(at); usePalette(LASER_SCAN, palette);
+  const f = field(), drift = ramp(t, 0, 6, inOut);
+  const sweep = ramp(t, 0.3, 3.2, inOut), frontX = lerp(-0.5, f.kmX + 0.5, sweep);
+  const cam = { target: [f.kmX * 0.52, 0.5, f.kmZ * 0.5] as [number, number, number], dist: lerp(33, 27.5, drift), yaw: lerp(-38, -18, drift), pitch: lerp(36, 31, drift), fov: 34 };
+  const view = viewOf(cam), sun = sunDir(315, 35);
+  const layers: Layer[] = [{ kind: 'points', ramp: RAMP, axis: [1, 0], front: frontX, band: 0.9, ahead: 0, size: 64, frontColor: C.front }];
+  const seam = pathOf(Array.from({ length: 40 }, (_, i) => { const z = (i / 39) * f.kmZ; return project(view, [frontX, (heightAt(f, frontX, z) / 1000) * EX + 0.05, z]); }));
+  const ft = fitTitle(title, 64, 900, { family: COND, weight: 600 }, 0.7), n = Math.round(f.w * f.h * sweep).toLocaleString('en-US');
+  const key = [f.min, (f.min + f.max) / 2, f.max];
+  return (
+    <AbsoluteFill style={{ background: C.void }}>
+      <Relief field={f} view={view} exag={EX} sun={sun} fog={C.void} fogNear={cam.dist * 1.2} fogFar={cam.dist * 3.4} layers={layers} />
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        <Defs />
+        {sweep > 0 && sweep < 1 && <path d={seam} fill="none" stroke={C.front} strokeWidth={6} filter="url(#ls-glow)" />}
+        <g opacity={ramp(t, 0.2, 0.4)}>
+          {ft.lines.map((l, i) => <text key={i} x={110} y={H - 210 - (ft.lines.length - 1 - i) * ft.size * 1.05} fontFamily={COND} fontWeight={600} fontSize={ft.size} fill={C.ink} stroke={C.void} strokeWidth={10} paintOrder="stroke">{l}</text>)}
+          <FitLines text={`${label} · ${n}`} x={110} y={H - 140} size={40} maxW={900} family={MONO} up={false} fill={C.front} />
+        </g>
+        <g transform={`translate(${W - 330} ${H - 380})`} opacity={ramp(t, 1.0, 0.4)} fontFamily={MONO} fontSize={40} fill={C.ink}>
+          {key.slice().reverse().map((m, i) => <g key={i}><rect x={0} y={i * 62} width={40} height={44} rx={4} fill={RAMP[2 - i]} /><text x={60} y={i * 62 + 36}>{`${Math.round(m).toLocaleString('en-US')} m`}</text></g>)}
+        </g>
+        <Instruments f={f} />
+        <Credit />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const LASER_SCAN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'laser-scan/photo-to-points': PhotoToPoints,
   'laser-scan/canopy-peel': CanopyPeel,
   'laser-scan/condense': Condense,
   'laser-scan/section-cut': SectionCut,
+  'laser-scan/point-sweep': PointSweep,
 };

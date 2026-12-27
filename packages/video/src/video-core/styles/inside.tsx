@@ -330,30 +330,6 @@ const heightCol = (h: number) => { const s = ['#2b59ff', '#20c4c4', '#6fdc4a', '
 /** A terrain with a ridge and a building: height at (x, z) in 0..1. */
 const terrain = (x: number, z: number) => clamp(0.25 + 0.35 * Math.exp(-((x - 0.3) ** 2 + (z - 0.6) ** 2) * 12) + 0.08 * Math.sin(x * 9 + z * 4) + (x > 0.6 && x < 0.75 && z > 0.3 && z < 0.45 ? 0.45 : 0));
 
-const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVEY', label = '1.2 M POINTS' }) => {
-  const t = useT(at), p = usePalette(LASER_SCAN, palette);
-  const rot = lerp(-0.5, 0.15, inOut(t / 6)), sweep = clamp((t - 0.2) / 2.6);
-  const pts: React.ReactNode[] = [];
-  const N = 70;
-  for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) {
-    const x = i / (N - 1), z = k / (N - 1);
-    if (x > sweep + 0.02) continue;
-    const h = terrain(x, z), X = (x - 0.5) * 1500, Z = (z - 0.5) * 1100;
-    const xr = X * Math.cos(rot) - Z * Math.sin(rot), zr = X * Math.sin(rot) + Z * Math.cos(rot);
-    const sx = W / 2 + xr, sy = H * 0.62 + zr * 0.42 - h * 420;
-    pts.push(<rect key={`${i}-${k}`} x={sx} y={sy} width={4} height={4} fill={heightCol(h)} opacity={x > sweep - 0.04 ? 1 : 0.85} />);
-  }
-  return (
-    <Stage bg={p.ground}>
-      {pts}
-      {sweep < 1 && <rect x={W / 2 + (sweep - 0.5) * 1500 * Math.cos(rot) - 4} y={140} width={8} height={860} fill={p.accent} opacity={0.6} />}
-      <text x={80} y={110} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
-      <text x={80} y={166} fontFamily={MONO} fontSize={40} fill={p.dim}>{`${label} · ${Math.round(sweep * 100)}%`}</text>
-      <g transform="translate(1660 860)" fontFamily={MONO} fontSize={40} fill={p.ink}>{[0, 0.25, 0.5, 0.75, 1].map((h, i) => <g key={i}><rect x={0} y={-i * 50} width={40} height={44} fill={heightCol(h)} /><text x={56} y={-i * 50 + 36}>{`${Math.round(h * 80)} m`}</text></g>)}</g>
-    </Stage>
-  );
-};
-
 const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [42.6], title = 'RIDGE TO ROOF' }) => {
   const t = useT(at), p = usePalette(LASER_SCAN, palette);
   // the cloud turns slowly the whole scene, so the measure is read on a model that is alive
@@ -826,7 +802,6 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'heat-vision/scan-to-heat': ScanToHeat,
   'heat-vision/travelling-split': TravellingSplit,
   'heat-vision/isotherm-alarm': IsothermAlarm,
-  'laser-scan/point-sweep': PointSweep,
   'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
   'archive-table/document-mark': DocumentMark,
