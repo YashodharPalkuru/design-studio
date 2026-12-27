@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.22 (2026-12-27)
+
+@studio/video-core 0.33.22.
+
+Also released: @studio/video-math 0.33.22, @studio/video-geo 0.33.22.
+
+### Changed
+- Laser Scan point-sweep rebuilt on the real survey relief
+
 ## video 0.33.21 (2026-12-27)
 
 @studio/video-core 0.33.21.
