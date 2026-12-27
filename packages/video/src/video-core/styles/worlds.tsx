@@ -7,7 +7,7 @@
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
 import { BOOK, DISPLAY, ENGRAVED as CAPS, glyphs, isIndic, wrapWords } from './type.ts';
-import { Puppet, withArt } from './history-comic.tsx';
+import { HISTORY_COMIC, Puppet, withArt } from './history-comic.tsx';
 // CAPS comes from type.ts, not diorama.tsx: diorama imports PIXEL_DIORAMA from here, so importing back would be a cycle
 // that leaves PIXEL_DIORAMA unset when the built package loads diorama first.
 const QUEST_TEXT = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
@@ -109,8 +109,8 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
 };
 
 // ------------------------------------------------------------------ History Comic
-export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'Cartoon History', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#f3e6c8', ground2: '#e8d3a5', ink: '#1d1a17', paper: '#fffaf0', accent: '#d8432f', dim: '#8a7a5c' }, feel: { ease: 'overshoot', maxSpeed: 0.4 } };
+// HISTORY_COMIC lives in history-comic.tsx (imported above), so that file needs nothing from this one: no import cycle.
+export { HISTORY_COMIC };
 
 const Halftone: React.FC<{ id: string; color: string; size?: number }> = ({ id, color, size = 14 }) => (
   <defs><pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={size / 2} cy={size / 2} r={size * 0.26} fill={color} /></pattern></defs>
