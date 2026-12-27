@@ -52,9 +52,12 @@ const Beside: React.FC<{ x: number; y: number; text: string; side?: 'e' | 'w' | 
   };
 /** A dark grade at the top of the frame where readings sit (a grade, not a panel). */
 const Scrim: React.FC<{ h?: number; op?: number }> = ({ h = 520, op = 0.7 }) => <><defs><linearGradient id="ms-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b1218" stopOpacity={op} /><stop offset="1" stopColor="#0b1218" stopOpacity={0} /></linearGradient></defs><rect width={W} height={h} fill="url(#ms-scrim)" /></>;
-const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => (
-  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={30} letterSpacing="0.05em" fill={light ? '#e8eef2' : C.landInk} opacity={0.78}>{text}</text>
-);
+/** The source line, bottom right: set at the 40 px floor; a long one breaks at its separators and stacks upward from the corner. */
+const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => {
+  const parts = text.split(' · '), lines: string[] = [];
+  for (const p of parts) { const l = lines[lines.length - 1]; if (l !== undefined && (l + ' · ' + p).length <= 46) lines[lines.length - 1] = l + ' · ' + p; else lines.push(p); }
+  return <>{lines.map((l, i) => <text key={i} x={W - 110} y={H - 72 - (lines.length - 1 - i) * 50} textAnchor="end" fontFamily={TEXT} fontSize={40} letterSpacing="0.04em" fill={light ? '#e8eef2' : C.landInk} opacity={0.82}>{l}</text>)}</>;
+};
 
 // ---------------------------------------------------------------- orbit-dive
 
