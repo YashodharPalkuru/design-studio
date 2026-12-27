@@ -11,7 +11,7 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { type SceneProps, W, H, clamp, inOut, lerp, ramp, rnd, useT } from './shared.tsx';
 import { PIXEL_DIORAMA } from './worlds.tsx';
-import { ENGRAVED } from './type.ts';
+import { ENGRAVED, solid } from './type.ts';
 
 const SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
 /** The inscriptional capitals of style.md (name plates, chapter titles, gauges, place names): Alegreya SC, the bundled
@@ -256,7 +256,7 @@ const Dialogue: React.FC<{ name: string; text: string; t: number; at: number; du
   return (
     <div style={{ position: 'absolute', left: 260, right: 260, bottom: 70, height: 190, background: P.plate, border: `4px solid ${P.metal}`, boxShadow: `0 0 0 2px #000, inset 0 0 0 2px rgba(214,180,106,0.35)`, opacity: u, transform: `translateY(${(1 - u) * 20}px)` }}>
       {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', width: 14, height: 14, background: P.metal, left: x ? undefined : -9, right: x ? -9 : undefined, top: y ? undefined : -9, bottom: y ? -9 : undefined, transform: 'rotate(45deg)' }} />)}
-      <div style={{ position: 'absolute', left: 40, top: -34, padding: '4px 26px', background: '#2a2018', border: `3px solid ${P.metal}`, fontFamily: CAPS, fontWeight: 700, fontSize: 40, letterSpacing: 3, color: P.metal }}>{name.toUpperCase()}</div>
+      <div style={{ position: 'absolute', left: 40, top: -34, padding: '4px 26px', background: '#2a2018', border: `3px solid ${P.metal}`, fontFamily: CAPS, fontWeight: 700, fontSize: 40, letterSpacing: solid(name, 3), color: P.metal }}>{name.toUpperCase()}</div>
       <div style={{ position: 'absolute', left: 50, right: 50, top: 46, fontFamily: SERIF, fontSize: 52, color: P.paper, lineHeight: 1.2 }}>{gs.slice(0, n).join('')}<span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: P.metal }}>▌</span></div>
     </div>
   );
@@ -264,16 +264,16 @@ const Dialogue: React.FC<{ name: string; text: string; t: number; at: number; du
 /** A framed chapter card in the inscriptional capitals. */
 const ChapterCardUI: React.FC<{ kicker: string; title: string; sub?: string; u: number }> = ({ kicker, title, sub, u }) => u <= 0 ? null : (
   <div style={{ position: 'absolute', left: '50%', top: '50%', width: 1060, transform: `translate(-50%, -50%) scale(${0.94 + 0.06 * inOut(u)})`, opacity: clamp(u * 1.6), background: P.plate, border: `4px solid ${P.metal}`, outline: `2px solid rgba(214,180,106,0.45)`, outlineOffset: 10, padding: '44px 60px', textAlign: 'center' }}>
-    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: 12, color: P.metal }}>{kicker.toUpperCase()}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: solid(kicker, 12), color: P.metal }}>{kicker.toUpperCase()}</div>
     <div style={{ height: 4, width: 260 * inOut(u), background: P.metal, margin: '18px auto' }} />
-    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 104, letterSpacing: 4, color: P.paper, lineHeight: 1.05 }}>{title}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 104, letterSpacing: solid(title, 4), color: P.paper, lineHeight: 1.05 }}>{title}</div>
     {sub && <div style={{ fontFamily: SERIF, fontSize: 52, color: P.paper, opacity: 0.85, marginTop: 16 }}>{sub}</div>}
   </div>
 );
 /** A small gauge in the same metal-and-plate frame: label and a bar. */
 const Gauge: React.FC<{ label: string; v: number; u: number }> = ({ label, v, u }) => u <= 0 ? null : (
   <div style={{ position: 'absolute', right: 110, top: 90, width: 420, padding: '18px 26px', background: P.plate, border: `3px solid ${P.metal}`, opacity: clamp(u * 2) }}>
-    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: 5, color: P.metal }}>{label.toUpperCase()}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: solid(label, 5), color: P.metal }}>{label.toUpperCase()}</div>
     <div style={{ marginTop: 12, height: 26, border: `3px solid ${P.metal}`, padding: 3 }}><div style={{ height: '100%', width: `${clamp(v) * 100}%`, background: `repeating-linear-gradient(90deg, ${P.lamp} 0 18px, #c98a3a 18px 22px)` }} /></div>
   </div>
 );

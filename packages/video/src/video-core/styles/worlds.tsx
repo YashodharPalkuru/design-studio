@@ -6,7 +6,7 @@
 //   Low-poly World  a small faceted island seen from above that turns slowly; houses drop in one by one
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
-import { BOOK, DISPLAY, ENGRAVED as CAPS, glyphs, isIndic, wrapWords } from './type.ts';
+import { BOOK, DISPLAY, ENGRAVED as CAPS, glyphs, isIndic, wrapWords, solid } from './type.ts';
 import { HISTORY_COMIC, Puppet, withArt } from './history-comic.tsx';
 // CAPS comes from type.ts, not diorama.tsx: diorama imports PIXEL_DIORAMA from here, so importing back would be a cycle
 // that leaves PIXEL_DIORAMA unset when the built package loads diorama first.
@@ -328,7 +328,7 @@ const DialogueBox: React.FC<{ name: string; text: string; t: number; at: number;
     <rect x={160} y={H - 300} width={W - 320} height={220} fill={p.ground} opacity={0.92} />
     <rect x={160} y={H - 300} width={W - 320} height={220} fill="none" stroke={p.ink} strokeWidth={8} />
     <rect x={172} y={H - 288} width={W - 344} height={196} fill="none" stroke={p.dim} strokeWidth={4} />
-    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 294} fontFamily={CAPS} fontWeight={700} fontSize={40} letterSpacing={3} fill={p.ground}>{name}</text>
+    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 294} fontFamily={CAPS} fontWeight={700} fontSize={40} letterSpacing={solid(name, 3)} fill={p.ground}>{name}</text>
     <text x={220} y={H - 190} fontFamily={QUEST_TEXT} fontSize={56} fill={p.ink}>{typed(text, t, at + 0.3, 30)}</text>
     {Math.floor(t * 3) % 2 === 0 && typed(text, t, at + 0.3, 30).length === text.length && <polygon points={`${W - 220},${H - 130} ${W - 196},${H - 130} ${W - 208},${H - 114}`} fill={p.accent} />}
   </g>;

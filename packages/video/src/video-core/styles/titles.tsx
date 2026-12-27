@@ -7,7 +7,7 @@
 //   Neon Sign            neon letters flicker on; neon icons wired together
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
-import { isIndic } from './type.ts';
+import { isIndic, solid } from './type.ts';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -72,7 +72,7 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
           {[0, 1, 2, 3].map((i) => <rect key={i} x={470} y={680 + i * 52} width={lerp(0, 900 - i * 140, ramp(t, 1.6 + i * 0.15, 0.4))} height={26} fill={p.ground} opacity={0.85} />)}
           {stamp > 0 && <g transform={`translate(1180 760) rotate(-14) scale(${lerp(2.2, 1, stamp)})`} opacity={stamp * 0.92}>
             <rect x={-300} y={-62} width={600} height={124} fill="none" stroke={p.accent} strokeWidth={10} />
-            <text textAnchor="middle" y={22} fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={6} textLength={540} lengthAdjust="spacingAndGlyphs" fill={p.accent}>{label}</text>
+            <text textAnchor="middle" y={22} fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={solid(label, 6)} textLength={540} lengthAdjust="spacingAndGlyphs" fill={p.accent}>{label}</text>
           </g>}
         </g>
       </Cam>
