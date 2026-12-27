@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.21 (2026-12-27)
+
+@studio/video-core 0.33.21.
+
+Also released: @studio/video-math 0.33.21, @studio/video-geo 0.33.21.
+
+### Changed
+- Secret Agent figure cut from two papers with a red hat band
+
 ## video 0.33.20 (2026-12-27)
 
 @studio/video-core 0.33.20.
