@@ -185,18 +185,21 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
         {/* a cut-paper puppet (the style's own figure) walks the line with the camera and stops between the last two
             dates, so the timeline has someone living through it. It is drawn under the cards: passing a card it goes
             behind it, never over its words; it stops in the gap between nodes, clear of them */}
-        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step / 2, 300 + (n - 1.6) * step, travel);
-          return <Puppet x={px} y={y - 8} s={0.64} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
+        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step * 0.8, 300 + (n - 1.6) * step, travel);
+          return <Puppet x={px} y={y - 8} s={1.05} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
               {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = 300 + i * step, up = i % 2 === 0;
           const on = ramp(t, 0.5 + i * 0.85 * (n / (n + 0.4)), 0.45, back), cy = up ? y - 230 : y + 230;
-          return <g key={i}>
+          // a date the camera has passed recedes as it reaches the left edge, so no card is ever left cut by the frame
+          const sx = x - camX + W / 2, past = clamp((sx - 200 - 20) / 260 + 1) ;
+          const ft = fitTitle(what.toUpperCase(), 44, 360, { family: GROT, weight: 700 }, 0.92), lh = ft.size * 1.08;
+          return <g key={i} opacity={past}>
             <circle cx={x} cy={y} r={26} fill={p.paper} stroke={p.ink} strokeWidth={7} />
             <g opacity={clamp(on * 2)} transform={`translate(${x} ${cy}) rotate(${(i % 2 ? 3 : -3) * on}) scale(${on})`}>
               <line x1={0} y1={up ? 90 : -90} x2={0} y2={up ? 200 : -200} stroke={p.ink} strokeWidth={6} />
               <rect x={-200} y={-90} width={400} height={180} fill={p.paper} stroke={p.ink} strokeWidth={8} />
               <rect x={-200} y={-90} width={400} height={70} fill={i === n - 1 ? p.accent : '#ffe14d'} stroke={p.ink} strokeWidth={8} />
               <text x={0} y={-38} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={48} fill={p.ink}>{year}</text>
-              <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 38 : 44} fill={p.ink}>{what.toUpperCase()}</text>
+              {ft.lines.map((l, k) => <text key={k} x={0} y={50 + ft.size * 0.36 + (k - (ft.lines.length - 1) / 2) * lh - ft.size * 0.36} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
             </g>
           </g>; })}
 </Cam>
