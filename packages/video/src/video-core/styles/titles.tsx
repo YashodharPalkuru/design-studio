@@ -246,35 +246,6 @@ const WordStack: React.FC<SceneProps> = ({ palette, at = 0, items = ['FOUR', 'CL
 export const SILHOUETTE_BEAT: Look = { id: 'silhouette-beat', title: 'Silhouette Beat', fonts: { display: GROT, text: INTER, mono: MONO },
   palette: { ground: '#ffb347', ground2: '#fc4d2b', ink: '#090307', paper: '#fff6dc', accent: '#fff6dc', dim: '#380a52' }, feel: { ease: 'overshoot', maxSpeed: 0.2 } };
 
-const Walker: React.FC<{ x: number; y: number; s: number; phase: number; fill: string }> = ({ x, y, s, phase, fill }) => {
-  const a = Math.sin(phase) * 28, b = -a;
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} fill={fill} stroke={fill} strokeLinecap="round">
-      <circle cx={0} cy={-210} r={34} />
-      <path d="M -36 -170 L 36 -170 L 30 -60 L -30 -60 Z" />
-      <line x1={-14} y1={-64} x2={-14 + Math.sin((a * Math.PI) / 180) * 120} y2={40} strokeWidth={26} />
-      <line x1={14} y1={-64} x2={14 + Math.sin((b * Math.PI) / 180) * 120} y2={40} strokeWidth={26} />
-      <line x1={-30} y1={-160} x2={-30 + Math.sin((b * Math.PI) / 180) * 90} y2={-70} strokeWidth={20} />
-      <line x1={30} y1={-160} x2={30 + Math.sin((a * Math.PI) / 180) * 90} y2={-70} strokeWidth={20} />
-    </g>
-  );
-};
-
-const SilhouetteWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'EVERY STEP IS A SIGNAL', values = [0.5] }) => {
-  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette);
-  const beat = values[0] ?? 0.5, st = stepped(Math.max(0, t), 1 / beat);
-  const bands = [p.ground, p.ground2, p.accent];
-  return (
-    <Stage bg={p.ground}>
-      {bands.map((c, i) => <rect key={i} x={0} y={H * (0.5 + i * 0.17)} width={W} height={H * 0.17 + 2} fill={c} />)}
-      <circle cx={W * 0.78} cy={H * 0.32} r={170} fill={p.paper} opacity={0.9} />
-      {[0, 1, 2].map((k) => <Walker key={k} x={((st * 160 + k * 640) % (W + 400)) - 200} y={H * 0.67 + k * 0} s={1.4 - k * 0.15} phase={st * Math.PI + k} fill={p.ink} />)}
-      {(() => { const sp = isIndic(title) ? 0 : 6, ft = fitTitle(title, 96, W - 160, { family: GROT, weight: 700, spacing: sp }, 0.75), n = Math.round(title.length * clamp(st / 2.5)); let from = 0;
-        return ft.lines.map((l, i) => { const s = l.slice(0, Math.max(0, n - from)); from += l.length + 1; return <text key={i} x={80} y={H * 0.2 + i * ft.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={ft.size} letterSpacing={sp} fill={p.ink}>{s}</text>; }); })()}
-    </Stage>
-  );
-};
-
 // ------------------------------------------------------------------ Print Scroll
 export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#16171b', paper: '#ede5cd', accent: '#c4332b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
@@ -554,7 +525,6 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'swiss-grid/programme': Programme,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
-  'silhouette-beat/silhouette-walk': SilhouetteWalk,
   'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/press-reveal': PressReveal,
   'neon-sign/neon-title': NeonTitle,
