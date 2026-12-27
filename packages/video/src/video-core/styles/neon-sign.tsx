@@ -7,6 +7,7 @@
 //   two-circuits        two outlines on one board, each gas strikes in turn, then they alternate and one holds
 //   one-sign-left       the street switches off one sign per beat until only the message is lit, then a creep down to its reflection
 import React from 'react';
+import { measureText } from '@remotion/layout-utils';
 import { W, H, Stage, clamp, fitTitle, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { NEON_SIGN } from './titles.tsx';
 import { isIndic } from './type.ts';
@@ -103,7 +104,9 @@ const TubeWord: React.FC<{ text: string; x: number; y: number; h: number; color:
     </g>
   );
 };
-export const tubeWidth = (text: string, h: number) => (isTubeable(text) ? wordRuns(text, 0, 0, h).width : text.length * h * 0.62);
+// A word set in type (Telugu, Devanagari, anything the tube alphabet lacks) is measured at the size TubeWord sets it, so its
+// board and pictogram sit past its last letter; counting characters undersized Indic words, whose marks make long strings.
+export const tubeWidth = (text: string, h: number) => (isTubeable(text) ? wordRuns(text, 0, 0, h).width : measureText({ text, fontFamily: SANS, fontWeight: '500', fontSize: h * 1.45 }).width);
 
 // ---------------------------------------------------------------- figures bent from tube
 
@@ -302,7 +305,8 @@ const CrackAndDrain: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN LA
   const bw = width + 160;
   const others: Sign[] = [
     { x: 330, y: 170, text: 'BAR', h: 56, color: N.blue, lit: 0.55 * shimmer(t, 3) },
-    { x: 1620, y: 160, text: label ?? 'HOTEL', h: 56, color: N.pink, lit: 0.5 * shimmer(t, 5) },
+    // the board grows with its word, so a long label slides left to keep the whole board in the shot
+    { x: Math.min(1620, W - 60 - (tubeWidth(label ?? 'HOTEL', 56) + 120) / 2), y: 160, text: label ?? 'HOTEL', h: 56, color: N.pink, lit: 0.5 * shimmer(t, 5) },
   ];
   const world = (<>
     <Facade x0={-200} x1={2200} kerb={kerb} />

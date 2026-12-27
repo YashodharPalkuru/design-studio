@@ -593,7 +593,7 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
             <text x={x - 24} y={y - 42} textAnchor="end" fontFamily={MONO} fontSize={40} letterSpacing={3} fill={ECHO}>{txt}</text></g>; })}
       </g>
       <g fontFamily={MONO}>
-        <text x={1360} y={190} fontSize={40} letterSpacing={3} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
+        <text x={1360} y={190} fontSize={40} letterSpacing={isIndic(label) ? 0 : 3} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
         {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
         {/* the reach, in one big reading: the outermost ring's distance, landing as the last front crosses it */}
         {(() => { const reach = items[n - 1] ?? '', fr = fitTitle(reach, 120, W - 1360 - 80, { family: MONO }, 0.5), at0 = cross(n - 1, 0);
@@ -659,10 +659,11 @@ const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '
       {t >= 5 && <line x1={W - 140 - 220 * ramp(t, 5.4, 0.5, inOut)} x2={W - 140} y1={250 + (fn.lines.length - 1) * fn.size + 34} y2={250 + (fn.lines.length - 1) * fn.size + 34} stroke={p.accent} strokeWidth={4} />}
       <g fontFamily={MONO} fontSize={40} letterSpacing={3}>
         <text x={W - 140} y={250 - fn.size * 0.85} textAnchor="end" fill={ECHO} opacity={ramp(t, 5.4, 0.4)}>NOW</text>
-        {fitTitle(title, 36, W - 280 - 760, { family: MONO }, 0.8).lines.slice(0, 1).map((l, i) => <text key={i} x={140} y={190} fill={p.dim}>{l}</text>)}
+        {/* the subject line: 40 px, set solid for Indic (tracking pulls a vowel sign off its letter), and a long one takes a second line above instead of being cut to one */}
+        {(() => { const ind = isIndic(title), f = fitTitle(title, 40, W - 280 - 760, { family: MONO, spacing: ind ? 0 : 3 }, 1), n = f.lines.length; return f.lines.slice(0, 2).map((l, i) => <text key={i} x={140} y={190 - (Math.min(n, 2) - 1 - i) * f.size * 1.25} fontSize={f.size} letterSpacing={ind ? 0 : 3} fill={p.dim}>{l}</text>); })()}
         <g opacity={ramp(t, 5.3, 0.5)}><text x={140} y={250} fill={ECHO} opacity={0.7}>{`THEN  ${old}`}</text></g>
       </g>
-      {(() => { const f = fitTitle(sub, 44, W - 280, { family: INTER }, 1); return f.lines.map((l, i) => <text key={i} x={140} y={gy + 150 + i * 54} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85}>{typed(l, t, 5.4 + i * 0.5, 30)}</text>); })()}
+      {(() => { const f = fitTitle(sub, 44, W - 280, { family: INTER }, 1); return f.lines.map((l, i) => <text key={i} x={140} y={gy + 150 + i * 54} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85}>{typed(l, t, 5.4 + i * 0.5, Math.max(30, l.length / 0.7))}</text>); })()}
       <Grade id="rt-c" wx={Math.max(0, fx - 300)} wy={600} warm={0.25 * ramp(t, 2, 0.5)} />
       <Grain id="rt-g" seed={Math.floor(t * 12)} op={0.18} />
       <Vignette id="rt-v" op={0.8} />
@@ -722,7 +723,7 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
           <circle cx={sx} cy={sy} r={50} fill={p.accent} opacity={0.55 * clank} filter="url(#me-bl)" /></g>}
       </g>
       <g fontFamily={MONO}>
-        <text x={1360} y={190} fontSize={40} letterSpacing={3} fill={p.dim}>{label}</text>
+        <text x={1360} y={190} fontSize={40} letterSpacing={isIndic(label) ? 0 : 3} fill={p.dim}>{label}</text>
         {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
         {/* the reading lands as the last after-images clear */}
         <defs><filter id="me-hal" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={9} /></filter></defs>
