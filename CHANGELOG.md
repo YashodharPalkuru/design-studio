@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.10 (2026-12-27)
+
+@studio/video-core 0.33.10.
+
+Also released: @studio/video-math 0.33.10, @studio/video-geo 0.33.10.
+
+### Changed
+- Metro Map callout headlines fit the sheet; small type raised in Map Story credits, History Comic compass and names, Laser Scan readings
+
 ## video 0.33.9 (2026-12-27)
 
 @studio/video-core 0.33.9.
