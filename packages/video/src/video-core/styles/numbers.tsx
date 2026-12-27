@@ -295,23 +295,25 @@ const Morph: React.FC<SceneProps> = ({ palette, at = 0, items = ['Teachers', 'Nu
     const u = ramp(t, start, 0.55, inOut), fx = x0 + b * slot, fy = y0 - (j + 1) * unitH, tx = gx0 + (g % cols) * cell, ty = gy0 + Math.floor(g / cols) * cell;
     return { b, u, x: lerp(fx, tx, u), y: lerp(fy, ty, u), w: lerp(bw, cell - 8, u), h: lerp(unitH, cell - 8, u) }; }));
   const done = ramp(t, 1.0 + (n - 1) * 1.0 + 1.2, 0.4);
+  const subF = sub ? fitTitle(sub, 72, 760, { family: GROT, weight: 700 }, 0.7) : null, legY = 420 + (subF ? (subF.lines.length - 1) * subF.size * 1.1 : -72) + 140;
   return (
     <Stage bg={p.ground}>
       {ft.lines.map((l, i) => <text key={i} x={x0} y={150 - up + i * ft.size * 1.05} fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
       <text x={x0} y={212} fontFamily={INTER} fontSize={40} fill={p.dim}>{label}</text>
-      <line x1={x0 - 20} x2={x0 + n * slot - 60} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} />
+      {/* the bar chart's axis and names clear away once its units have all flown into the new form */}
+      <line x1={x0 - 20} x2={x0 + n * slot - 60} y1={y0} y2={y0} stroke={p.ink} strokeWidth={4} opacity={1 - done} />
       {vals.map((val, b) => { const gone = ramp(t, 1.0 + b * 1.0, 0.6);
-        return <g key={b} opacity={1 - gone * 0.75}>
+        return <g key={b} opacity={(1 - gone * 0.75) * (1 - done)}>
           <text x={x0 + b * slot + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={INTER} fontWeight={500} fontSize={40} fill={p.ink}>{items[b]}</text>
           <text x={x0 + b * slot + bw / 2} y={y0 - val * unitH - 18} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={44} fill={fills[b]} opacity={1 - gone}>{val}</text>
         </g>; })}
       {/* a paper sweep under the units in flight */}
       {cells.map((c, i) => <rect key={i} x={c.x} y={c.y + (c.u > 0 && c.u < 1 ? 0 : 0)} width={c.w} height={c.h - (c.u < 0.02 ? 2 : 0)} fill={fills[c.b]} />)}
-      {/* the legend of the new form, one swatch per group, and the total */}
-      <g opacity={done}>
-        {vals.map((val, b) => <g key={b}><rect x={gx0 + b * 220} y={gy0 - 76} width={30} height={30} fill={fills[b]} /><text x={gx0 + b * 220 + 44} y={gy0 - 50} fontFamily={INTER} fontWeight={500} fontSize={40} fill={p.ink}>{val}</text></g>)}
-      </g>
-      {sub && (() => { const f = fitTitle(sub, 72, 760, { family: GROT, weight: 700 }, 0.7);
+      {/* the legend of the new form, under the total: one row per group, its swatch, its count and its name (the names
+          would otherwise leave with the bar axis) */}
+      {vals.map((val, b) => { const on = ramp(t, 1.0 + (n - 1) * 1.0 + 1.2 + b * 0.15, 0.4), ry = legY + b * 84, nm = fitTitle(`${val}  ${items[b] ?? ''}`, 48, 700, { family: INTER, weight: 600 }, 0.8);
+        return <g key={b} opacity={on} transform={`translate(${lerp(-30, 0, on)} 0)`}><rect x={x0} y={ry - 38} width={44} height={44} fill={fills[b]} /><text x={x0 + 70} y={ry} fontFamily={INTER} fontWeight={600} fontSize={nm.size} fill={p.ink}>{nm.lines[0]}</text></g>; })}
+      {subF && (() => { const f = subF;
         return f.lines.map((l, i) => <text key={i} x={x0} y={420 + i * f.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={done}>{l}</text>); })()}
       <ChartPaper id="cs-mo" />
     </Stage>
