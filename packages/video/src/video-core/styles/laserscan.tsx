@@ -44,7 +44,7 @@ const Reading: React.FC<{ x: number; y: number; label: string; value: string; un
     <FitLines text={label} x={0} y={0} size={44} maxW={w} family={COND} weight={600} spacing={5.3} fill={C.accent} />
     <text y={118} fontFamily={COND} fontWeight={600} fontSize={116} fill={C.ink}>{value}{unit && !own && <tspan fontSize={52} dx={12}>{unit}</tspan>}</text>
     {own && <FitLines text={unit!} x={0} y={180} size={52} maxW={w} family={COND} weight={600} fill={C.ink} />}
-    {sub && <FitLines text={sub} x={0} y={own ? 236 : 174} size={40} maxW={w} family={TEXT} minK={0.5} fill={C.dim} />}
+    {sub && <FitLines text={sub} x={0} y={own ? 236 : 174} size={40} maxW={w} family={TEXT} minK={1} up={false} fill={C.dim} />}
   </g>;
 };
 

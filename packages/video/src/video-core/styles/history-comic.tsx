@@ -67,16 +67,26 @@ const Patch: React.FC<{ d: string; fill: string; id: string; rim?: boolean; stro
   </g>
 );
 /** An engraved place name. With maxW it fits: shrinks a little, then breaks into two lines below the first. */
-const Engraved: React.FC<{ text: string; x: number; y: number; size?: number; maxW?: number }> = ({ text, x, y, size = 52, maxW }) => {
+const Engraved: React.FC<{ text: string; x: number; y: number; size?: number; maxW?: number; minK?: number }> = ({ text, x, y, size = 52, maxW, minK = 0.7 }) => {
   const up = text.toUpperCase(), sp = isIndic(up) ? 0 : 0.12; // spacing splits an Indic vowel sign from its letter
-  const f = maxW ? fitTitle(up, size, maxW, { family: ENGRAVED, spacing: size * sp }, 0.7) : { lines: [up], size };
+  const font = { family: ENGRAVED, spacing: size * sp };
+  let f = maxW ? fitTitle(up, size, maxW, font, minK) : { lines: [up], size };
+  // A long name that two lines would shrink below 0.8 of its size takes three lines instead (minK 0 makes fitTitle a plain measure).
+  const words = up.split(' ');
+  if (maxW && f.size < size * 0.8 && words.length >= 3) {
+    const third = [...up].length / 3, l3: string[] = [''];
+    for (const w of words) { const cur = l3[l3.length - 1]; if (cur && l3.length < 3 && [...(cur + ' ' + w)].length > third + 2) l3.push(w); else l3[l3.length - 1] = cur ? cur + ' ' + w : w; }
+    const s3 = Math.min(size, ...l3.map((l) => fitTitle(l, size, maxW, font, 0).size));
+    if (s3 > f.size) f = { lines: l3, size: s3 };
+  }
   return <>{f.lines.map((l, i) => <text key={i} x={x} y={y + i * f.size * 1.1} textAnchor="middle" fontFamily={ENGRAVED} fontSize={f.size} letterSpacing={f.size * sp} fill={C.ink} stroke={C.paper} strokeWidth={f.size * 0.12} paintOrder="stroke">{l}</text>)}</>;
 };
 const Compass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={62} fill={C.paper} stroke={C.ink} strokeWidth={3} /><circle r={50} fill="none" stroke={C.ink} strokeWidth={1.5} />
     {[0, 90, 180, 270].map((a) => <path key={a} d="M 0 -58 L 11 0 L 0 8 L -11 0 Z" fill={a === 0 ? C.ink : C.paper} stroke={C.ink} strokeWidth={2.5} transform={`rotate(${a})`} />)}
-    <text y={-72} textAnchor="middle" fontFamily={ENGRAVED} fontSize={46} fill={C.ink}>N</text>
+    {/* the compass sits on a map the camera shows at about half size, so its letter is set to read at the 40 px floor there */}
+    <text y={-80} textAnchor="middle" fontFamily={ENGRAVED} fontSize={84} fill={C.ink} stroke={C.paper} strokeWidth={10} paintOrder="stroke">N</text>
   </g>
 );
 
@@ -348,7 +358,7 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
             })}
             <g transform={`translate(0 ${-(n - 1) * 14 * tilt})`}>
               <circle cx={cx} cy={cy} r={22} fill={C.paper} stroke={C.ink} strokeWidth={6} /><circle cx={cx} cy={cy} r={8} fill={C.ink} />
-              <Engraved text={title} x={cx} y={cy + 110} size={84} maxW={820} />
+              <Engraved text={title} x={cx} y={cy + 110} size={84} maxW={820} minK={1} />
             </g>
           </g>
         </g>
