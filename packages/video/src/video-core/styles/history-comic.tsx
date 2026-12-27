@@ -13,9 +13,13 @@
 // images[2..5] can add the arm pieces as pictures: [upper arm A, forearm A, upper arm B, forearm B], each a cut-out
 // hanging straight down, its pin at the top (the forearm ends in the hand), so the arms match the printed coats.
 import React from 'react';
-import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
-import { HISTORY_COMIC } from './worlds.tsx';
+import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 import { ENGRAVED, HUMANIST, isIndic } from './type.ts';
+
+/** The Cartoon History look. It is defined here, not in worlds.tsx: worlds imports Puppet and withArt from this file, so
+ *  importing back would be a cycle (newer Node refuses a cycle loaded through require: ERR_REQUIRE_CYCLE_MODULE). */
+export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'Cartoon History', fonts: { display: '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', text: '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', mono: '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace' },
+  palette: { ground: '#f3e6c8', ground2: '#e8d3a5', ink: '#1d1a17', paper: '#fffaf0', accent: '#d8432f', dim: '#8a7a5c' }, feel: { ease: 'overshoot', maxSpeed: 0.4 } };
 
 const SANS = HUMANIST;
 const C = { paper: '#f0e6cf', ink: '#2a2119', sea: '#a4c8cc', seaLine: '#7fa7ad', sideA: '#5f8fcf', sideB: '#c9874a', n1: '#c8b98c', n2: '#a9b494', caption: '#f6e8bf', pin: '#d6ae55', table: '#76665a', card: '#fbf4e2', skin: '#e2b48c', grey: '#b9b2a2' };
