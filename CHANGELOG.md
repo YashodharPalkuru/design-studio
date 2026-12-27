@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.15 (2026-12-27)
+
+@studio/video-core 0.33.15.
+
+Also released: @studio/video-math 0.33.15, @studio/video-geo 0.33.15.
+
+### Changed
+- Metro Map camera follows long callouts; callout sub line floors at 44 px
+
 ## video 0.33.14 (2026-12-27)
 
 @studio/video-core 0.33.14.
