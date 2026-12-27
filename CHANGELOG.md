@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.14 (2026-12-27)
+
+@studio/video-core 0.33.14.
+
+Also released: @studio/video-math 0.33.14, @studio/video-geo 0.33.14.
+
+### Changed
+- Silhouette Beat count title and Secret Agent stamp set solid for Indic text
+
 ## video 0.33.13 (2026-12-27)
 
 @studio/video-core 0.33.13.
