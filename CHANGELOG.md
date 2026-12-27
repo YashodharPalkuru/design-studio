@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.11 (2026-12-27)
+
+@studio/video-core 0.33.11.
+
+Also released: @studio/video-math 0.33.11, @studio/video-geo 0.33.11.
+
+### Changed
+- History Comic: the layered place name prints at 96 px on a wider measure, so a long one stays readable
+
 ## video 0.33.10 (2026-12-27)
 
 @studio/video-core 0.33.10.
