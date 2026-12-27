@@ -72,7 +72,7 @@ const Dossier: React.FC<SceneProps> = ({ palette, at = 0, title = 'SUBJECT: THE 
           {[0, 1, 2, 3].map((i) => <rect key={i} x={470} y={680 + i * 52} width={lerp(0, 900 - i * 140, ramp(t, 1.6 + i * 0.15, 0.4))} height={26} fill={p.ground} opacity={0.85} />)}
           {stamp > 0 && <g transform={`translate(1180 760) rotate(-14) scale(${lerp(2.2, 1, stamp)})`} opacity={stamp * 0.92}>
             <rect x={-300} y={-62} width={600} height={124} fill="none" stroke={p.accent} strokeWidth={10} />
-            <text textAnchor="middle" y={22} fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={solid(label, 6)} textLength={540} lengthAdjust="spacingAndGlyphs" fill={p.accent}>{label}</text>
+            <text textAnchor="middle" y={22} fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={solid(label, 6)} textLength={isIndic(label) ? undefined : 540} lengthAdjust={isIndic(label) ? undefined : 'spacingAndGlyphs'} fill={p.accent}>{label}</text>
           </g>}
         </g>
       </Cam>
@@ -289,7 +289,7 @@ const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0
         </g>;
       })}
       <text x={W / 2} y={H * 0.86} textAnchor="middle" dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={110} fill={p.ground}>{shown}</text>
-      <text x={W / 2} y={H * 0.16} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={10} fill={p.ink} opacity={ramp(t, 0.1, 0.3)}>{title}</text>
+      <text x={W / 2} y={H * 0.16} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={solid(title, 10)} fill={p.ink} opacity={ramp(t, 0.1, 0.3)}>{title}</text>
     </Stage>
   );
 };
