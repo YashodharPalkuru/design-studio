@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.18 (2026-12-27)
+
+@studio/video-core 0.33.18.
+
+Also released: @studio/video-math 0.33.18, @studio/video-geo 0.33.18.
+
+### Changed
+- Manga Action Telugu sound effects slam whole words; Maths Scope long sub lines wrap at a 42 px floor
+
 ## video 0.33.17 (2026-12-27)
 
 @studio/video-core 0.33.17.
