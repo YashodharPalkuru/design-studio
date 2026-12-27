@@ -4,7 +4,7 @@
 // the next beat. Type is cream, left-aligned on the dark water, one word per beat with a ripple under it.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
+import { W, H, back, clamp, easeOut, inOut, lerp, ramp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { SILHOUETTE_BEAT } from './titles.tsx';
 import { SANS, blob, fit, glyphs, mix, ramp3, solid } from './type.ts';
 
@@ -354,7 +354,59 @@ const LineAcrossSun: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE WAL
   );
 };
 
+/** A satellite as a silhouette: a body, two panel wings and a dish, drawn about its centre at scale `s`. */
+const Satellite: React.FC<{ x: number; y: number; s: number; rot: number; fill: string }> = ({ x, y, s, rot, fill }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} fill={fill}>
+    <rect x={-26} y={-30} width={52} height={60} rx={6} />
+    {[-1, 1].map((d) => <g key={d}><rect x={d > 0 ? 26 : -40} y={-4} width={14} height={8} /><rect x={d > 0 ? 40 : -150} y={-24} width={110} height={48} rx={3} /></g>)}
+    <path d="M -18 -30 L 0 -58 L 18 -30 Z" /><circle cx={0} cy={-62} r={7} />
+  </g>
+);
+
+/** Counting to a number, one on each beat: the things counted appear one by one across the evening sky, each with a
+ *  glint, while a figure on the water points them out; the count lands as a large cream numeral on the dark water. */
+const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0.45], title = 'SATELLITES NEEDED' }) => {
+  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette);
+  const n = Math.max(1, Math.round(values[0] ?? 4)), beat = values[1] ?? 0.45, first = 0.5;
+  const shown = clamp(Math.floor((t - first) / beat) + 1, 0, n), done = first + (n - 1) * beat;
+  const hz = 700, base = hz + 80, sun = { x: 980, y: 640 + t * 10, r: 300 };
+  // the counted things sit on a shallow arc across the sky, spaced to fit however many there are, and drift west slowly
+  // (left of the figure's reach, and low enough that the middle ones cross the sun's disc and read hardest)
+  const span = Math.min(1080, 320 * (n - 1)), sz = n === 1 ? 0.95 : Math.min(0.95, span / (n - 1) / 360), right = 1290;
+  const at_ = (i: number) => { const u = n === 1 ? 0.5 : i / (n - 1); return [(n === 1 ? 980 : right - span + u * span) - t * 6, 430 - Math.sin(u * Math.PI) * 130 + (i % 2) * 24]; };
+  const fx = 1560, pointed = shown > 0 ? at_(shown - 1) : at_(0);
+  // the figure lifts its arm to the newest one on each beat and settles back between, then holds both arms up at the total
+  const since = shown > 0 ? t - (first + (shown - 1) * beat) : 0;
+  const pose = t >= done + 0.3 ? mixPose(POSES.pointUp, POSES.armsUp, back((t - done - 0.3) / 0.25)) : shown > 0 ? mixPose(POSES.stand, POSES.pointUp, back(since / 0.16)) : POSES.stand;
+  const cam = { x: W / 2 + lerp(0, 40, inOut(t / 4)), y: H / 2 - lerp(0, 20, inOut(t / 4)), z: lerp(1, 1.06, inOut(t / 4)) };
+  const sz2 = fit(String(n), 260, 600, 0.6), ts = fit(title, 64, 1150, 0.55);
+  return (
+    <AbsoluteFill>
+      <World id="scn" p={p} ph={0.45 + 0.3 * clamp(t / 5)} sun={sun} hz={hz} T={t} cam={cam}
+        figs={[{ base, node: <Person x={fx} y={base} h={430} fill={p.ink} pose={pose} flip front={0.4} gear={{ hat: 'cap' }} lift={0} /> }]}
+        light={<>
+          {Array.from({ length: n }, (_, i) => {
+            const on = first + i * beat, u = (t - on) / 0.18; if (t < on) return null;
+            const [x, y] = at_(i), sc = sz * (0.6 + 0.4 * back(clamp(u)));
+            return <g key={i}>
+              <Satellite x={x} y={y} s={sc} rot={-14 + (i % 3) * 9 + Math.sin(t * 0.6 + i) * 2} fill={p.ink} />
+              {/* a glint when it arrives: a four-point star of sunlight on its panel */}
+              {u < 2.2 && <g opacity={clamp(1 - u / 2.2)} transform={`translate(${x + 60 * sz} ${y - 12 * sz})`}><path d={`M 0 ${-46 * sz} L ${6 * sz} 0 L 0 ${46 * sz} L ${-6 * sz} 0 Z M ${-46 * sz} 0 L 0 ${6 * sz} L ${46 * sz} 0 L 0 ${-6 * sz} Z`} fill={p.paper} /></g>}
+            </g>;
+          })}
+          {Array.from({ length: shown }, (_, i) => <Ripple key={i} x={fx} y={base + 4} age={t - first - i * beat} s={0.8} c={p.paper} />)}
+          {shown > 0 && t < done + 0.6 && <line x1={fx - 60} y1={base - 400} x2={pointed[0]} y2={pointed[1]} stroke={p.paper} strokeWidth={2} strokeDasharray="4 14" opacity={0.35 * clamp(1 - since / 0.4)} />}
+        </>} />
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        {shown > 0 && <text x={110} y={1000} fontFamily={SANS} fontWeight={700} fontSize={sz2} fill={p.paper} transform={`translate(110 1000) scale(0.86 ${0.9 + 0.1 * back(clamp(since / 0.14))}) translate(-110 -1000)`}>{shown}</text>}
+        <text x={116} y={1000 - sz2 * 0.78} fontFamily={SANS} fontWeight={700} fontSize={ts} letterSpacing={solid(title, 4)} fill={p.paper} opacity={ramp(t, 0.1, 0.3) * 0.92}>{title}</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const SILHOUETTE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'silhouette-beat/silhouette-count': SilhouetteCount,
   'silhouette-beat/beat-in-unison': BeatInUnison,
   'silhouette-beat/cascade': Cascade,
   'silhouette-beat/sky-freeze': SkyFreeze,

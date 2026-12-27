@@ -275,25 +275,6 @@ const SilhouetteWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'EVERY 
   );
 };
 
-const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0.45], title = 'SATELLITES NEEDED' }) => {
-  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette);
-  const n = values[0] ?? 4, beat = values[1] ?? 0.45, shown = Math.min(n, Math.floor(Math.max(0, t - 0.3) / beat) + 1);
-  return (
-    <Stage bg={p.ground2}>
-      <rect x={0} y={H * 0.72} width={W} height={H * 0.28} fill={p.ink} />
-      {Array.from({ length: n }, (_, i) => {
-        const on = i < shown ? ramp(t, 0.3 + i * beat, 0.18, back) : 0;
-        const gap = Math.min(460, 1700 / n), x = W / 2 + (i - (n - 1) / 2) * gap, sc = (gap / 380) * on;
-        return <g key={i} transform={`translate(${x} ${H * 0.42}) scale(${sc})`} fill={p.ink}>
-          <rect x={-40} y={-40} width={80} height={80} /><rect x={-170} y={-22} width={110} height={44} /><rect x={60} y={-22} width={110} height={44} /><rect x={-6} y={40} width={12} height={50} />
-        </g>;
-      })}
-      <text x={W / 2} y={H * 0.86} textAnchor="middle" dominantBaseline="central" fontFamily={GROT} fontWeight={700} fontSize={110} fill={p.ground}>{shown}</text>
-      <text x={W / 2} y={H * 0.16} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={64} letterSpacing={solid(title, 10)} fill={p.ink} opacity={ramp(t, 0.1, 0.3)}>{title}</text>
-    </Stage>
-  );
-};
-
 // ------------------------------------------------------------------ Print Scroll
 export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#16171b', paper: '#ede5cd', accent: '#c4332b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
@@ -574,7 +555,6 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
   'silhouette-beat/silhouette-walk': SilhouetteWalk,
-  'silhouette-beat/silhouette-count': SilhouetteCount,
   'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/press-reveal': PressReveal,
   'neon-sign/neon-title': NeonTitle,
