@@ -9,6 +9,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, HeroImage, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { MANGA_ACTION } from './worlds.tsx';
+import { measureText } from '@remotion/layout-utils';
 import { BOOK, DISPLAY, blob, fit, glyphs, isIndic, wrapWords } from './type.ts';
 
 // ---------------------------------------------------------------- tones, panels, lettering
@@ -61,12 +62,16 @@ const Focus: React.FC<{ cx: number; cy: number; r: number; t: number; p: Palette
 
 /** A sound effect slammed one letter (or Indic syllable) at a time: ink outline, wide paper stroke, ink fill. */
 const Slam: React.FC<{ text: string; x: number; y: number; size: number; t: number; on: number; p: Palette; rot?: number; red?: boolean }> = ({ text, x, y, size, t, on, p, rot = -8, red }) => {
-  const parts = isIndic(text) ? text.match(/(\P{M}\p{M}*(\u0C4D\P{M}\p{M}*)*)/gu) ?? [text] : [...text];
-  const ind = isIndic(text), adv = size * (ind ? 1.12 : 0.56), s = boil(t); // Indic clusters are wide: a fuller advance, a gentler tumble
+  // Latin slams letter by letter on a fixed advance. Telugu syllables differ too much in width for a fixed advance (it
+  // left gaps inside words and ran others together), so Indic slams a whole word at a time, each at its measured width.
+  const ind = isIndic(text), s = boil(t);
+  const parts = ind ? text.split(' ').filter(Boolean) : [...text];
+  const xs = ind ? (() => { const ws = parts.map((w) => measureText({ text: w, fontFamily: DISPLAY, fontWeight: '700', fontSize: size }).width), gap = size * 0.3; let cx = 0;
+    return ws.map((w) => { const m = cx + w / 2; cx += w + gap; return m; }); })() : parts.map((_, i) => i * size * 0.56);
   return <g transform={`translate(${x} ${y}) rotate(${rot})`}>{parts.map((c, i) => {
-    const u = (t - on - i * 0.07) / 0.16; if (u <= 0) return null;
+    const u = (t - on - i * (ind ? 0.14 : 0.07)) / 0.16; if (u <= 0) return null;
     const k = 1 + 0.5 * (1 - back(u)), jx = (rnd(i + s) - 0.5) * 4, jy = (rnd(i * 3 + s) - 0.5) * 4, r = (rnd(i * 11) - 0.5) * (ind ? 6 : 14);
-    return <g key={i} transform={`translate(${i * adv + jx} ${(i % 2 ? -size * 0.08 : 0) + jy}) rotate(${r}) scale(${k})`}>
+    return <g key={i} transform={`translate(${xs[i] + jx} ${(i % 2 ? -size * 0.08 : 0) + jy}) rotate(${r}) scale(${k})`}>
       {[[p.ink, size * 0.3], [p.paper, size * 0.17]].map(([c2, sw], j) => <text key={j} textAnchor="middle" dominantBaseline="central" fontFamily={DISPLAY} fontWeight={isIndic(text) ? 700 : 400} fontSize={size} stroke={c2 as string} strokeWidth={sw as number} strokeLinejoin="round" fill={c2 as string}>{c}</text>)}
       <text textAnchor="middle" dominantBaseline="central" fontFamily={DISPLAY} fontWeight={isIndic(text) ? 700 : 400} fontSize={size} fill={red ? p.accent : p.ink}>{c}</text>
     </g>; })}</g>;
@@ -83,7 +88,7 @@ const SlamFit: React.FC<{ text: string; x: number; y: number; big: number; max: 
     const ls = wrapWords(text, Math.ceil(glyphs(text) / n) + 1), sz = Math.min(...ls.map((l) => fit(l, big, room, k)));
     if (sz > size) { lines = ls; size = sz; } if (sz >= 72) break;
   }
-  const lead = size * (isIndic(text) ? 1.4 : 1.08), half = (lines.length - 1) / 2 * lead;
+  const lead = size * (isIndic(text) ? 1.62 : 1.08), half = (lines.length - 1) / 2 * lead;
   // the slam is rotated, so a line's far end rises by its width x sin(rot): the block sits low enough to keep it in frame
   const w = Math.max(...lines.map((l) => glyphs(l))) * size * (isIndic(text) ? 1.12 : 0.56), lift = Math.max(0, Math.sin((-(rest.rot ?? -8) * Math.PI) / 180) * w);
   const cy = clamp(y, 70 + half + size * 0.7 + (lines.length > 1 ? lift : 0), H - 90 - half - size * 0.7);
