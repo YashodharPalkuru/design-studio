@@ -354,6 +354,30 @@ const LineAcrossSun: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE WAL
   );
 };
 
+/** Walking on the beat: three figures cross the shallows at sunset, each step snapping in on the beat with a ripple
+ *  where the foot lands, while the title arrives one word per step on the dark water. */
+const SilhouetteWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'EVERY STEP IS A SIGNAL', values = [0.5] }) => {
+  const t = useT(at), p = usePalette(SILHOUETTE_BEAT, palette), beat = values[0] ?? 0.5;
+  const hz = 690, base = hz + 70, sun = { x: 1180, y: 620 + t * 12, r: 330 }, stride = 74;
+  // a step lands on each beat: the body travels in the first third of the beat and the legs snap to the next pose
+  const k = Math.floor(Math.max(0, t) / beat), u = (Math.max(0, t) - k * beat) / beat, prog = k + easeOut(clamp(u / 0.34));
+  const crew: Array<{ dx: number; h: number; gear: Gear }> = [{ dx: 0, h: 450, gear: { hat: 'pony' } }, { dx: -300, h: 410, gear: { hat: 'cap', bag: true } }, { dx: -560, h: 300, gear: { hat: 'bun', skirt: true } }];
+  const lead = 820 + prog * stride, cam = { x: W / 2 + prog * stride * 0.45, y: H / 2, z: lerp(1, 1.05, inOut(t / 5)) };
+  const words = title.split(' ').filter(Boolean);
+  const figs = crew.map((c, i) => {
+    const a = (k + i) % 2 ? POSES.walkA : POSES.walkB, b = (k + i) % 2 ? POSES.walkB : POSES.walkA;
+    return { base, node: <Person x={lead + c.dx} y={base} h={c.h} fill={p.ink} pose={alive(mixPose(b, a, back(clamp(u / 0.16))), u * beat, t, i)} gear={c.gear} lift={Math.sin(clamp(u / 0.34) * Math.PI) * 8} /> };
+  });
+  return (
+    <AbsoluteFill>
+      <World id="swk" p={p} ph={0.3 + 0.35 * clamp(t / 5)} sun={sun} hz={hz} T={t} figs={figs} cam={cam}
+        light={<>{crew.map((c, i) => Array.from({ length: k + 1 }, (_, j) => <Ripple key={`${i}-${j}`} x={820 + (j + 1) * stride + c.dx + 18} y={base + 4} age={t - j * beat - beat * 0.3} s={0.7} c={p.paper} />))}</>} />
+      {/* one word per step, but a long title quickens so its last word lands by 3 s, with the scene still to hold */}
+      <BeatWords words={words} t={t} at={0.3} beat={Math.min(beat, 2.7 / Math.max(1, words.length))} p={p} />
+    </AbsoluteFill>
+  );
+};
+
 /** A satellite as a silhouette: a body, two panel wings and a dish, drawn about its centre at scale `s`. */
 const Satellite: React.FC<{ x: number; y: number; s: number; rot: number; fill: string }> = ({ x, y, s, rot, fill }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} fill={fill}>
@@ -407,6 +431,7 @@ const SilhouetteCount: React.FC<SceneProps> = ({ palette, at = 0, values = [4, 0
 
 export const SILHOUETTE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'silhouette-beat/silhouette-count': SilhouetteCount,
+  'silhouette-beat/silhouette-walk': SilhouetteWalk,
   'silhouette-beat/beat-in-unison': BeatInUnison,
   'silhouette-beat/cascade': Cascade,
   'silhouette-beat/sky-freeze': SkyFreeze,
