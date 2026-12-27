@@ -358,7 +358,7 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
             })}
             <g transform={`translate(0 ${-(n - 1) * 14 * tilt})`}>
               <circle cx={cx} cy={cy} r={22} fill={C.paper} stroke={C.ink} strokeWidth={6} /><circle cx={cx} cy={cy} r={8} fill={C.ink} />
-              <Engraved text={title} x={cx} y={cy + 110} size={84} maxW={820} minK={1} />
+              <Engraved text={title} x={cx} y={cy + 110} size={96} maxW={1040} minK={1} />
             </g>
           </g>
         </g>
