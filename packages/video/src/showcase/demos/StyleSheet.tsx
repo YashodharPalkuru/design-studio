@@ -18,6 +18,8 @@ export const PREVIEW_PROPS: Record<string, () => SceneProps> = {
 /** Archive Desk previews: six NASA photographs of Goddard's rocket work (public/styles-preview/archive/CREDITS.md). */
 const ARCHIVE_SCANS = () => ({ images: ['msfc-9132833', 'msfc-9138033', 'gsfc-e002224', 'gsfc-e002225', 'gsfc-e002210', 'gsfc-e002202'].map((n) => staticFile(`styles-preview/archive/${n}.jpg`)) });
 for (const id of ['negative-develops', 'line-lights-up', 'two-records', 'table-index']) PREVIEW_PROPS[`archive-table/${id}`] = ARCHIVE_SCANS;
+// captions for the first three scans, from public/styles-preview/archive/CREDITS.md
+PREVIEW_PROPS['archive-table/photo-slide'] = () => ({ ...ARCHIVE_SCANS(), items: ['Auburn, March 1926', 'The rocket, Figure 1', 'Same day, filed 2017'] });
 /** Manga Action and History Comic previews: generated hero drawings (public/styles-preview/heroes/CREDITS.md). */
 const hero = (n: string) => staticFile(`styles-preview/heroes/${n}.png`);
 const MANGA_ART = () => ({ images: ['ready', 'windup', 'release', 'follow', 'sit', 'face'].map((n) => hero(`manga-${n}`)) });
