@@ -195,10 +195,10 @@ const RedLamp: React.FC<{ x: number; y: number; s: number; u: number; k: Ink }> 
   </g>
 );
 /** A carved board on a post: ink board, paper letters cut into it; `u` cuts the letters left to right. */
-const Board: React.FC<{ x: number; y: number; w: number; lines: { text: string; size: number }[]; k: Ink; u: number; id: string; post?: number }> = ({ x, y, w: want, lines: given, k, u, id, post = 260 }) => {
+const Board: React.FC<{ x: number; y: number; w: number; lines: { text: string; size: number }[]; k: Ink; u: number; id: string; post?: number; /** where it sits on screen, when a parallax layer moves it */ sx?: number }> = ({ x, y, w: want, lines: given, k, u, id, post = 260, sx = x }) => {
   // A board never runs off the frame: it is at most as wide as the space right of it, and each line fits inside
   // (shrunk a little, then broken into two) so a long title or a Telugu line is carved whole.
-  const w = Math.min(want, W - Math.max(0, x) - 80);
+  const w = Math.min(want, W - Math.max(0, sx) - 80);
   const lines = given.flatMap((l) => { const f = fitTitle(l.text, l.size, w - 56, { family: SERIF, weight: 700 }, l.size <= 64 ? 1 : 0.6); return f.lines.map((text) => ({ text, size: f.size })); });
   const h = lines.reduce((a, l) => a + l.size * 1.12, 0) + 56;
   return (
@@ -340,7 +340,9 @@ const SkyCarvedOpen: React.FC<SceneProps> = ({ palette, at = 0, title }) => {
   return (
     <Stage bg={k.ink}>
       <Valley k={k} t={t} id="psk" camX={camX} open={open} horizon={520} dense={0.45} seed={3} boat={{ x: 900 + t * 70, y: 818, s: 1.5 }} houses={4} ghat pineX={1720} sun={{ x: 1180, y: 300 - 110 * easeOut(clamp((t - 1.2) / 3.5)), u: clamp((t - 1.2) / 1.2) }} />
-      {title && <Board k={k} id="psk-b" x={180 - camX * 1.35} y={600} w={Math.max(380, title.length * 30)} lines={[{ text: title, size: 64 }]} u={ramp(t, 3.6, 1.0, (u) => u)} post={300} />}
+      {/* the board rides the foreground layer (which moves 1.35x the camera), so it is placed against that: on screen it
+          drifts left a little as the camera glides instead of racing off the frame */}
+      {title && <Board k={k} id="psk-b" x={180 + camX * 1.15} sx={180 - camX * 0.2} y={600} w={Math.max(380, title.length * 30)} lines={[{ text: title, size: 64 }]} u={ramp(t, 3.6, 1.0, (u) => u)} post={300} />}
     </Stage>
   );
 };
@@ -357,7 +359,7 @@ const OneRedWaking: React.FC<SceneProps> = ({ palette, at = 0, title = '108', su
     <Stage bg={k.ink}>
       <Valley k={k} t={t} id="prw" camX={camX} horizon={420} dense={0.35} seed={7} ghat
         extraMid={pts.map((p, i) => <RedLamp key={i} x={p.x} y={p.y} s={p.s} u={(t - (1.4 + i * gapS)) / 0.3} k={k} />)}
-        extraFg={<Board k={k} id="prw-b" x={210} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt - 0.1, 0.6, (u) => u)} post={380} />} />
+        extraFg={<Board k={k} id="prw-b" x={210 + camX * 1.15} sx={210 - camX * 0.2} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt - 0.1, 0.6, (u) => u)} post={380} />} />
     </Stage>
   );
 };
