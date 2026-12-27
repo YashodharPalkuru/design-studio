@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.20 (2026-12-27)
+
+@studio/video-core 0.33.20.
+
+Also released: @studio/video-math 0.33.20, @studio/video-geo 0.33.20.
+
+### Changed
+- Print Scroll carved boards placed against the foreground parallax
+
 ## video 0.33.19 (2026-12-27)
 
 @studio/video-core 0.33.19.
