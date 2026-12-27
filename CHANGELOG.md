@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.12 (2026-12-27)
+
+@studio/video-core 0.33.12.
+
+Also released: @studio/video-math 0.33.12, @studio/video-geo 0.33.12.
+
+### Changed
+- History Comic: its look is defined in history-comic.tsx, ending the last import cycle in the kit (newer Node refused it)
+
 ## video 0.33.11 (2026-12-27)
 
 @studio/video-core 0.33.11.
