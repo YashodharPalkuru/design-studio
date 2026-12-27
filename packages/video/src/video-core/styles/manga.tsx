@@ -191,11 +191,11 @@ const Form: React.FC<{ ds: string[]; fill: string; p: Palette; sw?: number }> = 
 );
 
 /** The red ball (the one spot colour) with its seam. */
-const Ball: React.FC<{ x: number; y: number; r: number; p: Palette; streak?: number }> = ({ x, y, r, p, streak = 0 }) => (
+const Ball: React.FC<{ x: number; y: number; r: number; p: Palette; streak?: number; /** seam turn, degrees */ spin?: number }> = ({ x, y, r, p, streak = 0, spin = 0 }) => (
   <g>
     {streak > 0 && [0, 1, 2].map((i) => <path key={i} d={`M ${x - r * 0.3} ${y - r * 0.7 + i * r * 0.7} L ${x - r * 0.3 - streak * (0.6 + 0.2 * i)} ${y - r * 0.5 + i * r * 0.5}`} stroke={p.accent} strokeWidth={r * 0.22} strokeLinecap="round" opacity={0.85} />)}
     <circle cx={x} cy={y} r={r} fill={p.accent} stroke={p.ink} strokeWidth={Math.max(4, r * 0.12)} />
-    <path d={`M ${x - r * 0.35} ${y - r * 0.92} Q ${x + r * 0.25} ${y} ${x - r * 0.35} ${y + r * 0.92}`} fill="none" stroke={p.paper} strokeWidth={r * 0.1} strokeDasharray={`${r * 0.12} ${r * 0.1}`} />
+    <path d={`M ${x - r * 0.35} ${y - r * 0.92} Q ${x + r * 0.25} ${y} ${x - r * 0.35} ${y + r * 0.92}`} fill="none" stroke={p.paper} strokeWidth={r * 0.1} strokeDasharray={`${r * 0.12} ${r * 0.1}`} transform={spin ? `rotate(${spin % 360} ${x} ${y})` : undefined} />
     <circle cx={x + r * 0.35} cy={y - r * 0.4} r={r * 0.2} fill={p.paper} opacity={0.9} />
   </g>
 );
@@ -268,8 +268,14 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
   const X0 = 90, Y0 = 175, X1 = 1830, Y1 = 1000, g = 22;
   const step = t < 0.3 + beat ? 0 : t < 0.3 + beat * 2 ? 1 : t < 0.3 + beat * 3 ? 2 : 3, n = [1, 2, 4, 8][step], cols = [1, 2, 2, 4][step], rows = n / cols;
   const cw = (X1 - X0 - g * (cols - 1)) / cols, ch = (Y1 - Y0 - g * (rows - 1)) / rows, on = step === 0 ? 0 : 0.3 + beat * step;
+  // after the ball is out of the page, the hold keeps going: the page leans in toward the last cell while the ball keeps
+  // coming at the reader, spinning, so the last seconds read as follow-through rather than a still
+  const landed = 0.3 + beat * 3 + 0.45 + 8 * 0.125 + 0.55, hold = inOut(clamp((t - landed) / 2.2));
+  const push = 1 + 0.01 * t + 0.07 * hold, pcx = lerp(W / 2, 1090, hold), pcy = lerp(H / 2, 575, hold);
+  // the narration box is pinned to the frame, not the page, so the lean never crops it
+  const pin = (sx: number, sy: number) => [pcx + (sx - W / 2) / push, pcy + (sy - H / 2) / push] as const, [nx, ny] = pin(X0, 62);
   return (
-    <Page p={p} push={1 + 0.01 * t}>
+    <Page p={p} push={push} cx={pcx} cy={pcy}>
       {Array.from({ length: n }, (_, i) => {
         const c = i % cols, r = Math.floor(i / cols), x = X0 + c * (cw + g), y = Y0 + r * (ch + g), sl = cols > 1 ? 14 : 0;
         const k = n === 1 ? 0 : Math.round((i * 7) / (n - 1)), pose = THROW[k], fresh = step > 0 && (n === 2 ? i === 1 : i % 2 === 1 || n === 2);
@@ -289,13 +295,14 @@ const PanelBurst: React.FC<SceneProps> = ({ palette, at = 0, title = 'SWISH', su
         const t3 = 0.3 + beat * 3 + 0.45, h = Math.floor((t - t3) / 0.125); if (h < 0) return null;
         const c8 = (X1 - X0 - g * 3) / 4, r8 = (Y1 - Y0 - g) / 2, cell = (i: number) => [X0 + (i % 4) * (c8 + g), Y0 + Math.floor(i / 4) * (r8 + g)] as const;
         const out = clamp((t - t3 - 8 * 0.125) / 0.55), [lx, ly] = cell(7), fh = Math.min(r8 * 0.95, c8 * 1.4);
-        const bx0 = lx + c8 * 0.98, by0 = ly + r8 * 0.4, bx = lerp(bx0, W - 230, easeOut(out)), by = lerp(by0, 105, easeOut(out)), br = Math.max(16, fh * 0.045) * lerp(1, 3.2, easeOut(out));
+        const bx0 = lx + c8 * 0.98, by0 = ly + r8 * 0.4, bx = lerp(lerp(bx0, W - 230, easeOut(out)), W - 330, hold), by = lerp(lerp(by0, 105, easeOut(out)), 215, hold);
+        const br = Math.max(16, fh * 0.045) * lerp(1, 3.2, easeOut(out)) * lerp(1, 1.5, hold), spin = Math.max(0, t - t3 - 8 * 0.125) * 540;
         return <g>
           {h < 8 && (() => { const [x, y] = cell(h); return <rect x={x - 6} y={y - 6} width={c8 + 12} height={r8 + 12} fill="none" stroke={p.accent} strokeWidth={10} />; })()}
-          {out > 0 && <Ball x={bx} y={by} r={br} p={p} streak={lerp(260, 120, out)} />}
+          {out > 0 && <Ball x={bx} y={by} r={br} p={p} spin={spin} streak={lerp(lerp(260, 120, out), 200, hold) * (0.85 + 0.15 * Math.sin(t * 30))} />}
         </g>;
       })()}
-      <Narr text={sub} x={X0} y={62} t={t} on={0.3 + beat * 3 + 0.3} p={p} />
+      <Narr text={sub} x={nx} y={ny} t={t} on={0.3 + beat * 3 + 0.3} p={p} size={44 / push} max={700 / push} />
       <SlamFit text={title} x={1320} y={Y1 - 120} big={150} max={700} t={t} on={0.3 + beat * 3 + 0.15} p={p} />
     </Page>
   );
