@@ -5,7 +5,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { continueRender, delayRender } from 'remotion';
 
-export type LintBox = { text: string; x: number; y: number; w: number; h: number; size: number; group: string; rot?: number; /** share of the box inside every clip-path around it (1: not clipped) */ clip?: number };
+export type LintBox = { text: string; x: number; y: number; w: number; h: number; size: number; group: string; rot?: number; /** share of the box inside every clip-path around it (1: not clipped) */ clip?: number; /** letter spacing as a share of the font size */ track?: number; /** the whole string (text is cut to 40 characters) */ full?: string };
 
 /** The share of a text box left showing by the url(#id) clip paths around it: a card that clips its own title cuts it
  *  the same as the frame edge would. A clip's shapes are measured in the space of the element it is set on. */
@@ -56,8 +56,9 @@ export const TextLint: React.FC<{ children: React.ReactNode }> = ({ children }) 
           const s = (t.textContent ?? '').trim(); if (!s || visible(t) < 0.35 || t.closest('[data-lint="backdrop"]')) return;
           const m = (t as SVGGraphicsElement).getScreenCTM(); if (!m || m.d < 0) return;
           const r = t.getBoundingClientRect(); if (!r.width || !r.height) return;
-          const size = parseFloat(getComputedStyle(t).fontSize || '0') * Math.hypot(m.b, m.d) * k;
-          out.push({ text: s.slice(0, 40), x: (r.left - base.left) * k, y: (r.top - base.top) * k, w: r.width * k, h: r.height * k, size, group: t.parentElement?.closest('g[id],svg')?.id ?? '', rot: Math.atan2(m.b, m.a), clip: clipShare(t, r) });
+          const tcs = getComputedStyle(t), fs = parseFloat(tcs.fontSize || '0'), size = fs * Math.hypot(m.b, m.d) * k;
+          const track = fs ? (parseFloat(tcs.letterSpacing) || 0) / fs : 0;
+          out.push({ text: s.slice(0, 40), x: (r.left - base.left) * k, y: (r.top - base.top) * k, w: r.width * k, h: r.height * k, size, group: t.parentElement?.closest('g[id],svg')?.id ?? '', rot: Math.atan2(m.b, m.a), clip: clipShare(t, r), track, full: s.slice(0, 200) });
         });
         // HTML text inside foreignObject: the innermost elements that hold text directly.
         root.querySelectorAll('foreignObject div, foreignObject span').forEach((d) => {

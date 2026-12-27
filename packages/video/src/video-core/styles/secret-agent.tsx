@@ -8,6 +8,7 @@
 //   title-assembly   paper pieces fly back along a 30-degree grid and lock one per beat; the hero locks in last
 import React from 'react';
 import { W, H, Stage, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { solid } from './type.ts';
 import { SECRET_AGENT } from './titles.tsx';
 
 const GOTHIC = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif';
@@ -151,7 +152,7 @@ const WordSkyline: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE VAULT
         {/* the thing everyone is after: a warm case on the last roof */}
         <Piece k={2}><g transform={`translate(${x0 + width - 70} ${roof - 2})`}><rect x={-40} y={-56} width={80} height={56} rx={6} fill={SA.ink} /><rect x={-34} y={-50} width={68} height={44} rx={4} fill={SA.warm} /><path d="M -14 -56 L -14 -70 L 14 -70 L 14 -56" stroke={SA.ink} strokeWidth={8} fill="none" /></g></Piece>
         {t > 1.9 && <Piece k={1}><Agent x={hx} y={roof + 4} s={0.42} phase={tw * 2} scarf={hot} gap={SA.paper} t={tw} /></Piece>}
-        <Piece k={0}><text x={W / 2} y={gy + 120} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={64} letterSpacing={10} fill={SA.paper} opacity={clamp((t - 0.8) / 0.3)}>{sub}</text></Piece>
+        <Piece k={0}><text x={W / 2} y={gy + 120} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={64} letterSpacing={solid(sub, 10)} fill={SA.paper} opacity={clamp((t - 0.8) / 0.3)}>{sub}</text></Piece>
         {/* through the counter: the next location, dark ground and a lit window */}
         {truck > 0.5 && <g opacity={clamp((truck - 0.5) * 4)}><circle cx={lx} cy={ly} r={size * 0.06} fill={SA.dark} /></g>}
       </g>
@@ -213,7 +214,7 @@ const StopTime: React.FC<SceneProps> = ({ palette, at = 0, title = '3 MINUTES', 
       {slap > 0 && <g transform={`translate(${W / 2} 250) rotate(-5) scale(${lerp(1.25, 1, slap)})`}>{(() => { const ts = Math.min(220, (220 * (W - 320)) / Math.max(1, cutWordWidth(title, 220))), ss = Math.max(40, Math.min(56, (56 * (W - 360)) / Math.max(1, sub.length * 38))), sw = (sub.length * 38 * ss) / 56; return <>
         <Piece k={1}><rect x={-cutWordWidth(title, ts) / 2 - 50} y={-210 * ts / 220} width={cutWordWidth(title, ts) + 100} height={250 * ts / 220} fill={SA.ink} /></Piece>
         <CutWord text={title} x={0} y={0} size={ts} fill={SA.warm} gap={SA.ink} anchor="middle" seed={9} />
-        <Piece k={2}><rect x={-sw / 2 - 34} y={50} width={sw + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={ss} letterSpacing={4} fill={SA.ink}>{sub}</text></Piece>
+        <Piece k={2}><rect x={-sw / 2 - 34} y={50} width={sw + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={ss} letterSpacing={solid(sub, 4)} fill={SA.ink}>{sub}</text></Piece>
       </>; })()}</g>}
     </Stage>
   );
@@ -239,7 +240,7 @@ const TitleAssembly: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEY
       {(() => { const f = fly(1); return f.u > 0 && <Piece k={1} transform={`translate(${f.dx} ${f.dy})`}><circle cx={1530} cy={430} r={250} fill={SA.dark} /></Piece>; })()}
       {(() => { const f = fly(2); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d="M 1250 880 L 1820 860 L 1830 900 L 1240 920 Z" fill={SA.ink} /></Piece>; })()}
       {lines.map((l, i) => { const f = fly(3 + i, 1800); return f.u > 0 && <g key={i} transform={`translate(${f.dx} ${f.dy})`}><CutWord text={l} x={150} y={top + i * (size * 0.98)} size={size} fill={SA.ink} gap={SA.paper} seed={3 + i * 11} /></g>; })}
-      {(() => { const f = fly(3 + lines.length); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d={`M 150 ${subY + 20} L ${150 + subW} ${subY + 10} L ${150 + subW + 14} ${subY + 104} L 156 ${subY + 110} Z`} fill={SA.ink} /><text x={186} y={subY + 82} fontFamily={GOTHIC} fontWeight={600} fontSize={58} letterSpacing={6} fill={SA.paper}>{sub}</text></Piece>; })()}
+      {(() => { const f = fly(3 + lines.length); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d={`M 150 ${subY + 20} L ${150 + subW} ${subY + 10} L ${150 + subW + 14} ${subY + 104} L 156 ${subY + 110} Z`} fill={SA.ink} /><text x={186} y={subY + 82} fontFamily={GOTHIC} fontWeight={600} fontSize={58} letterSpacing={solid(sub, 6)} fill={SA.paper}>{sub}</text></Piece>; })()}
       {hu > 0 && <Piece k={1} transform={`translate(${-he * 1200 * 0.866} ${he * 1200 * 0.5})`}>
         <Agent x={1530} y={872} s={1.12} run={false} scarf={hot} gap={SA.paper} t={t} />
         <g transform="translate(1590 640) rotate(-20)"><circle r={22} fill={SA.ink} /><circle r={16} fill={SA.warm} /><circle r={7} fill={SA.ink} /><path d="M 18 -6 L 80 -6 L 80 6 L 70 6 L 70 18 L 60 18 L 60 6 L 18 6 Z" fill={SA.warm} stroke={SA.ink} strokeWidth={4} /></g>

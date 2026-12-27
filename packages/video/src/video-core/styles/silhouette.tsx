@@ -6,7 +6,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, back, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type Palette, type SceneProps } from './shared.tsx';
 import { SILHOUETTE_BEAT } from './titles.tsx';
-import { SANS, blob, fit, glyphs, mix, ramp3 } from './type.ts';
+import { SANS, blob, fit, glyphs, mix, ramp3, solid } from './type.ts';
 
 // ---------------------------------------------------------------- sky and water
 
@@ -256,7 +256,7 @@ const BeatWords: React.FC<{ words: string[]; t: number; at: number; beat: number
       <text x={x} y={y} fontFamily={SANS} fontWeight={700} fontSize={s} fill={p.paper} transform={`translate(${x} ${y}) scale(0.86 1) translate(${-x} ${-y})`}>
         {words.map((w, i) => { const on = at + i * beat, u = (t - on) / 0.14; return <tspan key={i} opacity={t < on ? 0 : 1} style={{ fontSize: s * (t < on ? 1 : 0.92 + 0.08 * back(u)) }}>{(i ? ' ' : '') + w}</tspan>; })}
       </text>
-      {sub && subAt !== undefined && t > subAt && <text x={x + 4} y={y + 74} fontFamily={SANS} fontWeight={500} fontSize={48} letterSpacing={3} fill={p.paper} opacity={0.9}
+      {sub && subAt !== undefined && t > subAt && <text x={x + 4} y={y + 74} fontFamily={SANS} fontWeight={500} fontSize={48} letterSpacing={solid(sub, 3)} fill={p.paper} opacity={0.9}
         style={{ clipPath: `inset(0 ${100 - clamp((t - subAt) / 0.4) * 100}% 0 0)` }}>{sub}</text>}
     </svg>
   );
@@ -324,7 +324,7 @@ const SkyFreeze: React.FC<SceneProps> = ({ palette, at = 0, title = 'RECORD', su
           <Drops x={300 + take * 290 + 60} y={base} age={t - take} n={34} seed={99} s={1.1} c={p.paper} /></>} />
       {frozen && <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         <text x={110} y={930} fontFamily={SANS} fontWeight={700} fontSize={fit(title, 150, 1100, 0.5)} fill={p.paper} transform={`translate(110 930) scale(0.86 ${0.9 + 0.1 * back((tt - hit) / 0.14)}) translate(-110 -930)`}>{title}</text>
-        <text x={114} y={1004} fontFamily={SANS} fontWeight={500} fontSize={48} letterSpacing={3} fill={p.paper} style={{ clipPath: `inset(0 ${100 - clamp((tt - hit - 0.6) / 0.5) * 100}% 0 0)` }}>{sub}</text>
+        <text x={114} y={1004} fontFamily={SANS} fontWeight={500} fontSize={48} letterSpacing={solid(sub, 3)} fill={p.paper} style={{ clipPath: `inset(0 ${100 - clamp((tt - hit - 0.6) / 0.5) * 100}% 0 0)` }}>{sub}</text>
       </svg>}
     </AbsoluteFill>
   );
