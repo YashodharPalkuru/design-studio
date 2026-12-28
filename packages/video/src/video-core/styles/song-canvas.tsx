@@ -71,12 +71,14 @@ export const Letters: React.FC<{ children: React.ReactNode }> = ({ children }) =
 /** The line of the song's words being sung, low in the picture. It stays until the next one comes. Inside <Letters>. */
 export const Lyric: React.FC<{ song: Song; t: number; x?: number; y?: number; room?: number }> = ({ song, t, x = W / 2, y = 918, room = W - 200 }) => {
   const l = song.lyrics?.find((p) => t >= p.from && t < p.to); if (!l) return null;
-  const te = song.letters !== 'en' && l.te, big = te || l.en, small = te && song.letters !== 'te' ? l.en : '', size = Math.min(te ? 108 : 84, (room / Math.max(1, [...big].length)) * 1.7);
+  const te = song.letters !== 'en' && l.te, big = te || l.en, small = te && song.letters !== 'te' ? l.en : '', long = [...big].length;
+  // a sung line is large; a spoken sentence is a caption (Telugu signs share a letter's width, so its lines run shorter than they count)
+  const size = Math.min(te ? (long > 20 ? 70 : 108) : 84, (room / Math.max(1, long)) * (te ? 2.3 : 1.7));
   const op = clamp((t - l.from) / 0.35) * clamp((l.to - t) / 0.2), edge = { stroke: 'rgba(18,8,30,.8)', strokeLinejoin: 'round' as const, paintOrder: 'stroke' as const };
   return (
     <g opacity={op}>
       <text x={x} y={y} textAnchor="middle" fontFamily={te ? TE : EN} fontSize={size} fill="#fff6e2" strokeWidth={14} {...edge}>{big}</text>
-      {small && <text x={x} y={y + 78} textAnchor="middle" fontFamily={EN} fontSize={50} fill="#ffd9a0" strokeWidth={10} {...edge}>{small}</text>}
+      {small && <text x={x} y={y + 78} textAnchor="middle" fontFamily={EN} fontSize={Math.min(50, Math.max(40, size * 0.8))} fill="#ffd9a0" strokeWidth={10} {...edge}>{small}</text>}
     </g>
   );
 };
