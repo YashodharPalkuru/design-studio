@@ -355,8 +355,11 @@ const ScopeWave: React.FC<SceneProps> = ({ palette, at = 0, values = [1, 3], tit
         return <g opacity={on}>
           <line x1={cxp} x2={cxp} y1={110} y2={970} stroke={p.accent} strokeWidth={2} strokeDasharray="10 8" />
           <circle cx={cxp} cy={cy} r={12} fill={p.accent} filter="url(#sc-p)" />
-          <rect x={cxp + 24} y={cy - 32} width={250} height={60} rx={6} fill={p.ground} opacity={0.85} />
-          <text x={cxp + 40} y={cy + 12} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent}>{`y ${(-Math.sin(ph) >= 0 ? '−' : '+')}${Math.abs(Math.sin(ph)).toFixed(2)}`}</text>
+          {/* the reading sits right of the cursor until the cursor reaches the readout box's column; from there it sits
+              left, so it never runs under the box and never jumps sides with each crest */}
+          {(() => { const flip = cxp + 24 + 250 > 1320, tx = flip ? cxp - 24 - 250 : cxp + 24; return <>
+          <rect x={tx} y={cy - 32} width={250} height={60} rx={6} fill={p.ground} opacity={0.85} />
+          <text x={tx + 16} y={cy + 12} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.accent}>{`y ${(-Math.sin(ph) >= 0 ? '−' : '+')}${Math.abs(Math.sin(ph)).toFixed(2)}`}</text></>; })()}
         </g>; })()}
       <g fontFamily={MONO} fontSize={40} fill={p.ink} opacity={ramp(t, 0.4, 0.4)}>
         <rect x={1330} y={130} width={410} height={176} rx={10} fill={p.ground} opacity={0.8} />
