@@ -372,7 +372,64 @@ const ChapterCard: React.FC<SceneProps> = ({ at: a = 0, label = 'Chapter one', t
   );
 };
 
+/** Where a world point lands on screen for the Cam rig (same azimuth, elevation, distance, target, lens). */
+const project = (pt: [number, number, number], c: { az: number; elev: number; dist: number; target: [number, number, number]; fov?: number }) => {
+  const cam = new THREE.PerspectiveCamera(c.fov ?? 22, W / H, 1, 400), a = (c.az * Math.PI) / 180, e = (Math.max(28, c.elev) * Math.PI) / 180;
+  cam.position.set(c.target[0] + Math.sin(a) * Math.cos(e) * c.dist, c.target[1] + Math.sin(e) * c.dist, c.target[2] + Math.cos(a) * Math.cos(e) * c.dist); cam.lookAt(...c.target); cam.updateMatrixWorld();
+  const v = new THREE.Vector3(...pt).project(cam); return [((v.x + 1) / 2) * W, ((1 - v.y) / 2) * H] as [number, number];
+};
+/** A small plate in the interface metal: the chapter or place name, in the engraved capitals. */
+const Plate: React.FC<{ text: string; x: number; y: number; u: number; anchor?: 'left' | 'centre'; size?: number }> = ({ text, x, y, u, anchor = 'left', size = 40 }) => u <= 0 ? null : (
+  <div style={{ position: 'absolute', left: x, top: y, transform: `${anchor === 'centre' ? 'translate(-50%, -100%) ' : ''}scale(${0.9 + 0.1 * clamp(u)})`, transformOrigin: anchor === 'centre' ? '50% 100%' : '0 0', opacity: clamp(u * 2), padding: '6px 22px', background: P.plate, border: `3px solid ${P.metal}`, boxShadow: '0 0 0 2px #000', fontFamily: CAPS, fontWeight: 700, fontSize: size, letterSpacing: solid(text, 4), color: P.metal, whiteSpace: 'nowrap' }}>{text.toUpperCase()}</div>
+);
+
+/** pixel-walk: dusk on the lane; a father and his son walk it together toward the temple, the camera low and riding
+ *  beside them, lamps and windows warm as they pass; the chapter plate at the corner, the boy's line in the dialogue box. */
+const PixelWalk: React.FC<SceneProps> = ({ at: a = 0, title = 'Chapter 1', sub = 'The road to the old mill', label = 'Ravi' }) => {
+  const t = useT(a), x = lerp(-7.5, 3.6, clamp(t / 6)), frame = [1, 2, 3, 2][Math.floor(t * 8) % 4], az = lerp(-16, -6, inOut(t / 6));
+  return (
+    <Set bg="#2a2a4a" focus={0.52} overlay={<><Plate text={title} x={110} y={86} u={ramp(t, 0.3, 0.4)} /><Dialogue name={label} text={sub} t={t} at={1.6} dur={1.6} /></>}>
+      <Cam az={az} elev={47} dist={19} target={[x + 1.4, 0.8, -0.4]} />
+      <Atmos fog="#3a3458" near={14} far={46} />
+      <Moon level={0.85} dusk={0.7} />
+      <Lane t={t} lit={(i) => [0.7, 0, 0.8, 0.5, 0, 0.9, 0.6, 0][i] ?? 0} lamp={(i) => clamp((x - LAMPS[i][0] + 3) / 1.2)} temple={0.8} camYaw={yawOf(az)} />
+      <Sprite tex={fig('n', NANNA, frame)} pos={[x, 0, -1.0]} h={2.1} yaw={yawOf(az)} lift={[0, 0.04, 0, 0.04][Math.floor(t * 8) % 4]} />
+      <Sprite tex={fig('k', KID, [2, 3, 2, 1][Math.floor(t * 8) % 4])} pos={[x - 0.9, 0, -0.35]} h={1.5} yaw={yawOf(az)} lift={[0.04, 0, 0.04, 0][Math.floor(t * 8) % 4]} />
+    </Set>
+  );
+};
+
+/** quest-map: the whole village seen from high above like a board; a dotted trail of lamp-light runs down the lane
+ *  from stop to stop, a flag rises at each with its name on a metal plate, and the girl's marker walks the trail. */
+const QuestMap: React.FC<SceneProps> = ({ at: a = 0, label = 'Guide', sub = 'Next stop: the temple!', items = ['Well', 'Lane', 'Temple'] }) => {
+  const t = useT(a), az = lerp(-4, 6, inOut(t / 6)), cam = { az, elev: 66, dist: 52, target: [1.2, 0, 0.4] as [number, number, number] };
+  const path: [number, number][] = [[-9.6, 1.6], [-7, 0.2], [-3, 0], [0.6, 0], [4.5, 0], [8, 0.2], [10.2, 1.4]];
+  const stopsAt = [0, 3, 6].slice(0, Math.max(1, Math.min(3, items.length)));
+  const lens = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1])), total = lens.reduce((x, y) => x + y, 0);
+  const along = (d: number): [number, number] => { let r = d; for (let i = 0; i < lens.length; i++) { if (r <= lens[i]) { const u = r / lens[i]; return [lerp(path[i][0], path[i + 1][0], u), lerp(path[i][1], path[i + 1][1], u)]; } r -= lens[i]; } return path[path.length - 1]; };
+  const prog = clamp((t - 0.6) / 3.6) * total, dots = Math.floor(total / 0.55);
+  const reach = (k: number) => path.slice(0, k).reduce((s2, _, i) => s2 + lens[i], 0), [hx, hz] = along(prog), frame = Math.floor(t * 8) % 4;
+  const plates = stopsAt.map((k, i) => { const [px, py] = project([path[k][0], 1.9, path[k][1]], cam); return { px, py, text: items[i] ?? '', u: ramp(t, 0.6 + (reach(k) / total) * 3.6, 0.35) }; });
+  return (
+    <Set bg="#1e2640" focus={0.5} blur={3} overlay={<>{plates.map((q, i) => <Plate key={i} text={q.text} x={q.px} y={q.py - 8} u={q.u} anchor="centre" size={34} />)}<Dialogue name={label} text={sub} t={t} at={3.0} dur={1.4} /></>}>
+      <Cam {...cam} />
+      <Atmos fog="#1e2640" near={44} far={90} />
+      <Moon level={0.95} dusk={0.4} />
+      <Lane t={t} lit={(i) => (i % 3 === 1 ? 0 : 0.8)} lamp={() => 0.85} temple={0.9} camYaw={yawOf(az)} />
+      {Array.from({ length: dots }, (_, i) => { const d = (i + 0.5) * 0.55; if (d > prog) return null; const [dx, dz] = along(d);
+        return <mesh key={i} position={[dx, 0.06, dz]}><boxGeometry args={[0.24, 0.08, 0.24]} /><meshStandardMaterial color={P.lamp} emissive={P.lamp} emissiveIntensity={1.4} /></mesh>; })}
+      {stopsAt.map((k, i) => { const u = clamp((prog - reach(k)) / 0.6 + 1); if (u <= 0) return null; const [fx, fz] = path[k];
+        return <group key={i} position={[fx, 0, fz]} scale={[1, clamp(u), 1]}><Box pos={[0, 0.8, 0]} size={[0.1, 1.6, 0.1]} tex={TEX.wood()} />
+          <mesh position={[0.32, 1.42, 0]}><boxGeometry args={[0.6, 0.36, 0.04]} /><meshStandardMaterial color={P.hero} emissive={P.hero} emissiveIntensity={0.35} /></mesh></group>; })}
+      <Sprite tex={fig('hero-map', HERO, prog < total - 0.05 ? [1, 2, 3, 2][frame] : 0)} pos={[hx, 0, hz]} h={2.0} yaw={yawOf(az)} lift={prog < total - 0.05 ? [0, 0.05, 0, 0.05][frame] : 0} />
+      <Practical pos={[hx + 0.4, 1.1, hz + 0.3]} level={0.9} t={t} range={6} />
+    </Set>
+  );
+};
+
 export const DIORAMA_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'pixel-diorama/pixel-walk': PixelWalk,
+  'pixel-diorama/quest-map': QuestMap,
   'pixel-diorama/lights-one-by-one': LightsOneByOne,
   'pixel-diorama/shadows-swing': ShadowsSwing,
   'pixel-diorama/carried-light': CarriedLight,
