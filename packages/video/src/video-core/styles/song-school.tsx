@@ -164,7 +164,7 @@ const Drill: React.FC<SceneProps> = ({ song: given, images, stage, at }) => {
             {!!many && each === 8 && (i % each === 3 || i % each === 5) && <line x1={(px(i) + px(i + 1)) / 2} x2={(px(i) + px(i + 1)) / 2} y1={py(i) - 74} y2={py(i) + 46} stroke="rgba(255,226,180,.4)" strokeWidth={3} />}</g>;
         })}
         {now && live && <rect x={mx - 46} y={my} width={92} height={9} rx={4.5} fill="#ffd27a" />}
-        {many > 0 && Array.from({ length: many }, (_, i) => { const on = q >= 0 && beats[q].n === i, x = bx + bw * (0.075 + (0.85 * i) / (many - 1)), y = by + bh * (low ? 0.94 : 0.905), h = beats.find((z) => z.n === i)?.hand ?? '', strong = h === 'clap' || h === 'wave';
+        {many > 0 && Array.from({ length: many }, (_, i) => { const on = q >= 0 && beats[q].n === i, x = bx + bw * (0.075 + (0.85 * i) / (many - 1)), y = by + bh * (low ? 0.93 : 0.905), h = beats.find((z) => z.n === i)?.hand ?? '', strong = h === 'clap' || h === 'wave';
           return <g key={i}><circle cx={x} cy={y} r={(strong ? 22 : 15) + (on ? 10 * hit : 0)} fill={on ? '#ffb040' : 'rgba(255,240,220,.16)'} stroke={strong ? '#ffb040' : 'rgba(255,226,180,.5)'} strokeWidth={3} strokeDasharray={h === 'wave' ? '9 7' : undefined} /></g>; })}
         <Lyric song={song} t={t} y={972} room={W - 160} />
         {part && (sing || part.kind === 'listen') && <Turn song={song} t={t} y={60} />}
@@ -172,6 +172,31 @@ const Drill: React.FC<SceneProps> = ({ song: given, images, stage, at }) => {
     </AbsoluteFill>
   );
 };
+
+/** She tells a story: painted pictures, one for each point (`song.points`), with a slow camera; the point names who, where or when, and her words run below. */
+const Story: React.FC<SceneProps> = ({ song: given, images = [], at }) => {
+  const { song, t } = useSong(given, at), points = song.points?.length ? song.points : DEMO_STORY, start = song.from ?? 0, end = start + (song.length ?? 8);
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #4a3560, #8a4b3a 60%, #3a1c20)' }}>
+      {images.map((src, i) => {
+        const a = i === 0 ? start - 1 : points[i]?.t ?? Infinity, b = points[i + 1] && images[i + 1] ? points[i + 1].t : end; if (!src || t < a || t > b + 0.8) return null;
+        const k = clamp((t - Math.max(a, start)) / Math.max(1, b + 0.8 - Math.max(a, start))), z = 1.04 + 0.08 * (i % 2 ? 1 - k : k), x = (i % 2 ? 1 : -1) * lerp(-22, 22, k);
+        return <Img key={i} src={src} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: i === 0 ? 1 : inOut((t - a) / 0.8), transform: `translate(${x}px, ${-6 * k}px) scale(${z})` }} />;
+      })}
+      <Shade op={0.7} />
+      <Canvas draw={(c) => air(c, t)} />
+      <Letters>
+        {points.map((p, i) => {
+          const until = points[i + 1]?.t ?? end + 9, op = clamp((t - p.t - 0.5) / 0.4) * clamp((until - t) / 0.3); if (op <= 0) return null;
+          const big = Math.min(88, (1200 / [...p.te].length) * 1.7);
+          return <g key={i} opacity={op} transform={`translate(${24 * (1 - inOut((t - p.t - 0.5) / 0.5))} 0)`}><rect x={90} y={82} width={9} height={128} rx={4.5} fill="#ffb040" /><Text x={128} y={148} size={big} font={TE} anchor="start">{p.te}</Text>{p.en && <Text x={128} y={206} size={46} anchor="start" fill="#ffd79a">{p.en}</Text>}</g>;
+        })}
+        <Lyric song={song} t={t} y={944} room={W - 200} />
+      </Letters>
+    </AbsoluteFill>
+  );
+};
+const DEMO_STORY: NonNullable<Song['points']> = [{ t: 0, te: 'పురందరదాసు', en: 'Purandara Dasa, about 500 years ago' }];
 
 /** The song before it is sung: its name, its raga with the scale lit note by note, then the rest. `parts` of the time are fixed in seconds. */
 export const ABOUT = { raga: 4, scale: 5.2, step: 0.42, more: 12.6, end: 19 };
@@ -224,4 +249,5 @@ export const SCHOOL_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'music-school/about-song': AboutSong,
   'music-school/tells': Tells,
   'music-school/drill': Drill,
+  'music-school/story': Story,
 };
