@@ -299,11 +299,23 @@ const TimeRings: React.FC<SceneProps> = ({ palette, at = 0, items = ['1990', '20
       {Array.from({ length: n }, (_, k) => scan(k) > 0 && images[k] && <AbsoluteFill key={`i${k}`} style={{ clipPath: `inset(0 0 ${(1 - scan(k)) * 100}% 0)` }}>{plate(k)}</AbsoluteFill>)}
       <Stage bg="transparent">
         <defs>{Array.from({ length: n }, (_, k) => <clipPath key={k} id={`tr-c${k}`}><rect x={0} y={0} width={W} height={H * scan(k)} /></clipPath>)}
+          {/* dried lake bed: pale silt broken into crack polygons; deep water darker at the middle */}
+          <pattern id="tr-crack" width={64} height={56} patternUnits="userSpaceOnUse"><rect width={64} height={56} fill="#aeb3ba" /><path d="M0 14 L18 8 L34 18 L52 10 L64 16 M18 8 L14 30 L30 40 L34 18 M30 40 L50 34 L52 10 M50 34 L64 44 M14 30 L0 38 M30 40 L26 56 M50 34 L46 56" stroke="#7d848e" strokeWidth={1.6} fill="none" /><circle cx={40} cy={26} r={1.2} fill="#8d939c" /></pattern>
+          <radialGradient id="tr-deep" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stopColor="#060b12" /><stop offset="0.7" stopColor="#0b121c" /><stop offset="1" stopColor="#1a2532" /></radialGradient>
           <filter id="tr-w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={2} seed={4} /><feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0 0.13  0 0 0 0.35 0.75" /></filter></defs>
         {!images.length && <Ground id="tr-gr" seed={8} grey />}
         {/* each plate: the water of its year, scanned in from the north over the last */}
         {Array.from({ length: n }, (_, k) => scan(k) > 0 && <g key={k} clipPath={`url(#tr-c${k})`}>
-          {!images[k] && <><Ground id={`tr-g${k}`} seed={8} grey /><path d={path(k)} fill="#0b121c" />
+          {!images[k] && <><Ground id={`tr-g${k}`} seed={8} grey />
+            {/* the old shore's villages, a road around it, the river that feeds it; in later plates the bed the water left */}
+            {(() => { const g = geo(0); return <g>
+              <path d={`M ${-40} ${g.cy - g.r * 1.1} C ${g.cx - g.r * 1.6} ${g.cy - g.r * 0.9} ${g.cx - g.r * 1.5} ${g.cy - g.r * 0.2} ${g.cx - g.r * 1.18} ${g.cy - g.r * 0.15}`} stroke="#121a24" strokeWidth={14} fill="none" strokeLinecap="round" />
+              <path d={shore(g.cx, g.cy, g.r * 1.12, 1.3)} fill="none" stroke="#c9cdd3" strokeWidth={4} opacity={0.55} />
+              {[[0.95, -0.9], [1.25, 0.2], [-0.2, 1.08], [-1.2, -0.75]].map(([ax, ay], j) => <g key={j}>{Array.from({ length: 14 }, (_, q) => <rect key={q} x={g.cx + ax * g.r * 1.2 + (q % 5) * 15 + rnd(j * 40 + q) * 6} y={g.cy + ay * g.r * 0.78 + Math.floor(q / 5) * 14} width={10} height={9} fill={rnd(j * 9 + q) > 0.5 ? '#d9dce0' : '#9da3ab'} />)}</g>)}
+            </g>; })()}
+            {k > 0 && <path d={`${path(0)} ${path(k)}`} fillRule="evenodd" fill="url(#tr-crack)" opacity={0.85} />}
+            {k > 0 && (() => { const g0 = geo(0), g = geo(k); return <path d={`M ${g0.cx - g0.r * 1.18} ${g0.cy - g0.r * 0.15} C ${lerp(g0.cx - g0.r * 1.18, g.cx - g.r, 0.4)} ${g0.cy + 30} ${lerp(g0.cx - g0.r * 1.18, g.cx - g.r, 0.7)} ${g.cy - 50} ${g.cx - g.r * 1.2} ${g.cy - g.r * 0.1}`} stroke="#18222e" strokeWidth={6} fill="none" />; })()}
+            <path d={path(k)} fill="url(#tr-deep)" />
             <clipPath id={`tr-s${k}`}><path d={path(k)} /></clipPath><g clipPath={`url(#tr-s${k})`}><rect width={W} height={H} filter="url(#tr-w)" opacity={0.6} /></g>
             {/* a pale fringe of exposed bed along the shore, as the water stands back from it */}
             <path d={path(k)} fill="none" stroke="#9aa3ad" strokeWidth={6} opacity={0.35} /></>}
