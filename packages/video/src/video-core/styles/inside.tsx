@@ -494,9 +494,10 @@ const SlowPushQuote: React.FC<SceneProps> = ({ palette, at = 0, images = [], tit
         <defs><linearGradient id="dd-fade" x1="0" x2="1"><stop offset="0.45" stopColor={p.ground} stopOpacity={0} /><stop offset="1" stopColor={p.ground} stopOpacity={1} /></linearGradient></defs>
         <rect x={0} y={0} width={PW} height={H} fill="url(#dd-fade)" />
       </Cam>
-      <foreignObject x={W * 0.56} y={H * 0.3} width={W * 0.38} height={H * 0.5}>
-        <div style={{ fontFamily: SERIF, fontSize: 76, lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
-        <div style={{ fontFamily: INTER, fontSize: 40, marginTop: 36, color: p.ink, letterSpacing: isIndic(sub) ? 0 : 2, opacity: 0.72 * ramp(t, 2.0, 1) }}>{sub}</div>
+      {/* a long quote and attribution set smaller, so both end inside the column instead of being cut mid-word */}
+      <foreignObject x={W * 0.56} y={H * 0.22} width={W * 0.38} height={H * 0.66}>
+        <div style={{ fontFamily: SERIF, fontSize: Math.round(Math.min(76, Math.sqrt((W * 0.38 * H * 0.45) / (Math.max(1, title.length) * 0.62)))), lineHeight: 1.12, color: p.ink, opacity: ramp(t, 0.8, 1.2) }}>{title}</div>
+        <div style={{ fontFamily: INTER, fontSize: 40, marginTop: 36, color: p.ink, letterSpacing: isIndic(sub) || sub.length > 34 ? 0 : 2, opacity: 0.72 * ramp(t, 2.0, 1) }}>{sub}</div>
       </foreignObject>
       <Atmos id="dd-a" t={t} />
       <Grade id="dd-c" wx={W * 0.2} wy={H * 0.18} />
