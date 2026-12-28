@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.29 (2026-12-29)
+
+@studio/video-core 0.33.29.
+
+Also released: @studio/video-math 0.33.29, @studio/video-geo 0.33.29.
+
+### Changed
+- Dark Report radial-ping gets a drawn shore with receivers; slow-push-quote sizes long quotes to its column
+
 ## video 0.33.28 (2026-12-28)
 
 @studio/video-core 0.33.28.
