@@ -383,9 +383,25 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} walker={lerp(220, 1180, clamp(t / 5.5))} />;
 };
 
+/** Neon title: the street at night with the title as its big sign. The title strikes first, then its line on a second,
+ *  smaller sign under it, which catches twice before it holds; the camera pushes in and settles a little low so the
+ *  wet street carries both reflections, and a passer-by crosses under them. Long titles take a smaller tube, never
+ *  leave the frame. */
+const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
+  const t = useT(at), hero = heroOf(palette), kerb = 780;
+  const fitH = (text: string, h0: number, room: number) => Math.max(40, Math.min(h0, (h0 * room) / Math.max(1, tubeWidth(text, h0)) - 6));
+  const th = fitH(title, 150, 1560), sh = sub ? fitH(sub, 64, 1300) : 0;
+  const subLit = (() => { const at2 = 1.5, f = (t - at2) * 30; if (f < 0) return 0; if (f < 2) return 1; if (f < 5) return 0.05; if (f < 7) return 0.8; if (f < 11) return 0.1; return 1; })();
+  const signs: Sign[] = [{ x: W / 2, y: 200, text: title, h: th, color: N.pink, lit: strikeLit(t, 0.5) * shimmer(t, 3) }];
+  if (sub) signs.push({ x: W / 2, y: 200 + th / 2 + 55 + sh / 2 + 75, text: sub, h: sh, color: hero, lit: subLit * shimmer(t, 9) });
+  const push = inOut(clamp(t / 5.2));
+  return <Street signs={signs} t={t} camX={0} camY={lerp(-10, 45, push)} zoom={lerp(0.86, 0.94, push)} kerb={kerb} x0={-700} x1={2700} walker={lerp(-120, 1500, clamp(t / 6))} />;
+};
+
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'neon-sign/strike-in-sequence': StrikeInSequence,
   'neon-sign/crack-and-drain': CrackAndDrain,
   'neon-sign/two-circuits': TwoCircuits,
   'neon-sign/one-sign-left': OneSignLeft,
+  'neon-sign/neon-title': NeonTitle,
 };

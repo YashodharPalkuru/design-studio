@@ -314,22 +314,6 @@ const Glow: React.FC<{ id: string; color: string }> = ({ id, color }) => (
   <defs><filter id={id} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={10} result="b1" /><feGaussianBlur stdDeviation={28} result="b2" /><feFlood floodColor={color} /><feComposite in2="b2" operator="in" result="c" /><feMerge><feMergeNode in="c" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
 );
 
-const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
-  const t = useT(at), p = usePalette(NEON_SIGN, palette);
-  const a = flick(t, 0.3, 1), b = flick(t, 1.1, 9);
-  const nls = isIndic(title) ? 0 : 14, ft = fitTitle(title, 170, W - 240, { family: GROT, weight: 500, spacing: nls }), fs = fitTitle(sub, 72, W - 240, { family: GROT, weight: 500 });
-  return (
-    <Stage bg={p.ground}>
-      <Glow id="ns-a" color={p.ink} /><Glow id="ns-b" color={p.paper} />
-      <defs><pattern id="ns-brick" width={120} height={60} patternUnits="userSpaceOnUse"><rect width={120} height={60} fill={p.ground} /><path d="M 0 0 H 120 M 0 30 H 120 M 60 0 V 30 M 0 30 V 60" stroke={p.ground2} strokeWidth={4} /></pattern></defs>
-      <rect width={W} height={H} fill="url(#ns-brick)" />
-      <ellipse cx={W / 2} cy={H * 0.45} rx={900 * a} ry={300} fill={p.ink} opacity={0.08 * a} />
-      {ft.lines.map((l, i) => <text key={i} x={W / 2} y={H * 0.47 + (i - (ft.lines.length - 1)) * ft.size * 1.05} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={ft.size} letterSpacing={nls} fill="none" stroke={a > 0.5 ? '#ffd0ea' : p.dim} strokeWidth={7} filter={a > 0.5 ? 'url(#ns-a)' : undefined}>{l}</text>)}
-      <text x={W / 2} y={H * 0.66} textAnchor="middle" fontFamily={GROT} fontWeight={500} fontSize={fs.size} fill="none" stroke={b > 0.5 ? '#d6fdff' : p.dim} strokeWidth={4} filter={b > 0.5 ? 'url(#ns-b)' : undefined}>{fs.lines.join(' ')}</text>
-    </Stage>
-  );
-};
-
 const NeonWires: React.FC<SceneProps> = ({ palette, at = 0, items = ['PHONE', 'TOWER', 'CLOUD'] }) => {
   const t = useT(at), p = usePalette(NEON_SIGN, palette);
   const xs = items.map((_, i) => W * (0.2 + (0.6 * i) / Math.max(1, items.length - 1)));
@@ -527,6 +511,5 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'word-flash/word-stack': WordStack,
   'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/press-reveal': PressReveal,
-  'neon-sign/neon-title': NeonTitle,
   'neon-sign/neon-wires': NeonWires,
 };
