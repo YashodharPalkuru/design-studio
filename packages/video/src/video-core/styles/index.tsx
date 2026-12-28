@@ -75,8 +75,8 @@ export const sceneOf = (styleName: string, id: string) => {
 };
 
 /** A picture path from a storyboard ("media/bridge.jpg", "public/media/bridge.jpg") points into the project's public/
- *  folder; a URL, a data URI or an already resolved path ("/..." from staticFile) is used as it is. */
-export const mediaSrc = (src: string) => (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) ? src : staticFile(src.replace(/^\.?\/?(?:public\/)?/, '')));
+ *  folder; a URL, a data URI or an already resolved path ("/..." from staticFile) is used as it is, and an empty place in `images` stays empty. */
+export const mediaSrc = (src: string) => (!src || /^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) ? src : staticFile(src.replace(/^\.?\/?(?:public\/)?/, '')));
 /** The scene's `images` and `hero` with project paths resolved, so a channel's own photos (vp media get) draw. */
 export const resolveMedia = (props?: SceneProps): SceneProps => !props ? {} : {
   ...props,

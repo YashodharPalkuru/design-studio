@@ -8,7 +8,7 @@ export type SongNote = { n: Swara; oct: number; semi: number; t: number; d: numb
   /** The word sung on it. */ w?: { en: string; te: string }; /** Semitones off its step, when that is what the lesson shows. */ off?: number };
 /** A named stretch of a lesson. `notes`: its first note in the list and one past its last. */
 export type SongPart = {
-  kind: 'listen' | 'sing' | 'line' | 'speed' | 'up' | 'down' | 'tune' | 'wrong' | 'right' | 'whole'; from: number; to: number; te: string; en: string; notes: [number, number];
+  kind: 'listen' | 'sing' | 'line' | 'speed' | 'up' | 'down' | 'tune' | 'wrong' | 'right' | 'whole' | 'talk'; from: number; to: number; te: string; en: string; notes: [number, number];
   /** The learner's turn: the singer sang the same this many seconds earlier. */ back?: number; /** A line's words in plain English. */ meaning?: string; /** Notes in a beat. */ rate?: number };
 export type SongBeat = { t: number; /** 0-based place in the tala. */ n: number; hand: string };
 /** What is told about a song before it is sung. `step`: which of its places a note takes in the raga (R2 = '2'). */
