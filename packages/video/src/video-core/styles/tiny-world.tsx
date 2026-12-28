@@ -8,7 +8,7 @@ import { AbsoluteFill } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { type SceneProps, W, H, clamp, inOut, lerp, ramp, rnd, useT } from './shared.tsx';
+import { type SceneProps, W, H, clamp, fitTitle, inOut, lerp, ramp, rnd, useT } from './shared.tsx';
 import { LOWPOLY_WORLD } from './worlds.tsx';
 
 const SANS = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', TEXT = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif';
@@ -209,7 +209,7 @@ export type WorldPlan = {
 };
 
 /** The whole island at time t under the light `tod`, built by `plan`. `offset` moves it (for many worlds). */
-const Island: React.FC<{ t: number; tod: Tod; plan: WorldPlan; offset?: [number, number]; scale?: number; simple?: boolean }> = ({ t, tod, plan, offset = [0, 0], scale = 1, simple }) => {
+const Island: React.FC<{ t: number; tod: Tod; plan: WorldPlan; offset?: [number, number]; scale?: number; simple?: boolean; props?: Prop[] }> = ({ t, tod, plan, offset = [0, 0], scale = 1, simple, props = PROPS }) => {
   const tileT = plan.tileAt ?? (() => -1), propT = plan.propAt ?? (() => -1), lightT = plan.lightAt ?? (() => Infinity);
   return (
     <group position={[offset[0], 0, offset[1]]} scale={scale}>
@@ -225,7 +225,7 @@ const Island: React.FC<{ t: number; tod: Tod; plan: WorldPlan; offset?: [number,
           </group>
         );
       })}
-      {!simple && PROPS.map((p, i) => {
+      {!simple && props.map((p, i) => {
         const at = propT(p);
         if (at === Infinity || t < at) return null;
         const tl = tileAt(p.q, p.r), s = t - at;
@@ -270,11 +270,11 @@ const Archipelago: React.FC<{ islands: [number, number, number][] }> = ({ island
 };
 
 /** Words rise one by one from a water line, overshoot and settle: whole words, so the title reads from its first frames (and Telugu stays whole). */
-const RiseTitle: React.FC<{ text: string; t: number; at: number; y: number; size: number; color: string; shadow: string; weight?: number; font?: string }> = ({ text, t, at, y, size, color, shadow, weight = 700, font = SANS }) => (
+const RiseTitle: React.FC<{ text: string; t: number; at: number; y: number; size: number; color: string; shadow: string; weight?: number; font?: string }> = ({ text, t, at, y, size: size0, color, shadow, weight = 700, font = SANS }) => { const size = Math.min(size0, fitTitle(text, size0, W - 200, { family: font, weight }, 0).size); return (
   <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', overflow: 'hidden', height: size * 1.5, fontFamily: font, fontWeight: weight, fontSize: size, color, letterSpacing: size * 0.02, whiteSpace: 'pre' }}>
     {text.split(/(\s+)/).map((g, i) => { const u = springIn(t, at + Math.floor(i / 2) * 0.12, 8, 14); return <span key={i} style={{ display: 'inline-block', transform: `translateY(${(1 - u) * size * 1.3}px)`, textShadow: `0 3px 14px ${shadow}, 0 1px 2px ${shadow}` }}>{g}</span>; })}
   </div>
-);
+); };
 const Sub: React.FC<{ text: string; u: number; color: string; shadow: string; y?: number; size?: number }> = ({ text, u, color, shadow, y = H - 180, size = 58 }) => (
   <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: TEXT, fontWeight: 600, fontSize: size, color, opacity: clamp(u * 2), transform: `translateY(${(1 - inOut(u)) * 16}px)`, textShadow: `0 2px 14px ${shadow}, 0 1px 3px ${shadow}` }}>{text}</div>
 );
@@ -364,7 +364,87 @@ const LightsInTheDark: React.FC<SceneProps> = ({ at = 0, title = 'The village ge
   );
 };
 
+/** Where a world point lands on screen for the orthographic Rig (same azimuth, elevation, frustum, target). */
+const toScreen = (p: [number, number, number], cam: { az: number; elev: number; frustum: number; target: [number, number, number] }) => {
+  const a = (cam.az * Math.PI) / 180, e = (cam.elev * Math.PI) / 180, k = H / cam.frustum;
+  const back = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), right = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)), up = back.clone().cross(right);
+  const d = new THREE.Vector3(p[0] - cam.target[0], p[1] - cam.target[1], p[2] - cam.target[2]);
+  return [W / 2 + d.dot(right) * k, H / 2 - d.dot(up) * k] as [number, number];
+};
+/** A fishing boat: a faceted hull, a thwart and a short mast with a furled sail, bobbing on the sea. */
+const Boat: React.FC<{ t: number; x: number; z: number; rot: number }> = ({ t, x, z, rot }) => (
+  <group position={[x, 0.04 + 0.05 * Math.sin(t * 2.1), z]} rotation={[0.05 * Math.sin(t * 1.7), rot, 0.06 * Math.sin(t * 2.3)]} scale={1.3}>
+    <mesh castShadow scale={[0.36, 0.16, 1]}><cylinderGeometry args={[1, 0.62, 1, 6, 1]} /><M color="#c0563e" /></mesh>
+    <mesh position={[0, 0.09, 0]} scale={[0.3, 0.02, 0.86]}><cylinderGeometry args={[1, 1, 1, 6, 1]} /><M color="#8a5a3c" /></mesh>
+    <mesh position={[0, 0.45, 0.08]} castShadow><cylinderGeometry args={[0.02, 0.025, 0.75, 5]} /><M color="#6b4a30" /></mesh>
+    <mesh position={[0, 0.5, 0.2]} rotation={[0.2, 0, 0]} castShadow><boxGeometry args={[0.05, 0.42, 0.22]} /><M color="#f1e6cf" /></mesh>
+  </group>
+);
+
+/** island-orbit: the village turns slowly under a low morning sun; pins rise from its places one by one (the shore
+ *  where the boats are, the hilltop, the temple tower, the paddy) and their labels track the turn. */
+const IslandOrbit: React.FC<SceneProps> = ({ at = 0, title = 'One small island', items = ['Harbour', 'Hill', 'Temple'] }) => {
+  const t = useT(at), tod = todAt([[0, TOD.dawn], [6, TOD.noon]], t * 0.35);
+  const cam = { az: 20 + t * 9, elev: 31, frustum: 15.5, target: [-0.4, 1.9, -0.8] as [number, number, number] };
+  const land = TILES.filter((tl) => !tl.under), shore = land.filter((tl) => Math.abs(tl.h - 0.26) < 0.01).reduce((b, tl) => (tl.z - 0.4 * Math.abs(tl.x) > b.z - 0.4 * Math.abs(b.x) ? tl : b));
+  const hill = land.reduce((b, tl) => (tl.h > b.h ? tl : b)), temple = tileAt(0, -2), paddy = tileAt(3, 0);
+  const spots: [number, number, number][] = [[shore.x, shore.h + 0.1, shore.z], [hill.x, hill.h + 0.1, hill.z], [temple.x, temple.h + 3.3, temple.z - 0.45], [paddy.x, paddy.h + 0.1, paddy.z]];
+  // a label stands on a stem above its place, but never climbs into the title band: there it sits lower, or under its
+  // place; a label that would cover an earlier one steps down past it
+  const pins = items.slice(0, 4).map((text, i) => { const [x, y] = toScreen(spots[i], cam); let lift = Math.min(120 + (i % 2) * 70, y - 250); if (lift < 60) lift = -80; return { x, y, text, u: springIn(t, 1.0 + i * 0.55, 8, 14), lift }; });
+  pins.forEach((q, i) => { for (let k = 0; k < i; k++) { const o = pins[k]; if (Math.abs(o.x - q.x) < 260 && Math.abs((o.y - o.lift) - (q.y - q.lift)) < 76) q.lift -= 80; } });
+  return (
+    <View tod={tod} cam={cam} overlay={<>
+        <RiseTitle text={title} t={t} at={0.2} y={60} size={80} color="#fffaf0" shadow={shadowCol} />
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+          {pins.map((q, i) => q.u > 0 && <g key={i} opacity={clamp(q.u * 2)}>
+            <line x1={q.x} y1={q.y} x2={q.x} y2={q.y - q.lift * q.u} stroke="#fffaf0" strokeWidth={4} />
+            <circle cx={q.x} cy={q.y} r={9} fill="#e2806a" stroke="#fffaf0" strokeWidth={3} />
+          </g>)}
+        </svg>
+        {pins.map((q, i) => q.u > 0 && <div key={i} style={{ position: 'absolute', left: q.x, top: q.y - q.lift * q.u - 34, transform: `translate(-50%, -50%) scale(${0.6 + 0.4 * clamp(q.u)})`, padding: '8px 26px', borderRadius: 40, background: '#fffaf0', color: '#2a3a5a', fontFamily: TEXT, fontWeight: 700, fontSize: 40, whiteSpace: 'nowrap', boxShadow: `0 6px 18px ${shadowCol}66`, opacity: clamp(q.u * 2) }}>{q.text}</div>)}
+      </>}>
+      <Sea t={t} color={tod.sea} />
+      <Island t={t} tod={tod} plan={{}} />
+      <Boat t={t} x={shore.x + 0.6} z={shore.z + 2.4} rot={0.6} />
+      <Boat t={t + 1.3} x={shore.x - 2.2} z={shore.z + 2.0} rot={-0.4} />
+    </View>
+  );
+};
+
+/** tiny-build: the island is there with its temple and trees; one house per beat drops onto a lot and squashes, the
+ *  count ticks up beside the title, and the camera eases in as the village fills. As many houses as the number says. */
+const TinyBuild: React.FC<SceneProps> = ({ at = 0, title = 'A village grows', label = 'homes', values = [9] }) => {
+  const t = useT(at), tod = TOD.noon, n = Math.max(1, Math.min(16, Math.round(values[0] ?? 9)));
+  const props = useMemo(() => {
+    const base = PROPS.filter((p) => p.kind !== 'house' && p.kind !== 'person'), have = PROPS.filter((p) => p.kind === 'house');
+    const taken = new Set(PROPS.map((p) => `${p.q},${p.r}`));
+    const free = TILES.filter((tl) => !tl.under && Math.abs(tl.h - 0.42) < 0.001 && tl.ring <= 4 && !taken.has(`${tl.q},${tl.r}`)).sort((a, b) => rnd(a.q * 13 + a.r * 7) - rnd(b.q * 13 + b.r * 7));
+    const walls = [PAL.wall, PAL.wall2, PAL.wall3], roofs = [PAL.roof, PAL.roof2];
+    const extra: Prop[] = free.slice(0, Math.max(0, n - have.length)).map((tl, k) => ({ kind: 'house', q: tl.q, r: tl.r, i: have.length + k, rot: (rnd(k * 5) - 0.5) * 0.6, col: walls[k % 3], roof: roofs[k % 2] }));
+    return [...base, ...have.slice(0, n), ...extra];
+  }, [n]);
+  const beat = Math.min(0.45, 3.4 / n), start = 0.9;
+  const plan: WorldPlan = { propAt: (p) => (p.kind === 'house' ? start + p.i * beat : -1) };
+  const built = props.filter((p) => p.kind === 'house' && t >= start + p.i * beat + 0.28).length;
+  const ease = inOut(clamp(t / 5.5)), indic = /[\u0C00-\u0C7F\u0900-\u097F]/.test(label ?? '');
+  return (
+    <View tod={tod} cam={{ az: 28 + t * 2, elev: 34, frustum: lerp(15.5, 13, ease), target: [-0.8, 0.4, -0.6] }} overlay={<>
+        <RiseTitle text={title} t={t} at={0.2} y={56} size={80} color="#fffaf0" shadow={shadowCol} />
+        <div style={{ position: 'absolute', left: 110, bottom: 70, fontFamily: SANS, color: '#fffaf0', textShadow: `0 3px 16px ${shadowCol}`, opacity: clamp((t - start) * 3) }}>
+          <span style={{ fontWeight: 700, fontSize: 112, display: 'inline-block', transform: `scale(${1 + 0.12 * Math.exp(-14 * Math.max(0, (t - start - 0.28) % beat))})` }}>{built}</span>
+          <span style={{ fontFamily: TEXT, fontWeight: 600, fontSize: indic ? 56 : 48, marginLeft: 22 }}>{label}</span>
+        </div>
+      </>}>
+      <Sea t={t} color={tod.sea} />
+      <Island t={t} tod={tod} plan={plan} props={props} />
+    </View>
+  );
+};
+
 export const TINY_WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'lowpoly-world/island-orbit': IslandOrbit,
+  'lowpoly-world/tiny-build': TinyBuild,
   'lowpoly-world/growth-on-the-beat': GrowthOnTheBeat,
   'lowpoly-world/light-as-clock': LightAsClock,
   'lowpoly-world/one-among-many': OneAmongMany,
