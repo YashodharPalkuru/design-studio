@@ -11,7 +11,14 @@ export type SongPart = {
   kind: 'listen' | 'sing' | 'line' | 'speed' | 'up' | 'down' | 'tune' | 'wrong' | 'right' | 'whole'; from: number; to: number; te: string; en: string; notes: [number, number];
   /** The learner's turn: the singer sang the same this many seconds earlier. */ back?: number; /** A line's words in plain English. */ meaning?: string; /** Notes in a beat. */ rate?: number };
 export type SongBeat = { t: number; /** 0-based place in the tala. */ n: number; hand: string };
+/** What is told about a song before it is sung. `step`: which of its places a note takes in the raga (R2 = '2'). */
+export type SongAbout = {
+  title: { te: string; en: string }; kind: string; raga: { te: string; en: string; note: string };
+  up: (Pick<SongNote, 'n' | 'oct'> & { step?: string })[]; down: SongAbout['up'];
+  rows: { te: string; en: string; value: [string, string?] }[];
+};
 export type Song = {
+  /** For the opening card. */ about?: SongAbout;
   /** A lesson of known notes also has these. */ title?: { en: string; te: string }; tala?: { en: string; te: string; beats: number }; parts?: SongPart[]; beats?: SongBeat[];
   /** The words, a line for each phrase; `en` in English letters. */ lyrics?: { from: number; to: number; te: string; en: string }[];
   notes: SongNote[];
