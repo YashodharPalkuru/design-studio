@@ -80,8 +80,8 @@ const Radio: React.FC<SceneProps & { big?: boolean }> = ({ song: given, at, big 
     }} /></AbsoluteFill>
   );
 };
-const Dial: React.FC<SceneProps> = (p) => <Radio {...p} />;
-const TunedIn: React.FC<SceneProps> = (p) => <Radio {...p} big />;
+const Dial: React.FC<SceneProps> = ({ song, at }) => <Radio song={song} at={at} />;
+const TunedIn: React.FC<SceneProps> = ({ song, at }) => <Radio song={song} at={at} big />;
 
 export const RADIO_LOOKS: Look[] = [OLD_RADIO];
 export const RADIO_COMPONENTS: Record<string, React.FC<SceneProps>> = {
