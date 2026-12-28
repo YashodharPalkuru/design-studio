@@ -34,7 +34,8 @@ const Lbl: React.FC<{ x: number; y: number; to: [number, number]; text: string; 
       <circle cx={to[0]} cy={to[1]} r={9} fill={ink} />
       <clipPath id={id}><rect x={anchor === 'start' ? x - 4 : x - tw * wipe} y={y - size * 1.2} width={tw * wipe + 8} height={size * (sub ? 2.6 : 1.6)} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        <text x={x} y={y} textAnchor={anchor} fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={ls(text, 2)} fill={ink}>{text}</text>
+        {/* two voices: what a thing is (its name) is set in the grotesk of the title; measures and units stay mono */}
+        <text x={x} y={y} textAnchor={anchor} fontFamily={GROT} fontWeight={600} fontSize={size} letterSpacing={ls(text, 1.5)} fill={ink}>{text}</text>
         {sub && <text x={x} y={y + size * 1.15} textAnchor={anchor} fontFamily={MONO} fontSize={size * 0.95} fill={dim}>{sub}</text>}
       </g>
     </g>
@@ -56,6 +57,12 @@ const Stage: React.FC<{ bg: string; zoom?: number; cx?: number; cy?: number; chi
       </defs>
       <rect width={W} height={H} fill="url(#la-lift)" />
       <rect width={W} height={H} filter="url(#la-grain)" />
+      {/* a drafting board: a faint 60 px construction grid and corner crop marks, so the plain black reads as a sheet
+          being drawn on rather than an empty screen */}
+      <defs><pattern id="la-grid" width={60} height={60} patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="#fff" strokeOpacity={0.035} strokeWidth={2} /></pattern></defs>
+      <rect width={W} height={H} fill="url(#la-grid)" />
+      {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) =>
+        <path key={i} d={`M ${x} ${y + sy * 44} L ${x} ${y} L ${x + sx * 44} ${y}`} fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={3} />)}
       <g transform={`translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-cx} ${-cy})`}>{children}</g>{fixed}
     </svg>
   </AbsoluteFill>
@@ -122,7 +129,7 @@ const YouDot: React.FC<SceneProps> = ({ palette, at = 0, title = 'From rain to y
   const d = (a: number, dd = 0.6) => ramp(t, a, dd, (u) => u);
   // stop positions along the path (arc length) and a schedule: travel 0.7 s, rest 0.55 s
   const stopS = STOPS.map((i) => pathLen(DOT_PATH.slice(0, i + 1)));
-  const t0 = 0.9, travel = 0.6, rest = 0.5;
+  const t0 = 0.8, travel = 0.5, rest = 0.4; // every label is whole by ~4 s, so the held frame names all four stops
   let s = 0, reached = 0;
   for (let k = 0; k < stopS.length; k++) {
     const arrive = t0 + k * (travel + rest) - (k === 0 ? travel : 0);
@@ -156,8 +163,8 @@ const YouDot: React.FC<SceneProps> = ({ palette, at = 0, title = 'From rain to y
       {/* the drop: the accent, the one subject */}
       <circle cx={dx} cy={dy} r={20} fill={p.accent} opacity={clamp((t - 0.4) * 3)} />
       {reached >= 4 && <path d="M 1580 800 q -12 18 0 30 q 12 -12 0 -30" fill={p.accent} opacity={clamp((t - lblAt(3)) * 3)} />}
-      <Lbl x={460} y={250} to={[340, 300]} text={items[0]} u={ramp(t, lblAt(0) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
-      <Lbl x={560} y={520} to={[720, 690]} text={items[1]} u={ramp(t, lblAt(1) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
+      <Lbl x={470} y={250} to={[436, 262]} text={items[0]} u={ramp(t, lblAt(0) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
+      <Lbl x={700} y={960} to={[770, 760]} text={items[1]} u={ramp(t, lblAt(1) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1400} y={420} to={[1350, 490]} text={items[2]} u={ramp(t, lblAt(2) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1440} y={960} to={[1560, 800]} text={items[3]} u={ramp(t, lblAt(3) + 0.05, 0.5, (u) => u)} ink={ink} dim={p.dim} />
     </Stage>
@@ -232,8 +239,8 @@ const PairCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'Which is 
         <path d={`M ${dimX2} ${B - h1 * u} L ${dimX2} ${lerp(B - h1 * u, B - h2 * u, inOut(accU))}`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />
         <text x={dimX2 + 32} y={B - ((h1 + h2) / 2) * u + 18} fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent} opacity={clamp(accU * 2 - 1)}>+{diff} m</text>
       </g>}
-      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n1, 2)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
-      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={42} letterSpacing={ls(n2, 2)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
+      <text x={c1} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n1, 1.5)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
+      <text x={c2} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n2, 1.5)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
     </Stage>
   );
 };

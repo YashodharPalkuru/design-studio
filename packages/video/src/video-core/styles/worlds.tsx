@@ -6,7 +6,11 @@
 //   Low-poly World  a small faceted island seen from above that turns slowly; houses drop in one by one
 import React from 'react';
 import { W, H, Stage, Cam, Grain, Vignette, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, stepped, typed, useT, usePalette, type Look, type Palette, type SceneProps } from './shared.tsx';
-import { BOOK, DISPLAY, glyphs, isIndic, wrapWords } from './type.ts';
+import { BOOK, DISPLAY, ENGRAVED as CAPS, glyphs, isIndic, wrapWords, solid } from './type.ts';
+import { HISTORY_COMIC, Puppet, withArt } from './history-comic.tsx';
+// CAPS comes from type.ts, not diorama.tsx: diorama imports PIXEL_DIORAMA from here, so importing back would be a cycle
+// that leaves PIXEL_DIORAMA unset when the built package loads diorama first.
+const QUEST_TEXT = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
 
 const GROT = '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', INTER = '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', MONO = '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace', SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif', HAND = '"Caveat", "Noto Sans Telugu", "Noto Sans Devanagari", cursive';  // Indic fallbacks: a Telugu or Hindi title shapes in Noto, not the system monospace
 
@@ -105,25 +109,13 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
 };
 
 // ------------------------------------------------------------------ History Comic
-export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'Cartoon History', fonts: { display: GROT, text: INTER, mono: MONO },
-  palette: { ground: '#f3e6c8', ground2: '#e8d3a5', ink: '#1d1a17', paper: '#fffaf0', accent: '#d8432f', dim: '#8a7a5c' }, feel: { ease: 'overshoot', maxSpeed: 0.4 } };
+// HISTORY_COMIC lives in history-comic.tsx (imported above), so that file needs nothing from this one: no import cycle.
+export { HISTORY_COMIC };
 
 const Halftone: React.FC<{ id: string; color: string; size?: number }> = ({ id, color, size = 14 }) => (
   <defs><pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx={size / 2} cy={size / 2} r={size * 0.26} fill={color} /></pattern></defs>
 );
 
-/** A cartoon person: round head, dot eyes, a coat; `arm` raises one arm (0..1). */
-const Toon: React.FC<{ x: number; y: number; s: number; coat: string; ink: string; arm?: number; hat?: boolean }> = ({ x, y, s, coat, ink, arm = 0, hat }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} stroke={ink} strokeWidth={6} strokeLinejoin="round">
-    <path d="M -55 0 L -45 -150 Q 0 -175 45 -150 L 55 0 Z" fill={coat} />
-    <path d={`M 40 -140 Q ${70 + 20 * arm} ${-110 - 90 * arm} ${80 + 10 * arm} ${-60 - 130 * arm}`} fill="none" />
-    <path d="M -40 -140 Q -70 -100 -62 -50" fill="none" />
-    <circle cx={0} cy={-205} r={52} fill="#f6d2a8" />
-    <circle cx={-17} cy={-210} r={6} fill={ink} stroke="none" /><circle cx={19} cy={-210} r={6} fill={ink} stroke="none" />
-    <path d="M -14 -183 Q 2 -172 18 -184" fill="none" strokeWidth={5} />
-    {hat && <path d="M -62 -238 L 62 -238 M -38 -238 L -34 -290 L 34 -290 L 38 -238" fill={ink} />}
-  </g>
-);
 
 const Bubble: React.FC<{ x: number; y: number; w: number; text: string; tail: [number, number]; ink: string; paper: string; on: number }> = ({ x, y, w, text, tail, ink, paper, on }) => {
   const words = text.split(' '), lines: string[] = []; let cur = '';
@@ -165,11 +157,12 @@ const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A ca
               <rect width={pw} height={ph} fill={cols[i]} /><rect width={pw} height={ph * 0.6} fill={`url(#hc-sky${i})`} />
               <path d={`M 0 ${ph - 170} Q ${pw / 2} ${ph - 210} ${pw} ${ph - 160} L ${pw} ${ph} L 0 ${ph} Z`} fill={shade(cols[i], 0.72)} stroke={p.ink} strokeWidth={5} />
               <Prop kind={i} x={pw * 0.72} y={ph - 175} ink={p.ink} accent={p.accent} glow={ramp(t, 1.1 + i * 1.2, 0.4)} />
-              <Toon x={pw * 0.3} y={ph - 150} s={1.15} coat={['#5a7bb0', '#7a5a3a', '#3d7a5a'][i]} ink={p.ink} arm={i === 2 ? ramp(t, 1.0 + i * 1.2, 0.4, back) : 0} hat={i === 1} />
+              {/* the cut-paper puppets of the other History Comic scenes, so the strip matches them (they were flat stick toons) */}
+              <Puppet x={pw * 0.3} y={ph - 150} s={0.86} side={i % 2 ? 'B' : 'A'} shadow={6} pose={{ arm: i === 2 ? lerp(20, -130, ramp(t, 1.0 + i * 1.2, 0.4, back)) : 20, fore: i === 2 ? -10 : -20, hop: 6 * Math.max(0, Math.sin(t * 2.6 + i)) }} />
             </g>
             <rect width={pw} height={ph} fill="none" stroke={p.ink} strokeWidth={9} />
             <g transform="translate(-14 -14)"><rect width={170} height={70} fill="#ffe14d" stroke={p.ink} strokeWidth={6} /><text x={85} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={42} fill={p.ink}>{year}</text></g>
-            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-80, 150]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
+            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-90, 95]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
           </g>; })}
       </Cam>
       <Grain id="hc-grain" seed={Math.floor(t * 12)} op={0.1} />
@@ -189,19 +182,27 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
       <Cam cx={camX} cy={H / 2}>
         <path d={`M -400 ${y} L ${300 + n * step} ${y}`} stroke={p.ink} strokeWidth={14} strokeLinecap="round" />
         <path d={`M -400 ${y} L ${lerp(-400, 300 + n * step, travel + 0.08)} ${y}`} stroke={p.accent} strokeWidth={8} strokeLinecap="round" />
-        {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = 300 + i * step, up = i % 2 === 0;
+        {/* a cut-paper puppet (the style's own figure) walks the line with the camera and stops between the last two
+            dates, so the timeline has someone living through it. It is drawn under the cards: passing a card it goes
+            behind it, never over its words; it stops in the gap between nodes, clear of them */}
+        {(() => { const walk = travel < 1 ? Math.sin(t * 9) : 0, px = lerp(300 - step * 0.8, 300 + (n - 1.6) * step, travel);
+          return <Puppet x={px} y={y - 8} s={1.05} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />; })()}
+              {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = 300 + i * step, up = i % 2 === 0;
           const on = ramp(t, 0.5 + i * 0.85 * (n / (n + 0.4)), 0.45, back), cy = up ? y - 230 : y + 230;
-          return <g key={i}>
+          // a date the camera has passed recedes as it reaches the left edge, so no card is ever left cut by the frame
+          const sx = x - camX + W / 2, past = clamp((sx - 200 - 20) / 260 + 1) ;
+          const ft = fitTitle(what.toUpperCase(), 44, 360, { family: GROT, weight: 700 }, 0.92), lh = ft.size * 1.08;
+          return <g key={i} opacity={past}>
             <circle cx={x} cy={y} r={26} fill={p.paper} stroke={p.ink} strokeWidth={7} />
             <g opacity={clamp(on * 2)} transform={`translate(${x} ${cy}) rotate(${(i % 2 ? 3 : -3) * on}) scale(${on})`}>
               <line x1={0} y1={up ? 90 : -90} x2={0} y2={up ? 200 : -200} stroke={p.ink} strokeWidth={6} />
               <rect x={-200} y={-90} width={400} height={180} fill={p.paper} stroke={p.ink} strokeWidth={8} />
               <rect x={-200} y={-90} width={400} height={70} fill={i === n - 1 ? p.accent : '#ffe14d'} stroke={p.ink} strokeWidth={8} />
               <text x={0} y={-38} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={48} fill={p.ink}>{year}</text>
-              <text x={0} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={what.length > 14 ? 38 : 44} fill={p.ink}>{what.toUpperCase()}</text>
+              {ft.lines.map((l, k) => <text key={k} x={0} y={50 + ft.size * 0.36 + (k - (ft.lines.length - 1) / 2) * lh - ft.size * 0.36} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
             </g>
           </g>; })}
-      </Cam>
+</Cam>
       <g transform="translate(70 70)"><rect width={title.length * 36 + 70} height={96} fill={p.paper} stroke={p.ink} strokeWidth={8} /><text x={30} y={66} fontFamily={GROT} fontWeight={800} fontSize={54} fill={p.ink}>{title.toUpperCase()}</text></g>
       <Grain id="ht-grain" seed={Math.floor(t * 12)} op={0.1} />
     </Stage>
@@ -330,8 +331,8 @@ const DialogueBox: React.FC<{ name: string; text: string; t: number; at: number;
     <rect x={160} y={H - 300} width={W - 320} height={220} fill={p.ground} opacity={0.92} />
     <rect x={160} y={H - 300} width={W - 320} height={220} fill="none" stroke={p.ink} strokeWidth={8} />
     <rect x={172} y={H - 288} width={W - 344} height={196} fill="none" stroke={p.dim} strokeWidth={4} />
-    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 296} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ground}>{name}</text>
-    <text x={220} y={H - 200} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{typed(text, t, at + 0.3, 30)}</text>
+    <rect x={200} y={H - 340} width={name.length * 30 + 60} height={64} fill={p.accent} /><text x={230} y={H - 294} fontFamily={CAPS} fontWeight={700} fontSize={40} letterSpacing={solid(name, 3)} fill={p.ground}>{name}</text>
+    <text x={220} y={H - 190} fontFamily={QUEST_TEXT} fontSize={56} fill={p.ink}>{typed(text, t, at + 0.3, 30)}</text>
     {Math.floor(t * 3) % 2 === 0 && typed(text, t, at + 0.3, 30).length === text.length && <polygon points={`${W - 220},${H - 130} ${W - 196},${H - 130} ${W - 208},${H - 114}`} fill={p.accent} />}
   </g>;
 };
@@ -354,13 +355,23 @@ const PixelWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Chapter 1',
       {Array.from({ length: 6 }, (_, i) => { const x = ((i * 410 - scroll * 0.7) % (W + 400) + W + 400) % (W + 400) - 200; return <PixelTree key={i} x={Math.round(x / PX) * PX} y={800} dark="#257179" light="#38b764" />; })}
       <g shapeRendering="crispEdges"><rect y={800} width={W} height={H - 800} fill="#a7f070" /><rect y={808} width={W} height={H - 808} fill="#38b764" />
         {Array.from({ length: 40 }, (_, i) => <rect key={i} x={((i * 97 - scroll) % W + W) % W} y={830 + (i % 4) * 40} width={PX * 2} height={PX} fill="#257179" />)}</g>
+      {/* the old mill the line speaks of: it rolls in on the mid-ground with the scroll and stands ahead of Ravi by the
+          time he names it, sails turning in stepped frames */}
+      {(() => { const mx = Math.round((1760 - scroll * 0.7) / PX) * PX, a = stepped(t, 6) * 40;
+        return <g shapeRendering="crispEdges">
+          <rect x={mx - 60} y={600} width={120} height={200} fill="#c2c3c7" /><rect x={mx - 60} y={600} width={24} height={200} fill="#94b0c2" />
+          <rect x={mx - 20} y={720} width={40} height={80} fill="#5d275d" />
+          {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={mx - 72 + k * 12} y={588 - k * 14} width={144 - k * 24} height={14} fill="#b13e53" />)}
+          <g transform={`translate(${mx} ${560}) rotate(${a})`}>{[0, 90, 180, 270].map((r) => <g key={r} transform={`rotate(${r})`}><rect x={-6} y={-150} width={12} height={150} fill="#333c57" /><rect x={6} y={-140} width={40} height={110} fill="#f4f4f4" opacity={0.9} /></g>)}</g>
+          <rect x={mx - 10} y={550} width={20} height={20} fill="#333c57" />
+        </g>; })()}
       <Sprite rows={HERO[frame]} x={720} y={800 - 14 * PX * 1.5} px={PX * 1.5} col={HERO_COL} />
       <Shafts t={t} color="#ffcd75" />
       {/* near foreground leaves, out of focus */}
       <g filter="url(#pd-near)">{[0, 1].map((i) => { const x = ((i * 1100 + 300 - scroll * 1.6) % (W + 800) + W + 800) % (W + 800) - 400; return <PixelTree key={i} x={x} y={H + 160} s={3} dark="#1a1c2c" light="#333c57" />; })}</g>
       <g opacity={ramp(t, 0.3, 0.3) * (1 - ramp(t, 2.4, 0.3))} shapeRendering="crispEdges">
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={96} fill={p.ground} opacity={0.6} transform="translate(6 6)">{title.toUpperCase()}</text>
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={96} fill={p.ink}>{title.toUpperCase()}</text>
+        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ground} opacity={0.6} transform="translate(6 6)">{title.toUpperCase()}</text>
+        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ink}>{title.toUpperCase()}</text>
       </g>
       <DialogueBox name={label} text={sub} t={t} at={2.6} p={p} />
       <Vignette id="pd-vig" op={0.45} />
@@ -394,7 +405,7 @@ const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub 
           {stops.map((s, i) => { const [x, y] = path[s], on = prog >= s - 0.05; return <g key={i} shapeRendering="crispEdges">
             <rect x={x * T + 8} y={y * T - 40} width={8} height={72} fill={p.ink} /><rect x={x * T + 16} y={y * T - 40} width={36} height={24} fill={on ? '#b13e53' : p.dim} />
             <rect x={x * T - 20} y={y * T + 44} width={items[i] ? items[i].length * 22 + 24 : 0} height={40} fill={p.ground} opacity={0.85} />
-            <text x={x * T - 8} y={y * T + 74} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{items[i]}</text></g>; })}
+            <text x={x * T - 8} y={y * T + 74} fontFamily={CAPS} fontWeight={700} fontSize={44} fill={p.ink}>{items[i]}</text></g>; })}
           <Sprite rows={HERO[Math.floor(ts * 6) % 2]} x={Math.round(hx * T)} y={Math.round(hy * T) - 40} px={6} col={HERO_COL} />
         </g>
       </Cam>
@@ -474,56 +485,16 @@ const pinLifts = (pins: { x: number; y: number; text: string }[]) => {
   });
 };
 
-const IslandOrbit: React.FC<SceneProps> = ({ palette, at = 0, title = 'One small island', items = ['Harbour', 'Hill', 'Forest'] }) => {
-  const t = useT(at), p = usePalette(LOWPOLY_WORLD, palette), yaw = 0.5 + t * 0.18, pitch = 0.6, s = 470, cx = W / 2, cy = 600 + Math.sin(t * 1.2) * 6;
-  const faces = React.useMemo(() => [...water(), ...terrain(), ...TREES.flatMap(([x, z]) => cone(x, z, islandH(x, z) - 0.01, 0.2, 0.07, '#3f8f4e'))], []);
-  const spots: V3[] = [[0.62, 0.05, 0.55], [0.05, islandH(0.05, 0.0) + 0.02, 0.0], [-0.42, islandH(-0.42, -0.4), -0.4]];
-  return (
-    <Stage bg={p.ground}>
-      <defs><linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></linearGradient></defs>
-      <rect width={W} height={H} fill="url(#lp-sky)" />
-      <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
-      {(() => { const pts = items.map((it, i) => { const [x, y] = projectPoint(spots[i % spots.length], yaw, pitch, s, cx, cy); return { x, y, text: it }; }), lifts = pinLifts(pts);
-        return pts.map((q, i) => <Pin key={i} x={q.x} y={q.y} text={q.text} lift={lifts[i]} on={ramp(t, 1.4 + i * 0.6, 0.4, back)} p={p} />); })()}
-      {fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).lines.map((l, i, ls) => <text key={`tt${i}`} x={110} y={150 + i * 76} fontFamily={GROT} fontWeight={700} fontSize={fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).size} fill={p.ink} opacity={ramp(t, 0.2, 0.5)}>{l}</text>)}
-    </Stage>
-  );
-};
-
-const TinyBuild: React.FC<SceneProps> = ({ palette, at = 0, title = 'A village grows', label = 'homes', values = [9] }) => {
-  const t = useT(at), p = usePalette(LOWPOLY_WORLD, palette), yaw = 0.7 + t * 0.12, pitch = 0.62, s = 520, cx = W / 2, cy = 620;
-  const n = Math.max(1, Math.min(16, Math.round(values[0] ?? 9)));
-  const flat = (x: number, z: number) => (Math.abs(x) < 0.8 && Math.abs(z) < 0.8 ? 0.08 + Math.sin(x * 6) * Math.cos(z * 5) * 0.01 : -0.06);
-  const lots = Array.from({ length: n }, (_, i) => { const a = i * 2.4, r = 0.18 + 0.5 * Math.sqrt(i / n); return [Math.cos(a) * r, Math.sin(a) * r] as [number, number]; });
-  const roofs = ['#e0664a', '#3f7fbf', '#e8b04a', '#7a5ab0'];
-  const drop = lots.map((_, i) => ramp(t, 0.6 + i * (3.2 / n), 0.45, back));
-  const faces: Face[] = [...water(1.4), ...terrain(10, flat, 0.85).map((f) => ({ ...f, col: f.col === '#ecd9a0' ? '#ecd9a0' : '#9ccc72' })),
-    ...lots.flatMap(([x, z], i) => drop[i] <= 0.01 ? [] : house(x, z, flat(x, z) + (1 - drop[i]) * 0.6, 0.16, 0.12, 0.09, '#f5efe2', roofs[i % roofs.length]))];
-  const built = drop.filter((d) => d > 0.6).length;
-  return (
-    <Stage bg={p.ground}>
-      <defs><linearGradient id="tb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></linearGradient></defs>
-      <rect width={W} height={H} fill="url(#tb-sky)" />
-      <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
-      <text x={110} y={150} fontFamily={GROT} fontWeight={700} fontSize={68} fill={p.ink}>{title}</text>
-      <g transform="translate(110 250)"><text fontFamily={GROT} fontWeight={700} fontSize={120} fill={p.accent}>{built}</text>
-        <text x={built > 9 ? 160 : 90} y={0} fontFamily={INTER} fontWeight={600} fontSize={/[\u0C00-\u0C7F\u0900-\u097F]/.test(label ?? "") ? 58 : 44} fill={p.ink}>{label}</text></g>
-    </Stage>
-  );
-};
-
 void easeOut; void SERIF; void HAND; void Grain;
 
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/size-ladder': ScaleLadder,
   'scale-zoom/size-compare': SizeCompare,
-  'history-comic/panel-strip': PanelStrip,
-  'history-comic/comic-timeline': ComicTimeline,
+  'history-comic/panel-strip': withArt(PanelStrip),
+  'history-comic/comic-timeline': withArt(ComicTimeline),
   'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
   'pixel-diorama/pixel-walk': PixelWalk,
   'pixel-diorama/quest-map': QuestMap,
-  'lowpoly-world/island-orbit': IslandOrbit,
-  'lowpoly-world/tiny-build': TinyBuild,
 };

@@ -5,8 +5,9 @@
 // leaves one segment and the red "you are here" dot (you-are-here). Names are placed once against the finished map.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, FitLines, back, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, back, clamp, fitTitle, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { METRO_MAP } from './where.tsx';
+import { measureText } from '@remotion/layout-utils';
 
 const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
 const SANS = `"Inter", ${INDIC}, sans-serif`;
@@ -175,18 +176,37 @@ const GreenUnderRiver: React.FC = () => {
 const HUBS: Array<{ at: P; vertical: boolean }> = [{ at: [1100, 1060], vertical: true }, { at: [1240, 2040], vertical: true }, { at: [1100, 500], vertical: false }, { at: [560, 1060], vertical: false }, { at: [1350, 1060], vertical: false }, { at: [2300, 930], vertical: false }, { at: [620, 2060], vertical: false }, { at: [900, 1620], vertical: false }, { at: [1440, 1440], vertical: false }];
 /** A callout printed on the sheet: big figure and one line of text, wiped on from its leader. */
 /** `k` scales the type, for a camera tilted so steeply that the sheet's far half reads small. */
-const Callout: React.FC<{ at: P; fig: string; text: string; wipe: number; dir?: 1 | -1; k?: number }> = ({ at, fig, text, wipe, dir = 1, k = 1 }) => {
+const Callout: React.FC<{ at: P; fig: string; text: string; wipe: number; dir?: 1 | -1; k?: number; room?: number }> = ({ at, fig, text, wipe, dir = 1, k = 1, room = 760 }) => {
   if (wipe <= 0) return null;
   const x = at[0] + dir * 70, y = at[1];
-  // The line under the figure wraps at about 18 characters, so a long one stays on the sheet.
-  const lines = text.split(' ').reduce<string[]>((a, w) => { const l = a[a.length - 1]; if (l !== undefined && (l + ' ' + w).length <= 18) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
+  const { ff, fp, drop, sf } = calloutLayout(fig, text, k, room), lines = sf.lines;
   return <g opacity={clamp(wipe * 1.5)}>
-    <line x1={at[0] + dir * 18} y1={y} x2={at[0] + dir * lerp(18, 60, wipe)} y2={y} stroke={C.ink} strokeWidth={6} />
+    <line x1={at[0] + dir * 18} y1={at[1]} x2={at[0] + dir * lerp(18, 60, wipe)} y2={at[1]} stroke={C.ink} strokeWidth={6} />
     <g style={{ clipPath: `inset(-200px ${dir > 0 ? (1 - wipe) * 100 : 0}% -200px ${dir < 0 ? (1 - wipe) * 100 : 0}%)` }}>
-      <text x={x} y={y + 8} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={900} fontSize={110 * k} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{fig}</text>
-      {lines.map((l, i) => <text key={i} x={x} y={y + (86 + i * 60) * k} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={600} fontSize={50 * k} fill={C.ink} stroke={C.paper} strokeWidth={12} paintOrder="stroke">{l}</text>)}
+      <text x={x} y={y + 8} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={900} fontSize={ff.size} fill={C.ink} stroke={C.paper} strokeWidth={14} paintOrder="stroke">{ff.lines.map((l, i) => <tspan key={i} x={x} dy={i ? fp : 0}>{l}</tspan>)}</text>
+      {lines.map((l, i) => <text key={i} x={x} y={y + drop + 36 * k + sf.size + i * sf.size * 1.2} textAnchor={dir > 0 ? 'start' : 'end'} fontFamily={SANS} fontWeight={600} fontSize={sf.size} fill={C.ink} stroke={C.paper} strokeWidth={12} paintOrder="stroke">{l}</text>)}
     </g>
   </g>;
+};
+/**
+ * How a callout sets its figure and the line under it, and how much sheet it covers (w to the side of its 70 px
+ * offset, h below its anchor), so a scene can move its camera to keep a long Telugu or English callout in the shot.
+ */
+const calloutLayout = (fig: string, text: string, k = 1, room = 760) => {
+  // the figure is a short number or word; a long one (a whole headline) breaks onto lines and gets smaller instead of running off the sheet
+  const ff = fitTitle(fig, 110 * k, room * k, { family: SANS, weight: 900 }, 0.72), fp = ff.size * 0.98, drop = (ff.lines.length - 1) * fp;
+  // The line under the figure stays smaller than the figure and wraps to the same measure, so a long one stays on the sheet.
+  // It never drops below 44 px on the sheet (the camera's tilt shrinks the low lines of a callout): a long one wraps instead.
+  const ss = Math.min(50 * k, Math.max(ff.size * 0.75, 44 * k)), sf = fitTitle(text, ss, Math.max(room, 560) * k, { family: SANS, weight: 600 }, 0.92);
+  const wOf = (l: string, size: number, weight: string) => (l ? measureText({ text: l, fontFamily: SANS, fontWeight: weight, fontSize: size }).width : 0);
+  const w = 70 + Math.max(...ff.lines.map((l) => wOf(l, ff.size, '900')), ...sf.lines.map((l) => wOf(l, sf.size, '600')));
+  const h = drop + 36 * k + sf.size * (1 + (sf.lines.length - 1) * 1.2) + 12;
+  return { ff, fp, drop, sf, w, h };
+};
+/** How far past a callout's default size (the scene's own default figure and line) a script's callout reaches: what the camera makes up. */
+const calloutReach = (fig: string, text: string, base: [string, string], k = 1, room = 760, kBase = k, roomBase = room) => {
+  const a = calloutLayout(fig, text, k, room), b = calloutLayout(base[0], base[1], kBase, roomBase);
+  return { dw: Math.max(0, a.w - b.w), dh: Math.max(0, a.h - b.h) };
 };
 const find = (l: MLine, n: string) => l.stops.find((s) => s.name === n)!;
 
@@ -238,7 +258,9 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
   // the camera rides with the line as it is drawn, then the capsule's drop lands as a small jolt (a quick push in that
   // settles), and the sheet keeps easing toward a flatter view while the callout reads
   const follow = ramp(t, 0, 2.0, inOut), jolt = t > 2.0 ? Math.sin(Math.PI * clamp((t - 2.0) / 0.5)) * Math.exp(-3 * Math.max(0, t - 2.25)) : 0;
-  const cam: MCam = { x: lerp(990, 1080, follow) + 8 * t, y: lerp(1095, 1080, follow), z: lerp(1.26, 1.33, follow) + 0.05 * jolt + 0.006 * t,
+  // a callout wider or deeper than the default one pulls the camera over and down while it reads, so it stays in the shot
+  const reach = calloutReach(title, sub, ['2024', 'Green Line reaches Esplanade'], 1, 540), lean = ramp(t, 2.5, 0.9, inOut);
+  const cam: MCam = { x: lerp(990, 1080, follow) + 8 * t + lean * reach.dw * 0.6, y: lerp(1095, 1080, follow) + lean * reach.dh * 0.7, z: lerp(1.26, 1.33, follow) + 0.05 * jolt + 0.006 * t - lean * Math.min(0.12, (reach.dw + reach.dh) / 4000),
     tilt: lerp(37, 30, ramp(t, 0, 3.2, inOut)), rot: lerp(-10, -7, ramp(t, 0, 4, inOut)), focus: 0.55, blur: 5 };
   return (
     <AbsoluteFill>
@@ -253,7 +275,7 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
         {ring > 0 && ring < 1 && [C.blue, C.green].map((c, i) => <circle key={c} cx={1100} cy={1060} r={60 + 170 * easeOut(clamp(ring - i * 0.12))} fill="none" stroke={c} strokeWidth={12} opacity={1 - ring} />)}
         <Label s={{ ...find(GREEN, 'Esplanade'), side: 'ne' }} size={64} op={ramp(t, 2.4, 0.3)} />
         {['Park Street', 'Central', 'Mahakaran'].map((n) => <Label key={n} s={n === 'Mahakaran' ? find(GREEN, n) : find(BLUE, n)} op={0.95} />)}
-        <Callout at={[1130, 1230]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} />
+        <Callout at={[1130, 1230]} fig={title} text={sub} wipe={ramp(t, 2.7, 0.5)} room={540} />
       </Paper>} />
     </AbsoluteFill>
   );
@@ -269,7 +291,11 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
   const v = (a - start) / 1.4;
   const head = t < 1.4 ? start + v * t : t < 3.4 ? a + ((b - a) * (t - 1.4)) / 2.0 : Math.min(mk, b + v * (t - 3.4));
   const hp = pointAt(tr, head), drop = ramp(t, 0, 1.0, inOut);
-  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7) + 110 * drop, y: 1060, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop), rot: -4, focus: 0.5, blur: 6 };
+  // a headline-length figure prints at sheet size (k 1) with room to wrap; a callout deeper or wider than the default
+  // one pulls the camera down and over as it lands, so its last line reads in the shot instead of running off the bottom
+  const long = title.length > 12, ck = long ? 1 : 1.3, croom = long ? 620 : 760;
+  const reach = calloutReach(title, sub, ['520 m', 'under the Hooghly'], ck, croom, 1.3, 760), lean = ramp(t, 3.7, 0.9, inOut);
+  const cam: MCam = { x: lerp(560, hp[0] + 60, 0.7) + 110 * drop + lean * reach.dw * 0.4, y: 1060 + lean * reach.dh * 1.5, z: lerp(1.2, 1.32, drop), tilt: lerp(30, 44, drop) - lean * Math.min(20, reach.dh / 8), rot: -4, focus: lerp(0.5, 0.7, lean * Math.min(1, reach.dh / 120)), blur: lerp(6, 4, lean * Math.min(1, reach.dh / 120)) };
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id}>
@@ -282,7 +308,8 @@ const UnderWater: React.FC<SceneProps> = ({ palette, at = 0, title = '520 m', su
         <Label s={find(GREEN, 'Howrah')} op={ramp(t, 0.7, 0.3)} />
         <Label s={find(GREEN, 'Mahakaran')} size={66} op={ramp(t, 3.9, 0.3)} />
         <Label s={{ ...find(BLUE, 'Esplanade'), side: 'ne' }} op={0.9} />
-        <Callout at={[520, 1250]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={1.3} />
+        {/* a short figure (520 m) prints large for the low tilt; a headline-length one prints at sheet size, with room to wrap */}
+        <Callout at={[520, 1250]} fig={title} text={sub} wipe={ramp(t, 3.9, 0.5)} k={ck} room={croom} />
       </Paper>} />
     </AbsoluteFill>
   );

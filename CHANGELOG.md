@@ -4,6 +4,466 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.27 (2026-12-28)
+
+@studio/video-core 0.33.27.
+
+Also released: @studio/video-math 0.33.27, @studio/video-geo 0.33.27.
+
+### Changed
+- Lowpoly World island-orbit and tiny-build in the 3D hex village; RiseTitle fits long titles
+
+## video 0.33.26 (2026-12-28)
+
+@studio/video-core 0.33.26.
+
+Also released: @studio/video-math 0.33.26, @studio/video-geo 0.33.26.
+
+### Changed
+- Neon Sign neon-title rebuilt on the street world as two tube signs
+
+## video 0.33.25 (2026-12-28)
+
+@studio/video-core 0.33.25.
+
+Also released: @studio/video-math 0.33.25, @studio/video-geo 0.33.25.
+
+### Changed
+- Maths Scope scope-wave: cursor reading moves left of the cursor near the readout box
+
+## video 0.33.24 (2026-12-28)
+
+@studio/video-core 0.33.24.
+
+Also released: @studio/video-math 0.33.24, @studio/video-geo 0.33.24.
+
+### Changed
+- Chart Story morph: axis clears at the end, legend names its groups under the total
+
+## video 0.33.23 (2026-12-28)
+
+@studio/video-core 0.33.23.
+
+Also released: @studio/video-math 0.33.23, @studio/video-geo 0.33.23.
+
+### Changed
+- History Comic comic-timeline: passed cards recede, bigger walker, fitted card labels
+
+## video 0.33.22 (2026-12-27)
+
+@studio/video-core 0.33.22.
+
+Also released: @studio/video-math 0.33.22, @studio/video-geo 0.33.22.
+
+### Changed
+- Laser Scan point-sweep rebuilt on the real survey relief
+
+## video 0.33.21 (2026-12-27)
+
+@studio/video-core 0.33.21.
+
+Also released: @studio/video-math 0.33.21, @studio/video-geo 0.33.21.
+
+### Changed
+- Secret Agent figure cut from two papers with a red hat band
+
+## video 0.33.20 (2026-12-27)
+
+@studio/video-core 0.33.20.
+
+Also released: @studio/video-math 0.33.20, @studio/video-geo 0.33.20.
+
+### Changed
+- Print Scroll carved boards placed against the foreground parallax
+
+## video 0.33.19 (2026-12-27)
+
+@studio/video-core 0.33.19.
+
+Also released: @studio/video-math 0.33.19, @studio/video-geo 0.33.19.
+
+### Changed
+- Manga Action panel-burst leans in after the break-out, ball spins, narration pinned
+
+## video 0.33.18 (2026-12-27)
+
+@studio/video-core 0.33.18.
+
+Also released: @studio/video-math 0.33.18, @studio/video-geo 0.33.18.
+
+### Changed
+- Manga Action Telugu sound effects slam whole words; Maths Scope long sub lines wrap at a 42 px floor
+
+## video 0.33.17 (2026-12-27)
+
+@studio/video-core 0.33.17.
+
+Also released: @studio/video-math 0.33.17, @studio/video-geo 0.33.17.
+
+### Changed
+- Silhouette Beat silhouette-walk rebuilt in the sunset world
+
+## video 0.33.16 (2026-12-27)
+
+@studio/video-core 0.33.16.
+
+Also released: @studio/video-math 0.33.16, @studio/video-geo 0.33.16.
+
+### Changed
+- Silhouette Beat silhouette-count rebuilt in the sunset world
+
+## video 0.33.15 (2026-12-27)
+
+@studio/video-core 0.33.15.
+
+Also released: @studio/video-math 0.33.15, @studio/video-geo 0.33.15.
+
+### Changed
+- Metro Map camera follows long callouts; callout sub line floors at 44 px
+
+## video 0.33.14 (2026-12-27)
+
+@studio/video-core 0.33.14.
+
+Also released: @studio/video-math 0.33.14, @studio/video-geo 0.33.14.
+
+### Changed
+- Silhouette Beat count title and Secret Agent stamp set solid for Indic text
+
+## video 0.33.13 (2026-12-27)
+
+@studio/video-core 0.33.13.
+
+Also released: @studio/video-math 0.33.13, @studio/video-geo 0.33.13.
+
+### Changed
+- Indic text set solid (no letter spacing) in 25 places across five styles via solid(); scene lint flags tracked Indic and a typed line that stops mid-word
+
+## video 0.33.12 (2026-12-27)
+
+@studio/video-core 0.33.12.
+
+Also released: @studio/video-math 0.33.12, @studio/video-geo 0.33.12.
+
+### Changed
+- History Comic: its look is defined in history-comic.tsx, ending the last import cycle in the kit (newer Node refused it)
+- Telugu: Neon Sign measures typeset sign words; Dark Report labels set solid, subject at 40 px, a long typed line finishes in time (#404)
+
+## video 0.33.11 (2026-12-27)
+
+@studio/video-core 0.33.11.
+
+Also released: @studio/video-math 0.33.11, @studio/video-geo 0.33.11.
+
+### Changed
+- History Comic: the layered place name prints at 96 px on a wider measure, so a long one stays readable
+
+## video 0.33.10 (2026-12-27)
+
+@studio/video-core 0.33.10.
+
+Also released: @studio/video-math 0.33.10, @studio/video-geo 0.33.10.
+
+### Changed
+- Metro Map callout headlines fit the sheet; small type raised in Map Story credits, History Comic compass and names, Laser Scan readings
+
+## video 0.33.9 (2026-12-27)
+
+@studio/video-core 0.33.9.
+
+Also released: @studio/video-math 0.33.9, @studio/video-geo 0.33.9.
+
+### Changed
+- Archive Table: card source lines at 40 px and wrapping; the reading fits its card
+
+## video 0.33.8 (2026-12-27)
+
+@studio/video-core 0.33.8.
+
+Also released: @studio/video-math 0.33.8, @studio/video-geo 0.33.8.
+
+### Changed
+- Word Flash: the figure from drawn art in three views (images), a real cel turn, a reverse angle and an art close-up
+
+## video 0.33.7 (2026-12-27)
+
+@studio/video-core 0.33.7.
+
+Also released: @studio/video-math 0.33.7, @studio/video-geo 0.33.7.
+
+### Changed
+- Manga Action: panel-burst plays through and the ball breaks out; slammed titles wrap instead of shrinking
+
+## video 0.33.6 (2026-12-26)
+
+@studio/video-core 0.33.6.
+
+Also released: @studio/video-math 0.33.6, @studio/video-geo 0.33.6.
+
+### Changed
+- Orbit View: place names and readings in Space Grotesk; imagery-dive opens past a tile's blank edge
+
+## video 0.33.5 (2026-12-26)
+
+@studio/video-core 0.33.5.
+
+Also released: @studio/video-math 0.33.5, @studio/video-geo 0.33.5.
+
+### Changed
+- Pixel Diorama carried-light: she lights each lane lamp as she passes, the oil gauge steps down per lamp
+
+## video 0.33.4 (2026-12-26)
+
+@studio/video-core 0.33.4.
+
+Also released: @studio/video-math 0.33.4, @studio/video-geo 0.33.4.
+
+### Changed
+- Pixel Diorama: one type family across pixel and village scenes (carved caps, book text)
+
+## video 0.33.3 (2026-12-26)
+
+@studio/video-core 0.33.3.
+
+Also released: @studio/video-math 0.33.3, @studio/video-geo 0.33.3.
+
+### Changed
+- Orbit View colour-returns preview cropped clear of the tile edge; Map Story line-ignites adds a section across the valley
+
+## video 0.33.2 (2026-12-26)
+
+@studio/video-core 0.33.2.
+
+Also released: @studio/video-math 0.33.2, @studio/video-geo 0.33.2.
+
+### Changed
+- Orbit View: colour-returns preview on a real orbit crop; its reading tag flips to the side with room
+
+## video 0.33.1 (2026-12-26)
+
+@studio/video-core 0.33.1.
+
+Also released: @studio/video-math 0.33.1, @studio/video-geo 0.33.1.
+
+### Changed
+- Orbit View: drawn ground parcelled into fields, forest as tree canopy
+
+## video 0.33.0 (2026-12-26)
+
+@studio/video-core 0.33.0.
+
+Also released: @studio/video-math 0.33.0, @studio/video-geo 0.33.0.
+
+### Changed
+- Orbit View: time-rings and colour-returns scenes; five-scene demo order
+
+## video 0.32.2 (2026-12-26)
+
+@studio/video-core 0.32.2.
+
+Also released: @studio/video-math 0.32.2, @studio/video-geo 0.32.2.
+
+### Changed
+- Heat Vision: photos sit in the cold third of the iron palette (ThermalBase)
+
+## video 0.32.1 (2026-12-26)
+
+@studio/video-core 0.32.1.
+
+Also released: @studio/video-math 0.32.1, @studio/video-geo 0.32.1.
+
+### Changed
+- Heat Vision: spot-meter tags, lens vignette, heat masked to the object
+
+## video 0.32.0 (2026-12-26)
+
+@studio/video-core 0.32.0.
+
+Also released: @studio/video-math 0.32.0, @studio/video-geo 0.32.0.
+
+### Changed
+- Heat Vision: travelling-split and isotherm-alarm scenes; demo film in story order
+
+## video 0.31.3 (2026-12-26)
+
+@studio/video-core 0.31.3.
+
+Also released: @studio/video-math 0.31.3, @studio/video-geo 0.31.3.
+
+### Changed
+- Dark Report: instrument faces with depth (metal, bolted hub, phosphor dot screen, glass), ring labels kept inside the frame
+
+## video 0.31.2 (2026-12-26)
+
+@studio/video-core 0.31.2.
+
+Also released: @studio/video-math 0.31.2, @studio/video-geo 0.31.2.
+
+### Changed
+- Dark Report: labels at 40 px spaced, a red report mark under each key reading, halation on the readings
+
+## video 0.31.1 (2026-12-26)
+
+@studio/video-core 0.31.1.
+
+Also released: @studio/video-math 0.31.1, @studio/video-geo 0.31.1.
+
+### Changed
+- Dark Report: a ruled report column, the reach as one big reading, a warm practical in the cold; demo story order
+
+## video 0.31.0 (2026-12-25)
+
+@studio/video-core 0.31.0.
+
+Also released: @studio/video-math 0.31.0, @studio/video-geo 0.31.0.
+
+### Changed
+- Dark Report: new scenes radial-ping, rewrite-time and motion-echo
+
+## video 0.30.1 (2026-12-25)
+
+@studio/video-core 0.30.1.
+
+Also released: @studio/video-math 0.30.1, @studio/video-geo 0.30.1.
+
+### Changed
+- Chart Story: a lit pencil with a shadow, and graphite in what it draws
+
+## video 0.30.0 (2026-12-25)
+
+@studio/video-core 0.30.0.
+
+Also released: @studio/video-math 0.30.0, @studio/video-geo 0.30.0.
+
+### Changed
+- Chart Story: new scenes one-mark, empty-cell, break-frame and morph
+
+## video 0.29.2 (2026-12-25)
+
+@studio/video-core 0.29.2.
+
+Also released: @studio/video-math 0.29.2, @studio/video-geo 0.29.2.
+
+### Changed
+- Swiss Grid: a tint of the spot red as a second value (waiting cell, held row, original poster; big-number bars in dark red)
+
+## video 0.29.1 (2026-12-25)
+
+@studio/video-core 0.29.1.
+
+Also released: @studio/video-math 0.29.1, @studio/video-geo 0.29.1.
+
+### Changed
+- Swiss Grid: a print press for all five scenes (red plate off register, overprint, pressed ink edges)
+
+## video 0.29.0 (2026-12-25)
+
+@studio/video-core 0.29.0.
+
+Also released: @studio/video-math 0.29.0, @studio/video-geo 0.29.0.
+
+### Changed
+- Swiss Grid: new scenes knife-delete (a red knife line cuts one row) and programme (three rules, then a wall of nine)
+
+## video 0.28.0 (2026-12-25)
+
+@studio/video-core 0.28.0.
+
+Also released: @studio/video-math 0.28.0, @studio/video-geo 0.28.0.
+
+### Changed
+- Swiss Grid: new scene the-exception (one red module lands just off the grid)
+
+## video 0.27.0 (2026-12-25)
+
+@studio/video-core 0.27.0.
+
+Also released: @studio/video-math 0.27.0, @studio/video-geo 0.27.0.
+
+### Changed
+- Maths Scope: new scenes knob-zoom (timebase dives into a ringing spike) and text-to-shape (the word unwinds into the wave)
+
+## video 0.26.0 (2026-12-25)
+
+@studio/video-core 0.26.0.
+
+Also released: @studio/video-math 0.26.0, @studio/video-geo 0.26.0.
+
+### Changed
+- Maths Scope: new scene cursor-measure (cursors on neighbouring peaks read off period and frequency)
+
+## video 0.25.0 (2026-12-25)
+
+@studio/video-core 0.25.0.
+
+Also released: @studio/video-math 0.25.0, @studio/video-geo 0.25.0.
+
+### Changed
+- Maths Scope: new scene epicycles (circles on circles build a square wave)
+
+## video 0.24.9 (2026-12-25)
+
+@studio/video-core 0.24.9.
+
+Also released: @studio/video-math 0.24.9, @studio/video-geo 0.24.9.
+
+### Changed
+- Pixel Diorama pixel-walk: the old mill rolls in on the mid-ground, sails turning in stepped frames
+
+## video 0.24.8 (2026-12-25)
+
+@studio/video-core 0.24.8.
+
+Also released: @studio/video-math 0.24.8, @studio/video-geo 0.24.8.
+
+### Changed
+- Map Story line-ignites: the camera settles closer and lower so the traced valley fills the frame
+
+## video 0.24.7 (2026-12-25)
+
+@studio/video-core 0.24.7.
+
+Also released: @studio/video-math 0.24.7, @studio/video-geo 0.24.7.
+
+### Changed
+- Line Art: two type voices, names in the title grotesk, measures and units in mono
+
+## video 0.24.6 (2026-12-25)
+
+@studio/video-core 0.24.6.
+
+Also released: @studio/video-math 0.24.6, @studio/video-geo 0.24.6.
+
+### Changed
+- Line Art: the board becomes a drafting sheet (faint construction grid, corner crop marks)
+
+## video 0.24.5 (2026-12-25)
+
+@studio/video-core 0.24.5.
+
+Also released: @studio/video-math 0.24.5, @studio/video-geo 0.24.5.
+
+### Changed
+- Line Art you-dot labels every stop by 4 s with cleaner leaders; History Comic timeline walker passes behind the cards
+
+## video 0.24.4 (2026-12-25)
+
+@studio/video-core 0.24.4.
+
+Also released: @studio/video-math 0.24.4, @studio/video-geo 0.24.4.
+
+### Changed
+- History Comic comic-timeline: a cut-paper puppet walks the line with the camera and points to the last date
+
+## video 0.24.3 (2026-12-25)
+
+@studio/video-core 0.24.3.
+
+Also released: @studio/video-math 0.24.3, @studio/video-geo 0.24.3.
+
+### Changed
+- History Comic panel-strip: cut-paper puppets replace stick toons (Puppet, Pose, withArt exported); unused Toon removed
+
 ## video 0.24.2 (2026-12-24)
 
 @studio/video-core 0.24.2.

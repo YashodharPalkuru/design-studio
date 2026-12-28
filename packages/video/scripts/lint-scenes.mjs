@@ -1,6 +1,7 @@
 // Scene lint: render each style-library scene at three moments and measure its text in the browser (TextLint), so
 // faults a person used to catch by eye are caught by a script: text cut by the frame edge, labels on top of each other,
-// type under 40 px, and a glow filter on a flat line, which draws nothing. A fault counts when it holds in two of the three frames or in the last one (the held end state).
+// type under 40 px, a glow filter on a flat line, which draws nothing, Indic set with letter spacing, and (with --stress) a typed line that
+// stops mid-word. A fault counts when it holds in two of the three frames or in the last one (the held end state).
 //   node scripts/lint-scenes.mjs [style | style/scene ...] [--stress latin|telugu] [--props shot.json] [--json] [--strict]
 //   --props: lint with a real shot's props (a JSON object: title, sub, images as data: URLs...), e.g. a video's own text
 //   node scripts/lint-scenes.mjs --files <changed .tsx ...> --strict   (CI: every scene a changed style file registers)
@@ -35,7 +36,7 @@ const chromiumOptions = { gl: process.env.REMOTION_GL || 'swangle' };
 // A machine without Remotion's own browser download (a locked-down container) points REMOTION_BROWSER at a local Chromium.
 const browserExecutable = process.env.REMOTION_BROWSER || null;
 
-const W = 1920, H = 1080;
+const W = 1920, H = 1080, INDIC = /[\u0900-\u0DFF]/;
 const area = (b) => Math.max(0, b.w) * Math.max(0, b.h);
 const inter = (a, b) => area({ w: Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h: Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) });
 // Text under 20 px is texture (board silkscreen, map ticks), not words meant to be read; a single glyph is a sound
@@ -51,6 +52,8 @@ const faults = (all) => {
     // cut by its own card or panel (a clip-path), not the frame: a box mostly inside its clip that still loses an end
     else if (inside >= 0.85 && (b.clip ?? 1) > 0.3 && (b.clip ?? 1) < 0.85 && b.text.length > 1) f.push(`cut: "${b.text}" (${Math.round(b.clip * 100)}% inside its clip)`);
     if (inside >= 0.97 && b.size > 0 && b.size < 39.5) f.push(`small: "${b.text}" ${Math.round(b.size)} px`);
+    // Letter spacing pulls a Telugu or Devanagari vowel sign away from the letter it belongs to: Indic is set solid.
+    if (inside > 0.3 && INDIC.test(b.text) && (b.track ?? 0) > 0.02) f.push(`tracked: "${b.text}" (Indic with letter spacing; set it solid)`);
   }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], b = boxes[j];
@@ -70,16 +73,26 @@ const report = [];
 for (const s of scenes) {
   const demo = `${s.style}/${s.id}`, frames = [0.3, 0.6, 0.92].map((u) => Math.min(239, Math.round(s.seconds * 30 * u)));
   const inputProps = { demo, lint: true, ...(stress || given ? { props: { ...(stress ? STRESS[stress] : {}), ...(given ?? {}) } } : {}) };
-  const per = [];
+  const per = []; let lastBoxes = [];
   try {
     const composition = await selectComposition({ serveUrl, id: 'ShowcaseStyle', inputProps, chromiumOptions, browserExecutable });
     for (const frame of frames) {
       let boxes = [];
       await renderStill({ composition, serveUrl, inputProps, frame, scale: 0.5, chromiumOptions, browserExecutable, output: join(out, `${s.style}--${s.id}-${frame}.png`),
         onBrowserLog: (l) => { if (l.text.startsWith('TEXTLINT ')) boxes = JSON.parse(l.text.slice(9)); } });
-      per.push(faults(boxes));
+      per.push(faults(boxes)); lastBoxes = boxes;
     }
   } catch (e) { report.push({ scene: demo, error: String(e.message).split('\n')[0] }); console.log(`${demo}  ERROR ${String(e.message).split('\n')[0]}`); continue; }
+  // The held end state should show the script's whole line: a box that is a start of a stress string, stopping inside a
+  // word whose rest is nowhere on screen, is a typewriter (or a reveal) that runs out of scene before the line does.
+  if (stress && lastBoxes.length) for (const want of [STRESS[stress].title, STRESS[stress].sub]) {
+    const seen = lastBoxes.map((b) => (b.full ?? b.text).trim()), joined = seen.join(' ');
+    for (const s2 of seen) {
+      if (s2.length < 4 || s2.length >= want.length || !want.startsWith(s2) || want[s2.length] === ' ') continue;
+      const rest = want.slice(s2.length).split(' ')[0], word = (s2.split(' ').pop() ?? '') + rest;
+      if (!joined.includes(word)) per[per.length - 1].push(`unfinished: "${s2.slice(-24)}" stops mid-word at the end of the scene`);
+    }
+  }
   const all = [...new Set(per.flat())];
   const held = all.filter((f) => per.filter((p) => p.includes(f)).length >= 2 || per[per.length - 1].includes(f));
   report.push({ scene: demo, faults: held });

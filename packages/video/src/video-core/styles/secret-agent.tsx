@@ -8,6 +8,7 @@
 //   title-assembly   paper pieces fly back along a 30-degree grid and lock one per beat; the hero locks in last
 import React from 'react';
 import { W, H, Stage, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { solid } from './type.ts';
 import { SECRET_AGENT } from './titles.tsx';
 
 const GOTHIC = '"Space Grotesk", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif';
@@ -85,27 +86,29 @@ const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: 
   const th1 = TH[g(0)] * sw, th2 = TH[g(4)] * sw, kn1 = (run ? KN[g(0)] : 12), kn2 = (run ? KN[g(4)] : 12);
   const ar1 = -th2 * 1.15 * sw, ar2 = -th1 * 1.15 * sw, bob = run ? BOB[f] : 0, lean = run ? 10 + (f % 4 === 1 ? 3 : 0) : 3;
   const I = SA.ink, flap = run ? BOB[f] * 0.9 + 4 : 2;
-  const leg = (th: number, kn: number) => (
+  // Cut from two papers: the far arm, far leg and the coat's inner skirt are a second, warmer black sheet behind the
+  // near one, so the figure reads as layered pieces rather than one flat shape.
+  const leg = (th: number, kn: number, far = false) => { const L = far ? SA.dark : I; return (
     <g transform={`rotate(${th} 0 -205)`}>
-      <path d="M -17 -212 L 17 -212 L 13 -110 L -13 -110 Z" fill={I} />
-      <g transform={`rotate(${kn} 0 -112)`}><path d="M -13 -116 L 13 -116 L 10 -12 L -10 -12 Z" fill={I} /><path d="M -12 -16 L 12 -18 L 44 -6 L 44 4 L -12 4 Z" fill={I} /><path d="M -14 -114 L 14 -114" stroke={gap} strokeWidth={2.5} /></g>
+      <path d="M -17 -212 L 17 -212 L 13 -110 L -13 -110 Z" fill={L} />
+      <g transform={`rotate(${kn} 0 -112)`}><path d="M -13 -116 L 13 -116 L 10 -12 L -10 -12 Z" fill={L} /><path d="M -12 -16 L 12 -18 L 44 -6 L 44 4 L -12 4 Z" fill={L} /><path d="M -14 -114 L 14 -114" stroke={gap} strokeWidth={2.5} /></g>
     </g>
-  );
+  ); };
   const arm = (r: number, front: boolean) => (
     <g transform={`rotate(${r} 0 -338)`}>
-      <path d="M -12 -342 L 12 -342 L 9 -262 L -9 -262 Z" fill={I} />
-      <g transform={`rotate(${-24 - (r < 0 ? Math.abs(r) * 1.1 : Math.abs(r) * 0.2)} 0 -264)`}><path d="M -9 -266 L 9 -266 L 6 -196 L 0 -176 L -6 -196 Z" fill={I} /></g>
+      <path d="M -12 -342 L 12 -342 L 9 -262 L -9 -262 Z" fill={front ? I : SA.dark} />
+      <g transform={`rotate(${-24 - (r < 0 ? Math.abs(r) * 1.1 : Math.abs(r) * 0.2)} 0 -264)`}><path d="M -9 -266 L 9 -266 L 6 -196 L 0 -176 L -6 -196 Z" fill={front ? I : SA.dark} />{front && <path d="M -8 -214 L 7 -212" stroke={gap} strokeWidth={2} />}</g>
       {front && <path d="M -10 -340 L 10 -338" stroke={gap} strokeWidth={2.5} />}
     </g>
   );
   const sc = scarf ? Array.from({ length: 6 }, (_, i) => `${-20 - i * 26} ${-372 + Math.sin(t * 9 - i * 0.9) * (4 + i * 2.5) + i * 3}`) : [];
   const figure = (
       <g transform={`rotate(${lean} 0 -10)`}>
-          {arm(ar2, false)}{leg(th2, kn2)}
+          {arm(ar2, false)}{leg(th2, kn2, true)}
           {scarf && <path d={`M 10 -378 L ${sc.join(' L ')} L ${-20 - 5 * 26 - 10} ${-350 + 12} L ${-20} -360 Z`} fill={scarf} />}
           {leg(th1, kn1)}
           {/* the coat's back skirt flares and flaps with the stride */}
-          <path d={`M -40 -236 L ${-58 - flap} -150 L ${-74 - flap * 1.6} ${-160 + flap * 0.4} L -46 -240 Z`} fill={I} />
+          <path d={`M -40 -236 L ${-58 - flap} -150 L ${-74 - flap * 1.6} ${-160 + flap * 0.4} L -46 -240 Z`} fill={SA.dark} />
           <path d="M -34 -352 Q 0 -366 30 -352 L 38 -230 L 50 -150 L 18 -156 L -10 -150 L -54 -146 L -42 -230 Z" fill={I} />
           {/* cut lines in the paper: a turned-up collar, the lapel, the belt and buckle, the coat's front edge */}
           <path d="M -20 -362 L -34 -390 L -6 -372 Z" fill={I} />
@@ -116,6 +119,10 @@ const Agent: React.FC<{ x: number; y: number; s?: number; phase?: number; run?: 
           <path d="M -24 -400 Q -26 -434 2 -436 Q 28 -434 26 -404 L 30 -396 L 22 -392 Q 18 -374 -2 -372 Q -22 -374 -24 -400 Z" fill={I} />
           {hat && <path d="M -46 -420 Q 0 -428 46 -418 L 44 -412 L 26 -414 Q 26 -452 0 -456 Q -24 -452 -24 -416 L -46 -414 Z" fill={I} />}
           {hat && <path d="M -26 -423 L 27 -421" stroke={gap} strokeWidth={2.5} />}
+          {/* the hero's hat band is cut from the same red as the scarf */}
+          {hat && scarf && <path d="M -25 -429 L 26 -427 L 26 -420 L -25 -421 Z" fill={scarf} />}
+          {/* a pocket flap and a shoulder seam cut into the coat */}
+          <path d="M -30 -200 L -4 -202" stroke={gap} strokeWidth={2.5} /><path d="M -26 -350 Q -40 -330 -40 -300" fill="none" stroke={gap} strokeWidth={2} />
           {arm(ar1, true)}
           <path d="M -40 -205 L 40 -205" stroke={gap} strokeWidth={2.5} />
         </g>
@@ -151,7 +158,7 @@ const WordSkyline: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE VAULT
         {/* the thing everyone is after: a warm case on the last roof */}
         <Piece k={2}><g transform={`translate(${x0 + width - 70} ${roof - 2})`}><rect x={-40} y={-56} width={80} height={56} rx={6} fill={SA.ink} /><rect x={-34} y={-50} width={68} height={44} rx={4} fill={SA.warm} /><path d="M -14 -56 L -14 -70 L 14 -70 L 14 -56" stroke={SA.ink} strokeWidth={8} fill="none" /></g></Piece>
         {t > 1.9 && <Piece k={1}><Agent x={hx} y={roof + 4} s={0.42} phase={tw * 2} scarf={hot} gap={SA.paper} t={tw} /></Piece>}
-        <Piece k={0}><text x={W / 2} y={gy + 120} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={64} letterSpacing={10} fill={SA.paper} opacity={clamp((t - 0.8) / 0.3)}>{sub}</text></Piece>
+        <Piece k={0}><text x={W / 2} y={gy + 120} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={64} letterSpacing={solid(sub, 10)} fill={SA.paper} opacity={clamp((t - 0.8) / 0.3)}>{sub}</text></Piece>
         {/* through the counter: the next location, dark ground and a lit window */}
         {truck > 0.5 && <g opacity={clamp((truck - 0.5) * 4)}><circle cx={lx} cy={ly} r={size * 0.06} fill={SA.dark} /></g>}
       </g>
@@ -213,7 +220,7 @@ const StopTime: React.FC<SceneProps> = ({ palette, at = 0, title = '3 MINUTES', 
       {slap > 0 && <g transform={`translate(${W / 2} 250) rotate(-5) scale(${lerp(1.25, 1, slap)})`}>{(() => { const ts = Math.min(220, (220 * (W - 320)) / Math.max(1, cutWordWidth(title, 220))), ss = Math.max(40, Math.min(56, (56 * (W - 360)) / Math.max(1, sub.length * 38))), sw = (sub.length * 38 * ss) / 56; return <>
         <Piece k={1}><rect x={-cutWordWidth(title, ts) / 2 - 50} y={-210 * ts / 220} width={cutWordWidth(title, ts) + 100} height={250 * ts / 220} fill={SA.ink} /></Piece>
         <CutWord text={title} x={0} y={0} size={ts} fill={SA.warm} gap={SA.ink} anchor="middle" seed={9} />
-        <Piece k={2}><rect x={-sw / 2 - 34} y={50} width={sw + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={ss} letterSpacing={4} fill={SA.ink}>{sub}</text></Piece>
+        <Piece k={2}><rect x={-sw / 2 - 34} y={50} width={sw + 68} height={84} fill={SA.paper} /><text x={0} y={113} textAnchor="middle" fontFamily={GOTHIC} fontWeight={600} fontSize={ss} letterSpacing={solid(sub, 4)} fill={SA.ink}>{sub}</text></Piece>
       </>; })()}</g>}
     </Stage>
   );
@@ -239,7 +246,7 @@ const TitleAssembly: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE KEY
       {(() => { const f = fly(1); return f.u > 0 && <Piece k={1} transform={`translate(${f.dx} ${f.dy})`}><circle cx={1530} cy={430} r={250} fill={SA.dark} /></Piece>; })()}
       {(() => { const f = fly(2); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d="M 1250 880 L 1820 860 L 1830 900 L 1240 920 Z" fill={SA.ink} /></Piece>; })()}
       {lines.map((l, i) => { const f = fly(3 + i, 1800); return f.u > 0 && <g key={i} transform={`translate(${f.dx} ${f.dy})`}><CutWord text={l} x={150} y={top + i * (size * 0.98)} size={size} fill={SA.ink} gap={SA.paper} seed={3 + i * 11} /></g>; })}
-      {(() => { const f = fly(3 + lines.length); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d={`M 150 ${subY + 20} L ${150 + subW} ${subY + 10} L ${150 + subW + 14} ${subY + 104} L 156 ${subY + 110} Z`} fill={SA.ink} /><text x={186} y={subY + 82} fontFamily={GOTHIC} fontWeight={600} fontSize={58} letterSpacing={6} fill={SA.paper}>{sub}</text></Piece>; })()}
+      {(() => { const f = fly(3 + lines.length); return f.u > 0 && <Piece k={2} transform={`translate(${f.dx} ${f.dy})`}><path d={`M 150 ${subY + 20} L ${150 + subW} ${subY + 10} L ${150 + subW + 14} ${subY + 104} L 156 ${subY + 110} Z`} fill={SA.ink} /><text x={186} y={subY + 82} fontFamily={GOTHIC} fontWeight={600} fontSize={58} letterSpacing={solid(sub, 6)} fill={SA.paper}>{sub}</text></Piece>; })()}
       {hu > 0 && <Piece k={1} transform={`translate(${-he * 1200 * 0.866} ${he * 1200 * 0.5})`}>
         <Agent x={1530} y={872} s={1.12} run={false} scarf={hot} gap={SA.paper} t={t} />
         <g transform="translate(1590 640) rotate(-20)"><circle r={22} fill={SA.ink} /><circle r={16} fill={SA.warm} /><circle r={7} fill={SA.ink} /><path d="M 18 -6 L 80 -6 L 80 6 L 70 6 L 70 18 L 60 18 L 60 6 L 18 6 Z" fill={SA.warm} stroke={SA.ink} strokeWidth={4} /></g>

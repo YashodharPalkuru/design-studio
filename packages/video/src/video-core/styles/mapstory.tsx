@@ -10,7 +10,7 @@ import { MAP_STORY } from './where.tsx';
 import { WORLD_LAND } from './data/world-land.ts';
 import { JACKSBORO, SALISH } from './data/relief.ts';
 import { Relief, traceValley, fieldOf, geo, ground, heightAt, lengths, pathOf, project, sunDir, upTo, viewOf, type Field, type View } from './relief.tsx';
-import { TEXT, fit } from './type.ts';
+import { TEXT, fit, solid } from './type.ts';
 
 const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
 const COND = `"Space Grotesk", ${INDIC}, "Inter", sans-serif`;
@@ -45,16 +45,19 @@ const Beside: React.FC<{ x: number; y: number; text: string; side?: 'e' | 'w' | 
       <g opacity={op}>
         {dot && <><circle cx={x} cy={y} r={11} fill={dot} /><circle cx={x} cy={y} r={11} fill="none" stroke={C.landInk} strokeWidth={3} /></>}
         <line x1={x + dx * 14} y1={y + up * 11} x2={ex} y2={ey} stroke={color} strokeWidth={6} strokeLinecap="round" />
-        <text x={tx} y={ey + size * 0.35} textAnchor={dx < 0 ? 'end' : 'start'} fontFamily={COND} fontWeight={weight} fontSize={size} letterSpacing={`${track}em`} fill={color}>{text}</text>
+        <text x={tx} y={ey + size * 0.35} textAnchor={dx < 0 ? 'end' : 'start'} fontFamily={COND} fontWeight={weight} fontSize={size} letterSpacing={solid(text, `${track}em`)} fill={color}>{text}</text>
         {sub && <text x={tx} y={ey + size * 0.35 + 46} textAnchor={dx < 0 ? 'end' : 'start'} fontFamily={TEXT} fontWeight={500} fontSize={40} fill={color} opacity={0.85}>{sub}</text>}
       </g>
     );
   };
 /** A dark grade at the top of the frame where readings sit (a grade, not a panel). */
 const Scrim: React.FC<{ h?: number; op?: number }> = ({ h = 520, op = 0.7 }) => <><defs><linearGradient id="ms-scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b1218" stopOpacity={op} /><stop offset="1" stopColor="#0b1218" stopOpacity={0} /></linearGradient></defs><rect width={W} height={h} fill="url(#ms-scrim)" /></>;
-const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => (
-  <text x={W - 110} y={H - 72} textAnchor="end" fontFamily={TEXT} fontSize={30} letterSpacing="0.05em" fill={light ? '#e8eef2' : C.landInk} opacity={0.78}>{text}</text>
-);
+/** The source line, bottom right: set at the 40 px floor; a long one breaks at its separators and stacks upward from the corner. */
+const Credit: React.FC<{ text: string; light?: boolean }> = ({ text, light = true }) => {
+  const parts = text.split(' · '), lines: string[] = [];
+  for (const p of parts) { const l = lines[lines.length - 1]; if (l !== undefined && (l + ' · ' + p).length <= 46) lines[lines.length - 1] = l + ' · ' + p; else lines.push(p); }
+  return <>{lines.map((l, i) => <text key={i} x={W - 110} y={H - 72 - (lines.length - 1 - i) * 50} textAnchor="end" fontFamily={TEXT} fontSize={40} letterSpacing={solid(l, '0.04em')} fill={light ? '#e8eef2' : C.landInk} opacity={0.82}>{l}</text>)}</>;
+};
 
 // ---------------------------------------------------------------- orbit-dive
 
@@ -118,7 +121,7 @@ const OrbitDive: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of G
           {fit(title, 64, 700, 0.62) >= 46 ? <Beside x={sx} y={sy} side="ne" text={title.toUpperCase()} size={fit(title, 64, 700, 0.62)} color="#f3efe6" track={0.12} />
             : <><Beside x={sx} y={sy} side="ne" text="" size={56} color="#f3efe6" />
               <FitLines text={title.toUpperCase()} x={sx + 50} y={sy - 30 + 20} size={56} maxW={860} minK={0.75} family={COND} weight={600} fill="#f3efe6" /></>}
-          <text x={sx + 52} y={sy - 30 + 74} fontFamily={COND} fontWeight={500} fontSize={44} letterSpacing="0.2em" fill={C.seaType}>{label}</text>
+          <text x={sx + 52} y={sy - 30 + 74} fontFamily={COND} fontWeight={500} fontSize={44} letterSpacing={solid(label, '0.2em')} fill={C.seaType}>{label}</text>
         </g>}
         {fade > 0.5 && <>
           {(() => { const [x, y] = P(-123.12, 49.28); return <Beside x={x} y={y} side="e" text="Vancouver" size={44} color="#f3efe6" dot="#f3efe6" op={ramp(t, 3.3, 0.4) * 0.95} />; })()}
@@ -144,7 +147,7 @@ const LineIgnites: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault val
   const settle = ramp(t, 3.6, 1.4, inOut);
   const mid = route[Math.floor(route.length * 0.62)];
   const tx = lerp(lerp(head[0], aim[0], 0.5), mid[0], settle), tz = lerp(lerp(head[1], aim[1], 0.5), mid[1], settle);
-  const cam = { target: [tx, (heightAt(f, tx, tz) / 1000) * EX, tz] as [number, number, number], dist: lerp(11, 30, settle), yaw: lerp(-62, -72, ramp(t, 0, 5, inOut)), pitch: lerp(24, 44, settle), fov: 36 };
+  const cam = { target: [tx, (heightAt(f, tx, tz) / 1000) * EX, tz] as [number, number, number], dist: lerp(11, 24, settle), yaw: lerp(-62, -78, ramp(t, 0, 5, inOut)), pitch: lerp(24, 38, settle), fov: 36 };
   const view = viewOf(cam), sun = sunDir(120, 18);
   const pp = (pts: Array<[number, number]>, lift = 0.02) => pts.map(([x, z]) => ground(view, f, EX, x, z, lift, false));
   const lineD = pathOf(pp(drawn)), [hx, hy] = ground(view, f, EX, head[0], head[1], 0.02, false);
@@ -165,10 +168,31 @@ const LineIgnites: React.FC<SceneProps> = ({ palette, at = 0, title = 'Fault val
         {endOn > 0 && <g opacity={endOn}><circle cx={ex} cy={ey} r={16} fill="none" stroke={C.core} strokeWidth={7} /><circle cx={ex} cy={ey} r={7} fill={C.core} /></g>}
         <g opacity={ramp(t, 3.9, 0.4)}><Scrim /></g>
         <g opacity={ramp(t, 4.1, 0.4)} transform={`translate(${110} ${170})`}>
-          <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.16em" fill={C.core}>{title.toUpperCase()}</text>
+          <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing={solid(title.toUpperCase(), '0.16em')} fill={C.core}>{title.toUpperCase()}</text>
           <text y={118} fontFamily={COND} fontWeight={600} fontSize={120} fill="#f6f1e7">{km}<tspan fontSize={48} dx={14}>km</tspan></text>
           <text y={178} fontFamily={TEXT} fontSize={40} fill="#e8eef2" opacity={0.85}>{label.toLowerCase().replace(/^./, (c) => c.toUpperCase())}</text>
         </g>
+        {/* the subject is the valley itself: once the line has landed, a section across it at the line's midpoint draws
+            in under the reading, from the same elevation, so the viewer sees why the line runs where it does */}
+        {(() => { const on = ramp(t, 4.4, 0.6, inOut); if (on <= 0) return null;
+          const i = Math.floor(route.length * 0.55), m = route[i], q = route[Math.min(route.length - 1, i + 3)], r = route[Math.max(0, i - 3)];
+          const dx = q[0] - r[0], dz = q[1] - r[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, half = 2.5, N = 64;
+          const hs = Array.from({ length: N + 1 }, (_, k) => { const o = lerp(-half, half, k / N); return heightAt(f, m[0] + nx * o, m[1] + nz * o); });
+          const lo = Math.min(...hs), hi = Math.max(...hs), mid = hs[N / 2], ridge = Math.min(Math.max(...hs.slice(0, N / 2)), Math.max(...hs.slice(N / 2)));
+          const pw = 560, ph = 150, X = (k: number) => 30 + (k / N) * (pw - 60), Y = (h: number) => 70 + ph - ((h - lo) / Math.max(1, hi - lo)) * ph;
+          const shown = Math.round(N * on), line = hs.slice(0, shown + 1).map((h, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(h).toFixed(1)}`).join(' ');
+          // the same section marked on the ground: a short bar across the line where the panel cuts
+          const cut = Array.from({ length: 9 }, (_, k) => { const o = lerp(-half, half, k / 8) * on; return ground(view, f, EX, m[0] + nx * o, m[1] + nz * o, 0.04, false); });
+          return <g>
+            <path d={pathOf(cut)} fill="none" stroke={C.core} strokeWidth={5} opacity={on} filter="url(#li-g)" />
+          <g transform="translate(110 440)">
+            <rect width={pw} height={ph + 150} fill="#0b1218" opacity={0.72 * on} rx={6} />
+            <text x={30} y={50} fontFamily={COND} fontWeight={600} fontSize={40} letterSpacing="0.12em" fill={C.core} opacity={on}>ACROSS THE VALLEY</text>
+            {shown > 0 && <path d={`${line} L ${X(shown)} ${70 + ph} L ${X(0)} ${70 + ph} Z`} fill={C.landLight} opacity={0.18 * on} />}
+            {shown > 0 && <path d={line} fill="none" stroke={C.landLight} strokeWidth={4} opacity={on} />}
+            {on > 0.5 && <g opacity={ramp(t, 4.8, 0.3)}><line x1={X(N / 2)} x2={X(N / 2)} y1={Y(ridge)} y2={Y(mid)} stroke={C.core} strokeWidth={3} strokeDasharray="8 6" /><circle cx={X(N / 2)} cy={Y(mid)} r={9} fill={C.core} filter="url(#li-g)" />
+              <text x={30} y={ph + 126} fontFamily={TEXT} fontSize={40} fill="#e8eef2" opacity={0.9}>{`floor ${Math.round(ridge - mid)} m below the ridges`}</text></g>}
+          </g></g>; })()}
         <Credit text={`ELEVATION ${f.credit.toUpperCase()} · VERTICAL ×${EX} · LINE TRACED, SCHEMATIC`} />
       </svg>
     </AbsoluteFill>
@@ -236,7 +260,7 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
           <circle cx={dx} cy={lerp(dyTop, dyBot, sound)} r={11} fill={C.core} />
         </g>}
         <g opacity={depthOn} transform={`translate(${Math.min(W - 640, dx + 70)} ${Math.max(200, dyTop - 260)})`}>
-          <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.16em" fill={C.core}>{label}</text>
+          <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing={solid(label, '0.16em')} fill={C.core}>{label}</text>
           <text y={116} fontFamily={COND} fontWeight={600} fontSize={116} fill="#f6f1e7">{depthM}<tspan fontSize={48} dx={14}>m</tspan></text>
           <text y={172} fontFamily={TEXT} fontSize={40} fill={C.seaType}>{title}</text>
         </g>
@@ -288,13 +312,13 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
             {hh > 0 && <Pillar view={view} x={x} z={z} y0={y0} h={hh} s={4.5} />}
             {Array.from({ length: Math.min(whole, Math.floor(full)) }, (_, s) => { const [lx1, ly] = project(view, [x - 4.5, y0 + (s + 1) * slabH, z + 4.5]), [lx2] = project(view, [x + 4.5, y0 + (s + 1) * slabH, z + 4.5]); return <line key={s} x1={lx1} x2={lx2} y1={ly} y2={ly} stroke="#7a3d0c" strokeWidth={3} opacity={0.7} />; })}
             <text x={tx} y={topY - 22} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={64} fill="#fff5e4" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={vOn}>{o.v.toLocaleString('en-US')}</text>
-            <text x={bx} y={Math.max(by, frontY) + 56} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing="0.06em" fill="#f3efe6" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={ramp(t, 0.8 + j * 0.2, 0.4)}>{o.n}</text>
+            <text x={bx} y={Math.max(by, frontY) + 56} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing={solid(o.n, '0.06em')} fill="#f3efe6" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={ramp(t, 0.8 + j * 0.2, 0.4)}>{o.n}</text>
           </g>;
         })}
         <Scrim h={420} op={0.6} />
         <g opacity={ramp(t, 0.3, 0.5)} transform="translate(110 150)">
-          <text fontFamily={COND} fontWeight={600} fontSize={56} letterSpacing="0.06em" fill="#f6f1e7">{title}</text>
-          <text y={62} fontFamily={COND} fontWeight={500} fontSize={40} letterSpacing="0.12em" fill={C.core}>{`${label} · ONE SLAB = ${unit.toLocaleString('en-US')}`}</text>
+          <text fontFamily={COND} fontWeight={600} fontSize={56} letterSpacing={solid(title, '0.06em')} fill="#f6f1e7">{title}</text>
+          <text y={62} fontFamily={COND} fontWeight={500} fontSize={40} letterSpacing={solid(`${label} · ONE SLAB = ${unit.toLocaleString('en-US')}`, '0.12em')} fill={C.core}>{`${label} · ONE SLAB = ${unit.toLocaleString('en-US')}`}</text>
         </g>
         <Credit text={`RELIEF ${f.credit.toUpperCase()} · VERTICAL ×${EX} · STATISTICS CANADA`} />
       </svg>

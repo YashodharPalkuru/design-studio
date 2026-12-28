@@ -6,6 +6,7 @@
 //   Dark Report        a slow push on a grainy photo with a quote; a date stamp chapter
 import React from 'react';
 import { Img } from 'remotion';
+import { measureText } from '@remotion/layout-utils';
 import { W, H, Stage, Cam, Grain, Vignette, HeroImage, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, typed, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 import { isIndic } from './type.ts';
 
@@ -27,9 +28,12 @@ const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; ce
   return (
     <g pointerEvents="none">
       <defs><filter id={`${id}-n`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={f % 37} /><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.7  0 0 0 1.6 -0.55" /></filter>
+        <radialGradient id={`${id}-vg`} cx="50%" cy="50%" r="72%"><stop offset="55%" stopColor="#06030f" stopOpacity={0} /><stop offset="100%" stopColor="#06030f" stopOpacity={0.55} /></radialGradient>
         <pattern id={`${id}-px`} width={7.5} height={7.5} patternUnits="userSpaceOnUse"><path d="M 7.5 0 L 0 0 0 7.5" fill="none" stroke="#000" strokeWidth={1.2} opacity={0.22} /></pattern></defs>
       <rect width={W} height={H} filter={`url(#${id}-n)`} opacity={0.16} style={{ mixBlendMode: 'screen' }} />
       <rect width={W} height={H} fill={`url(#${id}-px)`} />
+      {/* the germanium lens falls off at its edges: a soft cold vignette, as every thermal core shows */}
+      <rect width={W} height={H} fill={`url(#${id}-vg)`} />
       <g stroke={ink} strokeWidth={5} fill="none" opacity={0.85}>
         {[[60, 60, 1, 1], [W - 60, 60, -1, 1], [60, H - 60, 1, -1], [W - 60, H - 60, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 70} L ${x} ${y} L ${x + sx * 70} ${y}`} />)}
         {centre && <path d={`M ${W / 2 - 34} ${H / 2} h 22 M ${W / 2 + 12} ${H / 2} h 22 M ${W / 2} ${H / 2 - 34} v 22 M ${W / 2} ${H / 2 + 12} v 22`} strokeWidth={3} />}
@@ -42,6 +46,36 @@ const ThermalCam: React.FC<{ id: string; t: number; ink: string; max: number; ce
     </g>
   );
 };
+/** A spot meter's reading, as a thermal camera prints it: a crosshair on the point, a solid tag beside it with a strip of
+ *  the iron colour at that temperature, the part's name in spaced caps and the figure large with a small unit.
+ *  `side` -1 puts the tag left of the point (it flips by itself near the right edge). `shown` counts the figure up. */
+const SpotTag: React.FC<{ x: number; y: number; label: string; temp: number; shown?: number; ink: string; side?: 1 | -1; cross?: boolean }> = ({ x, y, label, temp, shown = temp, ink, side = 1, cross = true }) => {
+  const f = fitTitle(label.toUpperCase(), 40, 460, { family: MONO, weight: 700, spacing: 3 }, 1);
+  const num = `${Math.round(shown)}`, nw = measureText({ text: num, fontFamily: MONO, fontSize: 64, fontWeight: '700' }).width;
+  const lw = measureText({ text: f.lines[0], fontFamily: MONO, fontSize: f.size, fontWeight: '700', letterSpacing: '3px' }).width;
+  const w = Math.max(lw, nw + 64) + 56, h = 132, sd = side === 1 ? (x + 52 + w > W - 230 ? -1 : 1) : (x - 52 - w < 90 ? 1 : -1), tx = sd === 1 ? x + 52 : x - 52 - w, ty = y - h - 8;
+  return <g>
+    {cross && <g stroke={ink} fill="none"><circle cx={x} cy={y} r={26} strokeWidth={4} stroke="#000" opacity={0.5} /><circle cx={x} cy={y} r={26} strokeWidth={3} />
+      <path d={`M ${x - 44} ${y} h 26 M ${x + 18} ${y} h 26 M ${x} ${y - 44} v 26 M ${x} ${y + 18} v 26`} strokeWidth={3} /></g>}
+    <path d={`M ${x + sd * 20} ${y - 20} L ${sd === 1 ? tx : tx + w} ${ty + h}`} stroke={ink} strokeWidth={2} opacity={0.8} />
+    <rect x={tx} y={ty} width={w} height={h} fill="#05020b" opacity={0.86} />
+    <rect x={tx} y={ty} width={12} height={h} fill={ironHex(clamp((temp - 20) / 80))} />
+    <text x={tx + 32} y={ty + 44} fontFamily={MONO} fontWeight={700} fontSize={f.size} letterSpacing={3} fill={ink} opacity={0.82}>{f.lines[0]}</text>
+    <text x={tx + 30} y={ty + 114} fontFamily={MONO} fontWeight={700} fontSize={64} fill={ink}>{num}<tspan fontSize={34} dx={6} dy={-24}>°C</tspan></text>
+  </g>;
+};
+/** The scene's photo as a thermal camera really sees it: brightness is not heat, so the whole picture sits in the cold
+ *  third of the iron palette (bare metal and glass read cold, as they do on a real camera) and only the heat drawn over
+ *  it climbs to orange and white. A soft emissivity edge keeps the object's outline readable. */
+const ThermalBase: React.FC<{ href: string; x: number; y: number; w: number; h: number; id: string; fit?: 'meet' | 'slice' }> = ({ href, x, y, w, h, id, fit = 'slice' }) => (
+  <g><defs><filter id={id} colorInterpolationFilters="sRGB">
+    <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" result="l" />
+    <feComponentTransfer in="l" result="c"><feFuncR type="table" tableValues="0.04 0.16 0.36 0.54 0.62" /><feFuncG type="table" tableValues="0.02 0.03 0.05 0.09 0.14" /><feFuncB type="table" tableValues="0.14 0.30 0.40 0.39 0.36" /></feComponentTransfer>
+    <feConvolveMatrix in="l" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha result="e" />
+    <feColorMatrix in="e" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.25  0 0 0 0 0.75  0.5 0.3 0.1 0 0" result="eg" />
+    <feMerge><feMergeNode in="c" /><feMergeNode in="eg" /></feMerge></filter></defs>
+    <image href={href} x={x} y={y} width={w} height={h} preserveAspectRatio={`xMidYMid ${fit}`} filter={`url(#${id})`} /></g>
+);
 /** A hand-held camera: a slow drift and a little shake. */
 const handheld = (t: number) => `translate(${(Math.sin(t * 0.9) * 10 + Math.sin(t * 5.3) * 1.6).toFixed(2)} ${(Math.cos(t * 0.7) * 7 + Math.sin(t * 6.1) * 1.4).toFixed(2)}) rotate(${(Math.sin(t * 0.5) * 0.25).toFixed(3)} ${W / 2} ${H / 2})`;
 
@@ -66,8 +100,8 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
         <filter id="hv-blur"><feGaussianBlur stdDeviation={3} /></filter></defs>
       <g transform={lean}>
       <g transform={handheld(t)}>
-      {hero && <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="hv-hero" />}
-      <g filter="url(#hv-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
+      {hero && <ThermalBase href={hero} x={-30} y={-20} w={W + 60} h={H + 40} id="hv-hero" />}
+      <g filter="url(#hv-blur)" opacity={hero ? 0.95 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
         {!hero && <><rect x={360} y={330} width={1080} height={540} rx={26} fill={ironHex(0.22)} />
           <rect x={420} y={380} width={960} height={420} rx={12} fill={ironHex(0.18)} />
           <rect x={440} y={790} width={140} height={60} rx={10} fill={ironHex(0.3)} /></>}
@@ -75,10 +109,7 @@ const HeatReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'LAPTOP UND
       </g>
       </g>
       {items.map((it, i) => { const [x, y] = spots[i] ?? spots[0], on = ramp(t, 1.6 + i * 0.4, 0.3);
-        return <g key={i} opacity={on}><circle cx={x} cy={y} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={x - 46} x2={x + 46} y1={y} y2={y} stroke={p.ink} strokeWidth={3} /><line y1={y - 46} y2={y + 46} x1={x} x2={x} stroke={p.ink} strokeWidth={3} />
-          <rect x={x + 50} y={y - 132} width={340} height={126} fill="#000" opacity={0.6} />
-          <text x={x + 70} y={y - 86} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{it}</text>
-          <text x={x + 70} y={y - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round((values[i] ?? 0) * clamp(warm + 0.2))} °C`}</text></g>; })}
+        return <g key={i} opacity={on}><SpotTag x={x} y={y} label={it} temp={values[i] ?? 0} shown={(values[i] ?? 0) * clamp(warm + 0.2)} ink={p.ink} side={i === 2 ? -1 : 1} /></g>; })}
       </g>
       <g transform="translate(1780 200)">{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={k * 17} width={50} height={18} fill={ironHex(1 - k / 39)} />)}
         <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>100°</text><text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink}>20°</text></g>
@@ -113,8 +144,8 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
         {/* behind it: the same world in heat */}
         <g clipPath="url(#sh-behind)">
           <rect width={W} height={H} fill={ironHex(0.08)} />
-          {hero ? <HeroImage href={hero} x={-30} y={-20} w={W + 60} h={H + 40} fit="slice" treat="thermal" id="sh-heat" /> : drawn(ironHex)}
-          <g filter="url(#sh-blur)" opacity={hero ? 0.55 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
+          {hero ? <ThermalBase href={hero} x={-30} y={-20} w={W + 60} h={H + 40} id="sh-heat" /> : drawn(ironHex)}
+          <g filter="url(#sh-blur)" opacity={hero ? 0.95 : 1} style={hero ? { mixBlendMode: 'screen' } : undefined}>
             <circle cx={hx} cy={hy} r={280 * lerp(0.4, 1, warm) * (1 + 0.04 * Math.sin(t * 2.6))} fill="url(#sh-spot)" /></g>
         </g>
       </g></g></g>
@@ -125,12 +156,7 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
           <text x={-14} y={18} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">100°</text>
           <text x={-14} y={690} textAnchor="end" fontFamily={MONO} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">20°</text></g>
       </g>
-      {(() => { const r = ramp(t, 3.7, 0.35), label = fitTitle(items[0] ?? '', 40, 300, { family: MONO, weight: 700 }, 0.6);
-        const lx = hx + 50 + 360 > W - 220 ? hx - 50 - 340 : hx + 50;
-        return <g opacity={r}><circle cx={hx} cy={hy} r={30} fill="none" stroke={p.ink} strokeWidth={4} /><line x1={hx - 46} x2={hx + 46} y1={hy} y2={hy} stroke={p.ink} strokeWidth={3} /><line y1={hy - 46} y2={hy + 46} x1={hx} x2={hx} stroke={p.ink} strokeWidth={3} />
-          <rect x={lx} y={hy - 132} width={340} height={126} fill="#000" opacity={0.6} />
-          <text x={lx + 20} y={hy - 86} fontFamily={MONO} fontWeight={700} fontSize={label.size} fill={p.ink}>{label.lines[0]}</text>
-          <text x={lx + 20} y={hy - 24} fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink}>{`${Math.round(temp * clamp(ramp(t, 3.7, 0.8)))} °C`}</text></g>; })()}
+      {(() => { const r = ramp(t, 3.7, 0.35); return <g opacity={r}><SpotTag x={hx} y={hy} label={items[0] ?? ''} temp={temp} shown={temp * clamp(ramp(t, 3.7, 0.8))} ink={p.ink} /></g>; })()}
       {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
       <ThermalCam id="sh-cam" t={t} ink={p.ink} max={20 + (temp - 20) * warm} centre={false} />
     </Stage>
@@ -138,11 +164,13 @@ const ScanToHeat: React.FC<SceneProps> = ({ palette, at = 0, title = 'WHAT THE E
 };
 
 /** A `hero` picture (or `images` [left, right]) stands in each card through the thermal palette, its heat laid over it. */
-const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'Same phone, two loads', hero, images = [] }) => {
+const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', 'GAMING'], values = [38, 86], title = 'SAME PHONE, TWO LOADS', hero, images = [] }) => {
   const t = useT(at), p = usePalette(HEAT_VISION, palette);
   return (
     <Stage bg={ironHex(0.05)}>
-      <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter></defs>
+      <defs><filter id="hc-b"><feGaussianBlur stdDeviation={18} /></filter>
+        {/* the object's own outline: heat glows from the thing, not the air beside it */}
+        <filter id="hc-mf" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" /><feComponentTransfer><feFuncR type="table" tableValues="0 1 1 1" /><feFuncG type="table" tableValues="0 1 1 1" /><feFuncB type="table" tableValues="0 1 1 1" /></feComponentTransfer><feGaussianBlur stdDeviation={3} /></filter></defs>
       {/* the eye is led: the frame leans toward the first panel as it warms, drifts across to the second as it climbs past it,
           then settles back to centre, a touch wider, when the difference lands between them */}
       <g transform={(() => { const across = ramp(t, 0.9, 1.6, inOut), back2 = ramp(t, 2.5, 0.8, inOut), fx = lerp(lerp(-50, 50, across), 0, back2), z = lerp(1.06, 1.0, back2);
@@ -153,24 +181,142 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
         return <g key={k}>
           {/* bigger panels, and the heat stays inside its own panel instead of bleeding across the gap */}
           <clipPath id={`hc-clip${k}`}><rect x={x - 260} y={230} width={520} height={740} rx={pic ? 0 : 50} /></clipPath>
-          {pic ? <HeroImage href={pic} x={x - 260} y={230} w={520} h={740} treat="thermal" id={`hc-pic${k}`} />
+          {pic && <mask id={`hc-m${k}`} maskUnits="userSpaceOnUse" x={x - 260} y={230} width={520} height={740}><image href={pic} x={x - 260} y={230} width={520} height={740} preserveAspectRatio="xMidYMid meet" filter="url(#hc-mf)" /></mask>}
+          {pic ? <ThermalBase href={pic} x={x - 260} y={230} w={520} h={740} fit="meet" id={`hc-pic${k}`} />
             : <rect x={x - 240} y={230} width={480} height={740} rx={50} fill={ironHex(0.2 + 0.15 * v * warm)} />}
-          <g opacity={pic ? 0.6 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`}>
+          <g opacity={pic ? 0.92 : 1} style={pic ? { mixBlendMode: 'screen' } : undefined} clipPath={`url(#hc-clip${k})`} mask={pic ? `url(#hc-m${k})` : undefined}>
+            {/* masked to the object, the heat can spread the way it does through a phone's frame: wide and soft from the chip */}
+            {pic && <ellipse cx={x} cy={470} rx={200} ry={300} fill={ironHex(v * warm * 0.75)} filter="url(#hc-b)" />}
             <ellipse cx={x} cy={430} rx={150} ry={170} fill={ironHex(v * warm)} filter="url(#hc-b)" />
             <ellipse cx={x} cy={430} rx={70} ry={80} fill={ironHex(Math.min(1, v * warm + 0.08))} filter="url(#hc-b)" />
             {/* heat rises off the hot spot: soft plumes drift up and spread, more and brighter the hotter the panel */}
             {Array.from({ length: 6 }, (_, i) => { const ph = (t * 0.75 + i / 6 + k * 0.37) % 1, s2 = v * warm;
               return <ellipse key={i} cx={x + Math.sin(ph * 5 + i * 2.1) * 34} cy={420 - ph * 230} rx={40 + ph * 70} ry={30 + ph * 50} fill={ironHex(Math.min(1, s2 * (1 - 0.5 * ph)))} opacity={0.42 * s2 * Math.sin(Math.PI * ph)} filter="url(#hc-b)" />; })}</g>
           <text x={x} y={206} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{items[k]}</text>
-          <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)} °C`}</text>
+          <text x={x} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} fill={p.ink} opacity={ramp(t, 1.4 + k * 0.5, 0.3)}>{`${Math.round((values[k] ?? 0) * warm)}°C`}</text>
         </g>; })}
       {/* the difference is the point of the shot: once both have warmed, it lands between them */}
       {(() => { const d = Math.round((values[1] ?? 0) - (values[0] ?? 0)), u = ramp(t, 2.7, 0.4, back); return u > 0 && d !== 0 && <g opacity={clamp(u)} transform={`translate(960 1020) scale(${lerp(0.7, 1, clamp(u))})`}>
-        <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)} °C`}</text></g>; })()}
+        <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)}°C`}</text></g>; })()}
       </g>
       </g>
-      <text x={110} y={118} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{title}</text>
+      {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
       <ThermalCam id="hc-cam" centre={false} t={t} ink={p.ink} max={Math.max(...values.map((v) => v ?? 0)) * ramp(t, 0.9, 1.6, inOut)} />
+    </Stage>
+  );
+};
+
+/** The thermal scale, a strip of the iron palette with its two ends written. */
+const IronScale: React.FC<{ x: number; y: number; h?: number; lo?: number; hi?: number; ink: string }> = ({ x, y, h = 680, lo = 20, hi = 100, ink }) => (
+  <g transform={`translate(${x} ${y})`}>{Array.from({ length: 40 }, (_, k) => <rect key={k} x={0} y={(k * h) / 40} width={50} height={h / 40 + 1} fill={ironHex(1 - k / 39)} />)}
+    <g fontFamily={MONO} fontSize={40} fill={ink} stroke="#000" strokeWidth={6} paintOrder="stroke"><text x={-14} y={18} textAnchor="end">{`${hi}°`}</text><text x={-14} y={h + 10} textAnchor="end">{`${lo}°`}</text></g>
+    <rect x={-1} y={-1} width={52} height={h + 2} fill="none" stroke="#000" strokeWidth={2} opacity={0.6} /></g>
+);
+
+/** travelling-split: a vertical split drops in at the frame centre; the camera trucks sideways at an even tenth of the
+ *  frame a second so the world slides from plain sight (right) into heat (left) across the line; at 3 s the hidden part
+ *  crosses and gets its leader label; the truck eases out and holds with it on the heat side.
+ *  items[0] names the hidden part, values[0] is its temperature. */
+const TravellingSplit: React.FC<SceneProps> = ({ palette, at = 0, title = 'BEHIND THE WALL', items = ['HOT WATER PIPE'], values = [61] }) => {
+  const t = useT(at), p = usePalette(HEAT_VISION, palette), temp = values[0] ?? 61;
+  const drop = ramp(t, 0, 0.5, back), sx = W / 2;
+  // an even truck at 0.1 W a second from 0.5 s, easing out over the last 1.5 s
+  const off = t < 0.5 ? 0 : t < 5 ? 0.1 * W * (t - 0.5) : 0.45 * W + 0.1 * W * 0.75 * (1 - (1 - clamp((t - 5) / 1.5)) ** 2);
+  const pipeX = sx + 0.1 * W * 2.5; // world x of the hidden part: it reaches the line at 3 s
+  const wall = (heat: boolean) => {
+    const c = (v: number, plain: string) => (heat ? ironHex(v) : plain);
+    return <g transform={`translate(${-off} 0)`}>
+      <rect x={-200} y={0} width={W * 2.4} height={H} fill={c(0.16, '#cfc7ba')} />
+      <rect x={-200} y={860} width={W * 2.4} height={220} fill={c(0.12, '#8d8577')} />
+      <rect x={-200} y={840} width={W * 2.4} height={24} fill={c(0.14, '#efe9df')} />
+      {/* a framed print, a socket, the hidden pipe, a radiator, a window */}
+      <rect x={380} y={300} width={300} height={220} fill={c(0.22, '#f4efe6')} stroke={c(0.24, '#5b4d3c')} strokeWidth={14} />
+      {!heat && <path d="M 400 500 L 500 400 L 560 450 L 660 360 L 660 500 Z" fill="#9db1a8" />}
+      <rect x={1060} y={700} width={70} height={100} rx={8} fill={c(0.42, '#f6f3ee')} stroke={c(0.4, '#b9b2a6')} strokeWidth={3} />
+      {heat && <circle cx={1095} cy={750} r={70} fill={ironHex(0.45)} filter="url(#ts-b)" opacity={0.8} />}
+      {heat && <g filter="url(#ts-b)"><rect x={pipeX - 70} y={-40} width={140} height={H + 80} fill={ironHex(0.5)} opacity={0.8} />
+        <rect x={pipeX - 32} y={-40} width={64} height={H + 80} fill={ironHex(0.82)} /><rect x={pipeX - 12} y={-40} width={24} height={H + 80} fill={ironHex(0.95)} /></g>}
+      <g>{Array.from({ length: 9 }, (_, k) => <rect key={k} x={1900 + k * 46} y={600} width={34} height={230} rx={10} fill={c(0.88 - (k % 2) * 0.05, '#eeeae4')} stroke={c(0.7, '#c9c2b7')} strokeWidth={3} />)}</g>
+      {heat && <ellipse cx={2100} cy={520} rx={320} ry={160} fill={ironHex(0.6)} filter="url(#ts-b)" opacity={0.7} />}
+      <rect x={2500} y={240} width={360} height={440} fill={c(0.04, '#c9dbe8')} stroke={c(0.1, '#f7f3ec')} strokeWidth={20} />
+    </g>;
+  };
+  const [px, py] = [pipeX - off, 420], lab = ramp(t, 3, 0.35, back);
+  return (
+    <Stage bg={p.ground}>
+      <defs><filter id="ts-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
+        <clipPath id="ts-l"><rect x={0} y={0} width={sx} height={H} /></clipPath><clipPath id="ts-r"><rect x={sx} y={0} width={W - sx} height={H} /></clipPath></defs>
+      <g transform={handheld(t * 0.6)}>
+        <g clipPath="url(#ts-r)">{wall(false)}</g>
+        <g clipPath="url(#ts-l)">{wall(true)}</g>
+      </g>
+      {/* the split: a hard white line dropping in from the top, a hairline glow either side */}
+      <line x1={sx} x2={sx} y1={0} y2={H * drop} stroke={p.ink} strokeWidth={4} />
+      <line x1={sx} x2={sx} y1={0} y2={H * drop} stroke={p.ink} strokeWidth={18} opacity={0.15} />
+      <g fontFamily={MONO} fontSize={40} letterSpacing={3} opacity={ramp(t, 0.4, 0.4)} stroke="#000" strokeWidth={6} paintOrder="stroke">
+        <text x={sx - 24} y={H - 150} textAnchor="end" fill={p.ink}>THERMAL</text>
+        <text x={sx + 24} y={H - 150} fill="#1d1a16" stroke="none">VISIBLE</text>
+      </g>
+      {/* the hidden part, labelled once it is on the heat side */}
+      {t >= 3 && px <= sx + 2 && <g opacity={clamp(lab)}>
+        <SpotTag x={px} y={py} label={items[0] ?? ''} temp={temp} shown={temp * clamp(lab)} ink={p.ink} />
+      </g>}
+      <IronScale x={1790} y={240} h={560} ink={p.ink} />
+      {(() => { const f = fitTitle(title, 44, sx - 260, { family: MONO, weight: 700 }, 0.8); return f.lines.map((l, i) => <text key={i} x={200} y={150 + i * f.size} fontFamily={MONO} fontWeight={700} fontSize={f.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{l}</text>); })()}
+      <ThermalCam id="ts-cam" t={t} ink={p.ink} max={temp} centre={false} />
+    </Stage>
+  );
+};
+
+/** isotherm-alarm: the frame held with the threshold written beside the scale; a 0.4 s silence; at 1.9 s everything
+ *  above the threshold turns isotherm green at once; a box meter lands on each green area, one per count; hold on the
+ *  worst one's maximum. values = [threshold, temperature per breaker...] (up to 12); items = optional labels. */
+const IsothermAlarm: React.FC<SceneProps> = ({ palette, at = 0, title = 'BREAKER PANEL', items = [], values = [60, 34, 41, 78, 36, 38, 66, 33, 40, 35, 94, 37, 39], sub = 'three circuits over the limit' }) => {
+  const t = useT(at), p = usePalette(HEAT_VISION, palette);
+  const thr = values[0] ?? 60, temps = values.slice(1, 13), n = Math.max(1, temps.length), cols = Math.min(4, n), rows = Math.ceil(n / cols);
+  const cw = 250, ch = Math.min(190, 600 / rows - 26), gap = 26, x0 = 440, y0 = 230 + (640 - rows * (ch + gap)) / 2;
+  const norm = (v: number) => clamp((v - 20) / 80), GREEN = '#3dff7e', alarm = t >= 1.9 ? 1 : 0, flash = t >= 1.9 ? Math.exp(-(t - 1.9) * 6) : 0;
+  const over = temps.map((v, i) => ({ v, i })).filter((o) => o.v > thr), worst = over.reduce((a, b) => (b.v > a.v ? b : a), over[0] ?? { v: 0, i: -1 });
+  const per = over.length ? 2 / over.length : 0, meterAt = (k: number) => 2 + k * per;
+  const cell = (i: number) => [x0 + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap)];
+  const label = (i: number) => items[i] ?? `C${i + 1}`;
+  const ty = 240 + (1 - norm(thr)) * 680;
+  return (
+    <Stage bg={ironHex(0.08)}>
+      <defs><filter id="ia-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={16} /></filter>
+        <filter id="ia-e" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={2} seed={4} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={26} /><feGaussianBlur stdDeviation={1.5} /></filter></defs>
+      <g transform={handheld(t * 0.5)}>
+        {/* the panel and its breakers, seen in heat: each breaker's warmth pooled at its terminal */}
+        <rect x={x0 - 60} y={y0 - 60} width={cols * (cw + gap) - gap + 120} height={rows * (ch + gap) - gap + 120} rx={14} fill={ironHex(0.14)} />
+        {temps.map((v, i) => { const [x, y] = cell(i), hot = v > thr;
+          return <g key={i}>
+            <rect x={x} y={y} width={cw} height={ch} rx={8} fill={ironHex(norm(v) * 0.45 + 0.12)} />
+            <ellipse cx={x + cw / 2} cy={y + ch * 0.38} rx={cw * 0.32} ry={ch * 0.3} fill={ironHex(norm(v))} filter="url(#ia-b)" />
+            <rect x={x + cw * 0.4} y={y + ch * 0.55} width={cw * 0.2} height={ch * 0.3} rx={4} fill={ironHex(norm(v) * 0.6 + 0.1)} />
+            {/* isotherm: the pixels over the limit, not a badge: the hot pool's own shape, soft-edged, in flat green */}
+            {hot && alarm > 0 && <ellipse cx={x + cw / 2} cy={y + ch * 0.38} rx={cw * 0.3 * lerp(0.75, 1, norm(v))} ry={ch * 0.27 * lerp(0.75, 1, norm(v))} fill={GREEN} opacity={0.92} filter="url(#ia-e)" />}
+          </g>; })}
+        {flash > 0.02 && <rect width={W} height={H} fill={GREEN} opacity={0.18 * flash} />}
+        {/* box meters, one per green area, landing in turn */}
+        {over.map((o, k) => { const [x, y] = cell(o.i), u = ramp(t, meterAt(k), 0.25, back), isW = o.i === worst.i && t >= 4;
+          return t >= meterAt(k) && <g key={k} opacity={clamp(u)}>
+            <rect x={x - 8} y={y - 8} width={cw + 16} height={ch + 16} fill="none" stroke={p.ink} strokeWidth={isW ? 7 : 4} strokeDasharray={isW ? undefined : '28 10'} />
+            <rect x={x} y={y + ch - 50} width={cw} height={50} fill="#000" opacity={0.7} />
+            <text x={x + 12} y={y + ch - 12} fontFamily={MONO} fontWeight={700} fontSize={40} fill={p.ink}>{`${label(o.i).slice(0, 4)} ${o.v.toFixed(0)}°`}</text>
+          </g>; })}
+      </g>
+      {/* the scale, the threshold written beside it, and the green band above it once the alarm is on */}
+      <IronScale x={1790} y={240} ink={p.ink} />
+      {alarm > 0 && <rect x={1790} y={240} width={50} height={ty - 240} fill={GREEN} opacity={0.9} />}
+      <path d={`M 1780 ${ty} l -26 -16 v 32 Z`} fill={p.ink} opacity={ramp(t, 0.3, 0.4)} />
+      <text x={1740} y={ty + 14} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={ramp(t, 0.4, 0.5)}>{`LIMIT ${thr}°`}</text>
+      <text x={110} y={150} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
+      <g fontFamily={MONO} fontWeight={700} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">
+        <text x={170} y={H - 150} fontSize={44} opacity={ramp(t, 2.1, 0.3)}>{`${over.filter((_, k) => t >= meterAt(k)).length} OVER ${thr}°`}</text>
+        {worst.i >= 0 && <text x={170} y={H - 90} fontSize={56} opacity={ramp(t, 4, 0.3)}>{`MAX ${worst.v.toFixed(1)}°`}</text>}
+      </g>
+      {sub && (() => { const f = fitTitle(sub, 40, 1100, { family: INTER }, 1); return <text x={720} y={H - 98} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85 * ramp(t, 4.3, 0.4)} stroke="#000" strokeWidth={5} paintOrder="stroke">{f.lines[0]}</text>; })()}
+      <ThermalCam id="ia-cam" t={t} ink={p.ink} max={Math.max(...temps)} centre={false} />
     </Stage>
   );
 };
@@ -183,30 +329,6 @@ export const LASER_SCAN: Look = { id: 'laser-scan', title: '3D Scan', fonts: { d
 const heightCol = (h: number) => { const s = ['#2b59ff', '#20c4c4', '#6fdc4a', '#f5d63a', '#ff5a3a']; const x = clamp(h) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return x - i < 0.5 ? s[i] : s[i + 1]; };
 /** A terrain with a ridge and a building: height at (x, z) in 0..1. */
 const terrain = (x: number, z: number) => clamp(0.25 + 0.35 * Math.exp(-((x - 0.3) ** 2 + (z - 0.6) ** 2) * 12) + 0.08 * Math.sin(x * 9 + z * 4) + (x > 0.6 && x < 0.75 && z > 0.3 && z < 0.45 ? 0.45 : 0));
-
-const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVEY', label = '1.2 M POINTS' }) => {
-  const t = useT(at), p = usePalette(LASER_SCAN, palette);
-  const rot = lerp(-0.5, 0.15, inOut(t / 6)), sweep = clamp((t - 0.2) / 2.6);
-  const pts: React.ReactNode[] = [];
-  const N = 70;
-  for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) {
-    const x = i / (N - 1), z = k / (N - 1);
-    if (x > sweep + 0.02) continue;
-    const h = terrain(x, z), X = (x - 0.5) * 1500, Z = (z - 0.5) * 1100;
-    const xr = X * Math.cos(rot) - Z * Math.sin(rot), zr = X * Math.sin(rot) + Z * Math.cos(rot);
-    const sx = W / 2 + xr, sy = H * 0.62 + zr * 0.42 - h * 420;
-    pts.push(<rect key={`${i}-${k}`} x={sx} y={sy} width={4} height={4} fill={heightCol(h)} opacity={x > sweep - 0.04 ? 1 : 0.85} />);
-  }
-  return (
-    <Stage bg={p.ground}>
-      {pts}
-      {sweep < 1 && <rect x={W / 2 + (sweep - 0.5) * 1500 * Math.cos(rot) - 4} y={140} width={8} height={860} fill={p.accent} opacity={0.6} />}
-      <text x={80} y={110} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
-      <text x={80} y={166} fontFamily={MONO} fontSize={40} fill={p.dim}>{`${label} · ${Math.round(sweep * 100)}%`}</text>
-      <g transform="translate(1660 860)" fontFamily={MONO} fontSize={40} fill={p.ink}>{[0, 0.25, 0.5, 0.75, 1].map((h, i) => <g key={i}><rect x={0} y={-i * 50} width={40} height={44} fill={heightCol(h)} /><text x={56} y={-i * 50 + 36}>{`${Math.round(h * 80)} m`}</text></g>)}</g>
-    </Stage>
-  );
-};
 
 const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [42.6], title = 'RIDGE TO ROOF' }) => {
   const t = useT(at), p = usePalette(LASER_SCAN, palette);
@@ -382,6 +504,221 @@ const DateStamp: React.FC<SceneProps> = ({ palette, at = 0, title = '1947', sub 
 };
 
 
+/** The report's cold light: echo lines are the blue of a radar return, the moving front is white. */
+const ECHO = '#b0d8ff', FRONT = '#ffffff';
+
+/** The report column: a hairline down the right third with a tick every 90 px, so the readout sits in a ruled margin
+ *  beside the instrument rather than floating on black. */
+const ReportRule: React.FC<{ t: number; dim: string }> = ({ t, dim }) => (
+  <g opacity={0.55 * ramp(t, 0, 0.6)}>
+    <line x1={1320} x2={1320} y1={130} y2={H - 130} stroke={dim} strokeWidth={1.5} />
+    {Array.from({ length: Math.floor((H - 260) / 90) + 1 }, (_, i) => <line key={i} x1={1320} x2={i % 3 === 0 ? 1340 : 1330} y1={130 + i * 90} y2={130 + i * 90} stroke={dim} strokeWidth={1.5} />)}
+  </g>
+);
+
+/** radial-ping: a source alone, rimmed; a ping, and a ring of light runs out across the ground; each range ring flashes as
+ *  it is crossed and its distance is scanned on; up to three pings 1.2 s apart; the last ring holds as the camera pulls back.
+ *  items = the range rings' labels (1-3), values[0] = how many pings. */
+const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '10 KM', '15 KM'], values = [3], title = 'ONE BEACON', sub = 'heard fifteen kilometres out', label = 'PING' }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const n = Math.max(1, Math.min(3, items.length)), pings = Math.max(1, Math.min(3, Math.round(values[0] ?? n)));
+  const sx = 660, sy = 700, RX = 600, RY = 230, run = 1.5;
+  const t0s = Array.from({ length: pings }, (_, i) => 1 + i * 1.2), lastEnd = t0s[pings - 1] + run;
+  const pull = ramp(t, lastEnd, 2.2, inOut), z = lerp(1.06, 1, pull);
+  const rr = (k: number) => (k + 1) / n;
+  // when each ring is first crossed, and how bright it is now: a flash that decays after every crossing
+  const cross = (k: number, i: number) => t0s[i] + run * rr(k);
+  const flash = (k: number) => Math.max(0, ...t0s.map((_, i) => (t >= cross(k, i) ? Math.exp(-(t - cross(k, i)) * 3) : 0)));
+  const count = t0s.filter((x) => t >= x).length;
+  const beacon = Math.max(0, ...t0s.map((x) => (t >= x ? Math.exp(-(t - x) * 5) : 0)));
+  const ft = fitTitle(title, 84, W - 1360 - 80, { family: SERIF }, 0.6), fs = fitTitle(sub, 40, W - 1360 - 80, { family: INTER }, 1);
+  return (
+    <Stage bg={p.ground}>
+      <g transform={`translate(${sx} ${sy - 120}) scale(${z}) translate(${-sx} ${-(sy - 120)})`}>
+        <defs><filter id="rp-bl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={10} /></filter><filter id="rp-hal" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={9} /></filter>
+          <radialGradient id="rp-pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={ECHO} stopOpacity={0.14} /><stop offset="1" stopColor={ECHO} stopOpacity={0} /></radialGradient></defs>
+        {/* the ground: bearing lines and range rings, laid in perspective */}
+        <ellipse cx={sx} cy={sy} rx={RX * 1.15} ry={RY * 1.15} fill="url(#rp-pool)" />
+        {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <line key={i} x1={sx} y1={sy} x2={sx + Math.cos(a) * RX * 1.08} y2={sy + Math.sin(a) * RY * 1.08} stroke={p.dim} strokeWidth={1} opacity={0.35} />; })}
+        {Array.from({ length: n }, (_, k) => { const f = flash(k); return <g key={k}>
+          <ellipse cx={sx} cy={sy} rx={RX * rr(k)} ry={RY * rr(k)} fill="none" stroke={p.dim} strokeWidth={1.6} opacity={0.6} />
+          {f > 0.01 && <ellipse cx={sx} cy={sy} rx={RX * rr(k)} ry={RY * rr(k)} fill="none" stroke={ECHO} strokeWidth={3} opacity={0.25 + 0.75 * f} />}
+        </g>; })}
+        {/* the fronts: a hard white ring with a blue bloom, thinning as it travels */}
+        {t0s.map((x, i) => { const u = (t - x) / run; if (u < 0 || u > 1.15) return null; const f = Math.min(u, 1.12), op = 1 - clamp((u - 0.9) / 0.25);
+          return <g key={i} style={{ mixBlendMode: 'screen' }} opacity={op}>
+            <ellipse cx={sx} cy={sy} rx={RX * f} ry={RY * f} fill="none" stroke={ECHO} strokeWidth={22} opacity={0.5} filter="url(#rp-bl)" />
+            <ellipse cx={sx} cy={sy} rx={RX * f} ry={RY * f} fill="none" stroke={FRONT} strokeWidth={lerp(4, 2, f)} />
+          </g>; })}
+        {/* the source: a mast, its edge caught by the light, its lamp flaring with each ping */}
+        <defs><linearGradient id="rp-mast" x1="0" x2="1"><stop offset="0" stopColor="#3a4048" /><stop offset="0.35" stopColor="#1c2026" /><stop offset="1" stopColor="#0c0e11" /></linearGradient>
+          <pattern id="rp-dots" width={18} height={18} patternUnits="userSpaceOnUse"><circle cx={9} cy={9} r={1.1} fill={ECHO} opacity={0.22} /></pattern>
+          <clipPath id="rp-gnd"><ellipse cx={sx} cy={sy} rx={RX * 1.12} ry={RY * 1.12} /></clipPath></defs>
+        {/* the ground's phosphor tooth: a fine dot screen inside the plot, densest where the light is */}
+        <rect x={sx - RX * 1.2} y={sy - RY * 1.2} width={RX * 2.4} height={RY * 2.4} fill="url(#rp-dots)" clipPath="url(#rp-gnd)" />
+        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300} L ${sx + 6} ${sy - 300} L ${sx + 26} ${sy} Z`} fill="url(#rp-mast)" />
+        <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300}`} stroke={ECHO} strokeWidth={2} opacity={0.7} />
+        {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={sx - 26 + 20 * k} x2={sx + 26 - 20 * k} y1={sy - 300 * k} y2={sy - 300 * k} stroke={ECHO} strokeWidth={1.2} opacity={0.35} />)}
+        <circle cx={sx} cy={sy - 306} r={9} fill={p.accent} />
+        <circle cx={sx} cy={sy - 306} r={9 + 60 * beacon} fill={p.accent} opacity={0.5 * beacon} filter="url(#rp-bl)" />
+        <ellipse cx={sx} cy={sy} rx={40} ry={14} fill={ECHO} opacity={0.18 + 0.5 * beacon} filter="url(#rp-bl)" />
+        {/* each ring's distance, scanned on the first time a front crosses it */}
+        {Array.from({ length: n }, (_, k) => { const c = cross(k, 0), x = sx - RX * rr(k) * 0.5, y = sy - RY * rr(k) * 0.87, txt = typed(items[k], t, c, 18);
+          // on the left of the mast, away from the report column, so the camera's push never walks them into the readout
+          return t >= c && <g key={k}><line x1={x} y1={y} x2={x - 18} y2={y - 34} stroke={ECHO} strokeWidth={1.6} />
+            <text x={x - 24} y={y - 42} textAnchor="end" fontFamily={MONO} fontSize={40} letterSpacing={3} fill={ECHO}>{txt}</text></g>; })}
+      </g>
+      <g fontFamily={MONO}>
+        <text x={1360} y={190} fontSize={40} letterSpacing={isIndic(label) ? 0 : 3} fill={p.dim}>{`${label} ${count}/${pings}`}</text>
+        {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
+        {/* the reach, in one big reading: the outermost ring's distance, landing as the last front crosses it */}
+        {(() => { const reach = items[n - 1] ?? '', fr = fitTitle(reach, 120, W - 1360 - 80, { family: MONO }, 0.5), at0 = cross(n - 1, 0);
+          return <g opacity={ramp(t, at0, 0.3)}>
+            <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={ECHO} opacity={0.35} filter="url(#rp-hal)">{fr.lines[0]}</text>
+            <text x={1360} y={300 + ft.lines.length * ft.size + 140} fontSize={fr.size} fill={p.ink}>{fr.lines[0]}</text>
+            <line x1={1360} x2={1360 + 160 * ramp(t, at0 + 0.2, 0.5, inOut)} y1={300 + ft.lines.length * ft.size + 168} y2={300 + ft.lines.length * ft.size + 168} stroke={p.accent} strokeWidth={4} /></g>; })()}
+        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 220 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, lastEnd - 0.4 + i * 0.6, 26)}</text>)}
+      </g>
+      <ReportRule t={t} dim={p.dim} />
+      <Grade id="rp-c" wx={sx} wy={sy - 306} warm={0.35} />
+      <Atmos id="rp-a" t={t} shafts={0} dust={30} />
+      <Grain id="rp-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="rp-v" op={0.8} />
+    </Stage>
+  );
+};
+
+/** A row of buildings drawn from a seed: old = low and outlined in cold echo lines, new = tall with lit windows. */
+const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string }> = ({ y, mode, ink }) => {
+  const N = 16, gap = (W - 240) / N;
+  return <g><defs><linearGradient id="sk-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#222831" /><stop offset="1" stopColor="#0d1014" /></linearGradient></defs>{Array.from({ length: N }, (_, i) => { const x = 120 + i * gap + rnd(i + 5) * 10, w = gap * (0.55 + rnd(i + 8) * 0.3);
+    if (mode === 'old') { const h = 40 + rnd(i + 11) * 90; return <g key={i} fill="none" stroke={ECHO} strokeWidth={2}>
+      <path d={`M ${x} ${y} L ${x} ${y - h} L ${x + w / 2} ${y - h - 30} L ${x + w} ${y - h} L ${x + w} ${y}`} />
+      <rect x={x + w * 0.4} y={y - 34} width={w * 0.2} height={34} /></g>; }
+    const h = 150 + rnd(i + 31) * 360; return <g key={i}>
+      <rect x={x} y={y - h} width={w} height={h} fill="url(#sk-b)" stroke={ink} strokeOpacity={0.35} strokeWidth={1.5} />
+      <rect x={x + w * 0.62} y={y - h} width={w * 0.38} height={h} fill="#000" opacity={0.28} />
+      {Array.from({ length: Math.floor(h / 34) * 3 }, (_, k) => { const cx = k % 3, cy = Math.floor(k / 3); return rnd(i * 97 + k) > 0.45 &&
+        <rect key={k} x={x + 10 + cx * (w - 20) / 3} y={y - h + 14 + cy * 34} width={(w - 20) / 3 - 8} height={14} fill="#ffcf8a" opacity={0.35 + 0.5 * rnd(i * 31 + k)} />; })}
+    </g>; })}</g>;
+};
+
+/** rewrite-time: the old state held with its date; a sweep crosses and behind it the new state appears while ahead of it
+ *  the old keeps fading; the old date wipes as the front reaches it and the new date is scanned on at 5 s; hold on both.
+ *  items = [old date, new date]; images = [old picture, new picture], else a drawn skyline then and now. */
+const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '2024'], title = 'THE SAME SHORE', sub = 'a fishing village became a port', images = [] }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const go = ramp(t, 2, 3, inOut), fx = lerp(-60, W + 60, go), gy = 800, old = items[0] ?? '', now = items[1] ?? '';
+  const fade = 1 - 0.55 * ramp(t, 2, 3), live = t > 1.95 && t < 5.1;
+  const pic = (src: string, cold: boolean) => <foreignObject x={0} y={0} width={W} height={H}><Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: cold ? 'grayscale(1) contrast(1.2) brightness(0.5)' : 'grayscale(0.6) contrast(1.1) brightness(0.62)' }} /></foreignObject>;
+  const fd = fitTitle(old, 150, 700, { family: SERIF }, 0.5), fn = fitTitle(now, 150, 700, { family: SERIF }, 0.5);
+  return (
+    <Stage bg={p.ground}>
+      <defs>
+        <clipPath id="rt-new"><rect x={0} y={0} width={Math.max(0, fx)} height={H} /></clipPath>
+        <clipPath id="rt-old"><rect x={fx} y={0} width={Math.max(0, W - fx)} height={H} /></clipPath>
+        <linearGradient id="rt-fr" x1="0" x2="1"><stop offset="0" stopColor={ECHO} stopOpacity={0} /><stop offset="0.8" stopColor={ECHO} stopOpacity={0.35} /><stop offset="1" stopColor={FRONT} stopOpacity={0.8} /></linearGradient>
+      </defs>
+      {/* then: ahead of the front, fading as it waits */}
+      <g clipPath="url(#rt-old)" opacity={fade}>
+        {images[0] ? pic(images[0], true) : <><Skyline y={gy} mode="old" ink={p.ink} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.12}><Skyline y={gy} mode="old" ink={p.ink} /></g></>}
+      </g>
+      {/* now: behind the front */}
+      <g clipPath="url(#rt-new)">
+        {images[1] ? pic(images[1], false) : <><Skyline y={gy} mode="new" ink={p.ink} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.14}><Skyline y={gy} mode="new" ink={p.ink} /></g></>}
+      </g>
+      <line x1={0} x2={W} y1={gy} y2={gy} stroke={ECHO} strokeWidth={2} opacity={0.5} />
+      {live && <g style={{ mixBlendMode: 'screen' }}><rect x={fx - 220} y={0} width={220} height={H} fill="url(#rt-fr)" /><line x1={fx} x2={fx} y1={0} y2={H} stroke={FRONT} strokeWidth={3} /></g>}
+      {/* the dates: then wipes as the front passes it, now is scanned on; at the end both are held, then small and dim */}
+      {fx < W - 140 && <g clipPath="url(#rt-old)">{fd.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fd.size} textAnchor="end" fontFamily={SERIF} fontSize={fd.size} fill={p.ink}>{l}</text>)}</g>}
+      {t >= 5 && fn.lines.map((l, i) => <text key={i} x={W - 140} y={250 + i * fn.size} textAnchor="end" fontFamily={SERIF} fontSize={fn.size} fill={p.ink}>{typed(l, t, 5 + i * 0.3, 10)}</text>)}
+      {t >= 5 && <line x1={W - 140 - 220 * ramp(t, 5.4, 0.5, inOut)} x2={W - 140} y1={250 + (fn.lines.length - 1) * fn.size + 34} y2={250 + (fn.lines.length - 1) * fn.size + 34} stroke={p.accent} strokeWidth={4} />}
+      <g fontFamily={MONO} fontSize={40} letterSpacing={3}>
+        <text x={W - 140} y={250 - fn.size * 0.85} textAnchor="end" fill={ECHO} opacity={ramp(t, 5.4, 0.4)}>NOW</text>
+        {/* the subject line: 40 px, set solid for Indic (tracking pulls a vowel sign off its letter), and a long one takes a second line above instead of being cut to one */}
+        {(() => { const ind = isIndic(title), f = fitTitle(title, 40, W - 280 - 760, { family: MONO, spacing: ind ? 0 : 3 }, 1), n = f.lines.length; return f.lines.slice(0, 2).map((l, i) => <text key={i} x={140} y={190 - (Math.min(n, 2) - 1 - i) * f.size * 1.25} fontSize={f.size} letterSpacing={ind ? 0 : 3} fill={p.dim}>{l}</text>); })()}
+        <g opacity={ramp(t, 5.3, 0.5)}><text x={140} y={250} fill={ECHO} opacity={0.7}>{`THEN  ${old}`}</text></g>
+      </g>
+      {(() => { const f = fitTitle(sub, 44, W - 280, { family: INTER }, 1); return f.lines.map((l, i) => <text key={i} x={140} y={gy + 150 + i * 54} fontFamily={INTER} fontSize={f.size} fill={p.ink} opacity={0.85}>{typed(l, t, 5.4 + i * 0.5, Math.max(30, l.length / 0.7))}</text>); })()}
+      <Grade id="rt-c" wx={Math.max(0, fx - 300)} wy={600} warm={0.25 * ramp(t, 2, 0.5)} />
+      <Grain id="rt-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="rt-v" op={0.8} />
+    </Stage>
+  );
+};
+
+/** motion-echo: the machine at rest, a small anticipation; the part moves on a long ease leaving a line after-image every
+ *  0.25 s that fades over 1 s; it bumps against its stop with a clank; the travel reading lands as the after-images clear.
+ *  values = [start angle, end angle] in degrees, counter-clockwise from pointing right. */
+const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], title = 'THE ARM SWINGS OUT', sub = 'and stops hard at its limit', label = 'JOINT 2' }) => {
+  const t = useT(at), p = usePalette(DARK_REPORT, palette);
+  const a0 = values[0] ?? 0, a1 = Math.max(a0 + 20, Math.min(a0 + 170, values[1] ?? 118)), px = 700, py = 800, L = 480;
+  const angAt = (tt: number) => { const ant = tt > 0.7 && tt < 1 ? -6 * Math.sin(((tt - 0.7) / 0.3) * Math.PI) : 0;
+    const u = tt < 1 ? 0 : tt >= 4 ? 1 : inOut((tt - 1) / 3), bump = tt >= 4 ? -4 * Math.exp(-(tt - 4) * 7) * Math.cos((tt - 4) * 38) : 0;
+    return lerp(a0, a1, u) + ant + bump; };
+  const tip = (a: number, r = L) => [px + Math.cos((a * Math.PI) / 180) * r, py - Math.sin((a * Math.PI) / 180) * r];
+  const a = angAt(t), shake = t >= 4 && t < 4.3 ? Math.sin(t * 120) * 8 * (1 - (t - 4) / 0.3) : 0, clank = t >= 4 ? Math.exp(-(t - 4) * 5) : 0;
+  const ghosts = Array.from({ length: 13 }, (_, k) => 1 + k * 0.25).filter((tk) => t >= tk && t - tk < 1);
+  const [sx, sy] = tip(a1 + 4, L * 0.92);
+  const arc = (r: number, from: number, to: number) => { const [x0, y0] = tip(from, r), [x1, y1] = tip(to, r); return `M ${x0} ${y0} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 0 ${x1} ${y1}`; };
+  const ft = fitTitle(title, 84, W - 1360 - 80, { family: SERIF }, 0.6), fs = fitTitle(sub, 40, W - 1360 - 80, { family: INTER }, 1);
+  const travel = Math.round(a1 - a0);
+  return (
+    <Stage bg={p.ground}>
+      <g transform={`translate(${shake} ${shake * 0.4})`}>
+        <defs><filter id="me-bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={12} /></filter></defs>
+        {/* the gauge: its scale, and the travel so far lit along it */}
+        <path d={arc(L + 70, a0, a1 + 8)} fill="none" stroke={p.dim} strokeWidth={2} opacity={0.6} />
+        {Array.from({ length: Math.floor((a1 - a0) / 10) + 1 }, (_, i) => { const [x0, y0] = tip(a0 + i * 10, L + 58), [x1, y1] = tip(a0 + i * 10, L + (i % 3 === 0 ? 92 : 80)); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={p.dim} strokeWidth={2} />; })}
+        {a > a0 + 0.5 && <path d={arc(L + 70, a0, Math.min(a, a1))} fill="none" stroke={ECHO} strokeWidth={5} />}
+        {/* the stop: a hatched block at the end of travel */}
+        <g transform={`translate(${sx} ${sy}) rotate(${-(a1 + 4) - 90})`}>
+          <rect x={-46} y={-14} width={92} height={28} fill={p.ground2} stroke={p.ink} strokeOpacity={0.5} strokeWidth={2} />
+          <line x1={-46} x2={46} y1={-14} y2={-14} stroke={p.accent} strokeWidth={4} />
+          {[-30, -10, 10, 30].map((u) => <line key={u} x1={u - 8} y1={14} x2={u + 8} y2={-14} stroke={p.dim} strokeWidth={2} />)}
+        </g>
+        {/* after-images: a cold line every quarter second, each fading over a second */}
+        {ghosts.map((tk) => { const [x, y] = tip(angAt(tk)); return <line key={tk} x1={px} y1={py} x2={x} y2={y} stroke={ECHO} strokeWidth={3} opacity={0.55 * (1 - (t - tk))} />; })}
+        {/* the arm: a tapered beam, rim-lit on its upper edge, on a hub and pedestal */}
+        <g transform={`translate(${px} ${py}) rotate(${-a})`}>
+          <defs><linearGradient id="me-arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#363d46" /><stop offset="0.45" stopColor="#1d2126" /><stop offset="1" stopColor="#0d0f12" /></linearGradient></defs>
+          <path d={`M 0 -30 L ${L} -14 L ${L} 14 L 0 30 Z`} fill="url(#me-arm)" />
+          <path d={`M 0 22 L ${L} 10`} stroke="#000" strokeWidth={2} opacity={0.5} />
+          <path d={`M 0 -30 L ${L} -14`} stroke={ECHO} strokeWidth={2.5} opacity={0.8} />
+          <rect x={L - 10} y={-24} width={46} height={48} rx={6} fill="#262b31" stroke={ECHO} strokeOpacity={0.5} strokeWidth={2} />
+          {[0.3, 0.55, 0.8].map((k) => <circle key={k} cx={L * k} cy={0} r={6} fill={p.ground} />)}
+        </g>
+        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py} L ${px + 60} ${py} L ${px + 110} ${py + 160} Z`} fill="url(#me-ped)" />
+        <path d={`M ${px - 110} ${py + 160} L ${px - 60} ${py}`} stroke={ECHO} strokeWidth={2} opacity={0.5} />
+        <defs><radialGradient id="me-hub" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#4a525c" /><stop offset="0.6" stopColor="#22272d" /><stop offset="1" stopColor="#0e1013" /></radialGradient>
+          <linearGradient id="me-ped" x1="0" x2="1"><stop offset="0" stopColor="#2a3038" /><stop offset="0.4" stopColor="#15181c" /><stop offset="1" stopColor="#090a0c" /></linearGradient></defs>
+        <circle cx={px} cy={py} r={52} fill="url(#me-hub)" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
+        {Array.from({ length: 6 }, (_, k) => { const a = (k * Math.PI) / 3; return <circle key={k} cx={px + Math.cos(a) * 36} cy={py + Math.sin(a) * 36} r={3.5} fill="#0b0c0e" />; })}
+        <circle cx={px} cy={py} r={16} fill={p.ground} />
+        {clank > 0.02 && <g style={{ mixBlendMode: 'screen' }}><circle cx={sx} cy={sy} r={30 + 90 * (1 - clank)} fill="none" stroke={FRONT} strokeWidth={3} opacity={clank} />
+          <circle cx={sx} cy={sy} r={50} fill={p.accent} opacity={0.55 * clank} filter="url(#me-bl)" /></g>}
+      </g>
+      <g fontFamily={MONO}>
+        <text x={1360} y={190} fontSize={40} letterSpacing={isIndic(label) ? 0 : 3} fill={p.dim}>{label}</text>
+        {ft.lines.map((l, i) => <text key={i} x={1360} y={300 + i * ft.size} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0.2, 0.6)}>{l}</text>)}
+        {/* the reading lands as the last after-images clear */}
+        <defs><filter id="me-hal" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation={9} /></filter></defs>
+        <g opacity={ramp(t, 4.4, 0.3)}>
+          <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={ECHO} opacity={0.35} filter="url(#me-hal)">{`${travel}\u00b0`}</text>
+          <text x={1360} y={300 + ft.lines.length * ft.size + 130} fontSize={120} fill={p.ink}>{`${travel}\u00b0`}</text>
+          <line x1={1360} x2={1360 + 160 * ramp(t, 4.6, 0.5, inOut)} y1={300 + ft.lines.length * ft.size + 158} y2={300 + ft.lines.length * ft.size + 158} stroke={p.accent} strokeWidth={4} />
+        </g>
+        {fs.lines.map((l, i) => <text key={i} x={1360} y={300 + ft.lines.length * ft.size + 210 + i * 50} fontFamily={INTER} fontSize={fs.size} fill={p.ink} opacity={0.8}>{typed(l, t, 4.7 + i * 0.5, 28)}</text>)}
+      </g>
+      <ReportRule t={t} dim={p.dim} />
+      <Grade id="me-c" wx={px} wy={py - 200} warm={0.3} />
+      <Atmos id="me-a" t={t} shafts={2} dust={30} x0={W * 0.1} />
+      <Grain id="me-g" seed={Math.floor(t * 12)} op={0.18} />
+      <Vignette id="me-v" op={0.8} />
+    </Stage>
+  );
+};
+
 /** A radar sweep that finds something: rings and bearings, a sweeping beam with a fading trail, faint returns, then
  *  one contact that stays and is read out. values = [bearing deg, range 0..1 of the scope, range in km]. */
 const RadarFind: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'CONTACT', sub = 'Unknown return, north-east', label = 'SWEEP 3', images = [] }) => {
@@ -463,12 +800,16 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'heat-vision/heat-reveal': HeatReveal,
   'heat-vision/heat-compare': HeatCompare,
   'heat-vision/scan-to-heat': ScanToHeat,
-  'laser-scan/point-sweep': PointSweep,
+  'heat-vision/travelling-split': TravellingSplit,
+  'heat-vision/isotherm-alarm': IsothermAlarm,
   'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
   'archive-table/document-mark': DocumentMark,
   'dark-report/slow-push-quote': SlowPushQuote,
   'dark-report/date-stamp': DateStamp,
   'dark-report/radar-find': RadarFind,
+  'dark-report/radial-ping': RadialPing,
+  'dark-report/rewrite-time': RewriteTime,
+  'dark-report/motion-echo': MotionEcho,
 };
 void back;

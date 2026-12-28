@@ -13,9 +13,13 @@
 // images[2..5] can add the arm pieces as pictures: [upper arm A, forearm A, upper arm B, forearm B], each a cut-out
 // hanging straight down, its pin at the top (the forearm ends in the hand), so the arms match the printed coats.
 import React from 'react';
-import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
-import { HISTORY_COMIC } from './worlds.tsx';
+import { W, H, back, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type Look, type SceneProps } from './shared.tsx';
 import { ENGRAVED, HUMANIST, isIndic } from './type.ts';
+
+/** The Cartoon History look. It is defined here, not in worlds.tsx: worlds imports Puppet and withArt from this file, so
+ *  importing back would be a cycle (newer Node refuses a cycle loaded through require: ERR_REQUIRE_CYCLE_MODULE). */
+export const HISTORY_COMIC: Look = { id: 'history-comic', title: 'Cartoon History', fonts: { display: '"Space Grotesk", "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', text: '"Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif', mono: '"Space Mono", "Noto Sans Telugu", "Noto Sans Devanagari", monospace' },
+  palette: { ground: '#f3e6c8', ground2: '#e8d3a5', ink: '#1d1a17', paper: '#fffaf0', accent: '#d8432f', dim: '#8a7a5c' }, feel: { ease: 'overshoot', maxSpeed: 0.4 } };
 
 const SANS = HUMANIST;
 const C = { paper: '#f0e6cf', ink: '#2a2119', sea: '#a4c8cc', seaLine: '#7fa7ad', sideA: '#5f8fcf', sideB: '#c9874a', n1: '#c8b98c', n2: '#a9b494', caption: '#f6e8bf', pin: '#d6ae55', table: '#76665a', card: '#fbf4e2', skin: '#e2b48c', grey: '#b9b2a2' };
@@ -67,22 +71,32 @@ const Patch: React.FC<{ d: string; fill: string; id: string; rim?: boolean; stro
   </g>
 );
 /** An engraved place name. With maxW it fits: shrinks a little, then breaks into two lines below the first. */
-const Engraved: React.FC<{ text: string; x: number; y: number; size?: number; maxW?: number }> = ({ text, x, y, size = 52, maxW }) => {
+const Engraved: React.FC<{ text: string; x: number; y: number; size?: number; maxW?: number; minK?: number }> = ({ text, x, y, size = 52, maxW, minK = 0.7 }) => {
   const up = text.toUpperCase(), sp = isIndic(up) ? 0 : 0.12; // spacing splits an Indic vowel sign from its letter
-  const f = maxW ? fitTitle(up, size, maxW, { family: ENGRAVED, spacing: size * sp }, 0.7) : { lines: [up], size };
+  const font = { family: ENGRAVED, spacing: size * sp };
+  let f = maxW ? fitTitle(up, size, maxW, font, minK) : { lines: [up], size };
+  // A long name that two lines would shrink below 0.8 of its size takes three lines instead (minK 0 makes fitTitle a plain measure).
+  const words = up.split(' ');
+  if (maxW && f.size < size * 0.8 && words.length >= 3) {
+    const third = [...up].length / 3, l3: string[] = [''];
+    for (const w of words) { const cur = l3[l3.length - 1]; if (cur && l3.length < 3 && [...(cur + ' ' + w)].length > third + 2) l3.push(w); else l3[l3.length - 1] = cur ? cur + ' ' + w : w; }
+    const s3 = Math.min(size, ...l3.map((l) => fitTitle(l, size, maxW, font, 0).size));
+    if (s3 > f.size) f = { lines: l3, size: s3 };
+  }
   return <>{f.lines.map((l, i) => <text key={i} x={x} y={y + i * f.size * 1.1} textAnchor="middle" fontFamily={ENGRAVED} fontSize={f.size} letterSpacing={f.size * sp} fill={C.ink} stroke={C.paper} strokeWidth={f.size * 0.12} paintOrder="stroke">{l}</text>)}</>;
 };
 const Compass: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={62} fill={C.paper} stroke={C.ink} strokeWidth={3} /><circle r={50} fill="none" stroke={C.ink} strokeWidth={1.5} />
     {[0, 90, 180, 270].map((a) => <path key={a} d="M 0 -58 L 11 0 L 0 8 L -11 0 Z" fill={a === 0 ? C.ink : C.paper} stroke={C.ink} strokeWidth={2.5} transform={`rotate(${a})`} />)}
-    <text y={-72} textAnchor="middle" fontFamily={ENGRAVED} fontSize={46} fill={C.ink}>N</text>
+    {/* the compass sits on a map the camera shows at about half size, so its letter is set to read at the 40 px floor there */}
+    <text y={-80} textAnchor="middle" fontFamily={ENGRAVED} fontSize={84} fill={C.ink} stroke={C.paper} strokeWidth={10} paintOrder="stroke">N</text>
   </g>
 );
 
 // ---------------------------------------------------------------- cut-paper puppets
 
-type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?: number; legB?: number; lean?: number; hop?: number; hat?: number; pop?: number };
+export type Pose = { arm?: number; fore?: number; arm2?: number; fore2?: number; legA?: number; legB?: number; lean?: number; hop?: number; hat?: number; pop?: number };
 /** A cut-paper puppet in profile (about 330 px tall at s = 1, feet at the origin): card parts with a cream cut edge,
  *  brass split pins at the joints, era dress in its side's printed colour. Side A wears a turban and sash; side B a
  *  tricorn and a long coat. `shadow` is its height above the paper. */
@@ -94,7 +108,7 @@ const PuppetArt = React.createContext<(string | undefined)[]>([]);
 /** An arm piece picture in the drawn piece's place: as long as it from the pin down, centred on the pin line. */
 const ArmArt: React.FC<{ href: string; top: number; len: number }> = ({ href, top, len }) =>
   <image href={href} x={-len * 0.3} y={top} width={len * 0.6} height={len} preserveAspectRatio="xMidYMin meet" />;
-const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
+export const Puppet: React.FC<{ x: number; y: number; s?: number; side: 'A' | 'B'; pose?: Pose; facing?: 1 | -1; shadow?: number; cast?: boolean }> = ({ x, y, s = 1, side, pose = {}, facing = 1, shadow = 0, cast = true }) => {
   const arts = React.useContext(PuppetArt), art = arts[side === 'A' ? 0 : 1], [upArt, foreArt] = side === 'A' ? [arts[2], arts[3]] : [arts[4], arts[5]];
   const col = side === 'A' ? C.sideA : C.sideB, deep = lighten(col, -0.3), { arm = 20, fore = -20, arm2 = -10, fore2 = -30, legA = 8, legB = -8, lean = 0, hop = 0, hat = 0, pop = 1 } = pose;
   const part = (d: string, fill: string, k?: string | number) => <g key={k}><path d={d} fill={fill} stroke={C.card} strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" /><path d={d} fill="none" stroke={C.ink} strokeWidth={2.5} strokeLinejoin="round" /></g>;
@@ -348,7 +362,7 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
             })}
             <g transform={`translate(0 ${-(n - 1) * 14 * tilt})`}>
               <circle cx={cx} cy={cy} r={22} fill={C.paper} stroke={C.ink} strokeWidth={6} /><circle cx={cx} cy={cy} r={8} fill={C.ink} />
-              <Engraved text={title} x={cx} y={cy + 110} size={84} maxW={820} />
+              <Engraved text={title} x={cx} y={cy + 110} size={96} maxW={1040} minK={1} />
             </g>
           </g>
         </g>
@@ -442,7 +456,7 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
 };
 
 /** Hands the scene's puppet pictures to every puppet in it. */
-const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
+export const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
   const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, ...(props.images?.slice(1) ?? [])]}><Scene {...props} /></PuppetArt.Provider>;
   return WithArt;
 };

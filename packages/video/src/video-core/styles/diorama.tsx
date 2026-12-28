@@ -11,8 +11,12 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { type SceneProps, W, H, clamp, inOut, lerp, ramp, rnd, useT } from './shared.tsx';
 import { PIXEL_DIORAMA } from './worlds.tsx';
+import { ENGRAVED, solid } from './type.ts';
 
 const SERIF = '"Instrument Serif", "Noto Sans Telugu", "Noto Sans Devanagari", serif';
+/** The inscriptional capitals of style.md (name plates, chapter titles, gauges, place names): Alegreya SC, the bundled
+ *  engraved small caps standing in for Marcellus SC, so every plate reads as carved in the same metal. */
+const CAPS = ENGRAVED;
 const P = { ink: '#1d1512', night: '#1c2840', fog: '#56688a', stone: '#8a8478', wood: '#6b4a32', lamp: '#ffb85a', hero: '#e0405a', metal: '#d6b46a', paper: '#f4ecdc', plate: 'rgba(18,15,20,0.86)' };
 
 // ---------------------------------------------------------------- pixel textures (deterministic, drawn once)
@@ -252,7 +256,7 @@ const Dialogue: React.FC<{ name: string; text: string; t: number; at: number; du
   return (
     <div style={{ position: 'absolute', left: 260, right: 260, bottom: 70, height: 190, background: P.plate, border: `4px solid ${P.metal}`, boxShadow: `0 0 0 2px #000, inset 0 0 0 2px rgba(214,180,106,0.35)`, opacity: u, transform: `translateY(${(1 - u) * 20}px)` }}>
       {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], i) => <div key={i} style={{ position: 'absolute', width: 14, height: 14, background: P.metal, left: x ? undefined : -9, right: x ? -9 : undefined, top: y ? undefined : -9, bottom: y ? -9 : undefined, transform: 'rotate(45deg)' }} />)}
-      <div style={{ position: 'absolute', left: 40, top: -34, padding: '4px 26px', background: '#2a2018', border: `3px solid ${P.metal}`, fontFamily: SERIF, fontSize: 42, letterSpacing: 4, color: P.metal }}>{name.toUpperCase()}</div>
+      <div style={{ position: 'absolute', left: 40, top: -34, padding: '4px 26px', background: '#2a2018', border: `3px solid ${P.metal}`, fontFamily: CAPS, fontWeight: 700, fontSize: 40, letterSpacing: solid(name, 3), color: P.metal }}>{name.toUpperCase()}</div>
       <div style={{ position: 'absolute', left: 50, right: 50, top: 46, fontFamily: SERIF, fontSize: 52, color: P.paper, lineHeight: 1.2 }}>{gs.slice(0, n).join('')}<span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: P.metal }}>▌</span></div>
     </div>
   );
@@ -260,16 +264,16 @@ const Dialogue: React.FC<{ name: string; text: string; t: number; at: number; du
 /** A framed chapter card in the inscriptional capitals. */
 const ChapterCardUI: React.FC<{ kicker: string; title: string; sub?: string; u: number }> = ({ kicker, title, sub, u }) => u <= 0 ? null : (
   <div style={{ position: 'absolute', left: '50%', top: '50%', width: 1060, transform: `translate(-50%, -50%) scale(${0.94 + 0.06 * inOut(u)})`, opacity: clamp(u * 1.6), background: P.plate, border: `4px solid ${P.metal}`, outline: `2px solid rgba(214,180,106,0.45)`, outlineOffset: 10, padding: '44px 60px', textAlign: 'center' }}>
-    <div style={{ fontFamily: SERIF, fontSize: 42, letterSpacing: 14, color: P.metal }}>{kicker.toUpperCase()}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: solid(kicker, 12), color: P.metal }}>{kicker.toUpperCase()}</div>
     <div style={{ height: 4, width: 260 * inOut(u), background: P.metal, margin: '18px auto' }} />
-    <div style={{ fontFamily: SERIF, fontSize: 104, letterSpacing: 6, color: P.paper, lineHeight: 1.05 }}>{title}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 104, letterSpacing: solid(title, 4), color: P.paper, lineHeight: 1.05 }}>{title}</div>
     {sub && <div style={{ fontFamily: SERIF, fontSize: 52, color: P.paper, opacity: 0.85, marginTop: 16 }}>{sub}</div>}
   </div>
 );
 /** A small gauge in the same metal-and-plate frame: label and a bar. */
 const Gauge: React.FC<{ label: string; v: number; u: number }> = ({ label, v, u }) => u <= 0 ? null : (
   <div style={{ position: 'absolute', right: 110, top: 90, width: 420, padding: '18px 26px', background: P.plate, border: `3px solid ${P.metal}`, opacity: clamp(u * 2) }}>
-    <div style={{ fontFamily: SERIF, fontSize: 42, letterSpacing: 6, color: P.metal }}>{label.toUpperCase()}</div>
+    <div style={{ fontFamily: CAPS, fontWeight: 700, fontSize: 42, letterSpacing: solid(label, 5), color: P.metal }}>{label.toUpperCase()}</div>
     <div style={{ marginTop: 12, height: 26, border: `3px solid ${P.metal}`, padding: 3 }}><div style={{ height: '100%', width: `${clamp(v) * 100}%`, background: `repeating-linear-gradient(90deg, ${P.lamp} 0 18px, #c98a3a 18px 22px)` }} /></div>
   </div>
 );
@@ -333,15 +337,23 @@ const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub 
 
 /** carried-light: the girl walks the lane at night; her lantern is the key light and the gauge, dimming as the oil runs low. */
 const CarriedLight: React.FC<SceneProps> = ({ at: a = 0, label = 'Lamp oil', sub = 'The oil was running out.', values = [1, 0.25] }) => {
-  const t = useT(a), x = lerp(-8, 3.5, clamp(t / 5.5)), v = lerp(values[0] ?? 1, values[1] ?? 0.25, inOut((t - 0.8) / 4));
+  // she lights each lane lamp from her own as she passes it (a light comes up over 0.5 s with a small flare), and every
+  // lamp she lights is paid for from her oil: the gauge steps down once per lamp, so the light she leaves behind is the
+  // light she has lost. The camera rides with her, then eases back and up so the trail of lit lamps reads at the end.
+  const t = useT(a), x = lerp(-8, 3.5, clamp(t / 5.5));
+  const passed = LAMPS.map(([lx]) => (lx - 0.6 + 8) / 11.5 * 5.5).filter((tp) => tp > 0.3 && tp < 5.4); // when her lamp reaches each post
+  const lampOn = (i: number) => { const tp = (LAMPS[i][0] - 0.6 + 8) / 11.5 * 5.5; if (!passed.includes(tp)) return 0; const u = clamp((t - tp) / 0.5); return u * (1 + 0.35 * Math.sin(Math.PI * u)); };
+  const spent = passed.reduce((n, tp) => n + inOut(clamp((t - tp) / 0.5)), 0);
+  const v = lerp(values[0] ?? 1, values[1] ?? 0.25, passed.length ? spent / passed.length : clamp(t / 5));
   const frame = Math.floor(t * 8) % 4 + 0; // 4-frame walk at 8 fps
+  const back = ramp(t, 4.0, 1.5, inOut);
   return (
     <Set bg="#0f1526" focus={0.55} overlay={<><Gauge label={label} v={v} u={ramp(t, 0.3, 0.4)} /><Subtitle text={sub} u={ramp(t, 1.2, 0.5)} /></>}>
-      <Cam az={8} elev={60} dist={13.5} target={[x + 1.0, 0.8, -0.9]} />
-      <Atmos fog="#1a2340" near={16} far={40} />
+      <Cam az={lerp(8, 14, back)} elev={lerp(60, 52, back)} dist={lerp(13.5, 21, back)} target={[lerp(x + 1.0, x - 1.6, back), 0.8, -0.9]} />
+      <Atmos fog="#1a2340" near={lerp(16, 22, back)} far={44} />
       <Moon level={0.55} />
-      <Lane t={t} lit={() => 0} lamp={() => 0} temple={0.35} camYaw={yawOf(8)} />
-      <Sprite tex={fig('hero-lamp', { ...HERO, carry: 'lamp' }, [1, 2, 3, 2][frame] ?? 0)} pos={[x, 0, 0.2]} h={2.1} yaw={yawOf(8)} lift={[0, 0.04, 0, 0.04][frame]} />
+      <Lane t={t} lit={() => 0} lamp={lampOn} temple={0.35} camYaw={yawOf(lerp(8, 14, back))} />
+      <Sprite tex={fig('hero-lamp', { ...HERO, carry: 'lamp' }, [1, 2, 3, 2][frame] ?? 0)} pos={[x, 0, 0.2]} h={2.1} yaw={yawOf(lerp(8, 14, back))} lift={[0, 0.04, 0, 0.04][frame]} />
       <Practical pos={[x + 0.6, 1.2, 0.55]} level={0.4 + v * 0.75} t={t} shadow range={6 + v * 7} />
     </Set>
   );

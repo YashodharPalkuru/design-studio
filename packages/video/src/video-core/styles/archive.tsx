@@ -6,7 +6,7 @@
 // The preview passes six NASA photographs of Robert Goddard's rocket work (public/styles-preview/archive/CREDITS.md).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
-import { W, H, FitLines, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, fitTitle, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
 import { ARCHIVE_TABLE } from './inside.tsx';
 
 const INDIC = '"Noto Sans Telugu", "Noto Sans Devanagari"';
@@ -87,15 +87,19 @@ const Lens: React.FC<{ id: string; lx: number; ly: number; r: number; drop: numb
 /** A reading card: label, the reading large, its source; it wipes in from its leader side. */
 const Card: React.FC<{ x: number; y: number; w?: number; label: string; reading: string; source: string; on: number; serif?: boolean; struck?: number; crop?: React.ReactNode }> = ({ x, y, w = 760, label, reading, source, on, serif, struck = 0, crop }) => {
   if (on <= 0) return null;
-  const h = crop ? 420 : 300, rx = crop ? 230 : 0;
+  // the source line reads at 40 px (the floor for text that matters) and wraps rather than shrinks; the card grows to fit
+  // the reading fits its card (smaller, then onto a second line) instead of running off the plate
+  const rx = crop ? 230 : 0, src = fitTitle(source, 40, w - 68 - rx, { family: MONO }, 1);
+  const rd = fitTitle(reading, serif ? 96 : crop ? 80 : 92, w - 68 - rx, { family: serif ? SERIF : MONO, weight: serif ? 400 : 700 }, 0.6), extra = (rd.lines.length - 1) * rd.size * 1.05;
+  const h = (crop ? 420 : 300) + extra + (src.lines.length - 1) * 48;
   return (
     <g transform={`translate(${x} ${y})`} opacity={clamp(on * 1.6)}>
       <g style={{ clipPath: `inset(0 ${(1 - easeOut(on)) * 100}% 0 0)` }}>
         <rect width={w} height={h} rx={10} fill={C.plate} opacity={0.94} />
         {crop && <g transform="translate(34 34)">{crop}</g>}
         <text x={34 + rx} y={86} fontFamily={MONO} fontSize={42} fill={C.paperWhite} opacity={0.75}>{label}</text>
-        <text x={34 + rx} y={serif ? 196 : 200} fontFamily={serif ? SERIF : MONO} fontWeight={serif ? 400 : 700} fontSize={serif ? 96 : crop ? 80 : 92} fill={C.paperWhite}>{reading}</text>
-        <text x={34 + rx} y={h - 40} fontFamily={MONO} fontSize={32} fill={C.paperWhite} opacity={0.7}>{source}</text>
+        {rd.lines.map((l, i) => <text key={i} x={34 + rx} y={(serif ? 196 : 200) + i * rd.size * 1.05} fontFamily={serif ? SERIF : MONO} fontWeight={serif ? 400 : 700} fontSize={rd.size} fill={C.paperWhite}>{l}</text>)}
+        {src.lines.map((l, i) => <text key={i} x={34 + rx} y={h - 40 - (src.lines.length - 1 - i) * 48} fontFamily={MONO} fontSize={src.size} fill={C.paperWhite} opacity={0.78}>{l}</text>)}
         {struck > 0 && <line x1={24 + rx} y1={168} x2={24 + rx + (w - 60 - rx) * easeOut(struck)} y2={168} stroke={C.accent} strokeWidth={10} strokeLinecap="round" />}
       </g>
     </g>

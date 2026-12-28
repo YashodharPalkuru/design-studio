@@ -7,6 +7,7 @@
 //   two-circuits        two outlines on one board, each gas strikes in turn, then they alternate and one holds
 //   one-sign-left       the street switches off one sign per beat until only the message is lit, then a creep down to its reflection
 import React from 'react';
+import { measureText } from '@remotion/layout-utils';
 import { W, H, Stage, clamp, fitTitle, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { NEON_SIGN } from './titles.tsx';
 import { isIndic } from './type.ts';
@@ -103,7 +104,9 @@ const TubeWord: React.FC<{ text: string; x: number; y: number; h: number; color:
     </g>
   );
 };
-export const tubeWidth = (text: string, h: number) => (isTubeable(text) ? wordRuns(text, 0, 0, h).width : text.length * h * 0.62);
+// A word set in type (Telugu, Devanagari, anything the tube alphabet lacks) is measured at the size TubeWord sets it, so its
+// board and pictogram sit past its last letter; counting characters undersized Indic words, whose marks make long strings.
+export const tubeWidth = (text: string, h: number) => (isTubeable(text) ? wordRuns(text, 0, 0, h).width : measureText({ text, fontFamily: SANS, fontWeight: '500', fontSize: h * 1.45 }).width);
 
 // ---------------------------------------------------------------- figures bent from tube
 
@@ -302,7 +305,8 @@ const CrackAndDrain: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN LA
   const bw = width + 160;
   const others: Sign[] = [
     { x: 330, y: 170, text: 'BAR', h: 56, color: N.blue, lit: 0.55 * shimmer(t, 3) },
-    { x: 1620, y: 160, text: label ?? 'HOTEL', h: 56, color: N.pink, lit: 0.5 * shimmer(t, 5) },
+    // the board grows with its word, so a long label slides left to keep the whole board in the shot
+    { x: Math.min(1620, W - 60 - (tubeWidth(label ?? 'HOTEL', 56) + 120) / 2), y: 160, text: label ?? 'HOTEL', h: 56, color: N.pink, lit: 0.5 * shimmer(t, 5) },
   ];
   const world = (<>
     <Facade x0={-200} x1={2200} kerb={kerb} />
@@ -379,9 +383,25 @@ const OneSignLeft: React.FC<SceneProps> = ({ palette, at = 0, title = 'STAY CURI
   return <Street signs={[...others, msg]} t={t} camX={0} camY={lerp(0, 200, creep)} zoom={1} kerb={kerb} x0={-300} x1={2300} walker={lerp(220, 1180, clamp(t / 5.5))} />;
 };
 
+/** Neon title: the street at night with the title as its big sign. The title strikes first, then its line on a second,
+ *  smaller sign under it, which catches twice before it holds; the camera pushes in and settles a little low so the
+ *  wet street carries both reflections, and a passer-by crosses under them. Long titles take a smaller tube, never
+ *  leave the frame. */
+const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NIGHT', sub = 'the servers never sleep' }) => {
+  const t = useT(at), hero = heroOf(palette), kerb = 780;
+  const fitH = (text: string, h0: number, room: number) => Math.max(40, Math.min(h0, (h0 * room) / Math.max(1, tubeWidth(text, h0)) - 6));
+  const th = fitH(title, 150, 1560), sh = sub ? fitH(sub, 64, 1300) : 0;
+  const subLit = (() => { const at2 = 1.5, f = (t - at2) * 30; if (f < 0) return 0; if (f < 2) return 1; if (f < 5) return 0.05; if (f < 7) return 0.8; if (f < 11) return 0.1; return 1; })();
+  const signs: Sign[] = [{ x: W / 2, y: 200, text: title, h: th, color: N.pink, lit: strikeLit(t, 0.5) * shimmer(t, 3) }];
+  if (sub) signs.push({ x: W / 2, y: 200 + th / 2 + 55 + sh / 2 + 75, text: sub, h: sh, color: hero, lit: subLit * shimmer(t, 9) });
+  const push = inOut(clamp(t / 5.2));
+  return <Street signs={signs} t={t} camX={0} camY={lerp(-10, 45, push)} zoom={lerp(0.86, 0.94, push)} kerb={kerb} x0={-700} x1={2700} walker={lerp(-120, 1500, clamp(t / 6))} />;
+};
+
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'neon-sign/strike-in-sequence': StrikeInSequence,
   'neon-sign/crack-and-drain': CrackAndDrain,
   'neon-sign/two-circuits': TwoCircuits,
   'neon-sign/one-sign-left': OneSignLeft,
+  'neon-sign/neon-title': NeonTitle,
 };

@@ -20,6 +20,8 @@ export const MONO = `"Space Mono", ${INDIC}, monospace`;
 export const glyphs = (s: string) => [...s.replace(/\p{M}/gu, '')].length;
 /** True when the text holds Telugu or Devanagari letters (they need more height and no negative tracking). */
 export const isIndic = (s: string) => /[\u0900-\u097F\u0C00-\u0C7F]/.test(s);
+/** Letter spacing for a line of type: Telugu and Devanagari are set solid (spacing pulls a vowel sign off its letter). */
+export const solid = <T extends number | string>(s: string, v: T): T | 0 => (isIndic(s) ? 0 : v);
 /** Font size so `s` fits `maxW` px, never above `size`. `k` is the average advance as a share of the size. */
 export const fit = (s: string, size: number, maxW: number, k = 0.6) => Math.min(size, maxW / Math.max(1, glyphs(s) * (isIndic(s) ? k * 1.25 : k)));
 /** Greedy line wrap by letters seen. */
