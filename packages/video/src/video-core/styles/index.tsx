@@ -47,16 +47,26 @@ import { PUPPET_LOOKS, PUPPET_COMPONENTS } from './puppet.tsx';
 import { SKETCH_LOOKS, SKETCH_COMPONENTS } from './sketch.tsx';
 // Painted narrative scroll (Cheriyal Scroll).
 import { CHERIYAL_LOOKS, CHERIYAL_COMPONENTS } from './cheriyal.tsx';
+// A voice's own notes as the picture (Dusk River, Muggu).
+import { SONG_LOOKS, SONG_COMPONENTS } from './song.tsx';
+import { SCHOOL_LOOKS, SCHOOL_COMPONENTS } from './song-school.tsx';
+// Music lessons (Old Radio, Palm Leaf, Lamp Hall, Star Path, Paper Steps).
+import { RADIO_LOOKS, RADIO_COMPONENTS } from './song-radio.tsx';
+import { LEAF_LOOKS, LEAF_COMPONENTS } from './song-leaf.tsx';
+import { LAMP_LOOKS, LAMP_COMPONENTS } from './song-lamps.tsx';
+import { STAR_LOOKS, STAR_COMPONENTS } from './song-stars.tsx';
+import { STEP_LOOKS, STEP_COMPONENTS } from './song-steps.tsx';
 // School maths drawn as light over a town at night (Night Glow); its scenes also lay out tall, for Shorts.
 import { NIGHT_GLOW_LOOKS, NIGHT_GLOW_COMPONENTS } from './night-glow.tsx';
 
 export * from './shared.tsx';
+export type { Song, SongBeat, SongNote, SongPart, Swara } from './song-notes.ts';
 export { SCENE_CATALOG, STYLE_ALIASES, type SceneMeta } from './catalog.ts';
 export * from './finish.tsx';
 export * from './sequence.tsx';
 
-export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS, ...PAINTED_LOOKS, ...LINE_ART_LOOKS, ...CRAYON_LOOKS, ...PUPPET_LOOKS, ...SKETCH_LOOKS, ...CHERIYAL_LOOKS, ...NIGHT_GLOW_LOOKS];
-export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS, ...SIGNATURE_C_COMPONENTS, ...PAINTED_COMPONENTS, ...LINE_ART_COMPONENTS, ...TINY_WORLD_COMPONENTS, ...DIORAMA_COMPONENTS, ...CRAYON_COMPONENTS, ...PUPPET_COMPONENTS, ...SKETCH_COMPONENTS, ...CHERIYAL_COMPONENTS, ...NIGHT_GLOW_COMPONENTS };
+export const STYLE_LOOKS: Look[] = [...TITLE_LOOKS, ...WHERE_LOOKS, ...NUMBER_LOOKS, ...INSIDE_LOOKS, ...WORLD_LOOKS, ...COMIC_LOOKS, ...CIRCUIT_LOOKS, ...CUTAWAY_LOOKS, ...HOLO_LOOKS, ...SCREEN_LOOKS, ...PAINTED_LOOKS, ...LINE_ART_LOOKS, ...CRAYON_LOOKS, ...PUPPET_LOOKS, ...SKETCH_LOOKS, ...CHERIYAL_LOOKS, ...NIGHT_GLOW_LOOKS, ...SONG_LOOKS, ...SCHOOL_LOOKS, ...RADIO_LOOKS, ...LEAF_LOOKS, ...LAMP_LOOKS, ...STAR_LOOKS, ...STEP_LOOKS];
+export const STYLE_COMPONENTS: Record<string, React.FC<SceneProps>> = { ...TITLE_COMPONENTS, ...WHERE_COMPONENTS, ...NUMBER_COMPONENTS, ...INSIDE_COMPONENTS, ...WORLD_COMPONENTS, ...COMIC_COMPONENTS, ...CIRCUIT_COMPONENTS, ...CUTAWAY_COMPONENTS, ...HOLO_COMPONENTS, ...SCREEN_COMPONENTS, ...SILHOUETTE_COMPONENTS, ...MANGA_COMPONENTS, ...SCALE_ZOOM_COMPONENTS, ...WORD_FLASH_COMPONENTS, ...MAP_STORY_COMPONENTS, ...LASER_SCAN_COMPONENTS, ...METRO_COMPONENTS, ...ARCHIVE_COMPONENTS, ...SIGNATURE_C_COMPONENTS, ...PAINTED_COMPONENTS, ...LINE_ART_COMPONENTS, ...TINY_WORLD_COMPONENTS, ...DIORAMA_COMPONENTS, ...CRAYON_COMPONENTS, ...PUPPET_COMPONENTS, ...SKETCH_COMPONENTS, ...CHERIYAL_COMPONENTS, ...NIGHT_GLOW_COMPONENTS, ...SONG_COMPONENTS, ...SCHOOL_COMPONENTS, ...RADIO_COMPONENTS, ...LEAF_COMPONENTS, ...LAMP_COMPONENTS, ...STAR_COMPONENTS, ...STEP_COMPONENTS };
 export const sceneOf = (styleName: string, id: string) => {
   const style = STYLE_ALIASES[styleName] ?? styleName;
   const meta = SCENE_CATALOG.find((s) => s.style === style && s.id === id);
@@ -65,8 +75,8 @@ export const sceneOf = (styleName: string, id: string) => {
 };
 
 /** A picture path from a storyboard ("media/bridge.jpg", "public/media/bridge.jpg") points into the project's public/
- *  folder; a URL, a data URI or an already resolved path ("/..." from staticFile) is used as it is. */
-export const mediaSrc = (src: string) => (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) ? src : staticFile(src.replace(/^\.?\/?(?:public\/)?/, '')));
+ *  folder; a URL, a data URI or an already resolved path ("/..." from staticFile) is used as it is, and an empty place in `images` stays empty. */
+export const mediaSrc = (src: string) => (!src || /^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) ? src : staticFile(src.replace(/^\.?\/?(?:public\/)?/, '')));
 /** The scene's `images` and `hero` with project paths resolved, so a channel's own photos (vp media get) draw. */
 export const resolveMedia = (props?: SceneProps): SceneProps => !props ? {} : {
   ...props,
