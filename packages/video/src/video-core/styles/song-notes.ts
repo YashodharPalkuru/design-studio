@@ -19,6 +19,7 @@ export type SongAbout = {
 };
 export type Song = {
   /** For the opening card. */ about?: SongAbout;
+  /** What the teacher explains, each point as she says it. */ points?: { t: number; te: string; en?: string }[];
   /** A lesson of known notes also has these. */ title?: { en: string; te: string }; tala?: { en: string; te: string; beats: number }; parts?: SongPart[]; beats?: SongBeat[];
   /** The words, a line for each phrase; `en` in English letters. */ lyrics?: { from: number; to: number; te: string; en: string }[];
   notes: SongNote[];

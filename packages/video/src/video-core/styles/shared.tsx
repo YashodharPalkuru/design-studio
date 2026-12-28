@@ -17,7 +17,7 @@ export type SceneProps = { palette?: Partial<Palette>; at?: number; title?: stri
   /** Who a style's drawn people are: 'everyday' (default) or 'epic' (myth and legend: crowns, dhotis, bows), where the style draws people. */ cast?: 'everyday' | 'epic';
   /** The hero object as a real or generated cut-out (PNG with transparency, or a photo): scenes with a hero spot draw it there in the style's treatment instead of their built-in drawing. */ hero?: string;
   /** A sung voice's notes and pitch line, for the song styles, with a lesson's parts, words and beats. The platform fills it from the recording. */ song?: Song;
-  /** Where things are in a painted scene, in its own pixels at 1920 x 1080: who sits where ([x, y of the lap, height], the teacher first) and its lamps. */ stage?: { seats: [number, number, number][]; lamps: [number, number][] } };
+  /** Where things are in a painted scene, in its own pixels at 1920 x 1080: who sits where ([x, y of the lap, height], the teacher first) its lamps, and the board she writes on ([x, y, width, height]). */ stage?: { seats: [number, number, number][]; lamps: [number, number][]; board?: [number, number, number, number] } };
 
 export const W = 1920, H = 1080;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));

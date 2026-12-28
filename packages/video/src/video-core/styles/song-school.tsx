@@ -5,7 +5,7 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill, Img } from 'remotion';
 import { W, H, clamp, inOut, back, lerp, rnd, type Look, type SceneProps } from './shared.tsx';
 import { Canvas, EN, glow, layer, Letter, Letters, Lyric, TAU, TE, useSong } from './song-canvas.tsx';
-import { ENGLISH, TELUGU, type Score, type Song, type SongAbout } from './song-notes.ts';
+import { DEMO_LESSON, ENGLISH, TELUGU, partAt, type Score, type Song, type SongAbout } from './song-notes.ts';
 
 export const MUSIC_SCHOOL: Look = { id: 'music-school', title: 'Music School', palette: { ground: '#2a1020', ground2: '#7a3b2a', ink: '#fff8e8', paper: '#ffd890', accent: '#ffb040', dim: '#e9c9a0' }, fonts: { display: TE, text: EN, mono: EN }, feel: { ease: 'in-out', maxSpeed: 430 } };
 
@@ -28,14 +28,14 @@ const Class: React.FC<{ images?: string[]; stage?: Stage; song?: Song; t: number
   const [scene, half, wide, hand, children] = images, z = 1.03 + 0.02 * Math.sin(t * 0.13 - 1.2), x = 10 * Math.sin(t * 0.09), y = 4 * Math.sin(t * 0.11 + 2);
   const map = useMemo(() => (stage.seats.length ? swayMap(stage.seats) : ''), [stage]);
   // how open her mouth is: the voice's loudness while a note sounds, closing a little where one note meets the next
-  const now = sc?.notes[sc.at(t)], in_ = now ? t - now.t : 0, live = !!now && in_ < now.d + 0.06;
-  const m = live && sc && now ? clamp((sc.loud(t) - 0.08) / 0.42) * (0.55 + 0.45 * Math.sin(Math.PI * clamp(in_ / Math.min(now.d, 0.5), 0.12, 0.88))) : 0;
+  const now = sc?.notes[sc.at(t)], in_ = now ? t - now.t : 0, live = !!now && in_ < now.d + 0.06, talks = !!sc && !sc.notes.length, turn = !!song?.parts?.some((p) => p.kind === 'sing' && t >= p.from && t < p.to);
+  const m = talks ? clamp((sc.loud(t) - 0.1) / 0.55) : turn ? 0 : live && sc && now ? clamp((sc.loud(t) - 0.08) / 0.42) * (0.55 + 0.45 * Math.sin(Math.PI * clamp(in_ / Math.min(now.d, 0.5), 0.12, 0.88))) : 0;
   // her hand opens for the high notes, and stays long enough to be seen
-  const high = (at: number) => !!sc?.notes.some((n) => n.semi >= 9 && at > n.t - 0.35 && at < n.t + Math.max(n.d, 1.1) + 0.5);
+  const high = (at: number) => talks ? (song?.points ?? []).some((p) => at > p.t - 0.2 && at < p.t + 1.5) : !turn && !!sc?.notes.some((n) => n.semi >= 9 && at > n.t - 0.35 && at < n.t + Math.max(n.d, 1.1) + 0.5);
   let up = 0; for (let i = -4; i <= 4; i++) up += high(t + i * 0.035) ? 1 / 9 : 0;
   // the children join in when a line comes round again
   const k = song?.lyrics?.findIndex((l) => t >= l.from && t < l.to) ?? -1, again = k > 0 && song!.lyrics!.slice(0, k).some((l) => l.te === song!.lyrics![k].te);
-  const of = [1, clamp(m * 2.4), clamp(m * 2.2 - 0.9), inOut(up), again ? clamp(m * 1.8) : 0];
+  const of = [1, clamp(m * 2.4), clamp(m * 2.2 - 0.9), inOut(up), turn && live ? clamp(Math.sin(Math.PI * clamp(in_ / now!.d, 0.1, 0.9)) * 1.6) : again ? clamp(m * 1.8) : 0];
   const beat = (a: number, b: number) => Math.sin(t * a) * 0.7 + Math.sin(t * b + 1) * 0.3;
   return (
     <AbsoluteFill style={{ background: '#2a1020', transform: `translate(${x}px, ${y}px) scale(${z})` }}>
@@ -91,7 +91,79 @@ const ClassSings: React.FC<SceneProps> = ({ song: given, images, stage, at }) =>
           const size = now ? lerp(76, 112, back((t - n.t) / 0.3)) * lerp(0.75, 1, room) : (past ? 88 : 76) * room;
           return <Letter key={i} note={n} op={edge} x={x} y={s.y(n.semi) - 34} size={size} letters={letters} fill={now ? '#ffffff' : past ? '#ffe9c4' : 'rgba(255,238,215,.5)'} small={{ y: s.y(n.semi) + 50, size: now ? 42 : 40 * Math.max(0.72, room), fill: now ? '#ffffff' : past ? '#ffd79a' : 'rgba(255,226,180,.5)' }} />;
         })}
-        <Lyric song={song} t={t} y={944} />
+        <Lyric song={song} t={t} y={944} /><Turn song={song} t={t} />
+      </Letters>
+    </AbsoluteFill>
+  );
+};
+
+/** Whose turn it is, on a plate at the top left. */
+const Turn: React.FC<{ song: Song; t: number; y?: number }> = ({ song, t, y = 446 }) => {
+  const p = song.parts?.find((q) => t >= q.from && t < q.to); if (!p) return null;
+  const sing = p.kind === 'sing', op = clamp((t - p.from) / 0.3) * clamp((p.to - t) / 0.25), done = clamp((t - p.from) / (p.to - p.from));
+  return (
+    <g opacity={op} transform={`translate(0 ${y})`}>
+      <rect x={36} width={340} height={138} rx={28} fill={sing ? '#ffb040' : 'rgba(38,12,58,.86)'} />
+      <text x={206} y={66} textAnchor="middle" fontFamily={TE} fontSize={54} fill={sing ? '#3a1030' : '#fff8e8'}>{p.te}</text>
+      <text x={206} y={110} textAnchor="middle" fontFamily={EN} fontSize={40} fill={sing ? '#5a2040' : '#ffd890'}>{p.en}</text>
+      <rect x={64} y={122} width={284} height={6} rx={3} fill="rgba(255,255,255,.25)" /><rect x={64} y={122} width={284 * done} height={6} rx={3} fill={sing ? '#7a1f2b' : '#ffb040'} />
+    </g>
+  );
+};
+/** She explains: her points come up beside her as she says them, what she says runs below. */
+const Tells: React.FC<SceneProps> = ({ song: given, images, stage, title, at }) => {
+  const { song, score: sc, t } = useSong(given, at), points = song.points ?? DEMO_POINTS, X = 780, room = 1060, step = Math.min(190, 640 / Math.max(1, points.length));
+  return (
+    <AbsoluteFill>
+      <Class images={images} stage={stage} song={song} t={t} sc={sc} />
+      <Shade op={0.8} />
+      <Canvas draw={(c) => air(c, t)} />
+      <Letters>
+        {title && <Text x={X} y={150} size={Math.min(92, (room / [...title].length) * 1.6)} font={TE} anchor="start">{title}</Text>}
+        {points.map((p, i) => {
+          const age = t - p.t; if (age <= 0) return null;
+          const next = points[i + 1], now = !next || t < next.t, op = clamp(age / 0.3), y = (title ? 290 : 230) + i * step, big = Math.min(now ? 86 : 74, step * 0.46, (room / [...p.te].length) * 1.7);
+          return <g key={i} opacity={op * (now ? 1 : 0.78)} transform={`translate(${26 * (1 - inOut(age / 0.4))} 0)`}>
+            <Text x={X} y={y} size={big} font={TE} anchor="start" fill={now ? '#ffffff' : '#ffe9c4'}>{p.te}</Text>
+            {p.en && <Text x={X} y={y + Math.min(62, step * 0.34)} size={Math.max(40, step * 0.22)} anchor="start" fill="#ffd79a">{p.en}</Text>}
+          </g>;
+        })}
+        <Lyric song={song} t={t} y={968} room={W - 160} />
+      </Letters>
+    </AbsoluteFill>
+  );
+};
+const DEMO_POINTS: NonNullable<Song['points']> = [{ t: 0.4, te: 'స  షడ్జమం', en: 'Sa, shadjam' }, { t: 2, te: 'రి  రిషభం', en: 'Ri, rishabham' }, { t: 3.6, te: 'గ  గాంధారం', en: 'Ga, gandharam' }];
+
+/** An exercise on the board: the whole line at once, a line under the note that slides to the next, the tala's beats under it (a clap is a full ring, a wave a broken one), the speed and whose turn it is above. */
+const BOARD: [number, number, number, number] = [800, 24, 1070, 524];
+const Drill: React.FC<SceneProps> = ({ song: given, images, stage, at }) => {
+  const { song, score: sc, t } = useSong(given ?? DEMO_LESSON.beats, at), [bx, by, bw, bh] = stage?.board ?? BOARD;
+  const part = song.parts?.[partAt(song, t)], [a, b] = part?.notes ?? [0, song.notes.length], notes = song.notes.slice(a, b).slice(0, 16), k = notes.reduce((q, n, i) => (n.t <= t ? i : q), -1);
+  const each = 8, rows = Math.ceil(notes.length / each), px = (i: number) => bx + bw * (0.075 + (0.85 * (i % each)) / (each - 1)), py = (i: number) => by + bh * (rows > 1 ? 0.42 + 0.27 * Math.floor(i / each) : 0.54);
+  const sing = part?.kind === 'sing', now = notes[k], next = notes[k + 1], live = !!now && t < now.t + now.d + 0.05, in_ = now && next ? clamp((t - now.t) / (next.t - now.t)) : 0;
+  const hop = inOut((in_ - 0.8) / 0.2), same = next && Math.floor(k / each) === Math.floor((k + 1) / each), mx = now ? lerp(px(k), next && same ? px(k + 1) : px(k), hop) : 0, my = now ? py(k) + 64 : 0;
+  const beats = song.beats ?? [], q = beats.reduce((r, x, i) => (x.t <= t ? i : r), -1), hit = q >= 0 ? clamp(1 - (t - beats[q].t) / 0.35) : 0, many = song.tala?.beats ?? 0;
+  const speed = part?.rate ? { te: ['', 'మొదటి కాలం', 'రెండో కాలం', '', 'మూడో కాలం'][part.rate] ?? '', en: part.rate === 1 ? '1 note a beat' : `${part.rate} notes a beat` } : undefined;
+  return (
+    <AbsoluteFill>
+      <Class images={images} stage={stage} song={song} t={t} sc={sc} />
+      <Shade op={0.45} />
+      {!stage?.board && <div style={{ position: 'absolute', left: bx, top: by, width: bw, height: bh, boxSizing: 'border-box', border: '16px solid #6b3f22', borderRadius: 18, background: 'linear-gradient(160deg, #23352f, #182620)', boxShadow: '0 18px 50px rgba(20,6,20,.55), inset 0 0 60px rgba(0,0,0,.45)' }} />}
+      <Canvas draw={(c) => { air(c, t); if (now && live) glow(c, px(k), py(k) - 28, 120 + 40 * sc.loud(t), sing ? '#ffd34a' : '#ff9a3c', 0.55); }} />
+      <Letters>
+        <text x={bx + bw * 0.045} y={by + bh * 0.125} fontFamily={TE} fontSize={54} fill="#fff6e2">{song.title?.te}</text><text x={bx + bw * 0.045} y={by + bh * 0.2} fontFamily={EN} fontSize={40} fill="#e9c9a0">{song.title?.en}</text>
+        {speed && <><text x={bx + bw * 0.955} y={by + bh * 0.125} textAnchor="end" fontFamily={TE} fontSize={48} fill="#ffd890">{speed.te}</text><text x={bx + bw * 0.955} y={by + bh * 0.2} textAnchor="end" fontFamily={EN} fontSize={40} fill="#e9c9a0">{speed.en}</text></>}
+        {notes.map((n, i) => {
+          const on = i === k && live, past = i <= k, size = on ? 112 : 92;
+          return <g key={i}><Letter note={n} x={px(i)} y={py(i)} size={size} letters={song.letters ?? 'both'} fill={on ? '#ffffff' : past ? '#ffe2ae' : 'rgba(255,240,220,.62)'} small={{ y: py(i) + 50, size: 40, fill: on ? '#ffffff' : '#e9c9a0' }} />
+            {(i % each === 3 || i % each === 5) && <line x1={(px(i) + px(i + 1)) / 2} x2={(px(i) + px(i + 1)) / 2} y1={py(i) - 74} y2={py(i) + 46} stroke="rgba(255,226,180,.4)" strokeWidth={3} />}</g>;
+        })}
+        {now && live && <rect x={mx - 46} y={my} width={92} height={9} rx={4.5} fill="#ffd27a" />}
+        {many > 0 && Array.from({ length: many }, (_, i) => { const on = q >= 0 && beats[q].n === i, x = bx + bw * (0.075 + (0.85 * i) / (many - 1)), y = by + bh * 0.905, h = beats.find((z) => z.n === i)?.hand ?? '', strong = h === 'clap' || h === 'wave';
+          return <g key={i}><circle cx={x} cy={y} r={(strong ? 22 : 15) + (on ? 10 * hit : 0)} fill={on ? '#ffb040' : 'rgba(255,240,220,.16)'} stroke={strong ? '#ffb040' : 'rgba(255,226,180,.5)'} strokeWidth={3} strokeDasharray={h === 'wave' ? '9 7' : undefined} /></g>; })}
+        <Lyric song={song} t={t} y={972} room={W - 160} />
+        {part && (sing || part.kind === 'listen') && <Turn song={song} t={t} y={60} />}
       </Letters>
     </AbsoluteFill>
   );
@@ -146,4 +218,6 @@ export const SCHOOL_LOOKS: Look[] = [MUSIC_SCHOOL];
 export const SCHOOL_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'music-school/class-sings': ClassSings,
   'music-school/about-song': AboutSong,
+  'music-school/tells': Tells,
+  'music-school/drill': Drill,
 };
