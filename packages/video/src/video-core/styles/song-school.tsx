@@ -63,35 +63,38 @@ const air = (c: CanvasRenderingContext2D, t: number) => {
   }
 };
 
-/** The notes run right to left over the sky, faster when they are quick. */
-const stave = (sc: Score) => {
+/** The notes run right to left over the sky, or over the board painted in the picture, faster when they are quick. */
+const stave = (sc: Score, board?: Stage['board']) => {
   const short = [...sc.notes.map((n) => n.d)].sort((a, b) => a - b)[Math.floor(sc.notes.length * 0.2)] ?? 0.5;
-  const speed = clamp(125 / Math.max(short, 0.1), 250, 430), step = Math.min(24, 166 / Math.max(1, sc.hi - sc.lo));
-  return { now: W / 2, x: (at: number, t: number) => W / 2 + (at - t) * speed, y: (semi: number) => 318 - (semi - sc.lo) * step, speed };
+  const speed = clamp(125 / Math.max(short, 0.1), 250, 430), [bx, by, bw, bh] = board ?? [0, 0, W, 0], low = board ? by + bh * (bh < 560 ? 0.8 : 0.66) : 318;
+  const step = Math.min(board ? 34 : 24, (board ? bh * (bh < 560 ? 0.42 : 0.4) : 166) / Math.max(1, sc.hi - sc.lo)), now = bx + bw / 2;
+  return { now, left: bx, right: bx + bw, x: (at: number, t: number) => now + (at - t) * speed, y: (semi: number) => low - (semi - sc.lo) * step, speed, big: !board ? 1 : bh < 560 ? 0.82 : 1.15 };
 };
 const ClassSings: React.FC<SceneProps> = ({ song: given, images, stage, at }) => {
-  const { song, score: sc, t, letters } = useSong(given, at), s = useMemo(() => stave(sc), [sc]);
+  const { song, score: sc, t, letters } = useSong(given, at), board = stage?.board, s = useMemo(() => stave(sc, board), [sc, board]);
   const k = sc.at(t), loud = sc.loud(t), first = sc.notes[0]?.t ?? 0;
   return (
     <AbsoluteFill>
       <Class images={images} stage={stage} song={song} t={t} sc={sc} />
-      <Shade />
+      <Shade op={board ? 0.45 : 1} />
       <Canvas draw={(c) => {
-        air(c, t); c.lineCap = 'round'; c.lineJoin = 'round';
+        air(c, t); c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+        if (board) { c.beginPath(); c.rect(board[0] + 10, board[1], board[2] - 20, board[3]); c.clip(); }
         const path = (a: number, b: number, w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = a; x <= b; x += 0.016) c.lineTo(s.x(x, t), s.y(sc.pitch(x))); c.stroke(); };
         const a = Math.max(first + 0.05, t - 4.2), b = Math.min(t, sc.end);
         if (b > a) { path(a, b, 26, 'rgba(255,170,70,.18)'); path(a, b, 14, 'rgba(255,196,96,.4)'); path(a, b, 6, '#fff3cf'); }
         c.fillStyle = 'rgba(255,240,215,.5)'; for (let x = Math.max(t, first + 0.05); x < Math.min(t + 4, sc.end); x += 0.07) { c.beginPath(); c.arc(s.x(x, t), s.y(sc.pitch(x)), 2.4, 0, TAU); c.fill(); }
         if (t > first && t < sc.end) { const y = s.y(sc.pitch(t)); glow(c, s.now, y, 46 + 60 * loud, '#ffd27a', 0.9); c.fillStyle = '#fff'; c.beginPath(); c.arc(s.now, y, 11 + 5 * loud, 0, TAU); c.fill(); }
+        c.restore();
       }} />
       <Letters>
         {sc.notes.map((n, i) => {
-          const x = s.x(n.t + Math.min(n.d, 0.62) / 2, t); const edge = clamp((Math.min(x, W - x) - 60) / 90); if (!edge) return null; // letters fade at the sides, none is cut
+          const x = s.x(n.t + Math.min(n.d, 0.62) / 2, t); const edge = clamp((Math.min(x - s.left, s.right - x) - 60) / 90); if (!edge) return null; // letters fade at the sides, none is cut
           const room = Math.min(1, (n.d * s.speed) / 112), now = i === k && t < n.t + n.d, past = t >= n.t;
-          const size = now ? lerp(76, 112, back((t - n.t) / 0.3)) * lerp(0.75, 1, room) : (past ? 88 : 76) * room;
+          const size = s.big * (now ? lerp(76, 112, back((t - n.t) / 0.3)) * lerp(0.75, 1, room) : (past ? 88 : 76) * room);
           return <Letter key={i} note={n} op={edge} x={x} y={s.y(n.semi) - 34} size={size} letters={letters} fill={now ? '#ffffff' : past ? '#ffe9c4' : 'rgba(255,238,215,.5)'} small={{ y: s.y(n.semi) + 50, size: now ? 42 : 40 * Math.max(0.72, room), fill: now ? '#ffffff' : past ? '#ffd79a' : 'rgba(255,226,180,.5)' }} />;
         })}
-        <Lyric song={song} t={t} y={944} /><Turn song={song} t={t} />
+        {/* a tall board has room for the words too */}{board && board[3] >= 560 ? <Lyric song={song} t={t} x={board[0] + board[2] / 2} y={board[1] + board[3] * 0.85} room={board[2] * 0.86} /> : <Lyric song={song} t={t} y={944} />}<Turn song={song} t={t} y={board ? 60 : undefined} />
       </Letters>
     </AbsoluteFill>
   );
