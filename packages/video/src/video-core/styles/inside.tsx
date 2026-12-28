@@ -223,22 +223,63 @@ const TravellingSplit: React.FC<SceneProps> = ({ palette, at = 0, title = 'BEHIN
   // an even truck at 0.1 W a second from 0.5 s, easing out over the last 1.5 s
   const off = t < 0.5 ? 0 : t < 5 ? 0.1 * W * (t - 0.5) : 0.45 * W + 0.1 * W * 0.75 * (1 - (1 - clamp((t - 5) / 1.5)) ** 2);
   const pipeX = sx + 0.1 * W * 2.5; // world x of the hidden part: it reaches the line at 3 s
+  // one room seen twice: a lived-in wall in daylight on the right; on the left the same wall as the camera reads it,
+  // warmer near the ceiling, the radiator and the mug hot, the window glass and the draught under it cold, and the pipe
+  // that only heat shows
   const wall = (heat: boolean) => {
-    const c = (v: number, plain: string) => (heat ? ironHex(v) : plain);
+    const c = (v: number, plain: string) => (heat ? ironHex(v) : plain), k = heat ? 'h' : 'v';
+    const books = [[0, 150, '#7a3b2e'], [34, 170, '#2f4a5e'], [64, 140, '#c9a24a'], [96, 165, '#4e6b4a'], [130, 150, '#8a8478'], [160, 120, '#a8553e']] as const;
     return <g transform={`translate(${-off} 0)`}>
-      <rect x={-200} y={0} width={W * 2.4} height={H} fill={c(0.16, '#cfc7ba')} />
-      <rect x={-200} y={860} width={W * 2.4} height={220} fill={c(0.12, '#8d8577')} />
-      <rect x={-200} y={840} width={W * 2.4} height={24} fill={c(0.14, '#efe9df')} />
-      {/* a framed print, a socket, the hidden pipe, a radiator, a window */}
+      <defs>
+        <linearGradient id={`ts-w${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c(0.22, '#d9d1c3')} /><stop offset="1" stopColor={c(0.12, '#c2b9a8')} /></linearGradient>
+        <radialGradient id={`ts-day${k}`} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff6e0" stopOpacity={0.55} /><stop offset="1" stopColor="#fff6e0" stopOpacity={0} /></radialGradient>
+        <linearGradient id={`ts-sky${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9ec3e0" /><stop offset="1" stopColor="#e4eef2" /></linearGradient>
+        <filter id={`ts-pl${k}`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves={2} seed={3} /><feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0.5 0" /></filter>
+      </defs>
+      <rect x={-200} y={0} width={W * 2.4} height={H} fill={`url(#ts-w${k})`} />
+      {!heat && <rect x={-200} y={0} width={W * 2.4} height={840} filter={`url(#ts-plv)`} opacity={0.18} />}
+      {!heat && <ellipse cx={2680} cy={420} rx={900} ry={520} fill="url(#ts-dayv)" />}
+      {/* cornice and picture rail */}
+      <rect x={-200} y={0} width={W * 2.4} height={34} fill={c(0.26, '#ebe5da')} /><rect x={-200} y={34} width={W * 2.4} height={8} fill={c(0.24, '#b9b0a0')} />
+      <rect x={-200} y={232} width={W * 2.4} height={10} fill={c(0.18, '#bfb6a5')} />
+      {/* floor: boards with joints, skirting with a shadow line */}
+      <rect x={-200} y={860} width={W * 2.4} height={220} fill={c(0.12, '#8a6f52')} />
+      {Array.from({ length: 5 }, (_, r) => <g key={r}><rect x={-200} y={866 + r * 44} width={W * 2.4} height={3} fill={c(0.1, '#5e4a36')} />
+        {Array.from({ length: 22 }, (_, j) => <rect key={j} x={-200 + j * 210 + (r % 2) * 105} y={866 + r * 44} width={3} height={44} fill={c(0.1, '#6a543e')} />)}</g>)}
+      {!heat && <path d="M 2420 1080 L 2560 864 L 2860 864 L 3100 1080 Z" fill="#fff4d8" opacity={0.22} />}
+      <rect x={-200} y={812} width={W * 2.4} height={48} fill={c(0.15, '#efe9df')} /><rect x={-200} y={812} width={W * 2.4} height={5} fill={c(0.16, '#fffaf2')} /><rect x={-200} y={858} width={W * 2.4} height={6} fill={c(0.1, '#6d6455')} />
+      {/* a framed print, a socket with a charger, a switch */}
+      <rect x={392} y={312} width={300} height={220} fill="#000" opacity={0.12} />
       <rect x={380} y={300} width={300} height={220} fill={c(0.22, '#f4efe6')} stroke={c(0.24, '#5b4d3c')} strokeWidth={14} />
       {!heat && <path d="M 400 500 L 500 400 L 560 450 L 660 360 L 660 500 Z" fill="#9db1a8" />}
       <rect x={1060} y={700} width={70} height={100} rx={8} fill={c(0.42, '#f6f3ee')} stroke={c(0.4, '#b9b2a6')} strokeWidth={3} />
+      {!heat && <><rect x={1080} y={722} width={8} height={18} fill="#3a3632" /><rect x={1102} y={722} width={8} height={18} fill="#3a3632" /><path d="M 1095 760 C 1095 800 1060 812 1040 840" stroke="#2c2a28" strokeWidth={8} fill="none" /></>}
+      <rect x={1230} y={500} width={60} height={92} rx={6} fill={c(0.2, '#f8f5ef')} stroke={c(0.2, '#c3bcb0')} strokeWidth={3} /><rect x={1250} y={526} width={20} height={36} rx={3} fill={c(0.2, '#e9e4da')} />
       {heat && <circle cx={1095} cy={750} r={70} fill={ironHex(0.45)} filter="url(#ts-b)" opacity={0.8} />}
       {heat && <g filter="url(#ts-b)"><rect x={pipeX - 70} y={-40} width={140} height={H + 80} fill={ironHex(0.5)} opacity={0.8} />
         <rect x={pipeX - 32} y={-40} width={64} height={H + 80} fill={ironHex(0.82)} /><rect x={pipeX - 12} y={-40} width={24} height={H + 80} fill={ironHex(0.95)} /></g>}
-      <g>{Array.from({ length: 9 }, (_, k) => <rect key={k} x={1900 + k * 46} y={600} width={34} height={230} rx={10} fill={c(0.88 - (k % 2) * 0.05, '#eeeae4')} stroke={c(0.7, '#c9c2b7')} strokeWidth={3} />)}</g>
+      {/* a shelf of books and a mug of tea */}
+      <rect x={1560} y={470} width={300} height={18} fill={c(0.18, '#8a6a4a')} /><rect x={1590} y={488} width={14} height={30} fill={c(0.16, '#5c4632')} /><rect x={1816} y={488} width={14} height={30} fill={c(0.16, '#5c4632')} />
+      {books.map(([x, h, col], i) => <rect key={i} x={1580 + x} y={470 - h} width={30} height={h} fill={c(0.18 + i * 0.008, col)} stroke={c(0.16, '#00000033')} strokeWidth={2} />)}
+      <rect x={1776} y={410} width={52} height={60} rx={6} fill={c(0.66, '#e8e2d6')} /><path d="M 1828 422 C 1852 422 1852 456 1828 456" stroke={c(0.6, '#e8e2d6')} strokeWidth={8} fill="none" />
+      {heat ? <ellipse cx={1802} cy={380} rx={40} ry={70} fill={ironHex(0.55)} filter="url(#ts-b)" opacity={0.6} /> : <path d={`M 1795 402 C 1785 380 ${1805 + 6 * Math.sin(t * 2)} 370 1795 346`} stroke="#ffffff" strokeWidth={4} fill="none" opacity={0.5} />}
+      {/* the radiator on its valves */}
+      <rect x={1888} y={598} width={430} height={10} rx={4} fill={c(0.8, '#e2ddd5')} />
+      <g>{Array.from({ length: 9 }, (_, k2) => <rect key={k2} x={1900 + k2 * 46} y={600} width={34} height={230} rx={10} fill={c(0.88 - (k2 % 2) * 0.05, '#eeeae4')} stroke={c(0.7, '#c9c2b7')} strokeWidth={3} />)}</g>
+      <rect x={1878} y={790} width={22} height={40} fill={c(0.7, '#b7b0a3')} /><rect x={1880} y={830} width={14} height={34} fill={c(0.7, '#9c9588')} /><rect x={2318} y={780} width={26} height={50} rx={6} fill={c(0.6, '#d0c9bc')} /><rect x={2324} y={830} width={14} height={34} fill={c(0.6, '#9c9588')} />
       {heat && <ellipse cx={2100} cy={520} rx={320} ry={160} fill={ironHex(0.6)} filter="url(#ts-b)" opacity={0.7} />}
-      <rect x={2500} y={240} width={360} height={440} fill={c(0.04, '#c9dbe8')} stroke={c(0.1, '#f7f3ec')} strokeWidth={20} />
+      {/* a pot plant on the floor */}
+      <path d="M 2392 880 L 2404 800 L 2476 800 L 2488 880 Z" fill={c(0.13, '#b46a48')} />
+      {[[-60, -150], [-20, -190], [20, -170], [55, -130], [-80, -90], [75, -80]].map(([dx, dy], i) => <path key={i} d={`M 2440 800 Q ${2440 + dx * 0.3} ${800 + dy * 0.6} ${2440 + dx} ${800 + dy} Q ${2440 + dx * 0.7} ${800 + dy * 0.4} 2440 800`} fill={c(0.1 + (i % 2) * 0.02, i % 2 ? '#4f7a46' : '#3e6a3a')} />)}
+      {/* the window: sky, a tree outside, sash bars, a sill, a curtain; in heat the glass reads cold and a draught falls below */}
+      <rect x={2500} y={240} width={360} height={440} fill={heat ? ironHex(0.04) : `url(#ts-skyv)`} />
+      {!heat && <><circle cx={2780} cy={520} r={90} fill="#7f9c78" opacity={0.7} /><circle cx={2700} cy={570} r={70} fill="#8fae86" opacity={0.6} /><rect x={2770} y={560} width={14} height={120} fill="#6e5a46" opacity={0.6} /></>}
+      <path d="M 2680 240 L 2680 680 M 2500 460 L 2860 460" stroke={c(0.1, '#f7f3ec')} strokeWidth={14} />
+      <rect x={2500} y={240} width={360} height={440} fill="none" stroke={c(0.1, '#f7f3ec')} strokeWidth={20} />
+      {!heat && <path d="M 2520 260 L 2600 260 L 2520 380 Z" fill="#ffffff" opacity={0.35} />}
+      <rect x={2470} y={680} width={420} height={22} fill={c(0.08, '#f2ede4')} />
+      <path d="M 2880 220 Q 2930 450 2900 820 L 2970 820 Q 2990 450 2960 220 Z" fill={c(0.14, '#b9584a')} />
+      {heat && <ellipse cx={2680} cy={760} rx={200} ry={110} fill={ironHex(0.02)} filter="url(#ts-b)" opacity={0.75} />}
     </g>;
   };
   const [px, py] = [pipeX - off, 420], lab = ramp(t, 3, 0.35, back);
