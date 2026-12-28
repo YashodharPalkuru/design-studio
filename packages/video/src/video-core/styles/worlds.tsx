@@ -485,44 +485,6 @@ const pinLifts = (pins: { x: number; y: number; text: string }[]) => {
   });
 };
 
-const IslandOrbit: React.FC<SceneProps> = ({ palette, at = 0, title = 'One small island', items = ['Harbour', 'Hill', 'Forest'] }) => {
-  const t = useT(at), p = usePalette(LOWPOLY_WORLD, palette), yaw = 0.5 + t * 0.18, pitch = 0.6, s = 470, cx = W / 2, cy = 600 + Math.sin(t * 1.2) * 6;
-  const faces = React.useMemo(() => [...water(), ...terrain(), ...TREES.flatMap(([x, z]) => cone(x, z, islandH(x, z) - 0.01, 0.2, 0.07, '#3f8f4e'))], []);
-  const spots: V3[] = [[0.62, 0.05, 0.55], [0.05, islandH(0.05, 0.0) + 0.02, 0.0], [-0.42, islandH(-0.42, -0.4), -0.4]];
-  return (
-    <Stage bg={p.ground}>
-      <defs><linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></linearGradient></defs>
-      <rect width={W} height={H} fill="url(#lp-sky)" />
-      <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
-      {(() => { const pts = items.map((it, i) => { const [x, y] = projectPoint(spots[i % spots.length], yaw, pitch, s, cx, cy); return { x, y, text: it }; }), lifts = pinLifts(pts);
-        return pts.map((q, i) => <Pin key={i} x={q.x} y={q.y} text={q.text} lift={lifts[i]} on={ramp(t, 1.4 + i * 0.6, 0.4, back)} p={p} />); })()}
-      {fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).lines.map((l, i, ls) => <text key={`tt${i}`} x={110} y={150 + i * 76} fontFamily={GROT} fontWeight={700} fontSize={fitTitle(title, 68, 820, { family: GROT, weight: 700 }, 0.7).size} fill={p.ink} opacity={ramp(t, 0.2, 0.5)}>{l}</text>)}
-    </Stage>
-  );
-};
-
-const TinyBuild: React.FC<SceneProps> = ({ palette, at = 0, title = 'A village grows', label = 'homes', values = [9] }) => {
-  const t = useT(at), p = usePalette(LOWPOLY_WORLD, palette), yaw = 0.7 + t * 0.12, pitch = 0.62, s = 520, cx = W / 2, cy = 620;
-  const n = Math.max(1, Math.min(16, Math.round(values[0] ?? 9)));
-  const flat = (x: number, z: number) => (Math.abs(x) < 0.8 && Math.abs(z) < 0.8 ? 0.08 + Math.sin(x * 6) * Math.cos(z * 5) * 0.01 : -0.06);
-  const lots = Array.from({ length: n }, (_, i) => { const a = i * 2.4, r = 0.18 + 0.5 * Math.sqrt(i / n); return [Math.cos(a) * r, Math.sin(a) * r] as [number, number]; });
-  const roofs = ['#e0664a', '#3f7fbf', '#e8b04a', '#7a5ab0'];
-  const drop = lots.map((_, i) => ramp(t, 0.6 + i * (3.2 / n), 0.45, back));
-  const faces: Face[] = [...water(1.4), ...terrain(10, flat, 0.85).map((f) => ({ ...f, col: f.col === '#ecd9a0' ? '#ecd9a0' : '#9ccc72' })),
-    ...lots.flatMap(([x, z], i) => drop[i] <= 0.01 ? [] : house(x, z, flat(x, z) + (1 - drop[i]) * 0.6, 0.16, 0.12, 0.09, '#f5efe2', roofs[i % roofs.length]))];
-  const built = drop.filter((d) => d > 0.6).length;
-  return (
-    <Stage bg={p.ground}>
-      <defs><linearGradient id="tb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={p.ground2} /><stop offset="1" stopColor={p.ground} /></linearGradient></defs>
-      <rect width={W} height={H} fill="url(#tb-sky)" />
-      <Mesh faces={faces} yaw={yaw} pitch={pitch} s={s} cx={cx} cy={cy} />
-      <text x={110} y={150} fontFamily={GROT} fontWeight={700} fontSize={68} fill={p.ink}>{title}</text>
-      <g transform="translate(110 250)"><text fontFamily={GROT} fontWeight={700} fontSize={120} fill={p.accent}>{built}</text>
-        <text x={built > 9 ? 160 : 90} y={0} fontFamily={INTER} fontWeight={600} fontSize={/[\u0C00-\u0C7F\u0900-\u097F]/.test(label ?? "") ? 58 : 44} fill={p.ink}>{label}</text></g>
-    </Stage>
-  );
-};
-
 void easeOut; void SERIF; void HAND; void Grain;
 
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
@@ -535,6 +497,4 @@ export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'manga-action/panel-page': PanelPage,
   'pixel-diorama/pixel-walk': PixelWalk,
   'pixel-diorama/quest-map': QuestMap,
-  'lowpoly-world/island-orbit': IslandOrbit,
-  'lowpoly-world/tiny-build': TinyBuild,
 };
