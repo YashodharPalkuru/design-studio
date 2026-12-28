@@ -597,6 +597,22 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
           <clipPath id="rp-gnd"><ellipse cx={sx} cy={sy} rx={RX * 1.12} ry={RY * 1.12} /></clipPath></defs>
         {/* the ground's phosphor tooth: a fine dot screen inside the plot, densest where the light is */}
         <rect x={sx - RX * 1.2} y={sy - RY * 1.2} width={RX * 2.4} height={RY * 2.4} fill="url(#rp-dots)" clipPath="url(#rp-gnd)" />
+        {/* what the ping reaches: a drawn shore (land to the left, open water to the right, both made up), and receivers on
+            it, houses on land and boats on the water, each caught and left glowing the first time a front passes it */}
+        <g clipPath="url(#rp-gnd)">
+          <path d={`M ${sx - RX * 1.2} ${sy - RY * 1.2} L ${sx + 150} ${sy - RY * 1.2} C ${sx + 80} ${sy - 120} ${sx + 230} ${sy - 40} ${sx + 170} ${sy + 40} C ${sx + 120} ${sy + 110} ${sx + 260} ${sy + 170} ${sx + 200} ${sy + RY * 1.2} L ${sx - RX * 1.2} ${sy + RY * 1.2} Z`} fill={ECHO} opacity={0.08} />
+          <path d={`M ${sx + 150} ${sy - RY * 1.2} C ${sx + 80} ${sy - 120} ${sx + 230} ${sy - 40} ${sx + 170} ${sy + 40} C ${sx + 120} ${sy + 110} ${sx + 260} ${sy + 170} ${sx + 200} ${sy + RY * 1.2}`} fill="none" stroke={ECHO} strokeWidth={1.6} opacity={0.4} strokeDasharray="10 6" />
+          {Array.from({ length: 9 }, (_, i) => <line key={i} x1={sx + 260 + (i % 3) * 60} x2={sx + RX * 1.2} y1={sy - RY + i * 56} y2={sy - RY + i * 56} stroke={ECHO} strokeWidth={1} opacity={0.12} />)}
+        </g>
+        {[[0.22, 2.6, 0], [0.36, 3.7, 0], [0.48, 1.9, 1], [0.58, 2.9, 0], [0.7, 4.3, 0], [0.8, 0.6, 1], [0.86, 3.3, 0], [0.95, 5.6, 1], [0.66, 0.1, 1]].map(([r, a, sea], i) => {
+          const x = sx + Math.cos(a) * RX * r, y = sy + Math.sin(a) * RY * r, hit = t0s.map((x0) => x0 + run * r), first = hit[0];
+          const lit = t >= first ? 1 : 0, f = Math.max(0, ...hit.map((h) => (t >= h ? Math.exp(-(t - h) * 4) : 0)));
+          return <g key={`rx${i}`} transform={`translate(${x} ${y}) scale(1.45) translate(${-x} ${-y})`}>
+            {f > 0.02 && <circle cx={x} cy={y - 8} r={10 + 26 * (1 - f)} fill="none" stroke={ECHO} strokeWidth={2} opacity={f} />}
+            {sea ? <path d={`M ${x - 14} ${y - 4} L ${x + 14} ${y - 4} L ${x + 8} ${y + 4} L ${x - 8} ${y + 4} Z M ${x} ${y - 4} L ${x} ${y - 22}`} fill={lit ? ECHO : p.dim} stroke={lit ? ECHO : p.dim} strokeWidth={2} opacity={0.45 + 0.55 * Math.max(f, lit * 0.6)} />
+              : <path d={`M ${x - 10} ${y + 4} L ${x - 10} ${y - 8} L ${x} ${y - 18} L ${x + 10} ${y - 8} L ${x + 10} ${y + 4} Z`} fill={lit ? ECHO : p.dim} opacity={0.45 + 0.55 * Math.max(f, lit * 0.6)} />}
+          </g>;
+        })}
         <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300} L ${sx + 6} ${sy - 300} L ${sx + 26} ${sy} Z`} fill="url(#rp-mast)" />
         <path d={`M ${sx - 26} ${sy} L ${sx - 6} ${sy - 300}`} stroke={ECHO} strokeWidth={2} opacity={0.7} />
         {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={sx - 26 + 20 * k} x2={sx + 26 - 20 * k} y1={sy - 300 * k} y2={sy - 300 * k} stroke={ECHO} strokeWidth={1.2} opacity={0.35} />)}
