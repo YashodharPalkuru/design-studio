@@ -340,80 +340,7 @@ const DialogueBox: React.FC<{ name: string; text: string; t: number; at: number;
 const Shafts: React.FC<{ t: number; color: string }> = ({ t, color }) => <g style={{ mixBlendMode: 'screen' }}>
   {[0, 1, 2].map((i) => <polygon key={i} points={`${300 + i * 380 + Math.sin(t * 0.6 + i) * 20},0 ${480 + i * 380},0 ${880 + i * 420},${H} ${560 + i * 420},${H}`} fill={color} opacity={0.07 + 0.03 * Math.sin(t * 1.3 + i * 2)} />)}</g>;
 
-const PixelWalk: React.FC<SceneProps> = ({ palette, at = 0, title = 'Chapter 1', sub = 'The road to the old mill', label = 'RAVI' }) => {
-  const t = useT(at), p = usePalette(PIXEL_DIORAMA, palette), ts = stepped(t, 12), scroll = ts * 90, frame = Math.floor(ts * 6) % 2;
-  const sky = ['#29366f', '#3b5dc9', '#41a6f6', '#73eff7'];
-  return (
-    <Stage bg={sky[0]}>
-      <defs><filter id="pd-far"><feGaussianBlur stdDeviation={3} /></filter><filter id="pd-near"><feGaussianBlur stdDeviation={7} /></filter>
-        <radialGradient id="pd-sun"><stop offset="0%" stopColor="#ffcd75" stopOpacity={0.9} /><stop offset="100%" stopColor="#ffcd75" stopOpacity={0} /></radialGradient></defs>
-      <g shapeRendering="crispEdges">{sky.map((c, i) => <rect key={i} y={i * 130} width={W} height={H} fill={c} />)}</g>
-      <circle cx={1450} cy={330} r={260} fill="url(#pd-sun)" />
-      <g filter="url(#pd-far)"><Ridge base={600} amp={160} f={0.03} off={scroll * 0.2} color="#566c86" seed={1} /></g>
-      <g filter="url(#pd-far)" opacity={0.95}><Ridge base={700} amp={90} f={0.05} off={scroll * 0.4} color="#257179" seed={3} /></g>
-      <Ridge base={790} amp={30} f={0.08} off={scroll * 0.7} color="#38b764" seed={5} />
-      {Array.from({ length: 6 }, (_, i) => { const x = ((i * 410 - scroll * 0.7) % (W + 400) + W + 400) % (W + 400) - 200; return <PixelTree key={i} x={Math.round(x / PX) * PX} y={800} dark="#257179" light="#38b764" />; })}
-      <g shapeRendering="crispEdges"><rect y={800} width={W} height={H - 800} fill="#a7f070" /><rect y={808} width={W} height={H - 808} fill="#38b764" />
-        {Array.from({ length: 40 }, (_, i) => <rect key={i} x={((i * 97 - scroll) % W + W) % W} y={830 + (i % 4) * 40} width={PX * 2} height={PX} fill="#257179" />)}</g>
-      {/* the old mill the line speaks of: it rolls in on the mid-ground with the scroll and stands ahead of Ravi by the
-          time he names it, sails turning in stepped frames */}
-      {(() => { const mx = Math.round((1760 - scroll * 0.7) / PX) * PX, a = stepped(t, 6) * 40;
-        return <g shapeRendering="crispEdges">
-          <rect x={mx - 60} y={600} width={120} height={200} fill="#c2c3c7" /><rect x={mx - 60} y={600} width={24} height={200} fill="#94b0c2" />
-          <rect x={mx - 20} y={720} width={40} height={80} fill="#5d275d" />
-          {[0, 1, 2, 3, 4].map((k) => <rect key={k} x={mx - 72 + k * 12} y={588 - k * 14} width={144 - k * 24} height={14} fill="#b13e53" />)}
-          <g transform={`translate(${mx} ${560}) rotate(${a})`}>{[0, 90, 180, 270].map((r) => <g key={r} transform={`rotate(${r})`}><rect x={-6} y={-150} width={12} height={150} fill="#333c57" /><rect x={6} y={-140} width={40} height={110} fill="#f4f4f4" opacity={0.9} /></g>)}</g>
-          <rect x={mx - 10} y={550} width={20} height={20} fill="#333c57" />
-        </g>; })()}
-      <Sprite rows={HERO[frame]} x={720} y={800 - 14 * PX * 1.5} px={PX * 1.5} col={HERO_COL} />
-      <Shafts t={t} color="#ffcd75" />
-      {/* near foreground leaves, out of focus */}
-      <g filter="url(#pd-near)">{[0, 1].map((i) => { const x = ((i * 1100 + 300 - scroll * 1.6) % (W + 800) + W + 800) % (W + 800) - 400; return <PixelTree key={i} x={x} y={H + 160} s={3} dark="#1a1c2c" light="#333c57" />; })}</g>
-      <g opacity={ramp(t, 0.3, 0.3) * (1 - ramp(t, 2.4, 0.3))} shapeRendering="crispEdges">
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ground} opacity={0.6} transform="translate(6 6)">{title.toUpperCase()}</text>
-        <text x={W / 2} y={260} textAnchor="middle" fontFamily={CAPS} fontWeight={700} fontSize={104} fill={p.ink}>{title.toUpperCase()}</text>
-      </g>
-      <DialogueBox name={label} text={sub} t={t} at={2.6} p={p} />
-      <Vignette id="pd-vig" op={0.45} />
-    </Stage>
-  );
-};
 
-const QuestMap: React.FC<SceneProps> = ({ palette, at = 0, label = 'GUIDE', sub = 'Next stop: the river crossing!', items = ['Village', 'Bridge', 'Mill'] }) => {
-  const t = useT(at), p = usePalette(PIXEL_DIORAMA, palette), ts = stepped(t, 12), T = 64, cols = 30, rows = 17;
-  const tile = (i: number, j: number) => { const x = i / cols, y = j / rows, river = Math.abs(x - 0.55 - Math.sin(y * 5) * 0.08) < 0.035 + rnd(i * 31 + j) * 0.01;
-    const sea = y + Math.sin(x * 7) * 0.05 > 0.86 || x < 0.06 + Math.sin(y * 9) * 0.03; return sea ? 0 : river ? 1 : (rnd(i * 17 + j * 3) > 0.9 ? 3 : 2); };
-  const C = ['#3b5dc9', '#41a6f6', '#38b764', '#257179'];
-  const path: [number, number][] = [[4, 5], [9, 5], [12, 8], [16, 8], [19, 6], [23, 6], [25, 10]];
-  const stops = [0, 3, 6], seg = path.length - 1, prog = clamp((ts - 0.6) / 3.2) * seg;
-  const pi = Math.min(seg - 1, Math.floor(prog)), pf = prog - pi, hx = lerp(path[pi][0], path[pi + 1][0], pf), hy = lerp(path[pi][1], path[pi + 1][1], pf);
-  const Map = <g shapeRendering="crispEdges">{Array.from({ length: cols * rows }, (_, n) => { const i = n % cols, j = Math.floor(n / cols), k = tile(i, j);
-    return <rect key={n} x={i * T} y={j * T + 4} width={T} height={T} fill={k === 1 && Math.floor(ts * 4 + i) % 3 === 0 ? '#73eff7' : C[k]} />; })}
-    {Array.from({ length: 30 }, (_, n) => { const i = Math.floor(rnd(n + 50) * cols), j = Math.floor(rnd(n + 90) * rows); return tile(i, j) >= 2 ? <PixelTree key={n} x={i * T + 32} y={j * T + 60} s={0.6} dark="#257179" light="#a7f070" /> : null; })}
-  </g>;
-  return (
-    <Stage bg="#1a1c2c">
-      <defs><filter id="qm-blur"><feGaussianBlur stdDeviation={6} /></filter>
-        <linearGradient id="qm-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.28" stopColor="#fff" /><stop offset="0.72" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
-        <mask id="qm-mask"><rect width={W} height={H} fill="url(#qm-band)" /></mask></defs>
-      {/* follow the hero in close, then pull back to the whole map as the guide speaks, so every stop is named in frame */}
-      <Cam cx={lerp(lerp(800, hx * T + 32, 0.6), W / 2, ramp(t, 3.0, 1.2, inOut))} cy={lerp(lerp(540, hy * T, 0.4), H / 2, ramp(t, 3.0, 1.2, inOut))} zoom={lerp(1.15, 1, ramp(t, 3.0, 1.2, inOut))}>
-        <g filter="url(#qm-blur)">{Map}</g>
-        <g mask="url(#qm-mask)">{Map}
-          <g shapeRendering="crispEdges">{path.slice(0, -1).flatMap(([x1, y1], s) => { const [x2, y2] = path[s + 1], n = Math.round(Math.hypot(x2 - x1, y2 - y1) * 2);
-            return Array.from({ length: n }, (_, k) => { const u = k / n, on = s + u <= prog; return on ? <rect key={`${s}-${k}`} x={lerp(x1, x2, u) * T + 26} y={lerp(y1, y2, u) * T + 26} width={14} height={14} fill={p.accent} /> : null; }); })}</g>
-          {stops.map((s, i) => { const [x, y] = path[s], on = prog >= s - 0.05; return <g key={i} shapeRendering="crispEdges">
-            <rect x={x * T + 8} y={y * T - 40} width={8} height={72} fill={p.ink} /><rect x={x * T + 16} y={y * T - 40} width={36} height={24} fill={on ? '#b13e53' : p.dim} />
-            <rect x={x * T - 20} y={y * T + 44} width={items[i] ? items[i].length * 22 + 24 : 0} height={40} fill={p.ground} opacity={0.85} />
-            <text x={x * T - 8} y={y * T + 74} fontFamily={CAPS} fontWeight={700} fontSize={44} fill={p.ink}>{items[i]}</text></g>; })}
-          <Sprite rows={HERO[Math.floor(ts * 6) % 2]} x={Math.round(hx * T)} y={Math.round(hy * T) - 40} px={6} col={HERO_COL} />
-        </g>
-      </Cam>
-      <DialogueBox name={label} text={sub} t={t} at={3.0} p={p} />
-      <Vignette id="qm-vig" op={0.5} />
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ Low-poly World
 export const LOWPOLY_WORLD: Look = { id: 'lowpoly-world', title: 'Tiny World', fonts: { display: GROT, text: INTER, mono: MONO },
@@ -495,6 +422,4 @@ export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'history-comic/comic-timeline': withArt(ComicTimeline),
   'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
-  'pixel-diorama/pixel-walk': PixelWalk,
-  'pixel-diorama/quest-map': QuestMap,
 };
