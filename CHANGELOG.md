@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.30 (2026-12-29)
+
+@studio/video-core 0.33.30.
+
+Also released: @studio/video-math 0.33.30, @studio/video-geo 0.33.30.
+
+### Changed
+- Pixel Diorama pixel-walk and quest-map rebuilt in the 3D night village
+
 ## video 0.33.29 (2026-12-29)
 
 @studio/video-core 0.33.29.
