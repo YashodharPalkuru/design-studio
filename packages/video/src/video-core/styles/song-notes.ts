@@ -13,6 +13,7 @@ export type SongPart = {
 export type SongBeat = { t: number; /** 0-based place in the tala. */ n: number; hand: string };
 export type Song = {
   /** A lesson of known notes also has these. */ title?: { en: string; te: string }; tala?: { en: string; te: string; beats: number }; parts?: SongPart[]; beats?: SongBeat[];
+  /** The words, a line for each phrase; `en` in English letters. */ lyrics?: { from: number; to: number; te: string; en: string }[];
   notes: SongNote[];
   /** `rate` readings a second from 0 s: the pitch in semitones above Sa (null = silent) and the loudness 0-1. */
   rate: number; line: (number | null)[]; loud: number[];

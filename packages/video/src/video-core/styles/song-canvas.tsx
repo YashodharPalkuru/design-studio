@@ -68,6 +68,19 @@ export const Letter: React.FC<{ note: SongNote; x: number; y: number; size: numb
 export const Letters: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>{children}</svg>;
 
 
+/** The line of the song's words being sung, low in the picture. It stays until the next one comes. Inside <Letters>. */
+export const Lyric: React.FC<{ song: Song; t: number; x?: number; y?: number; room?: number }> = ({ song, t, x = W / 2, y = 918, room = W - 200 }) => {
+  const l = song.lyrics?.find((p) => t >= p.from && t < p.to); if (!l) return null;
+  const te = song.letters !== 'en' && l.te, big = te || l.en, small = te && song.letters !== 'te' ? l.en : '', size = Math.min(te ? 108 : 84, (room / Math.max(1, [...big].length)) * 1.7);
+  const op = clamp((t - l.from) / 0.35) * clamp((l.to - t) / 0.2), edge = { stroke: 'rgba(18,8,30,.8)', strokeLinejoin: 'round' as const, paintOrder: 'stroke' as const };
+  return (
+    <g opacity={op}>
+      <text x={x} y={y} textAnchor="middle" fontFamily={te ? TE : EN} fontSize={size} fill="#fff6e2" strokeWidth={14} {...edge}>{big}</text>
+      {small && <text x={x} y={y + 78} textAnchor="middle" fontFamily={EN} fontSize={50} fill="#ffd9a0" strokeWidth={10} {...edge}>{small}</text>}
+    </g>
+  );
+};
+
 // ---------------------------------------------------------------- writing and colour on the canvas
 export const across = (c: Ctx, x0: number, y0: number, x1: number, y1: number, stops: [number, string][]) => { const k = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([a, col]) => k.addColorStop(a, col)); return k; };
 export const around = (c: Ctx, x: number, y: number, r0: number, r1: number, stops: [number, string][]) => { const k = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([a, col]) => k.addColorStop(a, col)); return k; };

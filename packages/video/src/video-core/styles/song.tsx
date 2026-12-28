@@ -4,7 +4,7 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { W, H, clamp, inOut, back, lerp, rnd, type Look, type SceneProps } from './shared.tsx';
-import { Canvas, EN, glow, lamp, layer, Letter, Letters, TAU, TE, useSong, type Ctx } from './song-canvas.tsx';
+import { Canvas, EN, glow, lamp, layer, Letter, Letters, Lyric, TAU, TE, useSong, type Ctx } from './song-canvas.tsx';
 import { notesIn, petals, type Score, type SongNote } from './song-notes.ts';
 
 
@@ -75,7 +75,7 @@ const stave = (sc: Score) => {
 };
 
 const RiverLine: React.FC<SceneProps> = ({ song: given, at }) => {
-  const { score: sc, t, letters } = useSong(given, at), s = useMemo(() => stave(sc), [sc]);
+  const { song, score: sc, t, letters } = useSong(given, at), s = useMemo(() => stave(sc), [sc]);
   const k = sc.at(t), loud = sc.loud(t), first = sc.notes[0]?.t ?? 0;
   const path = (c: Ctx, a: number, b: number, w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = a; x <= b; x += 0.016) c.lineTo(s.x(x, t), s.y(sc.pitch(x))); c.stroke(); };
   return (
@@ -103,6 +103,7 @@ const RiverLine: React.FC<SceneProps> = ({ song: given, at }) => {
           return <Letter key={i} note={n} x={x} y={y} size={size} letters={letters} fill={now ? '#fffaf0' : past ? 'rgba(255,238,205,.92)' : 'rgba(255,238,215,.42)'}
             small={{ y: s.y(n.semi) + 62, size: (now ? 46 : past ? 40 : 40) * Math.max(0.8, room), fill: now ? '#ffffff' : past ? '#ffe2ae' : 'rgba(255,226,180,.45)' }} />;
         })}
+        <Lyric song={song} t={t} x={song.beside ? 700 : undefined} room={song.beside ? 1200 : undefined} />
       </Letters>
     </AbsoluteFill>
   );
@@ -131,7 +132,7 @@ const HeldNote: React.FC<SceneProps> = ({ song: given, at }) => {
         const line = (w: number, col: string) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let x = now.t; x <= Math.min(t, now.t + now.d); x += 0.016) c.lineTo(X + ((x - now.t) / now.d - 0.5) * 1000, 712 - clamp(sc.pitch(x) - now.semi, -1.4, 1.4) * 34); c.stroke(); };
         if (age > 0.05) { line(26, 'rgba(255,170,70,.18)'); line(14, 'rgba(255,196,96,.35)'); line(6, '#fff3cf'); }
       }} />
-      <Letters>{age >= 0 && <Letter note={now} x={X} y={560} size={size} letters={letters} fill="#fffaf0" op={clamp(age / 0.1)} small={{ y: 648, size: 84, fill: '#ffffff' }} />}</Letters>
+      <Letters>{age >= 0 && <Letter note={now} x={X} y={560} size={size} letters={letters} fill="#fffaf0" op={clamp(age / 0.1)} small={{ y: 648, size: 84, fill: '#ffffff' }} />}<Lyric song={song} t={t} x={X} room={song.beside ? 1200 : undefined} /></Letters>
     </AbsoluteFill>
   );
 };
