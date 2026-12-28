@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.27 (2026-12-28)
+
+@studio/video-core 0.33.27.
+
+Also released: @studio/video-math 0.33.27, @studio/video-geo 0.33.27.
+
+### Changed
+- Lowpoly World island-orbit and tiny-build in the 3D hex village; RiseTitle fits long titles
+
 ## video 0.33.26 (2026-12-28)
 
 @studio/video-core 0.33.26.
