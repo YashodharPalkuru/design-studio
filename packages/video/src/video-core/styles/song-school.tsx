@@ -146,7 +146,7 @@ const Drill: React.FC<SceneProps> = ({ song: given, images, stage, at }) => {
   const semis = notes.map((n) => n.semi), lowest = Math.min(...semis), span = Math.max(1, Math.max(...semis) - lowest);
   const py = (i: number) => by + bh * (rows > 1 ? 0.42 + (low ? 0.3 : 0.27) * Math.floor(i / each) : (low ? 0.8 : 0.76) - (low ? 0.36 : 0.4) * ((semis[i] - lowest) / span)), head = by + bh * 0.125;
   const sing = part?.kind === 'sing', now = notes[k], next = notes[k + 1], live = !!now && t < now.t + now.d + 0.05, in_ = now && next ? clamp((t - now.t) / (next.t - now.t)) : 0;
-  const hop = inOut((in_ - 0.8) / 0.2), same = next && Math.floor(k / each) === Math.floor((k + 1) / each), mx = now ? lerp(px(k), next && same ? px(k + 1) : px(k), hop) : 0, my = now ? py(k) + 64 : 0;
+  const hop = inOut((in_ - 0.8) / 0.2), same = next && Math.floor(k / each) === Math.floor((k + 1) / each), mx = now ? lerp(px(k), next && same ? px(k + 1) : px(k), hop) : 0, my = now ? lerp(py(k), next && same ? py(k + 1) : py(k), hop) + 64 : 0;
   const beats = song.beats ?? [], q = beats.reduce((r, x, i) => (x.t <= t ? i : r), -1), hit = q >= 0 ? clamp(1 - (t - beats[q].t) / 0.35) : 0, many = song.tala?.beats ?? 0;
   const speed = part?.rate ? { te: ['', 'మొదటి కాలం', 'రెండో కాలం', '', 'మూడో కాలం'][part.rate] ?? '', en: part.rate === 1 ? '1 note a beat' : `${part.rate} notes a beat` } : undefined;
   return (
