@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.38 (2026-12-29)
+
+@studio/video-core 0.33.38.
+
+Also released: @studio/video-math 0.33.38, @studio/video-geo 0.33.38.
+
+### Changed
+- Map Story held frames keep moving; pillar number clears the title
+
 ## video 0.33.37 (2026-12-29)
 
 @studio/video-core 0.33.37.
