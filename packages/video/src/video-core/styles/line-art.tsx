@@ -256,6 +256,10 @@ const PairCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'Which is 
         <path d={`M ${dimX2} ${B - h1 * u} L ${dimX2} ${lerp(B - h1 * u, B - h2 * u, inOut(accU))}`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />
         <text x={dimX2 + 32} y={B - ((h1 + h2) / 2) * u + 18} fontFamily={GROT} fontWeight={700} fontSize={52} fill={p.accent} opacity={clamp(accU * 2 - 1)}>+{diff} m</text>
       </g>}
+      {/* life at the foot and the top: a person walks between the two, a few birds wheel round the taller one */}
+      {/* (no person here: at this scale one would be a speck, and a bigger one would lie about the heights) */}
+      <Ln d={`M ${330 + 30 * Math.sin(t * 0.3)} 300 Q ${400 + 30 * Math.sin(t * 0.3)} 262 ${470 + 30 * Math.sin(t * 0.3)} 296 Q ${540 + 30 * Math.sin(t * 0.3)} 270 ${600 + 30 * Math.sin(t * 0.3)} 304`} u={d(1.6, 0.8)} ink={p.dim} w={5} />
+      {[0, 1, 2].map((i) => { const a = t * 0.7 + (i * Math.PI * 2) / 3; return <Bird key={i} x={c2 + Math.cos(a) * (150 + i * 24)} y={B - h2 * u - 40 + Math.sin(a) * 34} t={t} dim={p.dim} op={d(3.4 + i * 0.15, 0.5)} k={1.05} />; })}
       <text x={c1} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n1, 1.5)} fill={ink} opacity={d(1.2, 0.4)}>{n1.toUpperCase()}</text>
       <text x={c2} y={B + 70} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} letterSpacing={ls(n2, 1.5)} fill={ink} opacity={d(2.8, 0.4)}>{n2.toUpperCase()}</text>
     </Stage>
@@ -273,6 +277,20 @@ const canopy = (cx: number, cy: number, rx: number, ry: number, n = 15) => {
     if (i < n) { const am = (a0 + a1) / 2, bx = cx + Math.cos(am) * rx * 1.12, by = cy + Math.sin(am) * ry * 1.16; d += `Q ${bx.toFixed(1)} ${by.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)} `; }
   }
   return d + `Q ${cx} ${cy + ry * 0.35} ${(cx - rx).toFixed(1)} ${cy}`;
+};
+
+/** A person for scale in the secondary line, walking: legs and arms swing on a stride, the body bobs with each step. */
+const Walker: React.FC<{ x: number; gy: number; t: number; dim: string; op: number; dir?: 1 | -1; moving?: boolean }> = ({ x, gy, t, dim, op, dir = 1, moving = true }) => {
+  const sw = moving ? Math.sin(t * Math.PI * 2.2) : 0, bob = moving ? Math.abs(Math.sin(t * Math.PI * 2.2)) * 3 : 0, hip = gy - 44 - bob;
+  return <g opacity={op} transform={`translate(${x} 0) scale(${dir} 1)`} fill="none" stroke={dim} strokeWidth={6} strokeLinecap="round">
+    <circle cx={0} cy={gy - 112 - bob} r={14} />
+    <path d={`M 0 ${gy - 96 - bob} L 0 ${hip} L ${14 * sw} ${gy} M 0 ${hip} L ${-14 * sw} ${gy} M 0 ${gy - 82 - bob} L ${-16 * sw} ${gy - 56 - bob} M 0 ${gy - 82 - bob} L ${16 * sw} ${gy - 56 - bob}`} />
+  </g>;
+};
+/** A bird as two strokes that flap, drifting on a slow circle. */
+const Bird: React.FC<{ x: number; y: number; t: number; dim: string; op: number; k?: number }> = ({ x, y, t, dim, op, k = 1 }) => {
+  const f = Math.sin(t * Math.PI * 3 + x) * 10 * k;
+  return <path d={`M ${x - 22 * k} ${y - f} Q ${x - 10 * k} ${y - 6 * k} ${x} ${y} Q ${x + 10 * k} ${y - 6 * k} ${x + 22 * k} ${y - f}`} fill="none" stroke={dim} strokeWidth={5} strokeLinecap="round" opacity={op} />;
 };
 
 const CounterLand: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Great Banyan, Kolkata', label = 'YEARS OLD', values = [250] }) => {
@@ -293,12 +311,12 @@ const CounterLand: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Great
       <Ln d={`M ${tx - 28} ${gy - 6} Q ${tx - 20} ${gy - 140} ${tx - 30} ${cy + 10} M ${tx + 22} ${gy - 6} Q ${tx + 14} ${gy - 160} ${tx + 26} ${cy + 10}`} u={d(0.7, 0.6)} ink={p.dim} w={6} />
       <Ln d={`M ${tx - 60} ${cy + 4} Q ${tx - 220} ${cy - 50} ${tx - 400} ${cy - 30} M ${tx + 60} ${cy + 4} Q ${tx + 220} ${cy - 60} ${tx + 410} ${cy - 30} M ${tx} ${cy} L ${tx + 6} ${cy - 150}`} u={d(0.75, 0.6)} ink={ink} w={LW2} />
       {pillars.map((r, i) => <Ln key={i} d={`M ${r.x - r.w / 2} ${gy} L ${r.x - r.w / 2 + 3} ${cy + 20} L ${r.x + r.w / 2 - 3} ${cy + 20} L ${r.x + r.w / 2} ${gy} Z`} u={d(r.at, 0.45)} ink={ink} fill={fill} w={LW2} />)}
-      {hangs.map((r, i) => <Ln key={i} d={`M ${r.x} ${cy + 24} L ${r.x + (i % 2 ? 3 : -3)} ${r.y1}`} u={d(1.6 + i * 0.05, 0.4)} ink={p.dim} w={6} />)}
-      {/* a person for scale, in the secondary line */}
-      <g opacity={d(2.0, 0.4)}>
-        <circle cx={tx + 520} cy={gy - 112} r={14} fill="none" stroke={p.dim} strokeWidth={6} />
-        <path d={`M ${tx + 520} ${gy - 96} L ${tx + 520} ${gy - 44} M ${tx + 520} ${gy - 44} L ${tx + 506} ${gy} M ${tx + 520} ${gy - 44} L ${tx + 534} ${gy} M ${tx + 502} ${gy - 80} L ${tx + 538} ${gy - 80}`} fill="none" stroke={p.dim} strokeWidth={6} strokeLinecap="round" />
-      </g>
+      {/* the hanging roots sway a little in the air, each on its own beat */}
+      {hangs.map((r, i) => { const sway = 7 * Math.sin(t * 1.3 + i * 1.1) * ramp(t, 2.0, 1.0);
+        return <Ln key={i} d={`M ${r.x} ${cy + 24} Q ${r.x + sway * 0.4} ${(cy + 24 + r.y1) / 2} ${r.x + (i % 2 ? 3 : -3) + sway} ${r.y1}`} u={d(1.6 + i * 0.05, 0.4)} ink={p.dim} w={6} />; })}
+      {[0, 1, 2].map((i) => <Bird key={i} x={tx - 260 + i * 150 + 40 * Math.sin(t * 0.5 + i * 2)} y={cy - 300 - i * 30 + 12 * Math.cos(t * 0.7 + i)} t={t} dim={p.dim} op={d(2.4 + i * 0.2, 0.4)} k={0.9 - i * 0.12} />)}
+      {/* a person for scale, in the secondary line, walking in toward the grove */}
+      <Walker x={tx + 600 - 110 * ramp(t, 2.0, 3.6)} gy={gy} t={t} dim={p.dim} op={d(2.0, 0.4)} dir={-1} moving={t > 2.0 && t < 5.6} />
       {/* the counter in its fixed slot */}
       <g opacity={d(1.2, 0.4)}>
         <text x={1640} y={600} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={150} fill={ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{v}</text>
