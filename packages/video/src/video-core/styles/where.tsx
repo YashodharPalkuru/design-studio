@@ -459,89 +459,6 @@ const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', '
 export const METRO_MAP: Look = { id: 'metro-map', title: 'Metro Map', fonts: { display: INTER, text: INTER, mono: MONO },
   palette: { ground: '#f6f5f1', ground2: '#e8e6df', ink: '#1b1b1b', paper: '#ffffff', accent: '#e4312b', dim: '#9b988f' }, feel: { ease: 'in-out', maxSpeed: 0.25 } };
 
-type Stop = { name: string; x: number; y: number; side: 'n' | 'e' | 's' | 'w' };
-type Line = { name: string; color: string; pts: [number, number][]; stops: Stop[] };
-const st = (name: string, x: number, y: number, side: Stop['side'] = 'n'): Stop => ({ name, x, y, side });
-const NETWORK = (p: { accent: string }): Line[] => [
-  { name: 'Red', color: p.accent, pts: [[200, 300], [600, 300], [800, 500], [1300, 500], [1500, 300], [1750, 300]],
-    stops: [st('Source', 200, 300), st('Encode', 450, 300), st('Packet', 800, 500, 'w'), st('Router', 1300, 500, 'e'), st('Edge', 1500, 300), st('Phone', 1750, 300)] },
-  { name: 'Blue', color: '#1d6fd1', pts: [[500, 850], [800, 850], [800, 500], [800, 200]], stops: [st('Sensor', 500, 850, 's'), st('Gateway', 800, 850, 's'), st('Packet', 800, 500, 'w'), st('Cloud', 800, 200, 'e')] },
-  { name: 'Green', color: '#159a55', pts: [[1300, 900], [1300, 500], [1300, 160]], stops: [st('Server', 1300, 900, 'e'), st('Router', 1300, 500, 'e'), st('Backup', 1300, 160, 'e')] },
-];
-const polyLen = (pts: [number, number][]) => pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
-const along = (pts: [number, number][], u: number): [number, number] => {
-  const L = polyLen(pts) * clamp(u); let acc = 0;
-  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const f = (L - acc) / s; return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; } acc += s; }
-  return pts[pts.length - 1];
-};
-const partial = (pts: [number, number][], u: number) => {
-  const L = polyLen(pts) * clamp(u); let acc = 0, d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const [x, y] = along(pts, u); return d + ` L ${x} ${y}`; } d += ` L ${pts[i][0]} ${pts[i][1]}`; acc += s; }
-  return d;
-};
-/** Where a stop sits along its line (0..1), by the nearest sampled point. */
-const stopU = (l: Line, s: Stop) => { let best = 0, bd = Infinity; for (let i = 0; i <= 400; i++) { const [x, y] = along(l.pts, i / 400); const d = Math.hypot(x - s.x, y - s.y); if (d < bd) { bd = d; best = i / 400; } } return best; };
-const LABEL: Record<Stop['side'], [number, number, 'middle' | 'start' | 'end']> = { n: [0, -50, 'middle'], s: [0, 74, 'middle'], e: [48, 12, 'start'], w: [-48, 12, 'end'] };
-
-const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a message travels' }) => {
-  const t = useT(at), p = usePalette(METRO_MAP, palette);
-  const net = NETWORK(p);
-  // the camera eases back as the network grows and keeps a slow drift, so the map never sits frozen
-  const grow = ramp(t, 0, 4.4, inOut);
-  return (
-    <Stage bg={p.ground}>
-      <Cam zoom={lerp(1.05, 1, grow) + 0.01 * Math.sin(t * 1.1)} cx={W / 2 + 12 * Math.sin(t * 0.7)} cy={lerp(H / 2 + 40, H / 2, grow)}>
-      {net.map((l, li) => { const u = ramp(t, 0.3 + li * 0.9, 1.3, inOut); return <path key={li} d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />; })}
-      {net.map((l, li) => l.stops.map((s, si) => {
-        const first = net.findIndex((m) => m.stops.some((q) => q.name === s.name));
-        if (first < li) return null; // an interchange is drawn once, by the first line through it
-        const on = ramp(t, 0.3 + li * 0.9 + stopU(l, s) * 1.3, 0.25, back);
-        const shared = net.some((m, mi) => mi !== li && m.stops.some((q) => q.name === s.name)), [lx, ly, anchor] = LABEL[s.side];
-        return <g key={`${li}-${si}`} opacity={clamp(on)} transform={`translate(${s.x} ${s.y}) scale(${on})`}>
-          <circle r={shared ? 30 : 20} fill={p.paper} stroke={p.ink} strokeWidth={shared ? 9 : 7} />
-          <text x={lx} y={ly} textAnchor={anchor} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{s.name}</text>
-        </g>;
-      }))}
-      </Cam>
-      <text x={90} y={1000} fontFamily={INTER} fontWeight={700} fontSize={64} fill={p.ink} opacity={ramp(t, 0, 0.4)}>{title}</text>
-    </Stage>
-  );
-};
-
-const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
-  const t = useT(at), p = usePalette(METRO_MAP, palette);
-  const l = NETWORK(p)[0], us = l.stops.map((s) => stopU(l, s)), n = us.length;
-  // dwell at each stop 0.35 s, travel 0.55 s to the next
-  const leg = 0.9, raw = clamp((t - 0.4) / (leg * (n - 1))) * (n - 1), k = Math.min(n - 2, Math.floor(raw)), f = raw - k;
-  const move = clamp((f - 0.35 / leg) / (0.55 / leg));
-  const u = lerp(us[k], us[k + 1], inOut(move)), [hx, hy] = along(l.pts, u);
-  const next = raw >= n - 1 ? l.stops[n - 1].name : l.stops[Math.min(n - 1, k + 1)].name;
-  return (
-    <Stage bg={p.ground}>
-      <Cam cx={lerp(W / 2, hx, 0.8)} cy={lerp(H / 2, hy, 0.8) + 40} zoom={1.5}>
-        <path d={partial(l.pts, 1)} fill="none" stroke={p.ground2} strokeWidth={26} strokeLinejoin="round" />
-        <path d={partial(l.pts, u)} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />
-        {l.stops.map((s, si) => { const passed = us[si] <= u + 1e-3;
-          return <g key={si}><circle cx={s.x} cy={s.y} r={20} fill={p.paper} stroke={passed ? p.ink : p.dim} strokeWidth={7} />
-            <text x={s.x} y={s.y + 64} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={32} fill={passed ? p.ink : p.dim}>{s.name}</text></g>; })}
-        {/* the train itself: two cars that each follow the line (round the bends too), windows lit, a headlight ahead */}
-        {(() => { const len = l.pts.slice(1).reduce((acc, q, i) => acc + Math.hypot(q[0] - l.pts[i][0], q[1] - l.pts[i][1]), 0) || 1;
-          const car = (c: number) => { const uc = Math.max(0, u - (c * 88) / len), [x0, y0] = along(l.pts, Math.max(0, uc - 30 / len)), [x1, y1] = along(l.pts, Math.min(1, uc + 30 / len));
-            return { p: along(l.pts, Math.max(0, uc - 2 / len)), a: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI || 0 }; };
-          return [1, 0].map((c) => { const { p: [cx, cy], a } = car(c);
-            return <g key={c} transform={`translate(${cx - 42 * Math.cos((a * Math.PI) / 180)} ${cy - 42 * Math.sin((a * Math.PI) / 180)}) rotate(${a})`}>
-              <rect x={-40} y={-21} width={80} height={42} rx={c ? 10 : 20} fill={p.ink} />
-              <rect x={-40} y={8} width={80} height={6} fill={l.color} />
-              {[-26, -6, 14].map((wx, wi) => <rect key={wi} x={wx} y={-12} width={14} height={13} rx={3} fill={p.paper} opacity={0.85} />)}
-              {!c && <circle cx={36} cy={-2} r={5} fill="#fff6c8" />}</g>; }); })()}
-      </Cam>
-      <rect x={0} y={0} width={W} height={130} fill={p.ink} />
-      <rect x={60} y={33} width={64} height={64} rx={32} fill={l.color} />
-      <text x={150} y={84} fontFamily={INTER} fontWeight={600} fontSize={44} fill={p.paper}>NEXT</text>
-      <text x={290} y={84} fontFamily={INTER} fontWeight={700} fontSize={56} fill={p.paper}>{next}</text>
-    </Stage>
-  );
-};
 
 
 /**
@@ -605,7 +522,5 @@ export const WHERE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'orbit-view/imagery-dive': ImageryDive,
   'map-story/route-draw': RouteDraw,
   'map-story/region-fill': RegionFill,
-  'metro-map/network-grow': NetworkGrow,
-  'metro-map/line-journey': LineJourney,
 };
 void Grain; void Vignette; void easeOut; void rnd;
