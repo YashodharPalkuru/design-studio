@@ -647,7 +647,7 @@ const RadialPing: React.FC<SceneProps> = ({ palette, at = 0, items = ['5 KM', '1
 };
 
 /** A row of buildings drawn from a seed: old = low and outlined in cold echo lines, new = tall with lit windows. */
-const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string }> = ({ y, mode, ink }) => {
+const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string; t?: number }> = ({ y, mode, ink, t = 0 }) => {
   const N = 16, gap = (W - 240) / N;
   return <g><defs><linearGradient id="sk-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#222831" /><stop offset="1" stopColor="#0d1014" /></linearGradient></defs>{Array.from({ length: N }, (_, i) => { const x = 120 + i * gap + rnd(i + 5) * 10, w = gap * (0.55 + rnd(i + 8) * 0.3);
     if (mode === 'old') { const h = 40 + rnd(i + 11) * 90; return <g key={i} fill="none" stroke={ECHO} strokeWidth={2}>
@@ -656,7 +656,8 @@ const Skyline: React.FC<{ y: number; mode: 'old' | 'new'; ink: string }> = ({ y,
     const h = 150 + rnd(i + 31) * 360; return <g key={i}>
       <rect x={x} y={y - h} width={w} height={h} fill="url(#sk-b)" stroke={ink} strokeOpacity={0.35} strokeWidth={1.5} />
       <rect x={x + w * 0.62} y={y - h} width={w * 0.38} height={h} fill="#000" opacity={0.28} />
-      {Array.from({ length: Math.floor(h / 34) * 3 }, (_, k) => { const cx = k % 3, cy = Math.floor(k / 3); return rnd(i * 97 + k) > 0.45 &&
+      {/* the port at night: most windows hold, a few switch on and off on their own slow clocks */}
+      {Array.from({ length: Math.floor(h / 34) * 3 }, (_, k) => { const cx = k % 3, cy = Math.floor(k / 3), r = rnd(i * 53 + k * 7), flick = r > 0.9 && Math.sin(t * (0.6 + r) + k) > 0.2; return (rnd(i * 97 + k) > 0.45) !== flick &&
         <rect key={k} x={x + 10 + cx * (w - 20) / 3} y={y - h + 14 + cy * 34} width={(w - 20) / 3 - 8} height={14} fill="#ffcf8a" opacity={0.35 + 0.5 * rnd(i * 31 + k)} />; })}
     </g>; })}</g>;
 };
@@ -683,7 +684,17 @@ const RewriteTime: React.FC<SceneProps> = ({ palette, at = 0, items = ['1995', '
       </g>
       {/* now: behind the front */}
       <g clipPath="url(#rt-new)">
-        {images[1] ? pic(images[1], false) : <><Skyline y={gy} mode="new" ink={p.ink} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.14}><Skyline y={gy} mode="new" ink={p.ink} /></g></>}
+        {images[1] ? pic(images[1], false) : <><Skyline y={gy} mode="new" ink={p.ink} t={t} /><g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.14}><Skyline y={gy} mode="new" ink={p.ink} t={t} /></g>
+          {/* the drawn port is working: a container ship glides in along the waterline, its reflection under it */}
+          {(() => { const sx = lerp(W + 80, W * 0.38, ramp(t, 2.8, 4.7, (u) => 1 - (1 - u) * (1 - u))), boxes = ['#5a3a34', '#2f4a5a', '#5a5236', '#3a4a3c', '#4a3a52'];
+            const ship = <g transform={`translate(${sx} ${gy})`}>
+              <path d="M 0 0 L 520 0 L 500 -46 L 30 -46 Z" fill="#14181d" stroke={ECHO} strokeOpacity={0.5} strokeWidth={2} />
+              {Array.from({ length: 14 }, (_, k) => <rect key={k} x={60 + (k % 7) * 56} y={-46 - 30 - Math.floor(k / 7) * 30} width={52} height={27} fill={boxes[(k * 3) % 5]} stroke="#0b0d10" strokeWidth={2} />)}
+              <rect x={470} y={-130} width={40} height={84} fill="#1b2026" stroke={ECHO} strokeOpacity={0.4} strokeWidth={2} />
+              {[0, 1, 2].map((k) => <rect key={k} x={476} y={-120 + k * 20} width={28} height={8} fill="#ffcf8a" opacity={0.7} />)}
+              <circle cx={6} cy={-50} r={4} fill={FRONT} opacity={0.6 + 0.4 * Math.sin(t * 5)} />
+            </g>;
+            return <>{ship}<g transform={`translate(0 ${gy * 2}) scale(1 -1)`} opacity={0.14}>{ship}</g></>; })()}</>}
       </g>
       <line x1={0} x2={W} y1={gy} y2={gy} stroke={ECHO} strokeWidth={2} opacity={0.5} />
       {live && <g style={{ mixBlendMode: 'screen' }}><rect x={fx - 220} y={0} width={220} height={H} fill="url(#rt-fr)" /><line x1={fx} x2={fx} y1={0} y2={H} stroke={FRONT} strokeWidth={3} /></g>}
@@ -729,6 +740,8 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         <path d={arc(L + 70, a0, a1 + 8)} fill="none" stroke={p.dim} strokeWidth={2} opacity={0.6} />
         {Array.from({ length: Math.floor((a1 - a0) / 10) + 1 }, (_, i) => { const [x0, y0] = tip(a0 + i * 10, L + 58), [x1, y1] = tip(a0 + i * 10, L + (i % 3 === 0 ? 92 : 80)); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={p.dim} strokeWidth={2} />; })}
         {a > a0 + 0.5 && <path d={arc(L + 70, a0, Math.min(a, a1))} fill="none" stroke={ECHO} strokeWidth={5} />}
+        {/* held at its limit the joint is still under load: a pulse runs the lit travel from start to stop, again and again */}
+        {t > 4.6 && (() => { const ph = ((t - 4.6) / 1.4) % 1, aa = lerp(a0, a1, inOut(ph)); return <path d={arc(L + 70, Math.max(a0, aa - 10), aa)} fill="none" stroke={FRONT} strokeWidth={7} strokeLinecap="round" opacity={0.9 * Math.sin(ph * Math.PI)} />; })()}
         {/* the stop: a hatched block at the end of travel */}
         <g transform={`translate(${sx} ${sy}) rotate(${-(a1 + 4) - 90})`}>
           <rect x={-46} y={-14} width={92} height={28} fill={p.ground2} stroke={p.ink} strokeOpacity={0.5} strokeWidth={2} />
@@ -753,6 +766,7 @@ const MotionEcho: React.FC<SceneProps> = ({ palette, at = 0, values = [0, 118], 
         <circle cx={px} cy={py} r={52} fill="url(#me-hub)" stroke={ECHO} strokeOpacity={0.6} strokeWidth={2.5} />
         {Array.from({ length: 6 }, (_, k) => { const a = (k * Math.PI) / 3; return <circle key={k} cx={px + Math.cos(a) * 36} cy={py + Math.sin(a) * 36} r={3.5} fill="#0b0c0e" />; })}
         <circle cx={px} cy={py} r={16} fill={p.ground} />
+        <circle cx={px} cy={py} r={6} fill={t >= 4 ? p.accent : ECHO} opacity={t >= 4 ? 0.5 + 0.5 * Math.sin(t * 6) : 0.8} />
         {clank > 0.02 && <g style={{ mixBlendMode: 'screen' }}><circle cx={sx} cy={sy} r={30 + 90 * (1 - clank)} fill="none" stroke={FRONT} strokeWidth={3} opacity={clank} />
           <circle cx={sx} cy={sy} r={50} fill={p.accent} opacity={0.55 * clank} filter="url(#me-bl)" /></g>}
       </g>
