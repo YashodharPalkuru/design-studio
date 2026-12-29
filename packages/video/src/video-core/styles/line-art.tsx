@@ -141,25 +141,42 @@ const YouDot: React.FC<SceneProps> = ({ palette, at = 0, title = 'From rain to y
   return (
     <Stage bg={p.ground} fixed={<Title text={title} u={ramp(t, 0.1, 0.6)} ink={ink} />}>
       <Ground x0={100} x1={1820} y={840} u={d(0, 0.6)} dim={p.dim} />
-      {/* cloud and rain */}
+      {/* cloud and rain: the streaks keep falling, a slow loop, so the sky is never frozen */}
       <Ln d="M 180 300 Q 150 250 200 232 Q 220 180 280 196 Q 320 150 370 196 Q 430 196 420 250 Q 450 300 400 300 Z" u={d(0.1)} ink={ink} fill={fill} />
-      {[0, 1, 2, 3].map((i) => <Ln key={i} d={`M ${220 + i * 50} 330 L ${208 + i * 50} 370`} u={d(0.4 + i * 0.05, 0.2)} ink={p.dim} w={LW2} />)}
-      {/* hill and river */}
+      <Ln d="M 330 210 Q 360 190 392 214" u={d(0.3, 0.3)} ink={p.dim} w={5} />
+      <g opacity={d(0.4, 0.4)}>{[0, 1, 2, 3, 4].map((i) => { const f = ((t * 0.9 + i * 0.37) % 1), y = 322 + f * 70;
+        return <line key={i} x1={212 + i * 44 - f * 10} y1={y} x2={202 + i * 44 - f * 10} y2={y + 26} stroke={p.dim} strokeWidth={LW2} strokeLinecap="round" opacity={1 - f * 0.7} />; })}</g>
+      {/* hills: the ridge line, snow caps, hatching on the shaded flanks, a few pines at the foot */}
       <Ln d="M 90 840 L 270 450 L 360 560 L 450 400 L 700 840" u={d(0.2)} ink={ink} />
       <Ln d="M 230 536 L 270 450 L 310 536 M 410 487 L 450 400 L 490 487" u={d(0.5, 0.3)} ink={p.dim} w={6} />
+      <Ln d={[0, 1, 2, 3, 4, 5].map((i) => `M ${300 + i * 9} ${600 + i * 34} L ${318 + i * 9} ${626 + i * 34}`).join(' ') + ' ' + [0, 1, 2, 3, 4, 5, 6].map((i) => `M ${478 + i * 20} ${480 + i * 44} L ${498 + i * 20} ${508 + i * 44}`).join(' ')} u={d(0.7, 0.4)} ink={p.dim} w={4} />
+      <Ln d={[150, 196, 560].map((x, i) => `M ${x} 840 L ${x} ${812 - (i % 2) * 6} M ${x - 22} 816 L ${x} 760 L ${x + 22} 816 Z`).join(' ')} u={d(0.9, 0.4)} ink={ink} w={5} />
       <Ln d={`M ${RIVER.map(([x, y]) => `${x} ${y}`).join(" L ")}`} u={d(0.35)} ink={ink} w={LW2} />
-      {/* reservoir and dam */}
-      <Ln d="M 640 720 L 800 720 M 680 760 L 800 760" u={d(0.45)} ink={p.dim} w={6} />
+      {/* reservoir: the lake behind the dam, its surface lines drifting slowly */}
+      <Ln d="M 636 700 L 800 700" u={d(0.45)} ink={ink} w={5} />
+      <g opacity={d(0.55, 0.4)}>{[0, 1, 2].map((i) => { const y = 730 + i * 34, edge = 450 + (y - 400) * 0.568 + 18, x = edge + 10 + 8 + 8 * Math.sin(t * 0.9 + i * 1.7);
+        return <line key={i} x1={x} y1={y} x2={Math.min(790, x + 96 - i * 22)} y2={y} stroke={p.dim} strokeWidth={5} strokeLinecap="round" />; })}</g>
       <Ln d="M 800 600 L 840 600 L 900 840 L 800 840 Z" u={d(0.5)} ink={ink} fill={fill} />
-      {/* pipe to the overhead tank */}
-      <Ln d="M 900 760 L 1240 760 L 1240 560" u={d(0.6)} ink={ink} w={LW2} />
+      <Ln d="M 808 650 L 852 650 M 808 710 L 866 710 M 808 770 L 882 770" u={d(0.7, 0.3)} ink={p.dim} w={4} />
+      {/* the pipe drawn as a hollow tube, water moving inside it once the drop has gone through */}
+      <Ln d="M 900 760 L 1240 760 L 1240 560" u={d(0.6)} ink={ink} w={22} />
+      <Ln d="M 900 760 L 1240 760 L 1240 560" u={d(0.62)} ink={p.ground} w={10} />
+      <Ln d="M 1270 560 L 1270 840 L 1560 840 L 1560 770" u={d(0.85)} ink={ink} w={22} />
+      <Ln d="M 1270 560 L 1270 840 L 1560 840 L 1560 770" u={d(0.87)} ink={p.ground} w={10} />
+      {reached >= 2 && <path d="M 900 760 L 1240 760 L 1240 560" fill="none" stroke={p.dim} strokeWidth={5} strokeDasharray="18 26" strokeDashoffset={-t * 60} opacity={clamp((t - lblAt(1)) * 2)} />}
+      {reached >= 3 && <path d="M 1270 560 L 1270 840 L 1560 840 L 1560 770" fill="none" stroke={p.dim} strokeWidth={5} strokeDasharray="18 26" strokeDashoffset={-t * 60} opacity={clamp((t - lblAt(2)) * 2)} />}
+      {/* the overhead tank: drum, legs and braces, a ladder up one side, a water line inside */}
       <Ln d="M 1160 460 L 1160 560 Q 1255 590 1350 560 L 1350 460 Q 1255 430 1160 460 Z" u={d(0.65)} ink={ink} fill={fill} />
+      <Ln d="M 1172 512 Q 1255 534 1338 512" u={d(0.8, 0.3)} ink={p.dim} w={4} />
       <Ln d="M 1175 570 L 1150 840 M 1335 570 L 1360 840 M 1165 650 L 1345 760 M 1345 650 L 1165 760" u={d(0.75)} ink={ink} w={LW2} />
-      {/* down to the house and its tap */}
-      <Ln d="M 1270 560 L 1270 840 L 1560 840 L 1560 770" u={d(0.85)} ink={p.dim} w={LW2} />
+      <Ln d={'M 1372 470 L 1388 840 M 1402 470 L 1418 840 ' + Array.from({ length: 9 }, (_, i) => `M ${1374 + i * 1.6} ${500 + i * 40} L ${1404 + i * 1.6} ${500 + i * 40}`).join(' ')} u={d(0.9, 0.5)} ink={p.dim} w={4} />
+      {/* the house: walls and roof, roof courses, a framed window, the door; a bucket waits under the tap */}
       <Ln d="M 1500 840 L 1500 680 L 1800 680 L 1800 840 M 1470 690 L 1560 600 L 1740 600 L 1830 690 Z" u={d(0.8)} ink={ink} fill={fill} />
+      <Ln d="M 1530 630 L 1770 630 M 1500 660 L 1800 660" u={d(0.95, 0.3)} ink={p.dim} w={4} />
+      <Ln d="M 1700 720 L 1770 720 L 1770 790 L 1700 790 Z M 1735 720 L 1735 790 M 1700 755 L 1770 755" u={d(1.0, 0.4)} ink={ink} w={5} />
       <Ln d="M 1610 840 L 1610 740 L 1670 740 L 1670 840" u={d(0.95)} ink={ink} w={LW2} />
       <Ln d="M 1540 770 L 1580 770 L 1580 790" u={d(1.0, 0.3)} ink={ink} />
+      <Ln d="M 1552 808 L 1608 808 L 1600 840 L 1560 840 Z" u={d(1.1, 0.3)} ink={ink} w={5} fill={fill} />
       {/* the drop: the accent, the one subject */}
       <circle cx={dx} cy={dy} r={20} fill={p.accent} opacity={clamp((t - 0.4) * 3)} />
       {reached >= 4 && <path d="M 1580 800 q -12 18 0 30 q 12 -12 0 -30" fill={p.accent} opacity={clamp((t - lblAt(3)) * 3)} />}
