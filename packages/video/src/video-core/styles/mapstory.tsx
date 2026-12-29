@@ -211,7 +211,8 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
   // settles with the water line; 3.4-4.1 s the sounding drops and the depth lands.
   const mark = ramp(t, 0.1, 0.8, inOut), sweep = ramp(t, 1.0, 1.0, inOut), crane = ramp(t, 1.1, 2.1, inOut);
   const cutX = lerp(-1, f.kmX + 1, sweep), mx = (x0 + x1) / 2;
-  const cam = { target: [mx, lerp(0, -0.8, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane), yaw: lerp(-10, 0, crane), pitch: lerp(44, 12, crane), fov: 34 };
+  const drift = ramp(t, 3.2, 4.0, inOut);
+  const cam = { target: [mx, lerp(0, -0.8, crane), cutZ - 6 * (1 - crane)] as [number, number, number], dist: lerp(120, 62, crane) - 4 * drift, yaw: lerp(-10, 0, crane) + 4 * drift, pitch: lerp(44, 12, crane), fov: 34 };
   const view = viewOf(cam), sun = sunDir(200, 22);
   const N = 260, prof = Array.from({ length: N + 1 }, (_, i) => { const x = lerp(0, f.kmX, i / N); return [x, heightAt(f, x, cutZ)] as [number, number]; });
   let deepest = prof[0]; for (const p of prof) if (p[0] > x0 && p[0] < x1 && p[1] < deepest[1]) deepest = p;
@@ -260,6 +261,8 @@ const CutOpen: React.FC<SceneProps> = ({ palette, at = 0, title = 'Strait of Geo
         {sound > 0 && <g>
           <line x1={dx} y1={dyTop} x2={dx} y2={lerp(dyTop, dyBot, sound)} stroke={C.core} strokeWidth={8} strokeDasharray="16 10" />
           <circle cx={dx} cy={lerp(dyTop, dyBot, sound)} r={11} fill={C.core} />
+          {/* once the sounding has landed the ferry keeps pinging: rings open on the bed and fade, one every 1.2 s */}
+          {t > 4.1 && [0, 1, 2].map((i) => { const ph = ((t - 4.1) / 1.2 + i / 3) % 1; return <ellipse key={i} cx={dx} cy={dyBot} rx={18 + 90 * ph} ry={6 + 24 * ph} fill="none" stroke={C.core} strokeWidth={4} opacity={0.8 * (1 - ph)} />; })}
         </g>}
         <g opacity={depthOn} transform={`translate(${Math.min(W - 640, dx + 70)} ${Math.max(200, dyTop - 260)})`}>
           <text fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing={solid(label, '0.16em')} fill={C.core}>{label}</text>
@@ -292,7 +295,7 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
   let k = 0; const starts = order.map((o) => { const s = k; k += Math.ceil(o.v / unit); return s; });
   const beat = 0.34, grow0 = 1.0;
   const swing = ramp(t, 0, 1.0, inOut);
-  const cam = { target: [geo(f, -123.5, 48.78)[0], 12, geo(f, -123.5, 48.78)[1]] as [number, number, number], dist: lerp(230, 185, swing) - 4 * ramp(t, 1, 4, (u) => clamp(u)), yaw: lerp(-25, 0, swing), pitch: lerp(38, 15, swing), fov: 34 };
+  const cam = { target: [geo(f, -123.5, 48.78)[0], 12, geo(f, -123.5, 48.78)[1]] as [number, number, number], dist: lerp(230, 185, swing) - 4 * ramp(t, 1, 4, (u) => clamp(u)), yaw: lerp(-25, 0, swing) + 6 * ramp(t, 1.0, 6.0, inOut), pitch: lerp(38, 15, swing), fov: 34 };
   const view = viewOf(cam), sun = sunDir(215, 20);
   const landed = grow0 + k * beat;
   return (
@@ -313,7 +316,8 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
             <ellipse cx={bx} cy={by} rx={42} ry={12} fill={C.data} opacity={0.45} filter="url(#pl-g)" />
             {hh > 0 && <Pillar view={view} x={x} z={z} y0={y0} h={hh} s={4.5} />}
             {Array.from({ length: Math.min(whole, Math.floor(full)) }, (_, s) => { const [lx1, ly] = project(view, [x - 4.5, y0 + (s + 1) * slabH, z + 4.5]), [lx2] = project(view, [x + 4.5, y0 + (s + 1) * slabH, z + 4.5]); return <line key={s} x1={lx1} x2={lx2} y1={ly} y2={ly} stroke="#7a3d0c" strokeWidth={3} opacity={0.7} />; })}
-            <text x={tx} y={topY - 22} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={64} fill="#fff5e4" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={vOn}>{o.v.toLocaleString('en-US')}</text>
+            {/* a pillar tall enough to reach the title block takes its number beside its top instead of above it */}
+            {(() => { const high = topY - 22 < 290; return <text x={high ? tx + 56 : tx} y={high ? Math.max(topY + 60, 300) : topY - 22} textAnchor={high ? 'start' : 'middle'} fontFamily={COND} fontWeight={600} fontSize={64} fill="#fff5e4" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={vOn}>{o.v.toLocaleString('en-US')}</text>; })()}
             <text x={bx} y={Math.max(by, frontY) + 56} textAnchor="middle" fontFamily={COND} fontWeight={600} fontSize={44} letterSpacing={solid(o.n, '0.06em')} fill="#f3efe6" stroke="#14202a" strokeWidth={8} paintOrder="stroke" opacity={ramp(t, 0.8 + j * 0.2, 0.4)}>{o.n}</text>
           </g>;
         })}
@@ -388,6 +392,11 @@ const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'H
         {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3) : ramp(t, 0.6 + i * per - 0.05, 0.3);
           return <g key={i} opacity={on}><circle cx={x} cy={y} r={13} fill={C.core} stroke={C.landInk} strokeWidth={4} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={C.landInk} strokeWidth={3} /></g>; })}
         <circle cx={head[0]} cy={head[1]} r={16} fill={C.core} opacity={ramp(t, 0.5, 0.3)} />
+        {/* the finished route stays live: a bright pulse runs it end to end, and each stop's ring breathes as it passes */}
+        {u >= 1 && pts.length > 1 && (() => { const L = pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0) || 1, ph = ((t - 0.6 - legs * per) * 0.45) % 1;
+          let rem = ph * L, j = 0; while (j < legs - 1 && rem > Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1])) { rem -= Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]); j++; }
+          const sl = Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]) || 1, q = Math.min(1, rem / sl), px = lerp(pts[j][0], pts[j + 1][0], q), py = lerp(pts[j][1], pts[j + 1][1], q);
+          return <g filter="url(#ib-glow)"><circle cx={px} cy={py} r={12} fill={C.core} />{pts.map(([x, y], i) => { const near = Math.max(0, 1 - Math.hypot(px - x, py - y) / 120); return <circle key={i} cx={x} cy={y} r={26 + 16 * near} fill="none" stroke={C.data} strokeWidth={4} opacity={near} />; })}</g>; })()}
       </IndiaBoard>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3) : ramp(t, 0.6 + i * per - 0.05, 0.3), [sx, sy] = onBoard(b, x, y);
@@ -418,11 +427,13 @@ const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', '
   const b: Board = { cx: lerp(W * 0.58, ox + mx * s - 120, push), cy: lerp(H / 2, oy + my * s + 60, push), z: lerp(1.0, 1.6, push) + 0.03 * ramp(t, 2, 4), tilt: lerp(18, 32, push) };
   const share = (i: number) => (values[i] ?? 0) / max, on = (i: number) => ramp(t, 1.2 + i * 0.45, 0.4);
   const mix = (v: number) => `color-mix(in srgb, ${C.data} ${Math.round(30 + 70 * v)}%, ${LAND[2]})`;
+  // after the last state fills, a highlight walks the list in order (state edge and bar together), 0.8 s each
+  const filled = 1.2 + boxes.length * 0.45 + 0.3, focus = (i: number) => { if (t < filled || !boxes.length) return 0; const ph = ((t - filled) / 0.8) % boxes.length; return Math.max(0, 1 - Math.abs(ph - i - 0.5) * 1.6); };
   return (
     <AbsoluteFill>
       <IndiaBoard b={b} ox={ox} oy={oy} s={s} fill={(id) => { const i = items.indexOf(id); return i < 0 || on(i) <= 0 ? null : mix(share(i) * on(i)); }}>
         <g transform={`translate(${ox} ${oy}) scale(${s})`} filter="url(#ib-glow)">
-          {boxes.map((r, i) => <path key={r.id} d={r.d} fill="none" stroke={C.data} strokeWidth={3 / s} opacity={on(i) * (0.4 + 0.6 * share(i))} />)}
+          {boxes.map((r, i) => <path key={r.id} d={r.d} fill="none" stroke={C.data} strokeWidth={(3 + 4 * focus(i)) / s} opacity={on(i) * (0.4 + 0.6 * Math.max(share(i), focus(i)))} />)}
         </g>
       </IndiaBoard>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
@@ -438,6 +449,7 @@ const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', '
               return <g key={r.id} opacity={on(i)}>
                 <text x={0} y={y - 14} fontFamily={COND} fontWeight={600} fontSize={nm} fill="#f3efe6">{r.name.en}</text>
                 <path d={`M 0 ${y} h ${380 * share(i) * on(i)} v 44 h ${-380 * share(i) * on(i)} Z`} fill={C.data} />
+                {focus(i) > 0 && <path d={`M -6 ${y - 6} h ${380 * share(i) + 12} v 56 h ${-380 * share(i) - 12} Z`} fill="none" stroke={C.core} strokeWidth={4} opacity={focus(i)} />}
                 <text x={380 * share(i) * on(i) + 18} y={y + 38} fontFamily={COND} fontWeight={700} fontSize={46} fill={C.core}>{values[i]}</text></g>; })}
           </g>; })()}
         <Credit text={BOARD_CREDIT} />
