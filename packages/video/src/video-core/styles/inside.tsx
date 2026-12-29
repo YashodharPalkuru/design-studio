@@ -421,6 +421,11 @@ const PhotoSlide: React.FC<SceneProps> = ({ palette, at = 0, images = [], items 
   const t = useT(at), p = usePalette(ARCHIVE_TABLE, palette);
   const cards = [[620, 470, -6], [1080, 560, 4], [1420, 420, -2]];
   const loupe = ramp(t, 2.4, 0.6, inOut), lean = ramp(t, 0, 5, inOut);
+  // the loupe reads the table: it settles on the middle print, then is carried to the third and back to the first,
+  // and whichever print it is over lifts a little off the table to meet it
+  const hop1 = ramp(t, 4.3, 0.6, inOut), hop2 = ramp(t, 5.7, 0.7, inOut), stops = [[1060, 520], [1400, 400], [640, 450]];
+  const lx = lerp(lerp(stops[0][0], stops[1][0], hop1), stops[2][0], hop2), ly = lerp(lerp(stops[0][1], stops[1][1], hop1), stops[2][1], hop2) - 40 * (Math.sin(Math.PI * hop1) + Math.sin(Math.PI * hop2));
+  const under = (i: number) => loupe * (i === 1 ? 1 - hop1 : i === 2 ? hop1 * (1 - hop2) : hop2);
   // the camera leans in toward the loupe the whole time; the loupe itself hovers in the hand
   return (
     <Stage bg={p.ground}>
@@ -429,10 +434,10 @@ const PhotoSlide: React.FC<SceneProps> = ({ palette, at = 0, images = [], items 
       <Cam zoom={lerp(1, 1.12, lean)} cx={lerp(W / 2, 1060, lean)} cy={lerp(H / 2, 540, lean)}>
       {cards.map(([x, y, r], i) => { const s = ramp(t, 0.2 + i * 0.45, 0.6, easeOut);
         return <g key={i} transform={`translate(${lerp(i % 2 ? 1400 : -900, 0, s)} ${lerp(-200, 0, s)})`}>
-          <PhotoCard src={images[i]} x={x} y={y} w={460} h={560} rot={r + (1 - s) * 12} seed={i * 9} p={p} />
+          <g transform={`translate(${x} ${y}) scale(${1 + 0.035 * under(i)}) translate(${-x} ${-y})`}><PhotoCard src={images[i]} x={x} y={y} w={460} h={560} rot={r + (1 - s) * 12} seed={i * 9} p={p} /></g>
           <text x={x} y={y + 245} textAnchor="middle" fontFamily={HAND} fontWeight={600} fontSize={46} fill={p.ink} transform={`rotate(${r} ${x} ${y})`} opacity={ramp(t, 0.6 + i * 0.45, 0.3)}>{items[i]}</text>
         </g>; })}
-      {loupe > 0 && <g opacity={loupe} transform={`translate(${lerp(1300, 1060, loupe) + 10 * Math.sin(t * 1.7)} ${lerp(800, 520, loupe) + 7 * Math.cos(t * 1.3)})`}>
+      {loupe > 0 && <g opacity={loupe} transform={`translate(${lerp(1300, lx, loupe) + 10 * Math.sin(t * 1.7)} ${lerp(800, ly, loupe) + 7 * Math.cos(t * 1.3)})`}>
         <circle r={170} fill="#fff" opacity={0.12} /><circle r={170} fill="none" stroke="#1a1410" strokeWidth={18} /><line x1={120} y1={120} x2={250} y2={250} stroke="#1a1410" strokeWidth={30} strokeLinecap="round" /></g>}
       </Cam>
       <rect width={W} height={H} fill="url(#at-lamp)" />
