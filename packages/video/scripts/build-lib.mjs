@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process';
 import { rmSync, mkdirSync, copyFileSync, cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import ts from 'typescript';
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoPkg = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'));
@@ -58,7 +59,7 @@ writeFileSync(join(core, 'package.json'), JSON.stringify(base('@studio/video-cor
   files: ['lib', 'assets', 'README.md'],
   // The 3D library scenes (tiny-world, diorama) draw with three.js: one instance in the channel's bundle, so peers.
   peerDependencies: { ...PEERS, ...Object.fromEntries(['three', '@react-three/fiber', '@remotion/three'].map((d) => [d, dep(d)])) },
-  dependencies: { '@remotion/gif': dep('@remotion/gif') },
+  dependencies: Object.fromEntries(['@remotion/gif', '@remotion/layout-utils'].map((d) => [d, dep(d)])),
 }), null, 2) + '\n');
 copyFileSync(join(pkg, 'README.video-core.md'), join(core, 'README.md'));
 
@@ -92,3 +93,15 @@ const geoRewrites = onCore('video-geo', '@studio/video-geo', 'Devices, maps (Map
   ['@dimforge/rapier3d-deterministic-compat'], Object.fromEntries(['three', '@react-three/fiber', '@remotion/three', 'maplibre-gl'].map((d) => [d, dep(d)])));
 
 console.log(`video kit: dist/video-core (${fontFiles.length} fonts, ${licences.size} licence sources), dist/video-math (${rewrites} core imports), dist/video-geo (${geoRewrites} core imports) → @studio/video-core`);
+
+// Every npm package the built code imports must be in its package.json, or a fresh install cannot bundle it.
+for (const name of readdirSync(join(pkg, 'dist'))) {
+  const out = join(pkg, 'dist', name);
+  const { dependencies, peerDependencies } = JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'));
+  const declared = new Set([`@studio/${name}`, ...Object.keys({ ...dependencies, ...peerDependencies })]);
+  const used = walk(join(out, 'lib')).filter((f) => /\.m?js$/.test(f))
+    .flatMap((f) => ts.preProcessFile(readFileSync(f, 'utf8'), true, true).importedFiles.map((i) => i.fileName))
+    .filter((s) => !/^(\.|node:)/.test(s)).map((s) => s.split('/').slice(0, s.startsWith('@') ? 2 : 1).join('/'));
+  const missing = [...new Set(used)].filter((d) => !declared.has(d));
+  if (missing.length) throw new Error(`@studio/${name} imports ${missing.join(', ')} but its package.json does not declare it (add it in build-lib.mjs)`);
+}
