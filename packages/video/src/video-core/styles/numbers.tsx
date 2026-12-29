@@ -221,6 +221,15 @@ const EmptyCell: React.FC<SceneProps> = ({ palette, at = 0, items = ['2020', '20
       <Graphite id="ec-g" seed={9} />
       <clipPath id="ec-c"><rect x={sx - 10} y={y0 - sh * draw - 10} width={bw + 20} height={sh * draw + 20} /></clipPath>
       <text x={sx + bw / 2} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.dim} opacity={ramp(t, 2.0, 0.4)}>{items[k]}</text>
+      {/* once the question is asked the slot starts guessing: a faint pencil top line feels for next year's height,
+          swinging about where the trend points (the last year's growth again), never settling, with a question mark riding it */}
+      {vals.length >= 2 && t > 5.4 && (() => { const a = vals[vals.length - 2] || 1, b = vals[vals.length - 1], est = b * Math.min(2.2, Math.max(1, b / a));
+        const g = Math.min(sh * 0.84, (est / max) * ch) * (1 + 0.1 * Math.sin((t - 5.4) * 2.6)), gy = y0 - g, op = ramp(t, 5.4, 0.5);
+        return <g opacity={op}>
+          <rect x={sx + 10} y={gy} width={bw - 20} height={g} fill={p.accent} opacity={0.1} />
+          <line x1={sx + 6} x2={sx + bw - 6} y1={gy} y2={gy} stroke={p.accent} strokeWidth={4} strokeDasharray="10 8" filter="url(#ec-g)" />
+          <text x={sx + bw / 2} y={gy - 22} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={56} fill={p.accent}>?</text>
+        </g>; })()}
       <ChartPencil x={px} y={py} ink={p.ink} op={ramp(t, 2.2, 0.3)} rot={-58} />
       {sub && (() => { const f = fitTitle(sub, 56, sx - x0 - 80, { family: GROT, weight: 700 }, 0.75);
         return f.lines.map((l, i) => <text key={i} x={x0 + 40} y={y0 - ch + 70 + i * f.size * 1.1} fontFamily={GROT} fontWeight={700} fontSize={f.size} fill={p.accent} opacity={ramp(t, 5.4, 0.4)}>{l}</text>); })()}
@@ -263,9 +272,11 @@ const BreakFrame: React.FC<SceneProps> = ({ palette, at = 0, items = ['Mon', 'Tu
         <Graphite id="bf-g" seed={2} />
         <g clipPath="url(#bf-c)"><path d={path} fill="none" stroke={p.ink} strokeWidth={6} strokeLinejoin="round" filter="url(#bf-g)" /></g>
         {pts.map(([x, y], i) => shown[i] && (i < n - 1 || tearU >= 1) && <circle key={i} cx={x} cy={y} r={i === n - 1 ? 14 : 10} fill={i === n - 1 ? p.accent : p.ink} />)}
+        {/* the outlier keeps ringing once the axis has settled: a ripple leaves it every second, and the torn flap on the old top still trembles */}
+        {t > 4.5 && [0, 1].map((r) => { const ph = ((t - 4.5) / 1.1 + r * 0.5) % 1; return <circle key={r} cx={pts[n - 1][0]} cy={pts[n - 1][1]} r={14 + ph * 70} fill="none" stroke={p.accent} strokeWidth={3} opacity={(1 - ph) * 0.7 * ramp(t, 4.5, 0.3)} />; })}
         {items.slice(0, n).map((l, i) => <text key={i} x={x0 + i * gap} y={y0 + 58} textAnchor="middle" fontFamily={MONO} fontSize={40} fill={p.ink} opacity={shown[i] ? 1 : 0.35}>{l}</text>)}
         {/* the scar: a torn notch in the paper where the line went through the old top */}
-        {tearU > 0 && <g transform={`translate(${sx} ${top})`}>
+        {tearU > 0 && <g transform={`translate(${sx} ${top}) rotate(${t > 3 ? Math.sin(t * 7.3) * 4 * (0.4 + 0.6 * Math.exp(-(t - 3) * 0.8)) : 0})`}>
           <path d="M -46 0 L -30 -14 L -18 6 L -6 -18 L 6 4 L 18 -16 L 30 8 L 46 0 L 30 20 L 12 10 L 0 26 L -14 12 L -30 22 Z" fill={p.ground2} stroke={p.ink} strokeWidth={2.5} />
         </g>}
         {t >= 4.5 && <g opacity={ramp(t, 4.5, 0.3)}>
