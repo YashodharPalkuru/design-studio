@@ -90,7 +90,7 @@ const Capsule: React.FC<{ at: P; k?: number; vertical?: boolean; shadow?: number
   </g>
 );
 /** The sheet: paper, fibres, water, the cartouche. Lines come from the scene. */
-const Paper: React.FC<{ id: string; children?: React.ReactNode; veil?: number; above?: React.ReactNode }> = ({ id, children, veil = 0, above }) => {
+const Paper: React.FC<{ id: string; children?: React.ReactNode; veil?: number; above?: React.ReactNode; plain?: boolean }> = ({ id, children, veil = 0, above, plain }) => {
   const river = rounded(RIVER, 120);
   return (
     <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
@@ -99,6 +99,7 @@ const Paper: React.FC<{ id: string; children?: React.ReactNode; veil?: number; a
         <radialGradient id={`${id}-tip`}><stop offset="0" stopColor="#fffbe8" stopOpacity={1} /><stop offset="0.25" stopColor="#ffe9a8" stopOpacity={0.85} /><stop offset="1" stopColor="#ffd36a" stopOpacity={0} /></radialGradient>
       </defs>
       <rect width={SW} height={SH} fill={C.paper} />
+      {!plain && <>
       <path d={river.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')} fill="none" stroke={C.water} strokeWidth={RIVER_W} strokeLinejoin="round" />
       <rect x={960} y={1570} width={150} height={92} rx={30} fill={C.water} />
       <g data-lint="backdrop">
@@ -110,6 +111,7 @@ const Paper: React.FC<{ id: string; children?: React.ReactNode; veil?: number; a
         {LINES.map((l, i) => <g key={l.id} transform={`translate(${44 + (i % 2) * 340} ${248 + Math.floor(i / 2) * 70})`}><rect width={70} height={16} y={-12} rx={8} fill={l.color} /><text x={92} y={4} fontFamily={SANS} fontWeight={600} fontSize={40} fill={C.ink}>{['Blue Line', 'Green Line', 'Purple Line', 'Orange Line'][i]}</text></g>)}
       </g>
       </g>
+      </>}
       {children}
       {veil > 0 && <rect width={SW} height={SH} fill={C.paper} opacity={veil} />}
       {above}
@@ -362,7 +364,126 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
   );
 };
 
+// ---------------------------------------------------------------- the message network (screen units)
+type NStop = { name: string; x: number; y: number; side: 'n' | 'e' | 's' | 'w' };
+type NLine = { name: string; color: string; pts: [number, number][]; stops: NStop[] };
+const st = (name: string, x: number, y: number, side: NStop['side'] = 'n'): NStop => ({ name, x, y, side });
+const NETWORK = (p: { accent: string }): NLine[] => [
+  { name: 'Red', color: p.accent, pts: [[200, 300], [600, 300], [800, 500], [1300, 500], [1500, 300], [1750, 300]],
+    stops: [st('Source', 200, 300), st('Encode', 450, 300), st('Packet', 800, 500, 'w'), st('Router', 1300, 500, 'e'), st('Edge', 1500, 300), st('Phone', 1750, 300)] },
+  { name: 'Blue', color: '#1d6fd1', pts: [[500, 850], [800, 850], [800, 500], [800, 200]], stops: [st('Sensor', 500, 850, 's'), st('Gateway', 800, 850, 's'), st('Packet', 800, 500, 'w'), st('Cloud', 800, 200, 'e')] },
+  { name: 'Green', color: '#159a55', pts: [[1300, 900], [1300, 500], [1300, 160]], stops: [st('Server', 1300, 900, 'e'), st('Router', 1300, 500, 'e'), st('Backup', 1300, 160, 'w')] },
+];
+const polyLen = (pts: [number, number][]) => pts.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+const along = (pts: [number, number][], u: number): [number, number] => {
+  const L = polyLen(pts) * clamp(u); let acc = 0;
+  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const f = (L - acc) / s; return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; } acc += s; }
+  return pts[pts.length - 1];
+};
+const partial = (pts: [number, number][], u: number) => {
+  const L = polyLen(pts) * clamp(u); let acc = 0, d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= L) { const [x, y] = along(pts, u); return d + ` L ${x} ${y}`; } d += ` L ${pts[i][0]} ${pts[i][1]}`; acc += s; }
+  return d;
+};
+/** Where a stop sits along its line (0..1), by the nearest sampled point. */
+const stopU = (l: NLine, s: NStop) => { let best = 0, bd = Infinity; for (let i = 0; i <= 400; i++) { const [x, y] = along(l.pts, i / 400); const d = Math.hypot(x - s.x, y - s.y); if (d < bd) { bd = d; best = i / 400; } } return best; };
+const LABEL: Record<NStop['side'], [number, number, 'middle' | 'start' | 'end']> = { n: [0, -50, 'middle'], s: [0, 74, 'middle'], e: [48, 12, 'start'], w: [-48, 12, 'end'] };
+
+
+// ---------------------------------------------------------------- the message network on the same sheet
+// network-grow and line-journey draw a small made-up network (not Kolkata's) printed on the same warm paper, under
+// the same perspective camera and depth of field; the river and the Kolkata legend are left off this sheet.
+const OX = 340, OY = 520;
+const NetLines: React.FC<{ net: NLine[]; draw: (li: number) => number; dim?: (li: number) => number }> = ({ net, draw, dim }) => (
+  <g transform={`translate(${OX} ${OY})`}>
+    {net.map((l, li) => <path key={`g${li}`} d={partial(l.pts, 1)} fill="none" stroke={l.color} strokeOpacity={dim ? dim(li) : 0.13} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />)}
+    {net.map((l, li) => draw(li) > 0 && <path key={li} d={partial(l.pts, draw(li))} fill="none" stroke={l.color} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />)}
+  </g>
+);
+/** The sheet's title block for the network: a ruled box with the title fitted to it, like the Kolkata legend. */
+const NetTitle: React.FC<{ title: string; net: NLine[]; op: number }> = ({ title, net, op }) => {
+  const f = fitTitle(title, 88, 1420, { family: SANS, weight: 800 }, 0.68), h = 64 + f.lines.length * f.size * 1.12 + 56;
+  return <g transform={`translate(${OX - 40} ${OY + 960})`} opacity={op}>
+    <rect width={1500} height={h} fill="none" stroke={C.ink} strokeWidth={5} />
+    {f.lines.map((l, i) => <text key={i} x={40} y={40 + f.size * (0.95 + i * 1.12)} fontFamily={SANS} fontWeight={800} fontSize={f.size} fill={C.ink}>{l}</text>)}
+    {net.map((l, i) => <rect key={i} x={40 + i * 110} y={h - 44} width={80} height={16} rx={8} fill={l.color} />)}
+  </g>;
+};
+
+const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a message travels' }) => {
+  const t = useT(at), p = usePalette(METRO_MAP, palette);
+  const net = NETWORK(p), lineAt = (li: number) => ramp(t, 0.3 + li * 0.9, 1.3, inOut);
+  // the camera starts low over the first line's start, then rises and pulls back over the sheet as the network grows
+  const grow = ramp(t, 0, 4.4, inOut), [sx, sy] = along(net[0].pts, lineAt(0) * 0.5);
+  // a title that wraps makes the title block deeper, so the held view settles a little lower to keep it all on screen
+  const deep = (fitTitle(title, 88, 1420, { family: SANS, weight: 800 }, 0.68).lines.length - 1) * 80;
+  const cam: MCam = { x: lerp(OX + sx + 120, 1270, grow) + 10 * Math.sin(t * 0.7), y: lerp(OY + sy + 80, 1290 + deep, grow), z: lerp(1.3, 0.8, grow), tilt: lerp(36, 14, grow), rot: lerp(-9, -3, grow), focus: 0.52, blur: lerp(6, 2, grow) };
+  return (
+    <AbsoluteFill>
+      <Sheet cam={cam} render={(id) => <Paper id={id} plain>
+        <NetLines net={net} draw={lineAt} />
+        <g transform={`translate(${OX} ${OY})`}>
+        {net.map((l, li) => l.stops.map((s, si) => {
+          const first = net.findIndex((m) => m.stops.some((q) => q.name === s.name));
+          if (first < li) return null; // an interchange is drawn once, by the first line through it
+          const on = ramp(t, 0.3 + li * 0.9 + stopU(l, s) * 1.3, 0.25, back);
+          const shared = net.some((m, mi) => mi !== li && m.stops.some((q) => q.name === s.name)), [lx, ly, anchor] = LABEL[s.side];
+          return <g key={`${li}-${si}`} opacity={clamp(on)} transform={`translate(${s.x} ${s.y}) scale(${on})`}>
+            <circle r={shared ? 30 : 20} fill="#ffffff" stroke={C.ink} strokeWidth={shared ? 9 : 7} />
+            <text x={lx * 1.15} y={ly * 1.15} textAnchor={anchor} fontFamily={SANS} fontWeight={600} fontSize={58} fill={C.ink}>{s.name}</text>
+          </g>;
+        }))}
+        </g>
+        <NetTitle title={title} net={net} op={ramp(t, 2.6, 0.5)} />
+      </Paper>} />
+    </AbsoluteFill>
+  );
+};
+
+const LineJourney: React.FC<SceneProps> = ({ palette, at = 0 }) => {
+  const t = useT(at), p = usePalette(METRO_MAP, palette);
+  const net = NETWORK(p), l = net[0], us = l.stops.map((s) => stopU(l, s)), n = us.length;
+  // dwell at each stop 0.35 s, travel 0.55 s to the next
+  const leg = 0.9, raw = clamp((t - 0.4) / (leg * (n - 1))) * (n - 1), k = Math.min(n - 2, Math.floor(raw)), f = raw - k;
+  const move = clamp((f - 0.35 / leg) / (0.55 / leg));
+  const u = lerp(us[k], us[k + 1], inOut(move)), [hx, hy] = along(l.pts, u);
+  const next = raw >= n - 1 ? l.stops[n - 1].name : l.stops[Math.min(n - 1, k + 1)].name;
+  // a low, tilted camera rides just behind the train across the printed sheet
+  const cam: MCam = { x: OX + hx + 60, y: OY + hy + 40, z: 1.45, tilt: 38, rot: -10 + 3 * ramp(t, 0, 5, inOut), focus: 0.5, blur: 6 };
+  const len = polyLen(l.pts) || 1;
+  return (
+    <AbsoluteFill>
+      <Sheet cam={cam} render={(id) => <Paper id={id} plain>
+        <NetLines net={net} draw={(li) => (li === 0 ? u : 0)} dim={(li) => (li === 0 ? 0.22 : 0.35)} />
+        <g transform={`translate(${OX} ${OY})`}>
+        {net.map((m, mi) => m.stops.map((s, si) => { if (mi > 0 && net[0].stops.some((q) => q.name === s.name)) return null;
+          const on = mi === 0, passed = on && us[si] <= u + 1e-3, [lx, ly, anchor] = LABEL[s.side];
+          return <g key={`${mi}-${si}`} opacity={on ? 1 : 0.55}><circle cx={s.x} cy={s.y} r={on ? 20 : 15} fill="#ffffff" stroke={passed ? C.ink : C.grey} strokeWidth={7} />
+            <text x={s.x + lx * 1.1} y={s.y + ly * 1.1} textAnchor={anchor} fontFamily={SANS} fontWeight={600} fontSize={on ? 50 : 36} fill={passed ? C.ink : C.grey}>{s.name}</text></g>; }))}
+        {/* the train: two cars that each follow the line round the bends, windows lit, a headlight ahead */}
+        {[1, 0].map((c) => { const uc = Math.max(0, u - (c * 88) / len), [x0, y0] = along(l.pts, Math.max(0, uc - 30 / len)), [x1, y1] = along(l.pts, Math.min(1, uc + 30 / len));
+          const [cx, cy] = along(l.pts, Math.max(0, uc - 2 / len)), a = Math.atan2(y1 - y0, x1 - x0) || 0;
+          return <g key={c} transform={`translate(${cx - 42 * Math.cos(a)} ${cy - 42 * Math.sin(a)}) rotate(${(a * 180) / Math.PI})`}>
+            <rect x={-40} y={-21} width={80} height={42} rx={c ? 10 : 20} fill="#f6f2e8" stroke={C.ink} strokeWidth={4} />
+            <rect x={-40} y={8} width={80} height={6} fill={l.color} />
+            {[-26, -6, 14].map((wx, wi) => <rect key={wi} x={wx} y={-12} width={14} height={13} rx={3} fill="#1f5fb8" />)}
+            {!c && <circle cx={36} cy={-2} r={5} fill="#ffcf5a" />}</g>; })}
+        </g>
+      </Paper>} />
+      {/* the carriage's next-stop display, over the shot */}
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }}>
+        <rect x={0} y={0} width={W} height={130} fill={C.ink} />
+        <rect x={60} y={33} width={64} height={64} rx={32} fill={l.color} />
+        <text x={150} y={84} fontFamily={SANS} fontWeight={600} fontSize={44} fill="#f3eee3">NEXT</text>
+        <text x={290} y={84} fontFamily={SANS} fontWeight={700} fontSize={56} fill="#f3eee3">{next}</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const METRO_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'metro-map/network-grow': NetworkGrow,
+  'metro-map/line-journey': LineJourney,
   'metro-map/pen-tip': PenTip,
   'metro-map/interchange-drop': InterchangeDrop,
   'metro-map/under-water': UnderWater,
