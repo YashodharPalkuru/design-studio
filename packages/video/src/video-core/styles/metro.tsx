@@ -215,12 +215,12 @@ const find = (l: MLine, n: string) => l.stops.find((s) => s.name === n)!;
 // ---------------------------------------------------------------- pen-tip
 
 /** The first train: three cars that follow the line at `d` (distance along it), drawn on the paper, so the map has a hero. */
-const Train: React.FC<{ tr: ReturnType<typeof track>; d: number; op: number }> = ({ tr, d, op }) => (
+const Train: React.FC<{ tr: ReturnType<typeof track>; d: number; op: number; color?: string }> = ({ tr, d, op, color = '#1f5fb8' }) => (
   <g opacity={op}>
     {[0, 1, 2].map((k) => { const a = pointAt(tr, d - k * 58), b = pointAt(tr, d - k * 58 - 4), ang = Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI;
       return <g key={k} transform={`translate(${a[0]} ${a[1]}) rotate(${ang})`}>
         <rect x={-27} y={-15} width={54} height={30} rx={k === 0 ? 14 : 6} fill="#f6f2e8" stroke="#1b1b1b" strokeWidth={3.5} />
-        <rect x={-21} y={-7} width={42} height={14} rx={3} fill="#1f5fb8" />
+        <rect x={-21} y={-7} width={42} height={14} rx={3} fill={color} />
         {k === 0 && <circle cx={24} cy={0} r={4} fill="#ffcf5a" />}
       </g>; })}
   </g>
@@ -272,6 +272,13 @@ const InterchangeDrop: React.FC<SceneProps> = ({ palette, at = 0, title = '2024'
         <path d={partPath(track(GREEN), distOf(track(GREEN), [700 - RIVER_W / 2 - 18, 1060]), distOf(track(GREEN), [700 + RIVER_W / 2 + 18, 1060]))} fill="none" stroke={C.green} strokeWidth={LW - 4} strokeDasharray="22 14" />
         <Drawn l={GREEN} id={id} from={distOf(track(GREEN), [700 + RIVER_W / 2 + 18, 1060])} upTo={head} tip={1 - ramp(t, 2.0, 0.3)} t={t} speed={1} />
         <Dot s={find(GREEN, 'Howrah')} k={1} /><Dot s={find(GREEN, 'Howrah Maidan')} k={1} />
+        {/* once the capsule has landed the station is in service: a Blue Line train runs through it, and the first Green
+            Line train comes over from the river side and draws up at the new platform */}
+        {(() => { const bt = track(BLUE), gt = track(GREEN), gFrom = distOf(gt, [700 + RIVER_W / 2 + 140, 1060]), gTo = distOf(gt, [1100, 1060]) - 70;
+          return <>
+            <Train tr={bt} d={lerp(distOf(bt, [1100, 640]), distOf(bt, [1100, 1460]), ramp(t, 2.6, 2.6, inOut))} op={ramp(t, 2.5, 0.3)} />
+            {t > 2.9 && <Train tr={gt} d={lerp(gFrom, gTo, ramp(t, 2.9, 1.9, easeOut))} op={ramp(t, 2.9, 0.3)} color={C.green} />}
+          </>; })()}
         {[{ at: [1240, 2040] as P }, { at: [1100, 500] as P }].map((h, i) => <Capsule key={i} at={h.at} vertical={i === 0} />)}
         {t < 2.0 ? <Dot s={find(BLUE, 'Esplanade')} k={1} /> : <Capsule at={[1100, 1060]} k={lerp(3, 1, fall)} shadow={1} />}
         {ring > 0 && ring < 1 && [C.blue, C.green].map((c, i) => <circle key={c} cx={1100} cy={1060} r={60 + 170 * easeOut(clamp(ring - i * 0.12))} fill="none" stroke={c} strokeWidth={12} opacity={1 - ring} />)}
@@ -330,7 +337,7 @@ const YouAreHere: React.FC<SceneProps> = ({ palette, at = 0, title = 'You are he
   return (
     <AbsoluteFill>
       <Sheet cam={cam} render={(id) => <Paper id={id} veil={veil} above={<g>
-        <g opacity={lit}><path d={seg} fill="none" stroke={C.blue} strokeWidth={LW} strokeLinecap="round" />{['Esplanade', 'Park Street', 'Maidan'].map((n) => <Dot key={n} s={find(BLUE, n)} k={1} />)}<Label s={{ ...find(BLUE, 'Esplanade'), side: 'w' }} size={66} op={1} /><Label s={{ ...find(BLUE, 'Maidan'), side: 'w' }} size={64} op={1} /></g>
+        <g opacity={lit}><path d={seg} fill="none" stroke={C.blue} strokeWidth={LW} strokeLinecap="round" /><Train tr={tr} d={lerp(distOf(tr, [1100, 1060]) + 40, distOf(tr, here.at) - 46, ramp(t, 0.7, 1.4, inOut))} op={1} />{['Esplanade', 'Park Street', 'Maidan'].map((n) => <Dot key={n} s={find(BLUE, n)} k={1} />)}<Label s={{ ...find(BLUE, 'Esplanade'), side: 'w' }} size={66} op={1} /><Label s={{ ...find(BLUE, 'Maidan'), side: 'w' }} size={64} op={1} /></g>
         {/* a shot's picture of the place is a print laid on the map beside the marker, opposite its name: it drops onto
             the sheet with its shadow, a strip of tape holds it, and a pencil line ties it to the dot */}
         {hero && (() => { const u = ramp(t, 2.55, 0.45, easeOut), pw = 440, ph = 310, px = here.at[0] - 330 - pw, py = here.at[1] + 78;
@@ -434,6 +441,13 @@ const NetworkGrow: React.FC<SceneProps> = ({ palette, at = 0, title = 'How a mes
           </g>;
         }))}
         </g>
+        {/* each finished line gets a train that shuttles end to end, so the held map stays in service */}
+        <g transform={`translate(${OX} ${OY})`}>{net.map((l, li) => { const done = 0.3 + li * 0.9 + 1.3, L = polyLen(l.pts) || 1;
+          if (t < done) return null; const ph = ((t - done) * 170) / L + 0.02, uu = ph % 2 < 1 ? ph % 1 : 1 - (ph % 1);
+          const [x0, y0] = along(l.pts, clamp(uu - 20 / L)), [x1, y1] = along(l.pts, clamp(uu + 20 / L)), [cx, cy] = along(l.pts, clamp(uu)), a = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+          return <g key={li} transform={`translate(${cx} ${cy}) rotate(${a})`} opacity={ramp(t, done, 0.3)}>
+            <rect x={-44} y={-17} width={88} height={34} rx={12} fill="#f6f2e8" stroke={C.ink} strokeWidth={4} />
+            <rect x={-34} y={-7} width={68} height={14} rx={3} fill={l.color} /></g>; })}</g>
         <NetTitle title={title} net={net} op={ramp(t, 2.6, 0.5)} />
       </Paper>} />
     </AbsoluteFill>
