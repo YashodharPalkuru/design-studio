@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.32 (2026-12-29)
+
+@studio/video-core 0.33.32.
+
+Also released: @studio/video-math 0.33.32, @studio/video-geo 0.33.32.
+
+### Changed
+- Swiss Grid knife-delete shows its count as the page's big figure
+
 ## video 0.33.31 (2026-12-29)
 
 @studio/video-core 0.33.31.
