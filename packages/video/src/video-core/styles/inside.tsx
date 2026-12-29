@@ -198,6 +198,15 @@ const HeatCompare: React.FC<SceneProps> = ({ palette, at = 0, items = ['IDLE', '
       {/* the difference is the point of the shot: once both have warmed, it lands between them */}
       {(() => { const d = Math.round((values[1] ?? 0) - (values[0] ?? 0)), u = ramp(t, 2.7, 0.4, back); return u > 0 && d !== 0 && <g opacity={clamp(u)} transform={`translate(960 1020) scale(${lerp(0.7, 1, clamp(u))})`}>
         <text textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={64} fill={ironHex(0.92)} stroke={ironHex(0.05)} strokeWidth={8} paintOrder="stroke">{`${d > 0 ? '+' : '−'}${Math.abs(d)}°C`}</text></g>; })()}
+      {/* once the difference has landed the operator keeps checking it: a spot meter hops between the two hot spots,
+          reading each live (a tenth of a degree of sensor noise), so the held frame is still a measurement in progress */}
+      {t > 3.3 && (() => { const hop = (t - 3.3) / 1.3, k = Math.floor(hop) % 2, u = inOut(clamp((hop % 1) / 0.35)), from = k ? 650 : 1270, to = k ? 1270 : 650;
+        const mx = lerp(from, to, u), my = 430 + Math.sin(t * 1.7) * 6, val = (values[k] ?? 0) + Math.round(Math.sin(t * 9 + k) * 3) / 10, on = u >= 1, op = ramp(t, 3.3, 0.3);
+        return <g opacity={op} fontFamily={MONO} fontWeight={700}>
+          <g stroke={p.ink} strokeWidth={3} fill="none"><circle cx={mx} cy={my} r={on ? 34 : 44} />
+            {[[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy], i) => <line key={i} x1={mx + dx * 48} y1={my + dy * 48} x2={mx + dx * 70} y2={my + dy * 70} />)}</g>
+          {on && <text x={mx + 64} y={my - 52} fontSize={40} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{`${val.toFixed(1)}°`}</text>}
+        </g>; })()}
       </g>
       </g>
       {(() => { const ft = fitTitle(title, 44, 1500, { family: MONO, weight: 700 }, 0.6); return <text x={110} y={130} fontFamily={MONO} fontWeight={700} fontSize={ft.size} fill={p.ink} stroke="#000" strokeWidth={6} paintOrder="stroke">{ft.lines[0]}</text>; })()}
