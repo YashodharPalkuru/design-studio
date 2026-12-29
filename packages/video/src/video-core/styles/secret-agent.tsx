@@ -7,7 +7,7 @@
 //   stop-time        a chase freezes on the stab; the key fact slaps on; then everything runs again
 //   title-assembly   paper pieces fly back along a 30-degree grid and lock one per beat; the hero locks in last
 import React from 'react';
-import { W, H, Stage, clamp, easeOut, inOut, lerp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, Stage, clamp, easeOut, inOut, lerp, rnd, stepped, useT, usePalette, type SceneProps } from './shared.tsx';
 import { solid } from './type.ts';
 import { SECRET_AGENT } from './titles.tsx';
 
@@ -188,9 +188,14 @@ const ShapeRhymeRun: React.FC<SceneProps> = ({ palette, at = 0, items = ['COIN',
       <CutDefs />
       {/* a 30-degree band behind every round thing, the same place each time */}
       <Piece k={i}><path d={`M -200 ${H * 0.9} L ${W + 200} ${H * 0.9 - (W + 400) * 0.577} L ${W + 200} ${H * 0.9 - (W + 400) * 0.577 + 120} L -200 ${H * 0.9 + 120} Z`} fill={g === SA.dark ? '#3b322a' : SA.shade} /></Piece>
-      <Round kind={kinds[i]} hot={hot} t={t} />
+      {/* on the vault the run turns into the job: the agent darts in to the door, and its dial is worked in cut-out clicks,
+          right, left, right, each turn landing on a held key the way a paper puppet moves */}
+      {(() => { const dart = clamp((t - 4.2) / 0.7), turns = [[4.9, 60], [5.5, -95], [6.1, 40], [6.7, -25]], dial = i === 4 ? turns.reduce((acc, [at0, d]) => acc + d * stepped(clamp((t - at0) / 0.4), 3), 0) : 0;
+        return <>
+          <g transform={`rotate(${dial} ${W / 2} 500)`}><Round kind={kinds[i]} hot={hot} t={t} /></g>
+          {i === 4 && <Piece k={1}><Agent x={lerp(W / 2 + 520, W / 2 + 370, easeOut(dart))} y={880} s={0.95} run={dart > 0 && dart < 1} phase={t * 2.4} facing={dart > 0 ? -1 : 1} scarf={hot} gap={g} t={t} /></Piece>}
+        </>; })()}
       <CutWord text={label} x={W / 2} y={960} size={i === 4 ? 120 : 96} fill={ink} gap={g} anchor="middle" seed={i * 5} show={() => 1} />
-      {i === 4 && <Piece k={1}><Agent x={W / 2 + 520} y={880} s={0.95} run={false} scarf={hot} gap={g} t={t} /></Piece>}
     </Stage>
   );
 };
