@@ -388,72 +388,7 @@ const ColourReturns: React.FC<SceneProps> = ({ palette, at = 0, values = [0.46, 
 export const MAP_STORY: Look = { id: 'map-story', title: '3D Map', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe7d6', ground2: '#e2d6bd', ink: '#2a2620', paper: '#f8f2e4', accent: '#c8402c', dim: '#a49980' }, feel: { ease: 'in-out', maxSpeed: 0.15 } };
 
-const CITIES: Record<string, [number, number]> = { Delhi: [77.21, 28.61], Mumbai: [72.88, 19.08], Hyderabad: [78.48, 17.39], Bengaluru: [77.59, 12.97], Chennai: [80.27, 13.08], Kolkata: [88.36, 22.57], Pune: [73.86, 18.52] };
 
-const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'Hyderabad', 'Bengaluru', 'Chennai'], title = 'The route' }) => {
-  const t = useT(at), p = usePalette(MAP_STORY, palette);
-  const map = MAPS.india, [, , vw, vh] = map.viewBox;
-  const s = (H * 0.92) / vh, ox = W * 0.62 - (vw * s) / 2, oy = H * 0.04;
-  const pts = items.map((c) => { const ll = CITIES[c] ?? [78, 20]; const [x, y] = project(map, ll[0], ll[1]); return [ox + x * s, oy + y * s] as [number, number]; });
-  const legs = pts.length - 1, per = 1.2, u = clamp((t - 0.6) / (legs * per));
-  const k = Math.min(legs - 1, Math.floor(u * legs)), f = u * legs - k;
-  const head = u >= 1 ? pts[legs] : [lerp(pts[k][0], pts[k + 1][0], inOut(f)), lerp(pts[k][1], pts[k + 1][1], inOut(f))];
-  let d = `M ${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= Math.min(legs, k + (u >= 1 ? 1 : 0)); i++) d += ` L ${pts[i][0]} ${pts[i][1]}`; d += ` L ${head[0]} ${head[1]}`;
-  // the camera tracks the head of the route a little
-  const cx = lerp(W / 2, head[0], 0.35), cy = lerp(H / 2, head[1], 0.35);
-  return (
-    <Stage bg={p.ground}>
-      <Cam cx={cx} cy={cy} zoom={1.15 + 0.1 * inOut(t / 6)}>
-        <g transform={`translate(${ox} ${oy}) scale(${s})`}>
-          {map.context.map((c) => <path key={c.id} d={c.d} fill={p.ground2} stroke={p.dim} strokeWidth={1 / s} />)}
-          {map.regions.map((r) => <path key={r.id} d={r.d} fill={p.paper} stroke={p.dim} strokeWidth={1.2 / s * 1.5} />)}
-          {map.outline && <path d={map.outline} fill="none" stroke={p.ink} strokeWidth={2.5 / s * 1.5} />}
-        </g>
-        <path d={d} fill="none" stroke={p.accent} strokeWidth={9} strokeDasharray="22 12" strokeLinecap="round" />
-        {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3, back) : ramp(t, 0.6 + i * per - 0.05, 0.3, back);
-          return <g key={i} opacity={clamp(on)}><circle cx={x} cy={y} r={14 * on} fill={p.ink} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={p.ink} strokeWidth={3} />
-            {(() => { const left = pts.some(([qx, qy], j) => j !== i && qx > x && qx - x < 320 && Math.abs(qy - y) < 70);
-              return <text x={left ? x - 36 : x + 36} y={y + 12} textAnchor={left ? 'end' : 'start'} fontFamily={SERIF} fontSize={52} fill={p.ink} stroke={p.paper} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">{items[i]}</text>; })()}</g>; })}
-        <circle cx={head[0]} cy={head[1]} r={18} fill={p.accent} />
-      </Cam>
-      {(() => { const ft = fitTitle(title, 96, 860, { family: SERIF }, 0.6); return ft.lines.map((l, i) => <text key={`tt${i}`} x={90} y={150 + i * ft.size * 1.1} fontFamily={SERIF} fontSize={ft.size} fill={p.ink} opacity={ramp(t, 0, 0.5)}>{l}</text>); })()}
-      <line x1={90} x2={90 + 360 * ramp(t, 0.2, 0.6)} y1={185} y2={185} stroke={p.accent} strokeWidth={6} />
-      <Grain id="ms-g" seed={2} op={0.1} freq={0.7} />
-    </Stage>
-  );
-};
-
-const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', 'IN-AP', 'IN-KA', 'IN-TN', 'IN-KL'], values = [5, 4, 9, 8, 3], title = 'Southern states', label = 'per state' }) => {
-  const t = useT(at), p = usePalette(MAP_STORY, palette);
-  const map = MAPS.india, [, , vw, vh] = map.viewBox;
-  const s = (H * 0.92) / vh, ox = W * 0.66 - (vw * s) / 2, oy = H * 0.04;
-  const max = Math.max(...values, 1);
-  // focus on the named regions: the camera pushes towards their middle
-  const boxes = items.map((id) => map.regions.find((r) => r.id === id)).filter((r): r is NonNullable<typeof r> => !!r);
-  const mx = boxes.reduce((a, r) => a + r.bbox[0] + r.bbox[2] / 2, 0) / Math.max(1, boxes.length), my = boxes.reduce((a, r) => a + r.bbox[1] + r.bbox[3] / 2, 0) / Math.max(1, boxes.length);
-  const push = ramp(t, 0.2, 1.6, inOut);
-  return (
-    <Stage bg={p.ground}>
-      <Cam cx={lerp(W / 2, ox + mx * s, push)} cy={lerp(H / 2, oy + my * s, push)} zoom={lerp(1, 1.7, push)}>
-        <g transform={`translate(${ox} ${oy}) scale(${s})`}>
-          {map.regions.map((r) => { const i = items.indexOf(r.id); const on = i < 0 ? 0 : ramp(t, 1.2 + i * 0.45, 0.4);
-            return <path key={r.id} d={r.d} fill={i < 0 ? p.paper : `color-mix(in srgb, ${p.accent} ${Math.round(25 + 75 * (values[i] / max) * on)}%, ${p.paper})`} stroke={i < 0 ? p.dim : p.ink} strokeWidth={(i < 0 ? 1 : 2) / s * 1.5} />; })}
-          {boxes.map((r, i) => { const on = ramp(t, 1.4 + i * 0.45, 0.3);
-            return <text key={r.id} x={r.label[0]} y={r.label[1]} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={26 / s} fill={p.ink} stroke={p.paper} strokeWidth={3 / s} paintOrder="stroke" opacity={on}>{values[i]}</text>; })}
-        </g>
-      </Cam>
-      <g transform="translate(90 150)">
-        <text fontFamily={SERIF} fontSize={96} fill={p.ink}>{title}</text>
-        {boxes.map((r, i) => { const on = ramp(t, 1.2 + i * 0.45, 0.4); const y = 120 + i * 112;
-          return <g key={r.id} opacity={on}><rect x={0} y={y} width={360 * (values[i] / max) * on} height={52} fill={p.accent} />
-            <text x={0} y={y - 10} fontFamily={INTER} fontWeight={600} fontSize={40} fill={p.ink}>{`${r.name.en}`}</text>
-            <text x={370 * (values[i] / max) * on + 16} y={y + 40} fontFamily={MONO} fontWeight={700} fontSize={46} fill={p.ink}>{values[i]}</text></g>; })}
-        <text y={160 + boxes.length * 112} fontFamily={INTER} fontStyle="italic" fontSize={40} fill={p.dim}>{label}</text>
-      </g>
-      <Grain id="rf-g" seed={4} op={0.1} freq={0.7} />
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ Metro Map
 export const METRO_MAP: Look = { id: 'metro-map', title: 'Metro Map', fonts: { display: INTER, text: INTER, mono: MONO },
@@ -520,7 +455,5 @@ export const WHERE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'orbit-view/time-rings': TimeRings,
   'orbit-view/colour-returns': ColourReturns,
   'orbit-view/imagery-dive': ImageryDive,
-  'map-story/route-draw': RouteDraw,
-  'map-story/region-fill': RegionFill,
 };
 void Grain; void Vignette; void easeOut; void rnd;

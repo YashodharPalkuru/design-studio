@@ -5,7 +5,9 @@
 // same camera, beside what it names, never on it.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W, H, FitLines, clamp, easeOut, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { W, H, FitLines, clamp, easeOut, fitTitle, inOut, lerp, ramp, useT, usePalette, type SceneProps } from './shared.tsx';
+import { MAPS } from '../maps/index.ts';
+import { project as projectMap } from '../maps/projection.ts';
 import { MAP_STORY } from './where.tsx';
 import { WORLD_LAND } from './data/world-land.ts';
 import { JACKSBORO, SALISH } from './data/relief.ts';
@@ -326,7 +328,127 @@ const Pillars: React.FC<SceneProps> = ({ palette, at = 0, items = ['Victoria', '
   );
 };
 
+
+// ---------------------------------------------------------------- the India board: route-draw and region-fill
+// India from Natural Earth (public domain, India's own outline), laid as a lit board on the same dark sea and tilted
+// toward the horizon like the relief scenes: no invented terrain, only the real boundaries, a pale shallow-water rim on
+// the coast and a soft shadow under the land. The data layer (the route, the filled states) is the only thing that
+// glows; type is a 2D overlay placed through the board's camera, beside what it names.
+const CITIES: Record<string, [number, number]> = { Delhi: [77.21, 28.61], Mumbai: [72.88, 19.08], Hyderabad: [78.48, 17.39], Bengaluru: [77.59, 12.97], Chennai: [80.27, 13.08], Kolkata: [88.36, 22.57], Pune: [73.86, 18.52] };
+const PERS = 1600;
+type Board = { cx: number; cy: number; z: number; tilt: number };
+/** Where a point of the board (screen units before the tilt) lands on screen, matching the CSS transform below. */
+const onBoard = (b: Board, x: number, y: number): [number, number] => {
+  const dx = (x - b.cx) * b.z, dy = (y - b.cy) * b.z, a = b.tilt * RAD, f = PERS / (PERS - dy * Math.sin(a));
+  return [W / 2 + dx * f, H / 2 + dy * Math.cos(a) * f];
+};
+const IndiaBoard: React.FC<{ b: Board; ox: number; oy: number; s: number; children?: React.ReactNode; fill?: (id: string) => string | null }> = ({ b, ox, oy, s, children, fill }) => {
+  const map = MAPS.india;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 70%, ${C.seaShallow} 0%, ${C.seaDeep} 62%, #081620 100%)`, perspective: `${PERS}px`, perspectiveOrigin: '50% 50%' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${W / 2}px ${H / 2}px`, transform: `rotateX(${b.tilt}deg) scale(${b.z}) translate(${W / 2 - b.cx}px, ${H / 2 - b.cy}px)` }}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+          <defs>
+            <linearGradient id="ib-land" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor={LAND[2]} /><stop offset="1" stopColor="#cdb487" /></linearGradient>
+            <filter id="ib-shadow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14" /></filter>
+            <GlowDefs id="ib-glow" />
+          </defs>
+          <g transform={`translate(${ox} ${oy}) scale(${s})`}>
+            {map.context.map((c) => <path key={c.id} d={c.d} fill={LAND[0]} opacity={0.55} stroke={C.seaType} strokeOpacity={0.25} strokeWidth={1.5 / s} />)}
+            {map.outline && <path d={map.outline} fill="#000" opacity={0.45} transform={`translate(${6 / s * 1.5} ${14 / s * 1.5})`} filter="url(#ib-shadow)" />}
+            {map.outline && <path d={map.outline} fill="none" stroke={C.seaType} strokeOpacity={0.3} strokeWidth={16 / s} strokeLinejoin="round" />}
+            {map.regions.map((r) => { const f = fill?.(r.id); return <path key={r.id} d={r.d} fill={f ?? 'url(#ib-land)'} stroke={C.landInk} strokeOpacity={f ? 0.8 : 0.3} strokeWidth={(f ? 2.2 : 1.3) / s} strokeLinejoin="round" />; })}
+            {map.outline && <path d={map.outline} fill="none" stroke={C.landInk} strokeWidth={3 / s} strokeLinejoin="round" />}
+          </g>
+          {children}
+        </svg>
+      </div>
+      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${FOG} 0%, rgba(42,54,64,0) 26%)` }} />
+    </AbsoluteFill>
+  );
+};
+const BOARD_CREDIT = "BOUNDARIES NATURAL EARTH · INDIA'S OUTLINE";
+
+const RouteDraw: React.FC<SceneProps> = ({ palette, at = 0, items = ['Delhi', 'Hyderabad', 'Bengaluru', 'Chennai'], title = 'The route' }) => {
+  const t = useT(at); usePalette(MAP_STORY, palette);
+  const map = MAPS.india, [, , vw, vh] = map.viewBox;
+  const s = (H * 0.92) / vh, ox = W * 0.66 - (vw * s) / 2, oy = H * 0.05;
+  const pts = items.map((c) => { const ll = CITIES[c] ?? [78, 20]; const [x, y] = projectMap(map, ll[0], ll[1]); return [ox + x * s, oy + y * s] as [number, number]; });
+  const legs = Math.max(1, pts.length - 1), per = 1.2, u = clamp((t - 0.6) / (legs * per));
+  const k = Math.min(legs - 1, Math.floor(u * legs)), f = u * legs - k;
+  const head: [number, number] = pts.length < 2 ? pts[0] : u >= 1 ? pts[legs] : [lerp(pts[k][0], pts[k + 1][0], inOut(f)), lerp(pts[k][1], pts[k + 1][1], inOut(f))];
+  let d = `M ${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i <= Math.min(legs, k + (u >= 1 ? 1 : 0)); i++) d += ` L ${pts[i][0]} ${pts[i][1]}`; d += ` L ${head[0]} ${head[1]}`;
+  // the board settles from a steeper, closer view and the camera leans after the head of the route
+  const settle = ramp(t, 0, 2.2, inOut);
+  const b: Board = { cx: lerp(W * 0.6, head[0], 0.3), cy: lerp(H / 2, head[1], 0.35) + 40, z: lerp(1.32, 1.18, settle) + 0.04 * ramp(t, 2, 4), tilt: lerp(36, 26, settle) };
+  return (
+    <AbsoluteFill>
+      <IndiaBoard b={b} ox={ox} oy={oy} s={s}>
+        <DataLine d={d} id="ib-glow" w={9} op={ramp(t, 0.5, 0.3)} />
+        {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3) : ramp(t, 0.6 + i * per - 0.05, 0.3);
+          return <g key={i} opacity={on}><circle cx={x} cy={y} r={13} fill={C.core} stroke={C.landInk} strokeWidth={4} /><circle cx={x} cy={y} r={26 * on} fill="none" stroke={C.landInk} strokeWidth={3} /></g>; })}
+        <circle cx={head[0]} cy={head[1]} r={16} fill={C.core} opacity={ramp(t, 0.5, 0.3)} />
+      </IndiaBoard>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        {pts.map(([x, y], i) => { const on = i === 0 ? ramp(t, 0.2, 0.3) : ramp(t, 0.6 + i * per - 0.05, 0.3), [sx, sy] = onBoard(b, x, y);
+          const left = pts.some(([qx, qy], j) => j !== i && qx > x && qx - x < 300 && Math.abs(qy - y) < 70);
+          // a light name with a dark halo reads on the land and on the sea alike
+          return <text key={i} x={left ? sx - 40 : sx + 40} y={sy + 17} textAnchor={left ? 'end' : 'start'} fontFamily={COND} fontWeight={700} fontSize={50} letterSpacing={solid(items[i], '0.04em')} fill="#fff5e4" stroke="#14202a" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" opacity={on}>{items[i]}</text>; })}
+        <Scrim h={360} op={0.55} />
+        {(() => { const ft = fitTitle(title, 64, 600, { family: COND, weight: 600 }, 0.7);
+          return <g opacity={ramp(t, 0.2, 0.5)} transform="translate(110 150)">
+            {ft.lines.map((l, i) => <text key={i} y={i * ft.size * 1.1} fontFamily={COND} fontWeight={600} fontSize={ft.size} letterSpacing={solid(l, '0.06em')} fill="#f6f1e7">{l}</text>)}
+            <text y={(ft.lines.length - 1) * ft.size * 1.1 + 62} fontFamily={COND} fontWeight={500} fontSize={40} letterSpacing="0.12em" fill={C.core}>{`ROUTE · ${pts.length} STOPS`}</text>
+          </g>; })()}
+        <Credit text={BOARD_CREDIT} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+const RegionFill: React.FC<SceneProps> = ({ palette, at = 0, items = ['IN-TG', 'IN-AP', 'IN-KA', 'IN-TN', 'IN-KL'], values = [5, 4, 9, 8, 3], title = 'Southern states', label = 'per state' }) => {
+  const t = useT(at); usePalette(MAP_STORY, palette);
+  const map = MAPS.india, [, , vw, vh] = map.viewBox;
+  const s = (H * 0.92) / vh, ox = W * 0.66 - (vw * s) / 2, oy = H * 0.04;
+  const max = Math.max(...values, 1);
+  const boxes = items.map((id) => map.regions.find((r) => r.id === id)).filter((r): r is NonNullable<typeof r> => !!r);
+  const mx = boxes.reduce((a, r) => a + r.bbox[0] + r.bbox[2] / 2, 0) / Math.max(1, boxes.length), my = boxes.reduce((a, r) => a + r.bbox[1] + r.bbox[3] / 2, 0) / Math.max(1, boxes.length);
+  // the camera pushes toward the named states and the board tips toward the horizon as it does
+  const push = ramp(t, 0.2, 1.6, inOut);
+  const b: Board = { cx: lerp(W * 0.58, ox + mx * s - 120, push), cy: lerp(H / 2, oy + my * s + 60, push), z: lerp(1.0, 1.6, push) + 0.03 * ramp(t, 2, 4), tilt: lerp(18, 32, push) };
+  const share = (i: number) => (values[i] ?? 0) / max, on = (i: number) => ramp(t, 1.2 + i * 0.45, 0.4);
+  const mix = (v: number) => `color-mix(in srgb, ${C.data} ${Math.round(30 + 70 * v)}%, ${LAND[2]})`;
+  return (
+    <AbsoluteFill>
+      <IndiaBoard b={b} ox={ox} oy={oy} s={s} fill={(id) => { const i = items.indexOf(id); return i < 0 || on(i) <= 0 ? null : mix(share(i) * on(i)); }}>
+        <g transform={`translate(${ox} ${oy}) scale(${s})`} filter="url(#ib-glow)">
+          {boxes.map((r, i) => <path key={r.id} d={r.d} fill="none" stroke={C.data} strokeWidth={3 / s} opacity={on(i) * (0.4 + 0.6 * share(i))} />)}
+        </g>
+      </IndiaBoard>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        {boxes.map((r, i) => { const [sx, sy] = onBoard(b, ox + r.label[0] * s, oy + r.label[1] * s);
+          return <text key={r.id} x={sx} y={sy + 18} textAnchor="middle" fontFamily={COND} fontWeight={700} fontSize={54} fill={C.landInk} stroke="#f6ead2" strokeWidth={6} paintOrder="stroke" opacity={ramp(t, 1.4 + i * 0.45, 0.3)}>{values[i]}</text>; })}
+        <defs><linearGradient id="rf-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#0b1218" stopOpacity={0.75} /><stop offset="1" stopColor="#0b1218" stopOpacity={0} /></linearGradient></defs>
+        <rect width={820} height={H} fill="url(#rf-side)" />
+        {(() => { const ft = fitTitle(title, 64, 640, { family: COND, weight: 600 }, 0.7), y0 = 150 + (ft.lines.length - 1) * ft.size * 1.1;
+          return <g transform="translate(110 150)">
+            {ft.lines.map((l, i) => <text key={i} y={i * ft.size * 1.1} fontFamily={COND} fontWeight={600} fontSize={ft.size} letterSpacing={solid(l, '0.06em')} fill="#f6f1e7" opacity={ramp(t, 0.2, 0.5)}>{l}</text>)}
+            <text y={y0 - 150 + 62} fontFamily={COND} fontWeight={500} fontSize={40} letterSpacing={solid(label, '0.12em')} fill={C.core} opacity={ramp(t, 0.4, 0.5)}>{label.toUpperCase()}</text>
+            {boxes.map((r, i) => { const y = y0 - 150 + 170 + i * 118, nm = Math.max(40, fit(r.name.en, 44, 560));
+              return <g key={r.id} opacity={on(i)}>
+                <text x={0} y={y - 14} fontFamily={COND} fontWeight={600} fontSize={nm} fill="#f3efe6">{r.name.en}</text>
+                <path d={`M 0 ${y} h ${380 * share(i) * on(i)} v 44 h ${-380 * share(i) * on(i)} Z`} fill={C.data} />
+                <text x={380 * share(i) * on(i) + 18} y={y + 38} fontFamily={COND} fontWeight={700} fontSize={46} fill={C.core}>{values[i]}</text></g>; })}
+          </g>; })()}
+        <Credit text={BOARD_CREDIT} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const MAP_STORY_COMPONENTS: Record<string, React.FC<SceneProps>> = {
+  'map-story/route-draw': RouteDraw,
+  'map-story/region-fill': RegionFill,
   'map-story/orbit-dive': OrbitDive,
   'map-story/line-ignites': LineIgnites,
   'map-story/cut-open': CutOpen,
