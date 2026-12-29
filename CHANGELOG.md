@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.39 (2026-12-29)
+
+@studio/video-core 0.33.39.
+
+Also released: @studio/video-math 0.33.39, @studio/video-geo 0.33.39.
+
+### Changed
+- Dark Report rewrite-time port comes alive; motion-echo load pulse
+
 ## video 0.33.38 (2026-12-29)
 
 @studio/video-core 0.33.38.
