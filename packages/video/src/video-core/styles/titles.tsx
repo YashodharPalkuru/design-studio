@@ -425,6 +425,16 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
         </g>; })}
       {/* the knife: an 8 px line in the signal red, across the held row at its midline, left to right in a quarter second */}
       {t >= 1.5 && squash > 0 && (() => { const mid = y0 + cut * rh + rh / 2; return <rect x={x0 - 30} y={mid - 4} width={(x1 - x0 + 60) * knife} height={8} fill={p.accent} />; })()}
+      {/* the count as the poster's big figure in the empty column: the old number slides up out of its box as the row is
+          cut and the new one rises in red, set huge on the grid so the left page carries the change */}
+      {(() => { const sw = ramp(t, 2.25, 0.45, inOut), fs = Math.min(520, gw * 3.6), by = H - 190, bx = gw * 0.5 - fs * 0.04;
+        return <g opacity={ramp(t, 0.5, 0.4)}>
+          <defs><clipPath id="sg-kd-num"><rect x={0} y={by - fs * 0.76} width={gw * 4.6} height={fs * 0.78} /></clipPath></defs>
+          <g clipPath="url(#sg-kd-num)" fontFamily={GROT} fontWeight={700} fontSize={fs} letterSpacing={-fs * 0.05}>
+            <text x={bx} y={by - sw * fs * 0.8} fill={p.ink}>{n}</text>
+            {sw > 0 && <text x={bx} y={by + (1 - sw) * fs * 0.8} fill={p.accent}>{n - 1}</text>}
+          </g>
+        </g>; })()}
       <g fontFamily={MONO} fontWeight={700} fontSize={40} opacity={ramp(t, 0.6, 0.3)}>
         <text x={gw * 0.5} y={H - 90} fill={gone ? p.accent : p.ink}>{`${left} OF ${n}`}</text>
         <rect x={gw * 0.5} y={H - 150} width={gw * 3.2} height={6} fill={gone ? p.accent : p.ink} />
