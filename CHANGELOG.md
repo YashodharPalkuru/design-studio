@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.41 (2026-12-29)
+
+@studio/video-core 0.33.41.
+
+Also released: @studio/video-math 0.33.41, @studio/video-geo 0.33.41.
+
+### Changed
+- Pixel Diorama shadows-swing keeps moving after the lamp is lit
+
 ## video 0.33.40 (2026-12-29)
 
 @studio/video-core 0.33.40.
