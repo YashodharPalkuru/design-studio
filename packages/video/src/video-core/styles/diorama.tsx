@@ -317,7 +317,9 @@ const LightsOneByOne: React.FC<SceneProps> = ({ at: a = 0, sub = 'One by one, th
 
 /** shadows-swing: a lamp is lit at the tulasi planter; every shadow swings from the moon's direction to the lamp. */
 const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub = 'Light the lamp before the moon rises.' }) => {
-  const t = useT(a), az = lerp(172, 182, inOut(t / 5.5)), lamp = clamp((t - 1.5) / 0.35);
+  const t = useT(a), az = lerp(172, 182, inOut(t / 5.5)) + 14 * ramp(t, 3.2, 4.3, inOut), lamp = clamp((t - 1.5) / 0.35);
+  // once the lamp is lit the kid edges in to look, so the family's shadows keep swinging as the camera keeps circling
+  const peek = ramp(t, 3.6, 1.6, inOut);
   return (
     <Set bg="#141c30" focus={0.5} blur={5} overlay={<Dialogue name={label} text={sub} t={t} at={2.2} dur={1.8} />}>
       {/* the camera comes in as the match is struck: a slow push and a slight crane down to the lamp's height, so the
@@ -330,7 +332,11 @@ const ShadowsSwing: React.FC<SceneProps> = ({ at: a = 0, label = 'Lakshmi', sub 
       <Practical pos={[-2.4, 1.05, 0.5]} level={lamp * 1.15} t={t} shadow range={9} />
       <Sprite tex={fig('hero', HERO, 0)} pos={[-1.5, 0, 0.6]} h={2.1} yaw={yawOf(az)} lift={0.025 * Math.max(0, Math.sin(t * 2.6))} />
       <Sprite tex={fig('amma', AMMA, 0)} pos={[-3.5, 0, 1.4]} h={2.2} yaw={yawOf(az)} lift={0.02 * Math.max(0, Math.sin(t * 2.2 + 1.3))} />
-      <Sprite tex={fig('kid', KID, 0)} pos={[-3.1, 0, 0.3]} h={1.5} yaw={yawOf(az)} lift={0.04 * Math.max(0, Math.sin(t * 3.4 + 0.5))} />
+      <Sprite tex={fig('kid', KID, 0)} pos={[lerp(-3.1, -2.85, peek), 0, lerp(0.3, 0.55, peek)]} h={1.5} yaw={yawOf(az)} lift={0.04 * Math.max(0, Math.sin(t * 3.4 + 0.5)) + 0.05 * Math.max(0, Math.sin(t * 9)) * (peek > 0 && peek < 1 ? 1 : 0)} />
+      {/* moths find the flame: three specks circle it, each on its own wobbling orbit */}
+      {lamp > 0.5 && [0, 1, 2].map((k) => { const w = t * (2.2 + k * 0.6) + k * 2.1, r = 0.32 + 0.1 * Math.sin(t * 1.3 + k);
+        return <mesh key={k} position={[-2.4 + Math.cos(w) * r, 1.3 + 0.12 * Math.sin(t * 3 + k * 1.7) + k * 0.06, 0.5 + Math.sin(w) * r]}>
+          <boxGeometry args={[0.05, 0.05, 0.05]} /><meshBasicMaterial color="#ffe6b0" transparent opacity={0.9 * clamp((t - 1.85) / 0.5)} /></mesh>; })}
     </Set>
   );
 };
