@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.46 (2026-12-30)
+
+@studio/video-core 0.33.46.
+
+Also released: @studio/video-math 0.33.46, @studio/video-geo 0.33.46.
+
+### Changed
+- Orbit View time-rings replays the shrinking shore
+
 ## video 0.33.45 (2026-12-30)
 
 @studio/video-core 0.33.45.
