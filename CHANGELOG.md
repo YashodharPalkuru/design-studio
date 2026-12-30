@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.59 (2026-12-31)
+
+@studio/video-core 0.33.59.
+
+Also released: @studio/video-math 0.33.59, @studio/video-geo 0.33.59.
+
+### Changed
+- Print Scroll: lit lamps drift downstream in one-red-waking
+
 ## video 0.33.58 (2026-12-31)
 
 @studio/video-core 0.33.58.
