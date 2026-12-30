@@ -6,6 +6,7 @@
 //   one-red-waking    a held riverbank: red lamps wake one by one, far to near; the count carved on a board
 //   printed-again     a locked frame of one place; the top print peels from the corner onto the next year's print
 //   type-in-the-sky   the camera tilts up and the title is cut into an ink block in the sky, chips at the knife
+//   paper-scroll      one glide along the river past a row of numbered boards, each carved as the camera slows to it
 import React from 'react';
 import { W, H, Stage, clamp, easeOut, fitTitle, inOut, lerp, ramp, rnd, useT, usePalette, type SceneProps } from './shared.tsx';
 import { PRINT_SCROLL } from './titles.tsx';
@@ -447,8 +448,32 @@ const TypeInTheSky: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Rive
   );
 };
 
+/** Paper scroll: a chain of steps carried by one glide along the river. Each step is a board planted on the bank,
+ *  carved as the camera slows to it, numbered like a print in a series; the red boat sails on ahead the whole way. */
+const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock in orbit', 'A signal at light speed', 'A delay you can measure', 'A position, to metres'] }) => {
+  const t = useT(at), k = inksOf(palette), n = clamp(items.length, 1, 5), gap = 1150, sx = 520, fg = 1.35;
+  // the glide eases from board to board and slows into a hold on each one (moves at 1.2 s, then every 1.3 s)
+  const leg = (i: number) => inOut(clamp((t - (1.2 + (i - 1) * 1.3)) / 0.8));
+  const pos = Array.from({ length: n - 1 }, (_, i) => leg(i + 1)).reduce((a, b) => a + b, 0);
+  // the boards stand in the foreground layer (it moves 1.35x the camera), so the camera only travels gap/1.35 per
+  // step; a slow drift on top keeps a held board sliding gently left
+  const camX = pos * gap / fg + 24 * t - 40;
+  // the step is broken onto lines here with a margin, since the board's own fit can measure before the serif loads
+  // and let a line run past its edge; each line then fits the board whole
+  const stepLines = (it: string) => { const f = fitTitle(it, 64, (640 - 56) * 0.84, { family: SERIF, weight: 700 }, 1); return f.lines.map((text) => ({ text, size: f.size })); };
+  const arrive = (i: number) => (i === 0 ? 0.5 : 1.2 + (i - 1) * 1.3 + 0.5);
+  const boards = items.slice(0, n).map((it, i) => <Board key={i} k={k} id={`pss-b${i}`} x={sx + i * gap} sx={sx} y={400} w={640}
+    lines={[{ text: String(i + 1).padStart(2, '0'), size: 44 }, ...stepLines(it)]} u={ramp(t, arrive(i), 0.7, (u) => u)} post={420} />);
+  return (
+    <Stage bg={k.ink}>
+      <Valley k={k} t={t} id="pss" camX={camX} horizon={500} dense={0.5} seed={13} houses={6} boat={{ x: 1150 + camX * 0.62 + t * 30, y: 800, s: 1.3 }} extraFg={<g>{boards}</g>} />
+    </Stage>
+  );
+};
+
 export const PRINT_SCROLL_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'print-scroll/sky-carved-open': SkyCarvedOpen,
+  'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/one-red-waking': OneRedWaking,
   'print-scroll/printed-again': PrintedAgain,
   'print-scroll/type-in-the-sky': TypeInTheSky,

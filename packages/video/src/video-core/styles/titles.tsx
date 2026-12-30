@@ -250,36 +250,6 @@ export const SILHOUETTE_BEAT: Look = { id: 'silhouette-beat', title: 'Silhouette
 export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey', fonts: { display: SERIF, text: INTER, mono: MONO },
   palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#16171b', paper: '#ede5cd', accent: '#c4332b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
 
-const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock in orbit', 'A signal at light speed', 'A delay you can measure', 'A position, to metres'] }) => {
-  const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
-  const gap = 1900, span = gap * (items.length - 1);
-  const x = lerp(0, span, inOut(clamp((t - 0.2) / (items.length * 1.4))));
-  return (
-    <Stage bg={p.ground}>
-      <defs><pattern id="ps-dot" width={10} height={10} patternUnits="userSpaceOnUse"><circle cx={5} cy={5} r={2.4} fill={p.ink} /></pattern></defs>
-      <Cam cx={W / 2 + x} cy={H / 2} zoom={1}>
-        <rect x={-200} y={70} width={span + W + 400} height={H - 140} fill={p.paper} />
-        <line x1={-200} x2={span + W + 200} y1={H - 150} y2={H - 150} stroke={p.ink} strokeWidth={3} />
-        <line x1={-200} x2={span + W + 200} y1={150} y2={150} stroke={p.ink} strokeWidth={3} />
-        {items.map((it, i) => {
-          const cx = W / 2 + i * gap;
-          return (
-            <g key={i}>
-              <circle cx={cx - 420} cy={H / 2} r={300} fill="url(#ps-dot)" opacity={0.5} />
-              <circle cx={cx - 420} cy={H / 2} r={300} fill="none" stroke={p.ink} strokeWidth={5} />
-              <path d={`M ${cx - 620} ${H / 2 + 40} Q ${cx - 420} ${H / 2 - 260} ${cx - 220} ${H / 2 + 40}`} stroke={p.accent} strokeWidth={14} fill="none" />
-              <text x={cx} y={H / 2 - 110} fontFamily={MONO} fontSize={40} fill={p.accent}>{`0${i + 1}`}</text>
-              <text x={cx} y={H / 2 + 10} fontFamily={SERIF} fontSize={120} fill={p.ink}>{it.split(' ').slice(0, 2).join(' ')}</text>
-              <text x={cx} y={H / 2 + 140} fontFamily={SERIF} fontSize={120} fill={p.ink}>{it.split(' ').slice(2).join(' ')}</text>
-              {i < items.length - 1 && <line x1={cx + 700} x2={cx + 1150} y1={H / 2} y2={H / 2} stroke={p.ink} strokeWidth={5} strokeDasharray="4 18" strokeLinecap="round" />}
-            </g>
-          );
-        })}
-      </Cam>
-      <Grain id="ps-g" seed={3} op={0.1} freq={0.6} />
-    </Stage>
-  );
-};
 
 const PressReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Time is the measurement', sub = 'Position is the answer' }) => {
   const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
@@ -526,7 +496,6 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'swiss-grid/programme': Programme,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
-  'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/press-reveal': PressReveal,
   'neon-sign/neon-wires': NeonWires,
 };
