@@ -260,7 +260,7 @@ const bullockCart = (c: Ctx, R: Rand, x: number, y: number, s: number, step = 0)
   region(c, R, ellipse(wx, wy, s * 0.04, s * 0.04), [wx - 9, wy - 9, wx + 9, wy + 9], () => hex('#3a2a1e'), { size: 4 });
 };
 
-type PersonOpts = { kind: 'saree' | 'dhoti' | 'kid'; pose: 'stand' | 'walk' | 'carry' | 'bend' | 'sit' | 'tell' | 'back'; cloth: RGB; cloth2?: RGB; skin?: RGB; hair?: RGB; face?: 1 | -1 };
+type PersonOpts = { kind: 'saree' | 'dhoti' | 'kid'; pose: 'stand' | 'walk' | 'carry' | 'bend' | 'sit' | 'tell' | 'back'; cloth: RGB; cloth2?: RGB; skin?: RGB; hair?: RGB; face?: 1 | -1; /** 'tell': the raised hand's swing, -1..1 (0 = upright) */ gesture?: number; /** head tilt, radians */ nod?: number };
 /** A person at (x, y) = feet (or seat), height h: a readable silhouette with a few painted dabs of light. */
 const person = (c: Ctx, R: Rand, x: number, y: number, h: number, o: PersonOpts) => {
   const skin = o.skin ?? C.skin, hair = o.hair ?? C.hair, cloth = o.cloth, cloth2 = o.cloth2 ?? val(cloth, 0.7), sz = Math.max(2.2, h * 0.035);
@@ -302,14 +302,20 @@ const person = (c: Ctx, R: Rand, x: number, y: number, h: number, o: PersonOpts)
     region(c, R, ellipse(x - h * 0.07, y - h * 0.22, h * 0.035, h * 0.028), [x - h * 0.11, y - h * 0.26, x - h * 0.03, y - h * 0.19], () => C.skinLit, { size: sz * 0.6 });
     if (o.pose === 'tell') {
       limb([[x + h * 0.12, y - h * 0.5], [x + h * 0.26, y - h * 0.4]], h * 0.055, skin);
-      limb([[x + h * 0.26, y - h * 0.4], [x + h * 0.29, y - h * 0.58]], h * 0.05, skin);
-      region(c, R, ellipse(x + h * 0.29, y - h * 0.63, h * 0.038, h * 0.05), [x + h * 0.25, y - h * 0.69, x + h * 0.34, y - h * 0.57], lit(C.skinLit), { size: sz * 0.5, dir: Math.PI / 2 });
-      for (let k = 0; k < 4; k++) stroke(c, R, x + h * (0.27 + k * 0.014), y - h * 0.685, -Math.PI / 2, h * 0.04, h * 0.012, C.skinLit, { ridge: 0.3, bristles: 0 });
+      // the forearm swings about the elbow as she speaks (gesture), the open hand following it
+      const ga = (o.gesture ?? 0) * 0.55, ex = x + h * 0.26, ey = y - h * 0.4, rot = (dx: number, dy: number): [number, number] => [ex + (dx * Math.cos(ga) - dy * Math.sin(ga)) * h, ey + (dx * Math.sin(ga) + dy * Math.cos(ga)) * h];
+      const [wx, wy] = rot(0.03, -0.18), [hx2, hy2] = rot(0.03, -0.23);
+      limb([[ex, ey], [wx, wy]], h * 0.05, skin);
+      c.save(); c.translate(hx2, hy2); c.rotate(ga); c.translate(-hx2, -hy2);
+      region(c, R, ellipse(hx2, hy2, h * 0.038, h * 0.05), [hx2 - h * 0.05, hy2 - h * 0.06, hx2 + h * 0.05, hy2 + h * 0.06], lit(C.skinLit), { size: sz * 0.5, dir: Math.PI / 2 });
+      for (let k = 0; k < 4; k++) stroke(c, R, hx2 - h * 0.02 + k * h * 0.014, hy2 - h * 0.055, -Math.PI / 2, h * 0.04, h * 0.012, C.skinLit, { ridge: 0.3, bristles: 0 });
+      c.restore();
       stroke(c, R, x + h * 0.27, y - h * 0.45, 0.2, h * 0.05, h * 0.02, C.gold, { ridge: 0.5, bristles: 0 }); // bangles
     } else limb([[x + h * 0.12, y - h * 0.5], [x + h * 0.2, y - h * 0.32], [x + h * 0.08, y - h * 0.22]], h * 0.05, skin);
     // neck and head: face with a shadow side, eyes, a bindi; hair pulled back to a bun behind
     region(c, R, rect(x - h * 0.03, y - h * 0.61, h * 0.06, h * 0.06), [x - h * 0.04, y - h * 0.62, x + h * 0.04, y - h * 0.55], () => val(skin, 0.85), { size: sz * 0.6 });
     const hr = h * 0.085, hx = x, hy = y - h * 0.7;
+    if (o.nod) { c.save(); c.translate(hx, hy + hr); c.rotate(o.nod); c.translate(-hx, -hy - hr); }
     region(c, R, ellipse(hx + hr * 0.55, hy - hr * 0.25, hr * 0.5, hr * 0.45), [hx, hy - hr, hx + hr * 1.1, hy + hr * 0.3], () => hair, { size: sz * 0.6 });
     region(c, R, ellipse(hx, hy, hr * 0.8, hr), [hx - hr, hy - hr, hx + hr, hy + hr], lit(skin), { size: sz * 0.55, dir: Math.PI / 2 });
     const hp = new Path2D(); hp.ellipse(hx, hy - hr * 0.45, hr * 0.86, hr * 0.62, 0, Math.PI * 1.02, Math.PI * 1.98); hp.closePath();
@@ -320,6 +326,7 @@ const person = (c: Ctx, R: Rand, x: number, y: number, h: number, o: PersonOpts)
       stroke(c, R, hx + hr * 0.12, hy + hr * 0.2, Math.PI / 2, hr * 0.3, hr * 0.12, val(skin, 0.75), { ridge: 0.2, bristles: 0 });
       stroke(c, R, hx, hy + hr * 0.55, 0, hr * 0.35, hr * 0.08, hex('#6a3a2c'), { ridge: 0, bristles: 0 });
     }
+    if (o.nod) c.restore();
     return;
   }
   const bend = o.pose === 'bend';
@@ -549,7 +556,6 @@ const paintNightLit = (c: Ctx) => {
   region(c, R, plat, [420, 770, 1500, 860], (x, y) => mix(C.stoneLit, C.stone, (y - 780) / 80 + clamp((x - 960) / 1000) * 0.3), { size: 9, dir: 0 });
   region(c, R, rect(440, 760, 1040, 22), [440, 760, 1480, 782], () => C.stoneLit, { size: 7, dir: 0 });
   banyan(c, R, 760, 770, 1300, 900, { lit: hex('#b9a24a'), mid: hex('#6f6a32'), deep: hex('#2e301f'), bark: hex('#5a4030'), barkLit: hex('#b4865a') });
-  person(c, R, 1040, 770, 300, { kind: 'saree', pose: 'tell', cloth: hex('#2f6b55'), cloth2: hex('#8b2f3a'), hair: hex('#cfc8bf') });
   region(c, R, poly([[1170, 770], [1210, 770], [1200, 744], [1180, 744]]), [1168, 740, 1212, 772], () => C.gold, { size: 4, dir: Math.PI / 2 });
   region(c, R, ellipse(1190, 742, 26, 8), [1162, 732, 1218, 750], () => val(C.gold, 0.9), { size: 4, dir: 0 });
   const kids: [number, number, RGB][] = [[840, 960, hex('#c9473a')], [990, 985, hex('#3d6fa8')], [1140, 965, hex('#d9a63a')], [1290, 990, hex('#6b4f8a')]];
@@ -568,6 +574,13 @@ const paintNight = (lit: boolean) => (c: Ctx) => {
 let tmp: HTMLCanvasElement | null = null;
 const tmpCanvas = () => { if (!tmp) { tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; } return tmp; };
 
+/** Ammamma telling the story, painted each frame: her raised hand swings and turns on the beats of her telling and
+ *  her head nods with it, so the one person the scene is about is the one who moves. */
+const teller = (t: number) => (c: Ctx) => {
+  const beat = Math.sin(t * 2.1) * 0.7 + Math.sin(t * 3.7 + 1) * 0.3;
+  person(c, seeded(33), 1040, 770, 300, { kind: 'saree', pose: 'tell', cloth: hex('#2f6b55'), cloth2: hex('#8b2f3a'), hair: hex('#cfc8bf'), gesture: beat, nod: 0.06 * Math.sin(t * 2.1 + 0.6) });
+};
+
 const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma tells the story', sub = 'under the village banyan, after dark' }) => {
   const p = usePalette(PAINTED, palette), t = useT(at), S = 1.2;
   const grow = inOut((t - 0.1) / 2.6), flick = 1 + 0.04 * Math.sin(t * 13) + 0.03 * Math.sin(t * 7.3 + 1);
@@ -578,10 +591,12 @@ const RevealByLight: React.FC<SceneProps> = ({ palette, at = 0, title = 'Ammamma
       <Canvas draw={(c) => {
         const night = painting('night-dark', W, H, S, paintNight(false)), day = painting('night-lit', W, H, S, paintNight(true));
         const v = blit(c, night, S, W, H, cx, cy, zoom);
+        // in the dark she is graded as the moonlit picture is; in the lamp's ring she is painted in full colour
+        c.save(); c.filter = 'brightness(0.32) saturate(0.45)'; liveFigures(c, v, teller(t)); c.restore();
         const [lx, ly] = toScreen(v, 1190, 720), r = (190 + 520 * grow) * flick * zoom;
         if (r > 2) {
           const tc = tmpCanvas().getContext('2d', { willReadFrequently: true })!; tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, W, H);
-          blit(tc, day, S, W, H, cx, cy, zoom);
+          const vd = blit(tc, day, S, W, H, cx, cy, zoom); liveFigures(tc, vd, teller(t));
           tc.globalCompositeOperation = 'destination-in';
           const g = tc.createRadialGradient(lx, ly, 0, lx, ly, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.55, 'rgba(0,0,0,0.92)'); g.addColorStop(1, 'rgba(0,0,0,0)');
           tc.fillStyle = g; tc.fillRect(0, 0, W, H);
