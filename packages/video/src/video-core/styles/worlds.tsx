@@ -161,33 +161,6 @@ const Tone: React.FC<{ id: string; ink: string; size?: number; r?: number }> = (
   <defs><pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx={size / 2} cy={size / 2} r={size * r} fill={ink} /></pattern></defs>
 );
 
-const SpeedLinesHit: React.FC<SceneProps> = ({ palette, at = 0, title = 'IT WORKED', sub = 'BOOM' }) => {
-  const t = useT(at), p = usePalette(MANGA_ACTION, palette), t2 = stepped(t, 12);
-  const hit = ramp(t2, 0.4, 0.25, back), flash = clamp(1 - Math.abs(t2 - 0.4) * 6), shake = t2 > 0.4 && t2 < 0.9 ? (rnd(Math.floor(t2 * 12)) - 0.5) * 30 : 0;
-  return (
-    <Stage bg={p.ground}>
-      <Tone id="ma-tone" ink={p.ink} size={12} r={0.22} />
-      <g transform={`translate(${shake} ${shake * 0.6})`}>
-        <rect width={W} height={H} fill="url(#ma-tone)" opacity={0.35} />
-        <FocusLines cx={W / 2} cy={H / 2} r={lerp(900, 330, hit)} seed={Math.floor(t2 * 6)} ink={p.ink} />
-        {[...sub].length <= 12
-          ? <text x={W / 2 + 330} y={H / 2 - 210} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontStyle="italic" fontSize={fitTitle(sub, 220, 1120, { family: GROT, weight: 800, italic: true }, 0.3).size} fill={p.paper} stroke={p.ink} strokeWidth={14} paintOrder="stroke"
-              transform={`rotate(-12 ${W / 2 + 330} ${H / 2 - 210}) scale(1)`} opacity={ramp(t2, 0.25, 0.15)}>{sub}</text>
-          // a sentence is not a sound effect: it runs as a caption strip across the top
-          : (() => { const fs = fitTitle(sub, 64, 1640, { family: GROT, weight: 800 }, 1); return <g opacity={ramp(t2, 0.25, 0.15)}>
-              <rect x={100} y={70} width={W - 200} height={fs.lines.length * fs.size * 1.15 + 50} fill={p.paper} stroke={p.ink} strokeWidth={8} />
-              {fs.lines.map((l, i) => <text key={i} x={W / 2} y={95 + fs.size + i * fs.size * 1.15} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={fs.size} fill={p.ink}>{l}</text>)}
-            </g>; })()}
-        <g transform={`translate(${W / 2} ${H / 2 + 40}) rotate(-6) scale(${lerp(1.6, 1, hit)})`} opacity={clamp(hit * 2)}>
-          {(() => { const ft = fitTitle(title, 180, 1680, { family: GROT, weight: 800 }); return ft.lines.map((l, i) => <text key={i} y={(i - (ft.lines.length - 1)) * ft.size * 1.05} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={ft.size} fill={p.ink} stroke={p.paper} strokeWidth={22 * ft.size / 180} paintOrder="stroke">{l}</text>); })()}
-          <rect x={-420} y={40} width={840} height={22} fill={p.accent} transform={`scale(${ramp(t2, 0.8, 0.3)} 1)`} />
-        </g>
-      </g>
-      <rect width={W} height={H} fill="#fff" opacity={flash * 0.9} />
-      <rect x={20} y={20} width={W - 40} height={H - 40} fill="none" stroke={p.ink} strokeWidth={12} />
-    </Stage>
-  );
-};
 
 const PanelPage: React.FC<SceneProps> = ({ palette, at = 0, title = 'THE CHIP WAKES UP', items = ['Night. The lab is empty.', 'One switch...', 'Then — a billion!'] }) => {
   const t = useT(at), p = usePalette(MANGA_ACTION, palette), t2 = stepped(t, 12);
@@ -356,6 +329,5 @@ export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORA
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/size-ladder': ScaleLadder,
   'history-comic/panel-strip': withArt(PanelStrip),
-  'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
 };

@@ -400,9 +400,46 @@ const QuietPanel: React.FC<SceneProps> = ({ palette, at = 0, hero, images }) => 
   );
 };
 
+/** The hit: one wide panel. Her follow-through holds at the left while the red ball streaks along the speed lines into
+ *  a focus burst at the right; on the hit the page flashes ink, shakes, and the ball bursts in a red-toned impact
+ *  star with the sound effect slammed over it; the title slams in under it and the lines keep boiling. */
+const SpeedLinesHit: React.FC<SceneProps> = ({ palette, at = 0, title = 'IT WORKED', sub = 'BOOM', hero, images }) => {
+  // a short sub is the sound effect over the burst; a sentence is a narration box top right, the burst set lower
+  const t = useT(at), p = usePalette(MANGA_ACTION, palette), hit = 0.55, sfx = [...sub].length <= 12, ix = 1400, iy = sfx ? 380 : 470;
+  const fly = clamp(t / hit), bx = lerp(620, ix, easeOut(fly)), by = lerp(560, iy, easeOut(fly)), after = Math.max(0, t - hit);
+  const shake = after > 0 && after < 0.5 ? (rnd(boil(t) + 3) - 0.5) * 28 * (1 - after * 2) : 0;
+  const star = (r: number, n: number, k: number) => Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * Math.PI * 2 + k, rr = i % 2 ? r * 0.55 : r * (0.9 + rnd(i + boil(t)) * 0.25); return `${(ix + Math.cos(a) * rr).toFixed(1)},${(iy + Math.sin(a) * rr).toFixed(1)}`; }).join(' ');
+  const burst = back(clamp(after / 0.25));
+  return (
+    <Page p={p} push={1 + 0.03 * inOut(clamp(after / 3))} cx={W / 2 + shake} cy={H / 2 + shake * 0.6}>
+      <Panel id="slh" t={t} on={0} p={p} flash={false} pts={[[60, 60], [1860, 60], [1860, 1020], [60, 1020]]}>
+        <rect x={0} y={0} width={W} height={H} fill={p.paper} />
+        <rect x={0} y={0} width={W} height={H} fill="url(#ma-t1)" opacity={0.5} />
+        <Focus cx={ix} cy={iy} r={lerp(320, 170, burst)} t={t} p={p} n={150} R={2400} />
+        <Speed x={0} y={420} w={1500} h={420} a={-18} t={t} p={p} n={26} gap={60} />
+        <Ground y={1000} p={p} />
+        <Girl x={470} y={1000} h={900} pose={THROW[6]} p={p} id="slhg" hero={artFor(images, hero, 'follow')} />
+        {t < hit && <Ball x={bx} y={by} r={56} p={p} streak={420 * fly} spin={t * 900} />}
+        {after > 0 && <g>
+          <polygon points={star(260 * burst, 11, 0.2)} fill={p.ink} />
+          <polygon points={star(220 * burst, 11, 0.2)} fill="url(#ma-red)" stroke={p.ink} strokeWidth={6} strokeLinejoin="round" />
+          <polygon points={star(110 * burst, 9, 0.5)} fill={p.paper} stroke={p.ink} strokeWidth={5} strokeLinejoin="round" />
+          {/* bits of the ball flung off along the lines */}
+          {Array.from({ length: 7 }, (_, i) => { const a = -2.6 + i * 0.75, d = 140 + after * 520 * (0.7 + rnd(i) * 0.6); return <circle key={i} cx={ix + Math.cos(a) * d} cy={iy + Math.sin(a) * d + after * after * 260} r={10 + rnd(i * 3) * 10} fill={p.accent} stroke={p.ink} strokeWidth={4} opacity={clamp(1.6 - after)} />; })}
+        </g>}
+      </Panel>
+      {t >= hit && t - hit < 0.07 && <rect width={W} height={H} fill={p.ink} />}
+      {sfx ? <SlamFit text={sub} x={1180} y={180} big={200} max={640} t={t} on={hit + 0.05} p={p} rot={-10} />
+        : <Narr text={sub} x={1000} y={100} t={t} on={hit + 0.05} p={p} size={46} max={800} />}
+      <SlamFit text={title} x={920} y={840} big={170} max={860} t={t} on={hit + 0.5} p={p} rot={-6} />
+    </Page>
+  );
+};
+
 export const MANGA_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'manga-action/panel-burst': PanelBurst,
   'manga-action/anticipation-three': AnticipationThree,
   'manga-action/spread-merge': SpreadMerge,
   'manga-action/quiet-panel': QuietPanel,
+  'manga-action/speed-lines-hit': SpeedLinesHit,
 };
