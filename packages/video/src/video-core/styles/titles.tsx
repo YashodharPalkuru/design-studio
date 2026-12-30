@@ -423,6 +423,13 @@ const KnifeDelete: React.FC<SceneProps> = ({ palette, at = 0, title = 'What we c
           <text x={x0 + gw * 1.1} y={y + rh / 2 + ls * 0.36} fontFamily={GROT} fontWeight={700} fontSize={ls} letterSpacing={-1} fill={p.ink}>{r}</text>
           <line x1={x0} x2={x1} y1={y + rh} y2={y + rh} stroke={p.ink} strokeWidth={2} />
         </g>; })}
+      {/* the shorter flow is then walked: a red block steps down the rows that are left, one beat each, and the row it is
+          on is underlined in red, so the hold shows the new path being used rather than a finished list */}
+      {gone && t > 3.8 && (() => { const beat = 0.42, k = Math.floor((t - 3.8) / beat) % left, u = ramp((t - 3.8) % beat, 0, 0.18, inOut), y = y0 + k * rh;
+        return <g opacity={ramp(t, 3.8, 0.2)}>
+          <rect x={x0 - 44} y={y + rh / 2 - 14} width={28} height={28} fill={p.accent} />
+          <rect x={x0} y={y + rh - 4} width={(x1 - x0) * u} height={8} fill={p.accent} />
+        </g>; })()}
       {/* the knife: an 8 px line in the signal red, across the held row at its midline, left to right in a quarter second */}
       {t >= 1.5 && squash > 0 && (() => { const mid = y0 + cut * rh + rh / 2; return <rect x={x0 - 30} y={mid - 4} width={(x1 - x0 + 60) * knife} height={8} fill={p.accent} />; })()}
       {/* the count as the poster's big figure in the empty column: the old number slides up out of its box as the row is
