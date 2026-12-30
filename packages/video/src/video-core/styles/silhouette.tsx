@@ -160,10 +160,23 @@ const alive = (k: Pose, age: number, t: number, seed = 0): Pose => {
 };
 
 const dir = (deg: number) => { const r = (deg * Math.PI) / 180; return [Math.sin(r), Math.cos(r)]; };
-/** A tapered limb from a to b: two circles and the hull between them. */
-const Limb: React.FC<{ a: number[]; b: number[]; wa: number; wb: number }> = ({ a, b, wa, wb }) => {
+/** A tapered limb from a to b: two circles and a hull whose sides swell like a muscle (`belly`, a share of the width
+ *  at `at` along the limb, more on the `lean` side: +1 the left of a->b, -1 the right), so a calf or a forearm reads
+ *  as drawn, not as a ruler-straight stick. */
+const Limb: React.FC<{ a: number[]; b: number[]; wa: number; wb: number; belly?: number; at?: number; lean?: number }> = ({ a, b, wa, wb, belly = 0.16, at = 0.38, lean = 0 }) => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-  return <><path d={`M ${a[0] + nx * wa / 2} ${a[1] + ny * wa / 2} L ${b[0] + nx * wb / 2} ${b[1] + ny * wb / 2} L ${b[0] - nx * wb / 2} ${b[1] - ny * wb / 2} L ${a[0] - nx * wa / 2} ${a[1] - ny * wa / 2} Z`} /><circle cx={a[0]} cy={a[1]} r={wa / 2} /><circle cx={b[0]} cy={b[1]} r={wb / 2} /></>;
+  const m = [a[0] + dx * at, a[1] + dy * at], wm = wa + (wb - wa) * at, s1 = wm / 2 + belly * wa * (1 + lean * 0.6), s2 = wm / 2 + belly * wa * (1 - lean * 0.6);
+  // a quadratic through the swell point: its control sits twice as far out as the curve's own peak
+  const c1 = [m[0] + nx * (2 * s1 - (wa + wb) / 4), m[1] + ny * (2 * s1 - (wa + wb) / 4)], c2 = [m[0] - nx * (2 * s2 - (wa + wb) / 4), m[1] - ny * (2 * s2 - (wa + wb) / 4)];
+  return <><path d={`M ${a[0] + nx * wa / 2} ${a[1] + ny * wa / 2} Q ${c1[0]} ${c1[1]} ${b[0] + nx * wb / 2} ${b[1] + ny * wb / 2} L ${b[0] - nx * wb / 2} ${b[1] - ny * wb / 2} Q ${c2[0]} ${c2[1]} ${a[0] - nx * wa / 2} ${a[1] - ny * wa / 2} Z`} /><circle cx={a[0]} cy={a[1]} r={wa / 2} /><circle cx={b[0]} cy={b[1]} r={wb / 2} /></>;
+};
+
+/** A drawn hand: the palm, the fingers together narrowing to the tip, and a thumb set off at an angle, so a raised
+ *  or pointing arm ends in a hand rather than a rounded stick end. */
+const Hand: React.FC<{ a: number[]; b: number[]; u: number; wa: number; wb: number }> = ({ a, b, u, wa, wb }) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], palm = [a[0] + dx * 0.7, a[1] + dy * 0.7];
+  const r = 0.7, tx = Math.cos(r) * dx - Math.sin(r) * dy, ty = Math.sin(r) * dx + Math.cos(r) * dy, th = [a[0] + tx * 0.62, a[1] + ty * 0.62];
+  return <><Limb a={a} b={palm} wa={wa} wb={wb} belly={0.1} /><Limb a={palm} b={b} wa={wb * 0.9} wb={0.06 * u} belly={0} /><Limb a={[a[0] + dx * 0.15, a[1] + dy * 0.15]} b={th} wa={wb * 0.55} wb={0.05 * u} belly={0} /></>;
 };
 
 export type Gear = { hat?: 'brim' | 'cap' | 'turban' | 'bun' | 'pony' | 'pot' | 'crown'; skirt?: boolean; staff?: boolean; bag?: boolean; /** a draped garment to mid-shin with a sash end */ dhoti?: boolean; /** a long bow held in the near hand */ bow?: boolean };
@@ -192,11 +205,11 @@ export const Person: React.FC<{ x: number; y: number; h: number; pose: Pose; fli
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`} fill={fill} stroke="none">
       {/* far limbs */}
-      <Limb a={lg[1].hip} b={lg[1].knee} wa={0.66 * u} wb={0.44 * u} /><Limb a={lg[1].knee} b={lg[1].ank} wa={0.44 * u} wb={0.24 * u} />{foot(lg[1].ank, 1)}
-      <Limb a={arms[1].s0} b={arms[1].el} wa={0.4 * u} wb={0.3 * u} /><Limb a={arms[1].el} b={arms[1].hand} wa={0.3 * u} wb={0.2 * u} /><Limb a={arms[1].hand} b={[(arms[1].hand[0] + arms[1].tip[0]) / 2 + (arms[1].tip[0] - arms[1].hand[0]) * 0.2, (arms[1].hand[1] + arms[1].tip[1]) / 2 + (arms[1].tip[1] - arms[1].hand[1]) * 0.2]} wa={0.24 * u} wb={0.17 * u} />
+      <Limb a={lg[1].hip} b={lg[1].knee} belly={0.08} lean={-0.6} wa={0.66 * u} wb={0.44 * u} /><Limb a={lg[1].knee} b={lg[1].ank} belly={0.2} at={0.3} lean={1} wa={0.44 * u} wb={0.24 * u} />{foot(lg[1].ank, 1)}
+      <Limb a={arms[1].s0} b={arms[1].el} wa={0.4 * u} wb={0.3 * u} /><Limb a={arms[1].el} b={arms[1].hand} wa={0.3 * u} wb={0.2 * u} /><Hand a={arms[1].hand} b={arms[1].tip} u={u} wa={0.24 * u} wb={0.17 * u} />
       {/* body */}
       <path d={torso} />
-      <Limb a={neck} b={head} wa={0.36 * u} wb={0.36 * u} />
+      <Limb a={neck} b={head} belly={0} wa={0.36 * u} wb={0.36 * u} />
       <circle cx={head[0]} cy={head[1]} r={hr} />
       <path d={blob([brow, nose, hb(108, hr * 0.98), chin, hb(175, hr * 0.85), [head[0], head[1]]])} />
       {hat === 'brim' && <><ellipse cx={head[0]} cy={head[1] - hr * 0.55} rx={hr * 2.2} ry={hr * 0.28} /><path d={blob([[head[0] - hr * 0.85, head[1] - hr * 0.5], [head[0], head[1] - hr * 1.55], [head[0] + hr * 0.85, head[1] - hr * 0.5]])} /></>}
@@ -207,12 +220,12 @@ export const Person: React.FC<{ x: number; y: number; h: number; pose: Pose; fli
       {hat === 'pony' && <path d={`M ${head[0] - hr * 0.7} ${head[1] - hr * 0.6} q ${-hr * 1.6} ${hr * 0.2} ${-hr * 1.3} ${hr * 2.2} q ${hr * 0.5} ${-hr * 1.2} ${hr * 0.9} ${-hr * 1.4} Z`} />}
       {hat === 'pot' && <><ellipse cx={head[0]} cy={head[1] - hr * 1.05} rx={hr * 0.9} ry={hr * 0.18} /><path d={blob([[head[0] - hr * 0.6, head[1] - hr * 1.0], [head[0] - hr * 1.15, head[1] - hr * 1.75], [head[0] - hr * 0.45, head[1] - hr * 2.45], [head[0] + hr * 0.45, head[1] - hr * 2.45], [head[0] + hr * 1.15, head[1] - hr * 1.75], [head[0] + hr * 0.6, head[1] - hr * 1.0]])} /><rect x={head[0] - hr * 0.35} y={head[1] - hr * 2.75} width={hr * 0.7} height={hr * 0.4} /></>}
       {/* near limbs */}
-      <Limb a={lg[0].hip} b={lg[0].knee} wa={0.7 * u} wb={0.46 * u} /><Limb a={lg[0].knee} b={lg[0].ank} wa={0.46 * u} wb={0.25 * u} />{foot(lg[0].ank, 0)}
+      <Limb a={lg[0].hip} b={lg[0].knee} belly={0.08} lean={-0.6} wa={0.7 * u} wb={0.46 * u} /><Limb a={lg[0].knee} b={lg[0].ank} belly={0.2} at={0.3} lean={1} wa={0.46 * u} wb={0.25 * u} />{foot(lg[0].ank, 0)}
       {gear.skirt && <path d={blob([rot(0.5 * u, T * 0.32), rot(0.7 * u, -0.2 * u), [lg[0].knee[0] + 0.5 * u, lg[0].knee[1] + 1.1 * u], [(lg[0].knee[0] + lg[1].knee[0]) / 2, Math.max(lg[0].knee[1], lg[1].knee[1]) + 1.5 * u], [lg[1].knee[0] - 0.5 * u, lg[1].knee[1] + 1.1 * u], rot(-0.7 * u, -0.2 * u), rot(-0.5 * u, T * 0.32)])} />}
-      <Limb a={arms[0].s0} b={arms[0].el} wa={0.42 * u} wb={0.32 * u} /><Limb a={arms[0].el} b={arms[0].hand} wa={0.32 * u} wb={0.21 * u} /><Limb a={arms[0].hand} b={[(arms[0].hand[0] + arms[0].tip[0]) / 2 + (arms[0].tip[0] - arms[0].hand[0]) * 0.2, (arms[0].hand[1] + arms[0].tip[1]) / 2 + (arms[0].tip[1] - arms[0].hand[1]) * 0.2]} wa={0.25 * u} wb={0.18 * u} />
+      <Limb a={arms[0].s0} b={arms[0].el} wa={0.42 * u} wb={0.32 * u} /><Limb a={arms[0].el} b={arms[0].hand} wa={0.32 * u} wb={0.21 * u} /><Hand a={arms[0].hand} b={arms[0].tip} u={u} wa={0.25 * u} wb={0.18 * u} />
       {gear.dhoti && <path d={blob([rot(0.55 * u, T * 0.3), rot(0.75 * u, -0.2 * u), [lg[0].knee[0] + 0.45 * u, lg[0].knee[1] + 1.4 * u], [(lg[0].knee[0] + lg[1].knee[0]) / 2, Math.max(lg[0].knee[1], lg[1].knee[1]) + 1.2 * u], [lg[1].knee[0] - 0.45 * u, lg[1].knee[1] + 1.4 * u], rot(-0.75 * u, -0.2 * u), rot(-0.9 * u, -0.9 * u), rot(-0.55 * u, T * 0.3)])} />}
       {gear.bow && <g fill="none" stroke={fill} strokeLinecap="round"><path d={`M ${arms[0].hand[0]} ${arms[0].hand[1] - 2.2 * u} Q ${arms[0].hand[0] + 1.1 * u} ${arms[0].hand[1]} ${arms[0].hand[0]} ${arms[0].hand[1] + 2.2 * u}`} strokeWidth={0.16 * u} /><path d={`M ${arms[0].hand[0]} ${arms[0].hand[1] - 2.2 * u} L ${arms[0].hand[0]} ${arms[0].hand[1] + 2.2 * u}`} strokeWidth={0.04 * u} /></g>}
-      {gear.staff && <Limb a={[arms[0].hand[0] + 0.3 * u, arms[0].hand[1] - 1.6 * u]} b={[arms[0].hand[0] + 0.9 * u, -0.05 * u]} wa={0.14 * u} wb={0.12 * u} />}
+      {gear.staff && <Limb belly={0} a={[arms[0].hand[0] + 0.3 * u, arms[0].hand[1] - 1.6 * u]} b={[arms[0].hand[0] + 0.9 * u, -0.05 * u]} wa={0.14 * u} wb={0.12 * u} />}
       {gear.bag && <path d={blob([rot(-0.4 * u, T * 0.85), rot(-1.3 * u, T * 0.7), rot(-1.35 * u, T * 0.25), rot(-0.45 * u, T * 0.25)])} />}
     </g>
   );
