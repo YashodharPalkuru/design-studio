@@ -391,11 +391,14 @@ const NeonTitle: React.FC<SceneProps> = ({ palette, at = 0, title = 'OPEN ALL NI
   const t = useT(at), hero = heroOf(palette), kerb = 780;
   const fitH = (text: string, h0: number, room: number) => Math.max(40, Math.min(h0, (h0 * room) / Math.max(1, tubeWidth(text, h0)) - 6));
   const th = fitH(title, 150, 1560), sh = sub ? fitH(sub, 64, 1300) : 0;
-  const subLit = (() => { const at2 = 1.5, f = (t - at2) * 30; if (f < 0) return 0; if (f < 2) return 1; if (f < 5) return 0.05; if (f < 7) return 0.8; if (f < 11) return 0.1; return 1; })();
+  // a tired tube: once lit the sub keeps buzzing, dropping out for a couple of frames now and then the way an old
+  // transformer does, so the held street still feels like a street at night
+  const buzz = (tt: number) => { const f = tt * 30; return [168, 171, 205, 214, 216].some((k) => f >= k && f < k + 2) ? 0.12 : 1; };
+  const subLit = (() => { const at2 = 1.5, f = (t - at2) * 30; if (f < 0) return 0; if (f < 2) return 1; if (f < 5) return 0.05; if (f < 7) return 0.8; if (f < 11) return 0.1; return buzz(t); })();
   const signs: Sign[] = [{ x: W / 2, y: 200, text: title, h: th, color: N.pink, lit: strikeLit(t, 0.5) * shimmer(t, 3) }];
   if (sub) signs.push({ x: W / 2, y: 200 + th / 2 + 55 + sh / 2 + 75, text: sub, h: sh, color: hero, lit: subLit * shimmer(t, 9) });
-  const push = inOut(clamp(t / 5.2));
-  return <Street signs={signs} t={t} camX={0} camY={lerp(-10, 45, push)} zoom={lerp(0.86, 0.94, push)} kerb={kerb} x0={-700} x1={2700} walker={lerp(-120, 1500, clamp(t / 6))} />;
+  const push = inOut(clamp(t / 7.5));
+  return <Street signs={signs} t={t} camX={lerp(-20, 20, push)} camY={lerp(-10, 55, push)} zoom={lerp(0.86, 0.96, push)} kerb={kerb} x0={-700} x1={2700} walker={lerp(-120, 1900, clamp(t / 7.5))} />;
 };
 
 export const NEON_SIGN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
