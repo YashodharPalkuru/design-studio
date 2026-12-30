@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.57 (2026-12-31)
+
+@studio/video-core 0.33.57.
+
+Also released: @studio/video-math 0.33.57, @studio/video-geo 0.33.57.
+
+### Changed
+- Painted: Ammamma gestures and nods in reveal-by-light
+
 ## video 0.33.56 (2026-12-30)
 
 @studio/video-core 0.33.56.
