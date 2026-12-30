@@ -326,6 +326,10 @@ const TimeRings: React.FC<SceneProps> = ({ palette, at = 0, items = ['1990', '20
         {Array.from({ length: n - 1 }, (_, k) => scan(k + 1) >= 1 && <path key={k} d={path(k)} fill="none" stroke={p.ink} strokeWidth={k === 0 ? 4 : 2.5} strokeDasharray={k === 0 ? undefined : '14 8'} opacity={k === 0 ? 0.9 : 0.6} />)}
         {/* the band lost between the first and the last ring: one flash, then a steady tint */}
         {band > 0 && <path d={`${path(0)} ${path(n - 1)}`} fillRule="evenodd" fill={p.accent} opacity={0.28 * band + 0.5 * flash} />}
+        {/* then the decades replay as a time-lapse: a bright shoreline keeps sliding in from the first ring to the last,
+            over and over, so the hold shows the water going rather than a still map of where it went */}
+        {t > end + 0.4 && (() => { const ph = ((t - end - 0.4) / 1.7) % 1, u = inOut(clamp(ph / 0.8)), g0 = geo(0), g1 = geo(n - 1);
+          return <path d={shore(lerp(g0.cx, g1.cx, u), lerp(g0.cy, g1.cy, u), lerp(g0.r, g1.r, u), 1.3)} fill="none" stroke="#f4f7fa" strokeWidth={6} strokeDasharray="22 10" strokeDashoffset={-t * 60} opacity={0.9 * Math.sin(Math.PI * clamp(ph / 0.9)) * ramp(t, end + 0.4, 0.3)} />; })()}
         {band > 0 && <path d={path(n - 1)} fill="none" stroke={p.accent} strokeWidth={4} opacity={band} />}
         {/* the year in the corner: the plate on screen */}
         <g fontFamily={MONO} fontWeight={700} stroke="#06101f" strokeWidth={8} paintOrder="stroke" strokeLinejoin="round">
