@@ -7,6 +7,7 @@
 //   layer-on-layer  rulers paste patch over patch on one city, a tag each; the page tilts to show the paper stack
 //   wont-lie-flat   a puppet presses a patch down; its corner keeps peeling up, and stays up on the last word
 //   pin-on-the-map  a slow push to a place; a brass pin drops, its paper label unrolls with the place and year
+//   comic-timeline  an engraved road across the old map, a pinned paper tag at each date; a puppet walks it
 // A channel can pass its own puppet pictures as `images` [side A, side B] (or `hero` for side A): a cut-out on a 2:3
 // transparent canvas, facing right, feet on the bottom edge, no arms, the front shoulder pin at 45% across and 30% down.
 // The picture replaces the drawn body; the card arms stay drawn and pinned at that shoulder, so the strikes still play.
@@ -455,6 +456,82 @@ const PinOnTheMap: React.FC<SceneProps> = ({ palette, at = 0, title = 'Hampi', l
   );
 };
 
+/** Comic timeline: an engraved road across the printed old map, a milestone at each date and a paper tag pinned above
+ *  or below it; a puppet walks the road with the camera and points at the last date. The camera pans inside the panel. */
+const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How light got cheap', items = ['1820|Candles', '1850|Gas lamps', '1879|First bulb', '1962|First LED', '2014|LED in every home'] }) => {
+  const t = useT(at), tw = twos(t); palOf(palette);
+  const PW = 1832, PH = 992, step = 520, y = 560, n = items.length, travel = inOut(clamp((t - 0.6) / (Math.max(1, n - 1) * 0.85)));
+  const x0 = 360, last = x0 + (n - 1) * step;
+  // the pan ends by about 4 s and rests on the last three tags, all whole; afterwards it keeps a slow drift
+  const camX = lerp(PW / 2 - 120, Math.max(PW / 2 - 120, last - PW / 2 + 380), travel) + Math.sin(t * 0.7) * 10;
+  const road = (k: number) => y + Math.sin(k / 260) * 26; // the road dips and rises a little, like a hand-drawn route
+  const roadD = Array.from({ length: 80 }, (_, i) => { const k = -400 + i * ((last + 900) / 79); return `${i ? 'L' : 'M'}${k.toFixed(1)} ${road(k).toFixed(1)}`; }).join('');
+  const walk = travel < 1 ? Math.sin(tw * 9) : 0, px = lerp(x0 - step * 0.8, x0 + (n - 1.6) * step, travel);
+  const ft = fitTitle(title.toUpperCase(), 54, 760, { family: ENGRAVED, spacing: isIndic(title) ? 0 : 4 }, 0.8);
+  return (
+    <PageCam cx={W / 2 + Math.sin(t * 0.5) * 4}>
+      <Panel id="hct-p" x={44} y={44} w={PW} h={PH}>
+        <g transform={`translate(${(-camX + PW / 2).toFixed(1)} 0)`}>
+          {/* the map ground: old paper, a dashed graticule, the sea coast running along the bottom with engraved ripples */}
+          {Array.from({ length: Math.ceil((last + 1400) / 220) }, (_, i) => <path key={i} d={`M ${-400 + i * 220} -50 L ${-400 + i * 220} ${PH + 50}`} stroke={C.ink} strokeWidth={2} strokeDasharray="10 12" opacity={0.22} />)}
+          {[120, 300, 480, 660, 840].map((gy) => <path key={gy} d={`M -400 ${gy} L ${last + 900} ${gy}`} stroke={C.ink} strokeWidth={2} strokeDasharray="10 12" opacity={0.22} />)}
+          <rect x={-400} y={-50} width={last + 1300} height={PH + 100} fill={C.sea} />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={Array.from({ length: Math.ceil((last + 1300) / 90) }, (_, j) => { const k = -400 + j * 90 + (i % 2) * 45, yy = i < 2 ? 70 + i * 30 : PH - 70 - (i - 2) * 30; return `M ${k} ${yy} q 20 -8 40 0`; }).join(' ')} stroke={C.seaLine} strokeWidth={3} fill="none" opacity={0.8} />)}
+          {/* the land: one printed region per era, split by wobbly borders midway between the dates, each with the plate's
+              lighter rim; a sea along the top as well, so the road crosses a strip of coast-to-coast country */}
+          {(() => { const top = (k: number) => 150 + Math.sin(k / 170 + 1) * 22 + Math.sin(k / 61) * 8, bot = (k: number) => PH - 150 + Math.sin(k / 210) * 18 + Math.sin(k / 53 + 2) * 7;
+            const cuts = [-400, ...items.map((_, i) => x0 + (i + 0.5) * step).slice(0, -1), last + 900];
+            const edgeV = (k: number) => Array.from({ length: 9 }, (_, j) => { const yy = lerp(top(k) - 4, bot(k) + 4, j / 8); return `${(k + (j % 2 ? 1 : -1) * (6 + rnd(k + j) * 10)).toFixed(1)} ${yy.toFixed(1)}`; });
+            return cuts.slice(0, -1).map((c0, i) => { const c1 = cuts[i + 1], N = 14;
+              const tp = Array.from({ length: N + 1 }, (_, j) => { const k = lerp(c0, c1, j / N); return `${k.toFixed(1)} ${top(k).toFixed(1)}`; });
+              const bt = Array.from({ length: N + 1 }, (_, j) => { const k = lerp(c1, c0, j / N); return `${k.toFixed(1)} ${bot(k).toFixed(1)}`; });
+              const d = `M${[...tp, ...edgeV(c1), ...bt, ...edgeV(c0).reverse()].join('L')}Z`;
+              return <Patch key={i} d={d} fill={[C.n1, C.n2][i % 2]} id={`hct-r${i}`} />; }); })()}
+          {/* hills and trees engraved on the land, a few per era */}
+          <g stroke={C.ink} strokeWidth={3} fill="none" opacity={0.55}>{Array.from({ length: Math.ceil((last + 900) / 160) }, (_, i) => { const hx = -300 + i * 160 + rnd(i * 5) * 60, hy = (i % 2 ? 250 : 790) + rnd(i * 3) * 40; return i % 3 === 2
+            ? <path key={i} d={`M ${hx} ${hy} L ${hx} ${hy - 16} M ${hx - 14} ${hy - 14} L ${hx} ${hy - 40} L ${hx + 14} ${hy - 14} Z`} />
+            : <path key={i} d={`M ${hx - 34} ${hy} Q ${hx} ${hy - 34} ${hx + 34} ${hy} M ${hx - 16} ${hy - 10} L ${hx - 8} ${hy - 4} M ${hx + 2} ${hy - 16} L ${hx + 10} ${hy - 8}`} />; })}</g>
+          {/* the road: a cased paper line, inked edges, with a dashed centre that runs on as time passes */}
+          <path d={roadD} fill="none" stroke={C.ink} strokeWidth={30} strokeLinecap="round" />
+          <path d={roadD} fill="none" stroke={C.n1} strokeWidth={20} strokeLinecap="round" />
+          <path d={roadD} fill="none" stroke={C.ink} strokeWidth={3} strokeDasharray="18 14" strokeDashoffset={-t * 40} opacity={0.7} />
+          {/* the walker is drawn under the tags: passing one it goes behind it, never over its words */}
+          <Puppet x={px} y={road(px) - 6} s={0.95} side="A" facing={-1} shadow={4} pose={{ legA: 18 * walk, legB: -18 * walk, arm: 10 + 20 * walk, fore: -15, arm2: travel >= 1 ? lerp(-10, 120, ramp(t, 4.3, 0.4, back)) : -10 - 20 * walk, fore2: -30, hop: 5 * Math.abs(walk) }} />
+          {items.map((it, i) => { const [year, what = ''] = it.split('|'), x = x0 + i * step, ry = road(x), up = i % 2 === 0;
+            const on = ramp(t, 0.5 + i * 0.85 * (n / (n + 0.4)), 0.45, back), ty = up ? ry - 330 : ry + 90;
+            const fw = fitTitle(what.toUpperCase(), 40, 330, { family: ENGRAVED, spacing: isIndic(what) ? 0 : 3 }, 0.9), lh = fw.size * 1.12;
+            const th = 112 + fw.lines.length * lh;
+            // a date the pan has passed fades as it nears the panel's left edge, so no tag is left cut by the frame
+            const past = clamp((x - camX + PW / 2 - 40) / 240);
+            return <g key={i} opacity={past}>
+              {/* the milestone: a cut-paper stone with the road's mark */}
+              <path d={`M ${x - 22} ${ry + 14} L ${x - 22} ${ry - 26} Q ${x} ${ry - 50} ${x + 22} ${ry - 26} L ${x + 22} ${ry + 14} Z`} fill={C.card} stroke={C.ink} strokeWidth={5} />
+              <circle cx={x} cy={ry - 16} r={6} fill={C.ink} />
+              <g opacity={clamp(on * 3)} transform={`translate(${x} ${ty + (1 - clamp(on)) * (up ? -30 : 30)}) rotate(${(i % 2 ? 2 : -2) * on})`}>
+                <path d={up ? `M 0 ${th} L 0 ${ry - 30 - ty}` : `M 0 0 L 0 ${ry + 16 - ty}`} stroke={C.ink} strokeWidth={3} strokeDasharray="8 8" />
+                <rect x={-196} y={6} width={392} height={th} fill="#000" opacity={0.22} />
+                <rect x={-200} y={0} width={392} height={th} fill={C.card} stroke={C.ink} strokeWidth={4} />
+                <text x={-4} y={78} textAnchor="middle" fontFamily={ENGRAVED} fontSize={70} fill={C.ink}>{year}</text>
+                <path d={`M -170 98 L 162 98`} stroke={C.ink} strokeWidth={2.5} />
+                {fw.lines.map((l, k) => <text key={k} x={-4} y={98 + 12 + fw.size * 0.95 + k * lh} textAnchor="middle" fontFamily={ENGRAVED} fontSize={fw.size} letterSpacing={isIndic(what) ? 0 : 3} fill={C.ink}>{l}</text>)}
+                {/* a brass split pin holds each tag to the map */}
+                <circle cx={-4} cy={18} r={11} fill={C.pin} stroke={C.ink} strokeWidth={3} /><circle cx={-7} cy={15} r={3} fill="#fff3c8" />
+              </g>
+            </g>; })}
+        </g>
+        {/* fixed to the panel: the title cartouche, the compass and the scale */}
+        <g transform="translate(40 36)">
+          <rect x={6} y={8} width={Math.min(840, Math.max(...ft.lines.map((l) => [...l].length * ft.size * 0.74)) + 70)} height={36 + ft.lines.length * ft.size * 1.12} fill="#000" opacity={0.2} />
+          <rect width={Math.min(840, Math.max(...ft.lines.map((l) => [...l].length * ft.size * 0.74)) + 70)} height={36 + ft.lines.length * ft.size * 1.12} fill={C.caption} stroke={C.ink} strokeWidth={4} />
+          {ft.lines.map((l, i) => <text key={i} x={32} y={18 + ft.size * 0.95 + i * ft.size * 1.12} fontFamily={ENGRAVED} fontSize={ft.size} letterSpacing={isIndic(title) ? 0 : 4} fill={C.ink}>{l}</text>)}
+        </g>
+        <g transform="scale(0.7)"><Compass x={(PW - 110) / 0.7} y={150 / 0.7} /></g>
+        <g transform={`translate(${PW - 330} ${PH - 60})`}><rect width={240} height={14} fill={C.paper} stroke={C.ink} strokeWidth={3} /><rect width={60} height={14} fill={C.ink} /><rect x={120} width={60} height={14} fill={C.ink} /></g>
+      </Panel>
+    </PageCam>
+  );
+};
+
 /** Hands the scene's puppet pictures to every puppet in it. */
 export const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
   const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, ...(props.images?.slice(1) ?? [])]}><Scene {...props} /></PuppetArt.Provider>;
@@ -466,4 +543,5 @@ export const HISTORY_COMIC_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'history-comic/layer-on-layer': withArt(LayerOnLayer),
   'history-comic/wont-lie-flat': withArt(WontLieFlat),
   'history-comic/pin-on-the-map': withArt(PinOnTheMap),
+  'history-comic/comic-timeline': withArt(ComicTimeline),
 };
