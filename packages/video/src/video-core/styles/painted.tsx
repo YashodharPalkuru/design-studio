@@ -420,6 +420,15 @@ const glints = (c: Ctx, t: number, map: (x: number, y: number) => [number, numbe
 
 // ---------------------------------------------------------------- scenes
 
+/** Painted figures that move: each frame paints them afresh at their place in the picture (same seed, so the brush
+ *  marks hold still on the body), alternating a stride and a standing pose about three times a second with a small
+ *  bob, like stop-motion paint. */
+const liveFigures = (c: Ctx, v: View, draw: (c: Ctx) => void, dx = 0, dw = W) => {
+  c.save(); c.beginPath(); c.rect(dx, 0, dw, H); c.clip();
+  c.setTransform(v.zoom, 0, 0, v.zoom, dx - v.sx * v.zoom, -v.sy * v.zoom); c.lineJoin = 'round'; draw(c); c.restore();
+};
+const strideAt = (t: number, k: number) => Math.floor(t * 6 + k * 1.7) % 2 === 0;
+
 /** The temple at golden hour: sky, sun, hills, the striped compound wall, the gopuram, palms and the tank in front. */
 const paintTemple = (c: Ctx) => {
   const R = seeded(11);
@@ -440,8 +449,6 @@ const paintTemple = (c: Ctx) => {
   region(c, R, poly([[0, 905], [150, 905], [240, H], [0, H]]), [0, 900, 245, H], () => mix(C.stone, C.stoneShade, 0.4), { size: 8, dir: 0.5 });
   region(c, R, poly([[W, 905], [W - 150, 905], [W - 240, H], [W, H]]), [W - 245, 900, W, H], () => mix(C.stone, C.stoneShade, 0.55), { size: 8, dir: -0.5 });
   for (let i = 0; i < 26; i++) stroke(c, R, 640 + (R() - 0.5) * 60, 925 + i * 6, 0, 30 + R() * 50, 4, hex('#ffe2a8'), { alpha: 0.7 - i * 0.02, ridge: 0.1 });
-  person(c, R, 620, 812, 92, { kind: 'saree', pose: 'carry', cloth: hex('#b8332c'), cloth2: hex('#7e2a3a') });
-  person(c, R, 700, 838, 88, { kind: 'saree', pose: 'walk', cloth: hex('#d9a63a'), cloth2: hex('#4c6b4c'), face: -1 });
   person(c, R, 1560, 812, 96, { kind: 'dhoti', pose: 'stand', cloth: hex('#efe6d2'), cloth2: hex('#c55a3a') });
   palm(c, R, 230, 860, 580, 70, 1.05);
   palm(c, R, 380, 830, 430, -60, 0.95);
@@ -461,6 +468,13 @@ const SlowPush: React.FC<SceneProps> = ({ palette, at = 0, title = 'The gopuram'
         const v = blit(c, painting('temple', W, H, S, paintTemple), S, W, H, cx, cy, zoom);
         birds(c, t, (x, y) => toScreen(v, x, y), zoom);
         glints(c, t, (x, y) => toScreen(v, x, y), zoom, 200, 1700, 930, 1060, 50);
+        // two women cross the temple steps toward the gate: one carrying a pot, one walking behind her
+        liveFigures(c, v, (c) => {
+          for (const [k, x0, y, h, pose, cl, cl2] of [[0, 520, 812, 92, 'carry', '#b8332c', '#7e2a3a'], [1, 440, 838, 88, 'walk', '#d9a63a', '#4c6b4c']] as const) {
+            const up = strideAt(t, k), x = x0 + t * 46;
+            person(c, seeded(40 + k), x, y - (up ? 3 : 0), h, { kind: 'saree', pose: up || pose === 'carry' ? pose : 'stand', cloth: hex(cl), cloth2: hex(cl2) });
+          }
+        });
       }} />
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         <Label x={110} y={230} title={title} sub={sub} u={labelU} lead={[lx, ly]} ink={p.ink} accent={p.accent} />
@@ -492,8 +506,6 @@ const paintVillage = (now: boolean) => (c: Ctx) => {
   region(c, R, poly([[0, 760], [w, 760], [w, 880], [0, 900]]), [0, 760, w, 900], (_x, y) => (now ? mix(hex('#6f6c6a'), hex('#8c8884'), (y - 760) / 140) : mix(C.earth, C.earthShade, (y - 760) / 140)), { size: 10, dir: 0 });
   water(c, R, 0, w, 890, H, hex('#45707a'), hex('#9cbab6'));
   banyan(c, R, 170, 800, 560, 470);
-  if (now) autoRickshaw(c, R, 560, 860, 190);
-  else bullockCart(c, R, 420, 870, 230);
   person(c, R, 860, 880, 130, now ? { kind: 'saree', pose: 'stand', cloth: hex('#2f7d78'), cloth2: hex('#d6a236') } : { kind: 'saree', pose: 'carry', cloth: hex('#b8332c'), cloth2: hex('#7e2a3a') });
 };
 
@@ -506,7 +518,11 @@ const TwoPictures: React.FC<SceneProps> = ({ palette, at = 0, items = ['1960|tha
     <AbsoluteFill style={{ background: p.ground }}>
       <Canvas draw={(c) => {
         const A = painting('village-then', pw, H, S, paintVillage(false)), B = painting('village-now', pw, H, S, paintVillage(true));
-        c.globalAlpha = inA; blit(c, A, S, pw, H, pw / 2 + drift * 0.3, 540, 1.035, 0, 950); c.globalAlpha = inB; blit(c, B, S, pw, H, pw / 2 + drift * 0.3, 540, 1.035, 970, 950); c.globalAlpha = 1;
+        // then, the bullock cart plods along the mud road; today, the auto rickshaw drives the paved one, faster
+        c.globalAlpha = inA; const vA = blit(c, A, S, pw, H, pw / 2 + drift * 0.3, 540, 1.035, 0, 950);
+        liveFigures(c, vA, (c) => bullockCart(c, seeded(61), 330 + t * 26, 870, 230, Math.sin(t * 6.5)), 0, 950);
+        c.globalAlpha = inB; const vB = blit(c, B, S, pw, H, pw / 2 + drift * 0.3, 540, 1.035, 970, 950);
+        liveFigures(c, vB, (c) => autoRickshaw(c, seeded(62), 360 + t * 50, 860 - (Math.floor(t * 8) % 2) * 1.5, 190), 970, 950); c.globalAlpha = 1;
         const R = seeded(5); c.save(); c.beginPath(); c.rect(950, 0, 20, H * div); c.clip();
         for (let y = 0; y < H; y += 26) stroke(c, R, 960, y, Math.PI / 2, 40, 20, hex('#efe0c2'), { ridge: 0.4, alpha: 1 });
         c.restore();
@@ -620,8 +636,9 @@ const paintValley = (c: Ctx) => {
   for (const [x, h, l] of [[2200, 420, 40], [2860, 460, -60], [2400, 320, 20]] as [number, number, number][]) palm(c, R, x, 760, h, l);
   for (const [x, y, col] of [[1880, 905, hex('#b8332c')], [1990, 935, hex('#d9a63a')], [2120, 900, hex('#2f7d78')]] as [number, number, RGB][]) person(c, R, x, y, 120, { kind: 'saree', pose: 'bend', cloth: col, cloth2: val(col, 0.7), face: -1 });
   banyan(c, R, 300, 960, 640, 520);
-  bullockCart(c, R, bx - 40, by + 4, 230);
 };
+/** Where the valley's bridge deck is: the bullock cart rolls across it in each frame. */
+const BRIDGE = { x: 1320, y: 840 };
 
 const WidePan: React.FC<SceneProps> = ({ palette, at = 0, items = ['Rain on the hills', 'The river fills', 'The paddy turns green'] }) => {
   const p = usePalette(PAINTED, palette), t = useT(at);
@@ -634,6 +651,8 @@ const WidePan: React.FC<SceneProps> = ({ palette, at = 0, items = ['Rain on the 
         c.strokeStyle = 'rgba(205,215,226,0.45)'; c.lineWidth = 2.5;
         for (let i = 0; i < 90; i++) { const x = rnd(i) * 1100, y = ((rnd(i + 50) * 420 + t * 520) % 420) + 260, [px, py] = toScreen(v, x, y); c.beginPath(); c.moveTo(px, py); c.lineTo(px - 10, py + 34); c.stroke(); }
         glints(c, t, (x, y) => toScreen(v, x, y), 1, 1300, 1800, 900, 1060, 30);
+        // the cart crosses the bridge at a bullock's pace, legs swinging, wheel turning with the road
+        liveFigures(c, v, (c) => bullockCart(c, seeded(52), BRIDGE.x - 190 + t * 34, BRIDGE.y + 4, 230, Math.sin(t * 6.5)));
       }} />
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         {/* a label fades as the pan carries it toward the left edge, so none is left half cut */}
