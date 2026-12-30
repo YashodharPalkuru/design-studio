@@ -329,8 +329,23 @@ const LightAsClock: React.FC<SceneProps> = ({ at = 0, title = 'A day in the vill
 };
 
 /** one-among-many: close on the temple, then a pure orthographic zoom out until the village is one island among many. */
+/** A warm lamp on each far island: one small glowing cluster per island, lit when `on(j)` passes 0 (scale grows in). */
+const IslandLamps: React.FC<{ islands: [number, number, number][]; on: (j: number) => number }> = ({ islands, on }) => {
+  const mesh = useMemo(() => new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: PAL.window, emissive: PAL.window, emissiveIntensity: 2.6, flatShading: true }), islands.length * 3), [islands]);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  islands.forEach(([ox, oz, s], j) => { const u = clamp(on(j)); for (let k = 0; k < 3; k++) {
+    const a = j * 1.7 + k * 2.1, r = (0.6 + k * 0.9) * s, sz = u * (0.55 + 0.2 * ((j + k) % 2)) * s;
+    m.compose(new THREE.Vector3(ox + Math.cos(a) * r, 1.1 * s, oz + Math.sin(a) * r), q, new THREE.Vector3(sz, sz, sz)); mesh.setMatrixAt(j * 3 + k, m); } });
+  mesh.instanceMatrix.needsUpdate = true;
+  return <primitive object={mesh} />;
+};
+
 const OneAmongMany: React.FC<SceneProps> = ({ at = 0, title = 'One village', sub = 'among more than six lakh in India' }) => {
-  const t = useT(at), tod = TOD.dusk;
+  // dusk deepens to night on the pull-back: ours lights its windows first, so it stays the one warm place in the field;
+  // once the ring finds it, the other villages light one by one outward from it, the field filling with lamps
+  const t = useT(at), tod = todAt([[0.8, TOD.dusk], [3.4, TOD.night]], Math.min(t, 2.2)); // a deep blue dusk, not full night, so the field still reads
+  const order = PROPS.filter((p) => p.kind === 'house' || p.kind === 'lamp' || p.kind === 'temple');
+  const lightAt = (p: Prop) => { const k = order.indexOf(p); return k < 0 ? Infinity : 1.0 + k * 0.12; };
   const z = inOut((t - 0.6) / 3.6), frustum = Math.exp(lerp(Math.log(6), Math.log(130), z));
   const others = useMemo(() => Array.from({ length: 70 }, (_, i) => { const a = i * 2.399, r = 22 + Math.sqrt(i) * 13; return [Math.cos(a) * r, Math.sin(a) * r, 0.6 + rnd(i) * 0.5] as [number, number, number]; }), []);
   return (
@@ -341,8 +356,9 @@ const OneAmongMany: React.FC<SceneProps> = ({ at = 0, title = 'One village', sub
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}><circle cx={W / 2} cy={H / 2} r={lerp(140, 78, ramp(t, 4.0, 0.5, inOut))} fill="none" stroke="#fffaf0" strokeWidth={5} opacity={ramp(t, 4.0, 0.4) * 0.9} /></svg>
       </>}>
       <Sea t={t} color={tod.sea} />
-      <Island t={t} tod={tod} plan={{}} />
+      <Island t={t} tod={tod} plan={{ lightAt }} />
       {z > 0.05 && <Archipelago islands={others} />}
+      {z > 0.05 && <IslandLamps islands={others} on={(j) => (t - 4.5 - j * 0.035) / 0.25} />}
     </View>
   );
 };
