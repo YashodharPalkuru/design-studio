@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.53 (2026-12-30)
+
+@studio/video-core 0.33.53.
+
+Also released: @studio/video-math 0.33.53, @studio/video-geo 0.33.53.
+
+### Changed
+- Manga Action speed-lines-hit rebuilt as a panel; reads hero and images
+
 ## video 0.33.52 (2026-12-30)
 
 @studio/video-core 0.33.52.
