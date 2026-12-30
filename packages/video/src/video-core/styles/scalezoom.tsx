@@ -278,9 +278,80 @@ const ScaleRibbon: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a ga
   );
 };
 
+// ---------------------------------------------------------------- size-compare
+
+const TONES: Array<[string, string]> = [[C.coral, C.coralS], [C.blue, C.blueS], [C.mint, C.mintS], ['#fbeed8', C.creamS]];
+const sizeLabel = (m: number) => m < 0.01 ? `${+(m * 1000).toPrecision(2)} mm` : m < 1 ? `${+(m * 100).toPrecision(2)} cm` : m < 1000 ? `${+m.toPrecision(3)} m` : `${Math.round(m / 1000).toLocaleString('en-IN')} km`;
+/** One thing of `kind`, `h` px tall standing on (x, base), in the style's two tones; anything unknown is a ball. */
+const Shape: React.FC<{ kind: string; x: number; base: number; h: number; tone: [string, string]; id: string; p: Palette }> = ({ kind, x, base: b, h, tone, id, p }) => {
+  const [c, s] = tone;
+  switch (kind) {
+    case 'person': return <Two id={id} base={c} shade={s} k={0.02} d={`${circ(x, b - h * 0.88, h * 0.12)} ${rrect(x - h * 0.15, b - h * 0.74, h * 0.3, h * 0.42, h * 0.1)} ${rrect(x - h * 0.13, b - h * 0.36, h * 0.11, h * 0.36, h * 0.05)} ${rrect(x + h * 0.02, b - h * 0.36, h * 0.11, h * 0.36, h * 0.05)}`} />;
+    case 'box': return <g><Two id={id} base={c} shade={s} k={0.03} d={rrect(x - h * 1.6, b - h * 0.95, h * 3.2, h * 0.82, h * 0.16)} />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={x - h * 1.42 + i * h * 0.6} y={b - h * 0.8} width={h * 0.46} height={h * 0.32} rx={h * 0.06} fill={p.ink} opacity={0.85} />)}
+      {[-1, 1].map((k) => <circle key={k} cx={x + k * h} cy={b - h * 0.13} r={h * 0.14} fill={p.ground} stroke={p.dim} strokeWidth={Math.max(2, h * 0.03)} />)}</g>;
+    case 'tree': return <g><rect x={x - h * 0.05} y={b - h * 0.5} width={h * 0.1} height={h * 0.5} rx={h * 0.03} fill="#a0704a" />
+      <Two id={id} base={c} shade={s} k={0.04} d={`${circ(x, b - h * 0.7, h * 0.3)} ${circ(x - h * 0.18, b - h * 0.58, h * 0.2)} ${circ(x + h * 0.18, b - h * 0.6, h * 0.2)}`} /></g>;
+    case 'tower': return <Two id={id} base={c} shade={s} k={0.02} d={`M ${x - h * 0.15} ${b} L ${x - h * 0.03} ${b - h * 0.86} L ${x + h * 0.03} ${b - h * 0.86} L ${x + h * 0.15} ${b} Z M ${x - h * 0.008} ${b - h * 0.86} h ${h * 0.016} v ${-h * 0.14} h ${-h * 0.016} Z`} />;
+    case 'mountain': return <g><Two id={id} base={c} shade={s} k={0.05} d={`M ${x - h * 1.25} ${b} Q ${x - h * 0.4} ${b - h * 0.6} ${x} ${b - h} Q ${x + h * 0.5} ${b - h * 0.5} ${x + h * 1.25} ${b} Z`} />
+      <path d={`M ${x - h * 0.22} ${b - h * 0.8} Q ${x - h * 0.1} ${b - h * 0.92} ${x} ${b - h} Q ${x + h * 0.12} ${b - h * 0.9} ${x + h * 0.24} ${b - h * 0.78} Q ${x + h * 0.05} ${b - h * 0.84} ${x - h * 0.22} ${b - h * 0.8} Z`} fill={p.ink} /></g>;
+    default: return <Two id={id} base={c} shade={s} k={0.05} d={circ(x, b - h / 2, h / 2)} />;
+  }
+};
+
+/** Size compare: things stand side by side on a small round world, each growing up to its true height against the
+ *  others while its ring halo opens behind it; the guide hops from top to top and settles on the tallest, a ring
+ *  locking on it, and the corner readout says how tall that is. */
+const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?', items = ['Person|1.75|person', 'Bus|3.2|box', 'Tree|12|tree'] }) => {
+  const t = useT(at), p = usePalette(SCALE_ZOOM, palette);
+  const things = items.slice(0, 5).map((s) => { const [name, size = '1', kind = 'dot'] = s.split('|'); return { name, size: Math.max(1e-9, +size || 1), kind }; });
+  const n = things.length, base = 840, maxH = 470, k = maxH / Math.max(...things.map((x) => x.size)), slotW = 1500 / n, x0 = 960 - 750;
+  const at_ = (i: number) => 0.4 + i * 0.6, tallest = things.reduce((a, b, i) => (b.size > things[a].size ? i : a), 0);
+  const grow = (i: number) => back(clamp((t - at_(i)) / 0.55));
+  const xs = things.map((_, i) => x0 + slotW * (i + 0.5));
+  const tops = things.map((th, i) => base - Math.max(6, th.size * k * clamp(grow(i), 0, 1.2)));
+  // the guide hops: each hop starts when the next thing has grown, an arc from one top to the next
+  const hopAt = (i: number) => at_(i) + 0.45, hops = things.map((_, i) => i).filter((i) => i > 0);
+  let gi = 0, gu = 1; for (const i of hops) { if (t >= hopAt(i)) { gi = i; gu = clamp((t - hopAt(i)) / 0.4); } }
+  const final = t >= hopAt(n - 1) + 0.6 ? clamp((t - hopAt(n - 1) - 0.6) / 0.5) : 0, from = gi > 0 ? gi - 1 : 0;
+  const hopTo = (i: number) => [xs[i], tops[i] - 160] as [number, number];
+  const [ax, ay] = hopTo(from), [bx, by] = hopTo(gi), [fx, fy] = hopTo(tallest);
+  let gx = lerp(ax, bx, inOut(gu)), gy = lerp(ay, by, inOut(gu)) - Math.sin(gu * Math.PI) * 120;
+  if (final > 0) { gx = lerp(bx, fx, inOut(final)); gy = lerp(by, fy, inOut(final)) - Math.sin(final * Math.PI) * 120; }
+  const ft = fitTitle(title, 64, 1000, { family: SANS, weight: 700 }, 0.75);
+  return (
+    <AbsoluteFill style={{ background: p.ground }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        <Stars p={p} t={t} seed={6} />
+        {/* the small round world they stand on: its rim curves away at both ends */}
+        {/* ring halos first, so the world and every thing stand in front of them */}
+        {things.map((th, i) => { const g = grow(i), cy = base - Math.min(maxH, th.size * k) / 2, rr = Math.min(slotW * 0.46, Math.max(60, Math.min(maxH, th.size * k) * 0.62));
+          return <g key={i} opacity={clamp(g * 2)}><circle cx={xs[i]} cy={cy} r={rr * 1.2 * clamp(g)} fill={C.ring1} /><circle cx={xs[i]} cy={cy} r={rr * 1.06 * clamp(g)} fill={C.ring2} /></g>; })}
+        <Two id="sc-w" d={circ(960, base + 5200, 5200)} base={C.mint} shade={C.mintS} k={0.006} />
+        <path d={`M -100 ${base + 40} Q 960 ${base - 20} 2020 ${base + 40}`} fill="none" stroke={p.ground} strokeWidth={8} opacity={0.25} />
+        {things.map((th, i) => { const g = grow(i), h = Math.max(1, th.size * k * clamp(g, 0, 1.2));
+          return <g key={i}>
+            {g > 0 && <Shape kind={th.kind} x={xs[i]} base={base} h={h} tone={TONES[i % TONES.length]} id={`sc-s${i}`} p={p} />}
+            <g opacity={clamp((t - at_(i) - 0.35) / 0.3)}>
+              <text x={xs[i]} y={base + 96} textAnchor="middle" fontFamily={SANS} fontWeight={600} fontSize={fitTitle(th.name, 48, slotW - 40, { family: SANS, weight: 600 }, 0.7).size} fill={p.ground}>{th.name}</text>
+            </g>
+            <g opacity={clamp((t - at_(i) - 0.5) / 0.3)}>
+              <text x={xs[i]} y={tops[i] - 36} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={44} fill={p.accent}>{sizeLabel(th.size)}</text>
+            </g>
+          </g>; })}
+        <Guide x={gx} y={gy} s={0.36} p={p} t={t} id="sc-g" eye={final >= 1 ? 1.3 : 1} blink={t > 1.0 && t < 1.12 ? 1 : 0} look={[final > 0 ? 1 : 0, 1]} />
+        {final >= 1 && <StopRing x={fx} y={fy} r={58} dot={false} u={(t - hopAt(n - 1) - 1.1) / 0.35} p={p} t={t} />}
+        {ft.lines.map((l, i) => <text key={i} x={110} y={140 + i * ft.size * 1.1} fontFamily={SANS} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+        <g opacity={clamp((t - hopAt(n - 1) - 1.0) / 0.4)}><Readout p={p} tag="TALLEST" value={sizeLabel(things[tallest].size).split(' ')[0]} unit={sizeLabel(things[tallest].size).split(' ')[1] ?? ''} prog={1} x={140} y={350} /></g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const SCALE_ZOOM_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/through-the-ring': ThroughTheRing,
   'scale-zoom/true-size': TrueSize,
   'scale-zoom/sight-line': SightLine,
   'scale-zoom/scale-ribbon': ScaleRibbon,
+  'scale-zoom/size-compare': SizeCompare,
 };

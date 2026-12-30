@@ -83,30 +83,6 @@ const ScaleLadder: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a gr
   );
 };
 
-const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?', items = ['Person|1.75|person', 'Bus|3.2|box', 'Tree|12|tree'] }) => {
-  const t = useT(at), p = usePalette(SCALE_ZOOM, palette), things = items.map(parseThing);
-  const base = 900, top = 280, k = (base - top) / Math.max(...things.map((x) => x.size));
-  const slotW = (W - 300) / things.length;
-  return (
-    <Stage bg={p.ground}>
-      <Stars p={p} n={50} />
-      {/* faint metre ruler */}
-      {Array.from({ length: Math.floor((base - top) / k) + 2 }, (_, m) => <g key={m} opacity={0.6}>
-        <line x1={48} x2={W - 80} y1={base - m * k} y2={base - m * k} stroke={p.dim} strokeWidth={m % 5 ? 1 : 2} strokeDasharray={m % 5 ? '4 10' : undefined} />
-        {m % 5 === 0 && m > 0 && <text x={48} y={base - m * k - 14} fontFamily={MONO} fontSize={40} fill={p.ink}>{`${m} m`}</text>}</g>)}
-      <rect x={0} y={base} width={W} height={H - base} fill={p.ground2} />
-      {things.map((th, i) => { const grow = ramp(t, 0.5 + i * 0.7, 0.6, back), cx = 220 + slotW * (i + 0.5), hp = th.size * k * grow;
-        return <g key={i}>
-          <Thing kind={th.kind} h={Math.max(0.1, hp)} x={cx} base={base} col={FLAT[(i + 2) % FLAT.length]} ink={p.ground} />
-          <g opacity={ramp(t, 1.0 + i * 0.7, 0.4)}>
-            <text x={cx} y={base - th.size * k - 40} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.accent}>{sizeText(th.size)}</text>
-            <text x={cx} y={base + 80} textAnchor="middle" fontFamily={GROT} fontWeight={600} fontSize={44} fill={p.ink}>{th.name}</text>
-          </g>
-        </g>; })}
-      <text x={110} y={130} fontFamily={GROT} fontWeight={700} fontSize={64} fill={p.ink}>{title}</text>
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ History Comic
 // HISTORY_COMIC lives in history-comic.tsx (imported above), so that file needs nothing from this one: no import cycle.
@@ -379,7 +355,6 @@ void easeOut; void SERIF; void HAND; void Grain;
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/size-ladder': ScaleLadder,
-  'scale-zoom/size-compare': SizeCompare,
   'history-comic/panel-strip': withArt(PanelStrip),
   'manga-action/speed-lines-hit': SpeedLinesHit,
   'manga-action/panel-page': PanelPage,
