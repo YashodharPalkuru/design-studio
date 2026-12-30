@@ -247,10 +247,64 @@ const PointSweep: React.FC<SceneProps> = ({ palette, at = 0, title = 'SITE SURVE
   );
 };
 
+// ---------------------------------------------------------------- scan-measure
+
+/** A measure on the real cloud: a quick scan front stands the survey up, then the two highest summits are marked and a
+ *  dimension line is drawn between their tops in 3D while the camera turns slowly round them. The reading is the
+ *  real straight-line distance unless the scene is given its own figure (`values[0]`, in metres). */
+const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values, title = 'Summit to summit' }) => {
+  const t = useT(at); usePalette(LASER_SCAN, palette);
+  const f = field(), [a, b] = summits(f, 2, 6);
+  const top = (s: { x: number; z: number; m: number }, lift = 0.05): [number, number, number] => [s.x, (s.m / 1000) * EX + lift, s.z];
+  const real = Math.hypot((a.x - b.x) * 1000, (a.z - b.z) * 1000, a.m - b.m), given = values?.[0];
+  const shown = given !== undefined ? `${given}` : Math.round(real).toLocaleString('en-US');
+  const mid = [(a.x + b.x) / 2, (a.z + b.z) / 2], turn = ramp(t, 0, 6, inOut);
+  // the camera looks across the line A to B, so the measure lies along the frame instead of into it
+  const across = (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI - 90;
+  const sweep = ramp(t, 0, 1.3, inOut), frontX = lerp(-0.5, f.kmX + 0.5, sweep);
+  const cam = { target: [mid[0], ((a.m + b.m) / 2000) * EX * 0.8, mid[1]] as [number, number, number], dist: lerp(30, 24, ramp(t, 0, 2.4, inOut)), yaw: across + lerp(-14, 10, turn), pitch: lerp(34, 29, turn), fov: 34 };
+  const view = viewOf(cam), sun = sunDir(315, 35);
+  const layers: Layer[] = [{ kind: 'points', ramp: RAMP, axis: [1, 0], front: frontX, band: 0.9, ahead: 0, size: 64, dim: lerp(1, 0.75, ramp(t, 1.6, 0.6)), frontColor: C.front }];
+  const seam = pathOf(Array.from({ length: 40 }, (_, i) => { const z = (i / 39) * f.kmZ; return project(view, [frontX, (heightAt(f, frontX, z) / 1000) * EX + 0.05, z]); }));
+  // the dimension line: lifted above both tops, drawn from A to B between 1.4 and 2.6 s, with drop lines to each top
+  const lift = 0.9, u = ramp(t, 1.4, 1.2, inOut);
+  const pa = project(view, top(a, lift)), pb = project(view, top(b, lift)), ta = project(view, top(a)), tb = project(view, top(b));
+  const end: [number, number] = [lerp(pa[0], pb[0], u), lerp(pa[1], pb[1], u)];
+  const mark = (p: [number, number, number], on: number, k: number) => on > 0 && <g opacity={on}>
+    <circle cx={p[0]} cy={p[1]} r={lerp(46, 20, on) + 6 * Math.max(0, Math.sin((t - 3) * 3 + k)) * ramp(t, 3, 0.3)} fill="none" stroke={C.accent} strokeWidth={7} />
+    <circle cx={p[0]} cy={p[1]} r={6} fill={C.accent} />
+  </g>;
+  // the caller's words go in the sub-line, where they wrap whole; the label stays a short instrument word
+  const label = given === undefined ? 'MEASURED TOP TO TOP' : 'MEASURED', subN = fitTitle(title, 40, 560, { family: TEXT }, 1).lines.length;
+  const rows = readingRows(shown, 'm', title) + (subN - 1);
+  return (
+    <AbsoluteFill style={{ background: C.void }}>
+      <Relief field={f} view={view} exag={EX} sun={sun} fog={C.void} fogNear={cam.dist * 1.2} fogFar={cam.dist * 3.4} layers={layers} />
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        <Defs />
+        {sweep > 0 && sweep < 1 && <path d={seam} fill="none" stroke={C.front} strokeWidth={6} filter="url(#ls-glow)" />}
+        {mark(ta, ramp(t, 1.0, 0.3), 0)}
+        {mark(tb, ramp(t, 2.4, 0.3), 1.5)}
+        {u > 0 && <g stroke={C.front} strokeWidth={4}>
+          <line x1={ta[0]} y1={ta[1] - 26} x2={pa[0]} y2={pa[1]} strokeDasharray="10 10" opacity={0.8} />
+          {u >= 1 && <line x1={tb[0]} y1={tb[1] - 26} x2={pb[0]} y2={pb[1]} strokeDasharray="10 10" opacity={0.8} />}
+          <line x1={pa[0]} y1={pa[1]} x2={end[0]} y2={end[1]} stroke={C.accent} strokeWidth={8} filter="url(#ls-glow)" />
+          {[pa, ...(u >= 1 ? [pb] : [])].map((p, i) => { const ang = Math.atan2(pb[1] - pa[1], pb[0] - pa[0]) + Math.PI / 2; return <line key={i} x1={p[0] - Math.cos(ang) * 22} y1={p[1] - Math.sin(ang) * 22} x2={p[0] + Math.cos(ang) * 22} y2={p[1] + Math.sin(ang) * 22} stroke={C.accent} strokeWidth={8} />; })}
+        </g>}
+        <g opacity={ramp(t, 2.7, 0.4)}><rect x={W - 720} y={H - 440 - 62 * rows} width={620} height={250 + 62 * rows} rx={10} fill={C.void} opacity={0.8} />
+          <Reading x={W - 690} y={H - 380 - 62 * rows} label={label} value={shown} unit="m" sub={title} op={1} /></g>
+        <Instruments f={f} />
+        <Credit />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const LASER_SCAN_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'laser-scan/photo-to-points': PhotoToPoints,
   'laser-scan/canopy-peel': CanopyPeel,
   'laser-scan/condense': Condense,
   'laser-scan/section-cut': SectionCut,
   'laser-scan/point-sweep': PointSweep,
+  'laser-scan/scan-measure': ScanMeasure,
 };

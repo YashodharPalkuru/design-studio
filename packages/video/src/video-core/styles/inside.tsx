@@ -380,26 +380,6 @@ const heightCol = (h: number) => { const s = ['#2b59ff', '#20c4c4', '#6fdc4a', '
 /** A terrain with a ridge and a building: height at (x, z) in 0..1. */
 const terrain = (x: number, z: number) => clamp(0.25 + 0.35 * Math.exp(-((x - 0.3) ** 2 + (z - 0.6) ** 2) * 12) + 0.08 * Math.sin(x * 9 + z * 4) + (x > 0.6 && x < 0.75 && z > 0.3 && z < 0.45 ? 0.45 : 0));
 
-const ScanMeasure: React.FC<SceneProps> = ({ palette, at = 0, values = [42.6], title = 'RIDGE TO ROOF' }) => {
-  const t = useT(at), p = usePalette(LASER_SCAN, palette);
-  // the cloud turns slowly the whole scene, so the measure is read on a model that is alive
-  const orbit = ramp(t, 0, 5, inOut), rot = lerp(-0.02, 0.22, orbit), N = 60, pts: React.ReactNode[] = [];
-  const P = (x: number, z: number) => { const h = terrain(x, z), X = (x - 0.5) * 1500, Z = (z - 0.5) * 1100; const xr = X * Math.cos(rot) - Z * Math.sin(rot), zr = X * Math.sin(rot) + Z * Math.cos(rot); return [W / 2 + xr, H * 0.62 + zr * 0.42 - h * 420, h] as const; };
-  for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) { const [sx, sy, h] = P(i / (N - 1), k / (N - 1)); pts.push(<rect key={`${i}-${k}`} x={sx} y={sy} width={4} height={4} fill={heightCol(h)} opacity={0.75} />); }
-  const [ax, ay] = P(0.3, 0.6), [bx, by] = P(0.68, 0.38), u = ramp(t, 0.8, 1.2, inOut);
-  return (
-    <Stage bg={p.ground}>
-      <Cam zoom={lerp(1, 1.25, ramp(t, 0, 2, inOut)) + 0.06 * orbit} cx={(ax + bx) / 2} cy={(ay + by) / 2 + 60}>
-        {pts}
-        <line x1={ax} y1={ay} x2={lerp(ax, bx, u)} y2={lerp(ay, by, u)} stroke={p.paper} strokeWidth={6} strokeDasharray="16 10" />
-        {[[ax, ay, 0.4], [bx, by, 1.9]].map(([x, y, s], i) => <g key={i} opacity={ramp(t, s, 0.2)}><circle cx={x} cy={y} r={20} fill="none" stroke={p.accent} strokeWidth={6} /><circle cx={x} cy={y} r={6} fill={p.accent} /></g>)}
-        <g opacity={ramp(t, 2.0, 0.3)}><rect x={(ax + bx) / 2 - 150} y={(ay + by) / 2 - 130} width={300} height={80} fill={p.accent} />
-          <text x={(ax + bx) / 2} y={(ay + by) / 2 - 75} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill="#fff">{`${values[0]} m`}</text></g>
-      </Cam>
-      <text x={80} y={110} fontFamily={MONO} fontWeight={700} fontSize={44} fill={p.ink}>{title}</text>
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ Archive Table
 export const ARCHIVE_TABLE: Look = { id: 'archive-table', title: 'Archive Desk', fonts: { display: SERIF, text: INTER, mono: MONO },
@@ -888,7 +868,6 @@ export const INSIDE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'heat-vision/scan-to-heat': ScanToHeat,
   'heat-vision/travelling-split': TravellingSplit,
   'heat-vision/isotherm-alarm': IsothermAlarm,
-  'laser-scan/scan-measure': ScanMeasure,
   'archive-table/photo-slide': PhotoSlide,
   'archive-table/document-mark': DocumentMark,
   'dark-report/slow-push-quote': SlowPushQuote,
