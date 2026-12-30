@@ -314,16 +314,37 @@ const GrowthOnTheBeat: React.FC<SceneProps> = ({ at = 0, title = 'A village grow
 };
 
 /** light-as-clock: the camera holds while the sun sweeps dawn to dusk; shadows swing, every facet recolours. */
+/** light-as-clock: one day passes over the village. The boats push off at dawn, fish out at sea through noon and
+ *  come home at dusk, when the first windows and lamps light; the camera drifts round with the sun, and a sun dial
+ *  beside the time stamp tracks it across the sky. */
 const LightAsClock: React.FC<SceneProps> = ({ at = 0, title = 'A day in the village', items = ['6 AM', '12 NOON', '6 PM'] }) => {
   const t = useT(at), tod = todAt([[0.2, TOD.dawn], [2.7, TOD.noon], [5.2, TOD.dusk]], t);
-  const stamp = t < 1.6 ? items[0] : t < 3.9 ? items[1] : items[2];
+  const k = t < 1.6 ? 0 : t < 3.9 ? 1 : 2, stamp = items[k] ?? '', since = t - [0, 1.6, 3.9][k];
+  const land = useMemo(() => TILES.filter((tl) => !tl.under), []);
+  const shore = useMemo(() => land.filter((tl) => Math.abs(tl.h - 0.26) < 0.01).reduce((b, tl) => (tl.z - 0.4 * Math.abs(tl.x) > b.z - 0.4 * Math.abs(b.x) ? tl : b)), [land]);
+  // out from 0.6 s, at sea through noon, home from 3.9 s
+  const out = inOut(clamp((t - 0.6) / 1.6)) - inOut(clamp((t - 3.9) / 1.6));
+  // moored off the shore at dawn; at sea they fish in sight off the island's right side, where the frame shows open water
+  const right = useMemo(() => Math.max(...land.map((tl) => tl.x)), [land]);
+  const boats = [[0.6, 1.3, 0.6, right + 1.6, -1.0], [-1.6, 1.1, -0.4, right + 2.8, -3.2], [1.9, 0.9, 1.0, right + 1.2, -5.0]] as const; // [x, z, turn, sea x, sea z]
+  const order = PROPS.filter((p) => p.kind === 'house' || p.kind === 'lamp' || p.kind === 'temple');
+  const lightAt = (p: Prop) => { const i = order.indexOf(p); return i < 0 ? Infinity : 4.6 + i * 0.1; };
+  const sun = clamp((t - 0.2) / 5.0), sx = 120 - 100 * Math.cos(sun * Math.PI), sy = 96 - 80 * Math.sin(sun * Math.PI);
   return (
-    <View tod={tod} cam={{ az: 35, elev: 30, frustum: 14, target: [-0.6, 0.4, -2.3] }} overlay={<>
+    <View tod={tod} cam={{ az: 30 + t * 2.4, elev: 30, frustum: 14.5, target: [-0.6, 0.4, -1.8] }} overlay={<>
         <RiseTitle text={title} t={t} at={0.2} y={50} size={72} color="#fffaf0" shadow={shadowCol} />
-        <div style={{ position: 'absolute', right: 120, bottom: 120, fontFamily: SANS, fontWeight: 700, fontSize: 72, color: '#fffaf0', textShadow: `0 3px 16px ${shadowCol}` }}>{stamp}</div>
+        <div style={{ position: 'absolute', right: 100, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+          <svg width={240} height={110} viewBox="0 0 240 110" style={{ filter: `drop-shadow(0 3px 10px ${shadowCol})` }}>
+            <path d="M 20 96 A 100 80 0 0 1 220 96" fill="none" stroke="#fffaf0" strokeWidth={4} strokeDasharray="2 12" strokeLinecap="round" />
+            <line x1={8} y1={98} x2={232} y2={98} stroke="#fffaf0" strokeWidth={4} strokeLinecap="round" />
+            <circle cx={sx} cy={sy} r={15} fill={tod.sun} stroke="#fffaf0" strokeWidth={4} />
+          </svg>
+          <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 72, color: '#fffaf0', textShadow: `0 3px 16px ${shadowCol}`, opacity: clamp(since * 5), transform: `translateY(${(1 - inOut(clamp(since * 4))) * 18}px)` }}>{stamp}</div>
+        </div>
       </>}>
       <Sea t={t} color={tod.sea} />
-      <Island t={t} tod={tod} plan={{}} />
+      <Island t={t} tod={tod} plan={{ lightAt }} />
+      {boats.map(([dx, dz, rot, fx, fz], i) => <Boat key={i} t={t + i * 1.3} x={lerp(shore.x + dx, fx, out)} z={lerp(shore.z + dz, fz, out)} rot={rot} />)}
     </View>
   );
 };
