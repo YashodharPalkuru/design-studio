@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.52 (2026-12-30)
+
+@studio/video-core 0.33.52.
+
+Also released: @studio/video-math 0.33.52, @studio/video-geo 0.33.52.
+
+### Changed
+- Silhouette Beat people get drawn anatomy (muscle swell, hands)
+
 ## video 0.33.51 (2026-12-30)
 
 @studio/video-core 0.33.51.
