@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.45 (2026-12-30)
+
+@studio/video-core 0.33.45.
+
+Also released: @studio/video-math 0.33.45, @studio/video-geo 0.33.45.
+
+### Changed
+- Neon Sign title keeps buzzing; push and walker run to the end
+
 ## video 0.33.44 (2026-12-30)
 
 @studio/video-core 0.33.44.
