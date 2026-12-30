@@ -359,7 +359,8 @@ const OneRedWaking: React.FC<SceneProps> = ({ palette, at = 0, title = '108', su
   return (
     <Stage bg={k.ink}>
       <Valley k={k} t={t} id="prw" camX={camX} horizon={420} dense={0.35} seed={7} ghat
-        extraMid={pts.map((p, i) => <RedLamp key={i} x={p.x} y={p.y} s={p.s} u={(t - (1.4 + i * gapS)) / 0.3} k={k} />)}
+        // a lamp once lit is let go: it drifts off downstream on the current, nearer ones faster, and rides the ripples
+        extraMid={pts.map((p, i) => { const on = 1.4 + i * gapS, a = Math.max(0, t - on - 0.3); return <RedLamp key={i} x={p.x - a * 14 * p.s - a * a * 2 * p.s} y={p.y - a * 9 * p.s + Math.sin(t * 2.4 + i * 1.3) * 2.2 * p.s} s={p.s} u={(t - on) / 0.3} k={k} />; })}
         extraFg={<Board k={k} id="prw-b" x={210 + camX * 1.15} sx={210 - camX * 0.2} y={520 + 760 * (1 - easeOut(clamp((t - lastAt + 0.5) / 0.6)))} w={Math.max(340, Math.max(title.length * 80, sub.length * 36) + 70)} lines={[{ text: title, size: 150 }, { text: sub, size: 62 }]} u={ramp(t, lastAt - 0.1, 0.6, (u) => u)} post={380} />} />
     </Stage>
   );
