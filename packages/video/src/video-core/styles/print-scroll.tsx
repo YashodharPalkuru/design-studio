@@ -471,10 +471,68 @@ const PaperScroll: React.FC<SceneProps> = ({ palette, at = 0, items = ['A clock 
   );
 };
 
+/** press-reveal: the print is pulled. An inked block, its title carved in mirror, comes down onto a sheet of paper
+ *  and presses; it lifts away and the print is there: a vignette of the valley (still gliding, as the world does),
+ *  the title in ink under it, the red rule, then the line below. The impression is a little uneven, as a hand
+ *  pull is. */
+const PressReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Time is the measurement', sub = 'Position is the answer' }) => {
+  const t = useT(at), k = inksOf(palette);
+  const sx = 200, sy = 70, sw = W - 400, sh = H - 140; // the sheet
+  const down = easeOut(clamp((t - 0.15) / 0.55)), press = t > 0.7 && t < 1.05 ? Math.sin(((t - 0.7) / 0.35) * Math.PI) : 0;
+  const lift = inOut(clamp((t - 1.05) / 0.6)), by = lerp(-H - 40, sy, down) - lift * (H + 120), rot = -lift * 9;
+  const printed = t > 0.85;
+  // fitted with a margin: the bold serif is measured before its font has loaded, and then runs a little wider
+  const ft = fitTitle(title, 128, (sw - 200) * 0.82, { family: SERIF, weight: 700 }, 0.6), fs = fitTitle(sub ?? '', 56, (sw - 240) * 0.86, { family: SERIF, italic: true }, 0.8);
+  // the vignette gives up height to a title that wraps, so the line below always stays on the sheet
+  const below = 40 + ft.size + (ft.lines.length - 1) * ft.size * 1.08 + 86 + (sub ? fs.size + 40 : 0) + 30;
+  const vy = sy + 50, vh = Math.min(470, sy + sh - vy - below), ty = vy + vh + 40 + ft.size, lead = ft.size * 1.08;
+  const ruleY = ty + (ft.lines.length - 1) * lead + 46, subY = ruleY + 40 + fs.size;
+  const ruleU = easeOut(clamp((t - 1.5) / 0.5)), subU = clamp((t - 1.9) / 0.5);
+  return (
+    <Stage bg={k.ink}>
+      <defs>
+        <filter id="psp-ink"><feTurbulence type="fractalNoise" baseFrequency={0.05} numOctaves={2} seed={7 + (step12(t) % 2)} /><feDisplacementMap in="SourceGraphic" scale={5} /></filter>
+        <clipPath id="psp-v"><rect x={sx + 50} y={vy} width={sw - 100} height={vh} /></clipPath>
+      </defs>
+      {/* the bench: ink with a few knife marks */}
+      <path d={[cut(60, 120, 260, 4), cut(1700, 980, 180, 4, Math.PI), cut(90, 900, 120, 3, -0.2), cut(1760, 160, 120, 3, 2.9)].join('')} fill={k.paper} opacity={0.35} />
+      {/* the sheet, slightly pressed down under the block */}
+      <g transform={`translate(${W / 2} ${H / 2}) scale(${1 - press * 0.006}) translate(${-W / 2} ${-H / 2})`}>
+        <rect x={sx + 14} y={sy + 16} width={sw} height={sh} fill="#000" opacity={0.35} />
+        <rect x={sx} y={sy} width={sw} height={sh} fill={k.paper} />
+        {printed && <g>
+          <g clipPath="url(#psp-v)"><g transform={`translate(${sx + 50} ${vy}) scale(0.78) translate(0 ${-(960 - vh / 0.78)})`}>
+            {/* the window's bottom stays on the river (where the boat sails); a shorter window loses sky, not water */}
+            <rect x={0} y={960 - vh / 0.78} width={W} height={vh / 0.78} fill={k.ink} />
+            <Valley k={k} t={t} id="psp" camX={60 + t * 40} horizon={560} dense={0.7} seed={6} boat={{ x: 1100 + t * 30, y: 846 }} houses={4} />
+          </g></g>
+          <rect x={sx + 50} y={vy} width={sw - 100} height={vh} fill="none" stroke={k.ink} strokeWidth={6} />
+          <g filter="url(#psp-ink)">{ft.lines.map((l, i) => <text key={i} x={W / 2} y={ty + i * lead} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={ft.size} fill={k.ink}>{l}</text>)}</g>
+          <rect x={W / 2 - 280} y={ruleY} width={560 * ruleU} height={12} fill={k.red} />
+          {sub && <text x={W / 2} y={subY} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={fs.size} fill={k.ink} opacity={0.85 * subU}>{fs.lines.join(' ')}</text>}
+          {/* an uneven hand pull: a few pale patches where the ink took lightly */}
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={sx + 260 + i * 520 + rnd(i) * 200} cy={ty - ft.size * 0.4} rx={90 + rnd(i * 3) * 60} ry={24} fill={k.paper} opacity={0.22} />)}
+        </g>}
+      </g>
+      {/* the block: ink, carved title in mirror, lowered on, pressed, lifted off and away */}
+      {by > -H && <g transform={`translate(${sx} ${by}) rotate(${rot} ${sw} 0)`}>
+        <rect x={-10} y={-10} width={sw + 20} height={sh + 20} fill="#2a2622" stroke={k.paper} strokeWidth={4} />
+        <rect x={0} y={0} width={sw} height={sh} fill={k.ink} />
+        <g transform={`translate(${sw} 0) scale(-1 1)`} opacity={0.55}>
+          {ft.lines.map((l, i) => <text key={i} x={sw / 2} y={ty - sy + i * lead} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={ft.size} fill="none" stroke={k.paper} strokeWidth={3}>{l}</text>)}
+          <rect x={50} y={vy - sy} width={sw - 100} height={vh} fill="none" stroke={k.paper} strokeWidth={3} />
+        </g>
+        <path d={Array.from({ length: 26 }, (_, i) => cut(70 + rnd(i) * (sw - 200), 40 + rnd(i + 9) * (sh - 80), 60 + rnd(i * 3) * 120, 3)).join('')} fill={k.paper} opacity={0.3} />
+      </g>}
+    </Stage>
+  );
+};
+
 export const PRINT_SCROLL_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'print-scroll/sky-carved-open': SkyCarvedOpen,
   'print-scroll/paper-scroll': PaperScroll,
   'print-scroll/one-red-waking': OneRedWaking,
   'print-scroll/printed-again': PrintedAgain,
   'print-scroll/type-in-the-sky': TypeInTheSky,
+  'print-scroll/press-reveal': PressReveal,
 };

@@ -251,25 +251,6 @@ export const PRINT_SCROLL: Look = { id: 'print-scroll', title: 'Etched Journey',
   palette: { ground: '#efe6d2', ground2: '#e2d6bb', ink: '#16171b', paper: '#ede5cd', accent: '#c4332b', dim: '#8a7f6a' }, feel: { ease: 'in-out', maxSpeed: 0.12 } };
 
 
-const PressReveal: React.FC<SceneProps> = ({ palette, at = 0, title = 'Time is the measurement', sub = 'Position is the answer' }) => {
-  const t = useT(at), p = usePalette(PRINT_SCROLL, palette);
-  const words = title.split(' ');
-  const done = 0.3 + words.length * 0.35;
-  const ft = fitTitle(title, 150, W - 240, { family: SERIF }), fs = fitTitle(sub, 72, W - 240, { family: SERIF, italic: true });
-  const lineOf = ft.lines.map((l) => l.split(' ').length), y0 = H * 0.47 - (ft.lines.length - 1) * ft.size * 1.05;
-  return (
-    <Stage bg={p.paper}>
-      <defs><filter id="pr-ink"><feTurbulence type="fractalNoise" baseFrequency={0.04} numOctaves={2} seed={7} /><feDisplacementMap in="SourceGraphic" scale={6} /></filter></defs>
-      {ft.lines.map((_, li) => { const first = lineOf.slice(0, li).reduce((a, b) => a + b, 0);
-        return <text key={li} x={W / 2} y={y0 + li * ft.size * 1.05} textAnchor="middle" fontFamily={SERIF} fontSize={ft.size} fill={p.ink} filter="url(#pr-ink)">
-          {words.slice(first, first + lineOf[li]).map((w, j) => { const i = first + j; return <tspan key={i} opacity={ramp(t, 0.3 + i * 0.35, 0.12)}>{w}{j < lineOf[li] - 1 ? ' ' : ''}</tspan>; })}
-        </text>; })}
-      <rect x={W / 2 - 300} y={H * 0.56} width={600 * ramp(t, done, 0.4)} height={10} fill={p.accent} />
-      <text x={W / 2} y={H * 0.68} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={fs.size} fill={p.dim} opacity={ramp(t, done + 0.4, 0.5)}>{fs.lines.join(' ')}</text>
-      <Grain id="pr-g" seed={5} op={0.14} freq={0.7} />
-    </Stage>
-  );
-};
 
 // ------------------------------------------------------------------ Neon Sign
 export const NEON_SIGN: Look = { id: 'neon-sign', title: 'Neon Sign', fonts: { display: GROT, text: INTER, mono: MONO },
@@ -496,6 +477,5 @@ export const TITLE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'swiss-grid/programme': Programme,
   'word-flash/word-cuts': WordCuts,
   'word-flash/word-stack': WordStack,
-  'print-scroll/press-reveal': PressReveal,
   'neon-sign/neon-wires': NeonWires,
 };
