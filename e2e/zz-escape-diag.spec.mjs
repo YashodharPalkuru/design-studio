@@ -5,9 +5,10 @@ const dlg = `h(M.Dialog, { open: o, title: 'T', onClose: () => window.__calls.pu
 const acc = `h(M.Accordion, { open: acc, onOpenChange: setAcc, items: [{ id: 'a', title: 'A', content: 'x' }, { id: 'b', title: 'B', content: 'y' }] })`;
 const codes = {
   real: `window.__calls = []; function D() { const [o, set] = React.useState(true); const [acc, setAcc] = React.useState(['a']); return h('div', null, ${dlg}, ${acc}); } return h(D)`,
+  fixed: null,
   noacc: `window.__calls = []; function D() { const [o, set] = React.useState(true); return h('div', null, ${dlg}); } return h(D)`,
 };
-for (const v of Object.keys(codes)) for (let i = 0; i < 30; i++) {
+for (const v of ['real', 'fixed']) for (let i = 0; i < 40; i++) {
   test(`diag ${v} ${i}`, async ({ page, browserName }) => {
     test.skip(browserName !== 'webkit');
     await page.addInitScript(() => { window.__ev = []; const t = () => Math.round(performance.now());
@@ -16,7 +17,8 @@ for (const v of Object.keys(codes)) for (let i = 0; i < 30; i++) {
       document.addEventListener('close', () => window.__ev.push(`close@${t()}`), true);
       document.addEventListener('focusin', (e) => window.__ev.push(`focus:${e.target.tagName}@${t()}`), true);
       const sm = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { window.__ev.push(`showModal@${t()}`); return sm.call(this); }; });
-    await mount(page, codes[v]);
+    await mount(page, codes[v === 'fixed' ? 'real' : v]);
+    if (v === 'fixed') await page.waitForFunction(() => document.querySelector('dialog').matches(':modal'));
     const pre = await page.evaluate(() => { const d = document.querySelector('dialog'); window.__ev.push(`ESC@${Math.round(performance.now())}`);
       return { open: d.open, modal: d.matches(':modal'), active: document.activeElement && document.activeElement.tagName, focus: document.hasFocus() }; });
     await page.keyboard.press('Escape');
