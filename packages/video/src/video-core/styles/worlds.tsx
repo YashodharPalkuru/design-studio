@@ -48,40 +48,6 @@ const Thing: React.FC<{ kind: string; h: number; x: number; base: number; col: s
 
 const Stars: React.FC<{ p: Palette; n?: number }> = ({ p, n = 90 }) => <g>{Array.from({ length: n }, (_, i) => <circle key={i} cx={rnd(i) * W} cy={rnd(i + 300) * H * 0.75} r={1 + rnd(i + 600) * 2.2} fill={p.ink} opacity={0.2 + rnd(i + 900) * 0.4} />)}</g>;
 
-const ScaleLadder: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a grain of sand to Earth', items = ['Grain of sand|0.001|dot', 'Ant|0.004|bug', 'Child|1.1|person', 'Tower|330|tower', 'Mountain|8849|mountain', 'Earth|12742000|planet'] }) => {
-  const t = useT(at), p = usePalette(SCALE_ZOOM, palette), things = items.map(parseThing);
-  const base = 860, target = 440, slot = 1.0, move = 0.6;
-  const lk = things.map((th) => Math.log10(target / th.size));
-  const s = clamp((t - 0.5) / slot, 0, things.length - 1), i0 = Math.min(things.length - 2, Math.floor(s)), fr = s - i0;
-  const logK = lerp(lk[i0], lk[i0 + 1], inOut(clamp(fr / move))), k = Math.pow(10, logK);
-  const pos = i0 + inOut(clamp(fr / move)), cur = Math.round(pos);
-  const planet = things.find((th) => th.kind === 'planet'), pr = planet ? (planet.size / 2) * k : 0;
-  // on the last step the planet rises from under the ground line to sit whole in frame
-  const lift = planet && things[things.length - 1] === planet && i0 === things.length - 2 ? inOut(clamp(fr / move)) : 0, pcy = base + pr - 2 * pr * lift;
-  return (
-    <Stage bg={p.ground}>
-      <Stars p={p} />
-      {/* the ground is the planet's surface until the planet is small enough to draw whole */}
-      {planet && (pr > 20000 ? <rect x={0} y={base} width={W} height={H - base} fill={FLAT[3]} /> : <circle cx={W / 2} cy={pcy} r={pr} fill={FLAT[3]} />)}
-      {planet && pr <= 20000 && pr > 40 && <path d={`M ${W / 2 - pr * 0.5} ${pcy - pr * 0.4} q ${pr * 0.3} ${-pr * 0.4} ${pr * 0.7} ${-pr * 0.1} q ${pr * 0.2} ${pr * 0.3} ${-pr * 0.2} ${pr * 0.5} z`} fill={FLAT[2]} />}
-      {things.map((th, i) => ({ th, i })).reverse().filter(({ th }) => th.kind !== 'planet').map(({ th, i }) => {
-        const hp = th.size * k; if (hp < 0.6 || hp > target * 3.2) return null;
-        return <g key={i} opacity={clamp((target * 3.2 - hp) / target)}><Thing kind={th.kind} h={hp} x={W / 2} base={base} col={FLAT[i % FLAT.length]} ink={p.ground} /></g>;
-      })}
-      <line x1={0} x2={W} y1={base} y2={base} stroke={p.ink} strokeOpacity={0.25} strokeWidth={2} />
-      <text x={100} y={130} fontFamily={GROT} fontWeight={700} fontSize={54} fill={p.ink}>{title}</text>
-      {/* the name follows the camera, not the clock, so a thing is named for the whole time it is on screen */}
-      {things.map((th, i) => { const on = clamp(1 - Math.abs(pos - i) * 1.6); return on > 0 && (
-        <g key={i} opacity={on} transform={`translate(100 ${230 + (1 - on) * 20})`}>
-          <text fontFamily={GROT} fontWeight={700} fontSize={84} fill={FLAT[i % FLAT.length]}>{th.name}</text>
-          <text y={64} fontFamily={MONO} fontSize={40} fill={p.ink}>{`≈ ${sizeText(th.size)}`}</text>
-        </g>); })}
-      <g transform={`translate(${W - 420} ${H - 80})`}>
-        {things.map((_, i) => <circle key={i} cx={i * 60} cy={0} r={i === cur ? 12 : 7} fill={i === cur ? p.accent : p.dim} />)}
-      </g>
-    </Stage>
-  );
-};
 
 
 // ------------------------------------------------------------------ History Comic
@@ -327,7 +293,6 @@ void easeOut; void SERIF; void HAND; void Grain;
 
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
-  'scale-zoom/size-ladder': ScaleLadder,
   'history-comic/panel-strip': withArt(PanelStrip),
   'manga-action/panel-page': PanelPage,
 };

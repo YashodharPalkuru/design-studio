@@ -295,6 +295,9 @@ const Shape: React.FC<{ kind: string; x: number; base: number; h: number; tone: 
     case 'tower': return <Two id={id} base={c} shade={s} k={0.02} d={`M ${x - h * 0.15} ${b} L ${x - h * 0.03} ${b - h * 0.86} L ${x + h * 0.03} ${b - h * 0.86} L ${x + h * 0.15} ${b} Z M ${x - h * 0.008} ${b - h * 0.86} h ${h * 0.016} v ${-h * 0.14} h ${-h * 0.016} Z`} />;
     case 'mountain': return <g><Two id={id} base={c} shade={s} k={0.05} d={`M ${x - h * 1.25} ${b} Q ${x - h * 0.4} ${b - h * 0.6} ${x} ${b - h} Q ${x + h * 0.5} ${b - h * 0.5} ${x + h * 1.25} ${b} Z`} />
       <path d={`M ${x - h * 0.22} ${b - h * 0.8} Q ${x - h * 0.1} ${b - h * 0.92} ${x} ${b - h} Q ${x + h * 0.12} ${b - h * 0.9} ${x + h * 0.24} ${b - h * 0.78} Q ${x + h * 0.05} ${b - h * 0.84} ${x - h * 0.22} ${b - h * 0.8} Z`} fill={p.ink} /></g>;
+    case 'bug': return <g>{[-1, 0, 1].map((k) => <path key={k} d={`M ${x + k * h * 0.35} ${b - h * 0.5} L ${x + k * h * 0.5} ${b}`} stroke={s} strokeWidth={Math.max(1.5, h * 0.06)} strokeLinecap="round" />)}
+      <Two id={id} base={c} shade={s} k={0.04} d={`${circ(x - h * 0.55, b - h * 0.55, h * 0.24)} ${circ(x, b - h * 0.55, h * 0.2)} ${circ(x + h * 0.62, b - h * 0.6, h * 0.34)}`} />
+      <path d={`M ${x - h * 0.7} ${b - h * 0.72} Q ${x - h * 0.9} ${b - h * 1.05} ${x - h * 1.05} ${b - h * 1.0}`} fill="none" stroke={s} strokeWidth={Math.max(1.5, h * 0.05)} strokeLinecap="round" /></g>;
     default: return <Two id={id} base={c} shade={s} k={0.05} d={circ(x, b - h / 2, h / 2)} />;
   }
 };
@@ -348,10 +351,56 @@ const SizeCompare: React.FC<SceneProps> = ({ palette, at = 0, title = 'How tall?
   );
 };
 
+/** Size ladder: one log zoom out, a step a second, from the smallest thing to the largest, each standing on the
+ *  same small world that grows into the planet. The current thing stands in its ring halo with its name and size on
+ *  a label; the guide floats beside it, turning to the next; the corner readout rolls the size; the last step lifts
+ *  the whole Earth into frame. */
+const SizeLadder: React.FC<SceneProps> = ({ palette, at = 0, title = 'From a grain of sand to Earth', items = ['Grain of sand|0.001|dot', 'Ant|0.004|bug', 'Child|1.1|person', 'Tower|330|tower', 'Mountain|8849|mountain', 'Earth|12742000|planet'] }) => {
+  const t = useT(at), p = usePalette(SCALE_ZOOM, palette);
+  const things = items.slice(0, 7).map((x) => { const [name, size = '1', kind = 'dot'] = x.split('|'); return { name, size: Math.max(1e-12, +size || 1), kind }; });
+  const n = things.length, base = 860, target = 420, slot = 1.0, move = 0.6;
+  const lk = things.map((th) => Math.log10(target / th.size));
+  const sp = clamp((t - 0.5) / slot, 0, n - 1), i0 = Math.min(n - 2, Math.floor(sp)), fr = sp - i0, e = inOut(clamp(fr / move));
+  const k = Math.pow(10, lerp(lk[i0], lk[i0 + 1], e)), pos = i0 + e, cur = Math.round(pos);
+  const planet = things.find((th) => th.kind === 'planet'), pr = planet ? (planet.size / 2) * k : 1e6;
+  // the ground is the planet's own surface; on the last step it rises from under the line to sit whole in frame
+  const lift = planet && things[n - 1] === planet && i0 === n - 2 ? e : 0, R = Math.min(pr, 1e6);
+  // the rise is eased hard (lift to the 4th) because the radius is falling by orders of magnitude at the same time:
+  // the horizon climbs steadily instead of jumping, and ends with the whole Earth centred in frame
+  const pcy = base + R - Math.pow(lift, 4) * (base + R - (H / 2 + 40));
+  const ft = fitTitle(title, 64, 1100, { family: SANS, weight: 700 }, 0.75);
+  const th = things[cur], hp = th.kind === 'planet' ? pr * 2 : th.size * k, top = th.kind === 'planet' ? pcy - pr : base - hp;
+  const [val, unit = ''] = sizeLabel(th.size).split(' ');
+  const gx = W / 2 + 330 + Math.sin(t * 1.1) * 20, gy = Math.max(300, top - 40) + Math.cos(t * 1.4) * 14;
+  return (
+    <AbsoluteFill style={{ background: p.ground }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
+        <Stars p={p} t={t} seed={8} zoom={1 + 0.04 * pos} />
+        {/* the current thing's ring halo opens behind it */}
+        {th.kind !== 'planet' && (() => { const rr = clamp(hp * 0.7, 70, 330), cy = base - Math.min(hp, target) / 2, u = clamp(1 - Math.abs(pos - cur) * 2.5);
+          return <g opacity={u}><circle cx={W / 2} cy={cy} r={rr * 1.25} fill={C.ring1} /><circle cx={W / 2} cy={cy} r={rr * 1.08} fill={C.ring2} /></g>; })()}
+        {planet && (pr <= 2000 ? <Earth x={W / 2} y={pcy} r={pr} id="sl-e" spin={t * 0.05} />
+          : <Two id="sl-w" d={circ(W / 2, pcy, R)} base={C.mint} shade={C.mintS} k={0.006} />)}
+        {things.map((x, i) => ({ x, i })).reverse().filter(({ x }) => x.kind !== 'planet').map(({ x, i }) => {
+          const h = x.size * k; if (h < 0.8 || h > target * 3.4) return null;
+          return <g key={i} opacity={clamp((target * 3.4 - h) / target)}><Shape kind={x.kind} x={W / 2} base={base} h={h} tone={TONES[i % TONES.length]} id={`sl-s${i}`} p={p} /></g>;
+        })}
+        {/* a thing too small to see yet still gets its ring, so the eye knows where to look */}
+        {th.kind !== 'planet' && hp < 24 && <StopRing x={W / 2} y={base - 8} r={40} u={clamp(1 - Math.abs(pos - cur) * 2.5) * clamp((t - 0.3) / 0.3)} p={p} t={t} dot={false} />}
+        <Guide x={gx} y={gy} s={0.3} p={p} t={t} id="sl-g" look={[-1, 0.4]} blink={fr > 0.9 && fr < 0.97 ? 1 : 0} />
+        {ft.lines.map((l, i) => <text key={i} x={110} y={130 + i * ft.size * 1.1} fontFamily={SANS} fontWeight={700} fontSize={ft.size} fill={p.ink}>{l}</text>)}
+        <Label x={140} y={330 + (ft.lines.length - 1) * ft.size * 1.1} tx={W / 2 - 40} ty={Math.max(top, 420)} tag={`${cur + 1} of ${n}`} line={th.name} u={clamp(1.5 - Math.abs(pos - cur) * 3)} p={p} plate />
+        <Readout p={p} tag="SIZE" value={val} unit={unit} prog={pos / (n - 1)} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const SCALE_ZOOM_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'scale-zoom/through-the-ring': ThroughTheRing,
   'scale-zoom/true-size': TrueSize,
   'scale-zoom/sight-line': SightLine,
   'scale-zoom/scale-ribbon': ScaleRibbon,
   'scale-zoom/size-compare': SizeCompare,
+  'scale-zoom/size-ladder': SizeLadder,
 };
