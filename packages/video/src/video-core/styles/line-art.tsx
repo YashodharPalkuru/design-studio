@@ -5,7 +5,7 @@
 // monuments at one scale, a great banyan. No gradients, glows or textures.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { type Look, type SceneProps, W, H, clamp, inOut, lerp, ramp, useT, usePalette } from './shared.tsx';
+import { type Look, type SceneProps, W, H, clamp, fitTitle, inOut, lerp, ramp, useT, usePalette } from './shared.tsx';
 
 /** Tracking for Latin capitals only: Indic scripts join their clusters, so spacing would split them. */
 const ls = (text: string, px: number) => (/[\u0900-\u0DFF]/.test(text) ? 0 : px);
@@ -332,12 +332,20 @@ const CounterLand: React.FC<SceneProps> = ({ palette, at = 0, title = 'The Great
       {[0, 1, 2].map((i) => <Bird key={i} x={tx - 260 + i * 150 + 40 * Math.sin(t * 0.5 + i * 2)} y={cy - 300 - i * 30 + 12 * Math.cos(t * 0.7 + i)} t={t} dim={p.dim} op={d(2.4 + i * 0.2, 0.4)} k={0.9 - i * 0.12} />)}
       {/* a person for scale, in the secondary line, walking in toward the grove */}
       <Walker x={tx + 600 - 110 * ramp(t, 2.0, 3.6)} gy={gy} t={t} dim={p.dim} op={d(2.0, 0.4)} dir={-1} moving={t > 2.0 && t < 5.6} />
-      {/* the counter in its fixed slot */}
-      <g opacity={d(1.2, 0.4)}>
-        <text x={1640} y={600} textAnchor="end" fontFamily={GROT} fontWeight={700} fontSize={150} fill={ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{v}</text>
-        <text x={1640} y={690} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={44} letterSpacing={ls(label, 3)} fill={landed ? ink : p.dim}>{label}</text>
-      </g>
-      {under > 0 && <path d={`M ${1640 - 290 * inOut(under)} 630 L 1640 630`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />}
+      {/* the counter on a heritage board planted in the ground, drawn on in the same line: two posts, a board with an
+          inner rule. It answers the tree across the frame, so the right third is not empty sky. The count is set to
+          fit the board whatever the number or the label's script */}
+      {(() => { const bx = 1300, bw = 400, by = 400, bh = 330, mx = bx + bw / 2, lf = fitTitle(label, 44, bw - 96, { family: MONO, weight: 700, spacing: ls(label, 3) }, 0.85), nf = fitTitle(String(target), 150, bw - 70, { family: GROT, weight: 700 }, 0.4).size;
+        return <g>
+          <Ln d={`M ${bx + 90} ${gy} L ${bx + 90} ${by + bh} M ${bx + bw - 90} ${gy} L ${bx + bw - 90} ${by + bh}`} u={d(1.0, 0.4)} ink={ink} w={LW2} />
+          <Ln d={`M ${bx} ${by} L ${bx + bw} ${by} L ${bx + bw} ${by + bh} L ${bx} ${by + bh} Z`} u={d(1.1, 0.5)} ink={ink} fill={fill} />
+          <Ln d={`M ${bx + 22} ${by + 22} L ${bx + bw - 22} ${by + 22} L ${bx + bw - 22} ${by + bh - 22} L ${bx + 22} ${by + bh - 22} Z`} u={d(1.3, 0.5)} ink={p.dim} w={4} />
+          <g opacity={d(1.2, 0.4)}>
+            <text x={mx} y={by + 175} textAnchor="middle" fontFamily={GROT} fontWeight={700} fontSize={nf} fill={ink} style={{ fontVariantNumeric: 'tabular-nums' }}>{v}</text>
+            {lf.lines.map((l, i) => <text key={i} x={mx} y={by + 252 + i * lf.size * 1.05 - (lf.lines.length - 1) * 8} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={lf.size} letterSpacing={ls(l, 3)} fill={landed ? ink : p.dim}>{l}</text>)}
+          </g>
+          {under > 0 && <path d={`M ${mx - 145 * inOut(under)} ${by + 200} L ${mx + 145 * inOut(under)} ${by + 200}`} stroke={p.accent} strokeWidth={12} strokeLinecap="round" />}
+        </g>; })()}
     </Stage>
   );
 };
