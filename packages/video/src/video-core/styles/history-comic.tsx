@@ -372,7 +372,16 @@ const LayerOnLayer: React.FC<SceneProps> = ({ palette, at = 0, title = 'Golconda
       </Panel>
       <Panel id="hcl-a" x={SIDE.x} y={44} w={SIDE.w} h={992} bg={lighten(who % 2 ? C.sideB : C.sideA, 0.6)}>
         <path d="M 0 800 Q 200 770 414 810 L 414 992 L 0 992 Z" fill={lighten(who % 2 ? C.sideB : C.sideA, 0.45)} />
-        <Puppet key={who} x={200} y={930} s={2.0} side={who % 2 ? 'B' : 'A'} facing={who % 2 ? -1 : 1} pose={{ arm: lerp(10, -110, strike(tw, pasteAt(who))), fore: -30, pop: tw - pasteAt(who) < 0.09 ? 1.1 : 1 }} cast={false} />
+        {/* each ruler steps in to take the city as their patch is pasted, strikes, and steps aside for the next. Every
+            puppet stays mounted (off the panel when not on), so a puppet picture is already loaded when its turn comes,
+            never a blank card for a frame */}
+        {Array.from({ length: n }, (_, i) => {
+          const B = i % 2 === 1, dir = B ? 1 : -1, inU = easeOut(clamp((tw - pasteAt(i) + 0.2) / 0.35)), outU = i < n - 1 ? inOut(clamp((tw - pasteAt(i + 1) + 0.2) / 0.35)) : 0;
+          const moving = (inU > 0 && inU < 1) || (outU > 0 && outU < 1), stride = moving ? Math.sin(tw * 16) * 22 : 0;
+          const x = 200 + dir * (1 - inU) * 440 + dir * outU * 440;
+          return <Puppet key={i} x={x} y={930 - (moving ? Math.abs(Math.sin(tw * 16)) * 10 : 0)} s={2.0} side={B ? 'B' : 'A'} facing={B ? -1 : 1}
+            pose={{ arm: i === who ? lerp(10, -110, strike(tw, pasteAt(i) + 0.1)) : 10, fore: -30, legA: 8 + stride, legB: -8 - stride, lean: moving ? 6 : 0, pop: i === who && tw - pasteAt(i) - 0.1 < 0.09 && tw >= pasteAt(i) + 0.1 ? 1.1 : 1 }} cast={false} />;
+        })}
       </Panel>
     </PageCam>
   );
