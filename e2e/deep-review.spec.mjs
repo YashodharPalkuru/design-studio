@@ -62,6 +62,9 @@ test('Dialog: Escape fires onClose and onOpenChange(false); Accordion is control
   await mount(page, `window.__calls = []; function D() { const [o, set] = React.useState(true); const [acc, setAcc] = React.useState(['a']);
     return h('div', null, h(M.Dialog, { open: o, title: 'T', onClose: () => window.__calls.push('close'), onOpenChange: (v) => { window.__calls.push(v); set(v); } }, h(M.Button, null, 'Ok')),
       h(M.Accordion, { open: acc, onOpenChange: setAcc, items: [{ id: 'a', title: 'A', content: 'x' }, { id: 'b', title: 'B', content: 'y' }] })); } return h(D)`);
+  // Dialog calls showModal() in an effect, which React may run a frame after mount() sees the first commit. An Escape
+  // before then reaches <body> with no modal dialog and does nothing (seen on WebKit in CI). A person can't be that fast.
+  await page.waitForFunction(() => document.querySelector('dialog').matches(':modal'));
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog')).not.toHaveAttribute('open', '');
   expect(await page.evaluate(() => window.__calls)).toEqual(['close', false]);
