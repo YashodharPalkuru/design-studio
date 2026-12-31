@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.63 (2026-12-31)
+
+@studio/video-core 0.33.63.
+
+Also released: @studio/video-math 0.33.63, @studio/video-geo 0.33.63.
+
+### Changed
+- History Comic: rulers walk in and step aside in layer-on-layer; no blank handover frame
+
 ## video 0.33.62 (2026-12-31)
 
 @studio/video-core 0.33.62.
