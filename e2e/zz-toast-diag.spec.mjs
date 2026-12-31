@@ -14,7 +14,7 @@ for (let i = 0; i < 60; i++) {
     test.skip(browserName !== 'webkit');
     await mount(page, TOASTS);
     for (let n = 0; n < 5; n++) await page.evaluate((n) => window.__t('Message ' + n, { duration: 60000 }), n);
-    const shown = await page.locator('.md-toast').count().then(async (n0) => { try { await page.waitForFunction(() => document.querySelectorAll('.md-toast').length === 3, null, { timeout: 5000 }); return 3; } catch (e) { return document && n0, page.locator('.md-toast').count(); } });
+    const shown = await page.locator('.md-toast').count().then(async (n0) => { try { await page.waitForFunction(() => document.querySelectorAll('.md-toast').length === 3, null, { timeout: 5000 }); return 3; } catch (e) { return page.locator('.md-toast').count(); } });
     const items = await page.evaluate(`(${state})()`);
     if (shown !== 3) throw new Error(`DIAGBAD queue shown ${shown} items ${items}`);
     console.log(`DIAGOK queue shown ${shown} items ${items}`);
