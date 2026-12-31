@@ -73,44 +73,7 @@ const Bubble: React.FC<{ x: number; y: number; w: number; text: string; tail: [n
 };
 
 /** A small prop for each panel, cycling: candle, telegraph, bulb. */
-const Prop: React.FC<{ kind: number; x: number; y: number; ink: string; accent: string; glow: number }> = ({ kind, x, y, ink, accent, glow }) => {
-  const k = kind % 3;
-  if (k === 0) return <g transform={`translate(${x} ${y})`} stroke={ink} strokeWidth={5}><rect x={-20} y={-110} width={40} height={110} fill="#fff3d6" /><path d={`M 0 -112 q -14 -26 0 -52 q 14 26 0 52`} fill={accent} opacity={0.6 + 0.4 * glow} /></g>;
-  if (k === 1) return <g transform={`translate(${x} ${y})`} stroke={ink} strokeWidth={5} fill="none"><line x1={0} y1={0} x2={0} y2={-300} /><line x1={-60} y1={-270} x2={60} y2={-270} /><path d="M -60 -270 Q -200 -230 -340 -275 M 60 -270 Q 200 -230 340 -275" strokeWidth={3} />
-    <circle cx={-60} cy={-278} r={8} fill={ink} /><circle cx={60} cy={-278} r={8} fill={ink} /></g>;
-  return <g transform={`translate(${x} ${y})`} stroke={ink} strokeWidth={5}>
-    {glow > 0 && Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <line key={i} x1={Math.cos(a) * 80} y1={-130 + Math.sin(a) * 80} x2={Math.cos(a) * (80 + 40 * glow)} y2={-130 + Math.sin(a) * (80 + 40 * glow)} stroke={accent} strokeWidth={7} />; })}
-    <circle cx={0} cy={-130} r={58} fill={glow > 0 ? '#ffe680' : '#fff'} /><rect x={-26} y={-78} width={52} height={50} fill="#bdb3a0" /></g>;
-};
 
-const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A candle was the only light at night.', '1870|Wires began to carry messages.', '1879|Then a glass bulb glowed for hours!'] }) => {
-  const t = useT(at), p = usePalette(HISTORY_COMIC, palette);
-  const pw = 540, ph = 760, gap = 36, x0 = (W - (pw * 3 + gap * 2)) / 2, y0 = 160; // the year tags sit whole inside the frame through the drift
-  return (
-    <Stage bg={p.ground}>
-      <Halftone id="hc-dots" color={p.ground2} size={16} />
-      <rect width={W} height={H} fill="url(#hc-dots)" />
-      <Cam cx={W / 2 + lerp(-20, 20, inOut(t / 6))} zoom={1.02}>
-        {items.slice(0, 3).map((it, i) => { const [year, line = ''] = it.split('|'), on = ramp(t, 0.3 + i * 1.2, 0.5, back), x = x0 + i * (pw + gap);
-          const cols = ['#cfe4f2', '#f6d9a8', '#f2c6c0'];
-          return <g key={i} opacity={clamp(on * 2)} transform={`translate(${x + pw / 2} ${y0 + ph / 2}) rotate(${(1 - on) * (i % 2 ? 4 : -4)}) scale(${lerp(0.85, 1, on)}) translate(${-pw / 2} ${-ph / 2})`}>
-            <defs><clipPath id={`hc-clip${i}`}><rect width={pw} height={ph} /></clipPath><Halftone id={`hc-sky${i}`} color={shade(cols[i], 0.86)} size={18} /></defs>
-            <g clipPath={`url(#hc-clip${i})`}>
-              <rect width={pw} height={ph} fill={cols[i]} /><rect width={pw} height={ph * 0.6} fill={`url(#hc-sky${i})`} />
-              <path d={`M 0 ${ph - 170} Q ${pw / 2} ${ph - 210} ${pw} ${ph - 160} L ${pw} ${ph} L 0 ${ph} Z`} fill={shade(cols[i], 0.72)} stroke={p.ink} strokeWidth={5} />
-              <Prop kind={i} x={pw * 0.72} y={ph - 175} ink={p.ink} accent={p.accent} glow={ramp(t, 1.1 + i * 1.2, 0.4)} />
-              {/* the cut-paper puppets of the other History Comic scenes, so the strip matches them (they were flat stick toons) */}
-              <Puppet x={pw * 0.3} y={ph - 150} s={0.86} side={i % 2 ? 'B' : 'A'} shadow={6} pose={{ arm: i === 2 ? lerp(20, -130, ramp(t, 1.0 + i * 1.2, 0.4, back)) : 20, fore: i === 2 ? -10 : -20, hop: 6 * Math.max(0, Math.sin(t * 2.6 + i)) }} />
-            </g>
-            <rect width={pw} height={ph} fill="none" stroke={p.ink} strokeWidth={9} />
-            <g transform="translate(-14 -14)"><rect width={170} height={70} fill="#ffe14d" stroke={p.ink} strokeWidth={6} /><text x={85} y={50} textAnchor="middle" fontFamily={GROT} fontWeight={800} fontSize={42} fill={p.ink}>{year}</text></g>
-            <Bubble x={pw / 2} y={200} w={480} text={line} tail={[-90, 95]} ink={p.ink} paper={p.paper} on={ramp(t, 0.7 + i * 1.2, 0.35, back)} />
-          </g>; })}
-      </Cam>
-      <Grain id="hc-grain" seed={Math.floor(t * 12)} op={0.1} />
-    </Stage>
-  );
-};
 
 
 // ------------------------------------------------------------------ Manga Action
@@ -293,6 +256,5 @@ void easeOut; void SERIF; void HAND; void Grain;
 
 export const WORLD_LOOKS = [SCALE_ZOOM, HISTORY_COMIC, MANGA_ACTION, PIXEL_DIORAMA, LOWPOLY_WORLD];
 export const WORLD_COMPONENTS: Record<string, React.FC<SceneProps>> = {
-  'history-comic/panel-strip': withArt(PanelStrip),
   'manga-action/panel-page': PanelPage,
 };

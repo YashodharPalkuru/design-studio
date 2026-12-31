@@ -532,6 +532,81 @@ const ComicTimeline: React.FC<SceneProps> = ({ palette, at = 0, title = 'How lig
   );
 };
 
+/** An engraved prop for a strip panel, feet on (x, y): 0 a candle, 1 a telegraph pole, 2 an electric bulb on a stand.
+ *  `glow` 0-1 lights it. Card-cut like the puppets: a cream rim round each piece, then an ink line. */
+const StripProp: React.FC<{ kind: number; x: number; y: number; s: number; glow: number; t: number; accent: string }> = ({ kind, x, y, s, glow, t, accent }) => {
+  const part = (d: string, fill: string, k?: string | number) => <g key={k}><path d={d} fill={fill} stroke={C.card} strokeWidth={9 / s} strokeLinejoin="round" paintOrder="stroke" /><path d={d} fill="none" stroke={C.ink} strokeWidth={2.5 / s} strokeLinejoin="round" /></g>;
+  const flick = 1 + 0.08 * Math.sin(t * 17) + 0.05 * Math.sin(t * 29);
+  if (kind === 0) return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx={0} cy={-150} r={120 * flick} fill="#ffd98a" opacity={0.35 * glow} /><circle cx={0} cy={-150} r={60 * flick} fill="#ffe9b0" opacity={0.5 * glow} />
+      {part('M -46 0 L 46 0 L 40 -16 L -40 -16 Z', C.pin)}
+      {part('M -18 -16 L 18 -16 L 18 -120 Q 0 -128 -18 -120 Z', C.card)}
+      <path d="M 0 -122 L 0 -134" stroke={C.ink} strokeWidth={3} />
+      {glow > 0 && <path d={`M 0 ${-134} Q ${-12 * flick} ${-150} 0 ${-134 - 40 * flick * glow} Q ${12 * flick} ${-150} 0 ${-134} Z`} fill="#ffb347" stroke={C.ink} strokeWidth={2.5} />}
+    </g>
+  );
+  if (kind === 1) return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {part('M -9 0 L 9 0 L 6 -420 L -6 -420 Z', '#8a6a4a')}
+      {part('M -70 -392 L 70 -392 L 70 -380 L -70 -380 Z', '#8a6a4a')}
+      {[-55, 0, 55].map((dx) => <g key={dx}>{part(`M ${dx - 6} -392 L ${dx + 6} -392 L ${dx + 5} -404 L ${dx - 5} -404 Z`, C.grey)}</g>)}
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return <path key={i} d={`M ${Math.cos(a) * 70} ${-230 + Math.sin(a) * 70} L ${Math.cos(a) * (70 + 50 * glow)} ${-230 + Math.sin(a) * (70 + 50 * glow)}`} stroke={accent} strokeWidth={6} strokeLinecap="round" opacity={glow} />; })}
+      <circle cx={0} cy={-230} r={150} fill="#fff1b8" opacity={0.3 * glow} />
+      {part('M -40 0 L 40 0 L 30 -18 L -30 -18 Z', C.table)}
+      {part('M -5 -18 L 5 -18 L 5 -150 L -5 -150 Z', C.grey)}
+      {part('M -22 -150 L 22 -150 L 20 -176 L -20 -176 Z', C.pin)}
+      {part('M -20 -176 Q -58 -200 -54 -238 Q -50 -284 0 -286 Q 50 -284 54 -238 Q 58 -200 20 -176 Z', glow > 0.5 ? '#fff4c4' : '#e6efee')}
+      <path d="M -10 -178 L -12 -228 Q -6 -240 0 -228 Q 6 -240 12 -228 L 10 -178" fill="none" stroke={glow > 0.5 ? '#e08a2a' : C.ink} strokeWidth={3} />
+    </g>
+  );
+};
+
+/** Panel strip: three tall panels paste down on the old paper one after another, each a year with its own colour of
+ *  light. A puppet stands in each, big, beside the light of its day: it cups a candle, follows a message running the
+ *  telegraph wire, then flinches as a bulb lights the panel that was dark. The narration sits in a caption under each
+ *  year tag; the page drifts slowly across. */
+const PanelStrip: React.FC<SceneProps> = ({ palette, at = 0, items = ['1820|A candle was the only light at night.', '1870|Wires began to carry messages.', '1879|Then a glass bulb glowed for hours!'] }) => {
+  const t = useT(at), tw = twos(t), pl = palOf(palette);
+  const pw = 584, ph = 992, gap = 30, x0 = (W - (pw * 3 + gap * 2)) / 2, y0 = 44;
+  const tints = [lighten(C.n1, 0.25), lighten(C.sea, 0.25), lighten(C.sideB, 0.55)];
+  return (
+    <PageCam cx={W / 2 + lerp(-24, 24, inOut(clamp(t / 6)))} zoom={lerp(1, 1.025, inOut(clamp(t / 6)))}>
+      {items.slice(0, 3).map((it, i) => {
+        const [year, line = ''] = it.split('|'), at0 = 0.2 + i * 1.1, on = clamp((t - at0) / 0.45), x = x0 + i * (pw + gap);
+        const kind = i, lit = kind === 2 ? ramp(t, at0 + 1.1, 0.25) : ramp(t, at0 + 0.5, 0.4);
+        // the bulb panel is dark until the bulb lights; a flinch as it does
+        const dark = kind === 2 ? 0.5 * (1 - lit) : kind === 0 ? 0.18 : 0;
+        const flinch = kind === 2 ? Math.max(0, 1 - Math.abs(tw - (at0 + 1.2)) / 0.3) : 0;
+        const pose: Pose = kind === 0 ? { arm: -60, fore: -70, arm2: -20, fore2: -40, lean: 8 }
+          : kind === 1 ? { arm: lerp(-30, -115, ramp(tw, at0 + 0.6, 0.6, back)), fore: -10, arm2: 10, lean: -4, hat: 0 }
+          : { arm: lerp(-20, -120, flinch), fore: -60, arm2: lerp(-10, -70, flinch), fore2: -50, lean: -12 * flinch, hop: 10 * flinch, pop: 1 + 0.06 * flinch };
+        const drop = (1 - easeOut(on)) * 40;
+        // a message (a bright dot) runs the wire in the telegraph panel, left to right, again and again
+        const msg = ((t - at0 - 0.4) * 0.6) % 1;
+        return on > 0 && <g key={i} opacity={clamp(on * 3)} transform={`translate(0 ${-drop}) rotate(${(1 - on) * (i % 2 ? 2 : -2)} ${x + pw / 2} ${y0 + ph / 2})`}>
+          <rect x={x + 6} y={y0 + 8} width={pw} height={ph} fill="#000" opacity={0.22 * on} />
+          <Panel id={`hcs-${i}`} x={x} y={y0} w={pw} h={ph} bg={tints[i]} dark={dark}>
+            <path d={`M 0 ${ph - 150} Q ${pw / 2} ${ph - 190} ${pw} ${ph - 140} L ${pw} ${ph} L 0 ${ph} Z`} fill={lighten(tints[i], -0.12)} stroke={C.ink} strokeWidth={3} />
+            {kind === 1 && <g>
+              <path d={`M -10 ${ph - 600} Q ${pw * 0.37} ${ph - 560} ${pw * 0.74} ${ph - 640} Q ${pw * 0.88} ${ph - 600} ${pw + 10} ${ph - 610}`} fill="none" stroke={C.ink} strokeWidth={3} />
+              {msg > 0 && t > at0 + 0.4 && <circle cx={lerp(-10, pw + 10, msg)} cy={msg < 0.74 ? lerp(ph - 600, ph - 640, msg / 0.74) + Math.sin((msg / 0.74) * Math.PI) * 26 : lerp(ph - 640, ph - 610, (msg - 0.74) / 0.26) + Math.sin(((msg - 0.74) / 0.26) * Math.PI) * 12} r={11} fill="#ffe14d" stroke={C.ink} strokeWidth={3} />}
+            </g>}
+            <StripProp kind={kind} x={pw * (kind === 1 ? 0.74 : 0.72)} y={ph - 156} s={kind === 1 ? 1.2 : 1.7} glow={kind === 1 ? 0 : lit} t={t} accent={pl.accent} />
+            <Puppet x={pw * 0.3} y={ph - 130} s={1.55} side={i % 2 ? 'B' : 'A'} facing={1} pose={pose} shadow={8} />
+            <YearTag x={26} y={30} year={year} u={ramp(t, at0 + 0.25, 0.35)} size={64} />
+            <Caption x={26} y={200} text={line} u={ramp(t, at0 + 0.45, 0.3)} max={pw - 52} />
+          </Panel>
+        </g>;
+      })}
+    </PageCam>
+  );
+};
+
 /** Hands the scene's puppet pictures to every puppet in it. */
 export const withArt = (Scene: React.FC<SceneProps>): React.FC<SceneProps> => {
   const WithArt: React.FC<SceneProps> = (props) => <PuppetArt.Provider value={[props.images?.[0] ?? props.hero, ...(props.images?.slice(1) ?? [])]}><Scene {...props} /></PuppetArt.Provider>;
@@ -544,4 +619,5 @@ export const HISTORY_COMIC_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   'history-comic/wont-lie-flat': withArt(WontLieFlat),
   'history-comic/pin-on-the-map': withArt(PinOnTheMap),
   'history-comic/comic-timeline': withArt(ComicTimeline),
+  'history-comic/panel-strip': withArt(PanelStrip),
 };
