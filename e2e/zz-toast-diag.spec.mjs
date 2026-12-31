@@ -7,8 +7,8 @@ const TOASTS = `function Demo() { const t = M.useToast(); window.__t = t; window
   return h(M.ToastProvider, { duration: 1500 }, h(Demo))`;
 const state = () => { const c = document.getElementById('root'); const k = Object.keys(c).find((x) => x.startsWith('__reactContainer'));
   let f = c[k]; while (f && !(f.type && f.type.name === 'ToastProvider')) f = f.child; if (!f) return 'no provider';
-  const hooks = []; let st = f.memoizedState; while (st) { const v = st.memoizedState; hooks.push(v && typeof v === 'object' && !Array.isArray(v) && 'current' in v ? 'ref' : JSON.stringify(Array.isArray(v) ? v.map((x) => (x && x.msg ? (x.fresh ? 'F' : '.') + x.msg : x)) : v)?.slice(0, 120)); st = st.next; }
-  const r = document.querySelector('.md-toasts'); return JSON.stringify({ hooks: hooks.slice(0, 8), region: r && { parent: r.parentNode && r.parentNode.tagName, pop: r.matches(':popover-open'), html: r.innerHTML.length, toasts: r.querySelectorAll('.md-toast').length, all: document.querySelectorAll('.md-toast').length }, maxVar: getComputedStyle(document.documentElement).getPropertyValue('--component-toast-max-visible') }); };
+  const hooks = []; let st = f.memoizedState; while (st) { const v = st.memoizedState; let out; try { out = v && typeof v === 'object' && !Array.isArray(v) && ('current' in v ? 'ref' : 'create' in v ? 'effect' : null); if (!out) out = String(JSON.stringify(Array.isArray(v) ? v.map((x) => (x && x.msg ? (x.fresh ? 'F' : '.') + x.msg : x)) : v)).slice(0, 120); } catch (e) { out = 'obj'; } hooks.push(out); st = st.next; }
+  const r = document.querySelector('.md-toasts'); return JSON.stringify({ hooks: hooks.slice(0, 12), region: r && { parent: r.parentNode && r.parentNode.tagName, pop: r.matches(':popover-open'), html: r.innerHTML.length, toasts: r.querySelectorAll('.md-toast').length, all: document.querySelectorAll('.md-toast').length }, maxVar: getComputedStyle(document.documentElement).getPropertyValue('--component-toast-max-visible') }); };
 for (let i = 0; i < 60; i++) {
   test(`diag queue ${i}`, async ({ page, browserName }) => {
     test.skip(browserName !== 'webkit');
