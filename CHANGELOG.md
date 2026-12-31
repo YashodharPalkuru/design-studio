@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.62 (2026-12-31)
+
+@studio/video-core 0.33.62.
+
+Also released: @studio/video-math 0.33.62, @studio/video-geo 0.33.62.
+
+### Changed
+- History Comic: panel-strip lives in History Comic's own world
+
 ## video 0.33.61 (2026-12-31)
 
 @studio/video-core 0.33.61.
