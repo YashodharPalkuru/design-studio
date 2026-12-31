@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.65 (2026-12-31)
+
+@studio/video-core 0.33.65.
+
+Also released: @studio/video-math 0.33.65, @studio/video-geo 0.33.65.
+
+### Changed
+- Line Art: counter-land count stands on a heritage board, number and label fitted
+
 ## video 0.33.64 (2026-12-31)
 
 @studio/video-core 0.33.64.
