@@ -4,6 +4,15 @@ Semantic versioning for `@studio/monodot-react` and the token package. Before 1.
 
 ## Unreleased
 
+## video 0.33.61 (2026-12-31)
+
+@studio/video-core 0.33.61.
+
+Also released: @studio/video-math 0.33.61, @studio/video-geo 0.33.61.
+
+### Changed
+- Scale Zoom: the coin rolls in and rocks in true-size; Label fits long tags
+
 ## video 0.33.60 (2026-12-31)
 
 @studio/video-core 0.33.60.
