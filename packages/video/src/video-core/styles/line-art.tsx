@@ -72,13 +72,20 @@ const Stage: React.FC<{ bg: string; zoom?: number; cx?: number; cy?: number; chi
 
 const DrawOn: React.FC<SceneProps> = ({ palette, at = 0, title = 'The hand pump', items = ['HANDLE', 'PUMP HEAD', 'SPOUT', 'WATER'] }) => {
   const p = usePalette(LINE_ART, palette), t = useT(at), ink = p.ink, fill = p.paper;
-  const zoom = lerp(1.3, 1.38, inOut(t / 5.5));
+  const zoom = lerp(1.2, 1.27, inOut(t / 5.5));
   const out = ramp(t, 0.2, 1.1, (u) => u), handle = ramp(t, 1.2, 0.5, (u) => u), spout = ramp(t, 2.0, 0.45, (u) => u), bucket = ramp(t, 2.6, 0.5, (u) => u);
   const pumping = t > 3.2 ? Math.sin((t - 3.2) * Math.PI * 1.4) : 0, ang = -8 * Math.max(0, pumping) + 3 * Math.min(0, pumping);
   const flow = t > 3.35 ? clamp((t - 3.35) / 0.3) : 0;
+  // the one who pumps: drawn on in the same line once the pump stands, both hands on the handle's end; she dips at the
+  // knees as she pushes down and rises as it comes up, her arms reaching the grip wherever the handle is (two-bone IK)
+  const who = ramp(t, 2.7, 0.6, (u) => u), push = Math.max(0, pumping), dip = 16 * push;
+  const rot = (x: number, y: number): [number, number] => { const a = (ang * Math.PI) / 180, dx = x - 850, dy = y - 500; return [850 + dx * Math.cos(a) - dy * Math.sin(a), 500 + dx * Math.sin(a) + dy * Math.cos(a)]; };
+  const px = 360, sh: [number, number] = [px + 12 + push * 8, 616 + dip], hip: [number, number] = [px, 744 + dip];
+  const arm = (h: [number, number], L = 96) => { const dx = h[0] - sh[0], dy = h[1] - sh[1], d = Math.min(Math.hypot(dx, dy), 2 * L - 1), a = Math.atan2(dy, dx), b = Math.acos(d / (2 * L)); const e: [number, number] = [sh[0] + Math.cos(a + b) * L, sh[1] + Math.sin(a + b) * L]; return `M ${sh[0]} ${sh[1]} L ${e[0]} ${e[1]} L ${h[0]} ${h[1]}`; };
+  const knee = (fx: number) => { const k: [number, number] = [lerp(hip[0], fx, 0.5) + 10 + dip * 0.6, lerp(hip[1], 900, 0.5)]; return `M ${hip[0]} ${hip[1]} L ${k[0]} ${k[1]} L ${fx} 900`; };
   return (
-    <Stage bg={p.ground} zoom={zoom} cx={900} cy={660} fixed={<Title text={title} u={ramp(t, 0.1, 0.6)} ink={ink} />}>
-      <Ground x0={420} x1={1420} y={900} u={ramp(t, 0, 0.6, (u) => u)} dim={p.dim} />
+    <Stage bg={p.ground} zoom={zoom} cx={790} cy={650} fixed={<Title text={title} u={ramp(t, 0.1, 0.6)} ink={ink} />}>
+      <Ground x0={200} x1={1420} y={900} u={ramp(t, 0, 0.6, (u) => u)} dim={p.dim} />
       {/* apron, body, flanges, head and cap */}
       <Ln d="M 600 900 L 610 872 L 1230 872 L 1240 900" u={out} ink={ink} fill={fill} />
       <Ln d="M 862 872 L 862 560 L 938 560 L 938 872" u={out} ink={ink} fill={fill} />
@@ -93,6 +100,14 @@ const DrawOn: React.FC<SceneProps> = ({ palette, at = 0, title = 'The hand pump'
         <Ln d="M 880 506 L 900 470" u={handle} ink={ink} w={LW2} />
       </g>
       <circle cx={850} cy={500} r={14} fill={p.ground} stroke={ink} strokeWidth={LW2} opacity={clamp(handle * 4)} />
+      {who > 0 && <g>
+        <Ln d={`M ${sh[0] - 4} ${sh[1] - 8} Q ${px - 30} ${(sh[1] + hip[1]) / 2} ${hip[0] - 34} ${hip[1] + 34} L ${hip[0] + 40} ${hip[1] + 34} Q ${px + 30} ${(sh[1] + hip[1]) / 2} ${sh[0] + 18} ${sh[1] - 4} Z`} u={who} ink={ink} fill={fill} w={LW2} />
+        <Ln d={`${knee(px - 30)} M ${hip[0] + 6} ${hip[1]} ${knee(px + 34).slice(1)}`} u={who} ink={ink} w={LW2} />
+        <Ln d={`M ${sh[0] + 4} ${sh[1] - 74} m -32 0 a 32 32 0 1 0 64 0 a 32 32 0 1 0 -64 0`} u={who} ink={ink} fill={fill} w={LW2} />
+        <Ln d={`M ${sh[0] - 22} ${sh[1] - 92} Q ${sh[0] - 40} ${sh[1] - 60} ${sh[0] - 30} ${sh[1] - 34}`} u={who} ink={p.dim} w={LW2} />
+        <Ln d={arm(rot(470, 440))} u={who} ink={ink} w={LW2} />
+        <Ln d={arm(rot(510, 446))} u={who} ink={ink} w={LW2} />
+      </g>}
       {/* spout */}
       <Ln d="M 938 626 L 1034 626 Q 1076 626 1076 668 L 1076 700 L 1044 700 L 1044 672 Q 1044 658 1030 658 L 938 658" u={spout} ink={ink} fill={fill} />
       {/* bucket */}
@@ -104,7 +119,7 @@ const DrawOn: React.FC<SceneProps> = ({ palette, at = 0, title = 'The hand pump'
         {[0, 1, 2].map((i) => { const ph = ((t - 3.35) * 2.2 + i / 3) % 1; return <circle key={i} cx={1046 + i * 14} cy={786 - Math.sin(ph * Math.PI) * 26} r={6} fill={p.accent} opacity={flow * (1 - ph)} />; })}
         <path d={`M 1014 ${800 - 20 * flow} L 1106 ${800 - 20 * flow}`} stroke={p.accent} strokeWidth={8} strokeLinecap="round" opacity={flow} />
       </g>}
-      <Lbl x={560} y={548} to={[600, 476]} text={items[0]} u={ramp(t, 1.75, 0.6, (u) => u)} ink={ink} dim={p.dim} anchor="end" />
+      <Lbl x={650} y={620} to={[690, 488]} text={items[0]} u={ramp(t, 1.75, 0.6, (u) => u)} ink={ink} dim={p.dim} anchor="end" />
       <Lbl x={1150} y={470} to={[976, 512]} text={items[1]} u={ramp(t, 2.25, 0.6, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1150} y={610} to={[1076, 660]} text={items[2]} u={ramp(t, 2.6, 0.6, (u) => u)} ink={ink} dim={p.dim} />
       <Lbl x={1160} y={760} to={[1066, 750]} text={items[3]} u={ramp(t, 3.7, 0.6, (u) => u)} ink={ink} dim={p.dim} />
