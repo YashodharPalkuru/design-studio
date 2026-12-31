@@ -172,19 +172,25 @@ const TrueSize: React.FC<SceneProps> = ({ palette, at = 0, label = 'A one-rupee 
   const shrink = clamp((t - 1.7) / 0.9), squash = t > 1.45 && t < 1.7 ? Math.sin(((t - 1.45) / 0.25) * Math.PI) * 0.12 : 0;
   const guideR = lerp(1.4, (trueMm * pxPerMm) / 200, easeOut(shrink));
   const gx = lerp(470, cx + R + 70, inOut(shrink)), gy = lerp(560, cy + R - 30, inOut(shrink));
+  // the coin rolls in on its edge from the right and settles, turning as far as it travels; when the tiny guide
+  // lands on its rim it rocks once, a small damped tip, so the 2 mm guide is felt against the 20 mm coin
+  const roll = easeOut(clamp(t / 0.9)), off = (1 - roll) * 900, land = t - 2.55;
+  const rock = land > 0 ? Math.sin(land * 9) * Math.exp(-land * 3) * 4 : 0, spin = (-off / R) * (180 / Math.PI) + rock;
   return (
     <AbsoluteFill style={{ background: p.ground }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: 'absolute', inset: 0 }}>
         <Stars p={p} t={t} seed={4} />
-        <circle cx={cx} cy={cy} r={R * 1.3} fill={C.ring1} /><circle cx={cx} cy={cy} r={R * 1.14} fill={C.ring2} />
+        {/* the halo opens once the coin has arrived */}<g opacity={clamp((t - 0.6) / 0.3)}><circle cx={cx} cy={cy} r={R * (1 + 0.3 * back(clamp((t - 0.6) / 0.5)))} fill={C.ring1} /><circle cx={cx} cy={cy} r={R * (1 + 0.14 * back(clamp((t - 0.6) / 0.5)))} fill={C.ring2} /></g>
+        <g transform={`translate(${off} 0) rotate(${spin} ${cx} ${cy})`}>
         <Two id="ts-coin" d={circ(cx, cy, R)} base={C.creamS} shade="#c9b394" k={0.05} />
         <circle cx={cx} cy={cy} r={R * 0.84} fill="none" stroke="#c9b394" strokeWidth={10} />
         {Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2; return <path key={i} d={`M ${cx + Math.cos(a) * R * 0.9} ${cy + Math.sin(a) * R * 0.9} L ${cx + Math.cos(a) * R * 0.97} ${cy + Math.sin(a) * R * 0.97}`} stroke="#c9b394" strokeWidth={6} strokeLinecap="round" />; })}
         <text x={cx - 10} y={cy + 70} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={230} fill="#c9b394">1</text>
         <text x={cx + 8} y={cy + 62} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={230} fill={p.ink} opacity={0.55}>1</text>
+        </g>
         <Guide x={gx} y={gy} s={guideR * (1 + squash)} p={p} t={t} id="ts-g" eye={shrink > 0.9 ? 1.3 : t > 1.2 ? 0.8 : 1} blink={t > 0.8 && t < 0.95 ? 1 : 0} look={[1, 0]} />
         {shrink >= 1 && <StopRing x={gx} y={gy} r={34} u={(t - 2.7) / 0.35} p={p} t={t} />}
-        <Label x={cx - R} y={140} tx={cx - R * 0.6} ty={cy - R * 0.85} tag="everyday object" line={`${label}, ${objMm} mm`} u={(t - 0.4) / 0.4} p={p} />
+        <Label x={cx - R} y={140} tx={cx - R * 0.6} ty={cy - R * 0.85} tag="everyday object" line={`${label}, ${objMm} mm`} u={(t - 0.8) / 0.4} p={p} />
         <Label x={1180} y={960} tx={gx - 10} ty={gy + 30} tag={title} line={`${sub}: ${trueMm} mm`} u={(t - 2.9) / 0.4} p={p} />
         <Readout p={p} value={String(Math.round(lerp(140, objMm * 2, easeOut(shrink))))} unit="mm" prog={0.6} x={90} y={860} />
       </svg>
