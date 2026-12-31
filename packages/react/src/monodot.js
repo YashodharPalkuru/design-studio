@@ -386,8 +386,10 @@ export function ToastProvider({ children, duration, snackbarDuration, max: maxPr
   const visible = snack ? [...visT, snack] : visT;
   const visKey = visible.map((x) => x.id + (x.persist ? 'p' : '')).join('|');
   // Reveal new messages after this commit's effects (a child Dialog's close() runs first) and after the box has moved.
-  const hasFresh = items.some((x) => x.fresh);
-  React.useEffect(() => { if (!hasFresh) return; rehost(); setItems((xs) => xs.map((x) => (x.fresh ? { ...x, fresh: false } : x))); }, [hasFresh, rehost]);
+  // Keyed on which items are fresh, not on whether any is: a toast added in the same render as this effect's own update
+  // (several toasts in quick succession) keeps "some item is fresh" true across commits, and a boolean key never re-ran.
+  const freshKey = items.filter((x) => x.fresh).map((x) => x.id).join('|');
+  React.useEffect(() => { if (!freshKey) return; rehost(); setItems((xs) => xs.map((x) => (x.fresh ? { ...x, fresh: false } : x))); }, [freshKey, rehost]);
   React.useEffect(() => {
     if (paused) return;
     const live = visible.filter((x) => !x.persist); if (!live.length) return;
